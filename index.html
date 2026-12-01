@@ -34,7 +34,7 @@ section{margin-top:34px}
 a.card:hover{border-color:var(--yel);transform:translateY(-2px)}
 .card.soon{opacity:.55;cursor:default}
 .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.ic{width:44px;height:44px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:var(--box);border:1px solid var(--line)}
+.ic{width:46px;height:46px;flex:none}.ict{display:flex;width:100%;height:100%;align-items:center;justify-content:center;border-radius:12px;background:color-mix(in srgb,var(--ac) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 28%,transparent)}
 .badge{font-size:13px;font-weight:800;padding:2px 10px;border:1px solid var(--yel);color:var(--yel)}
 .badge.soon{border-color:var(--line);color:var(--mut)}
 .card h3{font-size:22px;font-weight:800;line-height:1.3}
@@ -64,7 +64,7 @@ footer{margin-top:48px;color:var(--mut);font-size:14px;text-align:right}
  .sh h2{font-size:22px}.sh .d{display:none}
  .grid{grid-template-columns:repeat(2,1fr);gap:8px}
  .card{padding:14px 12px 12px;min-height:0}
- .ic{width:34px;height:34px}.ic svg{width:20px;height:20px}
+ .ic{width:36px;height:36px}.ic svg{width:20px;height:20px}.ict{border-radius:10px}
  .badge{font-size:11px;padding:1px 6px}
  .card h3{font-size:17px}.card h3 small{display:block;margin:0;font-size:12px}
  .card p{font-size:13px;line-height:1.5}
@@ -86,17 +86,16 @@ footer{margin-top:48px;color:var(--mut);font-size:14px;text-align:right}
 <footer>카드를 누르면 각 사이트로 이동 · 갱신일은 깃허브 마지막 업데이트 기준</footer>
 </main>
 <script>
-const ICON={
- globe:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B9BD5" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>',
- sam:'<img src="shogun-icon.png" alt="" style="width:100%;height:100%;object-fit:cover">',
- cal:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFCB05" stroke-width="2"><rect x="3" y="5" width="18" height="16"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>',
- ship:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B9BD5" stroke-width="2"><path d="M3 15l2 5h14l2-5H3z"/><path d="M6 15V9h12v6M12 4v5"/></svg>',
- bar:'<svg width="24" height="24" viewBox="0 0 24 24" fill="#5B9BD5"><rect x="3" y="12" width="4" height="9"/><rect x="10" y="7" width="4" height="14"/><rect x="17" y="3" width="4" height="18" fill="#FFCB05"/></svg>',
- drop:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ED7D31" stroke-width="2"><path d="M12 3c4 5 6 8 6 11a6 6 0 0 1-12 0c0-3 2-6 6-11z"/></svg>',
- cart:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ED7D31" stroke-width="2"><path d="M3 4h3l2 11h11l2-8H7"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>',
- trend:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFCB05" stroke-width="2.2"><path d="M3 18l6-6 4 4 8-9"/><path d="M15 7h6v6"/></svg>',
- chip:'<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B9BD5" stroke-width="2"><rect x="6" y="6" width="12" height="12"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/></svg>'
+const IP={
+ cal:['#FFCB05','<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/>'],
+ globe:['#5B9BD5','<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/>'],
+ ship:['#5B9BD5','<path d="M2 20.5c1.3 0 1.3-1 2.7-1s1.3 1 2.6 1 1.3-1 2.7-1 1.3 1 2.6 1 1.4-1 2.7-1 1.3 1 2.7 1 1.3-1 2.6-1 1.4 1 2.4 1"/><path d="M4.2 17 3 12.5h18l-2.2 4.5"/><path d="M6 12.5V8h7l3 4.5"/><path d="M8.5 8V4.5h3V8"/>'],
+ spark:['#F28CB1','<path d="M11 3.5 12.9 9l5.6 1.9-5.6 2L11 18.5 9.1 13l-5.6-2.1L9.1 9z"/><path d="m18.5 3 .8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'],
+ cart:['#F28CB1','<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3h2.8l2.4 11.2a1.8 1.8 0 0 0 1.8 1.4h8.3a1.8 1.8 0 0 0 1.8-1.4L21.5 7H6.1"/>'],
+ trend:['#7BC47F','<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],
+ chip:['#C792EA','<rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V5M15 2.5V5M9 19v2.5M15 19v2.5M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5"/>']
 };
+const ICON=new Proxy({},{get:(_,k)=>{const [c,d]=IP[k];return `<span class="ict" style="--ac:${c}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`}});
 /* 섹션·카드: 새 사무라이는 여기에 한 줄 추가 */
 const S=[
  {id:'earn',name:'Earning Samurai',d:'글로벌 실적발표',cards:[
@@ -110,7 +109,7 @@ const S=[
   {t:'삼양식품',s:'003230',i:'ship',u:'https://cbturbomax.github.io/Export-Samurai/samyang/',r:'CBturbomax/Export-Samurai',
    p:'불닭 라면 HS 190230 밀양·원주·익산 월별 수출, 나라별, 수출데이터 vs 실제 수출 매출.',f:'매월 15일 전후'}]}]},
  {id:'beauty',name:'Beauty Samurai',d:'K뷰티 수출입·ODM·아마존',cards:[
-  {t:'Beauty Samurai',s:'화장품 산업 트래커',i:'drop',u:'https://cbturbomax.github.io/Beauty-Samurai/',r:'CBturbomax/Beauty-Samurai',
+  {t:'Beauty Samurai',s:'화장품 산업 트래커',i:'spark',u:'https://cbturbomax.github.io/Beauty-Samurai/',r:'CBturbomax/Beauty-Samurai',
    p:'화장품 HS3304 수출입·지역 비중, ODM 별도 손익, 글로벌 컨콜 속 K뷰티 언급.',f:'매월'},
   {t:'아마존 트래커',s:'K뷰티 Top100',i:'cart',u:'https://cbturbomax.github.io/Amazon-Tracker/',r:'CBturbomax/Amazon-Tracker',
    p:'K뷰티 아마존 5개국 Top100 순위 + 미국 카테고리 스캔.',f:'매일'}]},
