@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHOGUN · 사무라이 모음</title><link rel="icon" href="shogun-icon.png"><link rel="apple-touch-icon" href="shogun-icon-512.png">
-<meta name="description" content="쇼군 — 어닝·수출·뷰티·트렌드 사무라이 대시보드 모음 by CB">
+<meta name="description" content="쇼군 — 어닝·스크리닝·수출·뷰티·트렌드 사무라이 대시보드 모음 by CB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -93,6 +93,7 @@ const IP={
  spark:['#F28CB1','<path d="M11 3.5 12.9 9l5.6 1.9-5.6 2L11 18.5 9.1 13l-5.6-2.1L9.1 9z"/><path d="m18.5 3 .8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'],
  cart:['#F28CB1','<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3h2.8l2.4 11.2a1.8 1.8 0 0 0 1.8 1.4h8.3a1.8 1.8 0 0 0 1.8-1.4L21.5 7H6.1"/>'],
  trend:['#7BC47F','<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],
+ radar:['#4FD1C5','<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="1.3" fill="#4FD1C5"/>'],
  chip:['#C792EA','<rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V5M15 2.5V5M9 19v2.5M15 19v2.5M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5"/>']
 };
 const ICON=new Proxy({},{get:(_,k)=>{const [c,d]=IP[k];return `<span class="ict" style="--ac:${c}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`}});
@@ -101,6 +102,9 @@ const S=[
  {id:'earn',name:'Earning Samurai',d:'글로벌 실적발표',cards:[
   {t:'Earning Samurai',s:'실적 캘린더',i:'cal',u:'https://earning-samurai.github.io/',r:'CBturbomax/Earning-Samurai-Calendar',
    p:'미국·일본·홍콩 상장사 실적 일정과 숫자를 주 단위로. 실적 뜨면 몇 초 안에 사이트·텔레그램.',f:'실시간'}]},
+ {id:'screen',name:'Screening Samurai',d:'여섯 가지 승리 패턴 스크리닝',cards:[
+  {t:'Screening Samurai',s:'패턴 스크리너',i:'radar',u:'https://cbturbomax.github.io/Screening-Samurai/',r:'CBturbomax/Screening-Samurai',
+   p:'미국·일본·홍콩 주식을 독·과점·브랜드·구조적 개선·병목 해소·단기 폭발·재평가 여섯 패턴으로 거르고, 주가 자리와 함께.',f:'평일 2회'}]},
  {id:'exp',name:'Export Samurai',d:'회사별 관세청 수출 월별 추적',cards:[
   {t:'Export Samurai',s:'회사 목록',i:'globe',u:'https://cbturbomax.github.io/Export-Samurai/',r:'CBturbomax/Export-Samurai',
    p:'회사별 관세청 수출 월별 · 국가별 · 실제 수출 매출 비교 모음.',f:'매월 15일 전후',kids:[
