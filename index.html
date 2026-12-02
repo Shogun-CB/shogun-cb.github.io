@@ -154,13 +154,13 @@ const cnt=s=>s.cards.reduce((a,c)=>a+1+(c.kids?c.kids.length:0),0);
 const body=s=>s.cards.some(c=>c.kids)
  ? s.cards.map(c=>c.kids?`<div class="tree">${cardHTML(c)}<div class="kids">${c.kids.map(kidHTML).join('')}</div></div>`:`<div class="grid">${cardHTML(c)}</div>`).join('')
  : `<div class="grid">${s.cards.map(cardHTML).join('')}</div>`;
-const secHTML=s=>`<section data-id="${s.id}"><div class="sh"><h2>${s.name}</h2><span class="d">${s.d}</span><span class="n">${cnt(s)}개</span></div>${body(s)}</section>`;
+const secHTML=s=>`<section data-id="${s.id}"><div class="sh"><h2>${s.name}</h2><span class="d">${s.d}</span></div>${body(s)}</section>`;
 /* 같은 row 끼리는 한 줄에 나란히(카드 수만큼 칸) */
 const blocks=[];S.forEach(s=>{const b=blocks[blocks.length-1];if(s.row&&b&&b.row===s.row)b.list.push(s);else blocks.push({row:s.row,list:[s]})});
 document.getElementById('secs').innerHTML=blocks.map(b=>!b.row?secHTML(b.list[0]):
- `<div class="row" style="--n:${b.list.reduce((a,s)=>a+s.cards.length,0)}">${b.list.map(s=>`<section class="col" data-id="${s.id}" style="--k:${s.cards.length}"><div class="sh"><h2>${s.name}</h2><span class="n">${cnt(s)}개</span></div><div class="cd">${s.d}</div><div class="grid">${s.cards.map(cardHTML).join('')}</div></section>`).join('')}</div>`).join('');
+ `<div class="row" style="--n:${b.list.reduce((a,s)=>a+s.cards.length,0)}">${b.list.map(s=>`<section class="col" data-id="${s.id}" style="--k:${s.cards.length}"><div class="sh"><h2>${s.name}</h2></div><div class="cd">${s.d}</div><div class="grid">${s.cards.map(cardHTML).join('')}</div></section>`).join('')}</div>`).join('');
 const chips=document.getElementById('chips'),total=S.reduce((a,s)=>a+cnt(s),0);
-chips.innerHTML=`<button class="on" data-id="all">전체<b>${total}</b></button>`+S.map(s=>`<button data-id="${s.id}">${s.name}<b>${cnt(s)}</b></button>`).join('');
+chips.innerHTML=`<button class="on" data-id="all">전체</button>`+S.map(s=>`<button data-id="${s.id}">${s.name}</button>`).join('');
 chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
  document.querySelectorAll('section').forEach(sec=>sec.style.display=(b.dataset.id==='all'||sec.dataset.id===b.dataset.id)?'':'none');
  document.querySelectorAll('.row').forEach(r=>{const one=b.dataset.id!=='all';r.classList.toggle('solo',one);r.style.display=[...r.children].some(c=>c.style.display!=='none')?'':'none'})};
