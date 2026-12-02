@@ -53,9 +53,20 @@ a.card:hover{border-color:var(--yel);transform:translateY(-2px)}
 .kid .ic{flex:none}.kid .kb{flex:1;min-width:0}.kid p{margin-top:2px;flex:none}
 .kid .kr{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:14px;color:var(--mut);white-space:nowrap}
 .kid .kr .t{color:#fff;font-weight:700}
+.row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;margin-top:34px}
+.row .col{grid-column:span var(--k);margin-top:0;display:flex;flex-direction:column;min-width:0}
+.row .col .sh{margin-bottom:4px;border-bottom:0;padding-bottom:0}
+.row .col .sh h2{font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .col .cd{color:var(--mut);font-size:15px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
+.row .col .grid{grid-template-columns:repeat(var(--k),minmax(0,1fr));flex:1}
+.row.solo{grid-template-columns:repeat(3,minmax(0,1fr))}
 footer{margin-top:48px;color:var(--mut);font-size:14px;text-align:right}
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:1000px){.row .col .sh h2{font-size:20px}}
 @media (max-width:600px){
+ .row{gap:6px;margin-top:24px}.row .col .sh,.row .col .cd{display:none}
+ .row .col .grid{gap:6px}.row .card p{display:none}.row .card .foot .u{display:none}.row .card h3{font-size:14px}.row .card h3 small{font-size:11px}
+ .row .card{padding:10px 8px}.row .card .top{margin-bottom:8px}.row .card .badge{font-size:10px;padding:0 4px}
  .tree{grid-template-columns:1fr}.kids{padding-left:26px;margin-top:10px}.kids::before{display:none}
  .kid{padding:12px;gap:10px}.kid::before{left:-16px;width:16px}.kid::after{left:-16px}.kid:first-child::after{top:-10px}.kid:only-child::after{display:block;bottom:50%}
  .kid .kr{font-size:11px}
@@ -99,10 +110,13 @@ const IP={
 const ICON=new Proxy({},{get:(_,k)=>{const [c,d]=IP[k];return `<span class="ict" style="--ac:${c}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`}});
 /* 섹션·카드: 새 사무라이는 여기에 한 줄 추가 */
 const S=[
- {id:'earn',name:'Earning Samurai',d:'글로벌 실적발표',cards:[
+ {row:'a',id:'earn',name:'Earning Samurai',d:'글로벌 실적발표',cards:[
   {t:'Earning Samurai',s:'실적 캘린더',i:'cal',u:'https://earning-samurai.github.io/',r:'CBturbomax/Earning-Samurai-Calendar',
    p:'미국·일본·홍콩 상장사 실적 일정과 숫자를 주 단위로. 실적 뜨면 몇 초 안에 사이트·텔레그램.',f:'실시간'}]},
- {id:'screen',name:'Screening Samurai',d:'여섯 가지 승리 패턴 스크리닝',cards:[
+ {row:'a',id:'trend',name:'Trend Samurai',d:'레딧·검색 관심도',cards:[
+  {t:'Trend Samurai',s:'키워드 트래커',i:'trend',u:'https://trend-samurai-production.up.railway.app',r:'CBturbomax/Trend-Samurai',
+   p:'키워드를 넣으면 2019년부터 레딧 반응·검색 관심도를 월별 차트로.',f:'수시'}]},
+ {row:'a',id:'screen',name:'Screening Samurai',d:'여섯 가지 승리 패턴 스크리닝',cards:[
   {t:'Screening Samurai',s:'패턴 스크리너',i:'radar',u:'https://cbturbomax.github.io/Screening-Samurai/',r:'CBturbomax/Screening-Samurai',
    p:'미국·일본·홍콩 주식을 독·과점·브랜드·구조적 개선·병목 해소·단기 폭발·재평가 여섯 패턴으로 거르고, 주가 자리와 함께.',f:'평일 2회'}]},
  {id:'exp',name:'Export Samurai',d:'회사별 관세청 수출 월별 추적',cards:[
@@ -114,15 +128,12 @@ const S=[
    p:'불닭 라면 HS 190230 밀양·원주·익산 월별 수출, 국가별, 수출데이터 vs 실제 수출 매출.',f:'매월 15일 전후'},
   {t:'파마리서치',s:'214450',i:'ship',u:'https://cbturbomax.github.io/Export-Samurai/pharma/',r:'CBturbomax/Export-Samurai',
    p:'리쥬란 월별 지표(본인 엑셀) + 강릉 HS 330499·300490 월별 수출, 권역·국가별, 수출데이터 vs 실제 수출 매출.',f:'매월 15일 전후'}]}]},
- {id:'beauty',name:'Beauty Samurai',d:'K뷰티 수출입·ODM·아마존',cards:[
+ {row:'b',id:'beauty',name:'Beauty Samurai',d:'K뷰티 수출입·ODM·아마존',cards:[
   {t:'Beauty Samurai',s:'화장품 산업 트래커',i:'spark',u:'https://cbturbomax.github.io/Beauty-Samurai/',r:'CBturbomax/Beauty-Samurai',
    p:'화장품 HS3304 수출입·지역 비중, ODM 별도 손익, 글로벌 컨콜 속 K뷰티 언급.',f:'매월'},
   {t:'아마존 트래커',s:'K뷰티 Top100',i:'cart',u:'https://cbturbomax.github.io/Amazon-Tracker/',r:'CBturbomax/Amazon-Tracker',
    p:'K뷰티 아마존 5개국 Top100 순위 + 미국 카테고리 스캔.',f:'매일'}]},
- {id:'trend',name:'Trend Samurai',d:'레딧·검색 관심도',cards:[
-  {t:'Trend Samurai',s:'키워드 트래커',i:'trend',u:'https://trend-samurai-production.up.railway.app',r:'CBturbomax/Trend-Samurai',
-   p:'키워드를 넣으면 2019년부터 레딧 반응·검색 관심도를 월별 차트로.',f:'수시'}]},
- {id:'tw',name:'Taiwan Samurai',d:'대만 IT 월매출',cards:[
+ {row:'b',id:'tw',name:'Taiwan Samurai',d:'대만 IT 월매출',cards:[
   {t:'Taiwan Samurai',s:'대만 IT 월매출',i:'chip',u:'https://cbturbomax.github.io/Taiwan-Samurai/',r:'CBturbomax/Taiwan-Samurai',
    p:'대만 상장 전자·IT 기업 월별 매출을 한 화면에.',f:'매월 10일'}]}
 ];
@@ -143,11 +154,16 @@ const cnt=s=>s.cards.reduce((a,c)=>a+1+(c.kids?c.kids.length:0),0);
 const body=s=>s.cards.some(c=>c.kids)
  ? s.cards.map(c=>c.kids?`<div class="tree">${cardHTML(c)}<div class="kids">${c.kids.map(kidHTML).join('')}</div></div>`:`<div class="grid">${cardHTML(c)}</div>`).join('')
  : `<div class="grid">${s.cards.map(cardHTML).join('')}</div>`;
-document.getElementById('secs').innerHTML=S.map(s=>`<section data-id="${s.id}"><div class="sh"><h2>${s.name}</h2><span class="d">${s.d}</span><span class="n">${cnt(s)}개</span></div>${body(s)}</section>`).join('');
+const secHTML=s=>`<section data-id="${s.id}"><div class="sh"><h2>${s.name}</h2><span class="d">${s.d}</span><span class="n">${cnt(s)}개</span></div>${body(s)}</section>`;
+/* 같은 row 끼리는 한 줄에 나란히(카드 수만큼 칸) */
+const blocks=[];S.forEach(s=>{const b=blocks[blocks.length-1];if(s.row&&b&&b.row===s.row)b.list.push(s);else blocks.push({row:s.row,list:[s]})});
+document.getElementById('secs').innerHTML=blocks.map(b=>!b.row?secHTML(b.list[0]):
+ `<div class="row" style="--n:${b.list.reduce((a,s)=>a+s.cards.length,0)}">${b.list.map(s=>`<section class="col" data-id="${s.id}" style="--k:${s.cards.length}"><div class="sh"><h2>${s.name}</h2><span class="n">${cnt(s)}개</span></div><div class="cd">${s.d}</div><div class="grid">${s.cards.map(cardHTML).join('')}</div></section>`).join('')}</div>`).join('');
 const chips=document.getElementById('chips'),total=S.reduce((a,s)=>a+cnt(s),0);
 chips.innerHTML=`<button class="on" data-id="all">전체<b>${total}</b></button>`+S.map(s=>`<button data-id="${s.id}">${s.name}<b>${cnt(s)}</b></button>`).join('');
 chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
- document.querySelectorAll('section').forEach(sec=>sec.style.display=(b.dataset.id==='all'||sec.dataset.id===b.dataset.id)?'':'none')};
+ document.querySelectorAll('section').forEach(sec=>sec.style.display=(b.dataset.id==='all'||sec.dataset.id===b.dataset.id)?'':'none');
+ document.querySelectorAll('.row').forEach(r=>{const one=b.dataset.id!=='all';r.classList.toggle('solo',one);r.style.display=[...r.children].some(c=>c.style.display!=='none')?'':'none'})};
 /* 갱신일: 깃허브 마지막 업데이트 */
 const repos=[...new Set(S.flatMap(s=>s.cards.flatMap(c=>[c.r,...(c.kids||[]).map(k=>k.r)])).filter(Boolean))];
 repos.forEach(r=>fetch('https://api.github.com/repos/'+r).then(x=>x.ok?x.json():null).then(j=>{if(!j||!j.pushed_at)return;
