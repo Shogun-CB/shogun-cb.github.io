@@ -118,9 +118,12 @@ REV = ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "Sales
        "RevenueFromContractWithCustomerIncludingAssessedTax"]
 
 
+ENDS = {}      # 회사별 최근 분기 마감일. live.py 가 다음 발표 때를 가늠하는 데 쓴다
+
+
 def quarters(cik, tags):
     """누계로만 공시되는 항목까지 분기 값으로. 분기 이름은 그 석 달의 가운데 달이 속한 달력 분기."""
-    out = {}
+    out, ends = {}, {}
     for tag in tags:
         try:
             j = json.loads(get("https://data.sec.gov/api/xbrl/companyconcept/CIK%010d/us-gaap/%s.json" % (cik, tag)))
@@ -149,7 +152,10 @@ def quarters(cik, tags):
                     q[e] = v - sum(p)
         for e, v in q.items():
             m = e - datetime.timedelta(days=45)
-            out.setdefault("%dQ%02d" % ((m.month + 2) // 3, m.year % 100), v)
+            k = "%dQ%02d" % ((m.month + 2) // 3, m.year % 100)
+            out.setdefault(k, v)
+            ends[k] = e.isoformat()
+    ENDS[cik] = {k: ends[k] for k in sorted(ends, key=ends.get)[-8:]}
     return out
 
 
@@ -167,11 +173,21 @@ def sec(d):
         x, s = table(src)
         old = d.get(key)
         if old:
+            keep = {(n, q) for k, n, q in d.get("live", []) if k == key}
+            for n, q in sorted(keep):      # 보도자료에서 먼저 넣은 값은 정식 공시가 나올 때까지 둔다
+                while qs.index(q) >= len(x):
+                    x = qs[:len(x) + 1]
+                    for v in s.values(): v.append(None)
+                if s[n][x.index(q)] is None:
+                    s[n][x.index(q)] = old["s"][n][old["x"].index(q)]
+                else:
+                    d["live"].remove([key, n, q])
             for n in old["s"]:
                 have = sum(v is not None for v in old["s"][n])
                 if sum(v is not None for v in s[n]) < have:
                     raise RuntimeError("%s %s: 전보다 값이 줄어듦" % (key, n))
         d[key] = {"x": x, "s": s}
+    d["ends"] = {n: ENDS[c] for n, c in [(n, c) for n, (c, _) in CAPEX.items()] + list(CHIPS.items())}
 
 
 # ---------- 미국 통계청 ----------

@@ -5,7 +5,7 @@ on:
     - cron: "41 3,5,7,12,14 * * 1" # 월요일은 트렌드포스 새 호 때문에 더 자주
   workflow_dispatch:
   push:
-    paths: ["tech-samurai/update.py", ".github/workflows/tech-samurai.yml"]
+    paths: ["tech-samurai/update.py", "tech-samurai/live.py", ".github/workflows/tech-samurai.yml"]
 permissions:
   contents: write
 concurrency:
@@ -31,9 +31,14 @@ jobs:
           if git diff --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add tech-samurai/data.json
-          git commit -m "테크사무라이 자료 갱신"
-          git pull --rebase && git push
+          for i in 1 2 3; do
+            git commit -qam "테크사무라이 자료 갱신" || exit 0
+            git push -q && exit 0
+            # 실적 속보가 먼저 올라갔으면 그 위에서 다시 받는다
+            git fetch -q origin main && git reset -q --hard origin/main
+            python3 tech-samurai/update.py
+          done
+          exit 1
       - name: 못 받은 자료 알림
         if: steps.up.outputs.bad != ''
         run: |
