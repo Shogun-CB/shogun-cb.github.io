@@ -1,0 +1,41 @@
+name: 테크사무라이 갱신
+on:
+  schedule:
+    - cron: "23 1,9 * * *"        # 매일 10:23, 18:23 KST
+    - cron: "41 3,5,7,12,14 * * 1" # 월요일은 트렌드포스 새 호 때문에 더 자주
+  workflow_dispatch:
+  push:
+    paths: ["tech-samurai/update.py", ".github/workflows/tech-samurai.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: tech-samurai
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: |
+          pip install -q pillow openpyxl
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+      - name: 자료 받기
+        id: up
+        run: python3 tech-samurai/update.py
+      - name: 올리기
+        run: |
+          if git diff --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tech-samurai/data.json
+          git commit -m "테크사무라이 자료 갱신"
+          git pull --rebase && git push
+      - name: 못 받은 자료 알림
+        if: steps.up.outputs.bad != ''
+        run: |
+          echo "::error::갱신 실패: ${{ steps.up.outputs.bad }} (기존 값은 그대로 둠)"
+          exit 1

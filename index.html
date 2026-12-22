@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHOGUN · 사무라이 모음</title><link rel="icon" href="shogun-icon.png"><link rel="apple-touch-icon" href="shogun-icon-512.png">
-<meta name="description" content="쇼군 — 어닝·스크리닝·수출·뷰티·트렌드 사무라이 대시보드 모음 by CB">
+<meta name="description" content="쇼군 — 어닝·스크리닝·수출·테크·뷰티·트렌드 사무라이 대시보드 모음 by CB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -67,7 +67,7 @@ footer{margin-top:48px;color:var(--mut);font-size:14px;text-align:right}
  .row{gap:6px;margin-top:24px}.row .col .sh,.row .col .cd{display:none}
  .row .col .grid{gap:6px}.row .card p{display:none}.row .card .foot .u{display:none}.row .card h3{font-size:14px}.row .card h3 small{font-size:11px}
  .row .card{padding:10px 8px}.row .card .top{margin-bottom:8px}.row .card .badge{font-size:10px;padding:0 4px}
- .tree{grid-template-columns:1fr}.kids{padding-left:26px;margin-top:10px}.kids::before{display:none}
+ .tree{grid-template-columns:minmax(0,1fr)}.kids{padding-left:26px;margin-top:10px}.kids::before{display:none}
  .kid{padding:12px;gap:10px}.kid::before{left:-16px;width:16px}.kid::after{left:-16px}.kid:first-child::after{top:-10px}.kid:only-child::after{display:block;bottom:50%}
  .kid .kr{font-size:11px}
  main{padding:32px 14px}
@@ -105,6 +105,7 @@ const IP={
  cart:['#F28CB1','<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3h2.8l2.4 11.2a1.8 1.8 0 0 0 1.8 1.4h8.3a1.8 1.8 0 0 0 1.8-1.4L21.5 7H6.1"/>'],
  trend:['#7BC47F','<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],
  radar:['#4FD1C5','<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="1.3" fill="#4FD1C5"/>'],
+ server:['#8FA8FF','<rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/>'],
  chip:['#C792EA','<rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V5M15 2.5V5M9 19v2.5M15 19v2.5M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5"/>']
 };
 const ICON=new Proxy({},{get:(_,k)=>{const [c,d]=IP[k];return `<span class="ict" style="--ac:${c}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`}});
@@ -128,6 +129,13 @@ const S=[
    p:'불닭 라면 HS 190230 밀양·원주·익산 월별 수출, 국가별, 수출데이터 vs 실제 수출 매출.',f:'매월 15일 전후'},
   {t:'파마리서치',s:'214450',i:'ship',u:'https://cbturbomax.github.io/Export-Samurai/pharma/',r:'CBturbomax/Export-Samurai',
    p:'리쥬란 월별 지표(본인 엑셀) + 강릉 HS 330499·300490 월별 수출, 권역·국가별, 수출데이터 vs 실제 수출 매출.',f:'매월 15일 전후'}]}]},
+ {id:'tech',name:'Tech Samurai',d:'AI 서버 부품·투자·반도체',cards:[
+  {t:'Tech Samurai',s:'테크 산업 트래커',i:'server',u:'tech-samurai/',r:'Shogun-CB/shogun-cb.github.io',
+   p:'AI 서버 부품 리드타임, 빅테크 설비투자, 반도체 수출, 칩 회사 실적을 한곳에.',f:'매일 확인',kids:[
+  {t:'리드타임',s:'매주',i:'cal',u:'tech-samurai/#lead',p:'CPU, GPU, DRAM, eSSD, HDD, ABF, MLCC를 주문하고 받기까지 걸리는 기간.',f:'매주 월요일'},
+  {t:'AI 투자',s:'분기·월',i:'trend',u:'tech-samurai/#capex',p:'빅테크 5사 설비투자와 미국 데이터센터 건설 지출.',f:'실적 발표 때·매월 초'},
+  {t:'반도체 수출',s:'월별',i:'ship',u:'tech-samurai/#export',p:'한국 메모리·프로세서·모듈·SSD 월별 수출과 YoY.',f:'매월 15일 전후'},
+  {t:'칩 회사 실적',s:'분기',i:'chip',u:'tech-samurai/#chip',p:'엔비디아·브로드컴·마이크론 등 매출과 영업이익률, 장비 3사.',f:'실적 발표 때'}]}]},
  {row:'b',id:'beauty',name:'Beauty Samurai',d:'K뷰티 수출입·ODM·아마존',cards:[
   {t:'Beauty Samurai',s:'화장품 산업 트래커',i:'spark',u:'https://cbturbomax.github.io/Beauty-Samurai/',r:'CBturbomax/Beauty-Samurai',
    p:'화장품 HS3304 수출입·지역 비중, ODM 별도 손익, 글로벌 컨콜 속 K뷰티 언급.',f:'매월'},

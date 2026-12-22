@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tech Samurai · 테크 사무라이</title><link rel="icon" href="samurai-icon.png"><link rel="apple-touch-icon" href="samurai-icon.png">
+<meta name="description" content="AI 서버 부품 리드타임, 빅테크 설비투자, 반도체 수출, 칩 회사 실적">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#0f1419;color:#fff;font:500 18px/1.6 '42dot Sans',sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:26px 20px 40px}
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:66px;height:66px}
+h1{font-size:46px;font-weight:800;line-height:1.1;margin:0}h1 b{color:#FFCB05}
+.home{margin-left:auto;color:#fff;text-decoration:none;font-weight:800;border:1px solid #2a3540;background:#161d25;padding:6px 14px}.home:hover{border-color:#FFCB05}
+nav{display:flex;gap:0;margin:18px 0 20px;border-bottom:1px solid #2a3540}
+nav a{font-size:23px;font-weight:800;color:#fff;text-decoration:none;padding:8px 20px 10px;border-bottom:4px solid transparent;margin-bottom:-1px;white-space:nowrap}
+nav a.on{border-color:#FFCB05;color:#FFCB05}
+.card{background:#161d25;border:1px solid #2a3540;padding:20px 20px 14px;margin-bottom:18px}
+h2{font-size:31px;font-weight:800;line-height:1.25;margin:0 0 8px}h2 span{font-size:20px;font-weight:700;white-space:nowrap}
+button{font:800 22px '42dot Sans',sans-serif;color:#fff;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid #FFCB05;outline-offset:2px}
+.key,.lg{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:10px;font-size:20px;font-weight:800}
+.key i{display:inline-block;width:20px;height:20px;margin-right:7px;vertical-align:-3px}
+.lg button{border:0;background:none;padding:2px 0;display:flex;align-items:center;gap:8px}
+.lg i{width:24px;height:5px;display:block}.lg .off{opacity:.3}
+table{width:100%;border-collapse:separate;border-spacing:4px;table-layout:fixed}
+th,td{padding:0;text-align:center;font-weight:800;height:44px;font-size:29px;line-height:1;white-space:nowrap}
+th{font-size:26px}tbody th,tfoot th{font-size:23px;text-align:left}col.d{width:112px}
+td{position:relative}td small{position:absolute;right:4px;top:2px;font-size:12px}
+.vt{background:#A8202A}.t{background:#E04A50}.tg{background:#D9822B}.b{background:#2F8560}.e{background:#2C6FA6}.n,tfoot td{background:#1b232c}
+.last th{color:#FFCB05}.last td,tbody td:hover{outline:3px solid #FFCB05;outline-offset:-3px}
+tfoot td{font-size:25px}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tip{position:absolute;pointer-events:none;background:#0f1419;border:1px solid #FFCB05;padding:7px 12px;font-size:18px;font-weight:800;line-height:1.45;white-space:nowrap;display:none;z-index:3}
+.src{text-align:right;font-size:16px;font-weight:700}
+.foot{font-size:17px;line-height:1.65}.foot p{margin:0 0 7px}.foot b{font-weight:800;color:#FFCB05}.foot a{color:#8fc0ee}
+@media(min-width:601px) and (max-width:1000px){th,td{font-size:22px}th{font-size:21px}tbody th,tfoot th{font-size:19px}col.d{width:88px}tfoot td{font-size:20px}h2{font-size:27px}}
+@media(min-width:601px) and (max-width:780px){td{font-size:18px}th{font-size:18px}tbody th,tfoot th{font-size:17px}col.d{width:66px}tfoot td{font-size:17px}nav a{font-size:20px;padding:8px 14px 10px}}
+@media(max-width:600px){
+.wrap{padding:14px 8px 30px}.brand{gap:9px}.brand img{width:44px;height:44px}h1{font-size:28px}.home{font-size:14px;padding:4px 10px}
+nav{margin:12px 0}nav a{flex:1;text-align:center;font-size:15.5px;padding:7px 0 8px;border-width:3px}
+.card{padding:12px 8px 9px;margin-bottom:11px}h2{font-size:21px;margin-bottom:5px}h2 span{font-size:14.5px}
+.key{font-size:13.5px;gap:4px 11px}.key i{width:13px;height:13px;margin-right:4px;vertical-align:-1px}
+.lg{gap:1px 14px;margin-bottom:6px}.lg button{font-size:16px;padding:3px 0}.lg i{width:16px;height:4px}
+table{border-spacing:2px}th,td{height:33px;font-size:14px;letter-spacing:-.4px}th,tbody th,tfoot th{font-size:13px}col.d{width:41px}
+td small{font-size:7px;top:1px;right:1px}td.r{font-size:12.3px;letter-spacing:-.6px}tfoot td{font-size:13px}
+.tip{font-size:14px;padding:6px 9px}.src{font-size:12px}.foot{font-size:14px}}
+</style></head><body><div class="wrap">
+<div class="brand"><img src="samurai-icon.png" alt=""><h1>Tech Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
+<nav id="nav"></nav><main id="main"></main></div>
+<script>
+const $=(h)=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
+const Y='#FFCB05',B='#5B9BD5',O='#ED7D31',G='#7FC97F',V='#B58BE0',P='#E8799A',T='#4FC1C9',K='#D3AC55';
+const one=v=>Math.abs(v)>=9.95?String(Math.round(v)):v.toFixed(1).replace(/\.0$/,''),pct=v=>Math.round(v)+'%',int=v=>String(Math.round(v));
+const phone=()=>innerWidth<=600;
+const mctx=document.createElement('canvas').getContext('2d');
+const tw=(t,z)=>{mctx.font=`800 ${z}px '42dot Sans',sans-serif`;return mctx.measureText(t).width};
+/* 어닝사무라이 방식: 날짜 줄을 왼→오로 끌면 확대, 오→왼은 바로 전 기간, 두 번 누르면 전체. 같은 grp 끼리는 기간과 마우스 위치를 같이 쓴다 */
+const groups={};
+function chart(card,o){
+ const n=o.x.length,grp=groups[o.grp||Symbol()]??={a:0,b:0,init:0,list:[]};if(o.grp)groups[o.grp]=grp;
+ if(!grp.init){grp.init=1;grp.b=n-1;grp.a=o.def?Math.max(0,n-(phone()?Math.round(o.def*.55):o.def)):0}
+ const lg=card.querySelector('.lg'),el=card.querySelector('.chart'),off=new Set(o.off||[]),f=o.f||one;
+ if(lg)o.s.forEach(s=>{const k=$(`<button><i style="background:${s.c}"></i>${s.n}</button>`);const set=()=>{k.className=off.has(s.n)?'off':'';k.setAttribute('aria-pressed',String(!off.has(s.n)))};set();
+  k.onclick=()=>{off.has(s.n)?off.delete(s.n):off.size<o.s.length-1&&off.add(s.n);set();draw()};lg.append(k)});
+ el.innerHTML='<svg></svg><div class="tip"></div>';const svg=el.firstChild,tip=el.lastChild;let X,M;
+ const on=()=>o.s.filter(s=>!off.has(s.n));
+ function draw(){
+  const {a,b}=grp,m=phone(),w=m?420:880,H=m?o.hm:o.h,N=b-a+1,bar=o.bar,l=m?30:44,t=m?22:28;
+  const z=m?(N>26?10.5:12):N>30?14:N>16?15.5:18,names=!bar&&o.names!==false,r=names?Math.max(...on().map(s=>tw(s.n,m?13:19)))+(m?16:26):m?6:12;
+  const step=(w-l-r)/N,xw=Math.max(...o.x.slice(a,b+1).map(s=>tw(s,m?12:15))),flat=xw<step-3,bt=flat?(m?26:32):xw+16,pw=H-t-bt;
+  let vals=on().flatMap(s=>s.v.slice(a,b+1)).filter(v=>v!=null);if(o.base)vals.push(o.base[0]);if(!vals.length)vals=[0,1];
+  let lo=Math.min(...vals),hi=Math.max(...vals);if(bar||o.zero)lo=Math.min(0,lo);const pad=(hi-lo||1)*(bar?.02:.09);hi+=pad;if(lo!==0||!(bar||o.zero))lo-=pad;
+  const raw=(hi-lo)/4,p10=10**Math.floor(Math.log10(raw)),tk=[1,2,2.5,5,10].map(k=>k*p10).find(k=>k>=raw);
+  const y=v=>t+pw*(1-(v-lo)/(hi-lo));X=i=>l+step*(i-a+.5);M={w,l,step};let h='',top='';const box=[];
+  for(let v=Math.ceil(lo/tk)*tk;v<=hi;v+=tk){v=+v.toFixed(6);h+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#53616e':'#2a3540'}"/><text x="${l-7}" y="${y(v)+5}" text-anchor="end" font-size="${m?12:16}" font-weight="700">${+v.toFixed(2)}</text>`}
+  if(o.base)h+=`<line x1="${l}" x2="${w-r}" y1="${y(o.base[0])}" y2="${y(o.base[0])}" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${l+6}" y="${y(o.base[0])-7}" font-size="${m?13:18}" font-weight="800">${o.base[1]}</text>`;
+  const every=Math.ceil((m?12:17)/step);
+  for(let i=a;i<=b;i++){if((b-i)%every)continue;h+=flat?`<text x="${X(i)}" y="${H-bt+(m?18:24)}" text-anchor="middle" font-size="${m?12:15}" font-weight="700">${o.x[i]}</text>`:`<text transform="translate(${X(i)+(m?4:5)},${H-bt+8}) rotate(-90)" text-anchor="end" font-size="${m?11:15}" font-weight="700">${o.x[i]}</text>`}
+  const hit=q=>box.some(k=>q[0]<k[2]&&q[2]>k[0]&&q[1]<k[3]&&q[3]>k[1]);
+  const S=on(),ends=[],todo=[];
+  const segs=[];
+  S.forEach(s=>{let d='',pen='M',last;for(let i=a;i<=b;i++){const v=s.v[i];if(v==null){pen='M';continue}
+    if(bar){const bw=step*.74;h+=`<rect class="p" data-i="${i}" x="${X(i)-bw/2}" width="${bw}" y="${Math.min(y(v),y(0))}" height="${Math.max(1,Math.abs(y(0)-y(v)))}" fill="${s.c}"/>`}
+    else{d+=pen+X(i).toFixed(1)+','+y(v).toFixed(1);if(pen=='L')segs.push([X(last),y(s.v[last]),X(i),y(v)]);pen='L';top+=`<circle class="p" data-i="${i}" cx="${X(i)}" cy="${y(v)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" fill="${s.c}" stroke="#161d25" stroke-width="1.3"/>`}
+    last=i;todo.push([i,v,s])}
+   if(d)h+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-linejoin="round"/>`;
+   if(last!=null)ends.push([y(s.v[last]),s,last])});
+  /* 숫자: 최신부터, 다른 숫자·선과 안 겹치는 자리를 찾는다. 자리가 없으면 그 점만 비운다 */
+  const cross=q=>segs.reduce((c,[x1,y1,x2,y2])=>{if(x2<q[0]||x1>q[2])return c;const at=x=>y1+(y2-y1)*(x-x1)/(x2-x1),u=at(Math.max(q[0],x1)),v=at(Math.min(q[2],x2));return c+(Math.max(u,v)>q[1]+2&&Math.min(u,v)<q[3]-2?1:0)},0);
+  todo.sort((p,q)=>q[0]-p[0]||q[1]-p[1]).forEach(([i,v,s])=>{const big=i==o.x.length-1||ends.some(e=>e[1]==s&&e[2]==i),zz=big?z*1.18:z,tx=f(v),W=tw(tx,zz),g=m?5:8,hh=zz*.76;let best,bs=99;
+    const cand=bar?[[0,v<0?hh+4:-5]]:[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1]];
+    cand.forEach(([dx,dy],k)=>{const cx=Math.min(X(i)+dx,w-r+W/2,w-W/2-1),by=y(v)+dy,q=[cx-W/2-.5,by-hh-1,cx+W/2+.5,by+1];if(q[1]<0||q[3]>H-bt+3||hit(q))return;const sc=k*.35+(bar?0:cross(q)*1.5);if(sc<bs){bs=sc;best=[cx,by,q]}});
+    if(!best)return;box.push(best[2]);top+=`<text x="${best[0]}" y="${best[1]}" text-anchor="middle" font-size="${zz}" font-weight="800" fill="${bar?(big?Y:'#fff'):s.c}" stroke="#161d25" stroke-width="3.5" paint-order="stroke">${tx}</text>`});
+  if(names){const g=m?14.5:21;ends.sort((p,q)=>p[0]-q[0]);let min=t;ends.forEach(e=>{e[0]=Math.max(e[0],min);min=e[0]+g});let max=H-bt;[...ends].reverse().forEach(e=>{e[0]=Math.min(e[0],max);max=e[0]-g});
+   ends.forEach(([yy,s])=>top+=`<text x="${w-r+(m?13:20)}" y="${yy+(m?4:6)}" font-size="${m?13:19}" font-weight="800" fill="${s.c}">${s.n}</text>`)}
+  svg.setAttribute('viewBox',`0 0 ${w} ${H}`);
+  svg.innerHTML=`<rect class="cur" y="${t-10}" width="${step}" height="${H-t+10}" fill="#FFCB05" opacity="0"/><g fill="#fff">${h}${top}</g><rect class="sel" y="${t}" height="${H-t}" fill="#FFCB05" opacity=".16" width="0"/><rect class="ax" x="0" y="${H-bt}" width="${w}" height="${bt}" fill="transparent" style="cursor:ew-resize;touch-action:none"/>`;
+  const ax=svg.querySelector('.ax'),sel=svg.querySelector('.sel');let s0=null,s1;
+  ax.onpointerdown=e=>{s0=s1=idx(e);ax.setPointerCapture(e.pointerId)};
+  ax.onpointermove=e=>{if(s0==null)return;s1=idx(e);const p=Math.min(s0,s1),q=Math.max(s0,s1);sel.setAttribute('x',X(p)-step/2);sel.setAttribute('width',p==q?0:step*(q-p+1))};
+  ax.onpointerup=()=>{if(s0==null)return;const p=s0,q=s1;s0=null;if(q>p){grp.a=p;grp.b=q}else if(q<p){const k=grp.b-grp.a+1;grp.a=Math.max(0,grp.a-k);grp.b=grp.a+k-1}else return;grp.list.forEach(c=>c.draw())};
+  ax.onpointercancel=()=>{s0=null;sel.setAttribute('width',0)}}
+ const idx=e=>{const R=svg.getBoundingClientRect();return Math.max(grp.a,Math.min(grp.b,grp.a+Math.floor(((e.clientX-R.left)/R.width*M.w-M.l)/M.step)))};
+ svg.ondblclick=()=>{grp.a=0;grp.b=n-1;grp.list.forEach(c=>c.draw())};
+ const clr=()=>{tip.style.display='none';svg.querySelector('.cur')?.setAttribute('opacity',0);svg.querySelectorAll('.p[data-f]').forEach(c=>{c.setAttribute('fill',c.dataset.f);delete c.dataset.f})};
+ const show=i=>{clr();const hv=on().filter(s=>s.v[i]!=null);if(!hv.length)return;const c=svg.querySelector('.cur');c.setAttribute('x',X(i)-M.step/2);c.setAttribute('opacity',.1);
+  svg.querySelectorAll(`.p[data-i="${i}"]`).forEach(c=>{c.dataset.f=c.getAttribute('fill');c.setAttribute('fill',Y)});
+  tip.innerHTML=o.x[i]+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.c}">${s.n} ${f(s.v[i])}${o.u||''}</span>`).join('');tip.style.display='block';
+  const R=svg.getBoundingClientRect(),px=X(i)/M.w*R.width;tip.style.top='6px';tip.style.left=(px>R.width/2?px-tip.offsetWidth-14:px+14)+'px'};
+ svg.addEventListener('pointermove',e=>{const i=idx(e);grp.list.forEach(c=>c.show(i))});svg.addEventListener('pointerleave',()=>grp.list.forEach(c=>c.clr()));
+ grp.list.push({draw,show,clr});draw()}
+const card=(p,t,u,src,o)=>{const c=$(`<div class="card"><h2>${t} <span>(${u})</span></h2>${o.s.length>1?'<div class="lg"></div>':''}<div class="chart"></div><div class="src">자료: ${src}</div></div>`);p.append(c);chart(c,o)};
+const foot=(p,a)=>p.append($(`<div class="card foot">${a.map(([b,t])=>`<p><b>${b}</b> ${t}</p>`).join('')}</div>`));
+const mon=m=>m.slice(2,4)+'년 '+ +m.slice(5)+'월',yoy=(v,k)=>v.map((x,i)=>x!=null&&v[i-k]>0?(x/v[i-k]-1)*100:null);
+const bil=v=>v.map(x=>x==null?null:x/1e3);
+const cut=(x,v,from)=>{const i=x.findIndex(q=>q>=from);return[x.slice(i),v.map(s=>s.slice(i))]};
+
+const TABS={
+lead:['리드타임',(p,D)=>{const L=D.lead,W=L.dates.map(d=>+d.slice(5,7)+'/'+ +d.slice(8)),n=W.length-1,I=Object.entries(L.items);
+ const mid=s=>s==null?null:s.split('~').reduce((a,b)=>a+ +b,0)/s.split('~').length,mult=(q,i)=>q.v[i]==null?null:mid(q.v[i])/mid(q.n[i]);
+ const ar=(q,i)=>{if(!i||q.v[i]==null||q.v[i-1]==null||q.n[i]!=q.n[i-1])return'';const d=mid(q.v[i])-mid(q.v[i-1]);return d>0?'<small>▲</small>':d<0?'<small>▼</small>':''};
+ const from=Math.max(0,n-15);
+ p.append($(`<div class="card"><h2>AI 서버 부품 리드타임 <span>(단위: 주)</span></h2><div class="key"><span><i class="vt"></i>매우 부족</span><span><i class="t"></i>부족</span><span><i class="tg"></i>빠듯해짐</span><span><i class="b"></i>균형</span><span><i class="e"></i>완화</span></div><table><colgroup><col class="d">${'<col>'.repeat(I.length)}</colgroup><thead><tr><th></th>${I.map(([k])=>`<th>${k}</th>`).join('')}</tr></thead><tbody>${W.map((w,i)=>i<from?'':`<tr${i==n?' class="last"':''}><th>${w}</th>${I.map(([,q])=>`<td class="${q.s[i]||'n'}${(q.v[i]||'').includes('~')?' r':''}">${q.v[i]||'–'}${ar(q,i)}</td>`).join('')}</tr>`).join('')}</tbody><tfoot><tr><th>정상</th>${I.map(([,q])=>`<td class="${q.n[n].includes('~')?'r':''}">${q.n[n]}</td>`).join('')}</tr><tr><th>배수</th>${I.map(([,q])=>`<td>${mult(q,n).toFixed(1)}배</td>`).join('')}</tr></tfoot></table><div class="src">자료: 트렌드포스 위클리 레이더</div></div>`));
+ const c={CPU:G,GPU:T,DRAM:Y,eSSD:B,HDD:V,ABF:O,MLCC:P};
+ card(p,'DRAM · eSSD 리드타임','단위: 주','트렌드포스',{x:W,u:'주',h:340,hm:300,def:26,base:[8,'정상 8주'],s:['DRAM','eSSD'].map(k=>({n:k,c:c[k],v:L.items[k].v.map(mid)}))});
+ card(p,'정상 대비 몇 배 걸리나','단위: 배, 정상 = 1','트렌드포스, 배수는 자체 계산',{x:W,u:'배',f:v=>v.toFixed(1),h:560,hm:540,def:26,s:['ABF','MLCC','HDD','DRAM','eSSD','CPU','GPU'].map(k=>({n:k,c:c[k],v:W.map((_,i)=>mult(L.items[k],i))}))});
+ card(p,'더 긴 흐름: 메모리 리드타임','단위: 주, 분기 평균','미국 전자부품산업협회(ECIA), 연준 차트 판독',{x:D.ecia.ql,u:'주',f:int,h:340,hm:300,names:false,s:[{n:'메모리',c:Y,v:D.ecia.q}]});
+ card(p,'9월 직전: 유통시장 메모리 리드타임','단위: 주','Z2Data',{x:['정상','26년 3월','26년 8월'],u:'주',f:int,zero:1,h:380,hm:340,s:[{n:'DDR5',c:Y,v:[6,17,50]},{n:'NAND',c:B,v:[9,18,33]},{n:'DDR4',c:O,v:[8,23,29]}]});
+ foot(p,[['자료가 다릅니다','아래 두 차트(ECIA·Z2Data)는 트렌드포스와 조사 대상이 달라 숫자를 바로 이어 붙이면 안 됩니다. 방향만 보세요.'],['시작점','트렌드포스 주간 표는 2026년 9월 14일이 창간호입니다. CPU는 9월 28일부터 추가됐습니다.'],['GPU 9/21','정상 기준도 20~30주에서 30~40주로 함께 바뀌어, 공급이 나빠진 것은 아닙니다.'],['10/19~11/9','원본 표가 유료라 숫자는 iM증권 재인용 표, 상태 색은 실리콘 인프라 알파 정리본으로 확인했습니다.'],['배수','범위(예: 48~56주)는 가운데 값으로 계산했습니다. 트렌드포스 공식 수치가 아닙니다.'],['ECIA','연준 보고서 차트를 눈금으로 읽은 값이라 오차가 약 ±0.3주 있습니다.'],['출처','<a href="https://insights.trendforce.com/archive">트렌드포스</a> · <a href="https://siliconinfraalpha.substack.com/p/fifteen-weeks-of-the-ai-supply-chain">실리콘 인프라 알파</a> · <a href="https://www.federalreserve.gov/econres/notes/feds-notes/when-the-chips-went-down-motor-vehicle-production-and-the-2021-2022-semiconductor-shortages-20260928.html">연준</a> · <a href="https://www.z2data.com/insights/9-semiconductor-lead-times-that-exemplify-the-chip-market-right-now/">Z2Data</a>']])}],
+capex:['AI 투자',(p,D)=>{const q=D.capex,ks=Object.keys(q.s),sum=q.x.map((_,i)=>ks.some(k=>q.s[k][i]==null)?null:ks.reduce((a,k)=>a+q.s[k][i],0)),c={'아마존':O,'마이크로소프트':B,'구글':G,'메타':V,'오라클':P};
+ card(p,'빅테크 5사 설비투자 합계','단위: bil USD','미국 증권거래위원회 공시',{grp:'cx',def:36,bar:1,x:q.x,u:'',h:360,hm:300,s:[{n:'5사 합계',c:B,v:bil(sum)}]});
+ card(p,'5사 합계 YoY','단위: %','미국 증권거래위원회 공시',{grp:'cx',def:36,x:q.x,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:O,v:yoy(sum,4)}]});
+ card(p,'회사별 설비투자','단위: bil USD','미국 증권거래위원회 공시',{x:q.x,h:540,hm:500,def:16,s:ks.map(k=>({n:k,c:c[k],v:bil(q.s[k])}))});
+ const z=D.census,x=z.x.map(mon),s=z.s;
+ card(p,'미국 데이터센터 건설 지출','단위: bil USD, 연율','미국 통계청',{grp:'dc',bar:1,def:36,x,h:360,hm:300,s:[{n:'데이터센터',c:B,v:bil(s['데이터센터'])}]});
+ card(p,'데이터센터 건설 지출 YoY','단위: %','미국 통계청',{grp:'dc',def:36,x,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:O,v:yoy(s['데이터센터'],12)}]});
+ card(p,'데이터센터 vs 반도체 공장 vs 발전·송배전','단위: bil USD, 연율','미국 통계청',{x,def:36,h:440,hm:400,s:[['발전·송배전',G],['데이터센터',Y],['반도체·전자 공장',B]].map(([k,c])=>({n:k,c,v:bil(s[k])}))});
+ foot(p,[['설비투자','현금흐름표의 유형자산 취득액입니다. 리스로 빌려 쓰는 설비는 빠져 있어 회사가 말하는 총투자보다 작을 수 있습니다.'],['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 5사가 모두 발표한 분기만 합계를 냅니다.'],['연율','그 달의 속도로 1년을 지었을 때의 금액입니다. 최근 석 달은 잠정치라 바뀔 수 있습니다.'],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a> · <a href="https://www.census.gov/construction/c30/c30index.html">미국 통계청</a>']])}],
+export:['반도체 수출',(p,D)=>{const z=D.customs,x=z.x.map(mon),s=z.s,m='메모리 반도체',c={[m]:Y,'프로세서·컨트롤러':G,'컴퓨터 부품·모듈':B,'SSD':O};
+ card(p,'한국 메모리 반도체 수출','단위: bil USD','관세청 HS 854232',{grp:'ex',bar:1,def:36,x,h:360,hm:300,s:[{n:m,c:B,v:bil(s[m])}]});
+ card(p,'메모리 반도체 수출 YoY','단위: %','관세청 HS 854232',{grp:'ex',def:36,x,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:O,v:yoy(s[m],12)}]});
+ card(p,'품목별 수출','단위: bil USD','관세청',{grp:'e2',def:16,x,h:480,hm:440,s:Object.keys(s).map(k=>({n:k,c:c[k],v:bil(s[k])}))});
+ card(p,'품목별 수출 YoY','단위: %','관세청',{grp:'e2',def:16,x,f:pct,h:480,hm:440,s:Object.keys(s).map(k=>({n:k,c:c[k],v:yoy(s[k],12)}))});
+ foot(p,[['품목 번호','메모리 반도체 854232 · 프로세서·컨트롤러 854231 · 컴퓨터 부품·모듈 847330(메모리 모듈 포함) · SSD 852351'],['갱신','매달 중순 관세청 확정치 기준이라, 매달 1일 나오는 산업부 속보와는 숫자와 묶음이 다릅니다.'],['출처','<a href="https://tradedata.go.kr/">관세청 수출입무역통계</a>']])}],
+chip:['칩 회사 실적',(p,D)=>{const q=D.rev,o=D.op,c={'엔비디아':G,'브로드컴':O,'마이크론':Y,'인텔':B,'AMD':P,'퀄컴':V,'어플라이드':B,'램리서치':O,'KLA':G},A=['엔비디아','브로드컴','마이크론','인텔','AMD','퀄컴'],E=['어플라이드','램리서치','KLA'];
+ const mg=k=>q.x.map((_,i)=>o.s[k]&&o.s[k][i]!=null&&q.s[k][i]?o.s[k][i]/q.s[k][i]*100:null),S=(ks,f)=>ks.map(k=>({n:k,c:c[k],v:f(k)})),src='미국 증권거래위원회 공시';
+ card(p,'칩 회사 매출','단위: bil USD',src,{grp:'c',def:13,x:q.x,h:540,hm:500,s:S(A,k=>bil(q.s[k]))});
+ card(p,'칩 회사 매출 YoY','단위: %',src,{grp:'c',def:13,x:q.x,f:pct,h:540,hm:500,off:['인텔','퀄컴'],s:S(A,k=>yoy(q.s[k],4))});
+ card(p,'칩 회사 영업이익률','단위: %',src,{grp:'c',def:13,x:q.x,f:pct,h:540,hm:500,s:S(A,mg)});
+ card(p,'반도체 장비 회사 매출','단위: bil USD',src,{grp:'e',def:20,x:q.x,h:400,hm:360,s:S(E,k=>bil(q.s[k]))});
+ card(p,'반도체 장비 회사 매출 YoY','단위: %',src,{grp:'e',def:20,x:q.x,f:pct,h:400,hm:360,s:S(E,k=>yoy(q.s[k],4))});
+ foot(p,[['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 엔비디아 8~10월 분기는 3Q입니다.'],['영업이익률','일회성 비용까지 들어간 회계 기준입니다. KLA는 영업이익을 따로 공시하지 않아 뺐습니다.'],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>']])}]};
+let D;
+function go(){const k=TABS[location.hash.slice(1)]?location.hash.slice(1):'lead';nav.innerHTML=Object.entries(TABS).map(([i,[t]])=>`<a href="#${i}"${i==k?' class="on" aria-current="page"':''}>${t}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';TABS[k][1](main,D)}
+const nav=document.getElementById('nav'),main=document.getElementById('main');
+Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),document.fonts.load("800 16px '42dot Sans'").catch(()=>{})]).then(([d])=>{D=d;go();addEventListener('hashchange',()=>{go();scrollTo(0,0)});let s=phone();addEventListener('resize',()=>{if(phone()!=s){s=phone();go()}})}).catch(()=>{main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
+</script></body></html>
