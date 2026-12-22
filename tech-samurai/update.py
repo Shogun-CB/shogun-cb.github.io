@@ -14,12 +14,12 @@ UA = "Mozilla/5.0 (compatible; tech-samurai-bot/1.0)"
 KST = datetime.timezone(datetime.timedelta(hours=9))
 
 
-def get(url, data=None, headers=None):
+def get(url, data=None, headers=None, timeout=60, tries=4):
     err = None
-    for i in range(4):
+    for i in range(tries):
         try:
             req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, **(headers or {})})
-            return urllib.request.urlopen(req, timeout=60).read()
+            return urllib.request.urlopen(req, timeout=timeout).read()
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 raise
@@ -234,7 +234,7 @@ def customs(d):
             "tradeKind": "ETS_MNK_1020000A", "ttwgTpcd": "1000", "hsSgnGrpCol": "HS6_SGN", "hsSgnWhrCol": "HS6_SGN", "hsSgn": hs}).encode()
         j = json.loads(get("https://tradedata.go.kr/cts/hmpg/retrieveTrade.do", body, {
             "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8", "X-Requested-With": "XMLHttpRequest",
-            "Referer": "https://tradedata.go.kr/cts/index.do"}))
+            "Referer": "https://tradedata.go.kr/cts/index.do"}, timeout=30, tries=3))   # 안 되면 워크플로가 다른 서버에서 다시 받는다
         got[name] = {r["priodTitle"].strip().replace(".", "-"): round(float(str(r["expUsdAmt"]).replace(",", "")) / 1e3)
                      for r in j["items"] if re.fullmatch(r"\s*\d{4}\.\d{2}\s*", str(r.get("priodTitle") or ""))}
     months = [m for m in (add_m(fr, i) for i in range(40)) if m <= last and all(got[n].get(m) for n in HS)]

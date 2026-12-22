@@ -15,6 +15,8 @@ jobs:
   update:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      bad: ${{ steps.up.outputs.bad }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -39,8 +41,66 @@ jobs:
             python3 tech-samurai/update.py
           done
           exit 1
-      - name: 못 받은 자료 알림
-        if: steps.up.outputs.bad != ''
+
+  # 관세청은 서버에 따라 응답을 안 줄 때가 있다. 못 받은 것만 새 서버(다른 주소)에서 다시 받는다
+  retry1:
+    needs: update
+    if: needs.update.outputs.bad != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      bad: ${{ steps.up.outputs.bad }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: contains(needs.update.outputs.bad, 'lead') || contains(needs.update.outputs.bad, 'census')
         run: |
-          echo "::error::갱신 실패: ${{ steps.up.outputs.bad }} (기존 값은 그대로 둠)"
+          pip install -q pillow openpyxl
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+      - id: up
+        run: python3 tech-samurai/update.py ${{ needs.update.outputs.bad }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "테크사무라이 자료 갱신" || exit 0
+          git push -q
+
+  # 관세청은 서버에 따라 응답을 안 줄 때가 있다. 못 받은 것만 새 서버(다른 주소)에서 다시 받는다
+  retry2:
+    needs: retry1
+    if: needs.retry1.outputs.bad != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      bad: ${{ steps.up.outputs.bad }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - if: contains(needs.retry1.outputs.bad, 'lead') || contains(needs.retry1.outputs.bad, 'census')
+        run: |
+          pip install -q pillow openpyxl
+          sudo apt-get update -qq && sudo apt-get install -y -qq tesseract-ocr
+      - id: up
+        run: python3 tech-samurai/update.py ${{ needs.retry1.outputs.bad }}
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qam "테크사무라이 자료 갱신" || exit 0
+          git push -q
+
+  alert:
+    needs: retry2
+    if: needs.retry2.outputs.bad != ''
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          echo "::error::서버 세 곳에서 모두 갱신 실패: ${{ needs.retry2.outputs.bad }} (기존 값은 그대로 둠)"
           exit 1
