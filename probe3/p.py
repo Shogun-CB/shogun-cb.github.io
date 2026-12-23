@@ -146,28 +146,21 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import sys,re,time,json
-    sys.path.insert(0,"tech-samurai")
-    import industry as I
-    B="https://www.sec.gov/Archives/edgar/data/1045810/%s/"
-    for form,day,rep,acc,doc,items in I.sec_docs(1045810,("10-Q","10-K")):
-        if rep not in("2023-01-29","2025-10-26","2026-01-25","2026-04-26"): continue
-        t=I.flat(I.get(B%acc.replace("-","")+doc,timeout=120)); time.sleep(.2)
-        print("@@",form,day,rep,len(t)); last=-9999
-        for m in re.finditer(r"\$ ?(?:4\.9\d*|50\.\d|95\.?\d?|119) billion|Data center leases not commenced|[Ss]upply and capacity",t):
-            if m.start()-last<700: continue
-            last=m.start(); print("   >",t[max(0,m.start()-350):m.end()+350])
-    for form,day,rep,acc,doc,items in I.sec_docs(1045810,("8-K",)):
-        if "2.02" not in items or day<"2018-10-01": continue
-        b=B%acc.replace("-","")
-        j=json.loads(I.get(b+"index.json")); time.sleep(.2)
-        fs=[f["name"] for f in j["directory"]["item"] if f["name"].endswith(".htm") and f["name"]!=doc and "index" not in f["name"]]
-        print("@@ 8-K",day,rep,fs)
-        for f in fs:
-            t=I.flat(I.get(b+f,timeout=60)); time.sleep(.2); k=0;last=-9999
-            for m in re.finditer(r"(?i)(?:purchase (?:commitments|obligations)|supply[- ]related|supply commitments|supply and capacity)[^.]{0,260}\$ ?[\d.,]+ (?:billion|million)",t):
-                if m.start()-last<350: continue
-                last=m.start();k+=1
-                if k>3: break
-                print("   >",f[:12],t[max(0,m.start()-120):m.end()+260])
+    import urllib.request,json,subprocess,re
+    def g(u):
+        try: return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=60).read().decode()
+        except Exception as e: return "ERR %r"%e
+    for r in("BerriAI/litellm","simonw/llm-prices"):
+        for f in("LICENSE","LICENSE.md","README.md"):
+            for b in("main",):
+                t=g("https://raw.githubusercontent.com/%s/%s/%s"%(r,b,f)); print("##",r,f,len(t)); print(t[:900 if f!="README.md" else 200])
+    subprocess.run("git clone -q https://github.com/simonw/llm-prices /tmp/lp",shell=True)
+    print(subprocess.run("cd /tmp/lp; ls -R | grep -v '^$' | head -60; git log -3 --format=%cs; git log --reverse --format=%cs | head -1; cat README.md | head -80",shell=True,capture_output=True,text=True).stdout)
+    import glob
+    for f in sorted(glob.glob("/tmp/lp/data/*.json")):
+        d=json.load(open(f)); 
+        if not re.search("openai|anthropic|google|xai|deepseek|meta|mistral",f): continue
+        print("@@",f,len(d.get("models",[])))
+        for m in d["models"]:
+            print(m["id"],"|",m["name"],"|",[(h.get("input"),h.get("output"),h.get("from_date"),h.get("to_date")) for h in m["price_history"]])
 globals()[sys.argv[1]]()
