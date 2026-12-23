@@ -142,7 +142,7 @@ def npm(d):
     for g, items, y0 in (("lib", LIB, 2023),):
         x, s = months(y0, 1, end[:7]), {}
         for n, p in items.items():
-            old = dict(zip(o.get(g, {}).get("x", []), o.get(g, {}).get("v", {}).get(n, [])))
+            old = dict(zip(o[g]["x"], o[g]["v"].get(n, []))) if o.get(g, {}).get("unit") == "100회" else {}
             c = {k: v * 1e6 if v is not None else 0 for k, v in old.items()}
             frm = x[max(0, len(x) - 3)] if old else x[0]      # 지난 달은 최근 석 달만 다시 센다
             y, m = map(int, frm.split("-"))
@@ -152,10 +152,10 @@ def npm(d):
                 c.update(dict.fromkeys([k for k in x if "%d-%02d" % (y, m) <= k <= b[:7]], 0))
                 for k, v in down(p, "%d-%02d-01" % (y, m), b).items(): c[k] = v
                 y, m = y2, m2
-            s[n] = [round(c[k] / 1e6, 2) if c.get(k, 0) > 5000 else None for k in x]
+            s[n] = [round(c[k] / 1e6, 4) if c.get(k, 0) > 5000 else None for k in x]
             if n0(s[n]) < 8:
                 raise RuntimeError("%s 값이 너무 적음" % n)
-        t[g] = {"x": x, "v": s, "asof": end}
+        t[g] = {"x": x, "v": s, "asof": end, "unit": "100회"}
     d["npm"] = t
 
 
