@@ -177,7 +177,7 @@ def table(tbl, want):
 
 def kosis(d):
     raw, sa = lambda s: "원지수" in s or "원계열" in s, lambda s: "계절" in s
-    a = table("DT_1F02001", {n + t: (lambda s, n=n, f=f: n in s and f(s)) for n in ("생산", "출하", "재고") for t, f in (("", raw), ("sa", sa))})
+    a = table("DT_1F02001", {n + t: (lambda s, n=n, f=f: n + "지수" in s and f(s)) for n in ("생산", "출하", "재고") for t, f in (("", raw), ("sa", sa))})
     if any(n not in a["v"] for n in ("생산", "출하", "재고")):
         raise RuntimeError("생산·출하·재고 가운데 빠진 것이 있음: %s" % list(a["v"]))
     b = table("DT_1F32001", {"가동률": lambda s: "가동률" in s and not sa(s), "생산능력": lambda s: "능력" in s and not sa(s)})
