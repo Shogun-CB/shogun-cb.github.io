@@ -1,5 +1,5 @@
 name: 테크사무라이 AI 실시간
-# 깃허브 AI 코드 제출·AI 도구 내려받기·GPU 대여료·모델 순위·전력 자료를 하루 네 번 받는다
+# 깃허브 AI 코드 제출·AI 도구 내려받기·GPU 대여료·모델 점수·전력 자료를 하루 네 번 받는다
 on:
   schedule:
     - cron: "41 0,6,12,18 * * *"   # 매일 03:41, 09:41, 15:41, 21:41 KST
@@ -26,7 +26,7 @@ jobs:
         run: python3 -u tech-samurai/ai_live.py
         env:
           GH_TOKEN: ${{ github.token }}
-          GIT_MIN: ${{ github.event_name == 'schedule' && 25 || 60 }}
+          GIT_MIN: ${{ github.event_name == 'schedule' && 25 || 45 }}
       # 한 곳이 실패해도 나머지에서 받은 것은 올린다
       - name: 올리기
         if: always() && steps.up.outcome != 'skipped'

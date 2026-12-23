@@ -60,7 +60,7 @@ const tw=(t,z)=>{mctx.font=`800 ${z}px '42dot Sans',sans-serif`;return mctx.meas
 const groups={};
 function chart(card,o){
  const n=o.x.length,grp=groups[o.grp||Symbol()]??={a:0,b:0,init:0,list:[]};if(o.grp)groups[o.grp]=grp;
- if(!grp.init){grp.init=1;grp.b=n-1;grp.a=o.def?Math.max(0,n-(phone()?Math.round(o.def*.55):o.def)):0}
+ if(!grp.init){grp.init=1;grp.b=n-1;grp.a=o.def?Math.max(0,n-(phone()?(o.defm||Math.round(o.def*.55)):o.def)):0}
  const lg=card.lg,el=card.querySelector('.chart'),off=new Set(o.off||[]),f=o.f||one;
  if(lg)o.s.forEach(s=>{const k=$(`<button><i style="background:${s.c}"></i>${s.n}</button>`);const set=()=>{k.className=off.has(s.n)?'off':'';k.setAttribute('aria-pressed',String(!off.has(s.n)))};set();
   k.onclick=()=>{off.has(s.n)?off.delete(s.n):off.size<o.s.length-1&&off.add(s.n);set();draw()};lg.append(k)});
@@ -73,7 +73,7 @@ function chart(card,o){
   let vals=on().flatMap(s=>s.v.slice(a,b+1)).filter(v=>v!=null);if(o.base)vals.push(o.base[0]);if(!vals.length)vals=[0,1];
   /* floor: 이 값 아래는 맨 밑 얇은 띠에 눌러 흐리게 두고 숫자를 달지 않는다 */
   const vm=Math.min(...vals),fl=o.floor!=null&&vm<o.floor?o.floor:null,bd=fl==null?0:m?16:24;if(fl!=null)vals=vals.map(v=>Math.max(v,fl));
-  let lo=Math.min(...vals),hi=Math.max(...vals);if(bar||o.zero)lo=Math.min(0,lo);const pad=(hi-lo||1)*(bar?(o.all?(o.wide>1?.24:.1):.02):.09);hi+=pad;if(fl==null&&(lo!==0||!(bar||o.zero)))lo-=pad;
+  let lo=Math.min(...vals),hi=Math.max(...vals);if(bar||o.zero)lo=Math.min(0,lo);const pad=(hi-lo||1)*(bar?(o.all?(o.wide>1?.24:.1):.02):.09);hi+=pad;if(fl==null&&(lo!==0||!(bar||o.zero)))lo-=pad;if(o.pb)lo-=(hi-lo)*o.pb;
   const raw=(hi-lo)/4,p10=10**Math.floor(Math.log10(raw)),tk=[1,2,2.5,5,10].map(k=>k*p10).find(k=>k>=raw);
   const y=v=>fl!=null&&v<fl?t+pw-bd+bd*(.28+.5*(fl-v)/(fl-vm)):t+(pw-bd)*(1-(v-lo)/(hi-lo));X=i=>l+step*(i-a+.5);M={w,l,step};let h='',top='';const box=[];
   for(let v=Math.ceil(lo/tk)*tk;v<=hi;v+=tk){v=+v.toFixed(6);h+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#53616e':'#2a3540'}"/><text x="${l-7}" y="${y(v)+5}" text-anchor="end" font-size="${m?12:16}" font-weight="700">${+v.toFixed(2)}</text>`}
@@ -242,32 +242,28 @@ seco:['보안',(p,_,__,D)=>{if(!secTop(p,'seco',D))return;
  const rq=q.x.map(t=>{const m0=(+t[0]-1)*3+1,ms=[0,1,2].map(j=>r.x.indexOf('20'+t.slice(2)+'-'+String(m0+j).padStart(2,'0')));return ms.some(i=>i<0||i>=n)?null:ms.reduce((a,i)=>a+r.v[i],0)}),from=q.x.indexOf('1Q24');
  card(p,'랜섬웨어 공격 주장과 보안주 매출 YoY','단위: %, 분기','랜섬룩, '+cs,{all:1,x:q.x.slice(from),f:pct,h:440,hm:400,s:[{n:'공격 주장 글',c:B,v:yoy(rq,4).slice(from)},{n:'보안 6사 매출',c:Y,v:yoy(sum,4).slice(from)}]});
  foot(p,[['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 팔로알토 8~10월 분기는 3Q입니다. 인수한 회사의 매출과 수주잔고도 들어 있습니다.'],['연간 반복 매출','구독으로 1년에 들어올 돈(ARR)입니다. 팔로알토는 차세대 보안 부문만 공개하고, 1Q26부터 인수한 사이버아크·크로노스피어가 들어 있습니다(1Q26 1.6 bil USD). 지스케일러는 2Q25부터 있고 3Q25부터 인수한 레드카나리가 들어 있습니다. YoY는 회사 발표 숫자입니다. 포티넷은 일부 부문만, 옥타는 공개하지 않아 뺐습니다.'],['영업이익률','-20% 아래는 맨 밑에 눌러 흐리게 표시했습니다.'],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>(어닝 사무라이 수집분) · <a href="https://pinpointsearchgroup.com/cybersecurity-industry-reports/">핀포인트</a> · <a href="https://www.tpex.org.tw/">대만 거래소</a> · <a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0)']])}],
-ail:['AI 산업',(p,_,__,___,A)=>{const D=A&&A.live;if(!secTop(p,'ail',D,AIS))return;
- const c={'클로드 코드':O,'코덱스':B,'제미나이 CLI':G,'코파일럿 CLI':V,'코파일럿':V,'오픈코드':P,'커서':G,'앤트로픽':O,'오픈AI':B,'구글':G,'xAI':V,'딥시크':P,'알리바바':T,'챗GPT':B,'클로드':O,'제미나이':G,'그록':V,'퍼플렉시티':T,'B300':O,'B200':Y,'H200':G,'H100':B};
- const dy=t=>+t.slice(5,7)+'/'+ +t.slice(8),wk=t=>t.slice(2,4)+'.'+t.slice(5,7)+'.'+t.slice(8),S=(v,k=1,ns=Object.keys(v))=>ns.map(n=>({n,c:c[n],v:v[n].map(a=>a==null?null:a/k)}));
- const bots=['클로드 코드','코덱스','커서','코파일럿'],gh='깃허브 검색 집계';
- if(D.gitd){card(p,'AI가 깃허브에 올린 코드 수정','단위: 만 건, 하루',gh,{x:D.gitd.x.map(dy),all:1,def:35,off:['코파일럿'],u:'만 건',h:480,hm:440,s:S(D.gitd.v,1e4,bots)})}
- if(D.gitw&&D.gitw.x.length>8){const w=D.gitw,wo={grp:'gw',x:w.x.map(wk),all:1,def:30},sh=n=>w.v[n].map((a,i)=>a/w.v['전체'][i]*100);
-  card(p,'AI가 깃허브에 올린 코드 수정: 긴 흐름','단위: 만 건, 주별 하루 평균',gh,{...wo,off:['코파일럿'],u:'만 건',h:480,hm:440,s:S(w.v,1e4,bots)});
-  card(p,'깃허브 전체 코드 수정 중 AI 비중','단위: %, 주별',gh+', 비중은 자체 계산',{...wo,f:pct,h:480,hm:440,s:[{n:'AI 합계',c:Y,v:w.x.map((_,i)=>bots.reduce((a,n)=>a+sh(n)[i],0))},...bots.slice(0,2).map(n=>({n,c:c[n],v:sh(n)}))]})}
- if(D.gitd)note(p,'깃허브 공개 저장소에 새로 올라온 코드 수정 요청 중, AI 코딩 도구가 만든 것','AI 도구가 자동으로 붙이는 작업 이름(claude/, codex/ 등)으로 셈','AI가 실제로 일을 얼마나 하는지 가장 빨리 보이는 숫자. 이름을 바꾸거나 비공개로 쓴 것은 빠져 실제보다 적음');
- card(p,'AI 코딩 도구 내려받기','단위: 만 회, 7일씩 하루 평균','npm',{x:D.tool.x.map(wk),all:1,def:26,join:1,u:'만 회',h:540,hm:500,s:S(D.tool.v,1e4)});
- card(p,'AI 회사 파이썬 라이브러리 내려받기','단위: 만 회, 7일씩 하루 평균','pypistats',{x:D.sdk.x.map(wk),all:1,def:26,f:int,wide:1,u:'만 회',h:440,hm:400,s:S(D.sdk.v,1e4)});
- note(p,'개발자가 코딩 도구와, 앱에 AI를 붙이는 라이브러리를 내려받은 횟수','npm과 파이썬 공식 저장소 집계. 맨 오른쪽은 최근 7일','누가 개발 현장을 잡고 있는지. 자동 설치와 업데이트도 세어 사용자 수는 아님');
+ail:['AI 산업',(p,_,__,___,A)=>{const D=A&&A.live;if(!secTop(p,'ail',D&&D.git?D:null,AIS))return;
+ const c={'클로드 코드':O,'코덱스':B,'제미나이 CLI':G,'코파일럿 CLI':V,'코파일럿':V,'오픈코드':P,'커서':G,'앤트로픽':O,'오픈AI':B,'구글':G,'xAI':V,'딥시크':P,'알리바바':T,'아마존':O,'람다':B,'네비우스':G,'B300':O,'B200':Y,'H200':G,'H100':B};
+ const wk=t=>t.slice(2,4)+'.'+t.slice(5,7)+'.'+t.slice(8),S=(v,k=1,ns=Object.keys(v))=>ns.map(n=>({n,c:c[n],v:v[n].map(a=>a==null?null:a/k)})),M=(g,def=37)=>({x:g.x.map(mon),all:1,def,defm:def,part:g.x.at(-1)==A.live.at.slice(0,7)?g.x.length-1:-1});
+ const bots=['클로드 코드','코덱스','커서','코파일럿'],gh='깃허브 검색 집계',w=D.git,wo={...M(w),grp:'gw'},sh=n=>w.v[n].map((a,i)=>a==null?null:a/w.v['전체'][i]*100);
+ card(p,'AI가 깃허브에 올린 코드 수정','단위: 만 건, 월별 하루 평균',gh,{...wo,off:['코파일럿'],u:'만 건',pb:.05,h:480,hm:480,s:S(w.v,1e4,bots)});
+ card(p,'깃허브 전체 코드 수정 중 AI 비중','단위: %, 월별',gh+', 비중은 자체 계산',{...wo,f:pct,h:480,hm:440,s:[{n:'AI 합계',c:Y,v:w.x.map((_,i)=>bots.reduce((a,n)=>a+(sh(n)[i]||0),0))},...bots.slice(0,2).map(n=>({n,c:c[n],v:sh(n)}))]});
+ note(p,'깃허브 공개 저장소에 새로 올라온 코드 수정 요청 중, AI 코딩 도구가 만든 것','AI 도구가 자동으로 붙이는 작업 이름(claude/, codex/ 등)으로 셈. 가장 먼저 나온 클로드 코드의 출시 달(25년 2월)부터','AI가 실제로 일을 얼마나 하는지. 이름을 바꾸거나 비공개로 쓴 것은 빠져 실제보다 적음');
+ card(p,'AI 코딩 도구 내려받기','단위: 만 회, 월별 하루 평균','npm',{...M(D.tool),u:'만 회',pb:.06,h:640,hm:700,s:S(D.tool.v,1e4)});
+ card(p,'AI 회사 파이썬 라이브러리 내려받기','단위: 만 회, 월별 하루 평균','파이썬 공식 저장소, 클릭하우스',{...M(D.sdk),wide:1,u:'만 회',pb:.12,h:600,hm:680,s:S(D.sdk.v,1e4)});
+ note(p,'개발자가 코딩 도구와, 앱에 AI를 붙이는 라이브러리를 내려받은 횟수','npm과 파이썬 공식 저장소 기록. 코딩 도구는 각자 나온 달부터','누가 개발 현장을 잡고 있는지. 자동 설치와 업데이트도 세어 사용자 수는 아님');
  const us=v=>v.toFixed(1);
- card(p,'GPU 한 장 빌리는 값','단위: USD/시간, 하루','유나이티드 컴퓨트',{x:D.gpu.x.map(dy),all:1,def:35,f:us,h:480,hm:440,s:S(D.gpu.v)});
- card(p,'GPU 한 장 빌리는 값: 긴 흐름','단위: USD/시간, 주별 가운데값','겟디플로잉',{x:D.gpuw.x.map(wk),all:1,def:53,f:us,h:500,hm:460,s:S(D.gpuw.v)});
- note(p,'엔비디아 AI 칩 한 장을 한 시간 빌리는 값','클라우드 회사 수십 곳이 내건 가격을 모은 것. 실제 계약가는 다를 수 있음','오르면 AI 연산이 모자란다는 뜻, 내리면 남는다는 뜻. 네오클라우드 실적과 GPU 수요를 먼저 볼 수 있음');
- card(p,'회사별 최고 AI 모델 점수','단위: 점, 주별','LM아레나 글쓰기 순위',{x:D.arena.x.map(wk),all:1,def:30,f:int,wide:1,off:['xAI','딥시크'],h:480,hm:440,s:S(D.arena.v)});
+ card(p,'엔비디아 H100 한 장 빌리는 값: 회사별','단위: USD/시간, 월말','스카이파일럿이 모은 각 회사 요금표',{...M(D.rent),f:us,pb:.08,h:520,hm:520,s:S(D.rent.v)});
+ card(p,'GPU 종류별 한 장 빌리는 값','단위: USD/시간, 주별','겟디플로잉',{x:D.gpuw.x.map(wk),all:1,def:53,f:us,h:540,hm:480,s:S(D.gpuw.v)});
+ note(p,'엔비디아 AI 칩 한 장을 한 시간 빌리는 값','회사별은 각 회사가 내건 정가, 종류별은 클라우드 수십 곳이 내건 값의 한가운데. 실제 계약가는 다를 수 있음','오르면 AI 연산이 모자란다는 뜻, 내리면 남는다는 뜻. 네오클라우드 실적과 GPU 수요를 먼저 볼 수 있음');
+ card(p,'회사별 최고 AI 모델 점수','단위: 점, 월말','LM아레나 글쓰기 순위',{...M(D.arena),cut:D.arena.x.indexOf('2025-06'),ev:[[D.arena.x.indexOf('2025-06'),'25년 6월 점수 기준 변경']],f:int,wide:1,off:['xAI','딥시크','알리바바'],pb:.05,h:640,hm:760,s:S(D.arena.v)});
  note(p,'사람들이 두 AI의 답을 이름 없이 비교해 더 나은 쪽을 고른 결과로 매긴 점수','LM아레나 공개 순위표. 회사마다 가장 높은 모델 하나','누가 앞서는지, 새 모델이 순위를 바꿨는지. 10점 안팎 차이는 사실상 비슷한 수준');
- const e=D.grid,eo={grp:'gr',x:e.x.map(wk),all:1,def:30};
- card(p,'버지니아 데이터센터 지역 전력','단위: GW, 7일씩 하루 평균','미국 에너지정보청',{...eo,h:420,hm:380,s:[{n:'올해',c:B,v:e.v.now.map(a=>a==null?null:a/1e3)},{n:'1년 전',c:'#9FB4C7',v:e.v.ago.map(a=>a==null?null:a/1e3)}]});
+ const e=D.grid,eo={...M(e),grp:'gr'};
+ card(p,'버지니아 데이터센터 지역 전력','단위: GW, 월별 하루 평균','미국 에너지정보청',{...eo,h:380,hm:340,names:false,s:[{n:'전력',c:B,v:bil(e.v.now)}]});
  card(p,'버지니아 데이터센터 지역 전력 YoY','단위: %','미국 에너지정보청',{...eo,f:pct,h:320,hm:280,names:false,s:[{n:'YoY',c:B,v:e.v.now.map((a,i)=>a&&e.v.ago[i]?(a/e.v.ago[i]-1)*100:null)}]});
- note(p,'세계에서 데이터센터가 가장 많이 몰린 도미니언 전력 구역의 전기 사용량','미국 에너지정보청 시간별 자료. 이틀쯤 늦게 나옴','데이터센터가 실제로 돌아가는지. 냉난방도 섞여 있어 한두 주보다 여러 달 흐름으로 봐야 함');
- card(p,'AI 서비스 위키백과 조회수','단위: 천 회, 7일씩 하루 평균','영어 위키백과',{x:D.wiki.x.map(wk),all:1,def:30,off:['챗GPT'],h:480,hm:440,s:S(D.wiki.v,1e3)});
- note(p,'영어 위키백과에서 각 AI 서비스 문서를 사람이 열어 본 횟수','위키백과 공식 집계','대중의 관심이 어디로 쏠리는지. 새 모델이나 큰 뉴스가 나오면 바로 튐');
+ note(p,'세계에서 데이터센터가 가장 많이 몰린 도미니언 전력 구역의 전기 사용량','미국 에너지정보청 시간별 자료. 이틀쯤 늦게 나옴','데이터센터가 실제로 돌아가는지. 냉난방도 섞여 있어 한두 달보다 1년 전과 비교한 흐름으로 봐야 함');
  const k=new Date(new Date(A.live.at).getTime()+9*36e5);
- foot(p,[['마지막 확인',`${k.getUTCMonth()+1}월 ${k.getUTCDate()}일 ${k.getUTCHours()}시(한국 시간). 하루 네 번 새로 받습니다.`],['7일씩 하루 평균','요일마다 들쭉날쭉해서, 가장 최근 날부터 거꾸로 7일씩 묶었습니다. 맨 오른쪽 점은 늘 최근 7일입니다.'],['코드 수정','깃허브의 풀 리퀘스트(PR) 수입니다. 주말에는 줄어듭니다. 나중에 지워진 것은 빠집니다.'],['뺀 값','앞뒤보다 8배 넘게 튄 날은 자동 접속으로 보고 뺐습니다. 26년 5월 코덱스 내려받기가 그렇습니다.'],['파이썬 라이브러리','26년 8월 말에 세 회사가 한꺼번에 줄어든 것은 실제 사용보다 집계 쪽 변화일 가능성이 큽니다.'],['GPU 두 차트','조사하는 회사와 계산 방법이 달라 같은 날 값이 서로 다릅니다. 이어 붙여 보면 안 됩니다.'],['모델 점수','25년 6월에 점수 매기는 기준이 바뀌어 그 뒤부터 보여 줍니다.'],['출처','<a href="https://github.com/search?q=is%3Apr+head%3Aclaude%2F&type=pullrequests">깃허브</a> · <a href="https://www.npmjs.com/">npm</a> · <a href="https://pypistats.org/">pypistats</a> · <a href="https://unitedcompute.ai/gpu-price-tracker">United Compute GPU Price Tracker</a>(CC BY 4.0) · <a href="https://getdeploying.com/dataset/gpu-prices">GetDeploying</a>(CC BY 4.0) · <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">LM아레나</a>(CC BY 4.0) · <a href="https://www.eia.gov/electricity/gridmonitor/">미국 에너지정보청</a> · <a href="https://pageviews.wmcloud.org/">위키백과</a>']])}],
+ foot(p,[['마지막 확인',`${k.getUTCMonth()+1}월 ${k.getUTCDate()}일 ${k.getUTCHours()}시(한국 시간). 하루 네 번 새로 받습니다.`],['이번 달','맨 오른쪽 점은 아직 끝나지 않은 달이라, 지금까지 모인 날의 평균입니다. YoY는 같은 날짜끼리 비교했습니다.'],['코드 수정','깃허브의 풀 리퀘스트(PR) 수입니다. 나중에 지워진 것은 빠집니다.'],['뺀 값','앞뒤보다 8배 넘게 튄 날은 자동 접속으로 보고 뺐습니다. 26년 5월 코덱스 내려받기가 그렇습니다.'],['파이썬 라이브러리','구글은 옛 라이브러리와 24년 12월에 나온 새 라이브러리를 더했습니다. 26년 9월에 세 회사가 한꺼번에 줄어든 것은 실제 사용보다 집계 쪽 변화일 가능성이 큽니다.'],['H100 회사별 값','8장짜리 서버 값을 한 장으로 나눈 것이고, 지역마다 다르면 가장 싼 곳입니다. 람다는 24년 2월, 네비우스는 25년 2월부터 요금 기록이 있습니다. 아마존은 25년 6월에 정가를 크게 내렸습니다.'],['GPU 종류별 값','자료를 주는 곳이 최근 1년만 공개합니다. 여기서는 지우지 않고 계속 쌓습니다.'],['모델 점수','25년 6월에 LM아레나가 점수 매기는 기준을 바꿔 같은 모델도 20점쯤 올랐습니다. 점선 앞뒤 점수를 그대로 이어 보면 안 됩니다. 24년 1월에도 계산 방법이 바뀌어 그 뒤부터 보여 줍니다.'],['출처','<a href="https://github.com/search?q=is%3Apr+head%3Aclaude%2F&type=pullrequests">깃허브</a> · <a href="https://www.npmjs.com/">npm</a> · <a href="https://clickpy.clickhouse.com/">클릭하우스 클릭파이</a> · <a href="https://github.com/skypilot-org/skypilot-catalog">스카이파일럿</a> · <a href="https://getdeploying.com/dataset/gpu-prices">GetDeploying</a>(CC BY 4.0) · <a href="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset">LM아레나</a>(CC BY 4.0) · <a href="https://www.eia.gov/electricity/gridmonitor/">미국 에너지정보청</a>']])}],
 ai:['AI 산업',(p,_,__,___,D)=>{if(!secTop(p,'ai',D,AIS))return;
  const pal=[B,O,G,V,P,T,K,Y,'#9FB4C7'],S=(v,f=a=>a)=>Object.keys(v).map((n,i)=>({n,c:pal[i],v:f(v[n])})),b=D.btos,cs='미국 인구조사국',bo={x:b.x.map(mon),cut:b.cut,ev:[[b.cut,'25년 11월 질문 변경']],all:1,f:pct};
  card(p,'AI를 업무에 쓰는 미국 기업 비중','단위: %, 월별',cs,{...bo,h:460,hm:400,s:[{n:'지금 사용',c:B,v:b.use},{n:'6개월 안 사용',c:Y,v:b.exp}]});
@@ -310,7 +306,7 @@ aic:['AI 산업',(p,_,__,___,D)=>{if(!secTop(p,'aic',D,AIS))return;
  note(p,'가게·사무실·데이터센터에 팔린 전기의 양','미국 에너지정보청 월간 자료. 두 달쯤 늦게 나옴','버지니아는 데이터센터가 세계에서 가장 많이 몰린 곳이라, 전국보다 빨리 늘면 데이터센터 전기 수요로 볼 수 있음');
  foot(p,[['추정치','에포크 AI의 매출·전력·칩 숫자는 보도와 추정을 모은 것이라 회사 공식 수치가 아니고, 새 자료가 나오면 지난 값도 바뀝니다.'],['매출 기준','회사마다 클라우드 회사 몫을 매출에 넣는 방식이 달라 오픈AI와 앤트로픽 금액을 그대로 비교하면 안 됩니다.'],['칩','아직 자료가 덜 모인 분기는 비워 두었습니다. 구글은 23년부터, 아마존·AMD·화웨이는 24년부터 있습니다.'],['점선','AI 데이터센터의 점선은 전망입니다.'],['갱신','매일 아침 새로 받습니다.'],['출처','<a href="https://epoch.ai/data/ai-companies">에포크 AI 회사</a> · <a href="https://epoch.ai/data/data-centers">에포크 AI 데이터센터</a> · <a href="https://epoch.ai/data/ai-chip-sales">에포크 AI 칩 판매</a>(모두 CC BY 4.0) · <a href="https://www.eia.gov/electricity/data/eia861m/">미국 에너지정보청</a>']])}]};
 const done=v=>v.map((e,i)=>i==v.length-1?null:e),secDay=t=>{const[y,m,d]=t.split('-').map(Number);return `${y}년 ${m}월 ${d}일`};
-const AIS=[['ail','실시간'],['ai','도입·활용'],['aic','회사·인프라']];
+const AIS=[['ail','코딩·GPU·모델·전력'],['ai','도입·활용'],['aic','회사·인프라']];
 const secTop=(p,on,D,L=[['sec','해킹'],['seco','보안 회사']])=>{if(!D){p.append($('<div class="card">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>'));return 0}
  p.append($(`<div class="sub">${L.map(([k,t])=>`<a href="#${k}"${k==on?' class="on" aria-current="true"':''}>${t}</a>`).join('')}</div>`));return 1};
 let D,DR,DS,DA;const SUB={seco:'sec',ai:'ail',aic:'ail'};
