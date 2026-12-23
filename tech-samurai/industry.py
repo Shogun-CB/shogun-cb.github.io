@@ -360,14 +360,14 @@ def flat(b):
 
 def cloud(d, raw):
     src = {"아마존": {}, "구글": {}}
-    for f in ("segments_sec.json", "segments_edgar.json", "segments_pr.json", "segments_aipr.json"):
+    for f in ("segments_sec.json", "segments_edgar.json", "segments.json", "segments_pr.json", "segments_aipr.json"):
         j = es(f)
         for n, t, names in (("아마존", "AMZN", ("Amazon Web Services", "AWS")), ("구글", "GOOGL", ("Google Cloud",))):
             s = j.get(t) or {}
             for k in names:
                 if k in (s.get("names") or []):
                     i = s["names"].index(k) + 1
-                    for p in s["pts"]:
+                    for p in s.get("pts") or []:
                         if p[i]: src[n].setdefault(cal(p[0]), p[i])
     t = table(src)
     A = raw.setdefault("azure", {})
@@ -416,9 +416,10 @@ def rpo(d, raw):
         if rep < "2018-03-01" or cal(rep) in A:
             continue
         x = flat(get("https://www.sec.gov/Archives/edgar/data/1018724/%s/%s" % (acc.replace("-", ""), doc)))
-        g = re.search(r"commitments not yet recognized (?:were|was) (?:approximately )?\$ ?([\d.,]+) billion", x)
-        if g: A[cal(rep)] = round(float(g[1].replace(",", "")) * 1e9)
-        print("아마존 수주잔고", rep, g and g[1], flush=True)
+        g = re.search(r"commitments not yet recognized[^$]{0,60}\$ ?([\d.,]+) (billion|trillion)", x)
+        if g: A[cal(rep)] = round(float(g[1].replace(",", "")) * (1e9 if g[2] == "billion" else 1e12))
+        else: print("::warning::아마존 수주잔고 문장을 못 찾음", rep, [x[max(0, m.start() - 200):m.start() + 300] for m in re.finditer("not yet recogni|performance obligations", x)][:3])
+        print("아마존 수주잔고", rep, g and g[0][-60:], flush=True)
         time.sleep(.2)
     big["아마존"] = A
     o = {n: big[n] for n in ("아마존", "마이크로소프트", "오라클", "구글", "코어위브")}
@@ -430,6 +431,10 @@ def rpo(d, raw):
     d["rpop"] = keep(d.get("rpop"), table(p, 1e9, nd=1), "rpop")
 
 
+# 현금흐름표의 감가상각비 줄
+DEP = {"아마존": ["DepreciationDepletionAndAmortization"], "마이크로소프트": ["DepreciationAmortizationAndOther", "DepreciationDepletionAndAmortization"],
+       "구글": ["Depreciation", "DepreciationAndImpairmentOnDispositionOfPropertyAndEquipment", "DepreciationDepletionAndAmortization"],
+       "메타": ["DepreciationDepletionAndAmortization"], "오라클": ["Depreciation"]}
 COGS = ["CostOfGoodsAndServicesSold", "CostOfRevenue", "CostOfGoodsSold"]
 INV = {"마이크론": 723125, "샌디스크": 2023554, "엔비디아": 1045810, "AMD": 2488, "인텔": 50863, "브로드컴": 1730168, "퀄컴": 804328}
 
@@ -437,7 +442,7 @@ INV = {"마이크론": 723125, "샌디스크": 2023554, "엔비디아": 1045810,
 def cash(d, raw):
     cfo = {n: U.quarters(c, ["NetCashProvidedByUsedInOperatingActivities"]) for n, (c, _) in U.CAPEX.items()}
     cap = {n: U.quarters(c, t) for n, (c, t) in U.CAPEX.items()}
-    dep = {n: U.quarters(c, ["Depreciation"]) for n, (c, _) in U.CAPEX.items()}
+    dep = {n: U.quarters(U.CAPEX[n][0], t) for n, t in DEP.items()}
     cut = lambda s: {q: v for q, v in s.items() if qkey(q) >= qkey("1Q18")}
     # 한 분기는 들쭉날쭉해서 최근 네 분기 합으로 비교한다
     ttm = lambda s, q: None if any(k not in s for k in back(q)) else sum(s[k] for k in back(q))
@@ -470,7 +475,8 @@ def peers(d, raw):
             for p in j[t]["points"]:
                 if p.get("rev") and p.get("mid"):
                     y, m = int(p["mid"][:4]), int(p["mid"][5:7])
-                    if y >= 2018: s[n]["%dQ%02d" % ((m + 2) // 3, y % 100)] = p["rev"]
+                    # 웨스턴디지털은 낸드(샌디스크)를 떼어 낸 뒤 고쳐 낸 숫자가 있는 3Q23부터만 쓴다
+                    if y >= 2018 and not (n == "웨스턴디지털" and p["mid"] < "2023-07"): s[n]["%dQ%02d" % ((m + 2) // 3, y % 100)] = p["rev"]
         d[k] = keep(d.get(k), table(s), k)
 
 
