@@ -146,27 +146,16 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import urllib.request,re,csv,io
+    import urllib.request,re
     def g(u,t=90):
         r=urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"})
         return urllib.request.urlopen(r,timeout=t).read().decode("utf-8-sig","replace")
-    B="https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=%s&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0=%s&utf=1"
-    for f in ("i8122",):
-        for n in (38,60):
-            try:
-                t=g(B%(f,"1"*n)); R=list(csv.reader(io.StringIO(t)))
-                print("@@",f,n,len(R),R[0]); print(R[1][:4],R[-1][:60])
-            except Exception as e: print(f,n,repr(e))
-    for u in ("https://web02.mof.gov.tw/njswww/WebMain.aspx?sys=100&funid=defjsptgl","https://web02.mof.gov.tw/njswww/webMain.aspx?sys=100&funid=defjsptgl"):
-        try:
-            t=g(u); print("##",len(t)); 
-            for m in re.finditer(r"funid=(i\w+)[^>]*>([^<]{2,80})",t): print(m[1],m[2])
-            print(t[:1500])
-        except Exception as e: print(u,repr(e))
-    for i in range(8120,8180):
-        try:
-            t=g("https://web02.mof.gov.tw/njswww/webMain.aspx?sys=210&kind=21&type=1&funid=i%d&rdm=x"%i,30)
-            m=re.search(r"<title>([^<]*)",t); k="半導體" in t
-            print(i,len(t),(m[1].strip() if m else ""),k)
-        except Exception as e: print(i,repr(e)[:80])
+    for i in (8162,8142):
+        t=g("https://web02.mof.gov.tw/njswww/webMain.aspx?sys=210&kind=21&type=1&funid=i%d&rdm=x"%i)
+        print("@@",i,len(t)); print("captcha" in t.lower(), "驗證" in t)
+        for m in re.finditer(r"半導體|848620",t): print(m.start(),repr(t[max(0,m.start()-250):m.start()+120]))
+        print(re.findall(r"<form[^>]*>",t)); print(re.findall(r"<select[^>]*>",t)); print(re.findall(r"<input[^>]*>",t)[:60] if i==8162 else re.findall(r"<input[^>]*type=.?(?:hidden|radio|submit|button)[^>]*>",t)[:40])
+        for m in re.finditer(r"<select[^>]*name=.?(\w+).*?</select>",t,re.S):
+            o=re.findall(r"<option([^>]*)>([^<]*)",m[0]); print(m[1],len(o),o[:4],o[-2:])
+        if i==8162: print(t[-9000:])
 globals()[sys.argv[1]]()
