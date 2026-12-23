@@ -150,12 +150,19 @@ def jp():
     def g(u,t=90):
         r=urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"})
         return urllib.request.urlopen(r,timeout=t).read().decode("utf-8-sig","replace")
-    for i in (8162,8142):
-        t=g("https://web02.mof.gov.tw/njswww/webMain.aspx?sys=210&kind=21&type=1&funid=i%d&rdm=x"%i)
-        print("@@",i,len(t)); print("captcha" in t.lower(), "驗證" in t)
-        for m in re.finditer(r"半導體|848620",t): print(m.start(),repr(t[max(0,m.start()-250):m.start()+120]))
-        print(re.findall(r"<form[^>]*>",t)); print(re.findall(r"<select[^>]*>",t)); print(re.findall(r"<input[^>]*>",t)[:60] if i==8162 else re.findall(r"<input[^>]*type=.?(?:hidden|radio|submit|button)[^>]*>",t)[:40])
-        for m in re.finditer(r"<select[^>]*name=.?(\w+).*?</select>",t,re.S):
-            o=re.findall(r"<option([^>]*)>([^<]*)",m[0]); print(m[1],len(o),o[:4],o[-2:])
-        if i==8162: print(t[-9000:])
+    t=g("https://web02.mof.gov.tw/njswww/webMain.aspx?sys=210&kind=21&type=1&funid=i8142&rdm=x")
+    a=re.findall(r"name=(codchk\d) type=checkbox value='([^']*)'.*?insertTree\([^\"]*\"([^\"]*)\"",t,re.S)
+    import collections
+    print(collections.Counter(x[0] for x in a)); print([x for x in a if x[0]!="codchk1"][:60])
+    b=[x for x in a if x[0]=="codchk1"]; print(b[:5]); print([ (i,x) for i,x in enumerate(b) if "8486" in x[2] or x[2][:2] in("84",)][:12]); print(b.index([x for x in b if x[2]=="848620"][0]),len(b))
+    print(re.findall(r"<input name=fldchk[^>]*>.{0,300}",t,re.S)[:6])
+    print(re.findall(r"<script[^>]*src=[^>]*>",t))
+    i=t.find("function openLink"); print(i, t[i:i+9000] if i>0 else t[:9000])
+    for s in re.findall(r"<script[^>]*src=[\"']?([^\"' >]+)",t):
+        try:
+            j=g("https://web02.mof.gov.tw/njswww/"+s)
+            print("==",s,len(j))
+            for k in ("function openLink","codlst","function getcodlst"):
+                for m in list(re.finditer(re.escape(k),j,re.I))[:6]: print(k,m.start(),repr(j[max(0,m.start()-300):m.start()+600]))
+        except Exception as e: print(s,repr(e))
 globals()[sys.argv[1]]()
