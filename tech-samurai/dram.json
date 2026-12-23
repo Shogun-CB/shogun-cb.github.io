@@ -1,6 +1,6 @@
 {
  "asof":"2026-12-23",
- "rep":{"hana":"2026-11-11","ds":"2026-07-20"},
+ "rep":{"hana":"2026-11-11","ds":"2026-11-10"},
  "q":["1Q18","2Q18","3Q18","4Q18","1Q19","2Q19","3Q19","4Q19","1Q20","2Q20","3Q20","4Q20","1Q21","2Q21","3Q21","4Q21","1Q22","2Q22","3Q22","4Q22","1Q23","2Q23","3Q23","4Q23","1Q24","2Q24","3Q24","4Q24","1Q25","2Q25","3Q25","4Q25","1Q26","2Q26","3Q26","4Q26","1Q27","2Q27","3Q27","4Q27"],
  "fc":"4Q26",
  "co":{
@@ -47,7 +47,7 @@
  "yfc":"2026",
  "year":{
   "삼성전자":[470,465,535,625,670,455,670,650,740,875,1025,1175,1295],
-  "SK하이닉스":[345,350,350,380,410,358,480,535,610,710,800,880,990],
+  "SK하이닉스":[345,350,350,380,410,358,480,535,660,720,760,840,960],
   "마이크론":[350,335,345,355,333,300,315,340,365,385,435,510,595],
   "창신메모리":[null,null,40,null,57,122,210,280,290,340,460,580,630]
  },
@@ -58,5 +58,5 @@
   "마이크론":[5,10,25,45,60,80]
  },
  "big3":[1413,1113,1415,1525,1715,1965],
- "src":[["하나증권 26년 11월","https://www.hanaw.com/main/research/research/download.cmd?bbsSeq=1289593&attachFileSeq=1&bbsId=&dbType=&bbsCd=2220"],["DS투자증권 26년 7월","https://file.alphasquare.co.kr/media/pdfs/market-report/%EB%B0%98%EB%8F%84%EC%B2%B4%EA%B3%B5%EA%B8%8920260720DS%ED%88%AC%EC%9E%90%EC%A6%9D%EA%B6%8C.pdf"],["하나증권 26년 2월","https://www.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/02/23/Semi_260224.pdf"],["키움증권 25년 11월","https://file.alphasquare.co.kr/media/pdfs/market-report/%EB%B0%98%EB%8F%84%EC%B2%B4DRAM20251124%ED%82%A4%EC%9B%80%EC%A6%9D%EA%B6%8C."],["LS증권 25년 7월","https://msg.ls-sec.co.kr/eum/K_20250701_31780_147.pdf"],["LS증권 24년 7월","https://msg.ls-sec.co.kr/eum/K_20240702_31780_75.pdf"],["하나증권 23년 11월","https://www.hanaw.com/download/research/FileServer/WEB/industry/industry/2023/11/26/Semi_2024F.pdf"],["유안타증권 22년 9월","http://file.myasset.com/sitemanager/upload/2022/0918/210920/20220918210920160_0.pdf"],["유진투자증권 22년 2월","https://www.eugenefn.com/common/files/amail//20220209_B45_swlee6591_667.pdf"],["유안타증권 21년 11월","https://file.alphasquare.co.kr/media/pdfs/company-report/%EC%9C%A0%EC%95%88%ED%83%8020211124%EC%A0%84%EA%B8%B0%EC%A0%84%EC%9E%90.pdf"],["키움증권 21년 6월","https://invest.kiwoom.com/inv/resource/202106/UploadFile_20210602145400000955.pdf"],["유진투자증권 20년 11월","https://www.eugenefn.com/common/files/amail//20201124_B45_swlee6591_525.pdf"],["하나금융투자 20년 5월","https://ssl.pstatic.net/imgstock/upload/research/industry/1589761939648.pdf"],["코글린 어소시에이츠 21년 6월","https://tomcoughlin.com/wp-content/uploads/2021/06/First-CXMT-White-Paper-20210605-final.pdf"]]
+ "src":[["DS투자증권 26년 11월","https://www.ds-sec.co.kr/bbs/board.php?bo_table=sub03_02&wr_id=3800"],["하나증권 26년 11월","https://www.hanaw.com/main/research/research/download.cmd?bbsSeq=1289593&attachFileSeq=1&bbsId=&dbType=&bbsCd=2220"],["DS투자증권 26년 7월","https://file.alphasquare.co.kr/media/pdfs/market-report/%EB%B0%98%EB%8F%84%EC%B2%B4%EA%B3%B5%EA%B8%8920260720DS%ED%88%AC%EC%9E%90%EC%A6%9D%EA%B6%8C.pdf"],["하나증권 26년 2월","https://www.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/02/23/Semi_260224.pdf"],["키움증권 25년 11월","https://file.alphasquare.co.kr/media/pdfs/market-report/%EB%B0%98%EB%8F%84%EC%B2%B4DRAM20251124%ED%82%A4%EC%9B%80%EC%A6%9D%EA%B6%8C."],["LS증권 25년 7월","https://msg.ls-sec.co.kr/eum/K_20250701_31780_147.pdf"],["LS증권 24년 7월","https://msg.ls-sec.co.kr/eum/K_20240702_31780_75.pdf"],["하나증권 23년 11월","https://www.hanaw.com/download/research/FileServer/WEB/industry/industry/2023/11/26/Semi_2024F.pdf"],["유안타증권 22년 9월","http://file.myasset.com/sitemanager/upload/2022/0918/210920/20220918210920160_0.pdf"],["유진투자증권 22년 2월","https://www.eugenefn.com/common/files/amail//20220209_B45_swlee6591_667.pdf"],["유안타증권 21년 11월","https://file.alphasquare.co.kr/media/pdfs/company-report/%EC%9C%A0%EC%95%88%ED%83%8020211124%EC%A0%84%EA%B8%B0%EC%A0%84%EC%9E%90.pdf"],["키움증권 21년 6월","https://invest.kiwoom.com/inv/resource/202106/UploadFile_20210602145400000955.pdf"],["유진투자증권 20년 11월","https://www.eugenefn.com/common/files/amail//20201124_B45_swlee6591_525.pdf"],["하나금융투자 20년 5월","https://ssl.pstatic.net/imgstock/upload/research/industry/1589761939648.pdf"],["코글린 어소시에이츠 21년 6월","https://tomcoughlin.com/wp-content/uploads/2021/06/First-CXMT-White-Paper-20210605-final.pdf"]]
 }
