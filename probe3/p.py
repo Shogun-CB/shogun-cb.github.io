@@ -146,23 +146,16 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import urllib.request,re
+    import urllib.request,re,csv,io
     def g(u,t=90):
         r=urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"})
         return urllib.request.urlopen(r,timeout=t).read().decode("utf-8-sig","replace")
-    t=g("https://web02.mof.gov.tw/njswww/webMain.aspx?sys=210&kind=21&type=1&funid=i8142&rdm=x")
-    a=re.findall(r"name=(codchk\d) type=checkbox value='([^']*)'.*?insertTree\([^\"]*\"([^\"]*)\"",t,re.S)
-    import collections
-    print(collections.Counter(x[0] for x in a)); print([x for x in a if x[0]!="codchk1"][:60])
-    b=[x for x in a if x[0]=="codchk1"]; print(b[:5]); print([ (i,x) for i,x in enumerate(b) if "8486" in x[2] or x[2][:2] in("84",)][:12]); print(b.index([x for x in b if x[2]=="848620"][0]),len(b))
-    print(re.findall(r"<input name=fldchk[^>]*>.{0,300}",t,re.S)[:6])
-    print(re.findall(r"<script[^>]*src=[^>]*>",t))
-    i=t.find("function openLink"); print(i, t[i:i+9000] if i>0 else t[:9000])
-    for s in re.findall(r"<script[^>]*src=[\"']?([^\"' >]+)",t):
+    for u in ("https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=10000&kind=21&type=4&funid=i8142&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&cod01=1&cod15155=1&utf=1",
+      "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=10000&kind=21&type=4&funid=i8142&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codspc0=1,1,&codspc1=5154,3,&utf=1",
+      "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8162&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0="+"1"*58+"&utf=1"):
         try:
-            j=g("https://web02.mof.gov.tw/njswww/"+s)
-            print("==",s,len(j))
-            for k in ("function openLink","codlst","function getcodlst"):
-                for m in list(re.finditer(re.escape(k),j,re.I))[:6]: print(k,m.start(),repr(j[max(0,m.start()-300):m.start()+600]))
-        except Exception as e: print(s,repr(e))
+            t=g(u); R=list(csv.reader(io.StringIO(t))); print("@@",len(t),len(R)); print([ (i,h) for i,h in enumerate(R[0]) if len(R[0])<9 or "半導體" in h])
+            k=[i for i,h in enumerate(R[0]) if len(R[0])<9 or "半導體" in h]
+            for r in R[1:4]+R[-20:]: print([r[i] for i in [0]+k if i<len(r)])
+        except Exception as e: print(repr(e))
 globals()[sys.argv[1]]()
