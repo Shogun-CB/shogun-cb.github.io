@@ -1,0 +1,892 @@
+{
+  "prices": [
+    {
+      "id": "amazon-ergo",
+      "vendor": "amazon",
+      "name": "Amazon Ergo",
+      "input": 1,
+      "output": 3,
+      "input_cached": 0.03,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "amazon-nova-lite",
+      "vendor": "amazon",
+      "name": "Amazon Nova Lite",
+      "input": 0.06,
+      "output": 0.24,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "amazon-nova-micro",
+      "vendor": "amazon",
+      "name": "Amazon Nova Micro",
+      "input": 0.035,
+      "output": 0.14,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "amazon-nova-premier",
+      "vendor": "amazon",
+      "name": "Amazon Nova Premier",
+      "input": 2.5,
+      "output": 12.5,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "amazon-nova-pro",
+      "vendor": "amazon",
+      "name": "Amazon Nova Pro",
+      "input": 0.8,
+      "output": 3.2,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-3-haiku",
+      "vendor": "anthropic",
+      "name": "Claude 3 Haiku",
+      "input": 0.25,
+      "output": 1.25,
+      "input_cached": 0.025,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-3-opus",
+      "vendor": "anthropic",
+      "name": "Claude 3 Opus",
+      "input": 15,
+      "output": 75,
+      "input_cached": 1.5,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-3.5-haiku",
+      "vendor": "anthropic",
+      "name": "Claude 3.5 Haiku",
+      "input": 0.8,
+      "output": 4,
+      "input_cached": 0.08,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-3.5-sonnet",
+      "vendor": "anthropic",
+      "name": "Claude 3.5 Sonnet",
+      "input": 3,
+      "output": 15,
+      "input_cached": 0.3,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-3.7-sonnet",
+      "vendor": "anthropic",
+      "name": "Claude 3.7 Sonnet",
+      "input": 3,
+      "output": 15,
+      "input_cached": 0.3,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-4.5-haiku",
+      "vendor": "anthropic",
+      "name": "Claude 4.5 Haiku",
+      "input": 1,
+      "output": 5,
+      "input_cached": 0.1,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-fable-5",
+      "vendor": "anthropic",
+      "name": "Claude Fable 5",
+      "input": 10,
+      "output": 50,
+      "input_cached": 1,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-fable-5-1",
+      "vendor": "anthropic",
+      "name": "Claude Fable 5.1",
+      "input": 10,
+      "output": 50,
+      "input_cached": 0.25,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-fable-5-2",
+      "vendor": "anthropic",
+      "name": "Claude Fable 5.2",
+      "input": 8,
+      "output": 40,
+      "input_cached": 0.2,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-haiku-5.5",
+      "vendor": "anthropic",
+      "name": "Claude Haiku 5.5 ≤100k",
+      "input": 0.1,
+      "output": 0.5,
+      "input_cached": 0.01,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-haiku-5.5-100k",
+      "vendor": "anthropic",
+      "name": "Claude Haiku 5.5 >100k",
+      "input": 0.5,
+      "output": 2.5,
+      "input_cached": 0.05,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-mythos-5",
+      "vendor": "anthropic",
+      "name": "Claude Mythos 5",
+      "input": 10,
+      "output": 50,
+      "input_cached": 1,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-mythos-5-1",
+      "vendor": "anthropic",
+      "name": "Claude Mythos 5.1",
+      "input": 10,
+      "output": 50,
+      "input_cached": 0.25,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-mythos-5-2",
+      "vendor": "anthropic",
+      "name": "Claude Mythos 5.2",
+      "input": 8,
+      "output": 40,
+      "input_cached": 0.2,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-opus-4",
+      "vendor": "anthropic",
+      "name": "Claude Opus 4",
+      "input": 15,
+      "output": 75,
+      "input_cached": 1.5,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-opus-4-1",
+      "vendor": "anthropic",
+      "name": "Claude Opus 4.1",
+      "input": 15,
+      "output": 75,
+      "input_cached": 1.5,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-opus-4-5",
+      "vendor": "anthropic",
+      "name": "Claude Opus 4.5",
+      "input": 5,
+      "output": 25,
+      "input_cached": 0.5,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-opus-4-6",
+      "vendor": "anthropic",
+      "name": "Claude Opus 4.6",
+      "input": 5,
+      "output": 25,
+      "input_cached": 0.5,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-opus-4-7",
+      "vendor": "anthropic",
+      "name": "Claude Opus 4.7",
+      "input": 5,
+      "output": 25,
+      "input_cached": 0.5,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-opus-4-8",
+      "vendor": "anthropic",
+      "name": "Claude Opus 4.8",
+      "input": 5,
+      "output": 25,
+      "input_cached": 0.5,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-opus-5",
+      "vendor": "anthropic",
+      "name": "Claude Opus 5",
+      "input": 5,
+      "output": 25,
+      "input_cached": 0.5,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-opus-5-5",
+      "vendor": "anthropic",
+      "name": "Claude Opus 5.5",
+      "input": 4,
+      "output": 20,
+      "input_cached": 0.2,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-opus-5-6",
+      "vendor": "anthropic",
+      "name": "Claude Opus 5.6",
+      "input": 4,
+      "output": 20,
+      "input_cached": 0.2,
+      "cache_write": {
+        "5m": 5,
+        "1h": 8
+      },
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-sonnet-4",
+      "vendor": "anthropic",
+      "name": "Claude Sonnet 4 ≤200k",
+      "input": 3,
+      "output": 15,
+      "input_cached": 0.3,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-sonnet-4-200k",
+      "vendor": "anthropic",
+      "name": "Claude Sonnet 4 >200k",
+      "input": 6,
+      "output": 22.5,
+      "input_cached": 0.6,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-sonnet-4.5",
+      "vendor": "anthropic",
+      "name": "Claude Sonnet 4.5 ≤200k",
+      "input": 3,
+      "output": 15,
+      "input_cached": 0.3,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-sonnet-4.5-200k",
+      "vendor": "anthropic",
+      "name": "Claude Sonnet 4.5 >200k",
+      "input": 6,
+      "output": 22.5,
+      "input_cached": 0.6,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-sonnet-4.6",
+      "vendor": "anthropic",
+      "name": "Claude Sonnet 4.6",
+      "input": 3,
+      "output": 15,
+      "input_cached": 0.3,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-sonnet-5",
+      "vendor": "anthropic",
+      "name": "Claude Sonnet 5",
+      "input": 2,
+      "output": 10,
+      "input_cached": 0.2,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-sonnet-5-6",
+      "vendor": "anthropic",
+      "name": "Claude Sonnet 5.6",
+      "input": 2,
+      "output": 10,
+      "input_cached": 0.1,
+      "cache_write": {
+        "5m": 2.5,
+        "1h": 4
+      },
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "claude-sonnet-5.5",
+      "vendor": "anthropic",
+      "name": "Claude Sonnet 5.5",
+      "input": 2,
+      "output": 10,
+      "input_cached": 0.2,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "deepseek-chat",
+      "vendor": "deepseek",
+      "name": "DeepSeek Chat",
+      "input": 0.27,
+      "output": 1.1,
+      "input_cached": null,
+      "from_date": "2025-02-08",
+      "to_date": null
+    },
+    {
+      "id": "deepseek-chat",
+      "vendor": "deepseek",
+      "name": "DeepSeek Chat",
+      "input": 0.14,
+      "output": 0.28,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": "2025-02-08"
+    },
+    {
+      "id": "deepseek-reasoner",
+      "vendor": "deepseek",
+      "name": "DeepSeek Reasoner",
+      "input": 0.55,
+      "output": 2.19,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "deepseek-v4-flash",
+      "vendor": "deepseek",
+      "name": "DeepSeek-V4-Flash",
+      "input": 0.14,
+      "output": 0.28,
+      "input_cached": 0.028,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "deepseek-v4-pro",
+      "vendor": "deepseek",
+      "name": "DeepSeek-V4-Pro",
+      "input": 1.74,
+      "output": 3.48,
+      "input_cached": 0.145,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-1.5-flash",
+      "vendor": "google",
+      "name": "Gemini 1.5 Flash ≤128k",
+      "input": 0.075,
+      "output": 0.3,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-1.5-flash-128k",
+      "vendor": "google",
+      "name": "Gemini 1.5 Flash >128k",
+      "input": 0.15,
+      "output": 0.6,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-1.5-flash-8b",
+      "vendor": "google",
+      "name": "Gemini 1.5 Flash-8B ≤128k",
+      "input": 0.0375,
+      "output": 0.15,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-1.5-flash-8b-128k",
+      "vendor": "google",
+      "name": "Gemini 1.5 Flash-8B >128k",
+      "input": 0.075,
+      "output": 0.3,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-1.5-pro",
+      "vendor": "google",
+      "name": "Gemini 1.5 Pro ≤128k",
+      "input": 1.25,
+      "output": 5,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-1.5-pro-128k",
+      "vendor": "google",
+      "name": "Gemini 1.5 Pro >128k",
+      "input": 2.5,
+      "output": 10,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-2.0-flash",
+      "vendor": "google",
+      "name": "Gemini 2.0 Flash",
+      "input": 0.1,
+      "output": 0.4,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-2.0-flash-lite",
+      "vendor": "google",
+      "name": "Gemini 2.0 Flash Lite",
+      "input": 0.075,
+      "output": 0.3,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-2.5-flash",
+      "vendor": "google",
+      "name": "Gemini 2.5 Flash",
+      "input": 0.3,
+      "output": 2.5,
+      "input_cached": 0.03,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-2.5-flash-lite",
+      "vendor": "google",
+      "name": "Gemini 2.5 Flash-Lite",
+      "input": 0.1,
+      "output": 0.4,
+      "input_cached": 0.01,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-2.5-flash-preview-09-2025",
+      "vendor": "google",
+      "name": "Gemini 2.5 Flash Preview (09-2025)",
+      "input": 0.3,
+      "output": 2.5,
+      "input_cached": 0.03,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-2.5-pro",
+      "vendor": "google",
+      "name": "Gemini 2.5 Pro ≤200k",
+      "input": 1.25,
+      "output": 10,
+      "input_cached": 0.125,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-2.5-pro-200k",
+      "vendor": "google",
+      "name": "Gemini 2.5 Pro >200k",
+      "input": 2.5,
+      "output": 15,
+      "input_cached": 0.25,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-2.5-pro-preview-03-25",
+      "vendor": "google",
+      "name": "Gemini 2.5 Pro Preview ≤200k",
+      "input": 1.25,
+      "output": 10,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-2.5-pro-preview-03-25-200k",
+      "vendor": "google",
+      "name": "Gemini 2.5 Pro Preview >200k",
+      "input": 2.5,
+      "output": 15,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-3-1-pro-preview",
+      "vendor": "google",
+      "name": "Gemini 3.1 Pro ≤200k",
+      "input": 2,
+      "output": 12,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-3-1-pro-preview-200k",
+      "vendor": "google",
+      "name": "Gemini 3.1 Pro >200k",
+      "input": 4,
+      "output": 18,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-3-flash-preview",
+      "vendor": "google",
+      "name": "Gemini 3 Flash Preview",
+      "input": 0.5,
+      "output": 3,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-3-pro-preview",
+      "vendor": "google",
+      "name": "Gemini 3 Pro ≤200k",
+      "input": 2,
+      "output": 12,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-3-pro-preview-200k",
+      "vendor": "google",
+      "name": "Gemini 3 Pro >200k",
+      "input": 4,
+      "output": 18,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-3.1-flash-lite-preview",
+      "vendor": "google",
+      "name": "Gemini 3.1 Flash-Lite",
+      "input": 0.25,
+      "output": 1.5,
+      "input_cached": 0.025,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-3.5-flash",
+      "vendor": "google",
+      "name": "Gemini 3.5 Flash",
+      "input": 1.5,
+      "output": 9,
+      "input_cached": 0.15,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-3.5-flash-lite",
+      "vendor": "google",
+      "name": "Gemini 3.5 Flash-Lite",
+      "input": 0.3,
+      "output": 2.5,
+      "input_cached": 0.03,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-3.6-flash",
+      "vendor": "google",
+      "name": "Gemini 3.6 Flash",
+      "input": 1.5,
+      "output": 7.5,
+      "input_cached": 0.15,
+      "from_date": "2027-01-01",
+      "to_date": null
+    },
+    {
+      "id": "gemini-3.6-flash",
+      "vendor": "google",
+      "name": "Gemini 3.6 Flash",
+      "input": 0.75,
+      "output": 3.75,
+      "input_cached": 0.075,
+      "from_date": null,
+      "to_date": "2027-01-01"
+    },
+    {
+      "id": "gemini-3.7-flash",
+      "vendor": "google",
+      "name": "Gemini 3.7 Flash",
+      "input": 1.5,
+      "output": 7.5,
+      "input_cached": 0.15,
+      "from_date": "2027-01-01",
+      "to_date": null
+    },
+    {
+      "id": "gemini-3.7-flash",
+      "vendor": "google",
+      "name": "Gemini 3.7 Flash",
+      "input": 0.75,
+      "output": 3.75,
+      "input_cached": 0.075,
+      "from_date": null,
+      "to_date": "2027-01-01"
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "vendor": "google",
+      "name": "Gemini 3.8 Flash",
+      "input": 1.5,
+      "output": 7.5,
+      "input_cached": 0.15,
+      "from_date": "2027-01-01",
+      "to_date": null
+    },
+    {
+      "id": "gemini-3.8-flash",
+      "vendor": "google",
+      "name": "Gemini 3.8 Flash",
+      "input": 0.75,
+      "output": 3.75,
+      "input_cached": 0.075,
+      "from_date": null,
+      "to_date": "2027-01-01"
+    },
+    {
+      "id": "gemini-4-argon",
+      "vendor": "google",
+      "name": "Gemini 4 Argon",
+      "input": 4,
+      "output": 20,
+      "input_cached": 0.2,
+      "from_date": "2026-12-01",
+      "to_date": null
+    },
+    {
+      "id": "gemini-4-argon",
+      "vendor": "google",
+      "name": "Gemini 4 Argon",
+      "input": 2,
+      "output": 10,
+      "input_cached": 0.1,
+      "from_date": null,
+      "to_date": "2026-12-01"
+    },
+    {
+      "id": "gemini-4-carbon",
+      "vendor": "google",
+      "name": "Gemini 4 Carbon",
+      "input": 4,
+      "output": 20,
+      "input_cached": 0.2,
+      "from_date": "2026-12-01",
+      "to_date": null
+    },
+    {
+      "id": "gemini-4-carbon",
+      "vendor": "google",
+      "name": "Gemini 4 Carbon",
+      "input": 2,
+      "output": 10,
+      "input_cached": 0.1,
+      "from_date": null,
+      "to_date": "2026-12-01"
+    },
+    {
+      "id": "gemini-4-hydrogen",
+      "vendor": "google",
+      "name": "Gemini 4 Hydrogen",
+      "input": 1.5,
+      "output": 7.5,
+      "input_cached": 0.075,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "gemini-4-neon",
+      "vendor": "google",
+      "name": "Gemini 4 Neon",
+      "input": 3,
+      "output": 15,
+      "input_cached": 0.15,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "muse-ember-1.0",
+      "vendor": "meta-ai",
+      "name": "Muse Ember 1.0 ≤200k",
+      "input": 0.1,
+      "output": 0.5,
+      "input_cached": 0.004,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "muse-ember-1.0-200k",
+      "vendor": "meta-ai",
+      "name": "Muse Ember 1.0 >200k",
+      "input": 0.3,
+      "output": 1.5,
+      "input_cached": 0.012,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "muse-spark-1.1",
+      "vendor": "meta-ai",
+      "name": "Muse Spark 1.1",
+      "input": 1.25,
+      "output": 4.25,
+      "input_cached": 0.15,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "muse-spark-1.2",
+      "vendor": "meta-ai",
+      "name": "Muse Spark 1.2",
+      "input": 1.25,
+      "output": 4.25,
+      "input_cached": 0.15,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "muse-spark-1.2-contributor",
+      "vendor": "meta-ai",
+      "name": "Muse Spark 1.2 Contributor",
+      "input": 0.1,
+      "output": 0.2,
+      "input_cached": 0.002,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "muse-spark-1.3",
+      "vendor": "meta-ai",
+      "name": "Muse Spark 1.3",
+      "input": 1.25,
+      "output": 4.25,
+      "input_cached": 0.15,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "muse-spark-1.3-contributor",
+      "vendor": "meta-ai",
+      "name": "Muse Spark 1.3 Contributor",
+      "input": 0.1,
+      "output": 0.2,
+      "input_cached": 0.002,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "muse-wonder-1.0",
+      "vendor": "meta-ai",
+      "name": "Muse Wonder 1.0",
+      "input": 4,
+      "output": 20,
+      "input_cached": 0.2,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "minimax-m2",
+      "vendor": "minimax",
+      "name": "MiniMax M2",
+      "input": 0.3,
+      "output": 1.2,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "codestral-latest",
+      "vendor": "mistral",
+      "name": "Codestral",
+      "input": 0.3,
+      "output": 0.9,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "magistral-medium-latest",
+      "vendor": "mistral",
+      "name": "Magistral Medium",
+      "input": 2,
+      "output": 5,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": "ministral-3b-latest",
+      "vendor": "mistral",
+      "name": "Ministral 3B 24.10",
+      "input": 0.04,
+      "output": 0.04,
+      "input_cached": null,
+      "from_date": null,
+      "to_date": null
+    },
+    {
+      "id": 
