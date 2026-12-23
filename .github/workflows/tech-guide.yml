@@ -1,0 +1,56 @@
+name: 테크사무라이 가이던스
+# 회사가 밝힌 다음 분기 전망. 미국 장 마감 뒤 발표가 몰리는 시간에 맞춰 하루 네 번 확인한다
+on:
+  schedule:
+    - cron: "27 0,12,21 * * *"      # 09:27, 21:27, 06:27 KST
+    - cron: "52 22 * * *"           # 07:52 KST
+  workflow_dispatch:
+    inputs:
+      redo:
+        description: "처음부터 다시 읽을 회사 이름 (비우면 새 발표만)"
+        default: ""
+  push:
+    paths: ["tech-samurai/guide.py", ".github/workflows/tech-guide.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: tech-guide-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  guide:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: command -v pdftotext || (sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils)
+      - name: 자료 받기
+        id: up
+        env:
+          REDO: ${{ inputs.redo }}
+        run: |
+          if [ -n "$REDO" ]; then python3 -u tech-samurai/guide.py redo $REDO; else python3 -u tech-samurai/guide.py; fi
+      - name: 지난 가이던스와 실제 실적 비교
+        if: always() && steps.up.outcome != 'skipped'
+        run: python3 tech-samurai/guide.py check
+      # 한 곳을 못 읽어도 나머지는 올린다
+      - name: 올리기
+        if: always() && steps.up.outcome != 'skipped'
+        run: |
+          F=tech-samurai/guide.json
+          git add $F
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp $F /tmp/guide.json
+          for i in 1 2 3 4; do
+            git commit -qm "테크사무라이: 가이던스 갱신"
+            git push -q origin HEAD:$GITHUB_REF_NAME && exit 0
+            git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
+            cp /tmp/guide.json $F
+            git add $F
+            git diff --cached --quiet && exit 0
+          done
+          exit 1
