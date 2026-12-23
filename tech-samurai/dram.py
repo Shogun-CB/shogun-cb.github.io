@@ -207,18 +207,48 @@ def hbm(txt):
     return None
 
 
+DSN = [("삼성전자", "삼성"), ("SK하이닉스", "하이닉스"), ("마이크론", "Micron|마이크론"), ("창신메모리", "CXMT|창신")]
+
+
 def years(txt):
-    """DS투자증권 'DRAM 4사 명목 Wafer CAPA' 표(연말 기준)."""
+    """DS투자증권 연말 캐파. 회사별 'OO DRAM Wafer CAPA 추정 (연말 기준)' 표 넷의 Total, 없으면 'DRAM 4사 명목 Wafer CAPA' 표."""
     L = txt.splitlines()
+
+    def head(i):
+        return list(re.finditer(r"\b(20\d\d)\s?(F|E)?(?!\w)", L[i]))
+    mid = lambda h: [(x.start() + x.end()) / 2 for x in h]
+    out, ys, three, tot = {}, None, None, None
     for i, l in enumerate(L):
-        h = list(re.finditer(r"\b(20\d\d)\s?(F|E)?(?!\w)", l))
-        if len(h) < 4 or not re.search(r"명목", "\n".join(L[max(0, i - 4):i + 1])) or not re.search(r"CXMT", "\n".join(L[i:i + 8])):
+        h = head(i)
+        if len(h) < 4:
             continue
-        cols = [(x.start() + x.end()) / 2 for x in h]
-        out, tot = {}, None
+        y, cols, up = [x[1] for x in h], mid(h), " ".join(L[max(0, i - 3):i])
+        one = re.findall(r"(\S+)\s+DRAM\s+Wafer\s+CAPA[^\n]*연말", up)
+        who = one and next((k for k, p in DSN if re.search(p, one[-1])), None)
+        if who and who not in out:
+            for l2 in L[i + 1:i + 25]:
+                name, v = row(l2, cols)
+                if v and re.match(r"Total|합계", name):
+                    if None in v or (ys and ys != y):
+                        raise RuntimeError("%s 연말 표를 못 읽음: %s" % (who, v))
+                    out[who], ys = v, y
+                    break
+        for l2 in L[i + 1:i + 5]:
+            name, v = row(l2, cols)
+            if v and None not in v and re.search("3사.*명목", name):
+                three = (y, v)
+    if len(out) == 4 and three and three[0] == ys:
+        if any(abs(sum(out[c][j] for c in CO[:3]) - x) > 6 for j, x in enumerate(three[1])):
+            raise RuntimeError("3사 합이 보고서의 3사 합산과 다름")
+        return dict(y=ys, v=out)
+    for i, l in enumerate(L):
+        h = head(i)
+        if len(h) < 4 or not re.search(r"4사 명목", " ".join(L[max(0, i - 4):i + 1])) or "CXMT" not in " ".join(L[i:i + 8]):
+            continue
+        out, tot, cols = {}, None, mid(h)
         for l2 in L[i + 1:i + 12]:
             name, v = row(l2, cols)
-            who = next((k for k, p in (("삼성전자", "삼성"), ("SK하이닉스", "하이닉스"), ("마이크론", "Micron|마이크론"), ("창신메모리", "CXMT")) if re.search(p, name)), None)
+            who = next((k for k, p in DSN if re.search(p, name)), None)
             if v and who and who not in out:
                 out[who] = v
             elif v and re.search("Total|합계", name):
@@ -229,6 +259,8 @@ def years(txt):
         if any(abs(sum(out[k][j] for k in out) - tot[j]) > 6 for j in range(len(tot))):
             raise RuntimeError("4사 합과 합계가 다름")
         return dict(y=[x[1] for x in h], v=out)
+    if out:
+        raise RuntimeError("연말 표가 일부만 읽힘: %s" % list(out))
     return None
 
 
