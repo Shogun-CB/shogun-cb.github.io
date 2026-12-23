@@ -11,11 +11,15 @@ concurrency:
 jobs:
   dram:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        src: [hana, ds]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-      - run: python3 -u tech-samurai/dram.py scan 2024-06-01
+      - run: python3 -u tech-samurai/dram.py scan ${{ matrix.src }} 2024-06-01
