@@ -146,21 +146,35 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import urllib.request,json,subprocess,re
-    def g(u):
-        try: return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=60).read().decode()
-        except Exception as e: return "ERR %r"%e
-    for r in("BerriAI/litellm","simonw/llm-prices"):
-        for f in("LICENSE","LICENSE.md","README.md"):
-            for b in("main",):
-                t=g("https://raw.githubusercontent.com/%s/%s/%s"%(r,b,f)); print("##",r,f,len(t)); print(t[:900 if f!="README.md" else 200])
-    subprocess.run("git clone -q https://github.com/simonw/llm-prices /tmp/lp",shell=True)
-    print(subprocess.run("cd /tmp/lp; ls -R | grep -v '^$' | head -60; git log -3 --format=%cs; git log --reverse --format=%cs | head -1; cat README.md | head -80",shell=True,capture_output=True,text=True).stdout)
-    import glob
-    for f in sorted(glob.glob("/tmp/lp/data/*.json")):
-        d=json.load(open(f)); 
-        if not re.search("openai|anthropic|google|xai|deepseek|meta|mistral",f): continue
-        print("@@",f,len(d.get("models",[])))
-        for m in d["models"]:
-            print(m["id"],"|",m["name"],"|",[(h.get("input"),h.get("output"),h.get("from_date"),h.get("to_date")) for h in m["price_history"]])
+    import sys,csv,io,json,subprocess,re,datetime
+    sys.path.insert(0,"tech-samurai")
+    import industry as I
+    R=list(csv.DictReader(io.StringIO(I.get(I.EP+"eci_scores.csv").decode("utf-8-sig"))))
+    print("cols",list(R[0]),R[-1])
+    for o in("OpenAI","Anthropic","Google","xAI","DeepSeek","Meta"):
+        m=-1
+        for r in sorted(R,key=lambda r:r["date"]):
+            if r["Organization"].startswith(o) and r["eci"] and r["date"]>="2023-01" and float(r["eci"])>m: m=float(r["eci"]);print("TOP",o,r["date"][:10],round(m),r["Model"])
+    subprocess.run("git clone -q --filter=blob:none --no-checkout https://github.com/BerriAI/litellm /tmp/ll",shell=True)
+    F="model_prices_and_context_window.json"
+    g=lambda *a:subprocess.run(["git","-C","/tmp/ll",*a],capture_output=True,text=True).stdout
+    print("first",g("log","--reverse","--format=%cs","--",F).split()[:2],"n",len(g("log","--format=%h","--",F).split()))
+    S={}
+    d=datetime.date(2023,10,1)
+    while d<=datetime.date(2026,12,31):
+        h=g("log","-1","--before=%s"%d,"--format=%H","origin/HEAD","--",F).strip()
+        if h:
+            try: j=json.loads(g("show",h+":"+F))
+            except Exception as e: print("bad",d,e); j={}
+            for k,v in j.items():
+                if not isinstance(v,dict) or v.get("litellm_provider") not in("openai","anthropic","gemini","xai","deepseek") : continue
+                try:o=float(v.get("output_cost_per_token") or 0)*1e6;i=float(v.get("input_cost_per_token") or 0)*1e6
+                except: continue
+                if not o or v.get("mode") not in("chat","responses"): continue
+                if re.search(r"\d{4}-?\d\d-?\d\d|\d{4}$|exp|audio|realtime|image|search|tts|live|ft:|vision|preview-\d",k): continue
+                s=S.setdefault((v["litellm_provider"],k),[])
+                t=(round(i,3),round(o,3),v.get("mode"))
+                if not s or s[-1][1]!=t: s.append((d.isoformat()[:7],t))
+        d=(d.replace(day=28)+datetime.timedelta(days=5)).replace(day=1)
+    for k in sorted(S): print("LL",*k,S[k])
 globals()[sys.argv[1]]()
