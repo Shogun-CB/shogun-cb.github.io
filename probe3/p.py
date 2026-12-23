@@ -152,4 +152,17 @@ def rl():
         r=J("https://www.ransomlook.io/api/posts?from=%d-01-01&to=%d-12-31"%(y,y),t=180);r=r if isinstance(r,list) else r["posts"];print(y,len(r),sorted(collections.Counter(a["discovered"][:7] for a in r).items()))
 def sc():
     k=sys.argv[2];os.system("python3 -u tech-samurai/security.py "+k);print("JSON"+json.dumps(json.load(open("tech-samurai/security.json"))[k],ensure_ascii=False,separators=(",",":")))
+def amd():
+    import xml.etree.ElementTree as E
+    sys.path.insert(0,"tech-samurai");import industry as I
+    for c,rep in ((2488,"2023-04-01"),(2488,"2023-07-01"),(50863,"2023-04-01"),(50863,"2024-03-30")):
+        t=[t for t in I.sec_docs(c,("10-Q",)) if t[2]==rep][0];B="https://www.sec.gov/Archives/edgar/data/%d/%s/"%(c,t[3].replace("-",""))
+        f=[a["name"] for a in J(B+"index.json")["directory"]["item"] if a["name"].endswith("_htm.xml")][0];r=E.fromstring(get(B+f))
+        X="{http://www.xbrl.org/2003/instance}";D="{http://xbrl.org/2006/xbrldi}";C={}
+        for k in r.iter(X+"context"):
+            p=k.find(X+"period");C[k.get("id")]=(p.findtext(X+"startDate"),p.findtext(X+"endDate"),[(e.get("dimension"),e.text) for e in k.iter(D+"explicitMember")])
+        print("##",c,rep)
+        for e in r:
+            q=C.get(e.get("contextRef"));g=e.tag.split("}")[1]
+            if q and q[0] and g in I.TAGS and any(re.search("DataCenter|Datacenter|Gaming",b) for a,b in q[2]): print(g[:12],q,e.text)
 globals()[sys.argv[1]]()
