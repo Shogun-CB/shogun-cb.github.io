@@ -1,0 +1,994 @@
+['/cts/js/ets/hmpg/trade/ETS0100173Q.js', '/cts/js/ets/hmpg/popup/ETS0100226Q.js']
+== /cts/js/ets/hmpg/trade/ETS0100173Q.js 60225
+//프린트용 검색조건
+var searchValue='';
+//엑셀용 검색조건
+var searchValueExcel='';
+// 검색완료한 json데이터
+var searchJsonData = '';
+//검색 리스트에 있는 전체 코드
+var selectdHsSgnCdList = '';
+// 체크된 HsSgn
+var checkdHsSgn = '';
+
+// 검색조건
+// 통계항목
+var statsKind = '';
+// 수출입구분
+var imexTpcd = '';
+// 조회기간 구분
+var priodKind = '';
+// 조회기간 시작일
+var priodFr = '';
+// 조회기간 종료일
+var priodTo = '';
+// 조회일기간 구분
+var priodDate = '';
+
+// 검색 플래그
+var seartFlag = 'N'; 
+// 검색시 조회결과 플래그
+var resultFlag = 'N';
+// 다운로드 플래그
+var downFlag = 'N';
+
+$(document).ready(function() {
+	
+	document.title = '수출입무역통계 > 수출입통계 > 10일 단위 잠정치 통계';
+
+	$(".filter_area > .left_close").click(function(e){
+		if($(".con_container").hasClass('folded')){
+			$(this).attr('aria-label','조회 필터 닫기');
+		}
+		else {
+			$(this).attr('aria-label','조회 필터 열기');
+		}
+		$(".con_container").toggleClass('folded');
+	});
+	var PcOrMobile = 'pc';
+	// 처음 로딩시 화면검색조건
+	var innerWidth = window.innerWidth;
+	if (innerWidth <= 1024) {
+		$('#filterCon').clone().appendTo("#optionBody");
+		$('#filterCon').remove();
+		// 모바일일떄는 모바일검색조건을 표시한다
+		$('.filter_mobile').show();
+		PcOrMobile = 'mobile';
+	}
+	// 화면 사이즈 변경시마다 검색조건 위치 수정
+	window.onresize = function(event) {
+		var innerWidth = window.innerWidth;
+		// 시작연도, 끝연도 변수 선
+		var fromYearVal, toYearVal,fromYearMonVal, toYearMonVal;
+		
+		// 시작연도
+		fromYearVal = $("#ETS0100173Q_formYearPc option:selected").val(); 
+		// 종료연도
+		toYearVal = $("#ETS0100173Q_toYearPc option:selected").val(); 
+		// 시작년월
+		fromYearMonVal = $('#ETS0100173Q_formYearMonthPc option:selected').val();
+		// 종료년월
+		toYearMonVal = $('#ETS0100173Q_toYearMonthPc option:selected').val();
+		
+		if (innerWidth > 1024) {
+			if (PcOrMobile == 'mobile') {
+				$('#filterCon').clone().appendTo("#filterArea");
+				$('#optionBody').empty();
+				// PC일때는 모바일 검색조건을 숨긴다
+				$('.filter_mobile').hide();
+				// 모바일 검색조건 숨기기
+				$('.optionChangeLayer').hide();
+				document.body.style.overflow = "unset";
+				PcOrMobile = 'pc';
+			}
+		} else {
+			if (PcOrMobile == 'pc') {
+				$('#filterCon').clone().appendTo("#optionBody");
+				$('#filterCon').remove();
+				// 모바일일떄는 모바일검색조건을 표시한다
+				$('.filter_mobile').show();
+				PcOrMobile = 'mobile';
+			}
+		}
+		
+		// 저장해둔 데이터를 설정한다. (SELECT BOX)
+		$('#ETS0100173Q_formYearPc').val(fromYearVal);
+		$('#ETS0100173Q_toYearPc').val(toYearVal);
+		$('#ETS0100173Q_formYearMonthPc').val(fromYearMonVal);
+		$('#ETS0100173Q_toYearMonthPc').val(toYearMonVal);
+	};
+	// 조회기간
+	ets_f_setSelectBox();
+	
+	// 서브타이틀을 취득하고 통계항목리스트를 취득후 초기 검색을 실시한다.
+	cf_titleNmae($('#ETS0100173Q_menuId').val()).then(function(){
+		cf_typeList($('#ETS0100173Q_menuId').val()).then(function(){
+			// 초기화
+			f_resetData();
+		});
+	});
+
+	$(".optionChange").click(function() {
+		$(".optionChangeLayer").css("display", "block");
+	});
+	$(".optionLayerClose").click(function() {
+		$(".optionChangeLayer").css("display", "none");
+	});
+	$(".btnSearch").click(function() {
+		document.body.style.overflow = "unset";
+	});
+	$(".black-bg").click(function() {
+		$(".m-search-layer").css("display", "none");
+		$(".black-bg").css("display", "none");
+		// 통계설명 팝업닫기
+		$("#statsPopup").css('display','none');
+		// 선택된 항목을 PC항목으로 초기화한다.
+		f_pcToMobile();
+	});
+
+	$(".m-layer-close").click(function() {
+		$(".m-search-layer").css("display", "none");
+		$(".black-bg").css("display", "none");
+		// 선택된 항목을 PC항목으로 초기화한다.
+		f_pcToMobile();
+	});
+
+	
+	//파이차트 버튼 (수출금액, 수입금액, 수출건수, 수입건수) 숨기고, 
+	$('#expAmtBtn').hide();
+	$('#impAmtBtn').hide();
+	
+	//전체, 단위 표시하기
+	$('#tableTitle').show();
+	
+
+	// 막대, 라인, 파이차트 버튼 클릭 시 데이터 설정 
+	$('#ETS0100173Q_btnChartColumn').on('click', function() {
+		chartTypeAll = $(this).attr('data-chart-type');
+	});
+	$('#chartLineBtn').on('click', function() {
+		chartTypeAll = $(this).attr('data-chart-type');
+	});
+
+	// 파이차트버튼 클릭했을 때 (수출금액, 수입금액, 수출건수, 수입건수)버튼 보이고, (금액, 건수) 버튼 숨기기
+	$('#chartPieBtn').on('click', function(){
+		chartTypeAll = $(this).attr('data-chart-type');
+	});
+	
+	//파이차트버튼(...) 클릭했을 때
+	$('#expAmtBtn, #impAmtBtn').on('click', function(){
+		$('#expAmtBtn').removeClass('active');
+		$('#impAmtBtn').removeClass('active');
+		$(this).addClass('active');
+	});
+	
+	// 다운로드 팝업창
+	$(".downBtnBox > .down_btn").click(function(){
+		// 검색 플래그가 Y일경우에만 다운로드 기능을 제공 한다
+		if (seartFlag == 'N') {
+			cf_alertMessage(ETS_MSG.inf_all_00037);//조회조건을 선택하십시오.
+			return;
+		};
+
+		// 조회결과 플래그가 Y일경우에만 다운로드 기능을 제공 한다
+		if (resultFlag == 'N') {
+			cf_alertMessage(ETS_MSG.inf_all_00038);//조회결과가 존재하지 않습니다.
+			return;
+		};
+
+		// 10만건 이상일경우에는 다운로드 기능을 제공안한다.
+		if (downFlag == 'N') {
+			// 체크된값 확인
+			var downCheckItem = $("input:checkbox[name='listItem']:checked");
+
+			// 체크된값이 없으면 다운로드 기능 제한
+			if (downCheckItem.length == 0) {
+				cf_alertMessage(ETS_MSG.inf_trs_00009,'다운로드|100,000건');//{0}는 {1} 이내만 가능합니다. \n조회조건을 변경후 다운로드 받으십시오.
+				return;
+			}
+		};
+
+		$("#downPopup").css('display','block');
+		
+		
+		var windowWidth = $ (window).width();
+		if (windowWidth < 714) {
+			$(".m-black-down-bg").css("display", "block");
+			document.body.style.overflow = "hidden";
+		}else{
+			$(".m-black-down-bg").css("display", "none");
+		};
+	});
+	
+	$(".layer-close").click(function(){
+		$("#downPopup").css('display','none');
+		$(".m-black-down-bg").css("display", "none");
+		document.body.style.overflow = "unset";
+	});
+	
+	// 다운로드 팝업창 배경클릭시 닫기
+	$(".m-black-down-bg").on('touch click',function(){
+		$("#downPopup").css('display','none');
+		$(".m-black-down-bg").css('display','none');
+		document.body.style.overflow = "unset";
+	});
+	
+	// 스크린터치버튼
+	$(".screenTouchBtn").on('click touch',function(){
+		$(".board_scroll").css('overflow-x','scroll');
+		$(".screenTouchBtn").css('display','none');
+	});
+	
+	
+});
+
+//차트 타입
+var chartTypeAll; 
+
+//검색된 json 데이터
+var jsonObj;
+
+/*****************************************************
+* Function 명 : f_chartBtnShowHide
+* Function 기능설명 : 차트 타입에 따라 버튼 관련 표시
+* 작성자 : 김태일
+* 작성일 : 2023-02-22
+* 변경로그 : 
+* 2023-02-22-김태일-최초생성
+******************************************************/
+function f_chartBtnShowHide(chartType) {
+	
+	if(chartType != 'pie') {
+		// 파이차트 버튼 (수출금액, 수입금액, 수출건수, 수입건수) 숨기기
+		$('#expAmtBtn').hide();
+		$('#impAmtBtn').hide();
+	}
+	$('#expAmtBtn, #impAmtBtn').removeClass('active');
+	$('#expAmtBtn').addClass('active');
+}
+
+
+/*****************************************************
+* Function 명 : f_retrieveData
+* Function 기능설명 : 10일단위 잠정치통계 화면검색기능
+* 작성자 : 김태일
+* 작성일 : 2023-02-22
+* 변경로그 : 
+* 2023-02-22-김태일-최초생성
+******************************************************/
+function f_retrieveData(selectPaging, sortColumn='', sortOrder='') {
+	// 다운로드 팝업창 숨기기
+	$('#downPopup').hide();
+	// 네비게이션 숨기기
+	$('.loc_nav > ul > li > ul').hide();
+	// 로딩화면 표시
+	$('.loadingWrap').show();
+	
+	// 초기화면 테이블 데이터 취득
+	var callUrl = "/cts/hmpg/retrieveTentativeValues.do";
+	
+	// 정렬일경우 검색했을때 저장해놓은 json 데이터로 검색처리를 한다.
+	if (sortColumn != '' && sortOrder != ''){
+		// 전체 체크박스를 해제한다.
+		$('input[name=listItemAll]').prop('checked',false);
+		params = searchJsonData;
+		params.sortColumn = sortColumn;
+		params.sortOrder = sortOrder;
+		params.selectPaging = selectPaging;
+		params.isAllExcel = 'NO';
+	} else {
+		// 통계항목
+		statsKind = $("input[name='radioTypePc']:checked").val();
+		// 서브타이틀 취득
+		cf_titleSubNmae(statsKind);
+		
+		// 수출입구분
+		imexTpcd = $("input[name='radioImexPc']:checked").val();
+	
+		// 조회기간 구분
+		//priodKind = $("input[name='radioYearPc']:checked").val();
+		priodKind = 'MON';
+		// 조회기간 시작일
+		priodFr = '';
+		// 조회기간 종료일
+		priodTo = '';
+		// 조회일기간 구분
+		priodDate = $("input[name='radioDatePc']:checked").val();
+		
+		// 조회기간 시작일
+		priodFr = $('#ETS0100173Q_formYearMonthPc').val();
+		// 조회기간 종료일
+		priodTo = $('#ETS0100173Q_toYearMonthPc').val();
+		
+		var showPagingLine =  $('#ETS0100173Q_showPagingLine').val();
+		// 선택한 페이지 (초기 페이지는 1)
+		var params = {
+			'statsKind' : statsKind
+			,'imexTpcd' : imexTpcd
+			,'priodKind' : priodKind
+			,'priodFr' : priodFr
+			,'priodTo' : priodTo
+			,'priodDate' : priodDate
+			,'selectPaging' : selectPaging
+			,'showPagingLine' : showPagingLine
+			,'sortColumn' : sortColumn
+			,'sortOrder' : sortOrder
+		};
+		
+		
+		// 조회기간 validation
+		if( priodFr > priodTo ) {
+				cf_alertMessage(ETS_MSG.err_all_00101,"조회기간의"); //{0} 시작일이 종료일보다 미래입니다. 확인 바랍니다. 
+		// 로딩화면 숨기기
+		$('.loadingWrap').hide();
+		return false; 
+		}
+				// 검색 플래그를 Y로 바꾼다.
+				seartFlag = 'Y'; 
+				// 모바일 검색조건을 표시한다.
+				$('#searchMboxIn').css("display", "flex"); 
+		
+			// 검색건수 영역 표시
+			$('#boardArea').show();
+			// 차트영역 숨기기
+			$('#chartArea').hide();
+			$('#chartTableArea').hide();
+		// 모바일 검색창 닫는처리
+		$(".optionChangeLayer").css("display", "none");
+		
+		// 모바일 검색 조건 표시
+		$('#ETS0100173Q_btnTypeMobile').text( $("input[name='radioTypePc']:checked").next().text());  //통계항목
+		$('#ETS0100173Q_btnImexMobile').text( $("input[name='radioImexPc']:checked").next().text());  //수출입구분
+		$('#ETS0100173Q_btnYearMobile').text(priodFr + ' ~ ' + priodTo + " " + $("input[name='radioDatePc']:checked").next().text());		//조회기간
+		// 인쇄값
+		searchValue = "";
+		searchValue +="<h4>";
+		searchValue +="10일 단위 잠정치 통계";
+		searchValue +="</h4>";
+		searchValue +="<p>";
+		searchValueExcel = "";
+		searchValue +="통계항목 : " + $("input[name='radioTypePc']:checked").next().text();
+		searchValueExcel +="통계항목 : " + $("input[name='radioTypePc']:checked").next().text();
+		searchValue +="<br/>수출입구분 : " + $("input[name='radioImexPc']:checked").next().text();
+		searchValueExcel +=", 수출입구분 : " + $("input[name='radioImexPc']:checked").next().text();
+		searchValue +="<br/>조회기간 : " +priodFr+" ~ "+priodTo + ", " + $("input[name='radioDatePc']:checked").next().text(); 
+		searchValueExcel +=", 조회기간 : " +priodFr+" ~ "+priodTo + ", " + $("input[name='radioDatePc']:checked").next().text(); 
+		searchValue +="</p>";
+
+	}
+
+	var opts = 
+	{
+		url: callUrl,
+		data: params,
+		 callback : 
+		 function(result){
+			 // 조회결과가 없을 경우 
+			if (result.items.length == 0) 	{ 
+				resultFlag = 'N'; 
+			} else {	// 조회결과가 있을 경우
+				resultFlag = 'Y';
+				// 검색조건을 설정한다.
+				searchJsonData = params; 
+			}
+			
+			// 페이징            
+			$('#paginationList').empty();
+			cf_chartBtnClassOn('table');
+			
+			// 전체 건수
+			var count =  result.count;
+			// 전체 검색건수가 10만건 이하일 경우에만 다운로드 기능을 제공한다.
+			if (count <= 100000) {
+				downFlag  = 'Y';
+			} else {
+				downFlag  = 'N';
+			}
+			// 검색한 페이지
+			var searchPaging =  result.searchPaging;
+			// json 담기
+			jsonObj = result.items;
+			
+			if (count > 0) {
+				// 정렬일 경우
+				if (sortColumn != '') {
+					// 페이징 처리
+					f_pagingOrder(count, searchPaging,sortColumn,sortOrder);
+				} else {
+					// 페이징 처리
+					f_paging(count, searchPaging);
+				}
+
+			}
+			
+			$('#tableTitle').empty();
+			$('#tableTitle').html('[전체] <strong>'+count.toLocaleString('ko-KR')+'</strong> 건 / [단위] <span>천 달러</span>');
+
+			// 정렬일경우
+			if (sortColumn != '') {
+				// 테이블 출력
+				f_tableDataOrder(result.count, result.items);
+			} else {
+				// 테이블 출력
+				f_tableData(result.count, result.items);
+			}
+			// 로딩화면 숨기기
+			$('.loadingWrap').hide();
+		}
+	};
+
+	$.fn.kcs4gAjax(opts);
+	
+	/*****************************************************
+	* Function 명 : f_tableData
+	* Function 기능설명 : 검색결과 출력
+	* 작성자 : 김태일
+	* 작성일 : 2023-02-22
+	* 변경로그 : 
+	* 2023-02-22-김태일-최초생성
+	******************************************************/
+	function f_tableData(count, items) {
+		// 데이터
+		$('#trade_table').empty();
+		var innerHtml = '';
+		
+		innerHtml +='<caption>10일 단위 잠정치 통계 현황</caption>';
+		
+		innerHtml +='<colgroup>';
+		innerHtml +='<col>';
+		innerHtml +='<col>';
+		innerHtml +='<col>';
+		innerHtml +='<col>';
+		innerHtml +='<col>';
+		innerHtml +='<col>';
+		innerHtml +='<col>';
+		innerHtml +='<col>';
+		innerHtml +='<col>';
+		innerHtml +='<col>';
+		innerHtml +='<col>';
+		innerHtml +='<col>';
+		innerHtml +='<col>';
+		innerHtml +='</colgroup>';
+
+		innerHtml +='<thead>';
+		innerHtml +='<tr>';
+		innerHtml +='<th scope="col" class="borderL_0 "><input type="checkbox" id="listItemAll" name="listItemAll" onclick ="cf_listItemAll()"><label class="visually-hidden" for="listItemAll">전체 선택</label></th>';
+		innerHtml +='<th scope="col" aria-sort="none">월별<a class="sort" href="#" data-sort="PRIOD_MON" data-sort-order="down" onclick="f_tableSort(this)"><span class="visually-hidden">월별 정렬하기</span></a></th>';
+		innerHtml +='<th scope="col" aria-sort="none">기간<a class="sort" href="#" data-sort="PRIOD_DT" data-sort-order="down" onclick="f_tableSort(this)"><span class="visually-hidden" for="sort_priod_dt">기간 정렬하기</span></a></th>';
+		if (statsKind == 'ETS_MNK_1050000A') {
+			if(imexTpcd == "E") {
+				innerHtml +='<th scope="col">전체</th>';
+				innerHtml +='<th scope="col">반도체</th>';
+				innerHtml +='<th scope="col">철강제품</th>';
+				innerHtml +='<th scope="col">승용차</th>';
+				innerHtml +='<th scope="col">석유제품</th>';
+				innerHtml +='<th scope="col">무선<br>통신기기</th>';
+				innerHtml +='<th scope="col">선박</th>';
+				innerHtml +='<th scope="col">자동차부품</th>';
+				innerHtml +='<th scope="col">컴퓨터<br>주변기기</th>';
+				innerHtml +='<th scope="col">정밀기기</th>';
+				innerHtml +='<th scope="col">가전제품</th>';
+				$('#trade_table').attr("summary","조회 기간별로 전체, 반도체, 철장제품, 승용차, 석유제품, 무선 통신기기, 선박, 자동차부품, 검퓨터 주변기기, 정밀기기, 가전제품 수출액 통계를 제공하는 표입니다.");
+			} else {
+				innerHtml +='<th scope="col">전체</th>';
+				innerHtml +='<th scope="col">반도체</th>';
+				innerHtml +='<th scope="col">원유</th>';
+				innerHtml +='<th scope="col">기계류</th>';
+				innerHtml +='<th scope="col">가스</th>';
+				innerHtml +='<th scope="col">반도체<br>제조용장비</th>';
+				innerHtml +='<th scope="col">정밀기기</th>';
+				innerHtml +='<th scope="col">석유제품</th>';
+				innerHtml +='<th scope="col">무선<br>통신기기</th>';
+				innerHtml +='<th scope="col">승용차</th>';
+				innerHtml +='<th scope="col">석탄</th>';
+				$('#trade_table').attr("summary","조회 기간별로 전제, 반도체, 원유, 기계류, 가스, 반도체 제조용장비, 정밀기기, 석유제품, 무선 통신기기, 승용차, 석탄 수입액 통계를 제공하는 표입니다.");
+			}
+		} else {
+			if(imexTpcd == "E") {
+				innerHtml +='<th scope="col">전체</th>';
+				innerHtml +='<th scope="col">중국</th>';
+				innerHtml +='<th scope="col">미국</th>';
+				innerHtml +='<th scope="col">유럽연합</th>';
+				innerHtml +='<th scope="col">베트남</th>';
+				innerHtml +='<th scope="col">홍콩</th>';
+				innerHtml +='<th scope="col">일본</th>';
+				innerHtml +='<th scope="col">대만</th>';
+				innerHtml +='<th scope="col">인도</th>';
+				innerHtml +='<th scope="col">싱가포르</th>';
+				innerHtml +='<th scope="col">말레이시아</th>';
+				$('#trade_table').attr("summary","조회 기간별로 전체, 중국, 미국, 유럽연합, 베트남, 홍콩, 일본, 대만, 인도, 싱가포르, 말레이시아 수출액 통계를 제공하는 표입니다.");
+			} else {
+				innerHtml +='<th scope="col">전체</th>';
+				innerHtml +='<th scope="col">중국</th>';
+				innerHtml +='<th scope="col">미국</th>';
+				innerHtml +='<th scope="col">유럽연합</th>';
+				innerHtml +='<th scope="col">일본</th>';
+				innerHtml +='<th scope="col">베트남</th>';
+				innerHtml +='<th scope="col">호주</th>';
+				innerHtml +='<th scope="col">대만</th>';
+				innerHtml +='<th scope="col">사우디<br>아라비아</th>';
+				innerHtml +='<th scope="col">러시아연방</th>';
+				innerHtml +='<th scope="col">말레이시아</th>';
+				$('#trade_table').attr("summary","조회 기간별로 전체, 중국, 미국, 유럽연합, 일본, 베트남, 호주, 대만, 사우디아라비아, 러시아연방, 말레이시아 수입액 통계를 제공하는 표입니다.");
+			}
+		}
+		innerHtml +='</tr>';
+		innerHtml +='</thead>';
+		innerHtml +='<tbody id="tradeTableTbody">';
+		
+		// 조회결과가 있을경우
+		if (count > 0) {
+			$.each(items, function(i, item){
+				innerHtml +='<tr>';
+				innerHtml +='<td class="txt_center"><input type="checkbox" id="listItem'+i+'" name="listItem" onclick="cf_itemCheck()"><label class="visually-hidden" for="listItem'+i+'">선택</label></td>';
+				innerHtml +='<td class="txt_center">'+item.priodMon     +'</td>';
+				innerHtml +='<td class="txt_center">'+item.priodDt      +'</td>';
+				innerHtml +='<td>'+item.itemUsdAmt00 +'</td>';
+				innerHtml +='<td>'+item.itemUsdAmt01 +'</td>';
+				innerHtml +='<td>'+item.itemUsdAmt02 +'</td>';
+				innerHtml +='<td>'+item.itemUsdAmt03 +'</td>';
+				innerHtml +='<td>'+item.itemUsdAmt04 +'</td>';
+				innerHtml +='<td>'+item.itemUsdAmt05 +'</td>';
+				innerHtml +='<td>'+item.itemUsdAmt06 +'</td>';
+				innerHtml +='<td>'+item.itemUsdAmt07 +'</td>';
+				innerHtml +='<td>'+item.itemUsdAmt08 +'</td>';
+				innerHtml +='<td>'+item.itemUsdAmt09 +'</td>';
+				innerHtml +='<td>'+item.itemUsdAmt10 +'</td>';
+				innerHtml +='</tr>';
+			});
+		} else {
+			// 조회결과가 없을경우
+			innerHtml +='<tr>';
+			innerHtml +='<td colspan="14" class="txt_center noResult">조회결과가 존재하지 않습니다.</td>';
+			innerHtml +='</tr>';
+		}
+
+		innerHtml +='</tbody>';
+		innerHtml +='<tfoot id="tradeTableTfoot">';
+		innerHtml +='</tfoot>';
+		
+		$('#trade_table').html(innerHtml);
+	}
+	
+		/*****************************************************
+		* Function 명 : f_tableDataOrder
+		* Function 기능설명 : 검색결과 출력
+		* 작성자 : 김태일
+		* 작성일 : 2023-02-22
+		* 변경로그 : 
+		* 2023-02-22-김태일-최초생성
+		******************************************************/
+		function f_tableDataOrder(count, items) {
+			// 데이터
+			$('#tradeTableTbody').empty();
+			
+			var innerHtml = '';
+			var itemName = '';
+			
+			// 테이블 데이터
+			// 조회결과가 있을경우
+			if (count > 0) {
+				$.each(items, function(i, item){
+					innerHtml +='<tr>';
+					innerHtml +='<td class="txt_center"><input type="checkbox" id="listItem'+i+'" name="listItem" onclick="cf_itemCheck()"><label class="visually-hidden" for="listItem'+i+'">선택</label></td>';
+					innerHtml +='<td class="txt_center">'+item.priodMon     +'</td>';
+					innerHtml +='<td class="txt_center">'+item.priodDt      +'</td>';
+					innerHtml +='<td>'+item.itemUsdAmt00 +'</td>';
+					innerHtml +='<td>'+item.itemUsdAmt01 +'</td>';
+					innerHtml +='<td>'+item.itemUsdAmt02 +'</td>';
+					innerHtml +='<td>'+item.itemUsdAmt03 +'</td>';
+					innerHtml +='<td>'+item.itemUsdAmt04 +'</td>';
+					innerHtml +='<td>'+item.itemUsdAmt05 +'</td>';
+					innerHtml +='<td>'+item.itemUsdAmt06 +'</td>';
+					innerHtml +='<td>'+item.itemUsdAmt07 +'</td>';
+					innerHtml +='<td>'+item.itemUsdAmt08 +'</td>';
+					innerHtml +='<td>'+item.itemUsdAmt09 +'</td>';
+					innerHtml +='<td>'+item.itemUsdAmt10 +'</td>';
+					innerHtml +='</tr>';
+				});
+			} else {
+				// 조회결과가 없을경우
+				innerHtml +='<tr>';
+				innerHtml +='<td colspan="14" class="txt_center noResult">조회결과가 존재하지 않습니다.</td>';
+				innerHtml +='</tr>';
+			}
+			
+			$('#tradeTableTbody').html(innerHtml);
+		}
+	
+	/*****************************************************
+	* Function 명 : f_paging
+	* Function 기능설명 : 페이징 처리 (총데이터, 선택한 페이지넘버)
+	* 작성자 : 김태일
+	* 작성일 : 2023-02-22
+	* 변경로그 : 
+	* 2023-02-22-김태일-최초생성
+	******************************************************/
+	function f_paging(count, searchPaging) {
+		showPagingLine = $("select[name=showPagingLine]").val();
+		searchPaging = Math.max(searchPaging, 1);
+
+		var pageCount = Math.ceil(count / showPagingLine);
+
+		var leftPage = Math.floor((searchPaging - 1) / 10) * 10 + 1;
+		var rightPage = Math.min(leftPage + 9, pageCount);
+
+		var pagingHtml = '';
+
+		// 페이지가 10보다 클때 왼쪽 화살표 표시
+		if (1 < leftPage) {
+			pagingHtml += '<a class="page_prev" onclick="f_retrieveData(1)">';
+			pagingHtml += '<i class="left_more"></i>';
+			pagingHtml += '<span class="visually-hidden">처음 페이지</span>';
+			pagingHtml += '</a>';
+			pagingHtml += '<a class="page_prev" onclick="f_retrieveData('+Math.max(leftPage - 1, 1)+')">';
+			pagingHtml += '<i class="left"></i>';
+			pagingHtml += '<span class="visually-hidden">이전 페이지</span>';
+			pagingHtml += '</a>';
+		}
+
+		pagingHtml += '<ul class="pagination_lst">';
+		for (var i = leftPage; i <= rightPage; i++) {
+			if (i == searchPaging) {
+				pagingHtml += '<li onclick="f_retrieveData('+i+')"><a class="page active" href="javascript:void(0);">'+i+'</a></li>';
+			} else {
+				pagingHtml += '<li onclick="f_retrieveData('+i+')"><a class="page" href="javascript:void(0);">'+i+'</a></li>';
+			}
+		}
+		pagingHtml += '</ul>';
+		
+		if (rightPage < pageCount) {
+			pagingHtml += '<a class="page_next" onclick="f_retrieveData('+ Math.min(rightPage + 1, pageCount) +')">';
+			pagingHtml += '<i class="right"></i>';
+			pagingHtml += '<span class="visually-hidden">다음 페이지</span>';
+			pagingHtml += '</a>';
+			pagingHtml += '<a class="page_next" onclick="f_retrieveData('+pageCount+')">';
+			pagingHtml += '</a>';
+			pagingHtml += '<span class="visually-hidden">마지막 페이지</span>';
+		}
+		
+		$('#paginationList').html(pagingHtml);
+	}	
+	
+	/*****************************************************
+	* Function 명 : f_pagingOrder
+	* Function 기능설명 : 정렬 페이징 처리 (총데이터, 선택한 페이지넘버)
+	* 작성자 : 김태일
+	* 작성일 : 2023-02-22
+	* 변경로그 : 
+	* 2023-02-22-김태일-최초생성
+	******************************************************/
+	function f_pagingOrder(count, searchPaging,sortColumn,sortOrder) {
+		showPagingLine = $("select[name=showPagingLine]").val();
+		searchPaging = Math.max(searchPaging, 1);
+
+		var pageCount = Math.ceil(count / showPagingLine);
+
+		var leftPage = Math.floor((searchPaging - 1) / 10) * 10 + 1;
+		var rightPage = Math.min(leftPage + 9, pageCount);
+
+		var pagingHtml = '';
+
+		// 페이지가 10보다 클때 왼쪽 화살표 표시
+		if (1 < leftPage) {
+			pagingHtml += '<a class="page_prev" onclick="f_retrieveData(1,\''+sortColumn+'\',\''+sortOrder+'\')">';
+			pagingHtml += '<i class="left_more"></i>';
+			pagingHtml += '<span class="visually-hidden">처음 페이지</span>';
+			pagingHtml += '</a>';
+			pagingHtml += '<a class="page_prev" onclick="f_retrieveData('+Math.max(leftPage - 1, 1)+',\''+sortColumn+'\',\''+sortOrder+'\')">';
+			pagingHtml += '<i class="left"></i>';
+			pagingHtml += '<span class="visually-hidden">이전 페이지</span>';
+			pagingHtml += '</a>';
+		}
+
+		pagingHtml += '<ul class="pagination_lst">';
+		for (var i = leftPage; i <= rightPage; i++) {
+			if (i == searchPaging) {
+				pagingHtml += '<li onclick="f_retrieveData('+i+',\''+sortColumn+'\',\''+sortOrder+'\')"><a class="page active" href="javascript:void(0);">'+i+'</a></li>';
+			} else {
+				pagingHtml += '<li onclick="f_retrieveData('+i+',\''+sortColumn+'\',\''+sortOrder+'\')"><a class="page" href="javascript:void(0);">'+i+'</a></li>';
+			}
+		}
+		pagingHtml += '</ul>';
+		
+		if (rightPage < pageCount) {
+			pagingHtml += '<a class="page_next" onclick="f_retrieveData('+ Math.min(rightPage + 1, pageCount) +',\''+sortColumn+'\',\''+sortOrder+'\')">';
+			pagingHtml += '<i class="right"></i>';
+			pagingHtml += '<span class="visually-hidden">다음 페이지</span>';
+			pagingHtml += '</a>';
+			pagingHtml += '<a class="page_next" onclick="f_retrieveData('+pageCount+',\''+sortColumn+'\',\''+sortOrder+'\')">';
+			pagingHtml += '<i class="right_more"></i>';
+			pagingHtml += '<span class="visually-hidden">마지막 페이지</span>';
+			pagingHtml += '</a>';
+		}
+		
+		$('#paginationList').html(pagingHtml);
+	}
+}
+
+/*****************************************************
+* Function 명 : f_resetData
+* Function 기능설명 : 초기화
+* 작성자 : 김태일
+* 작성일 : 2023-02-22
+* 변경로그 : 
+* 2023-02-22-김태일-최초생성
+******************************************************/
+function f_resetData() {
+	// 로딩화면 숨기기
+	$('.loadingWrap').hide();
+		// 모바일 검색 숨기기
+	$('#searchMboxIn').hide();
+	// 건수, 단위 초기화
+	$('#tableTitle').empty(); 
+	cf_chartBtnClassOn('table');
+	// 다운로드 팝업창 숨기기
+	$('#downPopup').hide();
+	// 네비게이션 숨기기
+	$('.loc_nav > ul > li > ul').hide();
+	
+	//체크해제
+	$("input[name='radioYearPc']:checked").prop('checked',false);
+	$("input[name='radioDatePc']:checked").prop('checked',false);
+	$("input[name='radioImexPc']:checked").prop('checked',false);
+	//체크
+	$("input:radio[name='radioYearPc']:radio[value='YEAR']").prop('checked', true);
+	$("#yearMonthDivPc").show();
+	$("input:radio[name='radioDatePc']:radio[value='']").prop('checked', true);
+	$("input[name='radioImexPc']:radio[value='E']").prop('checked',true); 
+	
+	// 조회기간
+	ets_f_setSelectBox();
+
+	
+	// 페이징 초기화 
+	$("#paginationList").empty();
+	// 전체 건수 초기화
+	$('#tableTitle strong').text('0');
+	
+	// 테이블 페이징라인 select box 
+	$('#ETS0100173Q_showPagingLine option:eq(0)').prop('selected', true);
+	// 차트 영역을 숨긴다.
+	$('#chartArea').hide();
+	// 통계영역을 표시한다.
+	$('#boardArea').show();
+	
+	// 검색 플래그를 N으로 바꾼다.
+	seartFlag = 'N'; 
+
+	statsKind = $("input[name='radioTypePc']:checked").val();
+	// 데이터
+	$('#trade_table').empty();
+	var innerHtml = '';
+	
+	innerHtml +='<caption>10일 단위 잠정치 통계 현황</caption>';
+	
+	innerHtml +='<colgroup>';
+	innerHtml +='<col>';
+	innerHtml +='<col>';
+	innerHtml +='<col>';
+	innerHtml +='<col>';
+	innerHtml +='<col>';
+	innerHtml +='<col>';
+	innerHtml +='<col>';
+	innerHtml +='<col>';
+	innerHtml +='<col>';
+	innerHtml +='<col>';
+	innerHtml +='<col>';
+	innerHtml +='<col>';
+	innerHtml +='<col>';
+	innerHtml +='<col>';
+	innerHtml +='</colgroup>';
+
+	innerHtml +='<thead>';
+	innerHtml +='<tr>';
+	innerHtml +='<th scope="col" class="borderL_0 "><input type="checkbox" id="listItemAll" name="listItemAll" onclick ="cf_listItemAll()"><label class="visually-hidden" for="listItemAll">전체 선택</label></th>';
+	innerHtml +='<th scope="col" aria-sort="none">월별<a class="sort" href="#" data-sort="PRIOD_MON" data-sort-order="down" onclick="f_tableSort(this)"><span class="visually-hidden">월별 정렬하기</span></a></th>';
+	innerHtml +='<th scope="col" aria-sort="none">기간<a class="sort" href="#" data-sort="PRIOD_DT" data-sort-order="down" onclick="f_tableSort(this)"><span class="visually-hidden" for="sort_priod_dt">기간 정렬하기</span></a></th>';
+	if (statsKind == 'ETS_MNK_1050000A') {
+		if(imexTpcd == "E") {
+			innerHtml +='<th scope="col">전체</th>';
+			innerHtml +='<th scope="col">반도체</th>';
+			innerHtml +='<th scope="col">철강제품</th>';
+			innerHtml +='<th scope="col">승용차</th>';
+			innerHtml +='<th scope="col">석유제품</th>';
+			innerHtml +='<th scope="col">무선<br>통신기기</th>';
+			innerHtml +='<th scope="col">선박</th>';
+			innerHtml +='<th scope="col">자동차부품</th>';
+			innerHtml +='<th scope="col">컴퓨터<br>주변기기</th>';
+			innerHtml +='<th scope="col">정밀기기</th>';
+			innerHtml +='<th scope="col">가전제품</th>';
+			$('#trade_table').attr("summary","조회 기간별로 전체, 반도체, 철장제품, 승용차, 석유제품, 무선 통신기기, 선박, 자동차부품, 검퓨터 주변기기, 정밀기기, 가전제품 수출액 통계를 제공하는 표입니다.");
+		} else {
+			innerHtml +='<th scope="col">전체</th>';
+			innerHtml +='<th scope="col">반도체</th>';
+			innerHtml +='<th scope="col">원유</th>';
+			innerHtml +='<th scope="col">기계류</th>';
+			innerHtml +='<th scope="col">가스</th>';
+			innerHtml +='<th scope="col">반도체<br>제조용장비</th>';
+			innerHtml +='<th scope="col">정밀기기</th>';
+			innerHtml +='<th scope="col">석유제품</th>';
+			innerHtml +='<th scope="col">무선<br>통신기기</th>';
+			innerHtml +='<th scope="col">승용차</th>';
+			innerHtml +='<th scope="col">석탄</th>';
+			$('#trade_table').attr("summary","조회 기간별로 전제, 반도체, 원유, 기계류, 가스, 반도체 제조용장비, 정밀기기, 석유제품, 무선 통신기기, 승용차, 석탄 수입액 통계를 제공하는 표입니다.");
+		}
+	} else {
+		if(imexTpcd == "E") {
+			innerHtml +='<th scope="col">전체</th>';
+			innerHtml +='<th scope="col">중국</th>';
+			innerHtml +='<th scope="col">미국</th>';
+			innerHtml +='<th scope="col">유럽연합</th>';
+			innerHtml +='<th scope="col">베트남</th>';
+			innerHtml +='<th scope="col">홍콩</th>';
+			innerHtml +='<th scope="col">일본</th>';
+			innerHtml +='<th scope="col">대만</th>';
+			innerHtml +='<th scope="col">인도</th>';
+			innerHtml +='<th scope="col">싱가포르</th>';
+			innerHtml +='<th scope="col">말레이시아</th>';
+			$('#trade_table').attr("summary","조회 기간별로 전체, 중국, 미국, 유럽연합, 베트남, 홍콩, 일본, 대만, 인도, 싱가포르, 말레이시아 수출액 통계를 제공하는 표입니다.");
+		} else {
+			innerHtml +='<th scope="col">전체</th>';
+			innerHtml +='<th scope="col">중국</th>';
+			innerHtml +='<th scope="col">미국</th>';
+			innerHtml +='<th scope="col">유럽연합</th>';
+			innerHtml +='<th scope="col">일본</th>';
+			innerHtml +='<th scope="col">베트남</th>';
+			innerHtml +='<th scope="col">호주</th>';
+			innerHtml +='<th scope="col">대만</th>';
+			innerHtml +='<th scope="col">사우디<br>아라비아</th>';
+			innerHtml +='<th scope="col">러시아연방</th>';
+			innerHtml +='<th scope="col">말레이시아</th>';
+			$('#trade_table').attr("summary","조회 기간별로 전체, 중국, 미국, 유럽연합, 일본, 베트남, 호주, 대만, 사우디아라비아, 러시아연방, 말레이시아 수입액 통계를 제공하는 표입니다.");
+		}
+	}
+	innerHtml +='</tr>';
+	innerHtml +='</thead>';
+	innerHtml +='<tbody id="tradeTableTbody">';
+	innerHtml +='<tr>';
+	innerHtml +='<td colspan="14" class="txt_center noResult">조회조건을 선택해주세요.</td>';
+	innerHtml +='</tr>';
+	innerHtml +='</tbody>';
+	innerHtml +='<tfoot id="tradeTableTfoot">';
+	innerHtml +='</tfoot>';
+	
+	$('#trade_table').html(innerHtml);
+		
+	/* 웹 접근성 추가 - 테이블 헤더 정렬 버튼 */
+	$('.sort').attr("role","button");
+
+}
+
+/*****************************************************
+* Function 명 : f_pcToMobile
+* Function 기능설명 : pc에서 선택한 검색조건을 Mobile에도 적용
+* 작성자 : 김태일
+* 작성일 : 2023-02-22
+* 변경로그 : 
+* 2023-02-22-김태일-최초생성
+******************************************************/
+function f_pcToMobile() {
+	// 통계항목
+	var checkType = $('#retrieveSelectTypePC').val();
+	if (checkType == 'P') {
+		$('#ETS0100173Q_btnTypeMobile').text("품목");
+	} else {
+		$('#ETS0100173Q_btnTypeMobile').text("국가");
+	}
+
+	// 구분 팝업 라디오 버튼 체크 해제
+	$("input:radio[name='radioType']").prop('checked', false);
+	// 라디오버튼 체크
+	$("input:radio[name='radioType']:radio[value='" + checkType + "']").prop('checked', true);
+
+	// 수출입구분
+	var checkImex = $('#selectImexPC').val();
+	if (checkImex == 'E') {
+		$('#ETS0100173Q_btnImexMobile').text("수출");
+	} else {
+		$('#ETS0100173Q_btnImexMobile').text("수입");
+	}
+
+	// 구분 팝업 라디오 버튼 체크 해제
+	$("input:radio[name='radioImex']").prop('checked', false);
+	// 라디오버튼 체크
+	$("input:radio[name='radioImex']:radio[value='" + checkImex + "']").prop('checked', true);
+
+	// 조회기간
+	var checkYear = $('#selectYearPC').val();
+	$("input:radio[name='radioYear']").prop('checked', false);
+	$("input:radio[name='radioYear']:radio[value='" + checkYear + "']").prop('checked', true);
+
+	var checkDate = $('#selectDatePC').val();
+	$("input:radio[name='radioDate']").prop('checked
+== /cts/js/ets/hmpg/popup/ETS0100226Q.js 575
+/*****************************************************
+ * Function 명 : f_statsPopup
+ * Function 기능설명 : 통계설명 팝업창
+ * 작성자 : 김태일
+ * 작성일 : 2023-02-22
+ * 변경로그 : 
+ * 2023-02-22-김태일-최초생성
+ ******************************************************/
+ function f_statsPopup() {
+	$("#statsPopup").css('display','block');
+	$(".black-bg").css('display','block');
+	document.body.style.overflow = "hidden";
+	}
+	$(".layer-close").click(function(){
+		$("#statsPopup").css('display','none');
+		$(".black-bg").css('display','none');
+		document.body.style.overflow = "unset";
+	});
+	
+== /cts/js/hmpg/ETS0100173Q.js <HTTPError 404: 'Not Found'>
+== /cts/js/ets/hmpg/ETS0100173Q.js <HTTPError 404: 'Not Found'>
+== /js/hmpg/ETS0100173Q.js <HTTPError 404: 'Not Found'>
+}
+}
+});
+</script>
+</figure>
+</li>
+</ul>
+</div>
+</div>
+</div>
+</li>
+
+<li class="provisStat">
+<a href="javascript:void(0)"><strong onclick="f_retrieveTradePprc()" aria-label="수출입 잠정통계 보기">수출입 잠정통계</strong></a>
+<div class="topBox">
+<div class="upArea">
+<p id="pprcTitle">
+<b>&nbsp;</b>
+</p>
+<div class="btnGrp">
+<div class="ccpBtn">
+<a href="javascript:void(0)" onclick="f_ccpPop()" aria-label="수출입 잠정통계 통관실적 요약 팝업 열기">
+통관실적
+</a>
+<div class="ccpPop">
+<div class="ccpTitle">
+<span>통관실적</span>
+<a href="javascript:void(0)" onclick="f_ccpPopClose()" aria-label="수출입 잠정통계 통관실적 요약 팝업 닫기">닫기</a>
+</div>
+<div class="ccpCntWrap">
+<div class="ccpCnt">
+<p>수리일 기준 [백만 달러, %(전년동기대비)]</p>
+<ul class="values">
+<li id="pprcAggtCsclAcrsMm">
+<span>당월</span>
+
+crsEtc">
+<!-- 20230705 관세실적 팝업 띄어쓰기 조정 -->
+<li>증감율: 전년동기대비 증감율</li>
+<li></li>
+<li>수출(출항일 기준) 연간 누계: 백만 달러</li>
+</ul>
+<div class="moreInfo"><a href="javascript:ets_f_prccMenuLoad('/cts/hmpg/openETS0100173Q.do', {menuId: 'ETS_MNK_10500000'});" aria-label="10일 단위 잠정치 통계로 이동">더보기</a></div>
+</div>
+</div>
+</div>
+</div>
+<div class="imgDown" onclick="f_downImg('imgDownDiv','수출입 잠정통계')" aria-label="수출입 잠정통계 이미지 다운로드">
+<a href="javascript:void(0)">
+잠정통계
+</a>
+<div class="waitPlz">잠시후 다운로드가 시작됩니다.</div>
+</div>
+
+<div class="pdfDown"  data-attch-file-id="03RH3NlUl%2B1g%2F1cdtXwtriZXHOJ3yz9QhAOB69KapGQ%3D">
+<a href="javascript:void(0)" aria-label="수출입 잠정통계 보도자료 다운로드">
+보도자료 
+</a>
+<div class="waitPlz">잠시후 다운로드가 시작됩니다.</div>
+</div>
+
+</div>
+</div>
+<ul>
+<li class="im">
+<div class="illuBox"></div>
+<div cla
+['/cts/js/jquery-3.6.0.min.js', '/cts/js/jquery-ui.min.js', '/cts/js/jquery.min-v.js', '/cts/js/common/jquery-plugins/jquery.validate.js', '/cts/js/kcs4g/kcs4g_js_common.js', '/cts/js/kcs4g/kcs4g_history.js', '/cts/js/kcs4g/kcs4g_ajax.js', '/cts/js/kcs4g/template_ets.js', '/cts/js/ets/cmmn/ets_common.js', '/cts/js/ets/cmmn/indexMain.js', '/cts/js/common/common.js', '/cts/Highcharts-Maps-10.1.0/code/highmaps.js', '/cts/Highcharts-Maps-10.1.0/code/modules/data.js', '/cts/Highcharts-Maps-10.1.0/code/modules/exporting.js', '/cts/Highcharts-Maps-10.1.0/code/modules/offline-exporting.js', '/cts/Highcharts-Maps-10.1.0/code/modules/accessibility.js', '/cts/Highcharts-10.1.0/code/highcharts-3d.js', '/cts/Highcharts-10.1.0/code/modules/series-label.js', '/cts/Highcharts-10.1.0/code/modules/export-data.js', '/cts/Highcharts-10.1.0/code/modules/drilldown.js', '/cts/Highcharts-10.1.0/code/lib/jspdf.js', '/cts/js/bluebird.js', '/cts/js/html2canvas.js', '/cts/js/common/chartCommon.js', '/cts/js/ets/hmpg/main/main.js', '/cts/js/ets/hmpg/main/swiper-bundle.min.js', '/cts/js/ets/hmpg/main/rounded-corners.js', '/cts/js/menu.js']
