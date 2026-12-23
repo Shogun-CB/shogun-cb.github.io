@@ -60,11 +60,11 @@ def btos(d):
                     o[str(c)] = [x for x in r[i + 1:i + 3]][1].date().isoformat()
         return o
 
-    def read(w, sheet, key):
+    def read(w, sheet, key, e):
         """{(묶음, 'use'|'exp'): {조사 끝난 날: %}}"""
         it = w[sheet].iter_rows(values_only=True)
         h = [str(c) for c in next(it)]
-        e, o = ends(w), collections.defaultdict(dict)
+        o = collections.defaultdict(dict)
         qi, ai = h.index("Question"), h.index("Answer")
         for r in it:
             q = str(r[qi] or "")
@@ -81,9 +81,11 @@ def btos(d):
 
     old = book(B + "AI%20Core%20Questions.xlsx")
     P = [("all", "National", "National Estimates", None), ("size", "Employment%20Size%20Class", "Employment Size Estimates", "Empsize"), ("sector", "Sector", "Sector Estimates", "Sector")]
-    CUT, res = "2025-11", {}
+    CUT, res, E0 = "2025-11", {}, None
     for name, f, sh, key in P:
-        a, b = read(old, sh, key), read(book(B + f + ".xlsx"), "Response Estimates", key)
+        w = book(B + f + ".xlsx")
+        E0 = E0 or ends(w)                    # 옛 파일의 날짜 표는 글자라 새 파일 것을 같이 쓴다
+        a, b = read(old, sh, key, E0), read(w, "Response Estimates", key, E0)
         for k in set(a) | set(b):
             m = {}
             for day, v in sorted({**a.get(k, {}), **b.get(k, {})}.items()):
