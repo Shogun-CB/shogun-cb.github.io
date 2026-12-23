@@ -732,7 +732,7 @@ def twx(d, raw):
     c = {n: next(i for i, h in enumerate(r[0]) if h.endswith(k) and "百萬美元" in h) for n, k in (("서버·통신장비", "資通與視聽產品"), ("반도체·전자부품", "電子零組件"), ("전체", "總計"))}
     s = {}
     for a in r[1:]:
-        g = re.fullmatch(r"(\d+)年 ?(\d+)月", a[0].strip())
+        g = re.fullmatch(r"(\d+)年 ?(\d+)月", (a or [""])[0].strip())
         if g and int(g[1]) >= 107: s["%d-%02d" % (int(g[1]) + 1911, int(g[2]))] = {n: num(a[i]) for n, i in c.items()}
     x = span("2018-01", max(s))
     d["twx"] = keep(d.get("twx"), {"x": x, "v": {n: [round(s[m][n]) for m in x] for n in c}}, "twx")
