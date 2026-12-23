@@ -5,11 +5,11 @@ jobs:
   d:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    strategy: {fail-fast: false, matrix: {p: [files]}}
+    strategy: {fail-fast: false, matrix: {p: [pkl]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
-      - run: pip install -q pyarrow
+      - run: pip install -q pyarrow "pandas<2.3" "numpy<2.1"
       - run: python3 -u diag.py ${{ matrix.p }}
         env: {GH_TOKEN: "${{ github.token }}"}
