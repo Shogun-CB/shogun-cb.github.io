@@ -54,4 +54,24 @@ def eprice():
         T(f)
 def dram():
     j=J("https://api.epoch.ai/") 
+def ep2():
+    E="https://epoch.ai/data/"
+    def show(n,t,k=3):
+        r=list(csv.reader(io.StringIO(t)));print("@",n,len(r),r[0]);[print("    ",[c[:40] for c in x][:22]) for x in r[1:1+k]+r[-k:]]
+    for u in "ai_chip_trade/ai_chip_trade_by_country.csv ai_chip_trade/ai_chip_trade_by_country_breakdown.csv ai_chip_owners_cumulative_by_designer.csv ai_chip_users_year_end_by_lab.csv ai_research_use_monthly.csv math_acknowledgment_trends_monthly.csv.gz".split():
+        def f():
+            b=get(E+u,t=120)
+            if u.endswith("gz"): import gzip;b=gzip.decompress(b)
+            show(u,b.decode("utf8","replace"))
+        T(f)
+    for u in "ai_chip_components.zip frontier_lab_hiring.zip ai_chip_trade/ai_chip_trade.zip benchmark_data.zip ai_chip_owners.zip".split():
+        def f():
+            z=zipfile.ZipFile(io.BytesIO(get(E+u,t=180)));print("Z",u,[(i.filename,i.file_size) for i in z.infolist()][:90])
+            for i in z.infolist():
+                if i.filename.endswith(".csv") and (u!="benchmark_data.zip" or "metr" in i.filename.lower() or "eci" in i.filename.lower() or "capabilit" in i.filename.lower()): show(i.filename,z.read(i).decode("utf8","replace"),2)
+        T(f)
+    for u in ("https://epoch.ai/data/cve","https://epoch.ai/data/robots-built","https://epoch.ai/data/cps-swe-employment","https://epoch.ai/data/frontier-lab-hiring","https://epoch.ai/eci"):
+        def f():
+            b=get(u).decode("utf8","replace");print(u,sorted(set(re.findall(r'[\\w./:-]+\\.(?:csv|zip|parquet|json)',b)))[:30])
+        T(f)
 globals()[sys.argv[1]]()
