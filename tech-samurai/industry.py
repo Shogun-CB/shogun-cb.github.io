@@ -481,7 +481,7 @@ def cash(d, raw):
 
 PEER = {"opt": {"코히런트": "COHR", "루멘텀": "LITE", "시에나": "CIEN", "패브리넷": "FN", "크레도": "CRDO", "아리스타": "ANET"},
         "sto": {"샌디스크": "SNDK", "웨스턴디지털": "WDC", "시게이트": "STX"},
-        "soft": {"팔란티어": "PLTR", "스노우플레이크": "SNOW", "데이터독": "DDOG", "서비스나우": "NOW", "세일즈포스": "CRM", "어도비": "ADBE", "앱러빈": "APP", "클라우드플레어": "NET"},
+        "soft": {"팔란티어": "PLTR", "스노우플레이크": "SNOW", "데이터독": "DDOG", "서비스나우": "NOW", "세일즈포스": "CRM", "어도비": "ADBE", "클라우드플레어": "NET"},
         "pow": {"버티브": "VRT", "이튼": "ETN", "GE버노바": "GEV", "콴타서비스": "PWR"}}
 
 
@@ -599,7 +599,7 @@ def report(t):
                    r"Of these, %s were explicitly attributed" % N, r"as the reason for %s job cuts so far this year" % N,
                    r"cited Artificial Intelligence for %s cuts (?:so far )?in 20" % N,
                    r"So far this year, the firm has tracked %s" % N),
-            "s": f(r"(?:Since 2023|Since May of 2023|Since this reason was first tracked|Since then)[^.]{0,110}? %s (?:job )?cut" % N)}
+            "s": f(r"Since (?:2023, when|May of 2023, companies have cited|this reason was first tracked|then, companies cut)[^.]{0,110}? %s (?:job )?cut" % N)}
 
 
 def layoff(d, raw):
@@ -687,7 +687,12 @@ def gov(d, raw):
 
 
 def debt(d, raw):
-    s = {n: {q: v for q, v in inst(U.CAPEX[n][0], "LongTermNotesAndLoans" if n == "오라클" else "LongTermDebtNoncurrent").items() if qkey(q) >= qkey("1Q18")} for n in U.CAPEX}
+    T = {"오라클": ["LongTermNotesAndLoans"], "구글": ["LongTermDebtAndCapitalLeaseObligations", "LongTermDebtNoncurrent"]}      # 구글은 분기마다 이름표가 다르다
+    s = {n: {} for n in U.CAPEX}
+    for n, (c, _) in U.CAPEX.items():
+        for t in T.get(n, ["LongTermDebtNoncurrent"]):
+            s[n].update({q: v for q, v in inst(c, t).items() if qkey(q) >= qkey("1Q18")})
+    s["5사 합계"] = {q: sum(v[q] for v in s.values()) for q in s["아마존"] if all(q in v for v in s.values())}
     d["debt"] = keep(d.get("debt"), table(s, 1e9, nd=1), "debt")
 
 

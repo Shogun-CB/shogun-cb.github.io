@@ -3,7 +3,7 @@
 btos   미국 인구조사국 기업 조사(2주마다): AI 를 쓰는 기업 비중. 전체·직원 수별·업종별. 달마다 그 달에 끝난 마지막 조사를 쓴다
        2025년 11월 17일 조사부터 질문이 바뀌어 옛 파일(AI Core Questions)과 새 파일을 이어 붙이고, 끊긴 자리(cut)를 남긴다
 ramp   램프 AI 지수(매달): 램프 카드·송금 자료로 본 AI 유료 결제 기업 비중. 화면에 박힌 자료를 읽는다
-npm    npm 공식 집계: AI 코딩 도구와 개발 라이브러리 월 내려받기 수
+npm    npm 공식 집계: AI 개발 라이브러리 월 내려받기 수
 jobs   인디드 하이어링 랩: AI 언급 채용공고 비중, 소프트웨어 개발자 채용공고 지수(2020년 2월 1일 = 100)
 stack  스택오버플로에 새로 올라온 질문 수
 epoch  에포크 AI: AI 회사 연 환산 매출·챗GPT 이용자, AI 데이터센터 전력, AI 칩 판매
@@ -126,7 +126,6 @@ def ramp(d):
 
 
 # ---------- npm ----------
-TOOL = {"클로드 코드": "@anthropic-ai/claude-code", "코덱스": "@openai/codex", "제미나이 CLI": "@google/gemini-cli", "코파일럿 CLI": "@github/copilot", "오픈코드": "opencode-ai"}
 LIB = {"오픈AI": "openai", "앤트로픽": "@anthropic-ai/sdk", "구글": "@google/genai"}
 
 
@@ -140,10 +139,10 @@ def npm(d):
         return c
     o, t = d.get("npm", {}), {}
     end = (NOW.date() - datetime.timedelta(days=1)).isoformat()
-    for g, items, y0 in (("tool", TOOL, 2025), ("lib", LIB, 2023)):
+    for g, items, y0 in (("lib", LIB, 2023),):
         x, s = months(y0, 1, end[:7]), {}
         for n, p in items.items():
-            old = dict(zip(o.get(g, {}).get("x", []), o.get(g, {}).get("v", {}).get(n, [])))
+            old = dict(zip(o[g]["x"], o[g]["v"].get(n, []))) if o.get(g, {}).get("unit") == "100회" else {}
             c = {k: v * 1e6 if v is not None else 0 for k, v in old.items()}
             frm = x[max(0, len(x) - 3)] if old else x[0]      # 지난 달은 최근 석 달만 다시 센다
             y, m = map(int, frm.split("-"))
@@ -153,10 +152,10 @@ def npm(d):
                 c.update(dict.fromkeys([k for k in x if "%d-%02d" % (y, m) <= k <= b[:7]], 0))
                 for k, v in down(p, "%d-%02d-01" % (y, m), b).items(): c[k] = v
                 y, m = y2, m2
-            s[n] = [round(c[k] / 1e6, 2) if c.get(k, 0) > 5000 else None for k in x]
+            s[n] = [round(c[k] / 1e6, 4) if c.get(k, 0) > 5000 else None for k in x]
             if n0(s[n]) < 8:
                 raise RuntimeError("%s 값이 너무 적음" % n)
-        t[g] = {"x": x, "v": s, "asof": end}
+        t[g] = {"x": x, "v": s, "asof": end, "unit": "100회"}
     d["npm"] = t
 
 
