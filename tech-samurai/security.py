@@ -31,8 +31,8 @@ BR = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, 
 CO = {"팔로알토": "PANW", "포티넷": "FTNT", "크라우드스트라이크": "CRWD", "지스케일러": "ZS", "옥타": "OKTA", "센티넬원": "S"}
 
 
-def months():
-    return ["%d-%02d" % (y, m) for y in range(2023, NOW.year + 1) for m in range(1, 13) if (y, m) <= (NOW.year, NOW.month)]
+def months(start=2023):
+    return ["%d-%02d" % (y, m) for y in range(start, NOW.year + 1) for m in range(1, 13) if (y, m) <= (NOW.year, NOW.month)]
 
 
 def ransom(d):
@@ -115,12 +115,12 @@ def kev(d):
     c = collections.Counter(r["dateAdded"][:7] for r in v)
     if len(v) < 1800:
         raise RuntimeError("목록이 줄어듦: %d" % len(v))
-    x = months()
+    x = months(2022)
     d["kev"] = {"x": x, "v": [c[k] for k in x]}
 
 
 def cve(d):
-    x = months()
+    x = months(2018)
     old = dict(zip(d.get("cve", {}).get("x", []), d.get("cve", {}).get("v", [])))
     for k in x:
         if k in old and k not in x[-3:]:      # 지난 달은 최근 석 달만 다시 센다
@@ -145,7 +145,7 @@ def leak(d):
         a[b["AddedDate"][:7]] += b["PwnCount"]
     if len(r) < 800:
         raise RuntimeError("목록이 줄어듦: %d" % len(r))
-    x = months()
+    x = months(2018)
     d["leak"] = {"x": x, "v": [n[k] for k in x], "a": [round(a[k] / 1e6, 1) for k in x]}
 
 
@@ -254,14 +254,14 @@ def coin(d):
         k = datetime.datetime.fromtimestamp(r["date"], datetime.timezone.utc).strftime("%Y-%m")
         n[k] += 1
         a[k] += float(r.get("amount") or 0) / 1e6
-    x = months()
+    x = months(2018)
     d["coin"] = {"x": x, "v": [n[k] for k in x], "a": [round(a[k], 1) for k in x]}
 
 
 def kevco(d):
     v = json.loads(get("https://raw.githubusercontent.com/cisagov/kev-data/HEAD/known_exploited_vulnerabilities.json"))["vulnerabilities"]
     co = {"마이크로소프트": "Microsoft", "시스코": "Cisco", "포티넷": "Fortinet", "이반티": "Ivanti", "팔로알토": "Palo Alto Networks"}
-    qs = ["%dQ%02d" % (q, y % 100) for y in range(2023, NOW.year + 1) for q in (1, 2, 3, 4) if (y, q) <= (NOW.year, (NOW.month + 2) // 3)]
+    qs = ["%dQ%02d" % (q, y % 100) for y in range(2022, NOW.year + 1) for q in (1, 2, 3, 4) if (y, q) <= (NOW.year, (NOW.month + 2) // 3)]
     c = collections.Counter((r["vendorProject"].strip(), "%dQ%s" % ((int(r["dateAdded"][5:7]) + 2) // 3, r["dateAdded"][2:4])) for r in v)
     if not all(any(c[e, q] for q in qs) for e in co.values()):
         raise RuntimeError("회사 이름 표기가 바뀜")
@@ -316,7 +316,7 @@ def health(d):
         m, _, y = x[4].split("/")
         n[y + "-" + m] += 1
         a[y + "-" + m] += int(x[3] or 0)
-    x = months()
+    x = months(2018)
     while not n[x[-1]]:                       # 신고가 공개되기까지 몇 주 걸린다. 아직 하나도 없는 달은 뺀다
         x.pop()
     d["health"] = {"x": x, "v": [n[k] for k in x], "a": [round(a[k] / 1e4) for k in x]}

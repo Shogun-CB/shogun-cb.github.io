@@ -147,4 +147,9 @@ def xs():
     for m in sorted(S,key=lambda m:-len(S[m])):
         q=sorted(S[m],key=I.qkey)
         if len(q)>2 or q[-1][2:]=="26": print(len(q),m[:80],q[0],round(S[m][q[0]]/1e6),q[-1],round(S[m][q[-1]]/1e6))
+def rl():
+    for y in range(2019,2024):
+        r=J("https://www.ransomlook.io/api/posts?from=%d-01-01&to=%d-12-31"%(y,y),t=180);r=r if isinstance(r,list) else r["posts"];print(y,len(r),sorted(collections.Counter(a["discovered"][:7] for a in r).items()))
+def sc():
+    k=sys.argv[2];os.system("python3 -u tech-samurai/security.py "+k);print("JSON"+json.dumps(json.load(open("tech-samurai/security.json"))[k],ensure_ascii=False,separators=(",",":")))
 globals()[sys.argv[1]]()
