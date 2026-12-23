@@ -21,6 +21,7 @@ jobs:
         with:
           python-version: "3.12"
       # 미국 의료정보 유출은 화면에서 내려받아야 해서 브라우저가 필요하다
+      - run: pip install -q pypdf cryptography
       - run: pip install -q playwright && playwright install --with-deps chromium > /dev/null
         continue-on-error: true
       - name: 자료 받기

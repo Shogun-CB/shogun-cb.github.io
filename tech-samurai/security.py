@@ -8,6 +8,11 @@ cve     미국 국립표준기술연구소(NIST) 취약점 데이터베이스에
 leak    해브아이빈폰드(HIBP)에 새로 등록된 개인정보 유출 사건 수와 계정 수
 taiwan  대만 보안장비 제조사 란너·에이윈 월매출. 거래소 공개 자료에서 새 달을 붙인다
 health  미국 보건복지부에 신고된 의료정보 유출(500명 이상). 신고한 달별 건수와 피해자 수. 사이트가 화면으로만 자료를 줘서 플레이라이트로 받는다
+fund    핀포인트: 보안 스타트업 투자금(mil USD)과 인수 건수, 달별
+phish   피싱방지실무그룹(APWG) 분기 보고서 PDF 에서 달별 피싱 사이트 수를 읽는다. 새 분기 보고서가 뜨면 붙인다
+cyins   마시 글로벌 보험지수: 사이버 보험료 등락률(YoY). 첫 화면이 새 분기로 바뀌면 붙인다
+coin    디파이라마: 가상자산 해킹 건수와 피해액(mil USD), 달별
+kevco   kev 목록을 회사별·분기별로 센다
 hand    사람이 보고서에서 옮긴 값. 새 보고서가 나오면 아래 KR·COV·DDOS·ARR·NNEW 에 더한다
         KR 한국인터넷진흥원 반기 신고 · COV 코브웨어 분기 몸값 · DDOS 클라우드플레어 분기 보고서 · ARR·NNEW 실적 보도자료(8-K)의 연간 반복 매출
 사용: python3 security.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다
@@ -19,6 +24,7 @@ from update import get
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "security.json")
 NOW = datetime.datetime.now(datetime.timezone.utc)
+BR = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140 Safari/537.36", "Accept": "text/html,application/pdf,*/*"}
 CO = {"팔로알토": "PANW", "포티넷": "FTNT", "크라우드스트라이크": "CRWD", "지스케일러": "ZS", "옥타": "OKTA", "센티넬원": "S"}
 
 
@@ -165,6 +171,100 @@ COV = [("4Q24", 553959, 110890), ("1Q25", 552777, 200000), ("2Q25", 1130070, 400
        ("4Q25", 591988, 325000), ("1Q26", 680081, 300750), ("2Q26", 1880612, 150000), ("3Q26", 1025278, 400000)]
 
 
+MON = {m: i + 1 for i, m in enumerate("January February March April May June July August September October November December".split())}
+
+
+def text(b):
+    import html, re
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<(script|style).*?</\1>|<[^>]+>", " ", b.decode("utf-8", "replace"), flags=re.S)))
+
+
+def fund(d):
+    import re
+    t = text(get("https://pinpointsearchgroup.com/cybersecurity-industry-reports/", headers=BR))
+    m = {"%s-%02d" % (y, MON[n]): (round(float(a.replace(",", "")) * (1000 if u == "B" else 1), 1), int(k))
+         for n, y, a, u, k in re.findall(r"(%s) (20\d\d) \$([\d.,]+)([BM]) raised · \d+ rounds · (\d+) M&A" % "|".join(MON), t)}
+    old = d.get("fund", {})
+    m = {**{k: (a, b) for k, a, b in zip(old.get("x", []), old.get("v", []), old.get("m", []))}, **m}
+    x = sorted(k for k in m if k >= "2021")
+    if len(x) < 71 or len(x) != (int(x[-1][:4]) - 2021) * 12 + int(x[-1][5:]):
+        raise RuntimeError("빠진 달이 있음: %d" % len(x))
+    d["fund"] = {"x": x, "v": [m[k][0] for k in x], "m": [m[k][1] for k in x]}
+
+
+def phish(d):
+    import io, re
+    from pypdf import PdfReader
+    old = d.get("phish", {"x": [], "v": []})
+    m = dict(zip(old["x"], old["v"]))
+    y, q = 2022, 1
+    while (y, q) < (NOW.year, (NOW.month + 2) // 3):
+        ks = ["%d-%02d" % (y, q * 3 - 2 + i) for i in range(3)]
+        if not all(k in m for k in ks):
+            try:
+                b = get("https://docs.apwg.org/reports/apwg_trends_report_q%d_%d.pdf" % (q, y), headers=BR, tries=2)
+            except Exception as e:
+                age = (NOW.date() - datetime.date(y + q // 4, q * 3 % 12 + 1, 1)).days
+                if age < 150:                 # 보고서는 분기가 끝나고 두세 달 뒤에 나온다
+                    print("phish %dQ%d 아직 없음" % (q, y)); break
+                raise
+            t = "\n".join(g.extract_text() or "" for g in PdfReader(io.BytesIO(b)).pages[:6])
+            f = re.search(r"Number of unique phishing Web ?sites[^\d]*([\d,]{6,}) +([\d,]{6,}) +([\d,]{6,})", t, re.I)
+            if not f:
+                raise RuntimeError("%dQ%d 보고서에서 숫자를 못 찾음" % (q, y))
+            m.update({k: int(v.replace(",", "")) for k, v in zip(ks, f.groups())})
+        y, q = (y, q + 1) if q < 4 else (y + 1, 1)
+    x = sorted(m)
+    d["phish"] = {"x": x, "v": [m[k] for k in x]}
+
+
+# 마시 분기 보도자료에서 옮긴 지난 분기 값, %
+CYINS = [("3Q22", 53), ("4Q22", 28), ("1Q23", 11), ("2Q23", 1), ("3Q23", -2), ("4Q23", -3), ("1Q24", -6), ("2Q24", -6), ("3Q24", -6), ("4Q24", -7),
+         ("1Q25", -6), ("2Q25", -7), ("3Q25", -6), ("4Q25", -7), ("1Q26", -5), ("2Q26", -4), ("3Q26", -4)]
+
+
+def cyins(d):
+    import re
+    old = d.get("cyins") or {"x": [q for q, _ in CYINS], "v": [v for _, v in CYINS]}
+    t = text(get("https://www.marsh.com/en/services/international-placement-services/insights/global-insurance-market-index.html", headers=BR))
+    q = re.search(r"Global product line trends, Q([1-4]) 20(\d\d)", t)
+    c = re.search(r"Cyber insurance rates (?:(declin|decreas|fell|increas|rose)\w*(?: by)? (\d+)%|(?:were|remained) (flat))", t)
+    if not q or not c:
+        raise RuntimeError("보험료 문장을 못 찾음")
+    k, v = "%sQ%s" % q.groups(), 0 if c.group(3) else int(c.group(2)) * (1 if c.group(1) in ("increas", "rose") else -1)
+    if k in old["x"]:
+        old["v"][old["x"].index(k)] = v
+    else:
+        n = "%dQ%02d" % (int(old["x"][-1][0]) % 4 + 1, int(old["x"][-1][2:]) + (old["x"][-1][0] == "4"))
+        if k != n:
+            raise RuntimeError("건너뛴 분기가 있음: %s 다음 %s" % (old["x"][-1], k))
+        old["x"].append(k); old["v"].append(v)
+    d["cyins"] = old
+
+
+def coin(d):
+    j = json.loads(get("https://api.llama.fi/hacks"))
+    if len(j) < 1300:
+        raise RuntimeError("목록이 줄어듦: %d" % len(j))
+    n, a = collections.Counter(), collections.Counter()
+    for r in j:
+        k = datetime.datetime.fromtimestamp(r["date"], datetime.timezone.utc).strftime("%Y-%m")
+        n[k] += 1
+        a[k] += float(r.get("amount") or 0) / 1e6
+    x = months()
+    d["coin"] = {"x": x, "v": [n[k] for k in x], "a": [round(a[k], 1) for k in x]}
+
+
+def kevco(d):
+    v = json.loads(get("https://raw.githubusercontent.com/cisagov/kev-data/HEAD/known_exploited_vulnerabilities.json"))["vulnerabilities"]
+    co = {"마이크로소프트": "Microsoft", "시스코": "Cisco", "포티넷": "Fortinet", "이반티": "Ivanti", "팔로알토": "Palo Alto Networks"}
+    qs = ["%dQ%02d" % (q, y % 100) for y in range(2023, NOW.year + 1) for q in (1, 2, 3, 4) if (y, q) <= (NOW.year, (NOW.month + 2) // 3)]
+    c = collections.Counter((r["vendorProject"].strip(), "%dQ%s" % ((int(r["dateAdded"][5:7]) + 2) // 3, r["dateAdded"][2:4])) for r in v)
+    if not all(any(c[e, q] for q in qs) for e in co.values()):
+        raise RuntimeError("회사 이름 표기가 바뀜")
+    d["kevco"] = {"x": qs, "v": {n: [c[e, q] for q in qs] for n, e in co.items()}}
+
+
 # 클라우드플레어가 막은 네트워크 디도스 공격, 만 건. 3Q24~3Q26 은 분기 보고서 값.
 # 1Q24·2Q24 는 1Q25 보고서의 YoY 509%, 3Q24 보고서의 QoQ 51% 로, 4Q25 는 25년 연간 3,440만에서 앞 세 분기를 빼서 구했다
 DDOS = [("1Q24", 276), ("2Q24", 199), ("3Q24", 300), ("4Q24", 340), ("1Q25", 1680), ("2Q25", 320), ("3Q25", 590), ("4Q25", 850),
@@ -232,7 +332,7 @@ def hand(d):
 def main():
     raw = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else "{}"
     bad = []
-    for name in sys.argv[1:] or ["ransom", "ai", "stocks", "kev", "cve", "leak", "taiwan", "health", "hand"]:
+    for name in sys.argv[1:] or ["ransom", "ai", "stocks", "kev", "cve", "leak", "taiwan", "health", "fund", "phish", "cyins", "coin", "kevco", "hand"]:
         d = json.loads(raw)
         try:
             globals()[name](d)
