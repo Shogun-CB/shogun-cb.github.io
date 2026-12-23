@@ -21,11 +21,9 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -q openpyxl
-      - name: 임시 확인
-        run: curl -sS -m 30 -w '\n%{http_code}\n' https://06.ai/robots.txt | head -40
       - name: 자료 받기
         id: up
-        run: python3 -u tech-samurai/ai.py epoch est
+        run: python3 -u tech-samurai/ai.py
       # 한 곳이 실패해도 나머지에서 받은 것은 올린다
       - name: 올리기
         if: always() && steps.up.outcome != 'skipped'
