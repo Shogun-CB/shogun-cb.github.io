@@ -17,6 +17,8 @@ ms      마이크로소프트 보안 업데이트 안내: 달마다 고친 자�
 gov     미국 연방 지출 공개 사이트: 팔란티어가 받은 정부 계약 금액
 debt    미국 증권거래위원회: 빅테크 5사 장기 빚
 elecp   미국 에너지정보청 861M: 미국·버지니아 전기요금, 데이터센터가 몰리는 주의 상업용 전력 판매
+jpx     일본 재무성 무역통계: 반도체 장비 국가별 수출
+two     대만 경제부: 서버·통신장비와 반도체·전자부품 수출수주
 twx     대만 재정부: 서버·통신장비와 반도체·전자부품 수출
 epoch   에포크 AI(CC BY 4.0): 미국 개발자 취업자, 영국 해킹 유출 신고, 논문에 AI를 썼다고 밝힌 비율, 오픈AI·앤트로픽 채용공고
 hub     허깅페이스 모델 목록: 공개 모델을 고쳐 올린 사람 수, 바탕이 된 모델별
@@ -192,6 +194,42 @@ def nl(d, raw):
     if sum(s[-1] for s in v.values()) < 100:
         raise RuntimeError("네덜란드 %s 값이 너무 작음" % last)
     d["nl"] = keep(d.get("nl"), {"x": x[2:], "v": {n: [round(sum(s[i - 2:i + 1]) / 3) for i in range(2, len(x))] for n, s in v.items()}}, "nl")   # 석 달 평균, mil EUR
+
+
+JPX = "https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013180&tclass2=000001013181&cycle_facet=cycle&tclass3val=0&metadata=1&data=1"
+
+
+def jpx(d, raw):
+    """일본 재무성 무역통계 품목별·국가별 수출(정부통계 포털 파일, 열쇠 없음). HS 848620 만 쓴다: 디스플레이 장비(848630)와 부품(848690)은 빠진다.
+    해마다 84·85류 파일 하나(6MB)에 1월부터의 달이 모두 들어 있다. 새 달이 나오면 파일 번호나 공개일이 바뀐다"""
+    P = {"103": "한국", "106": "대만", "105": "중국", "304": "미국", "112": "싱가포르"}
+    R = raw.setdefault("jpx", {})
+    yy = {int(y): m for y, m in re.findall(r"year=(\d{4})0&(?:amp;)?month=(\d+)", get(JPX, timeout=90).decode("utf-8", "replace"))}
+    if max(yy) < NOW.year - 1: raise RuntimeError("해 목록을 못 읽음 %s" % sorted(yy)[-3:])
+    for y in range(2017, max(yy) + 1):
+        if str(y) in R and y < max(yy) - 1: continue             # 확정된 옛 해
+        t = get(JPX + "&year=%d0&month=%s" % (y, yy[y]), timeout=90).decode("utf-8", "replace")
+        g = re.search(r"84-85類.*?file-download\?statInfId=(\d+)&(?:amp;)?fileKind=1", t, re.S)
+        if not g: raise RuntimeError("%d년 파일 주소를 못 찾음" % y)
+        day = re.findall(r"20\d\d-\d\d-\d\d", g[0])
+        mark = g[1] + (" " + day[0] if day else "")
+        if R.get(str(y), {}).get("id") == mark: continue
+        v = collections.defaultdict(lambda: [0] * 12)
+        for r in csv.DictReader(io.StringIO(get("https://www.e-stat.go.jp/stat-search/file-download?statInfId=%s&fileKind=1" % g[1], timeout=180).decode("utf-8-sig"))):
+            if not r["HS"].strip("' ").startswith("848620"): continue
+            if int(r["Year"]) != y: raise RuntimeError("%d년 파일에 다른 해가 들어 있음" % y)
+            for i, m in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()):
+                k = int(r["Value-" + m] or 0)
+                v["전체"][i] += k
+                if r["Country"].strip() in P: v[P[r["Country"].strip()]][i] += k
+        if not v["전체"][0]: raise RuntimeError("%d년 848620 이 비어 있음" % y)
+        R[str(y)] = {"id": mark, "v": v}
+        print("일본 장비 수출", y, mark, round(sum(v["전체"]) / 1e6), "bil JPY", flush=True)
+    x = [m for m in span("2017-01", "%d-12" % max(yy)) if R[m[:4]]["v"]["전체"][int(m[5:]) - 1]]
+    if x != span(x[0], x[-1]): raise RuntimeError("가운데 빈 달이 있음")
+    v = {n: [R[m[:4]]["v"].get(n, [0] * 12)[int(m[5:]) - 1] / 1e6 for m in x] for n in ["전체"] + list(P.values())}      # 천 엔 → bil JPY
+    d["jpx"] = keep(d.get("jpx"), {"x": x, "v": {"전체": [round(a, 1) for a in v.pop("전체")]}}, "jpx")
+    d["jpc"] = keep(d.get("jpc"), {"x": x[2:], "v": {n: [round(sum(s[i - 2:i + 1]) / 3, 1) for i in range(2, len(x))] for n, s in v.items()}}, "jpc")      # 석 달 평균
 
 
 # ---------- 미국 통계청 수입 원자료 ----------
@@ -1035,7 +1073,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3}
 
 
 def stale(d):
@@ -1048,7 +1086,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "two", "epoch", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
+JOBS = ["twx", "two", "jpx", "epoch", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "fast", "aivul", "govs", "twe"]
 
 
