@@ -145,27 +145,35 @@ def rent(d):
 LAB = {"앤트로픽": "anthropic", "오픈AI": "openai", "구글": "google", "xAI": "xai", "딥시크": "deepseek", "알리바바": "alibaba"}
 
 
+# 24년 1월~25년 8월은 LM아레나가 그때 올린 순위표 파일(허깅페이스 lmarena-ai/chatbot-arena-leaderboard 의 elo_results_날짜.pkl, 그달 마지막 것)에서 옮겼다.
+# 지금 주는 자료에는 그 뒤 없어진 모델(제미나이 2.5 프로 시험판 등)이 빠져 있어서다. 남아 있는 모델의 점수는 두 자료가 같다. 순서는 LAB 과 같다
+ARENA_OLD = {
+    "2024-01": [1150, 1249, 1215, None, None, 1034], "2024-02": [1150, 1254, 1218, None, 1080, 1147], "2024-03": [1254, 1251, 1204, None, 1075, 1148],
+    "2024-04": [1251, 1257, 1248, None, 1079, 1153], "2024-05": [1248, 1287, 1268, None, 1077, 1184], "2024-06": [1271, 1287, 1266, None, 1179, 1185],
+    "2024-07": [1271, 1286, 1266, None, 1221, 1187], "2024-08": [1270, 1316, 1301, 1295, 1219, 1187], "2024-09": [1269, 1339, 1299, 1293, 1252, 1257],
+    "2024-10": [1286, 1340, 1303, 1290, 1256, 1263], "2024-11": [1282, 1361, 1365, 1289, 1258, 1263], "2024-12": [1283, 1365, 1373, 1288, 1315, 1279],
+    "2025-01": [1284, 1365, 1382, 1288, 1358, 1282], "2025-02": [1313, 1377, 1385, 1288, 1363, 1335], "2025-03": [1306, 1406, 1440, 1404, 1370, 1340],
+    "2025-04": [1301, 1418, 1439, 1402, 1373, 1340], "2025-05": [1296, 1409, 1446, 1399, 1368, 1337], "2025-06": [1373, 1428, 1477, 1422, 1424, 1388],
+    "2025-07": [1375, 1431, 1474, 1438, 1426, 1390], "2025-08": [1417, 1429, 1466, 1431, 1424, 1429],
+}
+
+
 def arena(d):
     import pyarrow.parquet as pq
     b = get("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/full-00000-of-00001.parquet", timeout=240)
     t = pq.read_table(io.BytesIO(b))
     r = [q for q in t.to_pylist() if q.get("category", "overall") == "overall"]
-    s = collections.defaultdict(dict)
-    inv = {v: k for k, v in LAB.items()}
+    inv, s = {v: k for k, v in LAB.items()}, collections.defaultdict(lambda: collections.defaultdict(dict))
     for q in r:
         n, k = inv.get(str(q["organization"]).lower()), str(q["leaderboard_publish_date"])[:10]
-        if n: s[n][k] = max(s[n].get(k, 0), round(float(q["rating"])))
-    al = sorted({k for m in s.values() for k in m})
-    fresh(al[-1], 30, "LM아레나")
-    x, e = [], iso(al[-1])
-    while e >= iso("2025-07-01"):          # 2025년 6월 전은 점수 기준이 다르다
-        x.append(e.isoformat()); e -= 7 * DAY
-    x.reverse()
-
-    def at(m, e):                                      # 그날까지 나온 가장 최근 순위표
-        k = [q for q in m if q <= e]
-        return m[max(k)] if k and (iso(e) - iso(max(k))).days <= 28 else None
-    d["arena"] = {"x": x, "v": {n: [at(s[n], e) for e in x] for n in LAB}}
+        if n: s[k[:7]][k][n] = max(s[k[:7]][k].get(n, 0), round(float(q["rating"])))
+    fresh(max(k for m in s.values() for k in m), 30, "LM아레나")
+    raw = {m: dict(zip(LAB, v)) for m, v in ARENA_OLD.items()}
+    raw.update(d.get("arena", {}).get("raw", {}))
+    x = months("2024-01", max(s))
+    for m in x:                                        # 그달 마지막 순위표. 없어진 모델이 나중에 자료에서 빠지므로 지난 달 값은 굳힌다
+        if m in s and (m not in raw or m in x[-2:]): raw[m] = s[m][max(s[m])]
+    d["arena"] = {"x": x, "v": {n: [raw.get(m, {}).get(n) for m in x] for n in LAB}, "raw": raw}
 
 
 # ---------- 전력 ----------
