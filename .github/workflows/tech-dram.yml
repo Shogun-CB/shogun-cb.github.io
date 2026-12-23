@@ -25,7 +25,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       - name: 새 표 찾기
         id: up
-        run: python3 -u tech-samurai/_t.py
+        run: python3 -u tech-samurai/dram.py update $DAYS
       # 한쪽 증권사가 실패해도 다른 쪽에서 읽은 것은 올린다
       - name: 올리기
         if: always() && steps.up.outcome != 'skipped'
