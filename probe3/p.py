@@ -15,17 +15,13 @@ def T(f,*a):
 
 def cp():
     L=[]
-    for k in ("2","3"): L+=re.findall(r"<loc>(https://blog\.checkpoint\.com/[^<]+)</loc>\s*<lastmod>([^<]+)",get("https://blog.checkpoint.com/post-sitemap%s.xml"%k).decode())
-    P=[u for u,d in dict(L).items() if re.search(r"(january|february|march|april|may|june|july|august|september|october|november|december)-202[4-6]|q[1-4]-202[2-6]|202[2-6]-q[1-4]|weekly-(cyber-)?attacks|global-cyber|cyber-attacks-(in|per|rem|incr|rise|surge)",u)]
-    print(len(L),len(P))
-    for u in P:
-        try:
-            t=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<(script|style).*?</\1>"," ",get(u).decode("utf-8","replace")))))
-            D=re.search(r"((?:January|February|March|April|May|June|July|August|September|October|November|December) \d+, 20\d\d)",t)
-            g=[t[max(0,m.start()-110):m.end()+90] for m in re.finditer(r"\b\d,\d{3}\b",t) if re.search("week",t[max(0,m.start()-110):m.end()+90]) and re.search("organi",t[max(0,m.start()-110):m.end()+90])]
-            print("@@",u[28:],D and D[1],g[:2])
-        except Exception as e: print("!!",u,repr(e)[:100])
-        time.sleep(.4)
+    for k in ("2","3"): L+=re.findall(r"<loc>(https://blog\.checkpoint\.com/[^<]+)</loc>",get("https://blog.checkpoint.com/post-sitemap%s.xml"%k).decode())
+    W=("weekly-cyber-attacks-increased-by-32","38-increase-in-2022","global-cyberattacks-continue-to-rise","average-weekly-global-cyberattacks-peak","shifting-attack-landscapes","30-increase-in-q2-2024","a-closer-look-at-q3-2024","q1-2025-global","surge-21-in-q2-2025","july-snapshot","threats-august-2025","threats-september-2025","surge-in-october-2025","increase-in-november-2025","in-december-2025","rise-in-january-2026","in-february-2026","march-2026-cyber","april-2026-as","ease-in-may-2026","june-2026-attack","july-2026-cyber","august-2026-cyber","september-2026-cyber","october-2026-cyber","november-2026-cyber")
+    for w in W[int(sys.argv[2])::3]:
+        for u in [u for u in L if w in u]:
+            b=get(u).decode("utf-8","replace");t=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",b)))
+            g=[t[max(0,m.start()-110):m.end()+100] for m in re.finditer(r"\b\d[,.]?\d{3}\b",t) if re.search("week",t[max(0,m.start()-110):m.end()+90])]
+            print("@@",u[28:90],len(b),re.findall(r"<title>([^<]*)",b)[:1],g[:3]);time.sleep(12)
 def ft():
     j=J("https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",t=200)["facts"]
     for ns in j:
