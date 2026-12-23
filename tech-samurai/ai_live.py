@@ -2,7 +2,6 @@
 
 모두 달마다 묶고, 구할 수 있으면 2023년 12월부터 담는다. 마지막 달은 지금까지 모인 날만으로 낸 값이다.
 git    깃허브 공개 저장소에 올라온 코드 제출(PR) 가운데 AI 도구가 만든 가지 이름(codex/·claude/ …)으로 센 것
-tool   npm 공식 집계: AI 코딩 도구 내려받기. 도구가 나온 달부터
 sdk    파이썬 공식 저장소 내려받기 기록(ClickHouse 공개 창고 ClickPy). 미러 복사는 뺀다
 rent   회사별 H100 요금표: 스카이파일럿이 매일 받아 두는 클라우드 요금표의 깃 기록
 gpuw   GPU 종류별 대여료: GetDeploying (CC BY 4.0). 1년만 주므로 쌓아 간다
@@ -51,30 +50,7 @@ def fresh(day, limit, name):
 
 
 # ---------- 내려받기 ----------
-TOOL = {"클로드 코드": "@anthropic-ai/claude-code", "코덱스": "@openai/codex", "제미나이 CLI": "@google/gemini-cli", "코파일럿 CLI": "@github/copilot", "오픈코드": "opencode-ai"}
 SDK = {"openai": "오픈AI", "anthropic": "앤트로픽", "google-generativeai": "구글", "google-genai": "구글"}      # 구글은 옛 것과 새 것(24년 12월)을 더한다
-
-
-def tool(d):
-    s = {}
-    for n, p in TOOL.items():
-        m, a = {}, iso("2025-02-01")
-        while a < D0:                                  # 한 번에 18개월까지만 준다
-            b = min(a + 365 * DAY, D0 - DAY)
-            j = json.loads(get("https://api.npmjs.org/downloads/range/%s:%s/%s" % (a, b, p), tries=6))
-            m.update({r["day"]: r["downloads"] for r in j["downloads"]}); a = b + DAY; time.sleep(4)
-            if a >= D0: break
-        while m and not m[max(m)]: m.pop(max(m))      # 아직 집계 안 된 날은 0 으로 온다
-        for k in sorted(m):                            # 처음 나오기 전 날도 0 으로 온다
-            if m[k]: break
-            del m[k]
-        # 하루만 비정상으로 튄 날(앞뒤 2주 가운데값의 8배 넘음)은 뺀다
-        for k in list(m):
-            v = sorted(m[q] for q in ((iso(k) + i * DAY).isoformat() for i in range(-14, 15)) if m.get(q) is not None)
-            if m[k] > 5e6 and m[k] > 8 * v[len(v) // 2]: m[k] = None
-        print(n, "첫날", min(m), "끝날", max(m)); s[n] = m
-    fresh(max(max(m) for m in s.values()), 5, "npm")
-    d["tool"] = monthly(s, min(min(m) for m in s.values())[:7])
 
 
 def click(q):
@@ -245,7 +221,7 @@ def git(d):
 def main():
     raw = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else "{}"
     bad = []
-    for name in sys.argv[1:] or ["tool", "sdk", "rent", "gpuw", "arena", "grid", "git"]:
+    for name in sys.argv[1:] or ["sdk", "rent", "gpuw", "arena", "grid", "git"]:
         d = json.loads(raw)
         try:
             globals()[name](d)
