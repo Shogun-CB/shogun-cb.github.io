@@ -1,77 +1,110 @@
-import json,sys,re,urllib.request,urllib.parse,io,zipfile,collections,time,html,csv
+import json,sys,re,urllib.request,urllib.parse,io,zipfile,collections,time,html,csv,os
 UA={"User-Agent":"Mozilla/5.0 (compatible; tech-samurai-bot/1.0)"}
 def get(u,data=None,h={},t=60):
     for i in range(3):
         try: return urllib.request.urlopen(urllib.request.Request(u,data=data,headers={**UA,**h}),timeout=t).read()
         except urllib.error.HTTPError as e:
             if e.code<500 or i==2: raise
+        except Exception:
+            if i==2: raise
         time.sleep(3)
 def J(u,**k): return json.loads(get(u,**k))
-def T(f):
-    try: f()
-    except Exception as e: print("!!",repr(e)[:300])
-def epoch():
-    b=get("https://epoch.ai/topics/ai-impacts").decode("utf8","replace");L=sorted(set(re.findall(r'href="(/data/[^"#?]+)"',b)));print(len(L),L)
-    S=set(re.findall(r'/data/ai-impacts/series/[\w./-]+?\.csv',b));print(S)
-    for u in L[:80]:
-        try: S|=set(re.findall(r'/data/ai-impacts/series/[\w./-]+?\.csv',get("https://epoch.ai"+u).decode("utf8","replace")))
-        except Exception as e: print(u,repr(e)[:80])
-    for s in sorted(S):
-        try: t=get("https://epoch.ai"+s).decode("utf8","replace").strip().split("\n");print("@",s.split("/")[-1],len(t),"|",t[0][:200],"|",t[1][:120],"|",t[-1][:160])
-        except Exception as e: print(s,repr(e)[:80])
-def fred():
-    for s in "MHHNGSP PNGASUSUSDM PURANUSDM PALUMUSDM IPG3344S CAPUTLG3344S IPG334S IR213 IR21320 IQ213 PCU334413334413 PCU3344133344131 PCU3341113341115 WPU1178 A34SNO AMTMNO PCU335312335312 WPU117409 PCU333611333611 PCU3336113336111 DGORDER A33SNO CES4348400001 CES2023800001 CES2023821001 WPU3911 CUSR0000SEHF01 TTLCONS PCU221110221110 NEWORDER U34SNO U33SNO UMTMNO CES3133440001 CES3133410001 WPSFD41312 JTSJOL PCU5112105112105 PCU511210511210 PCU518210518210 BUSAPPWNSAUS".split():
+def T(f,*a):
+    try: f(*a)
+    except Exception as e: print("!!",a,repr(e)[:300])
+def xb():
+    import xml.etree.ElementTree as E
+    for n,c in (("NVDA",1045810),("AMAT",6951),("LRCX",707549),("KLAC",319201),("CAT",18230),("CMI",26172),("MRVL",1835632),("TER",97210),("GEV",1996810),("AVGO",1730168),("MU",723125),("DLR",1297996),("EQIX",1101239),("STX",1137789),("SNDK",2023554),("PLTR",1321655),("MSFT",789019),("BE",1664703),("GLW",24741),("APH",820313)):
         try:
-            t=get("https://fred.stlouisfed.org/graph/fredgraph.csv?id="+s).decode().strip().split("\n");print(s,t[1],t[-13] if len(t)>14 else '',t[-3:],len(t))
-        except Exception as e: print(s,repr(e)[:60])
-        time.sleep(.3)
-def crunch():
-    print(get("https://news.crunchbase.com/robots.txt").decode()[:600])
-    P=J("https://news.crunchbase.com/wp-json/wp/v2/posts?per_page=50&search=global+funding+month+recap&_fields=date,slug,title,content&after=2023-01-01T00:00:00")
-    for q in sorted(P,key=lambda x:x["date"]):
-        t=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",q["content"]["rendered"])));m=[x[:260] for x in re.split(r"(?<=[a-z\d%”])\. ",t) if re.search(r"global (?:venture|startup)|AI",x) and "$" in x and "illion" in x][:4]
-        print("#",q["date"][:10],q["slug"][:70]);[print("   ",x) for x in m]
-def aiid():
-    b=get("https://incidentdatabase.ai/research/snapshots/").decode("utf8","replace");print(re.findall(r'https?://[^"\s]+\.(?:tar\.bz2|zip|csv)',b)[:5],len(b))
-    q={"query":"query{incidents(pagination:{limit:3,skip:0},sort:{incident_id:DESC}){incident_id date title}}"}
-    print(get("https://incidentdatabase.ai/api/graphql",data=json.dumps(q).encode(),h={"Content-Type":"application/json"})[:600])
-def sing():
-    j=J("https://tablebuilder.singstat.gov.sg/api/table/resourceid?keyword=non-oil%20domestic%20exports&searchOption=all");print(json.dumps(j)[:3000])
-def mof():
-    b=get("https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8121&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0=1101111010100011110111100111110110100&utf=1",t=120);t=b.decode("utf-8-sig","replace").split("\n");print(len(b),len(t));[print(x[:1500]) for x in t[:3]];[print(x[:900]) for x in t[-5:]]
+            r=J("https://data.sec.gov/submissions/CIK%010d.json"%c)["filings"]["recent"]
+            i=next(i for i,f in enumerate(r["form"]) if f=="10-Q");acc=r["accessionNumber"][i].replace("-","");rep=r["reportDate"][i]
+            L=J("https://www.sec.gov/Archives/edgar/data/%d/%s/index.json"%(c,acc))["directory"]["item"]
+            x=[a["name"] for a in L if a["name"].endswith("_htm.xml")][0]
+            b=get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s"%(c,acc,x));t=E.fromstring(b)
+            X="{http://www.xbrl.org/2003/instance}";D="{http://xbrl.org/2006/xbrldi}"
+            C={}
+            for k in t.iter(X+"context"):
+                p=k.find(X+"period");s=p.findtext(X+"startDate");e=p.findtext(X+"endDate");m={a.get("dimension").split(":")[1]:a.text.split(":")[1] for a in k.iter(D+"explicitMember")}
+                C[k.get("id")]=(s,e,m)
+            print("##",n,rep,len(b))
+            seen=set()
+            for a in t:
+                tag=a.tag.split("}")[1];q=C.get(a.get("contextRef"))
+                if q and q[1]==rep and q[0] and q[2] and re.search("Revenue|Sales",tag) and not re.search("Cost|Tax|Percent",tag) and a.text:
+                    from datetime import date as d
+                    if 80<(d.fromisoformat(q[1])-d.fromisoformat(q[0])).days<100:
+                        z=(tag[:30],"|".join("%s=%s"%(k.replace("Axis","")[-22:],v.replace("Member","")) for k,v in q[2].items()),a.text[:-6])
+                        if z not in seen: seen.add(z);print("  ",*z)
+            time.sleep(.3)
+        except Exception as e: print("!!",n,repr(e)[:200])
+def kc():
+    sys.path.insert(0,"tech-samurai");import industry as I
+    for n,c in (("서버 847150","847150"),("847180","847180"),("847330","847330"),("프로세서 854231","854231"),("광 851762","851762"),("광섬유 854470","854470"),("웨이퍼 381800","381800"),("가스터빈 841182","841182"),("발전기 850213","850213"),("이차 850760","850760"),("테스터 903082","903082"),("SSD 852351","852351"),("냉각 841869","841869")):
+        try:
+            for y in ("2018","2026"):
+                r=I.hs(c,"A",y+"-01",y+"-11");print(n,y,[(a["priodTitle"].strip()[-2:],round(I.num(a["expUsdAmt"])/1e3),round(I.num(a["impUsdAmt"])/1e3)) for a in r][:12])
+        except Exception as e: print("!!",n,repr(e)[:200])
 def hf():
-    import subprocess;subprocess.run([sys.executable,"-m","pip","install","-q","duckdb"],check=True)
-    import duckdb;c=duckdb.connect();c.execute("install httpfs;load httpfs")
-    u="https://huggingface.co/datasets/cfahlgren1/hub-stats/resolve/main/models.parquet"
-    print(c.execute(f"describe select * from read_parquet('{u}')").fetchall())
-    print(c.execute(f"select strftime(createdAt,'%Y-%m') m,count(*) from read_parquet('{u}') group by 1 order by 1").fetchall())
-def ico():
-    b=get("https://ico.org.uk/action-weve-taken/complaints-and-concerns-data-sets/data-security-incident-trends/").decode("utf8","replace");print(len(b),re.findall(r'href="([^"]+\.(?:csv|xlsx|zip)[^"]*)"',b))
-def eprice():
-    for u in ("https://epoch.ai/data/llm-inference-price-trends","https://epoch.ai/data/ai-models","https://epoch.ai/data/ai-companies","https://epoch.ai/data"):
-        def f():
-            b=get(u).decode("utf8","replace");print(u,len(b),sorted(set(re.findall(r'[\w./:-]+\.(?:csv|zip|parquet)',b)))[:40],sorted(set(re.findall(r'href="(/data/[\w/-]+)"',b)))[:80])
-        T(f)
-def dram():
-    j=J("https://api.epoch.ai/") 
-def ep2():
-    E="https://epoch.ai/data/"
-    def show(n,t,k=3):
-        r=list(csv.reader(io.StringIO(t)));print("@",n,len(r),r[0]);[print("    ",[c[:40] for c in x][:22]) for x in r[1:1+k]+r[-k:]]
-    for u in "ai_chip_trade/ai_chip_trade_by_country.csv ai_chip_trade/ai_chip_trade_by_country_breakdown.csv ai_chip_owners_cumulative_by_designer.csv ai_chip_users_year_end_by_lab.csv ai_research_use_monthly.csv math_acknowledgment_trends_monthly.csv.gz".split():
-        def f():
-            b=get(E+u,t=120)
-            if u.endswith("gz"): import gzip;b=gzip.decompress(b)
-            show(u,b.decode("utf8","replace"))
-        T(f)
-    for u in "ai_chip_components.zip frontier_lab_hiring.zip ai_chip_trade/ai_chip_trade.zip benchmark_data.zip ai_chip_owners.zip".split():
-        def f():
-            z=zipfile.ZipFile(io.BytesIO(get(E+u,t=180)));print("Z",u,[(i.filename,i.file_size) for i in z.infolist()][:90])
-            for i in z.infolist():
-                if i.filename.endswith(".csv") and (u!="benchmark_data.zip" or "metr" in i.filename.lower() or "eci" in i.filename.lower() or "capabilit" in i.filename.lower()): show(i.filename,z.read(i).decode("utf8","replace"),2)
-        T(f)
-    for u in ("https://epoch.ai/data/cve","https://epoch.ai/data/robots-built","https://epoch.ai/data/cps-swe-employment","https://epoch.ai/data/frontier-lab-hiring","https://epoch.ai/eci"):
-        def f():
-            b=get(u).decode("utf8","replace");print(u,sorted(set(re.findall(r'[\\w./:-]+\\.(?:csv|zip|parquet|json)',b)))[:30])
-        T(f)
+    os.system("pip install -q duckdb")
+    print(json.dumps(J("https://huggingface.co/api/datasets/cfahlgren1/hub-stats"))[:1500])
+    import duckdb
+    U="https://huggingface.co/datasets/cfahlgren1/hub-stats/resolve/main/models.parquet"
+    c=duckdb.connect();c.execute("install httpfs;load httpfs;set enable_progress_bar=false")
+    for a in c.execute("describe select * from read_parquet('%s')"%U).fetchall(): print(a[:2])
+    t=time.time()
+    print(c.execute("select baseModels from read_parquet('%s') where baseModels is not null limit 5"%U).fetchall());print(time.time()-t)
+    q=c.execute("""select strftime(createdAt,'%%Y-%%m') m, lower(split_part(cast(baseModels.models[1].id as varchar),'/',1)) o, count(*) n from read_parquet('%s') where baseModels is not null and createdAt>='2024-01-01' group by 1,2"""%U).fetchall();print(time.time()-t)
+    S=collections.defaultdict(dict)
+    for m,o,n in q:S[m][o]=n
+    for m in sorted(S): print(m,sum(S[m].values()),sorted(S[m].items(),key=lambda a:-a[1])[:14])
+def ep3():
+    for n in ("cps-swe-employment-all-ages","uk-data-breach-reports-cyber-attacks-quarterly","cloudflare-internet-outages-daily"):
+        try:
+            r=get("https://epoch.ai/data/ai-impacts/series/%s.csv"%n).decode().splitlines();print("@",n,len(r),r[0]);print(*r[1:4],*r[-3:],sep="\n   ")
+        except Exception as e: print("!!",n,repr(e)[:200])
+    r=list(csv.DictReader(io.StringIO(get("https://epoch.ai/data/ai_research_use_monthly.csv").decode())))
+    F=collections.Counter((a["source"],a["field"]) for a in r if not a["subfield"]);print(F)
+    for k in F: print(k,[(a["period"][2:],a["examined"],a["acknowledged"]) for a in r if (a["source"],a["field"])==k and not a["subfield"]][-16:])
+    z=zipfile.ZipFile(io.BytesIO(get("https://epoch.ai/data/frontier_lab_hiring.zip")))
+    r=list(csv.DictReader(io.StringIO(z.read("frontier_lab_hiring_open_roles_by_category.csv").decode())))
+    D=sorted({a["date"] for a in r});print(len(D),D[:6],D[-6:])
+    for k in ("lab","category"):
+        S=collections.defaultdict(collections.Counter)
+        for a in r: S[a["date"]][a[k]]+=int(a["open_postings"])
+        for d in D[::max(1,len(D)//12)]+D[-1:]: print(d,dict(S[d]))
+    print(z.read("README.md").decode()[:6000])
+def eia():
+    import openpyxl
+    w=openpyxl.load_workbook(io.BytesIO(get("https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx",t=180)),read_only=True,data_only=True)["Monthly-States"]
+    S={}
+    for r in w.iter_rows(values_only=True):
+        if isinstance(r[0],(int,float)) and r[0]>=2017: S[r[2],"%d-%02d"%(r[0],r[1])]=r[9]
+    M=sorted({m for _,m in S});print(M[-1])
+    for st in "VA TX OH AZ GA IA OR NV IN PA NC ND NM WI IL UT WY MS TN LA CA NE SC MO KS".split():
+        y=lambda m:sum(S[st,"%d-%02d"%(int(m[:4])-k//12,int(m[5:]))] or 0 for k in (0,));L=M[-12:]
+        a=sum(S[st,m] for m in L);b=sum(S[st,"%d%s"%(int(m[:4])-1,m[4:])] for m in L);c=sum(S[st,"%d%s"%(int(m[:4])-3,m[4:])] for m in L);print(st,round(a/1e6,1),"TWh 1y",round((a/b-1)*100,1),"3y",round((a/c-1)*100,1))
+def tw():
+    for u in ("https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8121&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0=1101111010100011110111100111110110100&utf=1",):
+        r=get(u).decode("utf-8-sig","replace").splitlines();print(len(r));print(*[a[:900] for a in r[:3]+r[-14:]],sep="\n")
+    def g(u):
+        b=get(u,t=40);print("==",u,len(b),b[:700].decode("utf8","replace"))
+    for u in ("https://data.gov.tw/api/v2/rest/dataset/6026","https://data.gov.tw/api/v2/rest/dataset/8303","https://service.moea.gov.tw/EE521/common/Common.aspx?code=G&no=1","https://dmz26.moea.gov.tw/GMWeb/common/CommonQuery.aspx"): T(g,u)
+def fts():
+    U="https://efts.sec.gov/LATEST/search-index?"
+    for q in ('"memory prices"','"AI agents"','"agentic"','"ransomware"','"power constraints"','"hyperscaler"','"memory shortage"','"DRAM"','"zero-day"'):
+        o=[]
+        for y in range(2022,2027):
+            for a,b,k in (("01-01","03-31",1),("04-01","06-30",2),("07-01","09-30",3),("10-01","12-31",4)):
+                try: o.append(("%dQ%02d"%(k,y%100),J(U+urllib.parse.urlencode({"q":q,"forms":"10-Q,10-K","dateRange":"custom","startdt":"%d-%s"%(y,a),"enddt":"%d-%s"%(y,b)}))["hits"]["total"]["value"]))
+                except Exception as e: o.append((y,k,repr(e)[:60]))
+                time.sleep(.15)
+        print(q,o)
+def oth():
+    def g(u,n=700):
+        b=get(u,t=40);print("==",u,len(b),re.sub(r"\s+"," ",b[:n].decode("utf8","replace")))
+    for i in ("IR213","IR21320","PCU3341113341115","IPG3344S","CAPUTLG3344S","MHHNGSP","PURANUSDM","A34SNO","PCU333611333611","WPU1178","IPG334111S","IPG3341S","CES3133440001","PCU334413334413","PCU517311517311","WPU117","DGORDER","CUSR0000SEEE01","PCU5182105182105","PCU54151154151103"):
+        try:
+            r=[a for a in get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=1990-01-01"%i).decode().splitlines()[1:] if a.split(",")[1] not in("",".")];print(i,len(r),r[0],r[-13],r[-3:])
+        except Exception as e: print("!!",i,repr(e)[:100])
+    for u in ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/all-access/en.wikipedia/user/monthly/en.wikipedia.org/2022010100/2026120100",):T(g,u)
 globals()[sys.argv[1]]()
