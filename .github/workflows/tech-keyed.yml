@@ -1,0 +1,56 @@
+name: 테크사무라이 열쇠 자료
+# 무료 열쇠가 있어야 받는 자료(오픈라우터·국가통계포털·클라우드플레어)를 매일 받는다. 열쇠가 없는 곳은 건너뛴다
+on:
+  schedule:
+    - cron: "17 23 * * *"   # 매일 08:17 KST
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "받을 자료 이름 (비우면 전부, check 는 닿는지만 확인)"
+        default: ""
+  push:
+    paths: ["tech-samurai/keyed.py", ".github/workflows/tech-keyed.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: tech-keyed-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  keyed:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 닿는지 확인
+        if: github.event_name != 'schedule'
+        run: python3 -u tech-samurai/keyed.py check
+      - name: 자료 받기
+        id: up
+        env:
+          JOBS: ${{ inputs.jobs }}
+          OPENROUTER_KEY: ${{ secrets.OPENROUTER_KEY }}
+          KOSIS_KEY: ${{ secrets.KOSIS_KEY }}
+          CLOUDFLARE_TOKEN: ${{ secrets.CLOUDFLARE_TOKEN }}
+        run: python3 -u tech-samurai/keyed.py $JOBS
+      # 한 곳이 실패해도 나머지에서 받은 것은 올린다
+      - name: 올리기
+        if: always() && steps.up.outcome != 'skipped'
+        run: |
+          F=tech-samurai/keyed.json
+          [ -f $F ] || { echo "받은 것 없음"; exit 0; }
+          git add $F
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            cp $F /tmp/keyed.json
+            git commit -qm "테크사무라이: 열쇠 자료 갱신"
+            git push -q origin HEAD:$GITHUB_REF_NAME && exit 0
+            git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
+            cp /tmp/keyed.json $F
+            git add $F
+          done
+          exit 1
