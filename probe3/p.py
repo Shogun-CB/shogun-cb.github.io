@@ -146,27 +146,27 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import urllib.request,re
-    def g(u):
-        r=urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0","Accept-Language":"ja"})
-        return urllib.request.urlopen(r,timeout=120).read()
-    B="https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013180&tclass2=000001013181&cycle_facet=cycle&tclass3val=0&metadata=1&data=1"
-    for y,m in ((2026,"24101210"),(2025,"24101212"),(2018,"24101212")):
-        t=g(B+"&year=%d0&month=%s"%(y,m)).decode("utf-8","replace")
-        for q in re.finditer(r"84-85類",t):
-            seg=t[q.start()-1500:q.start()+3000]
-            print("@@",y,sorted(set(re.findall(r'href="([^"]*file-download[^"]*)"',seg))), re.findall(r"表番号.{0,200}?(\d\d-\d\d)",re.sub(r"<[^>]+>|\s+"," ",seg)))
-            break
-        ids=re.findall(r'file-download\?statInfId=(\d+)&(?:amp;)?fileKind=1',t)
-        print(len(ids),ids[15:17], t.count("84-85類"))
-        u=re.search(r'84-85類.*?file-download\?statInfId=(\d+)&(?:amp;)?fileKind=1',t,re.S)
-        if not u: continue
-        b=g("https://www.e-stat.go.jp/stat-search/file-download?statInfId=%s&fileKind=1"%u[1])
-        for enc in("utf-8-sig","cp932"):
-            try:s=b.decode(enc);break
-            except Exception:pass
-        L=s.splitlines();print("  size",len(b),enc,len(L));print("\n".join("  "+x[:400] for x in L[:3]))
-        R=[x for x in L if "'8486" in x or ",8486" in x or '"8486' in x]
-        print(len(R));print("\n".join("  "+x[:400] for x in R[:4]))
-        print(sorted(set(re.search(r"8486\d{5}",x)[0] for x in R if re.search(r"8486\d{5}",x))))
+    import urllib.request,re,csv,io
+    def g(u,t=90):
+        r=urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"})
+        return urllib.request.urlopen(r,timeout=t).read().decode("utf-8-sig","replace")
+    B="https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=%s&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0=%s&utf=1"
+    for f in ("i8122",):
+        for n in (38,60):
+            try:
+                t=g(B%(f,"1"*n)); R=list(csv.reader(io.StringIO(t)))
+                print("@@",f,n,len(R),R[0]); print(R[1][:4],R[-1][:60])
+            except Exception as e: print(f,n,repr(e))
+    for u in ("https://web02.mof.gov.tw/njswww/WebMain.aspx?sys=100&funid=defjsptgl","https://web02.mof.gov.tw/njswww/webMain.aspx?sys=100&funid=defjsptgl"):
+        try:
+            t=g(u); print("##",len(t)); 
+            for m in re.finditer(r"funid=(i\w+)[^>]*>([^<]{2,80})",t): print(m[1],m[2])
+            print(t[:1500])
+        except Exception as e: print(u,repr(e))
+    for i in range(8120,8180):
+        try:
+            t=g("https://web02.mof.gov.tw/njswww/webMain.aspx?sys=210&kind=21&type=1&funid=i%d&rdm=x"%i,30)
+            m=re.search(r"<title>([^<]*)",t); k="半導體" in t
+            print(i,len(t),(m[1].strip() if m else ""),k)
+        except Exception as e: print(i,repr(e)[:80])
 globals()[sys.argv[1]]()
