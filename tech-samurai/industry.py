@@ -17,6 +17,7 @@ ms      마이크로소프트 보안 업데이트 안내: 달마다 고친 자�
 gov     미국 연방 지출 공개 사이트: 팔란티어가 받은 정부 계약 금액
 debt    미국 증권거래위원회: 빅테크 5사 장기 빚
 elecp   미국 에너지정보청 861M: 미국·버지니아 전기요금, 데이터센터가 몰리는 주의 상업용 전력 판매
+two     대만 경제부: 서버·통신장비와 반도체·전자부품 수출수주
 twx     대만 재정부: 서버·통신장비와 반도체·전자부품 수출
 epoch   에포크 AI(CC BY 4.0): 미국 개발자 취업자, 영국 해킹 유출 신고, 논문에 AI를 썼다고 밝힌 비율, 오픈AI·앤트로픽 채용공고
 hub     허깅페이스 모델 목록: 공개 모델을 고쳐 올린 사람 수, 바탕이 된 모델별
@@ -882,6 +883,18 @@ def twx(d, raw):
     d["twx"] = keep(d.get("twx"), {"x": x, "v": {n: [round(s[m][n]) for m in x] for n in c}}, "twx")
 
 
+def two(d, raw):
+    """대만 경제부 수출수주(정부 열린 자료 16361·16362). 이미 mil USD 라 환율 계산이 없다"""
+    s = {}
+    for n, f in (("서버·통신장비", "資訊通訊產品"), ("반도체·전자부품", "電子產品")):
+        t = get("https://service.moea.gov.tw/EE520/opendata/" + urllib.parse.quote("經濟部統計處_外銷訂單_%s.csv" % f), timeout=90).decode("utf-8-sig")
+        R = list(csv.reader(io.StringIO(t)))
+        if any(r[4] != "百萬美元" or "美元" not in r[0] for r in R[1:] if len(r) > 4): raise RuntimeError("단위가 바뀜: %s" % R[1])
+        s[n] = {"%d-%s" % (int(r[2][:3]) + 1911, r[2][3:5]): num(r[3]) for r in R[1:] if len(r) > 4 and len(r[2]) == 5}
+    x = span("2017-01", min(max(v) for v in s.values()))
+    d["two"] = keep(d.get("two"), {"x": x, "v": {n: [None if v.get(m) is None else round(v[m]) for m in x] for n, v in s.items()}}, "two")
+
+
 EP = "https://epoch.ai/data/"
 
 
@@ -1023,7 +1036,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2}
 
 
 def stale(d):
@@ -1036,7 +1049,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "epoch", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
+JOBS = ["twx", "two", "epoch", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "fast", "aivul", "govs", "twe"]
 
 
