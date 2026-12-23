@@ -69,9 +69,11 @@ function chart(card,o){
   const z=m?(N>26?10.5:12):N>30?14:N>16?15.5:18,names=!bar&&o.names!==false,r=names?Math.max(...on().map(s=>tw(s.n,m?13:19)))+(m?16:26):m?6:12;
   const step=(w-l-r)/N,xw=Math.max(...o.x.slice(a,b+1).map(s=>tw(s,m?12:15))),flat=xw<step-3,bt=flat?(m?26:32):xw+16,pw=H-t-bt;
   let vals=on().flatMap(s=>s.v.slice(a,b+1)).filter(v=>v!=null);if(o.base)vals.push(o.base[0]);if(!vals.length)vals=[0,1];
-  let lo=Math.min(...vals),hi=Math.max(...vals);if(bar||o.zero)lo=Math.min(0,lo);const pad=(hi-lo||1)*(bar?.02:.09);hi+=pad;if(lo!==0||!(bar||o.zero))lo-=pad;
+  /* floor: 이 값 아래는 맨 밑 얇은 띠에 눌러 흐리게 두고 숫자를 달지 않는다 */
+  const vm=Math.min(...vals),fl=o.floor!=null&&vm<o.floor?o.floor:null,bd=fl==null?0:m?16:24;if(fl!=null)vals=vals.map(v=>Math.max(v,fl));
+  let lo=Math.min(...vals),hi=Math.max(...vals);if(bar||o.zero)lo=Math.min(0,lo);const pad=(hi-lo||1)*(bar?.02:.09);hi+=pad;if(fl==null&&(lo!==0||!(bar||o.zero)))lo-=pad;
   const raw=(hi-lo)/4,p10=10**Math.floor(Math.log10(raw)),tk=[1,2,2.5,5,10].map(k=>k*p10).find(k=>k>=raw);
-  const y=v=>t+pw*(1-(v-lo)/(hi-lo));X=i=>l+step*(i-a+.5);M={w,l,step};let h='',top='';const box=[];
+  const y=v=>fl!=null&&v<fl?t+pw-bd+bd*(.28+.5*(fl-v)/(fl-vm)):t+(pw-bd)*(1-(v-lo)/(hi-lo));X=i=>l+step*(i-a+.5);M={w,l,step};let h='',top='';const box=[];
   for(let v=Math.ceil(lo/tk)*tk;v<=hi;v+=tk){v=+v.toFixed(6);h+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#53616e':'#2a3540'}"/><text x="${l-7}" y="${y(v)+5}" text-anchor="end" font-size="${m?12:16}" font-weight="700">${+v.toFixed(2)}</text>`}
   if(o.base)h+=`<line x1="${l}" x2="${w-r}" y1="${y(o.base[0])}" y2="${y(o.base[0])}" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${l+6}" y="${y(o.base[0])-7}" font-size="${m?13:18}" font-weight="800">${o.base[1]}</text>`;
   if(o.fc!=null&&o.fc<=b){const fx=l+step*(Math.max(o.fc,a)-a);h+=`<rect x="${fx}" y="${t-10}" width="${w-r-fx}" height="${H-bt-t+10}" fill="#fff" opacity=".06"/><text x="${w-r-6}" y="${t+(m?4:6)}" text-anchor="end" font-size="${m?13:18}" font-weight="800">전망</text>`;const W=tw('전망',m?13:18);box.push([w-r-6-W,t-(m?8:11),w-r-6,t+(m?6:9)])}
@@ -88,9 +90,10 @@ function chart(card,o){
    if(d)h+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-linejoin="round"/>`;
    if(d2)h+=`<path d="${d2}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-dasharray="${m?'4 3':'7 5'}"/>`;
    if(last!=null)ends.push([y(s.v[last]),s,last])});
+  if(fl!=null)top+=`<rect x="${l}" y="${y(fl)+1}" width="${w-r-l+4}" height="${bd+4}" fill="#161d25" opacity=".72"/>`;
   /* 숫자: 최신부터, 다른 숫자·선과 안 겹치는 자리를 찾는다. 자리가 없으면 그 점만 비운다 */
   const cross=q=>segs.reduce((c,[x1,y1,x2,y2])=>{if(x2<q[0]||x1>q[2])return c;const at=x=>y1+(y2-y1)*(x-x1)/(x2-x1),u=at(Math.max(q[0],x1)),v=at(Math.min(q[2],x2));return c+(Math.max(u,v)>q[1]+2&&Math.min(u,v)<q[3]-2?1:0)},0);
-  todo.sort((p,q)=>q[0]-p[0]||q[1]-p[1]).forEach(([i,v,s])=>{const big=i==o.x.length-1||ends.some(e=>e[1]==s&&e[2]==i),zz=big?z*1.18:z,tx=f(v),W=tw(tx,zz),g=m?5:8,hh=zz*.76;let best,bs=99;
+  todo.filter(q=>fl==null||q[1]>=fl).sort((p,q)=>q[0]-p[0]||q[1]-p[1]).forEach(([i,v,s])=>{const big=i==o.x.length-1||ends.some(e=>e[1]==s&&e[2]==i),zz=big?z*1.18:z,tx=f(v),W=tw(tx,zz),g=m?5:8,hh=zz*.76;let best,bs=99;
     const cand=bar?[[0,v<0?hh+4:-5],...(o.all?[1,2,3,4].map(k=>[0,-5-k*(hh+3)]):[])]:[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1],...(o.all?[[W*.5,-g-hh*1.1],[-W*.5,-g-hh*1.1],[W*.5,g+hh*2.1],[-W*.5,g+hh*2.1],[0,-g-hh*2.3],[0,g+hh*3.3],[0,-g-hh*3.5],[0,g+hh*4.5]]:[])];
     cand.forEach(([dx,dy],k)=>{const cx=Math.min(X(i)+dx,w-r+W/2,w-W/2-1),by=y(v)+dy,q=[cx-W/2-.5,by-hh-1,cx+W/2+.5,by+1];if(q[1]<0||q[3]>H-bt+3||hit(q)||(o.all&&names&&q[2]>w-r+(m?11:17)))return;const sc=k*.35+(bar?0:cross(q)*1.5);if(sc<bs){bs=sc;best=[cx,by,q]}});
     if(!best)return;box.push(best[2]);top+=`<text x="${best[0]}" y="${best[1]}" text-anchor="middle" font-size="${zz}" font-weight="800" fill="${bar?(big?Y:'#fff'):s.c}" stroke="#161d25" stroke-width="3.5" paint-order="stroke">${tx}</text>`});
@@ -191,8 +194,8 @@ sec:['보안',(p,_,__,D)=>{if(!D)return void p.append($('<div class="card">자�
  const S=f=>ks.map(k=>({n:k,c:c[k],v:f(k)})),so={grp:'ss',def:12,all:1,x:q.x};
  card(p,'보안 회사 매출','단위: mil USD',cs,{...so,f:int,wide:1,h:560,hm:520,s:S(k=>q.rev[k])});
  card(p,'보안 회사 매출 YoY','단위: %',cs,{...so,f:pct,h:560,hm:520,s:S(k=>yoy(q.rev[k],4))});
- card(p,'보안 회사 영업이익률','단위: %',cs,{...so,f:pct,h:560,hm:520,s:S(k=>q.x.map((_,i)=>q.rev[k][i]&&q.op[k][i]!=null?q.op[k][i]/q.rev[k][i]*100:null))});
- foot(p,[['랜섬웨어 건수','해커 조직이 다크웹에 올린 피해 주장 글을 올라온 날로 센 숫자입니다. 확인된 피해가 아니고 과장이나 중복이 섞여 있습니다. 한 조직이 한꺼번에 올려 튀는 달도 있습니다.'],['AI 해킹','공개된 보고서에서 공격자가 AI를 썼다고 밝혔거나 의심되는 사건만 모은 숫자입니다. 늦게 알려지는 사건이 많아 최근 달은 나중에 늘 수 있습니다.'],['집계 중','흐린 막대는 아직 끝나지 않은 달과 주입니다. YoY에서는 뺐습니다. 주는 월요일에 시작합니다.'],['보안주 분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 팔로알토 8~10월 분기는 3Q입니다. 인수한 회사 매출도 들어 있습니다.'],['마지막 확인',dd(r.asof)+'. 매일 아침 새로 받습니다.'],['출처','<a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0) · <a href="https://hackingincidents.ai/">AI 해킹 인시던트</a> · <a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>(어닝 사무라이 수집분)']])}]};
+ card(p,'보안 회사 영업이익률','단위: %',cs,{...so,floor:-20,f:pct,h:560,hm:520,s:S(k=>q.x.map((_,i)=>q.rev[k][i]&&q.op[k][i]!=null?q.op[k][i]/q.rev[k][i]*100:null))});
+ foot(p,[['랜섬웨어 건수','해커 조직이 다크웹에 올린 피해 주장 글을 올라온 날로 센 숫자입니다. 확인된 피해가 아니고 과장이나 중복이 섞여 있습니다. 한 조직이 한꺼번에 올려 튀는 달도 있습니다.'],['AI 해킹','공개된 보고서에서 공격자가 AI를 썼다고 밝혔거나 의심되는 사건만 모은 숫자입니다. 늦게 알려지는 사건이 많아 최근 달은 나중에 늘 수 있습니다.'],['집계 중','흐린 막대는 아직 끝나지 않은 달과 주입니다. YoY에서는 뺐습니다. 주는 월요일에 시작합니다.'],['보안주 분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 팔로알토 8~10월 분기는 3Q입니다. 인수한 회사 매출도 들어 있습니다.'],['영업이익률','-20% 아래는 맨 밑에 눌러 흐리게 표시했습니다. 실제 값은 점에 마우스를 올리면 나옵니다.'],['마지막 확인',dd(r.asof)+'. 매일 아침 새로 받습니다.'],['출처','<a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0) · <a href="https://hackingincidents.ai/">AI 해킹 인시던트</a> · <a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>(어닝 사무라이 수집분)']])}]};
 let D,DR,DS;
 function go(){const k=TABS[location.hash.slice(1)]?location.hash.slice(1):'lead';nav.innerHTML=Object.entries(TABS).map(([i,[t]])=>`<a href="#${i}"${i==k?' class="on" aria-current="page"':''}>${t}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';TABS[k][1](main,D,DR,DS)}
 const nav=document.getElementById('nav'),main=document.getElementById('main');
