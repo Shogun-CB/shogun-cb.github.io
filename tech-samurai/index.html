@@ -290,7 +290,7 @@ aic:['AI 산업',(p,_,__,___,D)=>{if(!secTop(p,'aic',D,AIS))return;
  const eo=(n,m)=>E&&m>rl[n]?E.v[n]?.[m]??null:null,rs=S(D.rev.v,bil).map(s=>({...s,v:rx.map((m,i)=>s.v[i]??eo(s.n,m)),fc:rx.findIndex(m=>eo(s.n,m)!=null)})).map(s=>s.fc<0?{...s,fc:null}:s),has=rs.some(s=>s.fc!=null);
  card(p,'오픈AI·앤트로픽 연 환산 매출','단위: bil USD',ep+(has?', 추정은 06.ai':''),{x:rx.map(mon),join:1,all:1,h:480,hm:430,s:rs});
  const lm=m=>+m.slice(5)+'월 말',ro=Object.keys(E?.end||{}).filter(n=>rs.find(s=>s.n==n)?.fc!=null).map(n=>`${n} ${E.end[n].join('~')}`),rt=(E?.etc||[]).filter(([n,,m])=>eo(n,m)!=null).at(-1);
- note(p,'최근 한 달 매출이 1년 이어진다고 보고 계산한 금액','실선은 회사 발표와 언론 보도(에포크 AI), 점선은 06.ai가 매일 다시 계산하는 추정','AI 투자가 실제 매출로 돌아오는지. 보도가 있는 달만 점이 있고, 실제 1년 매출이 아님',has&&(ro.length||rt)?'추정은 차이가 큼. '+[ro.length?'06.ai도 '+lm(rx.at(-1))+'을 '+ro.join(', ')+' 사이로 넓게 봄':'',rt?`${rt[0]} ${lm(rt[2])}은 ${rt[1]} ${one(rt[3])}, 06.ai ${one(eo(rt[0],rt[2]))}`:''].filter(Boolean).join('. '):'');
+ note(p,'최근 한 달 매출이 1년 이어진다고 보고 계산한 금액','실선은 회사 발표와 언론 보도(에포크 AI), 점선은 06.ai가 매일 다시 계산하는 추정','AI 투자가 실제 매출로 돌아오는지. 보도가 있는 달만 점이 있고, 실제 1년 매출이 아님',has&&(ro.length||rt)?'곳마다 차이가 큼. '+[ro.length?'06.ai도 '+lm(rx.at(-1))+'을 '+ro.join(', ')+' 사이로 넓게 봄':'',rt?`${rt[0]} ${lm(rt[2])}은 ${rt[1]} ${one(rt[3])}, 06.ai ${one(eo(rt[0],rt[2]))}`:''].filter(Boolean).join('. '):'');
  /* 마지막 값이 두 달 넘게 지난 차트는 숨긴다. 새 숫자가 붙으면 저절로 다시 보인다 */
  const nw=new Date(),fresh=g=>nw.getFullYear()*12+nw.getMonth()+1-(+g.x.at(-1).slice(0,4)*12+ +g.x.at(-1).slice(5))<=2;
  if(fresh(D.rev2))card(p,'그 밖의 AI 회사 연 환산 매출','단위: mil USD',ep,{x:D.rev2.x.map(mon),join:1,all:1,wide:1,f:int,h:520,hm:480,s:S(D.rev2.v)});
