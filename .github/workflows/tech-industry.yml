@@ -1,0 +1,51 @@
+name: 테크사무라이 업계 지표
+# 수출입·대만 월매출·클라우드·전력장비·구리 자료를 매일 받는다
+on:
+  schedule:
+    - cron: "33 23 * * *"        # 매일 08:33 KST
+    - cron: "52 0,1,4 1,11,12,13,15,16,21,22 * *"  # 관세청 10일·20일·확정치, 대만 월매출 나오는 날은 더 자주
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "받을 자료 이름 (비우면 전부)"
+        default: ""
+  push:
+    paths: ["tech-samurai/industry.py", ".github/workflows/tech-industry.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: tech-industry-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  industry:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q openpyxl
+      - name: 자료 받기
+        id: up
+        env:
+          JOBS: ${{ inputs.jobs }}
+        run: python3 -u tech-samurai/industry.py $JOBS
+      # 한 곳이 실패해도 나머지에서 받은 것은 올린다
+      - name: 올리기
+        if: always() && steps.up.outcome != 'skipped'
+        run: |
+          F="tech-samurai/industry.json tech-samurai/industry_raw.json"
+          git add $F
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            cp $F /tmp/
+            git commit -qm "테크사무라이: 업계 지표 갱신"
+            git push -q origin HEAD:$GITHUB_REF_NAME && exit 0
+            git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
+            cp /tmp/industry.json /tmp/industry_raw.json tech-samurai/
+            git add $F
+          done
+          exit 1

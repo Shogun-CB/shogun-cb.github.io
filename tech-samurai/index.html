@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tech Samurai · 테크 사무라이</title><link rel="icon" href="samurai-icon.png"><link rel="apple-touch-icon" href="samurai-icon.png">
-<meta name="description" content="AI 서버 부품 리드타임, 빅테크 설비투자, 반도체 수출, 칩 회사 실적, 디램 캐파, 보안, AI 산업">
+<meta name="description" content="AI 서버 부품 리드타임, 빅테크 설비투자, 클라우드, 반도체 수출입, AI 서버·대만 월매출, 칩 회사 실적, 디램 캐파, 전력·구리, 보안, AI 산업">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -12,7 +12,7 @@ body{margin:0;background:#0f1419;color:#fff;font:500 18px/1.6 '42dot Sans',sans-
 h1{font-size:46px;font-weight:800;line-height:1.1;margin:0}h1 b{color:#FFCB05}
 .home{margin-left:auto;color:#fff;text-decoration:none;font-weight:800;border:1px solid #2a3540;background:#161d25;padding:6px 14px}.home:hover{border-color:#FFCB05}
 nav{display:flex;gap:0;margin:18px 0 20px;border-bottom:1px solid #2a3540}
-nav a{font-size:23px;font-weight:800;color:#fff;text-decoration:none;padding:8px 20px 10px;border-bottom:4px solid transparent;margin-bottom:-1px;white-space:nowrap}
+nav a{font-size:20px;font-weight:800;color:#fff;text-decoration:none;padding:8px 13px 10px;border-bottom:4px solid transparent;margin-bottom:-1px;white-space:nowrap}
 nav a.on{border-color:#FFCB05;color:#FFCB05}
 .card{background:#161d25;border:1px solid #2a3540;padding:20px 20px 14px;margin-bottom:18px}
 .sub{display:flex;gap:10px;margin:0 0 18px}.sub a{font-size:20px;font-weight:800;color:#fff;text-decoration:none;padding:6px 20px;border:1px solid #2a3540;background:#161d25}.sub a.on{border-color:#FFCB05;color:#FFCB05}
@@ -36,10 +36,11 @@ tfoot td{font-size:25px}
 .note{font-size:19px;font-weight:700;line-height:1.55;margin:-6px 4px 34px;word-break:keep-all}.note div{padding-left:2.5em;text-indent:-2.5em}.lg+.note{margin-top:-18px}.note b{font-weight:800;color:#FFCB05;display:inline-block;width:2.5em;text-indent:0}
 .foot{font-size:17px;line-height:1.65}.foot p{margin:0 0 7px}.foot b{font-weight:800;color:#FFCB05}.foot a{color:#8fc0ee}
 @media(min-width:601px) and (max-width:1000px){th,td{font-size:22px}th{font-size:21px}tbody th,tfoot th{font-size:19px}col.d{width:88px}tfoot td{font-size:20px}h2{font-size:27px}}
-@media(min-width:601px) and (max-width:780px){td{font-size:18px}th{font-size:18px}tbody th,tfoot th{font-size:17px}col.d{width:66px}tfoot td{font-size:17px}nav a{font-size:20px;padding:8px 14px 10px}}
+@media(min-width:601px) and (max-width:780px){td{font-size:18px}th{font-size:18px}tbody th,tfoot th{font-size:17px}col.d{width:66px}tfoot td{font-size:17px}nav{flex-wrap:wrap}nav a{font-size:17px;padding:7px 9px 9px}}
+@media(min-width:781px) and (max-width:1040px){nav a{font-size:17px;padding:8px 8px 10px}}
 @media(max-width:600px){
 .wrap{padding:14px 8px 30px}.brand{gap:9px}.brand img{width:44px;height:44px}h1{font-size:28px}.home{font-size:14px;padding:4px 10px}
-nav{margin:12px 0;flex-wrap:wrap}nav a{flex:1 1 24%;text-align:center;font-size:15.5px;padding:7px 0 8px;border-width:3px}
+nav{margin:12px 0;flex-wrap:wrap}nav a{flex:1 1 31%;text-align:center;font-size:15.5px;padding:7px 0 8px;border-width:3px}
 .card{padding:12px 8px 9px;margin-bottom:11px}.sub{margin-bottom:11px;gap:7px}.sub a{flex:1 1 auto;text-align:center;font-size:16px;padding:6px 3px;white-space:nowrap}h2{font-size:21px;margin-bottom:5px}h2 span{font-size:14.5px}
 .key{font-size:13.5px;gap:4px 11px}.key i{width:13px;height:13px;margin-right:4px;vertical-align:-1px}
 .card.hl{margin-bottom:4px}.lg{gap:1px 14px;margin-bottom:20px}.lg button{font-size:16px;padding:3px 0}.lg i{width:16px;height:4px}
@@ -49,6 +50,7 @@ td small{font-size:7px;top:1px;right:1px}td.r{font-size:12.3px;letter-spacing:-.
 </style></head><body><div class="wrap">
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Tech Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
+<script src="industry.js"></script>
 <script>
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
 const Y='#FFCB05',B='#74B0E4',O='#ED7D31',G='#7FC97F',V='#B58BE0',P='#E8799A',T='#4FC1C9',K='#D3AC55';
@@ -78,8 +80,8 @@ function chart(card,o){
   let lo=Math.min(...vals),hi=Math.max(...vals);if(bar||o.zero)lo=Math.min(0,lo);const pad=(hi-lo||1)*(bar?(o.all?(o.wide>1?.24:.1):.02):.09);hi+=pad;if(fl==null&&(lo!==0||!(bar||o.zero)))lo-=pad;if(o.pb)lo-=(hi-lo)*o.pb;
   const raw=(hi-lo)/4,p10=10**Math.floor(Math.log10(raw)),tk=[1,2,2.5,5,10].map(k=>k*p10).find(k=>k>=raw);
   const y=v=>fl!=null&&v<fl?t+pw-bd+bd*(.28+.5*(fl-v)/(fl-vm)):t+(pw-bd)*(1-(v-lo)/(hi-lo));X=i=>l+step*(i-a+.5);M={w,l,step};let h='',top='';const box=[];
-  for(let v=Math.ceil(lo/tk)*tk;v<=hi;v+=tk){v=+v.toFixed(6);h+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#53616e':'#2a3540'}"/><text x="${l-7}" y="${y(v)+5}" text-anchor="end" font-size="${m?12:16}" font-weight="700">${+v.toFixed(2)}</text>`}
-  if(o.base)h+=`<line x1="${l}" x2="${w-r}" y1="${y(o.base[0])}" y2="${y(o.base[0])}" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${l+6}" y="${y(o.base[0])-7}" font-size="${m?13:18}" font-weight="800">${o.base[1]}</text>`;
+  for(let v=Math.ceil(lo/tk)*tk;v<=hi;v+=tk){v=+v.toFixed(6);h+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#53616e':'#2a3540'}"/><text x="${l-7}" y="${y(v)+5}" text-anchor="end" font-size="${m?12:16}" font-weight="700">${+v.toFixed(2)}</text>`;const W=tw(''+ +v.toFixed(2),m?12:16);box.push([l-7-W,y(v)-(m?5:7),l-7,y(v)+(m?5:6)])}
+  if(o.base)h+=`<line x1="${l}" x2="${w-r}" y1="${y(o.base[0])}" y2="${y(o.base[0])}" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${l+6}" y="${y(o.base[0])-7}" font-size="${m?13:18}" font-weight="800">${o.base[1]}</text>`,box.push([l+6,y(o.base[0])-(m?17:22),l+6+tw(o.base[1],m?13:18),y(o.base[0])-4]);
   if(o.fc!=null&&o.fc<=b){const fx=l+step*(Math.max(o.fc,a)-a);h+=`<rect x="${fx}" y="${t-10}" width="${w-r-fx}" height="${H-bt-t+10}" fill="#fff" opacity=".06"/><text x="${w-r-6}" y="${t+(m?4:6)}" text-anchor="end" font-size="${m?13:18}" font-weight="800">전망</text>`;const W=tw('전망',m?13:18);box.push([w-r-6-W,t-(m?8:11),w-r-6,t+(m?6:9)])}
   (o.ev||[]).forEach(([i,n])=>{if(i<a||i>b)return;const W=tw(n,m?13:18),ex=Math.max(l+2,Math.min(X(i)-W/2,w-r-W));h+=`<text x="${ex}" y="${t+(m?4:6)}" font-size="${m?13:18}" font-weight="800">${n}</text><line x1="${X(i)}" x2="${X(i)}" y1="${t+(m?9:13)}" y2="${H-bt}" stroke="#fff" stroke-width="1.3" stroke-dasharray="3 5" opacity=".55"/>`;box.push([ex,t-(m?8:11),ex+W,t+(m?6:9)])});
   const every=Math.ceil((m?12:16)/step);
@@ -141,7 +143,7 @@ lead:['리드타임',(p,D)=>{const L=D.lead,W=L.dates.map(d=>+d.slice(5,7)+'/'+ 
  card(p,'DRAM · eSSD 리드타임','단위: 주','트렌드포스',{x:W,u:'주',h:340,hm:300,def:26,base:[8,'정상 8주'],s:['DRAM','eSSD'].map(k=>({n:k,c:c[k],v:L.items[k].v.map(mid)}))});
  card(p,'정상 대비 몇 배 걸리나','단위: 배, 정상 = 1','트렌드포스, 배수는 자체 계산',{x:W,u:'배',f:v=>v.toFixed(1),h:560,hm:540,def:26,s:['ABF','MLCC','HDD','DRAM','eSSD','CPU','GPU'].map(k=>({n:k,c:c[k],v:W.map((_,i)=>mult(L.items[k],i))}))});
  foot(p,[['시작점','트렌드포스 주간 표는 2026년 9월 14일이 창간호입니다. CPU는 9월 28일부터 추가됐습니다.'],['GPU 9/21','정상 기준도 20~30주에서 30~40주로 함께 바뀌어, 공급이 나빠진 것은 아닙니다.'],['10/19~11/9','원본 표가 유료라 숫자는 iM증권 재인용 표, 상태 색은 실리콘 인프라 알파 정리본으로 확인했습니다.'],['배수','범위(예: 48~56주)는 가운데 값으로 계산했습니다. 트렌드포스 공식 수치가 아닙니다.'],['출처','<a href="https://insights.trendforce.com/archive">트렌드포스</a> · <a href="https://siliconinfraalpha.substack.com/p/fifteen-weeks-of-the-ai-supply-chain">실리콘 인프라 알파</a>']])}],
-capex:['AI 투자',(p,D)=>{const q=D.capex,ks=Object.keys(q.s),sum=q.x.map((_,i)=>ks.some(k=>q.s[k][i]==null)?null:ks.reduce((a,k)=>a+q.s[k][i],0)),c={'아마존':O,'마이크로소프트':B,'구글':G,'메타':V,'오라클':P};
+capex:['AI 투자',(p,D)=>{secTop(p,'capex',1,CS);const q=D.capex,ks=Object.keys(q.s),sum=q.x.map((_,i)=>ks.some(k=>q.s[k][i]==null)?null:ks.reduce((a,k)=>a+q.s[k][i],0)),c={'아마존':O,'마이크로소프트':B,'구글':G,'메타':V,'오라클':P};
  card(p,'빅테크 5사 설비투자 합계','단위: bil USD','미국 증권거래위원회 공시',{grp:'cx',def:36,bar:1,x:q.x,u:'',h:360,hm:300,s:[{n:'5사 합계',c:B,v:bil(sum)}]});
  card(p,'5사 합계 YoY','단위: %','미국 증권거래위원회 공시',{grp:'cx',def:36,x:q.x,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:B,v:yoy(sum,4)}]});
  card(p,'회사별 설비투자','단위: bil USD','미국 증권거래위원회 공시',{x:q.x,h:540,hm:500,def:16,s:ks.map(k=>({n:k,c:c[k],v:bil(q.s[k])}))});
@@ -150,13 +152,16 @@ capex:['AI 투자',(p,D)=>{const q=D.capex,ks=Object.keys(q.s),sum=q.x.map((_,i)
  card(p,'데이터센터 건설 지출 YoY','단위: %','미국 통계청',{grp:'dc',def:36,x,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:B,v:yoy(s['데이터센터'],12)}]});
  card(p,'미국 건설 지출 비교','단위: bil USD, 연율','미국 통계청',{x,def:36,h:440,hm:400,s:[['발전·송배전',G],['데이터센터',B],['반도체·전자 공장',Y]].map(([k,c])=>({n:k,c,v:bil(s[k])}))});
  foot(p,[['설비투자','현금흐름표의 유형자산 취득액입니다. 리스로 빌려 쓰는 설비는 빠져 있어 회사가 말하는 총투자보다 작을 수 있습니다.'],['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 5사가 모두 발표한 분기만 합계를 냅니다.'],['연율','그 달의 속도로 1년을 지었을 때의 금액입니다. 최근 석 달은 잠정치라 바뀔 수 있습니다.'],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a> · <a href="https://www.census.gov/construction/c30/c30index.html">미국 통계청</a>']])}],
-export:['반도체 수출',(p,D)=>{const z=D.customs,x=z.x.map(mon),s=z.s,m='메모리 반도체',c={[m]:B,'프로세서·컨트롤러':G,'컴퓨터 부품·모듈':Y,'SSD':O};
+cloud:iTab('AI 투자','cloud',CS),
+export:['반도체 수출입',(p,D,_,__,___,I)=>{secTop(p,'export',1,XS);iFlash(p,I);const z=D.customs,x=z.x.map(mon),s=z.s,m='메모리 반도체',c={[m]:B,'프로세서·컨트롤러':G,'컴퓨터 부품·모듈':Y,'SSD':O};
  card(p,'한국 메모리 반도체 수출','단위: bil USD','관세청 HS 854232',{grp:'ex',bar:1,def:36,x,h:360,hm:300,s:[{n:m,c:B,v:bil(s[m])}]});
  card(p,'메모리 반도체 수출 YoY','단위: %','관세청 HS 854232',{grp:'ex',def:36,x,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:B,v:yoy(s[m],12)}]});
  card(p,'품목별 수출','단위: bil USD','관세청',{grp:'e2',def:16,x,h:480,hm:440,s:Object.keys(s).map(k=>({n:k,c:c[k],v:bil(s[k])}))});
  card(p,'품목별 수출 YoY','단위: %','관세청',{grp:'e2',def:16,x,f:pct,h:480,hm:440,s:Object.keys(s).map(k=>({n:k,c:c[k],v:yoy(s[k],12)}))});
  foot(p,[['품목 번호','메모리 반도체 854232 · 프로세서·컨트롤러 854231 · 컴퓨터 부품·모듈 847330(메모리 모듈 포함) · SSD 852351'],['갱신','매달 중순 관세청 확정치 기준이라, 매달 1일 나오는 산업부 속보와는 숫자와 묶음이 다릅니다.'],['출처','<a href="https://tradedata.go.kr/">관세청 수출입무역통계</a>']])}],
-chip:['칩 회사 실적',(p,D)=>{const q=D.rev,o=D.op,c={'엔비디아':G,'브로드컴':O,'마이크론':Y,'인텔':B,'AMD':P,'퀄컴':V,'어플라이드':B,'램리서치':O,'KLA':G},A=['엔비디아','브로드컴','마이크론','인텔','AMD','퀄컴'],E=['어플라이드','램리서치','KLA'];
+hbm:iTab('반도체 수출입','hbm',XS),
+tw:iTab('AI 서버·대만','tw'),
+chip:['칩 회사 실적',(p,D)=>{secTop(p,'chip',1,HS);const q=D.rev,o=D.op,c={'엔비디아':G,'브로드컴':O,'마이크론':Y,'인텔':B,'AMD':P,'퀄컴':V,'어플라이드':B,'램리서치':O,'KLA':G},A=['엔비디아','브로드컴','마이크론','인텔','AMD','퀄컴'],E=['어플라이드','램리서치','KLA'];
  const mg=k=>q.x.map((_,i)=>o.s[k]&&o.s[k][i]!=null&&q.s[k][i]?o.s[k][i]/q.s[k][i]*100:null),S=(ks,f)=>ks.map(k=>({n:k,c:c[k],v:f(k)})),src='미국 증권거래위원회 공시';
  card(p,'칩 회사 매출','단위: bil USD',src,{grp:'c',def:13,x:q.x,h:540,hm:500,s:S(A,k=>bil(q.s[k]))});
  card(p,'칩 회사 매출 YoY','단위: %',src,{grp:'c',def:13,x:q.x,f:pct,h:540,hm:500,off:['인텔','퀄컴'],s:S(A,k=>yoy(q.s[k],4))});
@@ -164,6 +169,7 @@ chip:['칩 회사 실적',(p,D)=>{const q=D.rev,o=D.op,c={'엔비디아':G,'브�
  card(p,'반도체 장비 회사 매출','단위: bil USD',src,{grp:'e',def:20,x:q.x,h:400,hm:360,s:S(E,k=>bil(q.s[k]))});
  card(p,'반도체 장비 회사 매출 YoY','단위: %',src,{grp:'e',def:20,x:q.x,f:pct,h:400,hm:360,s:S(E,k=>yoy(q.s[k],4))});
  foot(p,[['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 엔비디아 8~10월 분기는 3Q입니다.'],['영업이익률','일회성 비용까지 들어간 회계 기준입니다. KLA는 영업이익을 따로 공시하지 않아 뺐습니다.'],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>']])}],
+opt:iTab('칩 회사 실적','opt',HS),
 dram:['디램 캐파',(p,_,D)=>{const M=v=>v.map(x=>x==null?null:x/10),dd=(t,n)=>{const[y,m,d]=t.split('-').map(Number);return `${y}년 ${m}월`+(n?'':` ${d}일`)},q=D.q,fc=q.indexOf(D.fc),yf=D.yr.indexOf(D.yfc),hf=D.hx.indexOf(D.yfc),ks=Object.keys(D.co),c={'삼성전자':B,'SK하이닉스':O,'마이크론':Y,'창신메모리':G},pal=[B,O,Y,G,P,V,T,K,'#9FB4C7','#C98F8F','#8FA86B'];
  const u='단위: 만 장/월',src='트렌드포스, 국내 증권사 보고서',S=(o,f)=>Object.keys(o).map(k=>({n:k,c:c[k],v:f(o[k])})),sum=(o,n)=>o[ks[0]].map((_,i)=>n.some(k=>o[k][i]==null)?null:n.reduce((a,k)=>a+o[k][i],0)),b3=sum(D.co,ks.slice(0,3)),y4=sum(D.year,ks),ev=[[q.indexOf('2Q23'),'2023년 감산']];
  const qo={grp:'dq',x:q,fc,def:q.length,all:1};
@@ -187,6 +193,7 @@ dram:['디램 캐파',(p,_,D)=>{const M=v=>v.map(x=>x==null?null:x/10),dd=(t,n)=
   ['일반 디램용','3사 캐파에서 HBM용을 뺀 자체 계산입니다.'],
   ['마지막 반영',dd(D.asof)+'에 보고서에서 옮겼습니다. 매일 아침 하나증권과 DS투자증권 홈페이지를 확인해 새 캐파 표가 실리면 바꿉니다.'],
   ['출처',D.src.map(([n,h])=>`<a href="${h}">${n}</a>`).join(' · ')]])}],
+pow:iTab('전력·구리','pow'),
 sec:['보안',(p,_,__,D)=>{if(!secTop(p,'sec',D))return;
  const r=D.ransom,A=D.ai,x=r.x.map(mon),n=x.length-1,wn=r.wx.length-1,src='랜섬룩',t='랜섬웨어 조직의 공격 주장 글',M=secM(p);
  M('rs',t,'단위: 건, 월별',src,r,r.v,['해커 조직이 "이 회사를 해킹했다"고 다크웹에 올린 글의 수','그 글을 자동으로 모으는 공개 사이트 랜섬룩','랜섬웨어 조직이 얼마나 활발한지. 해커 쪽 주장이라 과장·중복이 섞여 있음']);
@@ -315,9 +322,9 @@ const done=v=>v.map((e,i)=>i==v.length-1?null:e),secDay=t=>{const[y,m,d]=t.split
 const AIS=[['ail','코딩·GPU·모델·전력'],['ai','도입·활용'],['aic','회사·인프라']];
 const secTop=(p,on,D,L=[['sec','해킹'],['seco','보안 회사']])=>{if(!D){p.append($('<div class="card">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>'));return 0}
  p.append($(`<div class="sub">${L.map(([k,t])=>`<a href="#${k}"${k==on?' class="on" aria-current="true"':''}>${t}</a>`).join('')}</div>`));return 1};
-let D,DR,DS,DA;const SUB={seco:'sec',ai:'ail',aic:'ail'};
-function go(){const k=TABS[location.hash.slice(1)]?location.hash.slice(1):'lead';nav.innerHTML=Object.entries(TABS).filter(([i])=>!SUB[i]).map(([i,[t]])=>`<a href="#${i}"${i==k||i==SUB[k]?' class="on" aria-current="page"':''}>${t}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';TABS[k][1](main,D,DR,DS,DA.none&&k!='ail'?null:DA)}
+let D,DR,DS,DA,DI;const SUB={cloud:'capex',hbm:'export',opt:'chip',seco:'sec',ai:'ail',aic:'ail'};
+function go(){const k=TABS[location.hash.slice(1)]?location.hash.slice(1):'lead';nav.innerHTML=Object.entries(TABS).filter(([i])=>!SUB[i]).map(([i,[t]])=>`<a href="#${i}"${i==k||i==SUB[k]?' class="on" aria-current="page"':''}>${t}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';TABS[k][1](main,D,DR,DS,DA.none&&k!='ail'?null:DA,DI)}
 const live=()=>fetch('ai_live.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
 const nav=document.getElementById('nav'),main=document.getElementById('main');
-Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),fetch('dram.json',{cache:'no-cache'}).then(r=>r.json()),fetch('security.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('ai.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),live(),document.fonts.load("800 16px '42dot Sans'").catch(()=>{})]).then(([d,e,f,g,l])=>{D=d;DR=e;DS=f;DA=g||{};DA.live=l;if(!g)DA.none=1;go();setInterval(()=>document.hidden||live().then(n=>{if(n&&n.at!=DA.live?.at){DA.live=n;if(location.hash=='#ail')go()}}),300000);setInterval(()=>document.hidden||fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{if(JSON.stringify(n)!=JSON.stringify(D)){D=n;go()}}).catch(()=>{}),60000);addEventListener('hashchange',()=>{go();scrollTo(0,0)});let s=phone();addEventListener('resize',()=>{if(phone()!=s){s=phone();go()}})}).catch(()=>{main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
+Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),fetch('dram.json',{cache:'no-cache'}).then(r=>r.json()),fetch('security.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('ai.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),live(),fetch('industry.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),document.fonts.load("800 16px '42dot Sans'").catch(()=>{})]).then(([d,e,f,g,l,i])=>{D=d;DI=i;DR=e;DS=f;DA=g||{};DA.live=l;if(!g)DA.none=1;go();setInterval(()=>document.hidden||live().then(n=>{if(n&&n.at!=DA.live?.at){DA.live=n;if(location.hash=='#ail')go()}}),300000);setInterval(()=>document.hidden||fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{if(JSON.stringify(n)!=JSON.stringify(D)){D=n;go()}}).catch(()=>{}),60000);addEventListener('hashchange',()=>{go();scrollTo(0,0)});let s=phone();addEventListener('resize',()=>{if(phone()!=s){s=phone();go()}})}).catch(()=>{main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
 </script></body></html>
