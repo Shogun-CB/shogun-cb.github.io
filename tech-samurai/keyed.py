@@ -1,12 +1,12 @@
 """무료 열쇠가 있어야 받는 자료(keyed.json) 갱신. GitHub Actions(.github/workflows/tech-keyed.yml)가 매일 돌린다.
 
 openrouter  오픈라우터 공식 자료(CC BY 4.0): AI 모델·회사별 토큰 사용량. 열쇠 이름 OPENROUTER_KEY
-kosis       국가데이터처(통계청) 국가통계포털: 반도체 생산·출하·재고, 가동률·생산능력. 열쇠 이름 KOSIS_KEY
+world       나라별 반도체 생산·출하·재고. 열쇠가 필요 없는 정부 공식 자료(world.py)
 radar       클라우드플레어 레이더(CC BY-NC 4.0): AI 봇 접속량, 생성형 AI 접속 순위, 디도스. 열쇠 이름 CLOUDFLARE_TOKEN
 
 열쇠는 저장소 Secrets 에만 둔다. 열쇠가 없는 자료는 조용히 건너뛰고(실패가 아님) 화면에도 그 칸이 안 나온다.
 열쇠가 주소에 들어가는 곳이 있어, 실패해도 주소와 응답 머리글을 기록에 남기지 않는다(hide).
-사용: python3 keyed.py [이름 ...]      python3 keyed.py check  → 열쇠 없이 세 곳에 닿는지만 본다
+사용: python3 keyed.py [이름 ...]      python3 keyed.py check  → 열쇠 없이 두 곳에 닿는지만 본다
 """
 import collections, datetime, json, os, re, statistics, sys, time, urllib.error, urllib.parse, urllib.request
 
@@ -16,7 +16,7 @@ UTC = datetime.timezone.utc
 NOW = datetime.datetime.now(UTC)
 TODAY = NOW.date()
 KST = NOW.astimezone(datetime.timezone(datetime.timedelta(hours=9)))
-KEYS = {"openrouter": "OPENROUTER_KEY", "kosis": "KOSIS_KEY", "radar": "CLOUDFLARE_TOKEN"}
+KEYS = {"openrouter": "OPENROUTER_KEY", "radar": "CLOUDFLARE_TOKEN"}
 key = lambda n: os.environ.get(KEYS[n], "").strip()
 
 
@@ -143,54 +143,6 @@ def openrouter(d):
     d["openrouter"] = new_
 
 
-# ---------- 국가통계포털 ----------
-def ko(path, **p):
-    j = ask("https://kosis.kr/openapi/" + path, {"apiKey": key("kosis"), "format": "json", "jsonVD": "Y", "orgId": "101", **p}, timeout=120)
-    if isinstance(j, dict):
-        raise RuntimeError(hide("국가통계포털 응답 오류 %s %s" % (j.get("err"), j.get("errMsg"))))
-    return j
-
-
-def table(tbl, want):
-    """want: {이름: 항목 이름 고르는 함수}. 분류·항목 번호를 외우지 않고 표 설명에서 이름으로 찾는다"""
-    dims, items = collections.defaultdict(list), []
-    for r in ko("statisticsData.do", method="getMeta", type="ITM", tblId=tbl):
-        (items if r["OBJ_ID"] == "ITEM" else dims[(int(r.get("OBJ_ID_SN") or 1), r["OBJ_NM"])]).append((r["ITM_ID"], re.sub(r"\s+", " ", r["ITM_NM"]).strip()))
-    p = {}
-    for i, k in enumerate(sorted(dims), 1):
-        c = dims[k]
-        hit = [q for q in c if q[1] in ("전국", "계")] if any("전국" == q[1] for q in c) else \
-            [q for q in c if re.fullmatch(r"반도체( 제조업| 및 부품)?", q[1])] or sorted((q for q in c if "반도체" in q[1] and "장비" not in q[1] and "제외" not in q[1]), key=lambda q: len(q[1]))
-        if not hit:
-            raise RuntimeError("%s 분류 '%s'에서 반도체를 못 찾음: %s" % (tbl, k[1], [q[1] for q in c][:40]))
-        print(tbl, k[1], "→", hit[0][1], "| 후보", [q[1] for q in c if "반도체" in q[1]])
-        p["objL%d" % i] = hit[0][0]
-    pick = {n: [q for q in items if f(q[1])] for n, f in want.items()}
-    print(tbl, "항목", [q[1] for q in items], "→", {n: q[0][1] if q else None for n, q in pick.items()})
-    pick = {n: q[0][0] for n, q in pick.items() if q}
-    if not pick: raise RuntimeError(tbl + " 항목을 못 찾음")
-    got = collections.defaultdict(dict)
-    for r in ko("Param/statisticsParameterData.do", method="getList", tblId=tbl, itmId="+".join(pick.values()) + "+", prdSe="M", startPrdDe="200001", endPrdDe=KST.strftime("%Y%m"), **p):
-        if re.fullmatch(r"-?[\d.]+", str(r.get("DT") or "")):
-            got[r["ITM_ID"]][r["PRD_DE"][:4] + "-" + r["PRD_DE"][4:6]] = float(r["DT"])
-    x = months(min(m for g in got.values() for m in g), max(m for g in got.values() for m in g))
-    return {"x": x, "v": {n: [got[i].get(m) for m in x] for n, i in pick.items() if got.get(i)}}
-
-
-def kosis(d):
-    raw, sa = lambda s: "원지수" in s or "원계열" in s, lambda s: "계절" in s
-    a = table("DT_1F02001", {n + t: (lambda s, n=n, f=f: n + "지수" in s and f(s)) for n in ("생산", "출하", "재고") for t, f in (("", raw), ("sa", sa))})
-    if any(n not in a["v"] for n in ("생산", "출하", "재고")):
-        raise RuntimeError("생산·출하·재고 가운데 빠진 것이 있음: %s" % list(a["v"]))
-    b = table("DT_1F32001", {"가동률": lambda s: "가동률" in s and not sa(s), "생산능력": lambda s: "능력" in s and not sa(s)})
-    for n, g, lo in (("prod", a, 3), ("cap", b, 3)):
-        lim = months("2000-01", KST.strftime("%Y-%m"))[-1 - lo]
-        if g["x"][-1] < lim: raise RuntimeError("%s 자료가 %s에서 멈춤" % (n, g["x"][-1]))
-        old = (d.get("kosis") or {}).get(n)
-        if old and len(g["x"]) < len(old["x"]): raise RuntimeError(n + " 기간이 전보다 줄어듦")
-    d["kosis"] = {"prod": a, "cap": b}
-
-
 # ---------- 클라우드플레어 레이더 ----------
 def cf(path, **p):
     H = {"Authorization": "Bearer " + key("radar")}
@@ -251,9 +203,8 @@ def radar(d):
 
 
 def check():
-    """열쇠 없이도 답(열쇠가 없다는 오류)은 와야 한다. 깃허브 서버에서 세 곳에 닿는지 보는 용도"""
-    for u in ("https://openrouter.ai/api/v1/datasets/rankings-daily", "https://kosis.kr/openapi/statisticsData.do?method=getMeta&type=ITM&orgId=101&tblId=DT_1F02001&format=json&jsonVD=Y",
-              "https://api.cloudflare.com/client/v4/radar/ai/bots/timeseries?dateRange=7d"):
+    """열쇠 없이도 답(열쇠가 없다는 오류)은 와야 한다. 깃허브 서버에서 두 곳에 닿는지 보는 용도"""
+    for u in ("https://openrouter.ai/api/v1/datasets/rankings-daily", "https://api.cloudflare.com/client/v4/radar/ai/bots/timeseries?dateRange=7d"):
         t = time.time()
         try:
             r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; tech-samurai-bot/1.0)"}), timeout=60); s = "%d %s" % (r.status, r.read(200))
@@ -264,10 +215,13 @@ def check():
 
 def main():
     if "check" in sys.argv: return check()
-    want = [a for a in sys.argv[1:] if a in KEYS] or list(KEYS)
+    want = [a for a in sys.argv[1:] if a in KEYS or a == "world"] or [*KEYS, "world"]
     d = json.load(open(DATA, encoding="utf-8")) if os.path.exists(DATA) else {}
     bad, done = [], 0
     for n in want:
+        if n == "world":                                          # 나라마다 따로 실패한다
+            import world
+            bad += world.world(d, KST.strftime("%Y-%m")); done += 1; continue
         if not key(n):
             print(n, "열쇠 없음, 건너뜀"); continue
         old = json.dumps(d)
