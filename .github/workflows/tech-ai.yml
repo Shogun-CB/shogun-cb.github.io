@@ -1,0 +1,17 @@
+name: 테크사무라이 AI 산업
+on:
+  push:
+    branches: [ai-industry]
+    paths: ["tech-samurai/ai_probe.py"]
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q openpyxl
+      - run: python3 -u tech-samurai/ai_probe.py
