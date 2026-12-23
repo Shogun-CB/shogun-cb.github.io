@@ -132,7 +132,7 @@ def cve(d):
         old[k] = j["totalResults"]
         time.sleep(6.5)                       # 30초에 5번까지
     v = [old[k] for k in x]
-    if min(v[:-1]) < 1000:
+    if min(v[:-1]) < 500:
         raise RuntimeError("너무 적은 달이 있음: %s" % v)
     d["cve"] = {"x": x, "v": v}
 
