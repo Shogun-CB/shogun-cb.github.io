@@ -15,7 +15,7 @@ jobs:
       - run: sudo apt-get install -y -qq fonts-noto-cjk >/dev/null || true
       - run: |
           python3 -m http.server 8000 >/dev/null 2>&1 &
-          sleep 1; NODE_PATH=/tmp/pw/node_modules node probe/shot.js
+          sleep 1; BASE=https://shogun-cb.github.io/tech-samurai/ NODE_PATH=/tmp/pw/node_modules node probe/shot.js
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp -r probe/shot /tmp/shot
