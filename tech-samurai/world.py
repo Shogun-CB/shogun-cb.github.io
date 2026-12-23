@@ -67,11 +67,7 @@ def cn(old):
         w = [float(a) for a in q[1].split()]
         got[m] = (w[0] / 2, w[1], w[0]) if m[5:] == "02" else (w[0], w[1], w[2] if len(w) > 2 else None); time.sleep(.4)
     x = months(min(got), max(got))
-    # 발표문을 못 찾은 달은 앞뒤 달의 올해 누적으로 되짚는다. 전년비는 비워 둔다
-    for a, m, b in zip(x, x[1:], x[2:]):
-        if m[5:] != "01" and m not in got and a in got and b in got and a[:4] == b[:4] and got[a][2] and got[b][2]:
-            v = got[b][2] - got[b][0] - got[a][2]
-            if .7 < v / got[a][0] < 1.4: got[m] = (v, None, None); print("중국", m, "누적으로 되짚음", v)
+    # 발표문을 못 찾은 달(23년 6월)은 비워 둔다. 누적은 해 중간에 고쳐져서 뺄셈으로 되짚으면 틀린다(실제로 219 로 나옴)
     return {"x": x, **{k: [None if m not in got or got[m][i] is None else round(got[m][i], 1) for m in x] for k, i in (("v", 0), ("y", 1), ("c", 2))}}
 
 
