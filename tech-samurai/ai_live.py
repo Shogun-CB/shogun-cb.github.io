@@ -3,13 +3,13 @@
 모두 달마다 묶고, 구할 수 있으면 2023년 12월부터 담는다. 마지막 달은 지금까지 모인 날만으로 낸 값이다.
 git    깃허브 공개 저장소에 올라온 코드 제출(PR) 가운데 AI 도구가 만든 가지 이름(codex/·claude/ …)으로 센 것
 sdk    파이썬 공식 저장소 내려받기 기록(ClickHouse 공개 창고 ClickPy). 미러 복사는 뺀다
-rent   회사별 H100 요금표: 스카이파일럿이 매일 받아 두는 클라우드 요금표의 깃 기록
+rent   GPU 세대별 값: 아마존 공식 요금표의 지난 판(17년 10월~)과, 스카이파일럿이 받아 둔 람다 요금표의 깃 기록(23년 1월~)
 gpuw   GPU 종류별 대여료: GetDeploying (CC BY 4.0). 1년만 주므로 쌓아 간다
 arena  LM아레나 글쓰기 순위: 회사별 가장 높은 점수 (CC BY 4.0)
 grid   미국 에너지정보청: 버지니아 도미니언 구역 전력 수요 (시간별 → 하루 평균 → 달 평균)
 사용: python3 ai_live.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다
 """
-import calendar, collections, csv, datetime, io, json, os, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+import calendar, collections, concurrent.futures, csv, datetime, io, json, os, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from update import get
@@ -90,31 +90,72 @@ def gpuw(d):
     d["gpuw"] = {"x": x, "v": {n: [w[n].get(k) for k in x] for n in CARD}}
 
 
-# H100 SXM 8장짜리 서버의 정가를 한 장 값으로 나눈 것. 지역마다 다르면 가장 싼 곳
-RENT = {"아마존": ("aws", "p5.48xlarge", "2023-08"), "람다": ("lambda", "gpu_8x_h100_sxm5", "2024-02"), "네비우스": ("nebius", "gpu-h100-sxm_8gpu", "2025-02")}
+# 8장짜리 서버의 정가를 한 장 값으로 나눈 것. 앞에 적은 글자로 시작하는 서버 가운데 가장 싼 값
+AWS = {"V100": ("p3.16xlarge",), "A100": ("p4d.24xlarge",), "H100": ("p5.48xlarge",), "H200": ("p5en.48xlarge", "p5e.48xlarge"), "B200": ("p6-b200.48xlarge",), "B300": ("p6-b300.48xlarge",)}
+LAM = {"V100": ("gpu_8x_v100",), "A100": ("gpu_8x_a100", "gpu_8x_a100_sxm4"), "H100": ("gpu_8x_h100_sxm5",), "B200": ("gpu_8x_b200_sxm6", "gpu_8x_b200_1800gib_e")}
+OFFER = "https://pricing.us-east-1.amazonaws.com/offers/v1.0/aws/AmazonEC2/"
+
+
+def aws(ver, reg):
+    """아마존이 공개하는 그 달의 요금표(수백 MB)에서 GPU 서버 줄만 골라 읽는다"""
+    names = {i: n for n, v in AWS.items() for i in v}
+    for k in range(4):
+        try:
+            head, out, n = None, {}, 0
+            with urllib.request.urlopen(urllib.request.Request("%s%s/%s/index.csv" % (OFFER, ver, reg), headers={"User-Agent": "tech-samurai"}), timeout=300) as r:
+                for l in r:
+                    n += 1
+                    if l.startswith(b'"SKU"'): head = next(csv.reader([l.decode()]))
+                    elif b'"p' in l and b'"OnDemand"' in l and any(b'"%s"' % i.encode() in l for i in names):
+                        q = dict(zip(head, next(csv.reader([l.decode()]))))
+                        if q["TermType"] == "OnDemand" and q["Operating System"] == "Linux" and q["Tenancy"] == "Shared" and q["Pre Installed S/W"] == "NA" and q.get("CapacityStatus", "Used") == "Used" and float(q["PricePerUnit"]) > 0:
+                            c = names[q["Instance Type"]]; out[c] = min(out.get(c, 1e9), round(float(q["PricePerUnit"]) / 8, 2))
+            if n < 10000: raise RuntimeError("요금표가 짧음")
+            return out
+        except Exception:
+            if k == 3: raise
+            time.sleep(10)
 
 
 def rent(d):
-    raw = {k: dict(v) for k, v in d.get("rent", {}).get("raw", {}).items()}
-    now, old = D0.isoformat()[:7], [m for m in months("2023-12") if m not in raw and m != D0.isoformat()[:7]]
+    """GPU 세대별 값. 아마존은 공식 요금표의 지난 판(17년 10월~), 람다는 스카이파일럿 깃 기록(23년 1월~). 지난 달은 받아 둔 값을 쓴다"""
+    old, now = d.get("rent", {}), D0.isoformat()[:7]
+    A, L = {k: dict(v) for k, v in old.get("aws", {}).items()}, {k: dict(v) for k, v in old.get("lam", {}).items()}
+    vs = json.loads(get(OFFER + "index.json", tries=4))["versions"]
+    vs = {v["versionEffectiveBeginDate"][:7]: k for k, v in sorted(vs.items()) if v["versionEffectiveBeginDate"][:7] >= "2017-10"}
+    todo = [m for m, k in vs.items() if A.get(m, {}).get("ver") != k]
+    with concurrent.futures.ThreadPoolExecutor(8) as ex:
+        res = list(ex.map(lambda q: (q[0], aws(vs[q[0]], q[1])), [(m, r) for m in todo for r in ("us-east-1", "us-west-2")]))
+    for m in todo:
+        A[m] = {"ver": vs[m]}
+        for k, o in res:
+            if k == m:
+                for c, p in o.items(): A[m][c] = min(p, A[m].get(c, 1e9))
+    fresh(max(vs.values())[:4] + "-" + max(vs.values())[4:6] + "-" + max(vs.values())[6:8], 40, "아마존 요금표")
+    if "H100" not in A[max(A)]: raise RuntimeError("아마존 H100 요금이 없음")
+    past = [m for m in months("2023-01") if m not in L and m != now]
     with tempfile.TemporaryDirectory() as t:
         g = lambda *a: subprocess.run(["git", *a], cwd=t, capture_output=True, text=True, check=True, timeout=900).stdout
-        since = [] if old else ["--shallow-since=" + (D0 - 45 * DAY).isoformat()]       # 빠진 달이 있으면 기록 전체를 받아 채운다
+        since = [] if past else ["--shallow-since=" + (D0 - 45 * DAY).isoformat()]      # 빠진 달이 있으면 기록 전체를 받아 채운다
         g("clone", "-q", "--filter=blob:none", "--no-checkout", *since, "https://github.com/skypilot-org/skypilot-catalog", ".")
-        for m in sorted({*old, now}):
+        for m in [*past, now]:
             y, q = map(int, m.split("-"))
             c = g("rev-list", "-1", "--before=%s-%02dT23:59:59Z" % (m, calendar.monthrange(y, q)[1]), "HEAD").strip()
-            ls, box = g("ls-tree", "-r", "--name-only", c, "catalogs").split(), {}
-            for n, (cl, ins, first) in RENT.items():
-                f = sorted((int(p.split("/")[1][1:]), p) for p in ls if p.endswith("/%s/vms.csv" % cl) and p.count("/") == 3)
-                v = [float(r["Price"]) / float(r["AcceleratorCount"]) for r in csv.DictReader(io.StringIO(g("show", c + ":" + f[-1][1]))) if r["InstanceType"].startswith(ins) and r["Price"]] if f and m >= first else []
-                if m >= first and not v: raise RuntimeError("%s %s 요금이 없음" % (m, n))
-                if v: box[n] = round(min(v), 2)
-            raw[m] = box
-        for cl in ("aws", "nebius"):                   # 날마다 바뀌는 파일이 멈췄으면 알린다. 람다는 값이 바뀔 때만 올라온다
-            if not g("log", "-1", "--since=" + (D0 - 40 * DAY).isoformat(), "--format=%cs", "--", "catalogs/*/%s/vms.csv" % cl).strip(): raise RuntimeError(cl + " 요금표가 40일 넘게 멈춤")
-    x = sorted(raw)
-    d["rent"] = {"x": x, "v": {n: [raw[k].get(n) for k in x] for n in RENT}, "raw": raw}
+            f = sorted((int(p.split("/")[1][1:]), p) for p in g("ls-tree", "-r", "--name-only", c, "catalogs").split() if p.endswith(("/lambda/vms.csv", "/lambda.csv")))
+            box = {}
+            for r in csv.DictReader(io.StringIO(g("show", c + ":" + f[-1][1]))):
+                for n, v in LAM.items():
+                    if r["InstanceType"] in v and r["Price"]: box[n] = min(box.get(n, 1e9), round(float(r["Price"]) / float(r["AcceleratorCount"]), 2))
+            if not box: raise RuntimeError(m + " 람다 요금이 없음")
+            L[m] = box
+        if not g("log", "-1", "--since=" + (D0 - 40 * DAY).isoformat(), "--format=%cs").strip(): raise RuntimeError("스카이파일럿 요금표가 40일 넘게 멈춤")
+    out = {"aws": A, "lam": L}
+    for k, raw, cards, y0 in (("a", A, AWS, "2018-01"), ("l", L, LAM, "2023-01")):
+        qs = {}
+        for m in sorted(raw):                          # 분기마다 마지막 달 값
+            if m >= y0: qs.setdefault("%dQ%s" % ((int(m[5:]) + 2) // 3, m[2:4]), {}).update({c: p for c, p in raw[m].items() if c in cards})
+        out[k] = {"x": list(qs), "v": {c: [q.get(c) for q in qs.values()] for c in cards}}
+    d["rent"] = out
 
 
 # ---------- LM아레나 ----------
