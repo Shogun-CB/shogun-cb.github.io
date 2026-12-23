@@ -146,19 +146,21 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import urllib.request,re,csv,io,collections
-    def g(u,t=90):
-        r=urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"})
-        return urllib.request.urlopen(r,timeout=t).read().decode("utf-8-sig","replace")
-    for u in ("https://epoch.ai/data/eci_scores.csv",):
-        try:
-            t=g(u); R=list(csv.DictReader(io.StringIO(t))); print("@@",u,len(t),len(R)); print(list(R[0])); 
-            for r in R[:4]+R[-3:]: print(r)
-            for k in R[0]:
-                c=collections.Counter(r[k] for r in R)
-                if len(c)<70: print(k,c.most_common(70))
-            dk=[k for k in R[0] if "date" in k.lower()][0]; sk=[k for k in R[0] if "eci" in k.lower() or "score" in k.lower()]
-            print(sk); 
-            for r in sorted(R,key=lambda r:r[dk])[-45:]: print([v[:60] for v in r.values()])
-        except Exception as e: print(u,repr(e))
+    import sys,re,time,urllib.request
+    sys.path.insert(0,"tech-samurai")
+    import industry as I
+    W={"MSFT":789019,"META":1326801,"GOOGL":1652044,"AMZN":1018724,"ORCL":1341439,"NVDA":1045810}
+    for n,c in W.items():
+        for form,day,rep,acc,doc,_ in I.sec_docs(c,("10-Q","10-K","10-Q/A","10-K/A")):
+            if day<"2018-10-01": continue
+            try: t=I.flat(I.get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s"%(c,acc.replace("-",""),doc),timeout=120))
+            except Exception as e: print("ERR",n,rep,repr(e)); continue
+            time.sleep(.2)
+            print("@@",n,form,day,rep,len(t))
+            pat=r"(?:not (?:yet )?commenced|yet to commence|have not commenced|not yet been commenced|commence (?:between|in fiscal|from))" if n!="NVDA" else r"(?:purchase (?:commitments|obligations)|supply(?: and capacity)?(?: related)? commitments|supply and capacity|capacity agreements)[^.]{0,200}\$ ?[\d.,]+ (?:billion|million)"
+            seen=[]
+            for m in re.finditer(pat,t):
+                if seen and m.start()-seen[-1]<350: continue
+                seen.append(m.start()); print("   >",t[max(0,m.start()-330):m.end()+330])
+                if len(seen)>=(3 if n!="NVDA" else 6): break
 globals()[sys.argv[1]]()
