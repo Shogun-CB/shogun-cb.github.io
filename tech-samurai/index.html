@@ -425,7 +425,7 @@ function lay(p,id){const {list}=TAB[id];if(!list)return run(id,p);
  if(ks.length)foot(p,ks.map(k=>[k,m.get(k).join(dot(k)?' · ':' ')]))}
 /* card·note·foot 이 부른다: 이 탭에 놓을 것이면 담을 곳을, 아니면 null 을 준다 */
 const slot=t=>{if(!PUT)return 0;if(t!=null){const k=PUT.s+'|'+t,i=PUT.list.indexOf(k),c=PUT.out.at(-1);
-  if(!(/ YoY$/.test(t)&&!ALL.has(k)&&c))PUT.out.push({t,on:i>=0?i+1:!ALL.has(k)&&HOME[PUT.s]==PUT.id?1e3:0,el:document.createDocumentFragment(),src:''})}
+  if(!(/ YoY$/.test(t)&&!ALL.has(k)&&c))PUT.out.push({t,s:PUT.s,on:i>=0?i+1:!ALL.has(k)&&HOME[PUT.s]==PUT.id?1e3:0,el:document.createDocumentFragment(),src:''})}
  const c=PUT.out.at(-1);return c?.on?c.el:null};
 const at=()=>{const h=location.hash.slice(1);return TAB[h]?h:OLD[h]||'lead'};
 function go(){GA=gApply(D,DS,DI);const k=at(),{subs}=TAB[k];nav.innerHTML=MENU.map(([t,s])=>`<a href="#${s[0][0]}"${s==subs?' class="on" aria-current="page"':''}>${t}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';
