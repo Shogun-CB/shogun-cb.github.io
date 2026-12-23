@@ -41,7 +41,7 @@ tfoot td{font-size:25px}
 @media(max-width:600px){
 .wrap{padding:14px 8px 30px}.brand{gap:9px}.brand img{width:44px;height:44px}h1{font-size:28px}.home{font-size:14px;padding:4px 10px}
 nav{margin:12px 0;flex-wrap:wrap}nav a{flex:1 1 31%;text-align:center;font-size:15.5px;padding:7px 0 8px;border-width:3px}
-.card{padding:12px 8px 9px;margin-bottom:11px}.sub{margin-bottom:11px;gap:7px}.sub a{flex:1 1 auto;text-align:center;font-size:16px;padding:6px 3px;white-space:nowrap}h2{font-size:21px;margin-bottom:5px}h2 span{font-size:14.5px}
+.card{padding:12px 8px 9px;margin-bottom:11px}.sub{margin-bottom:11px;gap:7px;flex-wrap:wrap}.sub a{flex:1 1 auto;text-align:center;font-size:16px;padding:6px 3px;white-space:nowrap}h2{font-size:21px;margin-bottom:5px}h2 span{font-size:14.5px}
 .key{font-size:13.5px;gap:4px 11px}.key i{width:13px;height:13px;margin-right:4px;vertical-align:-1px}
 .card.hl{margin-bottom:4px}.lg{gap:1px 14px;margin-bottom:20px}.lg button{font-size:16px;padding:3px 0}.lg i{width:16px;height:4px}
 table{border-spacing:2px}th,td{height:33px;font-size:14px;letter-spacing:-.4px}th,tbody th,tfoot th{font-size:13px}col.d{width:41px}
@@ -199,7 +199,7 @@ dram:['디램 캐파',(p,_,D)=>{const M=v=>v.map(x=>x==null?null:x/10),dd=(t,n)=
   ['마지막 반영',dd(D.asof)+'에 보고서에서 옮겼습니다. 매일 아침 하나증권과 DS투자증권 홈페이지를 확인해 새 캐파 표가 실리면 바꿉니다.'],
   ['출처',D.src.map(([n,h])=>`<a href="${h}">${n}</a>`).join(' · ')]])}],
 pow:iTab('전력·구리','pow'),
-sec:['보안',(p,_,__,D)=>{if(!secTop(p,'sec',D))return;
+sec:['보안',(p,_,__,D,____,I)=>{if(!secTop(p,'sec',D))return;
  const r=D.ransom,A=D.ai,x=r.x.map(mon),n=x.length-1,wn=r.wx.length-1,src='랜섬룩',t='랜섬웨어 조직의 공격 주장 글',M=secM(p);
  M('rs',t,'단위: 건, 월별',src,r,r.v,['해커 조직이 "이 회사를 해킹했다"고 다크웹에 올린 글의 수','그 글을 자동으로 모으는 공개 사이트 랜섬룩','랜섬웨어 조직이 얼마나 활발한지. 해커 쪽 주장이라 과장·중복이 섞여 있음']);
  card(p,t,'단위: 건, 주별',src,{def:40,bar:1,all:1,part:wn,x:r.wx.map(d=>d.slice(2).replace(/-/g,'.')),u:'건',f:int,h:380,hm:320,s:[{n:'랜섬웨어',c:B,v:r.w}]});
@@ -211,7 +211,7 @@ sec:['보안',(p,_,__,D)=>{if(!secTop(p,'sec',D))return;
  M('kv','해킹에 실제 악용된 보안 취약점','단위: 건, 월별 신규','미국 사이버보안청',D.kev,D.kev.v,['해커가 실제 공격에 썼다고 확인된 취약점의 수','미국 사이버보안청(CISA)이 공개하는 목록. 목록에 오른 달 기준','지금 진짜로 뚫리고 있는 곳이 얼마나 느는지']);
  if(D.kevco){const e={'마이크로소프트':B,'시스코':G,'포티넷':O,'이반티':V,'팔로알토':P};
  card(p,'회사별 실제 악용된 보안 취약점','단위: 건, 분기 신규','미국 사이버보안청',{def:12,all:1,x:D.kevco.x,u:'건',f:int,h:620,hm:640,s:Object.keys(D.kevco.v).map(n=>({n,c:e[n],v:D.kevco.v[n]}))})}
- M('cv','신규 등록된 보안 취약점','단위: 건, 월별 신규','미국 국립표준기술연구소',D.cve,D.cve.v,['전 세계 소프트웨어에서 새로 발견돼 등록된 보안 약점의 수','미국 국립표준기술연구소(NIST)가 운영하는 취약점 데이터베이스','기업이 점검하고 고쳐야 할 일이 얼마나 느는지. 실제 해킹 건수는 아님']);
+ M('cv','신규 등록된 보안 취약점','단위: 건, 월별 신규','미국 국립표준기술연구소',D.cve,D.cve.v,['전 세계 소프트웨어에서 새로 발견돼 등록된 보안 약점의 수','미국 국립표준기술연구소(NIST)가 운영하는 취약점 데이터베이스','기업이 점검하고 고쳐야 할 일이 얼마나 느는지. 실제 해킹 건수는 아님']);iMs(p,I);
  card(p,'AI를 쓴 해킹','단위: 건, 월별','AI 해킹 인시던트',{def:36,bar:1,all:1,part:A.x.length-1,x:A.x.map(mon),u:'건',f:int,h:360,hm:300,s:[{n:'AI 해킹',c:B,v:A.v}]});
  note(p,'해커가 AI를 썼다고 알려졌거나 의심되는 사건의 수','공개된 사건을 모으는 사이트 AI 해킹 인시던트','AI가 해킹에 얼마나 쓰이는지. 늦게 알려지는 사건이 많아 최근 달은 더 늘 수 있음');
  card(p,'새로 확인된 개인정보 유출 사건','단위: 건, 월별','해브아이빈폰드',{def:36,bar:1,all:1,part:D.leak.x.length-1,x:D.leak.x.map(mon),u:'건',f:int,h:360,hm:300,s:[{n:'유출 사건',c:B,v:D.leak.v}]});
@@ -297,6 +297,7 @@ ai:['AI 산업',(p,_,__,___,D)=>{if(!secTop(p,'ai',D,AIS))return;
  card(p,'스택오버플로 새 질문 YoY','단위: %, 분기','스택오버플로',{...so,f:pct,h:320,hm:280,names:false,ev:[[sx.indexOf('4Q22'),'챗GPT 출시']],s:[{n:'YoY',c:B,v:done(yoy(sv,4))}]});
  note(p,'개발자들이 모르는 것을 묻는 사이트에 새로 올라온 질문의 수','스택오버플로 공식 집계. 지워진 질문은 빠져 있음','개발자가 사람 대신 AI에게 묻는 정도');
  foot(p,[['질문 변경','인구조사국은 25년 11월 17일 조사부터 질문을 바꾸면서 별개 시계열로 나눴습니다. 26년 10월 19일부터는 질문 속 용어도 인공지능(AI)에서 초지능(SI)으로 바뀌었습니다. 마지막 조사 '+secDay(b.last)+'.'],['직원 수·업종별','표본이 작아 달마다 몇 %씩 흔들립니다. 큰 흐름만 보세요.'],['집계 중','흐린 막대는 아직 끝나지 않은 분기입니다. YoY에서는 뺐습니다. 채용공고의 마지막 분기는 지금까지의 평균입니다.'],['갱신','매일 아침 새로 받습니다. 인구조사국은 2주마다, 램프와 인디드 AI 공고는 매달 새 숫자가 나옵니다.'],['출처','<a href="https://www.census.gov/hfp/btos/data_downloads">미국 인구조사국</a> · <a href="https://ramp.com/data/ai-index">램프 AI 지수</a> · <a href="https://www.npmjs.com/">npm</a> · <a href="https://github.com/hiring-lab/ai-tracker">인디드 하이어링 랩</a>(CC BY 4.0) · <a href="https://stackoverflow.com/">스택오버플로</a>']])}],
+aij:['AI 산업',(p,_,__,___,____,I)=>{secTop(p,'aij',1,AIS);if(!I?.layoff)return iNo(p);iPlot.aij(p,I)}],
 aic:['AI 산업',(p,_,__,___,D)=>{if(!secTop(p,'aic',D,AIS))return;
  const c={'앤트로픽':O,'오픈AI':B},ep='에포크 AI',pal=[B,V,G,O,P,T,K,'#9FB4C7'],S=(v,f=a=>a)=>Object.keys(v).map((n,i)=>({n,c:c[n]||pal[i],v:f(v[n])}));
  /* 보도가 끊긴 최근 달은 06.ai 추정을 점선으로 잇는다. 진짜 숫자가 나온 달은 저절로 빠진다 */
@@ -324,10 +325,10 @@ aic:['AI 산업',(p,_,__,___,D)=>{if(!secTop(p,'aic',D,AIS))return;
  note(p,'가게·사무실·데이터센터에 팔린 전기의 양','미국 에너지정보청 월간 자료. 두 달쯤 늦게 나옴','버지니아는 데이터센터가 세계에서 가장 많이 몰린 곳이라, 전국보다 빨리 늘면 데이터센터 전기 수요로 볼 수 있음');
  foot(p,[['추정치','에포크 AI의 매출·전력·칩 숫자는 보도와 추정을 모은 것이라 회사 공식 수치가 아니고, 새 자료가 나오면 지난 값도 바뀝니다.'],['매출 기준','회사마다 클라우드 회사 몫을 매출에 넣는 방식이 달라 오픈AI와 앤트로픽 금액을 그대로 비교하면 안 됩니다.'],['칩','아직 자료가 덜 모인 분기는 비워 두었습니다. 구글은 23년부터, 아마존·AMD·화웨이는 24년부터 있습니다.'],['점선','매출의 점선은 추정, AI 데이터센터의 점선은 전망입니다. 매출 추정은 그 달의 진짜 숫자가 나오면 저절로 바뀝니다.'],['숨긴 차트','챗GPT 주간 이용자와 그 밖의 AI 회사 매출은 새 숫자가 두 달 넘게 없으면 숨기고, 나오면 다시 보여 줍니다.'],['갱신','매일 아침 새로 받습니다.'],['출처','<a href="https://epoch.ai/data/ai-companies">에포크 AI 회사</a> · <a href="https://epoch.ai/data/data-centers">에포크 AI 데이터센터</a> · <a href="https://epoch.ai/data/ai-chip-sales">에포크 AI 칩 판매</a>(모두 CC BY 4.0) · <a href="https://06.ai/trackers/openai-anthropic-revenue/">06.ai</a> · <a href="https://www.eia.gov/electricity/data/eia861m/">미국 에너지정보청</a>']])}]};
 const done=v=>v.map((e,i)=>i==v.length-1?null:e),secDay=t=>{const[y,m,d]=t.split('-').map(Number);return `${y}년 ${m}월 ${d}일`};
-const AIS=[['ail','코딩·GPU·모델·전력'],['ai','도입·활용'],['aic','회사·인프라']];
+const AIS=[['ail','코딩·GPU·모델·전력'],['ai','도입·활용'],['aij','일자리·소프트웨어·정부'],['aic','회사·인프라']];
 const secTop=(p,on,D,L=[['sec','해킹'],['seco','보안 회사']])=>{if(!D){p.append($('<div class="card">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>'));return 0}
  p.append($(`<div class="sub">${L.map(([k,t])=>`<a href="#${k}"${k==on?' class="on" aria-current="true"':''}>${t}</a>`).join('')}</div>`));return 1};
-let D,DR,DS,DA,DI;const SUB={cloud:'capex',hbm:'export',opt:'chip',seco:'sec',ai:'ail',aic:'ail'};
+let D,DR,DS,DA,DI;const SUB={cloud:'capex',hbm:'export',opt:'chip',seco:'sec',ai:'ail',aij:'ail',aic:'ail'};
 function go(){const k=TABS[location.hash.slice(1)]?location.hash.slice(1):'lead';nav.innerHTML=Object.entries(TABS).filter(([i])=>!SUB[i]).map(([i,[t]])=>`<a href="#${i}"${i==k||i==SUB[k]?' class="on" aria-current="page"':''}>${t}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';TABS[k][1](main,D,DR,DS,DA.none&&k!='ail'?null:DA,DI)}
 const live=()=>fetch('ai_live.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
 const nav=document.getElementById('nav'),main=document.getElementById('main');
