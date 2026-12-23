@@ -56,7 +56,7 @@ td small{font-size:7px;top:1px;right:1px}td.r{font-size:12.3px;letter-spacing:-.
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Tech Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
 <script src="industry.js?v=1224d"></script>
-<script src="keyed.js?v=1224d"></script>
+<script src="keyed.js?v=1224e"></script>
 <script>
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
 const Y='#FFCB05',B='#74B0E4',O='#ED7D31',G='#7FC97F',V='#B58BE0',P='#E8799A',T='#4FC1C9',K='#D3AC55';
@@ -371,7 +371,7 @@ const MENU=[
 ['반도체',[
  ['export','수출',['# 1~20일 속보','export|매달 1~20일 반도체 수출','# 한 달 수출','export|한국 메모리 반도체 수출','export|품목별 수출','# 메모리 종류별','hbm|디램·HBM·낸드 수출','hbm|메모리 모듈·SSD 수출','# HBM','hbm|대만으로 나간 HBM·묶음 메모리']],
  ['px','값',['# 메모리 값','hbm|메모리 1g 수출 가격','# 부품에서 완제품까지','px|반도체·서버·컴퓨터 값']],
- ['prod','생산',['# 한국','prod|한국 반도체 생산·출하·재고','prod|한국 반도체 재고율','prod|한국 반도체 공장 가동률과 생산능력','# 미국','px|미국 반도체·컴퓨터 생산','px|미국 반도체 공장 가동률']],
+ ['prod','생산',['# 나라별','prod|나라별 반도체 생산 석 달 평균','# 대만','prod|대만 반도체 생산','# 중국','prod|중국 반도체 생산량','# 일본','prod|일본 반도체 생산·출하·재고','prod|일본 반도체 재고율','prod|일본 메모리 반도체 생산·재고','# 미국','px|미국 반도체·컴퓨터 생산','px|미국 반도체 공장 가동률']],
  ['dram','디램 캐파',['# 회사별','dram|회사별 디램 캐파','dram|세계 디램 캐파','# 장기 전망','dram|연말 캐파 전망','# HBM','dram|HBM용 연말 캐파','dram|3사 연말 캐파: HBM용과 일반 디램용','# 공장별','dram|삼성전자 공장별 캐파','dram|SK하이닉스 공장별 캐파','dram|마이크론 공장별 캐파','dram|창신메모리 공장별 캐파']]]],
 ['AI 서버',[
  ['srv','서버',['# 미국 수입','tw|미국이 수입한 서버','tw|나라별 미국 서버 수입','# 델','tw|델 서버 매출','# 한국 수입','tw|한국이 수입한 서버']],
@@ -380,7 +380,7 @@ const MENU=[
 ['칩 회사',[
  ['chip','실적',['# 매출과 이익','chip|칩 회사 매출','chip|칩 회사 영업이익률','# 마이크론','part|마이크론 디램·낸드 매출','# 수주잔고와 재고','opt|칩 회사 수주잔고','opt|칩 회사 재고일수']],
  ['part','AI 칩',['# 매출','part|데이터센터용 반도체 매출','# 판매량','aic|H100으로 환산한 AI 칩 판매량','# GPU 빌리는 값','ail|엔비디아 GPU 한 장 빌리는 값: 아마존','ail|엔비디아 GPU 한 장 빌리는 값: 람다','ail|최근 1년 GPU 종류별 시세']],
- ['equip','장비',['# 장비 회사','chip|반도체 장비 회사 매출','part|반도체 장비 회사 매출 중 중국 비중','# 네덜란드 수출','hbm|네덜란드가 수출한 반도체 장비 석 달 평균: 받는 나라별','# 한국 수입','hbm|한국이 사들인 반도체 장비','hbm|나라별 반도체 장비 수입','hbm|한국이 사들인 반도체 검사 장비']]]],
+ ['equip','장비',['# 장비 회사','chip|반도체 장비 회사 매출','part|반도체 장비 회사 매출 중 중국 비중','# 일본 생산','prod|일본 반도체 제조장비 생산','# 네덜란드 수출','hbm|네덜란드가 수출한 반도체 장비 석 달 평균: 받는 나라별','# 한국 수입','hbm|한국이 사들인 반도체 장비','hbm|나라별 반도체 장비 수입','hbm|한국이 사들인 반도체 검사 장비']]]],
 ['전력',[
  ['grid','전기',['# 전기 사용량','ail|버지니아 데이터센터 지역 일평균 전력','grid|데이터센터가 몰리는 주의 상업용 전력 판매','# 전기요금','grid|미국 전기요금','# 새 발전소','grid|미국에서 계획하거나 짓고 있는 발전소']],
  ['pow','전력장비',['# 전력장비 회사','pow|전력장비 회사 수주잔고','pow|발전기 회사 매출','# 미국 주문과 값','pow|미국 전기장비 수주','pow|미국 변압기·배전반 값','# 변압기 수출입','pow|한국 대형 변압기 수출','pow|한국 대형 변압기 수출 중 미국행','pow|미국이 수입한 대형 변압기']],
@@ -399,7 +399,7 @@ const MENU=[
 /* 없어진 탭의 옛 주소 */
 const OLD={hbm:'export',aiu:'ail'};
 for(const k in iPlot)SRC[k]=(p,D,_,__,___,I)=>I?.at&&iPlot[k](p,I);
-SRC.aiu=p=>DK&&(DK.openrouter||DK.radar)&&kPlot.aiu(p);SRC.prod=p=>DK?.kosis&&kPlot.prod(p);
+SRC.aiu=p=>DK&&(DK.openrouter||DK.radar)&&kPlot.aiu(p);SRC.prod=p=>DK?.world&&kPlot.prod(p);
 const TAB={},HOME={},ALL=new Set;
 MENU.forEach(([n,subs])=>subs.forEach(([id,t,list])=>{TAB[id]={n,subs,list};(list||[]).forEach(k=>{if(k[0]=='#')return;ALL.add(k);HOME[k.split('|')[0]]??=id})}));
 /* 한 탭 그리기: 필요한 자료만 돌려 그 탭의 차트만 그리고, 적어 둔 순서로 놓는다 */

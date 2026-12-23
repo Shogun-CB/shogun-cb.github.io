@@ -2,9 +2,9 @@
 
 cn  중국 국가통계국 월간 발표문(집적회로 생산량, 억 개). 출처와 주소(www.stats.gov.cn)를 적으면 인용 가능
 tw  대만 경제부 통계처 공개 자료(정부자료 개방 허락 1판). 집적회로·패키징과 테스트·반도체 장비 생산지수, 21년 = 100
-jp  일본 경제산업성 광공업지수, 정부통계 창구 e-Stat 파일(출처 표시, 상업 이용 가능). 품목별 지수를 가중치로 묶는다, 20년 = 100
+jp  일본 경제산업성 광공업지수, 정부통계 창구 e-Stat 파일(출처 표시, 상업 이용 가능). 집적회로 묶음과 메모리·제조장비, 20년 = 100
 sg  싱가포르 통계청, data.gov.sg(개방 허락). 반도체 생산지수, 25년 = 100
-my  말레이시아 통계청 OpenDOSM(CC BY 4.0). 26101 반도체 소자 + 26102 집적회로는 가중치가 없어 26102 가 있으면 그것만
+my  말레이시아 통계청 OpenDOSM(CC BY 4.0). 전자부품·기판(261) 생산지수, 15년 = 100. 더 잘게 나눈 26102 는 계절 폭이 이상하게 커서 안 쓴다
 eu  유로스타트(CC BY 4.0). 전자부품·기판(C261) 생산지수, 21년 = 100, 계절 조정
 한 곳이 실패하면 그 나라만 전 값을 두고, 마지막에 실패로 남긴다. 미국은 industry.json 의 ip 를 화면에서 같이 쓴다
 """
@@ -46,7 +46,7 @@ def cn(old):
     """발표문 하나에 그달 생산량·전년비·올해 누적·누적 전년비가 있다. 1~2월은 묶어서만 나와 2월 자리에 한 달 평균을 둔다"""
     base, got = "https://www.stats.gov.cn/sj/zxfb/", {}
     if old:
-        got = {m: (v, y) for m, v, y in zip(old["x"], old["v"], old["y"]) if v is not None}
+        got = {m: (v, y, c) for m, v, y, c in zip(old["x"], old["v"], old["y"], old.get("c") or []) if c is not None}
     links = {}
     for n in range(4 if got else 70):
         try: t = get(base + ("index.html" if not n else "index_%d.html" % n)).decode("utf-8", "replace")
@@ -65,9 +65,14 @@ def cn(old):
         if not q:
             print("중국", m, "발표문에 집적회로 줄이 없음"); continue
         w = [float(a) for a in q[1].split()]
-        got[m] = (w[0] / 2 if m[5:] == "02" else w[0], w[1]); time.sleep(.4)
+        got[m] = (w[0] / 2, w[1], w[0]) if m[5:] == "02" else (w[0], w[1], w[2] if len(w) > 2 else None); time.sleep(.4)
     x = months(min(got), max(got))
-    return {"x": x, "v": [round(got[m][0], 1) if m in got else None for m in x], "y": [got[m][1] if m in got else None for m in x]}
+    # 발표문을 못 찾은 달은 앞뒤 달의 올해 누적으로 되짚는다. 전년비는 비워 둔다
+    for a, m, b in zip(x, x[1:], x[2:]):
+        if m[5:] != "01" and m not in got and a in got and b in got and a[:4] == b[:4] and got[a][2] and got[b][2]:
+            v = got[b][2] - got[b][0] - got[a][2]
+            if .7 < v / got[a][0] < 1.4: got[m] = (v, None, None); print("중국", m, "누적으로 되짚음", v)
+    return {"x": x, **{k: [None if m not in got or got[m][i] is None else round(got[m][i], 1) for m in x] for k, i in (("v", 0), ("y", 1), ("c", 2))}}
 
 
 def tw(old):
@@ -88,37 +93,27 @@ def sheet(z, ss, f):
 
 
 def jp(old):
-    """품목별／月次／原指数 파일. 집적회로 여섯 품목을 각 표의 가중치로 묶는다"""
+    """업종별(집적회로 묶음)과 품목별(메모리·장비) 원지수 파일. 품목 가운데 일부는 비공개(X)라 전체는 묶음 지수로 본다"""
     site = "https://www.e-stat.go.jp"
     t = get(site + "/stat-search/files?toukei=00550300&tstat=000001022877&page=1").decode("utf-8", "replace")
     a = [(int(re.search(r"(20\d\d)年基準時系列", b)[1]), html.unescape(h)) for h, b in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>', t, re.S) if re.search(r"20\d\d年基準時系列", b)]
     by, h = max(a)
     if by != 2020: raise RuntimeError("일본 광공업지수 기준 연도가 %d년으로 바뀜. 화면의 '20년 = 100'도 고칠 것" % by)
     t = get(urllib.parse.urljoin(site, h)).decode("utf-8", "replace")
-    i = [re.search(r"stat_infid=(\d+)", h)[1] for h, b in re.findall(r'<a[^>]+href="([^"]*stat_infid=[^"]+)"[^>]*>(.*?)</a>', t, re.S) if re.sub(r"<[^>]+>|\s", "", b) == "品目別／月次／原指数"][0]
-    z = zipfile.ZipFile(io.BytesIO(get(site + "/stat-search/file-download?statInfId=%s&fileKind=0" % i, timeout=180)))
-    ss = [html.unescape("".join(re.findall(r"<t[^>]*>(.*?)</t>", re.sub(r"<rPh.*?</rPh>", "", q, flags=re.S), re.S))) for q in re.findall(r"<si>(.*?)</si>", z.read("xl/sharedStrings.xml").decode(), re.S)]
-    ic = lambda s: s.startswith("モス型ＩＣ") or s in ("線形ＩＣ", "混成ＩＣ")
-    out = {}
-    for f in sorted(n for n in z.namelist() if re.match(r"xl/worksheets/sheet\d+\.xml", n)):
-        R = list(sheet(z, ss, f)); q = re.search(r"】(付加価値額生産|出荷|在庫)（2020", R[0].get("A", "")) if R else None
-        if not q: continue
-        n = {"付加価値額生産": "생산", "出荷": "출하", "在庫": "재고"}[q[1]]
-        col = {c: v[:4] + "-" + v[4:] for r in R[:4] for c, v in r.items() if re.fullmatch(r"20\d{4}", str(v))}
-        num = lambda s: float(s) if re.fullmatch(r"-?[\d.]+(E-?\d+)?", str(s)) else None
-        items = [r for r in R if ic(str(r.get("B", ""))) and num(r.get("C")) and any(num(r.get(c)) is not None for c in col)]
-        print("일본", n, [(r["B"], r["C"]) for r in items])
-        if len(items) < 4: raise RuntimeError("일본 %s 표에서 집적회로 품목이 모자람" % n)
-        g = {}
-        for c, m in col.items():
-            w = [(num(r["C"]), num(r.get(c))) for r in items]
-            if all(b is not None for _, b in w): g[m] = sum(a * b for a, b in w) / sum(a for a, _ in w)
-        out[n] = g
-        mem = [r for r in items if "メモリ）" in r["B"] and "除" not in r["B"]]
-        if mem: out["메모리 " + n] = {m: num(mem[0].get(c)) for c, m in col.items() if num(mem[0].get(c)) is not None}
-        if n == "생산":
-            e = [r for r in R if r.get("B") == "半導体製造装置"][0]; out["장비 생산"] = {m: num(e.get(c)) for c, m in col.items() if num(e.get(c)) is not None}
-    if not {"생산", "출하", "재고"} <= set(out): raise RuntimeError("일본 표가 모자람 %s" % list(out))
+    ids = {re.sub(r"<[^>]+>|\s", "", b): re.search(r"stat_infid=(\d+)", h)[1] for h, b in re.findall(r'<a[^>]+href="([^"]*stat_infid=[^"]+)"[^>]*>(.*?)</a>', t, re.S)}
+    part, out = {"付加価値額生産": "생산", "出荷": "출하", "在庫": "재고", "在庫率": "재고율"}, {}
+    for f, want in (("業種別／月次／原指数", {"集積回路（ＩＣ）": ""}), ("品目別／月次／原指数", {"モス型ＩＣ（メモリ）": "메모리 ", "半導体製造装置": "장비 "})):
+        z = zipfile.ZipFile(io.BytesIO(get(site + "/stat-search/file-download?statInfId=%s&fileKind=0" % ids[f], timeout=180)))
+        ss = [html.unescape("".join(re.findall(r"<t[^>]*>(.*?)</t>", re.sub(r"<rPh.*?</rPh>", "", q, flags=re.S), re.S))) for q in re.findall(r"<si>(.*?)</si>", z.read("xl/sharedStrings.xml").decode(), re.S)]
+        for n in sorted(n for n in z.namelist() if re.match(r"xl/worksheets/sheet\d+\.xml", n)):
+            R = list(sheet(z, ss, n)); q = re.search(r"】(付加価値額生産|出荷|在庫率|在庫)（2020", next((r["A"] for r in R if "項目：" in str(r.get("A"))), ""))
+            if not q: continue
+            col = {c: v[:4] + "-" + v[4:] for r in R[:5] for c, v in r.items() if re.fullmatch(r"20\d{4}", str(v))}
+            for r in R:
+                if r.get("B") in want:
+                    g = {m: float(r[c]) for c, m in col.items() if re.fullmatch(r"-?[\d.]+", str(r.get(c)))}
+                    if g: out[want[r["B"]] + part[q[1]]] = g
+    if not {"생산", "출하", "재고", "재고율", "메모리 생산", "메모리 재고", "장비 생산"} <= set(out): raise RuntimeError("일본 표가 모자람 %s" % list(out))
     return pack(out)
 
 
@@ -132,11 +127,11 @@ def sg(old):
 
 def my(old):
     g = {}
-    for l in get("https://storage.dosm.gov.my/ipi/ipi_5d.csv").decode().splitlines()[1:]:
-        s, t, i, v = l.split(",")
-        if s == "abs" and i in ("26101", "26102") and v: g.setdefault(i, {})[t[:7]] = float(v)
-    if "26102" not in g: raise RuntimeError("말레이시아 집적회로(26102) 줄이 없음")
-    return pack({"집적회로": g["26102"], "반도체 소자": g.get("26101", {})})
+    for l in get("https://storage.dosm.gov.my/ipi/ipi_3d.csv").decode().splitlines()[1:]:
+        q = l.split(",")
+        if q[0] == "abs" and q[2] == "261" and q[-1]: g[q[1][:7]] = float(q[-1])
+    if not g: raise RuntimeError("말레이시아 전자부품(261) 줄이 없음")
+    return pack({"전자부품": g})
 
 
 def eu(old):
