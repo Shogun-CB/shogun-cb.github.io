@@ -14,12 +14,35 @@ def T(f,*a):
     except Exception as e: print("!!",a,repr(e)[:300])
 
 def cp():
-    for u in ("https://blog.checkpoint.com/sitemap_index.xml","https://blog.checkpoint.com/post-sitemap.xml","https://blog.checkpoint.com/wp-sitemap.xml","https://blog.checkpoint.com/sitemap.xml","https://blog.checkpoint.com/feed/?paged=2","https://blog.checkpoint.com/research/","https://blog.checkpoint.com/research/page/2/","https://blog.checkpoint.com/robots.txt","https://blog.checkpoint.com/tag/cyber-attack-trends/"):
+    L=[]
+    for k in ("2","3"): L+=re.findall(r"<loc>(https://blog\.checkpoint\.com/[^<]+)</loc>\s*<lastmod>([^<]+)",get("https://blog.checkpoint.com/post-sitemap%s.xml"%k).decode())
+    P=[u for u,d in dict(L).items() if re.search(r"(january|february|march|april|may|june|july|august|september|october|november|december)-202[4-6]|q[1-4]-202[2-6]|202[2-6]-q[1-4]|weekly-(cyber-)?attacks|global-cyber|cyber-attacks-(in|per|rem|incr|rise|surge)",u)]
+    print(len(L),len(P))
+    for u in P:
         try:
-            t=get(u).decode("utf-8","replace");L=re.findall(r"https://blog\.checkpoint\.com/[^\s\"'<>]+",t);print("##",u,len(t),len(L),[a for a in dict.fromkeys(L) if re.search("global-cyber|threat-landscape|weekly|sitemap|attacks-(?:in|per|inc|rem)",a)][:60])
-        except Exception as e: print("!!",u,repr(e)[:200])
-    for u in ("https://blog.checkpoint.com/security/november-2026-cyber-threat-landscape-record-ransomware-rising-genai-risk-and-n0n-taking-the-top-spot/","https://blog.checkpoint.com/?p=248600","https://blog.checkpoint.com/?p=248314"):
-        t=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",get(u).decode("utf-8","replace"))));print(u,[t[max(0,m.start()-200):m.end()+200] for m in re.finditer(r"weekly",t)][:3])
+            t=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<(script|style).*?</\1>"," ",get(u).decode("utf-8","replace")))))
+            D=re.search(r"((?:January|February|March|April|May|June|July|August|September|October|November|December) \d+, 20\d\d)",t)
+            g=[t[max(0,m.start()-110):m.end()+90] for m in re.finditer(r"\b\d,\d{3}\b",t) if re.search("week",t[max(0,m.start()-110):m.end()+90]) and re.search("organi",t[max(0,m.start()-110):m.end()+90])]
+            print("@@",u[28:],D and D[1],g[:2])
+        except Exception as e: print("!!",u,repr(e)[:100])
+        time.sleep(.4)
+def ft():
+    j=J("https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",t=200)["facts"]
+    for ns in j:
+        for tag,v in j[ns].items():
+            if re.search("PaymentsTo|Purchase",tag):
+                r=[f for f in v["units"].get("USD",[]) if f.get("start") and "2021"<=f["end"][:4]<="2023"]
+                if r: print(ns,tag,[(f["start"],f["end"],f["val"]) for f in r][-3:])
+    import html as H
+    for a in ("000147733323000028",): pass
+    s=J("https://data.sec.gov/submissions/CIK0001477333.json")["filings"]["recent"]
+    n=0
+    for i,f in enumerate(s["form"]):
+        if f in("10-Q","10-K") and n<14:
+            n+=1
+            if n not in (1,4,8,12,13,14): continue
+            t=re.sub(r"\s+"," ",H.unescape(re.sub(r"<[^>]+>"," ",get("https://www.sec.gov/Archives/edgar/data/1477333/%s/%s"%(s["accessionNumber"][i].replace("-",""),s["primaryDocument"][i])).decode("utf-8","replace"))))
+            print("@@",s["reportDate"][i],[t[max(0,m.start()-200):m.end()+200] for m in re.finditer(r"(?i)large customers|100,000",t)][:7])
 def nv():
     r,i=[],0
     while 1:
