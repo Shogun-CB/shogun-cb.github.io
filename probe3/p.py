@@ -146,21 +146,20 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import sys,re,time,urllib.request
+    import sys,re,time
     sys.path.insert(0,"tech-samurai")
     import industry as I
-    W={"MSFT":789019,"META":1326801,"GOOGL":1652044,"AMZN":1018724,"ORCL":1341439,"NVDA":1045810}
-    for n,c in W.items():
+    for n,c,since,pat in (("NVDA",1045810,"2023-01-01",r"(?:outstanding inventory purchase|[Ss]upply and capacity (?:–|-|—)|supply commitments from|supply-related|multi-year cloud service)"),("ORCL",1341439,"2022-08-01",r"(?:additional (?:operating )?lease commitments|operating lease commitments)"),("AMZN",1018724,"2020-10-01",r"(?:[Ll]eases not yet commenced|not yet commenced)")):
         for form,day,rep,acc,doc,_ in I.sec_docs(c,("10-Q","10-K","10-Q/A","10-K/A")):
-            if day<"2018-10-01": continue
-            try: t=I.flat(I.get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s"%(c,acc.replace("-",""),doc),timeout=120))
-            except Exception as e: print("ERR",n,rep,repr(e)); continue
+            if day<since: continue
+            if n=="ORCL" and rep not in("2022-08-31","2023-08-31"): continue
+            if n=="AMZN" and rep not in("2020-09-30","2020-12-31","2024-12-31","2026-09-30"): continue
+            t=I.flat(I.get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s"%(c,acc.replace("-",""),doc),timeout=120))
             time.sleep(.2)
             print("@@",n,form,day,rep,len(t))
-            pat=r"(?:not (?:yet )?commenced|yet to commence|have not commenced|not yet been commenced|commence (?:between|in fiscal|from))" if n!="NVDA" else r"(?:purchase (?:commitments|obligations)|supply(?: and capacity)?(?: related)? commitments|supply and capacity|capacity agreements)[^.]{0,200}\$ ?[\d.,]+ (?:billion|million)"
             seen=[]
             for m in re.finditer(pat,t):
-                if seen and m.start()-seen[-1]<350: continue
-                seen.append(m.start()); print("   >",t[max(0,m.start()-330):m.end()+330])
-                if len(seen)>=(3 if n!="NVDA" else 6): break
+                if seen and m.start()-seen[-1]<900: continue
+                seen.append(m.start()); print("   >",t[max(0,m.start()-500):m.end()+900])
+                if len(seen)>=4: break
 globals()[sys.argv[1]]()
