@@ -10,6 +10,7 @@
       python3 dram.py scan hana 2024-01-01   지난 보고서에서 표가 실린 것을 찾아 보여 주기만 한다
 """
 import datetime, html, http.cookiejar, json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 
 UA = "Mozilla/5.0 (compatible; tech-samurai-bot/1.0)"
 HANA = "https://www.hanaw.com/main/research/research/"
@@ -236,7 +237,7 @@ def years(txt):
                     break
         for l2 in L[i + 1:i + 5]:
             name, v = row(l2, cols)
-            if v and None not in v and re.search("3사.*명목", name):
+            if v and None not in v and re.search(r"3\s*사.*명목", name):
                 three = (y, v)
     if len(out) == 4 and three and three[0] == ys:
         if any(abs(sum(out[c][j] for c in CO[:3]) - x) > 6 for j, x in enumerate(three[1])):
@@ -244,7 +245,7 @@ def years(txt):
         return dict(y=ys, v=out)
     for i, l in enumerate(L):
         h = head(i)
-        if len(h) < 4 or not re.search(r"4사 명목", " ".join(L[max(0, i - 4):i + 1])) or "CXMT" not in " ".join(L[i:i + 8]):
+        if len(h) < 4 or not re.search(r"4\s*사\s*명목", " ".join(L[max(0, i - 4):i + 1])) or "CXMT" not in " ".join(L[i:i + 8]):
             continue
         out, tot, cols = {}, None, mid(h)
         for l2 in L[i + 1:i + 12]:
@@ -417,12 +418,13 @@ def update(days=21):
             if not items:
                 raise RuntimeError("보고서 목록이 비어 있음")
             # 오래된 것부터 넣어야 마지막 보고서가 남는다
-            for x in sorted(items, key=lambda x: x[0]):
-                if x[0] <= d["rep"][who] or (x[2] and not re.search(r"\.pdf", x[2], re.I)):
-                    continue
+            items = [x for x in sorted(items, key=lambda x: x[0]) if x[0] > d["rep"][who] and (not x[2] or re.search(r"\.pdf", x[2], re.I))]
+            with ThreadPoolExecutor(3) as ex:
+                got = [ex.submit(pdf, x) for x in items]
+            for x, g in zip(items, got):
                 keep = json.dumps(d)
                 try:
-                    hit = apply(d, who, x, pdf(x))
+                    hit = apply(d, who, x, g.result())
                     print(" ", x[0], x[1], "→ 새 표" if hit else "→ 표 없음")
                 except Exception as e:
                     d = json.loads(keep)
@@ -439,7 +441,6 @@ def update(days=21):
 
 
 def scan(which, since):
-    from concurrent.futures import ThreadPoolExecutor
     t0 = time.time()
     items = []
     for x in (hana if which == "hana" else ds)(since):
