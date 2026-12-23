@@ -431,8 +431,8 @@ def rpo(d, raw):
     d["rpop"] = keep(d.get("rpop"), table(p, 1e9, nd=1), "rpop")
 
 
-# 현금흐름표의 감가상각비 줄
-DEP = {"아마존": ["DepreciationDepletionAndAmortization"], "마이크로소프트": ["DepreciationAmortizationAndOther", "DepreciationDepletionAndAmortization"],
+# 현금흐름표의 감가상각비 줄. 마이크로소프트는 분기 값이 4Q24부터만 있다
+DEP = {"아마존": ["DepreciationDepletionAndAmortization"], "마이크로소프트": ["Depreciation"],
        "구글": ["Depreciation", "DepreciationAndImpairmentOnDispositionOfPropertyAndEquipment", "DepreciationDepletionAndAmortization"],
        "메타": ["DepreciationDepletionAndAmortization"], "오라클": ["Depreciation"]}
 COGS = ["CostOfGoodsAndServicesSold", "CostOfRevenue", "CostOfGoodsSold"]
