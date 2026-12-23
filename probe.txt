@@ -1,0 +1,8 @@
+tool 확인 완료
+sdk 확인 완료
+gpu 확인 완료
+['model_name', 'organization', 'license', 'rating', 'rating_lower', 'rating_upper', 'variance', 'vote_count', 'rank', 'category', 'leaderboard_publish_date'] 1347573
+{'model_name': 'vicuna-13b', 'organization': 'LMSYS', 'license': 'Llama 2 Community', 'rating': 1094.0, 'rating_lower': None, 'rating_upper': None, 'variance': None, 'vote_count': None, 'rank': 1.0, 'category': 'overall', 'leaderboard_publish_date': '2023-05-08'} {'model_name': 'LLaMA 13B', 'organization': 'meta', 'license': 'Non-commercial', 'rating': 833.5055261920047, 'rating_lower': 818.0048673110662, 'rating_upper': 849.006185072943, 'variance': 62.546661817346305, 'vote_count': 2391.0, 'rank': 433.0, 'category': 'overall', 'leaderboard_publish_date': '2026-12-20'} [('openai', 6462), ('google', 6144), ('alibaba', 6002), ('meta', 3920), ('anthropic', 3793), ('', 3469), ('mistral', 3127), ('deepseek', 2748), ('xai', 1953), ('microsoft', 1826), ('nvidia', 1567), ('tencent', 1481), ('cohere', 1422), ('amazon', 1253), ('zai', 1244), ('ibm', 973), ('LMSYS', 772), ('moonshot', 669), ('HuggingFace', 640), ('Ai2', 595), ('Reka AI', 574), ('Tsinghua', 569), ('minimax', 567), ('stepfun', 551), ('xiaomi', 470)]
+arena 확인 완료
+wiki 확인 완료
+grid 확인 완료
