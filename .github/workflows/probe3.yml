@@ -1,0 +1,16 @@
+name: 임시 보안·AI 시험
+on:
+  push:
+    branches: [claude/industry]
+    paths: ["probe3/p.py"]
+permissions: {contents: read}
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix: {j: [sec,msrc,osv,wa,usa,fred,chal,metr,debt,eia,rl,arxiv]}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q openpyxl; python3 -u probe3/p.py ${{ matrix.j }}
