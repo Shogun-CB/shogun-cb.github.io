@@ -1,0 +1,64 @@
+								<a href="javascript:void(0)"><strong onclick="f_retrieveTradePprc()" aria-label="수출입 잠정통계 보기">수출입 잠정통계</strong></a>
+												<a href="javascript:void(0)" onclick="f_ccpPop()" aria-label="수출입 잠정통계 통관실적 요약 팝업 열기">
+														<a href="javascript:void(0)" onclick="f_ccpPopClose()" aria-label="수출입 잠정통계 통관실적 요약 팝업 닫기">닫기</a>
+															<div class="moreInfo"><a href="javascript:ets_f_prccMenuLoad('/cts/hmpg/openETS0100173Q.do', {menuId: 'ETS_MNK_10500000'});" aria-label="10일 단위 잠정치 통계로 이동">더보기</a></div>
+											<div class="imgDown" onclick="f_downImg('imgDownDiv','수출입 잠정통계')" aria-label="수출입 잠정통계 이미지 다운로드">
+													잠정통계
+													<a href="javascript:void(0)" aria-label="수출입 잠정통계 보도자료 다운로드">
+											<a href="javascript:ets_f_prccMenuAdmin('/cts/hmpg/openETS0100210Q.do',{blbrTpcd:'21', ntarSrno:'2426', menuId:'ETS_MNK_50100000'});">[잠정치] 2026년 12월(1~20일) 수출입 현황</a>
+----
+/cts/hmpg/openETS0100018Q.do
+/cts/hmpg/openETS0100019Q.do
+/cts/hmpg/openETS0100020Q.do
+/cts/hmpg/openETS0100026Q.do
+/cts/hmpg/openETS0100027Q.do
+/cts/hmpg/openETS0100037Q.do
+/cts/hmpg/openETS0100039Q.do
+/cts/hmpg/openETS0100041Q.do
+/cts/hmpg/openETS0100044Q.do
+/cts/hmpg/openETS0100047Q.do
+/cts/hmpg/openETS0100062Q.do
+/cts/hmpg/openETS0100066Q.do
+/cts/hmpg/openETS0100072Q.do
+/cts/hmpg/openETS0100078Q.do
+/cts/hmpg/openETS0100087Q.do
+/cts/hmpg/openETS0100092Q.do
+/cts/hmpg/openETS0100096Q.do
+/cts/hmpg/openETS0100099Q.do
+/cts/hmpg/openETS0100102Q.do
+/cts/hmpg/openETS0100103Q.do
+/cts/hmpg/openETS0100108Q.do
+/cts/hmpg/openETS0100109Q.do
+/cts/hmpg/openETS0100112Q.do
+/cts/hmpg/openETS0100121Q.do
+/cts/hmpg/openETS0100122Q.do
+/cts/hmpg/openETS0100124Q.do
+/cts/hmpg/openETS0100125Q.do
+/cts/hmpg/openETS0100129Q.do
+/cts/hmpg/openETS0100130Q.do
+/cts/hmpg/openETS0100131Q.do
+/cts/hmpg/openETS0100136Q.do
+/cts/hmpg/openETS0100141Q.do
+/cts/hmpg/openETS0100144Q.do
+/cts/hmpg/openETS0100145Q.do
+/cts/hmpg/openETS0100146Q.do
+/cts/hmpg/openETS0100147Q.do
+/cts/hmpg/openETS0100148Q.do
+/cts/hmpg/openETS0100173Q.do
+/cts/hmpg/openETS0100210Q.do
+/cts/hmpg/openETS0100211Q.do
+/cts/hmpg/openETS0100212Q.do
+/cts/hmpg/retrieveCmtrDfs.do
+/cts/hmpg/viewOilImpPrice.do
+/cts/hmpg/viewRetrieveImpPrcOppbAmlp.do
+/cts/hmpg/viewSubject.do
+/cts/index.do
+/cts/index_eng.do
+kr/call/main.do
+kr/clip/index.do
+kr/clip/index.do?opnurl=/hsinfosrch/openULS0201005Q.do&searchVal=0101
+kr/clip/index.do?opnurl=/hsinfosrch/openULS0201013Q.do
+kr/foreign/main.do
+kr/ftaportalkor/main.do
+kr/kcs/main.do
+kr/main.do

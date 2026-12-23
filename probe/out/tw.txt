@@ -1,0 +1,184 @@
+== https://web02.mof.gov.tw/njswww/WebMain.aspx?sys=100&funid=defjsptgl 1077
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd">
+<html>
+<head>
+<link rel="shortcut icon" href="gotac.ico" >
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="description" content="統計資料查詢功能">
+<meta name="keywords" content="財政、貿易、統計、動態查詢、金諄">
+<title>財政部共通性查詢目錄結構</title>
+<!--系統開發:金諄資訊股份有限公司 (02) 2759-6506 -->
+
+</head>
+<script>
+var lurl=location.href.toLowerCase();
+if (lurl.indexOf("https")<0 && lurl.indexOf("192.")<0 ) {
+	location.href=location.href.replace(/http/g,"https");
+}
+</script>
+  <frameset rows="93,*" cols="*"  border="0"  frameborder="0">
+		<frame src="webMain.aspx?sys=100&funid=title5"  scrolling="no" name="titleframe" title="網站表頭">
+		
+	  <frameset rows="*" cols="250,*"   frameborder="1"  >
+		<frame src="webMain.aspx?sys=100&kind=10&type=1&funid=defjsp7" name="qry1" title="功能清單">
+		<frame src="webMain.aspx?sys=100&kind=10&type=1&funid=i7000" name="qry2" title="查詢內容">
+	</frameset><noframes></noframes>
+	</frameset><noframes></noframes>
+
+</html>
+
+
+== https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&funid=i8301 222135
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN" >
+<html>
+<head>
+<link rel="shortcut icon" href="gotac.ico" >
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="description" content="統計資料查詢功能">
+<meta name="keywords" content="統計、動態查詢、金諄">
+
+
+<!-- 系統開發:金諄資訊股份有限公司 (02) 2759-6506 -->
+
+
+<title>貿易指數－總指數查詢結果網頁</title>
+<style type="text/css">
+<!--
+ 
+body,td,th {
+	font-size: 13;
+	color: #000066;
+}
+
+a:active {
+	text-decoration: none;
+}
+a:link {
+	color: #000066;
+	text-decoration: none;
+}
+a:visited {
+	text-decoration: none;
+	color: #330066;
+}
+a:hover {
+	text-decoration: underline;
+}
+ 
+th,.stycode {
+	background-color: #DFFFFF;
+	font-weight: lighter;
+	color: #000066;
+	}
+.stytitle {
+	font-weight: bold;
+	color: #000066;
+	background-color: #DDDDFF;
+}
+.stydata {
+	background-color: #FFFFEC;
+	color: #0000CC;
+	background-position: center center;
+}
+.stytable {
+	background-color: #EEFFFF;
+	background-position: center center;
+}
+
+.headcls {
+	font-size: 18;
+	color: #000066;
+	font-weight: bold;
+}
+.msgcls {
+	color: #FF0000;
+}
+.desccls {
+	color: #000099;
+}
+.syscls {
+	color: #000033;
+	font-size: 10;
+}
+.tblcls {
+     margin-left:15px;
+}
+
+-->
+</style>
+</head>
+
+
+<script language="JavaScript" src="js/stcom.js"></script>
+<script>
+var  cyclekind2=2;
+function openWindow(ltype,lsysid, lparm,ldframe,ldposx,ldposy,ldheight,ldwidth){
+}
+</script>
+<body  onLoad="MM_preloadImages('prvbtn.gif',
+== https://portal.sw.nat.gov.tw/APGA/GA30E ERR URLError(OSError(101, 'Network is unreachable'))
+== https://service.mof.gov.tw/public/Data/statistic/trade/news/ ERR <HTTPError 403: 'Forbidden'>
+== https://www.mof.gov.tw/singlehtml/384fb3077bb349ea973e7fc6f13b6974?cntId=1 147502
+
+
+	
+
+
+
+	
+
+
+
+
+
+
+
+	
+
+
+<!doctype html>
+<html  lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8" name="viewport" content="width=device-width, initial-scale=1">
+<title>
+    
+    
+	    財政部全球資訊網
+    
+</title>
+
+	
+	
+
+<link href='/headerImg?type=icon&path=89407691a61e484a84a83c78c693fd78' rel='SHORTCUT ICON' />
+
+
+
+<meta name="DC.Title" content=''/>
+<meta name="DC.Creator" content=''/>
+<meta name="DC.Subject" content=''/>
+<meta name="DC.Description" content=''/>
+<meta name="DC.Contributor" content=''/>
+<meta name="DC.Type" content=''/>
+<meta name="DC.Format" content=''/>
+<meta name="DC.Source" content=''/>
+<meta name="DC.Language" content=''/>
+<meta name="DC.coverage.t.min" content=''/>
+<meta name="DC.coverage.t.max" content=''/>
+<meta name="DC.Publisher" content=''/>
+<meta name="DC.Date" content=''/>
+<meta name="DC.Identifier" content=''/>
+<meta name="OID" content=''/>
+<meta name="DC.Relation" content=''/>
+<meta name="DC.Rights" content=''/>
+<meta name="Category.Theme" content=''/>
+<meta name="Category.Cake" content=''/>
+<meta name="Category.Service" content=''/>
+<meta name="Keywords" content=''/>
+
+
+	<link rel="stylesheet" type="text/css" href='/css/jquery/jquery-ui.css'/>
+	<link rel="stylesheet" type="text/css" href='/css/jquery/jqcloud.min.css'/>
+	<link rel="stylesheet" type="text/css" href='/css/jquery/ui/ui.totop.css'/>
+	<link rel="stylesheet" type="text/css" href='/template/bootstrap/bootstrap.min.css'/>
+	<link rel="style

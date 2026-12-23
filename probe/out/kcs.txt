@@ -1,0 +1,16 @@
+== https://www.customs.go.kr/kcs/na/ntt/selectNttList.do?mi=2891&bbsId=1362 82498
+											<li><a href="#?mi=2818"   target="_self" title="수출입 통관" class="depth"><strong>수출입 통관</strong></a>
+						<a href="javascript:" data-mi="2891" data-bbs="1362" data-id="10187206" data-url="2f68250c7607dd15f4737470ff0e8eca" class="nttInfoBtn" title="2026년 12월 1일 ~ 12월 20일 수출입 현황 [잠정치]">
+								2026년 12월 1일 ~ 12월 20일 수출입 현황 [잠정치]
+						<a href="javascript:" data-mi="2891" data-bbs="1362" data-id="10186546" data-url="ec221f286536f470e125d6ab8e8806c6" class="nttInfoBtn" title="2026년 11월 수출입 운송비용 현황">
+								2026년 11월 수출입 운송비용 현황
+											<li class="ft_btn_1d_bu" onclick="kcsLinkStatsCall('fs', '4-5');"><a href="https://tradedata.go.kr" title="수출입무역통계(새창으로 이동됩니다.)" target="_blank">수출입무역통계</a></li>
+== https://www.korea.kr/briefing/pressReleaseList.do?srchKeyword=%EC%88%98%EC%B6%9C%EC%9E%85%20%ED%98%84%ED%99%A9&srchCompanyCode=A00036 181997
+
+== https://www.korea.kr/rss/dept_customs.xml ERR <HTTPError 404: 'Not Found'>
+== https://eiec.kdi.re.kr/policy/materialList.do?pg=&pp=20&topic=O 185960
+										<p>2026년 12월 1일 ~ 12월 20일 수출입 현황 [잠정치]</p>
+						<li><a href="/policy/materialView.do?num=291724">2026년 12월 1일 ~ 12월 20일 수출입 현황 [잠정치]</a></li>
+						<li><a href="/policy/materialView.do?num=291201">2026년 12월 1일 ~ 12월 10일 수출입 현황 [잠정치]</a></li>
+						<li><a href="/policy/materialView.do?num=291724">2026년 12월 1일 ~ 12월 20일 수출입 현황 [잠정치]</a></li>
+						<li><a href="/policy/materialView.do?num=291201">2026년 12월 1일 ~ 12월 10일 수출입 현황 [잠정치]</a></li>
