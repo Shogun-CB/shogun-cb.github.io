@@ -146,20 +146,28 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import sys,re,time
+    import sys,re,time,json
     sys.path.insert(0,"tech-samurai")
     import industry as I
-    for n,c,since,pat in (("NVDA",1045810,"2023-01-01",r"(?:outstanding inventory purchase|[Ss]upply and capacity (?:–|-|—)|supply commitments from|supply-related|multi-year cloud service)"),("ORCL",1341439,"2022-08-01",r"(?:additional (?:operating )?lease commitments|operating lease commitments)"),("AMZN",1018724,"2020-10-01",r"(?:[Ll]eases not yet commenced|not yet commenced)")):
-        for form,day,rep,acc,doc,_ in I.sec_docs(c,("10-Q","10-K","10-Q/A","10-K/A")):
-            if day<since: continue
-            if n=="ORCL" and rep not in("2022-08-31","2023-08-31"): continue
-            if n=="AMZN" and rep not in("2020-09-30","2020-12-31","2024-12-31","2026-09-30"): continue
-            t=I.flat(I.get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s"%(c,acc.replace("-",""),doc),timeout=120))
-            time.sleep(.2)
-            print("@@",n,form,day,rep,len(t))
-            seen=[]
-            for m in re.finditer(pat,t):
-                if seen and m.start()-seen[-1]<900: continue
-                seen.append(m.start()); print("   >",t[max(0,m.start()-500):m.end()+900])
-                if len(seen)>=4: break
+    B="https://www.sec.gov/Archives/edgar/data/1045810/%s/"
+    for form,day,rep,acc,doc,items in I.sec_docs(1045810,("10-Q","10-K")):
+        if rep not in("2023-01-29","2025-10-26","2026-01-25","2026-04-26"): continue
+        t=I.flat(I.get(B%acc.replace("-","")+doc,timeout=120)); time.sleep(.2)
+        print("@@",form,day,rep,len(t)); last=-9999
+        for m in re.finditer(r"\$ ?(?:4\.9\d*|50\.\d|95\.?\d?|119) billion|Data center leases not commenced|[Ss]upply and capacity",t):
+            if m.start()-last<700: continue
+            last=m.start(); print("   >",t[max(0,m.start()-350):m.end()+350])
+    for form,day,rep,acc,doc,items in I.sec_docs(1045810,("8-K",)):
+        if "2.02" not in items or day<"2018-10-01": continue
+        b=B%acc.replace("-","")
+        j=json.loads(I.get(b+"index.json")); time.sleep(.2)
+        fs=[f["name"] for f in j["directory"]["item"] if f["name"].endswith(".htm") and f["name"]!=doc and "index" not in f["name"]]
+        print("@@ 8-K",day,rep,fs)
+        for f in fs:
+            t=I.flat(I.get(b+f,timeout=60)); time.sleep(.2); k=0;last=-9999
+            for m in re.finditer(r"(?i)(?:purchase (?:commitments|obligations)|supply[- ]related|supply commitments|supply and capacity)[^.]{0,260}\$ ?[\d.,]+ (?:billion|million)",t):
+                if m.start()-last<350: continue
+                last=m.start();k+=1
+                if k>3: break
+                print("   >",f[:12],t[max(0,m.start()-120):m.end()+260])
 globals()[sys.argv[1]]()
