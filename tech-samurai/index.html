@@ -246,9 +246,9 @@ ail:['AI 산업',(p,_,__,___,A)=>{const D=A&&A.live;if(!secTop(p,'ail',D,AIS))re
  const c={'클로드 코드':O,'코덱스':B,'제미나이 CLI':G,'코파일럿 CLI':V,'코파일럿':V,'오픈코드':P,'커서':G,'앤트로픽':O,'오픈AI':B,'구글':G,'xAI':V,'딥시크':P,'알리바바':T,'챗GPT':B,'클로드':O,'제미나이':G,'그록':V,'퍼플렉시티':T,'B300':O,'B200':Y,'H200':G,'H100':B};
  const dy=t=>+t.slice(5,7)+'/'+ +t.slice(8),wk=t=>t.slice(2,4)+'.'+t.slice(5,7)+'.'+t.slice(8),S=(v,k=1,ns=Object.keys(v))=>ns.map(n=>({n,c:c[n],v:v[n].map(a=>a==null?null:a/k)}));
  const bots=['클로드 코드','코덱스','커서','코파일럿'],gh='깃허브 검색 집계';
- if(D.gitd){card(p,'AI가 깃허브에 올린 코드 수정','단위: 만 건, 하루',gh,{x:D.gitd.x.map(dy),all:1,def:35,u:'만 건',h:480,hm:440,s:S(D.gitd.v,1e4,bots)})}
+ if(D.gitd){card(p,'AI가 깃허브에 올린 코드 수정','단위: 만 건, 하루',gh,{x:D.gitd.x.map(dy),all:1,def:35,off:['코파일럿'],u:'만 건',h:480,hm:440,s:S(D.gitd.v,1e4,bots)})}
  if(D.gitw&&D.gitw.x.length>8){const w=D.gitw,wo={grp:'gw',x:w.x.map(wk),all:1,def:30},sh=n=>w.v[n].map((a,i)=>a/w.v['전체'][i]*100);
-  card(p,'AI가 깃허브에 올린 코드 수정: 긴 흐름','단위: 만 건, 주별 하루 평균',gh,{...wo,u:'만 건',h:480,hm:440,s:S(w.v,1e4,bots)});
+  card(p,'AI가 깃허브에 올린 코드 수정: 긴 흐름','단위: 만 건, 주별 하루 평균',gh,{...wo,off:['코파일럿'],u:'만 건',h:480,hm:440,s:S(w.v,1e4,bots)});
   card(p,'깃허브 전체 코드 수정 중 AI 비중','단위: %, 주별',gh+', 비중은 자체 계산',{...wo,f:pct,h:480,hm:440,s:[{n:'AI 합계',c:Y,v:w.x.map((_,i)=>bots.reduce((a,n)=>a+sh(n)[i],0))},...bots.slice(0,2).map(n=>({n,c:c[n],v:sh(n)}))]})}
  if(D.gitd)note(p,'깃허브 공개 저장소에 새로 올라온 코드 수정 요청 중, AI 코딩 도구가 만든 것','AI 도구가 자동으로 붙이는 작업 이름(claude/, codex/ 등)으로 셈','AI가 실제로 일을 얼마나 하는지 가장 빨리 보이는 숫자. 이름을 바꾸거나 비공개로 쓴 것은 빠져 실제보다 적음');
  card(p,'AI 코딩 도구 내려받기','단위: 만 회, 7일씩 하루 평균','npm',{x:D.tool.x.map(wk),all:1,def:26,join:1,u:'만 회',h:540,hm:500,s:S(D.tool.v,1e4)});
