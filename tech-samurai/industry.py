@@ -29,6 +29,7 @@ fcf     미국 증권거래위원회: 보안 6사 현금흐름과 직원 주식 
 cust    미국 증권거래위원회 공시 문장: 1년에 10만 달러 넘게 내는 고객 수(루브릭·센티넬원)
 lease   미국 증권거래위원회 공시 문장: 빅테크가 맺어 놓고 아직 시작하지 않은 리스 약정
 nvsup   미국 증권거래위원회 공시 문장: 엔비디아가 부품·생산 능력에 쓰기로 약속한 돈
+dlr     디지털 리얼티 실적 발표문: 데이터센터 신규 임대 계약액(회사 몫)과 재계약 임대료 인상률
 fast    미국 국립표준기술연구소·사이버보안청: 공개 일주일 안에 공격이 확인된 취약점
 aivul   미국 국립표준기술연구소: AI 제품에서 나온 취약점(설명에 든 말로 찾음)
 govs    미국 연방 지출 공개 사이트: 보안 용역과 구독 계약 금액
@@ -672,7 +673,7 @@ def lease(d, raw):
     """아직 시작하지 않은 리스 약정. 재무상태표에 없고 보고서 주석 문장에만 있다"""
     R = raw.setdefault("lease", {})
     for n, (c, pats) in LEASE.items(): promise(R.setdefault(n, {}), n, c, pats)
-    d["lease"] = keep(d.get("lease"), table({n: {q: v for q, v in R[n].items() if v} for n in ("마이크로소프트", "메타", "오라클", "아마존", "구글")}, 1e9, "3Q18", 1), "lease")
+    d["lease"] = keep(d.get("lease"), table({n: {q: v for q, v in R[n].items() if v} for n in ("마이크로소프트", "메타", "오라클", "아마존", "구글")}, 1e9, nd=1), "lease")
 
 
 def nvsup(d, raw):
@@ -685,7 +686,36 @@ def nvsup(d, raw):
         return None, ""
     A = raw.setdefault("nvsup", {})
     promise(A, "엔비디아", 1045810, NVS, cfo)
-    d["nvsup"] = keep(d.get("nvsup"), table({"엔비디아": {q: v for q, v in A.items() if v}}, 1e9, "3Q18", 1), "nvsup")
+    d["nvsup"] = keep(d.get("nvsup"), table({"엔비디아": {q: v for q, v in A.items() if v}}, 1e9, nd=1), "nvsup")
+
+
+def dlr(d, raw):
+    """디지털 리얼티(데이터센터 임대 1·2위) 실적 발표문: 회사 몫 신규 임대 계약액(연 임대료)과 재계약 임대료 인상률(현금 기준)"""
+    from live import filing
+    A = raw.setdefault("dlr", {})
+    M = r"\$ ?([\d.,]+) (million|billion)"
+    B = r"[Ss]igned (?:record )?total bookings (?:during \dQ\d\d )?(?:that are )?expected to generate " + M + r" of annualized GAAP (?:rental revenue|base rent)(,? at 100% share ?; at Digital Realty ?.? ?s share ?,? (?:total )?bookings were (?:a record )?" + M + ")?(,? at 100% share)?"
+    G = r"[Rr]ental rates on renewal leases signed during the (?:first|second|third|fourth) quarter of \d{4} ?,? (?:rolled )?(up|down|increased|decreased) ([\d.]+)% on a cash basis"
+    amt = lambda n, u: float(n.replace(",", "")) * (1000 if u == "billion" else 1)
+    bad = []
+    for _, day, rep, acc, doc, items in sec_docs(1297996, ("8-K",)):
+        q = cal((datetime.date.fromisoformat(day).replace(day=1) - datetime.timedelta(days=1)).isoformat())
+        if "2.02" not in items or day < "2018-04-01" or q in A: continue
+        t = flat(filing(1297996, acc))
+        b, g = list(re.finditer(B, t)), list(re.finditer(G, t))
+        time.sleep(.3)
+        if not b and not g: bad.append((q, day)); continue
+        if any(m[6] and not m[3] for m in b): raise RuntimeError("%s 회사 몫 금액을 못 찾음 %s" % (q, b[0][0]))
+        v = {amt(m[4], m[5]) if m[3] else amt(m[1], m[2]) for m in b}
+        r = {float(m[2]) * (1 if m[1] in ("up", "increased") else -1) for m in g}
+        print("디지털 리얼티", q, day, v, r, "|", b and b[-1][0][-190:], "|", g and g[0][0][-60:], flush=True)
+        if len(v) != 1 or len(r) != 1: raise RuntimeError("%s 숫자가 없거나 서로 다름 %s %s" % (q, v, r))
+        v, r = v.pop(), r.pop()
+        if not 10 < v < 5000 or abs(r) > 60: raise RuntimeError("%s 숫자가 이상함 %s %s" % (q, v, r))
+        A[q] = [v, r]
+    late = [z for z in bad if z[0] not in A and z[1] > (NOW - datetime.timedelta(days=150)).strftime("%Y-%m-%d")]
+    if late: raise RuntimeError("문장을 못 찾음 %s" % late)
+    d["dlr"] = keep(d.get("dlr"), table({"계약액": {q: v[0] for q, v in A.items()}, "인상률": {q: v[1] for q, v in A.items()}}, 1, nd=1), "dlr")
 
 
 # ---------- 보안 흐름 ----------
@@ -1185,7 +1215,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
 def stale(d):
@@ -1199,7 +1229,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "lease", "nvsup", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
