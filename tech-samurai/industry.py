@@ -12,6 +12,11 @@ peers   어닝사무라이가 모은 광통신·저장장치·전력장비 회�
 fred    세인트루이스 연준: 변압기·배전반 생산자물가, 전기장비 신규 수주·수주잔고
 copper  세계은행 월평균 구리 값
 plant   미국 에너지정보청 860M: 새로 지을 발전소 계획 용량, 연료별
+layoff  챌린저 그레이 월간 보고서 글: 미국 기업 감원 계획과 그중 AI를 까닭으로 든 수
+ms      마이크로소프트 보안 업데이트 안내: 달마다 고친 자기 제품 취약점 수(Azure 리눅스에 든 남의 부품과 크롬 엔진은 뺌)
+gov     미국 연방 지출 공개 사이트: 팔란티어가 받은 정부 계약 금액
+debt    미국 증권거래위원회: 빅테크 5사 장기 빚
+elecp   미국 에너지정보청 861M: 미국·버지니아 전기요금
 
 지난 달까지 다 받아 둔 느린 자료(us·tw·plant)의 원본 합계는 industry_raw.json 에 쌓는다.
 사용: python3 industry.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다. 새 숫자가 제때 안 나오면 실패로 남긴다
@@ -262,19 +267,25 @@ def us_month(m):
 def us(d, raw):
     R = raw.setdefault("us", {})
     want = [m for m in span("2020-01", add_m(THIS, -1)) if m not in R]
-    if want and R and max(R) < want[0]:                     # 새 달이 나왔으면 정정된 앞 두 달도 다시
-        nxt = us_month(want[0])[1]
-        if nxt is None:
-            want = []
-        else:
-            R[want[0]] = nxt
-            want = want[1:] + [add_m(want[0], -k) for k in (1, 2)]
+    new = [m for m in want if R and m > max(R)]
+    if new:                                                 # 새 달이 나왔으면 정정된 앞 두 달도 다시
+        nxt = us_month(new[0])[1]
+        want = [m for m in want if m not in new]
+        if nxt:
+            want += new[1:] + [add_m(new[0], -k) for k in (1, 2)]
+            R[new[0]] = nxt
+    want.sort(reverse=True)                                 # 최근 달부터. 25분이 넘으면 멈추고 옛 달은 다음 실행이 이어서 받는다
+    t0 = time.time()
     with concurrent.futures.ProcessPoolExecutor(4) as ex:
-        for m, r in ex.map(us_month, want):
-            if r: R[m] = r
-    x = span("2020-01", max(R))
-    if any(m not in R for m in x):
-        raise RuntimeError("미국 수입 빠진 달 %s" % [m for m in x if m not in R])
+        for i in range(0, len(want), 4):
+            if time.time() - t0 > 1500: break
+            for m, r in ex.map(us_month, want[i:i + 4]):
+                if r: R[m] = r
+    a = end = max(R)
+    while add_m(a, -1) in R: a = add_m(a, -1)
+    x = span(a, end)
+    if len(x) < 36:
+        raise RuntimeError("미국 수입 이어진 달이 %d개뿐" % len(x))
     g = lambda k, c: [round(R[m][k].get(c, 0) / 1e6) for m in x]
     d["us"] = {"x": x, "srv": {c: g("srv", c) for c in ("전체", "멕시코", "대만", "태국", "베트남", "말레이시아", "중국")},
                "trf": {c: g("trf", c) for c in ("전체", "한국", "멕시코")}}
@@ -283,7 +294,7 @@ def us(d, raw):
 # ---------- 대만 월매출 ----------
 TW = {"파운드리 티에스엠시": ["2330"], "AI 서버 조립": ["2317", "2382", "3231", "2356", "2376"], "광통신": ["4979", "3234", "6442", "3081", "3163", "3450"],
       "동박적층판": ["2383", "6213", "6274"], "서버 기판": ["2368", "3044", "5469"], "ABF 기판": ["3037", "3189", "8046"], "냉각": ["3017", "3324", "2421", "8996", "3653"],
-      "전원": ["2308", "2301", "3015", "6282"], "메모리": ["2408", "2344", "2337"], "맞춤형 칩 설계": ["3661", "3443", "3035"], "검사 소켓·프로브카드": ["6515", "6223", "6510"],
+      "전원": ["2308", "2301", "3015", "6282"], "메모리": ["2408", "2344", "2337"], "맞춤형 칩 설계": ["3661", "3443", "3035"], "검사 소켓": ["6515"], "프로브카드": ["6223", "6510"],
       "서버 관리 칩": ["5274"], "네트워크 스위치": ["2345"]}
 
 
@@ -325,6 +336,13 @@ def tw(d, raw):
         raise RuntimeError("대만 빠진 달 %s" % gone[:5])
     v, yy = {}, {}
     for n, cs in TW.items():
+        if len(cs) == 1:                                    # 한 회사짜리는 상장한 달부터
+            c = cs[0]; a = next(i for i, m in enumerate(x) if c in R[m])
+            if any(c not in R[m] for m in x[a:]):
+                raise RuntimeError("대만 %s: 중간에 빠진 달" % n)
+            v[n] = [None] * a + [round(R[m][c][0] / 1e6, 2) for m in x[a:]]
+            yy[n] = [None] * a + [round((R[m][c][0] / R[m][c][1] - 1) * 100, 1) if R[m][c][1] else None for m in x[a:]]
+            continue
         full = [c for c in cs if all(c in R[m] for m in x)]
         if len(full) < max(1, len(cs) * .6):
             raise RuntimeError("대만 %s: 전 기간 있는 회사가 적음 %s" % (n, full))
@@ -463,6 +481,7 @@ def cash(d, raw):
 
 PEER = {"opt": {"코히런트": "COHR", "루멘텀": "LITE", "시에나": "CIEN", "패브리넷": "FN", "크레도": "CRDO", "아리스타": "ANET"},
         "sto": {"샌디스크": "SNDK", "웨스턴디지털": "WDC", "시게이트": "STX"},
+        "soft": {"팔란티어": "PLTR", "스노우플레이크": "SNOW", "데이터독": "DDOG", "서비스나우": "NOW", "세일즈포스": "CRM", "어도비": "ADBE", "앱러빈": "APP", "클라우드플레어": "NET"},
         "pow": {"버티브": "VRT", "이튼": "ETN", "GE버노바": "GEV", "콴타서비스": "PWR"}}
 
 
@@ -485,10 +504,15 @@ def fred(d, raw):
     def f(i):
         r = [ln.split(",") for ln in get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=2017-01-01" % i).decode().splitlines()[1:]]
         return {a[:7]: float(b) for a, b in r if b not in ("", ".")}
-    for key, ids, k in (("ppi", {"변압기": "PCU335311335311", "배전반·개폐기": "PCU335313335313"}, 1), ("elec", {"수주잔고": "A35SUO", "신규 수주": "A35SNO"}, 1)):
+    for key, ids, k in (("job", {"컴퓨터 시스템 설계": "CES6054150001", "콜센터·사무 대행": "CES6056140001", "데이터센터·호스팅": "CES5051800001"}, 10),    # 만 명
+                        ("ppi", {"변압기": "PCU335311335311", "배전반·개폐기": "PCU335313335313"}, 1), ("elec", {"수주잔고": "A35SUO", "신규 수주": "A35SNO"}, 1)):
         s = {n: f(i) for n, i in ids.items()}
         x = span("2017-01", min(max(v) for v in s.values()))
         d[key] = keep(d.get(key), {"x": x, "v": {n: [None if v.get(m) is None else round(v[m] / k, 1) for m in x] for n, v in s.items()}}, key)
+    a, b = f("A679RC1Q027SBEA"), f("B985RC1Q027SBEA")          # 정보처리장비+소프트웨어, 소프트웨어. 1년으로 부풀린 값이라 4로 나눈다
+    q = lambda s: {"%dQ%s" % ((int(m[5:]) + 2) // 3, m[2:4]): v / 4 for m, v in s.items() if m >= "2018"}
+    a, b = q(a), q(b)
+    d["bea"] = keep(d.get("bea"), table({"서버·컴퓨터 같은 장비": {k: v - b[k] for k, v in a.items() if k in b}, "소프트웨어": b}, 1), "bea")
 
 
 def copper(d, raw):
@@ -553,8 +577,138 @@ def plant(d, raw):
 
 
 # 제때 나오면 이만큼 전 달·분기까지는 있어야 한다 (달 수). 넘기면 실패로 남겨 메일이 가게 한다
-LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3,
-       "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6}
+# ---------- 감원·보안 업데이트·정부 계약·빚·전기요금 ----------
+AI = r"(?:Artificial Intelligence(?: ?\(AI\))?|AI)"
+N = r"([\d,]{2,})"
+
+
+def report(t):
+    """챌린저 월간 보고서 글에서 {t: 그 달 감원 계획, m: 그중 AI, y: 올해 AI 누계, s: 23년 5월 뒤 AI 누계}. 없는 것은 None"""
+    def f(*ps):
+        for p in ps:
+            g = re.search(p, t, re.I)
+            if g: return int(g[1].replace(",", ""))
+    return {"t": f(r"announced %s (?:job )?cuts in" % N),
+            "m": f(AI + r" (?:was|led|fell|rose|ranked|remained)[^.]{0,90}?(?:cited for|, with|with|to) %s (?:announced|(?:job )?cuts (?:in|last month))" % N,
+                   r"tracked (?:another )?%s job cuts (?:in \w+ )?due to artificial" % N, r"Last month, %s cuts were due to AI" % N,
+                   r"%s of which occurred in December" % N, AI + r"\)? was the second-most cited factor, leading to %s" % N,
+                   r"said %s people were laid off in May due to AI" % N),
+            "y": f(r"year-to-date with %s cuts, or roughly" % N, r"(?:So far this year|For the year|So far in 20\d\d), " + AI + r"[^.]{0,40}? (?:for|in) %s" % N, r"So far this year, " + AI + r" is responsible for %s" % N,
+                   AI + r" has been cited (?:for|in) %s job cut\w*(?: announcements)? (?:so far in|this year)" % N, r"So far this year, %s cuts are due to AI" % N,
+                   r"last month, all of which occurred in Technology, for a total of %s" % N, r"Another %s were explicitly attributed to Artificial" % N,
+                   r"Of these, %s were explicitly attributed" % N, r"as the reason for %s job cuts so far this year" % N,
+                   r"cited Artificial Intelligence for %s cuts (?:so far )?in 20" % N,
+                   r"So far this year, the firm has tracked %s" % N),
+            "s": f(r"(?:Since 2023|Since May of 2023|Since this reason was first tracked|Since then)[^.]{0,110}? %s (?:job )?cut" % N)}
+
+
+def layoff(d, raw):
+    R, page = raw.setdefault("layoff", {}), 1
+    while True:
+        q = {"per_page": 50, "page": page, "_fields": "date,content", "search": "job cuts", "after": "2023-05-15T00:00:00"}
+        ps = json.loads(get("https://www.challengergray.com/wp-json/wp/v2/posts?" + urllib.parse.urlencode(q)))
+        for p in ps:
+            t = re.sub(r"\s+", " ", U.html.unescape(re.sub(r"<[^>]+>", " ", p["content"]["rendered"])))
+            h = re.search(r"announced [\d,]+ (?:job )?cuts in (%s)\b" % "|".join(MN), t, re.I)
+            if not h: continue
+            k = MN.index(h[1].lower()) + 1
+            m = "%04d-%02d" % (int(p["date"][:4]) - (k > int(p["date"][5:7])), k)
+            if add_m(m, 2) >= p["date"][:7] and m not in R: R[m] = report(t)
+        if len(ps) < 50 or len(R) > 30 and page == 1 and max(R) >= add_m(THIS, -2) and raw.get("layoff_full"): break
+        page += 1
+    raw["layoff_full"] = 1
+    x = span("2023-05", max(R))
+    if any(m not in R or not R[m]["t"] for m in x):
+        raise RuntimeError("챌린저 빠진 달 %s" % [m for m in x if m not in R or not R[m]["t"]])
+    # 누계 C 와 그 달 M 을 맞물려 채운다. 글에 달 숫자가 없으면 누계 차이로, 누계가 그대로면 0 으로
+    M, C = {m: R[m]["m"] for m in x}, {add_m(x[0], -1): 0}
+    base = lambda m: add_m("%s-01" % m[:4], -1) if m[:4] != "2023" else add_m(x[0], -1)
+    for m in x:                                               # 연말 보고서의 두 누계로 지난해 말 누계를 되짚는다
+        if m[5:] == "12" and R[m]["y"] and R[m]["s"]: C[base(m)] = R[m]["s"] - R[m]["y"]
+    for m in x:
+        prev = C.get(add_m(m, -1))
+        c = C[base(m)] + R[m]["y"] if R[m]["y"] and C.get(base(m)) is not None else C.get(m)
+        if M[m] is not None and prev is not None:
+            if c is not None and abs(prev + M[m] - c) > 2: raise RuntimeError("챌린저 %s: 달 숫자 %s 와 누계 %s 가 안 맞음" % (m, M[m], c - prev))
+            c = prev + M[m]
+        elif c is None: c = R[m]["s"]
+        if c is None: continue
+        C[m] = c
+        gap = []
+        k = add_m(m, -1)
+        while k not in C: gap.append(k); k = add_m(k, -1)      # gap 은 최근 달부터
+        if M[m] is None and not gap: M[m] = c - C[k]
+        if gap:
+            left = c - C[k] - (M[m] or 0)
+            if left < 0: raise RuntimeError("챌린저 %s 누계가 줄어듦" % m)
+            if M[m] is None and left: continue
+            M[m] = M[m] or 0
+            if left == 0 or len(gap) == 1:
+                for g in gap: M[g] = left
+                for g in reversed(gap): C[g] = C[add_m(g, -1)] + M[g]
+            else: print("챌린저 나눌 수 없는 달", gap, left)
+    if M[x[-1]] is None: raise RuntimeError("챌린저 %s: AI 숫자를 못 읽음" % x[-1])
+    d["layoff"] = keep(d.get("layoff"), {"x": x, "v": {"AI": [M[m] for m in x], "전체": [R[m]["t"] for m in x]}}, "layoff")
+
+
+def ms_month(m):
+    j = json.loads(get("https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/%s-%s" % (m[:4], MN[int(m[5:]) - 1][:3].title()), headers={"Accept": "application/json"}, timeout=180))
+    n = 0
+    for v in j["Vulnerability"]:
+        tag = next((a.get("Value") or "" for a in v.get("Notes", []) if a.get("Type") == 7), "")
+        n += v["CVE"].startswith("CVE") and tag.lower() not in ("mariner", "azure linux") and "chromium" not in tag.lower()
+    return m, n
+
+
+def ms(d, raw):
+    R = raw.setdefault("ms", {})
+    end = THIS if NOW.day >= 16 else add_m(THIS, -1)          # 매달 둘째 화요일에 나온다
+    want = [m for m in span("2022-01", end) if m not in R or m >= add_m(end, -1)]
+    with concurrent.futures.ThreadPoolExecutor(3) as ex:
+        for m, n in ex.map(ms_month, want):
+            if n < 20: raise RuntimeError("마이크로소프트 %s: %d건뿐" % (m, n))
+            R[m] = n
+    x = span("2022-01", end)
+    d["ms"] = {"x": x, "v": {"취약점": [R[m] for m in x]}}
+
+
+def gov(d, raw):
+    body = {"group": "month", "filters": {"time_period": [{"start_date": "2017-10-01", "end_date": NOW.strftime("%Y-%m-%d")}], "recipient_search_text": ["PALANTIR"],
+            "award_type_codes": ["A", "B", "C", "D", "IDV_A", "IDV_B", "IDV_B_A", "IDV_B_B", "IDV_B_C", "IDV_C", "IDV_D", "IDV_E"]}}
+    j = json.loads(get("https://api.usaspending.gov/api/v2/search/spending_over_time/", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, timeout=180))
+    s = collections.Counter()
+    for a in j["results"]:                                    # 회계연도는 10월에 시작
+        y, m = int(a["time_period"]["fiscal_year"]), int(a["time_period"]["month"]) + 9
+        y, m = (y - 1, m) if m <= 12 else (y, m - 12)
+        s["%dQ%02d" % ((m + 2) // 3, y % 100)] += a["aggregated_amount"]
+    # 국방부 계약은 90일 늦게 공개되므로, 끝난 지 80일이 넘은 분기까지만
+    ok = lambda q: qkey(q) >= qkey("1Q18") and datetime.date(2000 + int(q[2:]) + (q[0] == "4"), int(q[0]) % 4 * 3 + 1, 1) + datetime.timedelta(80) <= NOW.date()
+    d["gov"] = keep(d.get("gov"), table({"팔란티어": {q: v for q, v in s.items() if ok(q)}}), "gov")
+
+
+def debt(d, raw):
+    s = {n: {q: v for q, v in inst(U.CAPEX[n][0], "LongTermNotesAndLoans" if n == "오라클" else "LongTermDebtNoncurrent").items() if qkey(q) >= qkey("1Q18")} for n in U.CAPEX}
+    d["debt"] = keep(d.get("debt"), table(s, 1e9, nd=1), "debt")
+
+
+def elecp(d, raw):
+    import openpyxl
+    w = openpyxl.load_workbook(io.BytesIO(get("https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx", timeout=180)), read_only=True, data_only=True)["Monthly-States"]
+    a = collections.defaultdict(lambda: [0, 0])
+    for i, r in enumerate(w.iter_rows(values_only=True)):
+        if i == 0 and (r[4], r[8]) != ("RESIDENTIAL", "COMMERCIAL"): raise RuntimeError("전기요금 표 모양이 바뀜")
+        if not isinstance(r[0], (int, float)) or r[0] < 2017: continue
+        m = "%d-%02d" % (r[0], r[1])
+        for n, k in (("가정용", 4), ("상업용", 8)):
+            for st in ("미국", "버지니아") if r[2] == "VA" else ("미국",):
+                if isinstance(r[k], (int, float)) and isinstance(r[k + 1], (int, float)):
+                    a[st + " " + n, m][0] += r[k]; a[st + " " + n, m][1] += r[k + 1]
+    x = span("2017-01", max(m for _, m in a))
+    d["elecp"] = keep(d.get("elecp"), {"x": x, "v": {n: [round(a[n, m][0] * 1000 / a[n, m][1], 1) for m in x] for n in ("미국 가정용", "미국 상업용", "버지니아 가정용", "버지니아 상업용")}}, "elecp")
+
+
+LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "layoff": 2, "ms": 2, "elecp": 4,
+       "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6}
 
 
 def stale(d):
@@ -567,7 +721,7 @@ def stale(d):
     return out
 
 
-JOBS = ["flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant"]
+JOBS = ["flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp"]
 
 
 def main():
