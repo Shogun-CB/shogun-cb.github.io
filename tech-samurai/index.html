@@ -99,9 +99,14 @@ function chart(card,o){
   if(fl!=null)top+=`<rect x="${l}" y="${y(fl)+1}" width="${w-r-l+4}" height="${bd+4}" fill="#161d25" opacity=".72"/>`;
   /* 숫자: 최신부터, 다른 숫자·선과 안 겹치는 자리를 찾는다. 자리가 없으면 그 점만 비운다 */
   const cross=q=>segs.reduce((c,[x1,y1,x2,y2])=>{if(x2<q[0]||x1>q[2])return c;const at=x=>y1+(y2-y1)*(x-x1)/(x2-x1),u=at(Math.max(q[0],x1)),v=at(Math.min(q[2],x2));return c+(Math.max(u,v)>q[1]+2&&Math.min(u,v)<q[3]-2?1:0)},0);
-  todo.filter(q=>fl==null||q[1]>=fl).sort((p,q)=>q[0]-p[0]||q[1]-p[1]).forEach(([i,v,s])=>{const big=i==o.x.length-1||ends.some(e=>e[1]==s&&e[2]==i),zz=big?z*1.18:z,tx=(s.fc!=null&&i>=s.fc&&ends.some(e=>e[1]==s&&e[2]==i)?'추정 ':'')+f(v),W=tw(tx,zz),g=m?5:8,hh=zz*.76;let best,bs=99;
-    const lift=()=>{let by=y(v)-5;for(let k=0;k<30;k++){const c=box.filter(e=>X(i)-W/2-.5<e[2]&&X(i)+W/2+.5>e[0]&&by-hh-1<e[3]&&by+1>e[1]);if(!c.length)break;by=Math.min(...c.map(e=>e[1]))-1.5}return by-y(v)};
-    const cand=bar?[[0,v<0?hh+4:-5],...(o.all&&v>=0?[[0,lift()]]:[])]:[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1],...(o.all?[[W*.5,-g-hh*1.1],[-W*.5,-g-hh*1.1],[W*.5,g+hh*2.1],[-W*.5,g+hh*2.1],[0,-g-hh*2.3],[0,g+hh*3.3],[0,-g-hh*3.5],[0,g+hh*4.5]]:[])];
+  const sz=([i,v,s])=>{const big=i==o.x.length-1||ends.some(e=>e[1]==s&&e[2]==i),z0=big?z*1.18:z,tx=(s.fc!=null&&i>=s.fc&&ends.some(e=>e[1]==s&&e[2]==i)?'추정 ':'')+f(v),w0=tw(tx,z0),zz=bar&&w0>step*1.9?Math.max(z0*.8,z0*step*1.9/w0):z0;return{big,tx,zz,W:tw(tx,zz),hh:zz*.76}};
+  /* 막대 숫자: 겹치면 겹친 숫자 바로 위까지만 올린다. 놓는 순서를 몇 가지 해 보고 가장 덜 뜨는 순서를 쓴다 */
+  const lift=(i,v,W,hh,bx)=>{let by=y(v)-5;for(let k=0;k<30;k++){const c=bx.filter(e=>X(i)-W/2-.5<e[2]&&X(i)+W/2+.5>e[0]&&by-hh-1<e[3]&&by+1>e[1]);if(!c.length)break;by=Math.min(...c.map(e=>e[1]))-1.5}return by-y(v)};
+  let list=todo.filter(q=>fl==null||q[1]>=fl).sort((p,q)=>q[0]-p[0]||q[1]-p[1]);
+  if(bar&&o.all){const par=k=>[...list].sort((p,q)=>(p[0]+k)%2-(q[0]+k)%2),cost=l=>{const bx=[...box];return l.reduce((c,q)=>{const{W,hh}=sz(q),d=lift(q[0],q[1],W,hh,bx),by=y(q[1])+d;bx.push([X(q[0])-W/2-.5,by-hh-1,X(q[0])+W/2+.5,by+1]);return c+(d+5)**2+(by-hh<0?1e4:0)},0)};
+   list=[list,par(0),par(1),[...list].sort((p,q)=>p[1]-q[1]),[...list].reverse()].map(l=>[cost(l),l]).sort((p,q)=>p[0]-q[0])[0][1]}
+  list.forEach(([i,v,s])=>{const{big,tx,zz,W,hh}=sz([i,v,s]),g=m?5:8;let best,bs=99;
+    const cand=bar?[[0,v<0?hh+4:-5],...(o.all&&v>=0?[[0,lift(i,v,W,hh,box)]]:[])]:[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1],...(o.all?[[W*.5,-g-hh*1.1],[-W*.5,-g-hh*1.1],[W*.5,g+hh*2.1],[-W*.5,g+hh*2.1],[0,-g-hh*2.3],[0,g+hh*3.3],[0,-g-hh*3.5],[0,g+hh*4.5]]:[])];
     cand.forEach(([dx,dy],k)=>{const cx=Math.min(X(i)+dx,w-r+W/2,w-W/2-1),by=y(v)+dy,q=[cx-W/2-.5,by-hh-1,cx+W/2+.5,by+1];if(q[1]<0||q[3]>H-bt+3||hit(q)||(o.all&&names&&q[2]>w-r+(m?11:17)))return;const sc=k*.35+(bar?0:cross(q)*1.5);if(sc<bs){bs=sc;best=[cx,by,q]}});
     if(!best)return;box.push(best[2]);top+=`<text x="${best[0]}" y="${best[1]}" text-anchor="middle" font-size="${zz}" font-weight="800" fill="${bar?(big?Y:'#fff'):s.c}" stroke="#161d25" stroke-width="3.5" paint-order="stroke">${tx}</text>`});
   if(names){const g=m?14.5:21;ends.sort((p,q)=>p[0]-q[0]);let min=t;ends.forEach(e=>{e[0]=Math.max(e[0],min);min=e[0]+g});let max=H-bt;[...ends].reverse().forEach(e=>{e[0]=Math.min(e[0],max);max=e[0]-g});
