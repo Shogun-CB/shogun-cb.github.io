@@ -27,6 +27,8 @@ hub     허깅페이스 모델 목록: 공개 모델을 고쳐 올린 사람 수
 csco    어닝사무라이가 모은 시스코 보안 매출
 fcf     미국 증권거래위원회: 보안 6사 현금흐름과 직원 주식 보상이 매출에서 차지하는 비중
 cust    미국 증권거래위원회 공시 문장: 1년에 10만 달러 넘게 내는 고객 수(루브릭·센티넬원)
+lease   미국 증권거래위원회 공시 문장: 빅테크가 맺어 놓고 아직 시작하지 않은 리스 약정
+nvsup   미국 증권거래위원회 공시 문장: 엔비디아가 부품·생산 능력에 쓰기로 약속한 돈
 fast    미국 국립표준기술연구소·사이버보안청: 공개 일주일 안에 공격이 확인된 취약점
 aivul   미국 국립표준기술연구소: AI 제품에서 나온 취약점(설명에 든 말로 찾음)
 govs    미국 연방 지출 공개 사이트: 보안 용역과 구독 계약 금액
@@ -621,6 +623,71 @@ def cust(d, raw):
     d["cust"] = keep(d.get("cust"), table(A, 1, "1Q23"), "cust")
 
 
+# ---------- 공시 문장 속 약정 ----------
+_M = r"\$ ?([\d.,]+) (billion|million)"
+_NC = r"(?:have|had|has) not yet commenced ?,?(?: with| of| as of)\b[^$]{0,160}?" + _M + "(?: and " + _M + ")?"
+LEASE = {"마이크로소프트": (789019, [_NC]), "메타": (1326801, [_NC]), "구글": (1652044, [_NC]),
+         "아마존": (1018724, [r"Leases not yet commenced((?: [\d,]+| —){7})"]),
+         "오라클": (1341439, [_M + r" of additional (?:operating )?lease commitments ?, (?:primarily|substantially)",
+                           r"operating lease commitments[^$]{0,230}? increased to " + _M, r"increase in our operating lease commitments to " + _M])}
+NVS = [r"supply commitments (?:from \$ ?[\d.,]+ billion last quarter )?to " + _M,
+       r"outstanding inventory purchases? (?:and long-term supply (?:and capacity |commitment )?)?obligations totaling " + _M,
+       r"(?<=, )these commitments were " + _M]
+
+
+def said(t, pats):
+    """문장에서 금액(달러). 같은 뜻의 문장이 여러 번 나오면 서로 같아야 한다"""
+    out = []
+    for p in pats:
+        for m in re.finditer(p, t):
+            g = [z for z in m.groups() if z]
+            if len(g) == 1:                                     # 아마존 표: 해마다 여섯 칸과 합계
+                n = [num(z.replace("—", "0")) for z in g[0].split()]
+                if abs(sum(n[:-1]) - n[-1]) > 3: raise RuntimeError("칸 합이 합계와 다름 " + g[0])
+                v = n[-1] * 1e6
+            else:
+                v = sum(num(g[i]) * (1e9 if g[i + 1] == "billion" else 1e6) for i in range(0, len(g), 2))
+            out.append((v, m[0]))
+    if out and max(v for v, _ in out) > min(v for v, _ in out) * 1.02: raise RuntimeError("같은 서류의 문장끼리 금액이 다름 %r" % out)
+    return out[0] if out else (None, "")
+
+
+def promise(A, name, cik, pats, more=None):
+    """분기·연간 보고서를 하나씩 읽어 A에 쌓는다. 새 서류에서 못 읽거나 앞 분기와 크게 튀면 멈춘다"""
+    for form, day, rep, acc, doc, _ in sec_docs(cik, ("10-Q", "10-K")):
+        q = cal(rep)
+        if rep < "2018-03-01" or q in A: continue
+        t = flat(get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s" % (cik, acc.replace("-", ""), doc), timeout=120))
+        v, w = said(t, pats)
+        if v is None and more: v, w = more(rep, day)
+        print("약정", name, rep, q, v and v / 1e9, "|", w[-230:], flush=True)
+        time.sleep(.2)
+        if v is None and day > (NOW - datetime.timedelta(days=150)).strftime("%Y-%m-%d"): raise RuntimeError("%s %s 문장을 못 찾음" % (name, rep))
+        p = next((A[k] for k in A if A[k] and qkey(k) == qkey(q) - 1), None)
+        if v and p and not p / 3 < v < p * 4: raise RuntimeError("%s %s 앞 분기와 크게 다름 %s → %s" % (name, rep, p, v))
+        A[q] = v and round(v)
+
+
+def lease(d, raw):
+    """아직 시작하지 않은 리스 약정. 재무상태표에 없고 보고서 주석 문장에만 있다"""
+    R = raw.setdefault("lease", {})
+    for n, (c, pats) in LEASE.items(): promise(R.setdefault(n, {}), n, c, pats)
+    d["lease"] = keep(d.get("lease"), table({n: {q: v for q, v in R[n].items() if v} for n in ("마이크로소프트", "메타", "오라클", "아마존", "구글")}, 1e9, nd=1), "lease")
+
+
+def nvsup(d, raw):
+    """엔비디아가 부품·생산 능력에 쓰기로 약속한 돈. 클라우드 이용 계약은 뺀다(2Q25는 합친 숫자만 나와 비움)"""
+    from live import filing
+    def cfo(rep, day):
+        for _, dy, _, acc, _, items in sec_docs(1045810, ("8-K",)):
+            if "2.02" in items and rep < dy <= day:
+                return said(flat(filing(1045810, acc)), [r"total supply-related commitments were " + _M])
+        return None, ""
+    A = raw.setdefault("nvsup", {})
+    promise(A, "엔비디아", 1045810, NVS, cfo)
+    d["nvsup"] = keep(d.get("nvsup"), table({"엔비디아": {q: v for q, v in A.items() if v}}, 1e9, nd=1), "nvsup")
+
+
 # ---------- 보안 흐름 ----------
 def part_q(day):
     return "%dQ%s" % ((int(day[5:7]) + 2) // 3, day[2:4])
@@ -1118,7 +1185,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6}
 
 
 def stale(d):
@@ -1132,7 +1199,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "lease", "nvsup", "fast", "aivul", "govs", "twe"]
 
 
 def main():
