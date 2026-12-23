@@ -73,7 +73,7 @@ US = {"앤트로픽", "오픈AI", "구글", "xAI", "엔비디아", "메타", "�
 WORD = {"claude": "클로드", "gpt": "GPT", "gemini": "제미나이", "gemma": "젬마", "deepseek": "딥시크", "grok": "그록", "kimi": "키미", "glm": "GLM", "qwen": "큐원", "llama": "라마", "mistral": "미스트랄",
         "opus": "오퍼스", "sonnet": "소넷", "haiku": "하이쿠", "fable": "페이블", "flash": "플래시", "lite": "라이트", "pro": "프로", "mini": "미니", "nano": "나노", "fast": "패스트", "code": "코드", "coder": "코더",
         "max": "맥스", "plus": "플러스", "turbo": "터보", "minimax": "미니맥스", "mimo": "미모", "nemotron": "네모트론", "sol": "솔", "chat": "챗", "large": "라지", "small": "스몰", "medium": "미디엄",
-        "codex": "코덱스", "air": "에어", "super": "슈퍼", "ultra": "울트라", "thinking": "생각", "oss": "오픈소스", "step": "스텝", "hunyuan": "훈위안", "seed": "시드", "devstral": "데브스트랄", "free": "무료", "instruct": "", "preview": "", "exp": "", "latest": ""}
+        "codex": "코덱스", "air": "에어", "super": "슈퍼", "ultra": "울트라", "thinking": "생각", "oss": "오픈소스", "step": "스텝", "hunyuan": "훈위안", "seed": "시드", "devstral": "데브스트랄", "free": "", "muse": "뮤즈", "ember": "엠버", "luna": "루나", "terra": "테라", "instruct": "", "preview": "", "exp": "", "latest": ""}
 
 
 def label(slug):
@@ -83,6 +83,8 @@ def label(slug):
         if re.fullmatch(r"20\d{6}|20\d\d|\d{4}", w):
             continue
         m = re.fullmatch(r"([a-z]+)(\d[\d.]*)", w)                 # qwen3.5 → 큐원 3.5
+        if m and m[1] == "hy": out.append("훈위안 " + m[2]); continue
+        if m and m[1] in ("k", "m", "o", "v"): out.append(w.upper() if m[1] != "v" and m[1] != "o" else w); continue
         w = WORD[m[1]] + " " + m[2] if m and m[1] in WORD else WORD.get(w, w.upper() if len(w) <= 2 else w)
         if w: out.append(w)
     return " ".join(out)
@@ -117,7 +119,7 @@ def openrouter(d):
     names = collections.Counter()
     for t in D: names.update(lab[t])
     names = [n for n, _ in names.most_common() if n != "그 밖"]
-    V = {n: [sig(avg(lambda t: lab[t][n], in_m[m])) for m in x] for n in names}
+    V = {n: [sig(avg(lambda t: lab[t][n], in_m[m])) or None for m in x] for n in names}   # 0 은 안 쓴 게 아니라 상위 50위 밖이라 빈칸
     tot = [sig(avg(lambda t: day[t], in_m[m]), 5) for m in x]
     side = lambda S: [sig(avg(lambda t: sum(lab[t][n] for n in S), in_m[m])) for m in x]
     # 주별 모델: 월요일부터 일요일까지 다 찬 주만
