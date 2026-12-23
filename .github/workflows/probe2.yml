@@ -1,0 +1,37 @@
+name: 임시 업계 지표 시험
+on:
+  push:
+    branches: [claude/industry]
+    paths: ["tech-samurai/industry.py", "probe/jobs.txt"]
+permissions: {contents: write}
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    outputs: {j: "${{ steps.a.outputs.j }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - id: a
+        run: echo "j=$(python3 -c 'import json;print(json.dumps(open("probe/jobs.txt").read().split()))')" >> $GITHUB_OUTPUT
+  p:
+    needs: list
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix: {j: "${{ fromJson(needs.list.outputs.j) }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q openpyxl
+      - env: {J: "${{ matrix.j }}"}
+        run: |
+          [ -f probe/${J}_raw.json ] && cp probe/${J}_raw.json tech-samurai/industry_raw.json || true
+          python3 -u tech-samurai/industry.py $J 2>&1 | tee /tmp/log || true
+          cp tech-samurai/industry.json /tmp/a.json; cp tech-samurai/industry_raw.json /tmp/b.json
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in $(seq 1 12); do
+            git fetch -q origin $GITHUB_REF_NAME; git reset -q --hard FETCH_HEAD; git clean -fdq
+            cp /tmp/a.json probe/$J.json; cp /tmp/b.json probe/${J}_raw.json; cp /tmp/log probe/$J.log
+            git add probe; git commit -qm "시험 $J" || exit 0; git push -q origin HEAD:$GITHUB_REF_NAME && exit 0; sleep $((RANDOM%8+1))
+          done
