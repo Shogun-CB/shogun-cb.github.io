@@ -270,10 +270,11 @@ def read(d, redo):
     who = {**{n: v[0] for n, v in REV.items()}, **{n: v[1] for n, v in YEAR.items()}, "마이크로소프트": 789019, "구글": 1652044}
     for n, cik in who.items():
         h = R.setdefault(n, {})
-        if n in redo: h.clear()
+        if n in redo: h.clear(); d.get("skip", {}).pop(n, None)
         seen = {v["acc"] for v in h.values()} | set(d.setdefault("skip", {}).get(n, []))
         try:
-            todo = [t for t in releases(cik) if t[1] not in seen]
+            L = releases(cik)
+            todo, last = [t for t in L if t[1] not in seen], L[0][1] if L else None
         except Exception as e:
             bad.append("%s 목록: %r" % (n, e)); continue
         for day, acc in reversed(todo):
@@ -285,15 +286,17 @@ def read(d, redo):
                 if n == "마이크로소프트": got, miss = msft(q)
                 elif n == "구글": got, miss = google(q, day)
                 else: got, miss = one(n, cik, s, q)
-            except Exception as e:            # 원고가 몇 시간 뒤에 올라오는 회사는 다음 번에 다시 읽는다. 사흘이 지나도 못 받으면 실패로 남긴다
+            except Exception as e:            # 원고가 몇 시간 뒤에 올라오는 회사는 다음 번에 다시 읽는다. 사흘이 지나도 못 받으면 한 번 실패로 남기고 그만 찾는다
                 old = (datetime.date.today() - datetime.date.fromisoformat(day)).days
                 print(n, day, "못 받음: %r" % e)
-                if old > 3 and acc == todo[0][1]: bad.append("%s %s: %r" % (n, day, e))
+                if old > 3:
+                    d["skip"].setdefault(n, []).append(acc)
+                    if acc == last: bad.append("%s %s: %r" % (n, day, e))
                 continue
             h[q] = {"day": day, "acc": acc, **got}
             print(n, q, day, got, "못 읽음: " + ", ".join(miss) if miss else "", flush=True)
             if re.search(r"withdr\w+ (?:its|our) (?:previously issued|prior|financial)|not be providing (?:any |forward-looking )*guidance", s): h[q]["off"] = 1
-            elif miss and acc == todo[0][1]: bad.append("%s %s: %s" % (n, day, ", ".join(miss)))
+            elif miss and acc == last: bad.append("%s %s: %s" % (n, day, ", ".join(miss)))
         for q in sorted(h, key=key)[:-BACK]: del h[q]
     return bad
 
