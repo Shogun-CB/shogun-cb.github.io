@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tech Samurai · 테크 사무라이</title><link rel="icon" href="samurai-icon.png"><link rel="apple-touch-icon" href="samurai-icon.png">
-<meta name="description" content="AI 서버 부품 리드타임, 빅테크 설비투자, 반도체 수출, 칩 회사 실적, 디램 캐파, 보안">
+<meta name="description" content="AI 서버 부품 리드타임, 빅테크 설비투자, 반도체 수출, 칩 회사 실적, 디램 캐파, 보안, AI 산업">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -39,7 +39,7 @@ tfoot td{font-size:25px}
 @media(min-width:601px) and (max-width:780px){td{font-size:18px}th{font-size:18px}tbody th,tfoot th{font-size:17px}col.d{width:66px}tfoot td{font-size:17px}nav a{font-size:20px;padding:8px 14px 10px}}
 @media(max-width:600px){
 .wrap{padding:14px 8px 30px}.brand{gap:9px}.brand img{width:44px;height:44px}h1{font-size:28px}.home{font-size:14px;padding:4px 10px}
-nav{margin:12px 0}nav a{flex:1 1 auto;text-align:center;font-size:14.8px;padding:7px 0 8px;border-width:3px}
+nav{margin:12px 0;flex-wrap:wrap}nav a{flex:1 1 24%;text-align:center;font-size:15.5px;padding:7px 0 8px;border-width:3px}
 .card{padding:12px 8px 9px;margin-bottom:11px}.sub{margin-bottom:11px;gap:7px}.sub a{flex:1;text-align:center;font-size:16px;padding:6px 0}h2{font-size:21px;margin-bottom:5px}h2 span{font-size:14.5px}
 .key{font-size:13.5px;gap:4px 11px}.key i{width:13px;height:13px;margin-right:4px;vertical-align:-1px}
 .card.hl{margin-bottom:4px}.lg{gap:1px 14px;margin-bottom:20px}.lg button{font-size:16px;padding:3px 0}.lg i{width:16px;height:4px}
@@ -85,7 +85,7 @@ function chart(card,o){
   const hit=q=>box.some(k=>q[0]<k[2]&&q[2]>k[0]&&q[1]<k[3]&&q[3]>k[1]);
   const S=on(),ends=[],todo=[];
   const segs=[];
-  S.forEach(s=>{let d='',d2='',pen='M',last;for(let i=a;i<=b;i++){const v=s.v[i];if(v==null){pen='M';continue}
+  S.forEach(s=>{let d='',d2='',pen='M',last;for(let i=a;i<=b;i++){const v=s.v[i];if(v==null){if(!o.join)pen='M';continue}if(i===o.cut)pen='M';
     if(bar){const bw=step*.74;h+=`<rect class="p" data-i="${i}" x="${X(i)-bw/2}" width="${bw}" y="${Math.min(y(v),y(0))}" height="${Math.max(1,Math.abs(y(0)-y(v)))}" fill="${s.c}"${i===o.part?' opacity=".5"':''}/>`}
     else{const F=o.fc!=null&&i>=o.fc,pt=X(i).toFixed(1)+','+y(v).toFixed(1);if(F)d2+=pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L${pt}`:'M'+pt;else d+=pen+pt;if(pen=='L')segs.push([X(last),y(s.v[last]),X(i),y(v)]);pen='L';top+=`<circle class="p" data-i="${i}" cx="${X(i)}" cy="${y(v)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" ${F?`fill="#161d25" stroke="${s.c}" stroke-width="${m?1.4:2}"`:`fill="${s.c}" stroke="#161d25" stroke-width="1.3"`}/>`}
     last=i;todo.push([i,v,s])}
@@ -121,6 +121,8 @@ const card=(p,t,u,src,o)=>{const c=$(`<div class="card"><h2>${t} <span>(${u})</s
 const note=(p,a,b,c)=>p.append($(`<div class="note"><div><b>숫자</b>${a}</div><div><b>출처</b>${b}</div><div><b>의미</b>${c}</div></div>`));
 const secM=p=>{const M=(g,name,u,sr,o,v,nt,e={})=>{const k=e.full?-1:o.x.length-1,dn=e.full?z=>z:done,wide=Math.max(...v)>=1e4?2:Math.max(...v)>=1000;card(p,name,u,sr,{grp:g,def:36,bar:1,all:1,part:k,x:o.x.map(mon),u:e.un||'건',f:e.f||int,h:370,hm:310,wide,s:[{n:name,c:B,v}]});
   card(p,name+' YoY','단위: %, 월별',sr,{grp:g,def:36,all:1,x:o.x.map(mon),f:pct,h:320,hm:280,wide,names:false,s:[{n:'YoY',c:B,v:dn(yoy(v,12))}]});if(nt.length)note(p,...nt)};return M};
+/* 달 자료를 분기로: f='avg' 평균, 'sum' 합계. 마지막 분기는 지금까지 모인 달만 */
+const qtr=(x,v,f)=>{const k=[],m={};x.forEach((d,i)=>{const q=(Math.floor((+d.slice(5)-1)/3)+1)+'Q'+d.slice(2,4);if(!m[q]){m[q]=[];k.push(q)}if(v[i]!=null)m[q].push(v[i])});return[k,k.map(q=>m[q].length?m[q].reduce((a,b)=>a+b,0)/(f=='avg'?m[q].length:1):null)]};
 const foot=(p,a)=>p.append($(`<div class="card foot">${a.map(([b,t])=>`<p><b>${b}</b> ${t}</p>`).join('')}</div>`));
 const mon=m=>m.slice(2,4)+'년 '+ +m.slice(5)+'월',yoy=(v,k)=>v.map((x,i)=>x!=null&&v[i-k]>0?(x/v[i-k]-1)*100:null);
 const bil=v=>v.map(x=>x==null?null:x/1e3);
@@ -239,12 +241,55 @@ seco:['보안',(p,_,__,D)=>{if(!secTop(p,'seco',D))return;
  const sum=q.x.map((_,i)=>ks.some(k=>q.rev[k][i]==null)?null:ks.reduce((a,k)=>a+q.rev[k][i],0));
  const rq=q.x.map(t=>{const m0=(+t[0]-1)*3+1,ms=[0,1,2].map(j=>r.x.indexOf('20'+t.slice(2)+'-'+String(m0+j).padStart(2,'0')));return ms.some(i=>i<0||i>=n)?null:ms.reduce((a,i)=>a+r.v[i],0)}),from=q.x.indexOf('1Q24');
  card(p,'랜섬웨어 공격 주장과 보안주 매출 YoY','단위: %, 분기','랜섬룩, '+cs,{all:1,x:q.x.slice(from),f:pct,h:440,hm:400,s:[{n:'공격 주장 글',c:B,v:yoy(rq,4).slice(from)},{n:'보안 6사 매출',c:Y,v:yoy(sum,4).slice(from)}]});
- foot(p,[['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 팔로알토 8~10월 분기는 3Q입니다. 인수한 회사의 매출과 수주잔고도 들어 있습니다.'],['연간 반복 매출','구독으로 1년에 들어올 돈(ARR)입니다. 팔로알토는 차세대 보안 부문만 공개하고, 1Q26부터 인수한 사이버아크·크로노스피어가 들어 있습니다(1Q26 1.6 bil USD). 지스케일러는 2Q25부터 있고 3Q25부터 인수한 레드카나리가 들어 있습니다. YoY는 회사 발표 숫자입니다. 포티넷은 일부 부문만, 옥타는 공개하지 않아 뺐습니다.'],['영업이익률','-20% 아래는 맨 밑에 눌러 흐리게 표시했습니다.'],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>(어닝 사무라이 수집분) · <a href="https://pinpointsearchgroup.com/cybersecurity-industry-reports/">핀포인트</a> · <a href="https://www.tpex.org.tw/">대만 거래소</a> · <a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0)']])}]};
+ foot(p,[['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 팔로알토 8~10월 분기는 3Q입니다. 인수한 회사의 매출과 수주잔고도 들어 있습니다.'],['연간 반복 매출','구독으로 1년에 들어올 돈(ARR)입니다. 팔로알토는 차세대 보안 부문만 공개하고, 1Q26부터 인수한 사이버아크·크로노스피어가 들어 있습니다(1Q26 1.6 bil USD). 지스케일러는 2Q25부터 있고 3Q25부터 인수한 레드카나리가 들어 있습니다. YoY는 회사 발표 숫자입니다. 포티넷은 일부 부문만, 옥타는 공개하지 않아 뺐습니다.'],['영업이익률','-20% 아래는 맨 밑에 눌러 흐리게 표시했습니다.'],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>(어닝 사무라이 수집분) · <a href="https://pinpointsearchgroup.com/cybersecurity-industry-reports/">핀포인트</a> · <a href="https://www.tpex.org.tw/">대만 거래소</a> · <a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0)']])}],
+ai:['AI 산업',(p,_,__,___,D)=>{if(!secTop(p,'ai',D,AIS))return;
+ const pal=[B,O,G,V,P,T,K,Y,'#9FB4C7'],S=(v,f=a=>a)=>Object.keys(v).map((n,i)=>({n,c:pal[i],v:f(v[n])})),b=D.btos,cs='미국 인구조사국',bo={x:b.x.map(mon),cut:b.cut,ev:[[b.cut,'25년 11월 질문 변경']],all:1,f:pct};
+ card(p,'AI를 업무에 쓰는 미국 기업 비중','단위: %, 월별',cs,{...bo,h:460,hm:400,s:[{n:'지금 사용',c:B,v:b.use},{n:'6개월 안 사용',c:Y,v:b.exp}]});
+ note(p,'최근 2주 동안 AI를 업무에 썼다고 답한 기업과, 6개월 안에 쓸 것이라고 답한 기업의 비중','미국 인구조사국이 2주마다 하는 기업 조사. 달마다 마지막 조사 값','AI가 실제 기업에 퍼지는 속도. 25년 11월에 질문이 "제품·서비스 생산에 쓰나"에서 "업무 어디든 쓰나"로 넓어져 앞뒤를 이어 보면 안 됨');
+ card(p,'직원 수별 AI 사용 기업 비중','단위: %, 월별',cs,{...bo,h:600,hm:560,off:['5~9명','10~19명','20~49명','100~249명'],s:S(b.size)});
+ card(p,'업종별 AI 사용 기업 비중','단위: %, 월별',cs,{...bo,h:660,hm:620,off:['전문 서비스','교육','제조','소매','건설'],s:S(b.sector)});
+ const r=D.ramp;
+ card(p,'AI에 실제로 돈을 내는 미국 기업 비중','단위: %, 월별','램프',{x:r.x.map(mon),all:1,f:pct,h:520,hm:480,s:[{n:'전체',c:Y,v:r.all},...['앤트로픽','오픈AI','xAI'].filter(n=>r.v[n]).map((n,i)=>({n,c:[O,B,V][i],v:r.v[n]}))]});
+ note(p,'그 달에 AI 서비스 결제가 한 번이라도 있는 기업의 비중','기업용 카드 회사 램프의 고객사 결제 기록','설문이 아니라 실제 결제라 회사별 점유율 변화를 볼 수 있음. 램프 고객은 젊은 기술 기업이 많아 인구조사국 숫자보다 높음');
+ const flat=v=>v.map((a,i)=>i&&a>4*v[i-1]&&a>4*v[i+1]&&a>50?null:a),full=g=>{const n=g.x.length-1;return[g.x.slice(0,n).map(mon),S(g.v,v=>flat(v.slice(0,n)))]},[tx,ts]=full(D.npm.tool),[lx,ls]=full(D.npm.lib);
+ card(p,'AI 코딩 도구 내려받기','단위: 백만 회, 월별','npm',{x:tx,join:1,all:1,h:520,hm:480,wide:1,s:ts});
+ card(p,'AI 회사 개발 라이브러리 내려받기','단위: 백만 회, 월별','npm',{x:lx,all:1,h:520,hm:480,wide:1,s:ls});
+ note(p,'개발자가 코딩 도구와, 앱에 AI를 붙이는 라이브러리를 내려받은 횟수','자바스크립트 공식 저장소 npm 집계. 끝난 달까지만 표시','개발 현장에서 누가 더 쓰이는지. 자동 설치와 업데이트도 세어 사용자 수는 아니고, 다른 방법으로 설치한 것은 빠짐');
+ const q=(g,k,f)=>{const s=Object.entries(g.v).map(([n,v])=>[n,qtr(g.x,v,f)]);return[s[0][1][0],s.map(([n,a],i)=>({n,c:k?k[n]:pal[i],v:a[1]}))]},[ax,as]=q(D.aijob,null,'avg'),[dx,ds]=q(D.dev,{'소프트웨어 개발자':B,'전체 직종':Y},'avg');
+ card(p,'AI를 언급한 채용공고 비중','단위: %, 분기 평균','인디드',{x:ax,all:1,h:520,hm:480,off:['캐나다','호주','프랑스'],s:as});
+ card(p,'미국 소프트웨어 개발자 채용공고','단위: 지수, 20년 2월 1일 = 100, 분기 평균','인디드',{x:dx,all:1,f:int,h:440,hm:400,s:ds});
+ note(p,'구인 사이트 인디드에 올라온 공고 중 AI를 언급한 비중과, 개발자 공고가 코로나 직전보다 얼마나 많은지','인디드 하이어링 랩 공개 자료','AI가 일자리를 늘리는지 줄이는지. 개발자 공고 감소에는 금리 인상 영향도 섞여 있음');
+ const [sx,sv]=qtr(D.stack.x,D.stack.v.map(v=>v/1e3),'sum'),so={grp:'sk',x:sx,all:1},part=sx.length-1;
+ card(p,'스택오버플로 새 질문','단위: 천 건, 분기','스택오버플로',{...so,bar:1,part,h:370,hm:310,s:[{n:'새 질문',c:B,v:sv}]});
+ card(p,'스택오버플로 새 질문 YoY','단위: %, 분기','스택오버플로',{...so,f:pct,h:320,hm:280,names:false,ev:[[sx.indexOf('4Q22'),'챗GPT 출시']],s:[{n:'YoY',c:B,v:done(yoy(sv,4))}]});
+ note(p,'개발자들이 모르는 것을 묻는 사이트에 새로 올라온 질문의 수','스택오버플로 공식 집계. 지워진 질문은 빠져 있음','개발자가 사람 대신 AI에게 묻는 정도');
+ foot(p,[['질문 변경','인구조사국은 25년 11월 17일 조사부터 질문을 바꾸면서 별개 시계열로 나눴습니다. 26년 10월 19일부터는 질문 속 용어도 인공지능(AI)에서 초지능(SI)으로 바뀌었습니다. 마지막 조사 '+secDay(b.last)+'.'],['직원 수·업종별','표본이 작아 달마다 몇 %씩 흔들립니다. 큰 흐름만 보세요.'],['내려받기','한 달만 앞뒤 달의 4배 넘게 튄 값은 자동 내려받기가 섞인 것으로 보고 뺐습니다. 코덱스 26년 5월(239)이 그렇습니다.'],['집계 중','흐린 막대는 아직 끝나지 않은 분기입니다. YoY에서는 뺐습니다. 채용공고의 마지막 분기는 지금까지의 평균입니다.'],['갱신','매일 아침 새로 받습니다. 인구조사국은 2주마다, 램프와 인디드 AI 공고는 매달 새 숫자가 나옵니다.'],['출처','<a href="https://www.census.gov/hfp/btos/data_downloads">미국 인구조사국</a> · <a href="https://ramp.com/data/ai-index">램프 AI 지수</a> · <a href="https://www.npmjs.com/">npm</a> · <a href="https://github.com/hiring-lab/ai-tracker">인디드 하이어링 랩</a>(CC BY 4.0) · <a href="https://stackoverflow.com/">스택오버플로</a>']])}],
+aic:['AI 산업',(p,_,__,___,D)=>{if(!secTop(p,'aic',D,AIS))return;
+ const c={'앤트로픽':O,'오픈AI':B},ep='에포크 AI',pal=[B,V,G,O,P,T,K,'#9FB4C7'],S=(v,f=a=>a)=>Object.keys(v).map((n,i)=>({n,c:c[n]||pal[i],v:f(v[n])}));
+ card(p,'오픈AI·앤트로픽 연 환산 매출','단위: bil USD',ep,{x:D.rev.x.map(mon),join:1,all:1,h:480,hm:430,s:S(D.rev.v,bil)});
+ card(p,'그 밖의 AI 회사 연 환산 매출','단위: mil USD',ep,{x:D.rev2.x.map(mon),join:1,all:1,wide:1,f:int,h:520,hm:480,s:S(D.rev2.v)});
+ note(p,'최근 한 달 매출이 1년 이어진다고 보고 계산한 금액','회사 발표와 언론 보도를 연구기관 에포크 AI가 모은 것','AI 투자가 실제 매출로 돌아오는지. 보도가 있는 달만 점이 있고, 실제 1년 매출이 아님');
+ card(p,'챗GPT 주간 이용자','단위: 억 명',ep,{x:D.wau.x.map(mon),join:1,all:1,h:380,hm:340,names:false,s:[{n:'챗GPT',c:B,v:D.wau.v['챗GPT'].map(v=>v==null?null:v/100)}]});
+ const k=D.dc,o={x:k.x,fc:k.fc,all:1};
+ card(p,'AI 데이터센터 가동 전력','단위: GW, 분기 말',ep,{...o,grp:'dw',h:420,hm:380,names:false,s:[{n:'전체',c:B,v:bil(k.all)}]});
+ card(p,'AI 데이터센터 가동 전력 YoY','단위: %',ep,{...o,grp:'dw',f:pct,h:320,hm:280,names:false,s:[{n:'YoY',c:B,v:yoy(k.all,4)}]});
+ card(p,'소유 회사별 AI 데이터센터 가동 전력','단위: GW, 분기 말',ep,{...o,h:620,hm:580,off:['기타','코어위브','오라클'],s:S(k.v,bil)});
+ note(p,'세계 대형 AI 데이터센터 '+k.n+'곳이 지금 쓸 수 있는 전력과 앞으로 늘어날 전력','에포크 AI가 위성사진과 인허가 서류로 추정','AI 투자가 실제 설비로 바뀌는 속도. 전망은 지금 알려진 공사만 넣어 새 계획이 나오면 늘어남');
+ const h=D.chip,ho={x:h.x,all:1};
+ card(p,'AI 칩 판매량','단위: 만 개, H100 환산, 분기',ep,{...ho,grp:'ch',h:520,hm:480,s:S(h.v)});
+ card(p,'AI 칩 판매량 YoY','단위: %, 분기',ep,{...ho,grp:'ch',f:pct,h:480,hm:440,wide:1,off:['화웨이','AMD'],s:S(h.v,v=>yoy(v,4))});
+ note(p,'회사별로 새로 나간 AI 칩을 엔비디아 H100 성능으로 바꿔 센 숫자','에포크 AI가 실적 자료와 업계 보고서로 추정','AI 연산 능력이 얼마나 빨리 느는지, 엔비디아와 자체 칩(구글·아마존)의 비중 변화');
+ const w=D.power,wx=w.x.map(mon),wo={grp:'pw',def:36,x:wx};
+ card(p,'버지니아 상업용 전력 판매','단위: TWh, 월별','미국 에너지정보청',{...wo,bar:1,all:1,h:370,hm:310,s:[{n:'버지니아',c:B,v:w.v['버지니아']}]});
+ card(p,'상업용 전력 판매 YoY','단위: %, 월별','미국 에너지정보청',{...wo,all:1,f:pct,h:440,hm:400,s:[['버지니아',B],['텍사스',O],['미국 전체',Y]].map(([n,cc])=>({n,c:cc,v:yoy(w.v[n],12)}))});
+ note(p,'가게·사무실·데이터센터에 팔린 전기의 양','미국 에너지정보청 월간 자료. 두 달쯤 늦게 나옴','버지니아는 데이터센터가 세계에서 가장 많이 몰린 곳이라, 전국보다 빨리 늘면 데이터센터 전기 수요로 볼 수 있음');
+ foot(p,[['추정치','에포크 AI의 매출·전력·칩 숫자는 보도와 추정을 모은 것이라 회사 공식 수치가 아니고, 새 자료가 나오면 지난 값도 바뀝니다.'],['매출 기준','회사마다 클라우드 회사 몫을 매출에 넣는 방식이 달라 오픈AI와 앤트로픽 금액을 그대로 비교하면 안 됩니다.'],['칩','아직 자료가 덜 모인 분기는 비워 두었습니다. 구글은 23년부터, 아마존·AMD·화웨이는 24년부터 있습니다.'],['점선','AI 데이터센터의 점선은 전망입니다.'],['갱신','매일 아침 새로 받습니다.'],['출처','<a href="https://epoch.ai/data/ai-companies">에포크 AI 회사</a> · <a href="https://epoch.ai/data/data-centers">에포크 AI 데이터센터</a> · <a href="https://epoch.ai/data/ai-chip-sales">에포크 AI 칩 판매</a>(모두 CC BY 4.0) · <a href="https://www.eia.gov/electricity/data/eia861m/">미국 에너지정보청</a>']])}]};
 const done=v=>v.map((e,i)=>i==v.length-1?null:e),secDay=t=>{const[y,m,d]=t.split('-').map(Number);return `${y}년 ${m}월 ${d}일`};
-const secTop=(p,on,D)=>{if(!D){p.append($('<div class="card">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>'));return 0}
- p.append($(`<div class="sub">${[['sec','해킹'],['seco','보안 회사']].map(([k,t])=>`<a href="#${k}"${k==on?' class="on" aria-current="true"':''}>${t}</a>`).join('')}</div>`));return 1};
-let D,DR,DS;
-function go(){const k=TABS[location.hash.slice(1)]?location.hash.slice(1):'lead';nav.innerHTML=Object.entries(TABS).filter(([i])=>i!='seco').map(([i,[t]])=>`<a href="#${i}"${i==k||(i=='sec'&&k=='seco')?' class="on" aria-current="page"':''}>${t}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';TABS[k][1](main,D,DR,DS)}
+const AIS=[['ai','도입·활용'],['aic','회사·인프라']];
+const secTop=(p,on,D,L=[['sec','해킹'],['seco','보안 회사']])=>{if(!D){p.append($('<div class="card">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>'));return 0}
+ p.append($(`<div class="sub">${L.map(([k,t])=>`<a href="#${k}"${k==on?' class="on" aria-current="true"':''}>${t}</a>`).join('')}</div>`));return 1};
+let D,DR,DS,DA;const SUB={seco:'sec',aic:'ai'};
+function go(){const k=TABS[location.hash.slice(1)]?location.hash.slice(1):'lead';nav.innerHTML=Object.entries(TABS).filter(([i])=>!SUB[i]).map(([i,[t]])=>`<a href="#${i}"${i==k||i==SUB[k]?' class="on" aria-current="page"':''}>${t}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';TABS[k][1](main,D,DR,DS,DA)}
 const nav=document.getElementById('nav'),main=document.getElementById('main');
-Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),fetch('dram.json',{cache:'no-cache'}).then(r=>r.json()),fetch('security.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),document.fonts.load("800 16px '42dot Sans'").catch(()=>{})]).then(([d,e,f])=>{D=d;DR=e;DS=f;go();setInterval(()=>document.hidden||fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{if(JSON.stringify(n)!=JSON.stringify(D)){D=n;go()}}).catch(()=>{}),60000);addEventListener('hashchange',()=>{go();scrollTo(0,0)});let s=phone();addEventListener('resize',()=>{if(phone()!=s){s=phone();go()}})}).catch(()=>{main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
+Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),fetch('dram.json',{cache:'no-cache'}).then(r=>r.json()),fetch('security.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('ai.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),document.fonts.load("800 16px '42dot Sans'").catch(()=>{})]).then(([d,e,f,g])=>{D=d;DR=e;DS=f;DA=g;go();setInterval(()=>document.hidden||fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{if(JSON.stringify(n)!=JSON.stringify(D)){D=n;go()}}).catch(()=>{}),60000);addEventListener('hashchange',()=>{go();scrollTo(0,0)});let s=phone();addEventListener('resize',()=>{if(phone()!=s){s=phone();go()}})}).catch(()=>{main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
 </script></body></html>
