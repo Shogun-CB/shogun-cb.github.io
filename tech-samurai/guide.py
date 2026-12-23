@@ -87,6 +87,13 @@ REV = {
     "세일즈포스": (1108524, [Q + r" quarter FY\d+ revenue guidance of ", r"Q\d FY\d\d Guidance GAAP Non-GAAP ?\(1\) Revenue "]),
     "어도비": (796343, [Q + r" quarter (?:of )?(?:fiscal (?:year )?|FY)\d{4} targets(?:, which [^:]{0,80}| \d )?:? Total revenue "]),
     "클라우드플레어": (1477333, [r"quarter of (?:fiscal )?\d{4}, we expect: • Total revenue of "]),
+    "루브릭": (1943896, [Q + r" Quarter Fiscal \d{4} Outlook: ▪ Revenue of "]),
+    "세일포인트": (2030781, [r"SailPoint expects \(in millions.{0,420}?Total revenue "], "million"),
+    "테너블": (1660280, [r"quarter of \d{4}, we currently expect: • Revenue in the range of "]),
+    "넷스코프": (2063196, [r"quarter of fiscal \d{4}, we expect: [•●] (?:Q\d r|R)evenue of "]),
+    "래피드7": (1560327, [r"\(in millions, except per share data\) ARR .{0,160}?Revenue "], "million"),
+    "바로니스": (1361113, [r"quarter of \d{4}, the Company expects: .{0,130}?Revenues of "]),
+    "퀄리스": (1107843, [r"Management expects revenues for the " + Q + r" quarter of \d{4} to be in the range of "]),
     "버티브": (1674101, [r"Quarter \d{4} Guidance (?:(?:\(\d\))+ )?Net sales "]),
 }
 # 구독 매출만 전망하는 회사: 이번 분기 구독 매출 앞에 오는 문구. 전체 매출은 차트의 실적을 쓴다
@@ -285,7 +292,7 @@ def read(d, redo):
                 continue
             h[q] = {"day": day, "acc": acc, **got}
             print(n, q, day, got, "못 읽음: " + ", ".join(miss) if miss else "", flush=True)
-            if re.search(r"withdr\w+ (?:its|our) (?:previously issued|prior|financial)", s): h[q]["off"] = 1
+            if re.search(r"withdr\w+ (?:its|our) (?:previously issued|prior|financial)|not be providing (?:any |forward-looking )*guidance", s): h[q]["off"] = 1
             elif miss and acc == todo[0][1]: bad.append("%s %s: %s" % (n, day, ", ".join(miss)))
         for q in sorted(h, key=key)[:-BACK]: del h[q]
     return bad
@@ -297,7 +304,7 @@ def actual():
     D, I, S = L("data.json"), L("industry.json"), L("security.json")
     ser = lambda x, v: {q: a for q, a in zip(x, v) if a is not None}
     rev = {n: ser(D["rev"]["x"], v) for n, v in D["rev"]["s"].items()}
-    for k in ("opt", "sto", "soft", "pow"): rev.update({n: ser(I[k]["x"], v) for n, v in I[k]["v"].items()})
+    for k in ("opt", "sto", "soft", "pow", "sek"): rev.update({n: ser(I[k]["x"], v) for n, v in I[k]["v"].items()})
     rev.update({n: ser(S["stocks"]["x"], v) for n, v in S["stocks"]["rev"].items()})
     return {"rev": rev, "capex": {n: ser(D["capex"]["x"], v) for n, v in D["capex"]["s"].items()}, "dell": {"델 AI 서버": ser(I["dell"]["x"], I["dell"]["v"]["AI 서버"])},
             "arr": {n: ser(S["arr"]["x"], v) for n, v in S["arr"]["v"].items()}, "rpo": {n: ser(S["stocks"]["x"], v) for n, v in S["stocks"]["rpo"].items()},
