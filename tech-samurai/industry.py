@@ -20,6 +20,7 @@ elecp   미국 에너지정보청 861M: 미국·버지니아 전기요금, 데�
 jpx     일본 재무성 무역통계: 반도체 장비 국가별 수출
 two     대만 경제부: 서버·통신장비와 반도체·전자부품 수출수주
 twx     대만 재정부: 서버·통신장비와 반도체·전자부품 수출
+twm     대만 재정부: 반도체 장비 수입(HS 848620)
 epoch   에포크 AI(CC BY 4.0): 미국 개발자 취업자, 영국 해킹 유출 신고, 논문에 AI를 썼다고 밝힌 비율, 오픈AI·앤트로픽 채용공고
 hub     허깅페이스 모델 목록: 공개 모델을 고쳐 올린 사람 수, 바탕이 된 모델별
 csco    어닝사무라이가 모은 시스코 보안 매출
@@ -920,6 +921,26 @@ def twx(d, raw):
     d["twx"] = keep(d.get("twx"), {"x": x, "v": {n: [round(s[m][n]) for m in x] for n in c}}, "twx")
 
 
+def twm(d, raw):
+    """대만 세관 수입, HS 848620(반도체 전공정 장비). 한국 수입과 같은 품목 번호라 바로 견줄 수 있다. 부품·테스트 장비까지 든 재정부 '半導體設備'(두 배쯤)와는 다르다.
+    고르는 칸이 번호순 자리라(5155) 품목 표가 바뀌면 자리가 밀린다. 머리글이 848620 이 아니면 조회 화면에서 자리를 다시 찾는다"""
+    W = "https://web02.mof.gov.tw/njswww/webMain.aspx?"
+    def ask(i):
+        return list(csv.reader(io.StringIO(get(W + "sys=220&ym=10000&kind=21&type=4&funid=i8142&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&cod01=1&cod1%d=1&utf=1" % i, timeout=90).decode("utf-8-sig"))))
+    ok = lambda r: len(r) > 1 and len(r[0]) == 2 and r[0][1].replace(" ", "").endswith("(千美元)/進口/848620")
+    r = ask(5155)
+    if not ok(r):
+        c = re.findall(r"name=codchk1 type=checkbox value='320151001:(\d+)'", get(W + "sys=210&kind=21&type=1&funid=i8142&rdm=x", timeout=120).decode("utf-8", "replace"))
+        r = ask(next(i for i, a in enumerate(c) if a.endswith("848620")))
+        if not ok(r): raise RuntimeError("848620 수입 칸을 못 찾음: %s" % r[0])
+    s = {}
+    for a in r[1:]:
+        g = re.fullmatch(r"(\d+)年 ?(\d+)月", (a or [""])[0].strip())
+        if g: s["%d-%02d" % (int(g[1]) + 1911, int(g[2]))] = num(a[1])
+    x = span("2018-01", max(s))
+    d["twm"] = keep(d.get("twm"), {"x": x, "v": {"반도체 장비": [round(s[m] / 1e3, 1) for m in x]}}, "twm")      # 천 달러 → mil USD
+
+
 def two(d, raw):
     """대만 경제부 수출수주(정부 열린 자료 16361·16362). 이미 mil USD 라 환율 계산이 없다"""
     s = {}
@@ -1073,7 +1094,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2}
 
 
 def stale(d):
@@ -1086,7 +1107,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "two", "jpx", "epoch", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "fast", "aivul", "govs", "twe"]
 
 
