@@ -87,7 +87,7 @@ function chart(card,o){
   const segs=[];
   S.forEach(s=>{let d='',d2='',pen='M',last;for(let i=a;i<=b;i++){const v=s.v[i];if(v==null){if(!o.join)pen='M';continue}if(i===o.cut)pen='M';
     if(bar){const bw=step*.74;h+=`<rect class="p" data-i="${i}" x="${X(i)-bw/2}" width="${bw}" y="${Math.min(y(v),y(0))}" height="${Math.max(1,Math.abs(y(0)-y(v)))}" fill="${s.c}"${i===o.part?' opacity=".5"':''}/>`}
-    else{const F=o.fc!=null&&i>=o.fc,pt=X(i).toFixed(1)+','+y(v).toFixed(1);if(F)d2+=pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L${pt}`:'M'+pt;else d+=pen+pt;if(pen=='L')segs.push([X(last),y(s.v[last]),X(i),y(v)]);pen='L';top+=`<circle class="p" data-i="${i}" cx="${X(i)}" cy="${y(v)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" ${F?`fill="#161d25" stroke="${s.c}" stroke-width="${m?1.4:2}"`:`fill="${s.c}" stroke="#161d25" stroke-width="1.3"`}/>`}
+    else{const F=o.fc!=null&&i>=o.fc||s.fc!=null&&i>=s.fc,pt=X(i).toFixed(1)+','+y(v).toFixed(1);if(F)d2+=pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L${pt}`:'M'+pt;else d+=pen+pt;if(pen=='L')segs.push([X(last),y(s.v[last]),X(i),y(v)]);pen='L';top+=`<circle class="p" data-i="${i}" cx="${X(i)}" cy="${y(v)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" ${F?`fill="#161d25" stroke="${s.c}" stroke-width="${m?1.4:2}"`:`fill="${s.c}" stroke="#161d25" stroke-width="1.3"`}/>`}
     last=i;todo.push([i,v,s])}
    if(d)h+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-linejoin="round"/>`;
    if(d2)h+=`<path d="${d2}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-dasharray="${m?'4 3':'7 5'}"/>`;
@@ -95,7 +95,7 @@ function chart(card,o){
   if(fl!=null)top+=`<rect x="${l}" y="${y(fl)+1}" width="${w-r-l+4}" height="${bd+4}" fill="#161d25" opacity=".72"/>`;
   /* 숫자: 최신부터, 다른 숫자·선과 안 겹치는 자리를 찾는다. 자리가 없으면 그 점만 비운다 */
   const cross=q=>segs.reduce((c,[x1,y1,x2,y2])=>{if(x2<q[0]||x1>q[2])return c;const at=x=>y1+(y2-y1)*(x-x1)/(x2-x1),u=at(Math.max(q[0],x1)),v=at(Math.min(q[2],x2));return c+(Math.max(u,v)>q[1]+2&&Math.min(u,v)<q[3]-2?1:0)},0);
-  todo.filter(q=>fl==null||q[1]>=fl).sort((p,q)=>q[0]-p[0]||q[1]-p[1]).forEach(([i,v,s])=>{const big=i==o.x.length-1||ends.some(e=>e[1]==s&&e[2]==i),zz=big?z*1.18:z,tx=f(v),W=tw(tx,zz),g=m?5:8,hh=zz*.76;let best,bs=99;
+  todo.filter(q=>fl==null||q[1]>=fl).sort((p,q)=>q[0]-p[0]||q[1]-p[1]).forEach(([i,v,s])=>{const big=i==o.x.length-1||ends.some(e=>e[1]==s&&e[2]==i),zz=big?z*1.18:z,tx=(s.fc!=null&&i>=s.fc&&ends.some(e=>e[1]==s&&e[2]==i)?'추정 ':'')+f(v),W=tw(tx,zz),g=m?5:8,hh=zz*.76;let best,bs=99;
     const cand=bar?[[0,v<0?hh+4:-5],...(o.all?[1,2,3,4].map(k=>[0,-5-k*(hh+3)]):[])]:[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1],...(o.all?[[W*.5,-g-hh*1.1],[-W*.5,-g-hh*1.1],[W*.5,g+hh*2.1],[-W*.5,g+hh*2.1],[0,-g-hh*2.3],[0,g+hh*3.3],[0,-g-hh*3.5],[0,g+hh*4.5]]:[])];
     cand.forEach(([dx,dy],k)=>{const cx=Math.min(X(i)+dx,w-r+W/2,w-W/2-1),by=y(v)+dy,q=[cx-W/2-.5,by-hh-1,cx+W/2+.5,by+1];if(q[1]<0||q[3]>H-bt+3||hit(q)||(o.all&&names&&q[2]>w-r+(m?11:17)))return;const sc=k*.35+(bar?0:cross(q)*1.5);if(sc<bs){bs=sc;best=[cx,by,q]}});
     if(!best)return;box.push(best[2]);top+=`<text x="${best[0]}" y="${best[1]}" text-anchor="middle" font-size="${zz}" font-weight="800" fill="${bar?(big?Y:'#fff'):s.c}" stroke="#161d25" stroke-width="3.5" paint-order="stroke">${tx}</text>`});
@@ -113,12 +113,12 @@ function chart(card,o){
  const clr=()=>{tip.style.display='none';svg.querySelector('.cur')?.setAttribute('opacity',0);svg.querySelectorAll('.p[data-f]').forEach(c=>{c.setAttribute('fill',c.dataset.f);delete c.dataset.f})};
  const show=i=>{clr();const hv=on().filter(s=>s.v[i]!=null);if(!hv.length)return;const c=svg.querySelector('.cur');c.setAttribute('x',X(i)-M.step/2);c.setAttribute('opacity',.1);
   svg.querySelectorAll(`.p[data-i="${i}"]`).forEach(c=>{c.dataset.f=c.getAttribute('fill');c.setAttribute('fill',Y)});
-  tip.innerHTML=o.x[i]+(o.fc!=null&&i>=o.fc?' 전망':i===o.part?' 집계 중':'')+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.c}">${s.n} ${f(s.v[i])}${o.u||''}</span>`).join('');tip.style.display='block';
+  tip.innerHTML=o.x[i]+(o.fc!=null&&i>=o.fc?' 전망':i===o.part?' 집계 중':'')+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.c}">${s.n} ${s.fc!=null&&i>=s.fc?'추정 ':''}${f(s.v[i])}${o.u||''}</span>`).join('');tip.style.display='block';
   const R=svg.getBoundingClientRect(),px=X(i)/M.w*R.width;tip.style.top='6px';tip.style.left=(px>R.width/2?px-tip.offsetWidth-14:px+14)+'px'};
  svg.addEventListener('pointermove',e=>{const i=idx(e);grp.list.forEach(c=>c.show(i))});svg.addEventListener('pointerleave',()=>grp.list.forEach(c=>c.clr()));
  grp.list.push({draw,show,clr});draw()}
 const card=(p,t,u,src,o)=>{const c=$(`<div class="card"><h2>${t} <span>(${u})</span></h2><div class="chart"></div><div class="src">자료: ${src}</div></div>`);p.append(c);if(o.s.length>1){c.lg=$('<div class="lg"></div>');p.append(c.lg);c.classList.add('hl')}chart(c,o)};
-const note=(p,a,b,c)=>p.append($(`<div class="note"><div><b>숫자</b>${a}</div><div><b>출처</b>${b}</div><div><b>의미</b>${c}</div></div>`));
+const note=(p,a,b,c,e)=>p.append($(`<div class="note"><div><b>숫자</b>${a}</div><div><b>출처</b>${b}</div><div><b>의미</b>${c}</div>${e?`<div><b>추정</b>${e}</div>`:''}</div>`));
 const secM=p=>{const M=(g,name,u,sr,o,v,nt,e={})=>{const k=e.full?-1:o.x.length-1,dn=e.full?z=>z:done,wide=Math.max(...v)>=1e4?2:Math.max(...v)>=1000;card(p,name,u,sr,{grp:g,def:36,bar:1,all:1,part:k,x:o.x.map(mon),u:e.un||'건',f:e.f||int,h:370,hm:310,wide,s:[{n:name,c:B,v}]});
   card(p,name+' YoY','단위: %, 월별',sr,{grp:g,def:36,all:1,x:o.x.map(mon),f:pct,h:320,hm:280,wide,names:false,s:[{n:'YoY',c:B,v:dn(yoy(v,12))}]});if(nt.length)note(p,...nt)};return M};
 /* 달 자료를 분기로: f='avg' 평균, 'sum' 합계. 마지막 분기는 지금까지 모인 달만 */
@@ -137,9 +137,7 @@ lead:['리드타임',(p,D)=>{const L=D.lead,W=L.dates.map(d=>+d.slice(5,7)+'/'+ 
  const c={CPU:G,GPU:T,DRAM:Y,eSSD:B,HDD:V,ABF:O,MLCC:P};
  card(p,'DRAM · eSSD 리드타임','단위: 주','트렌드포스',{x:W,u:'주',h:340,hm:300,def:26,base:[8,'정상 8주'],s:['DRAM','eSSD'].map(k=>({n:k,c:c[k],v:L.items[k].v.map(mid)}))});
  card(p,'정상 대비 몇 배 걸리나','단위: 배, 정상 = 1','트렌드포스, 배수는 자체 계산',{x:W,u:'배',f:v=>v.toFixed(1),h:560,hm:540,def:26,s:['ABF','MLCC','HDD','DRAM','eSSD','CPU','GPU'].map(k=>({n:k,c:c[k],v:W.map((_,i)=>mult(L.items[k],i))}))});
- card(p,'더 긴 흐름: 메모리 리드타임','단위: 주, 분기 평균','미국 전자부품산업협회(ECIA), 연준 차트 판독',{x:D.ecia.ql,u:'주',f:int,h:340,hm:300,names:false,s:[{n:'메모리',c:Y,v:D.ecia.q}]});
- card(p,'9월 직전: 유통시장 메모리 리드타임','단위: 주','Z2Data',{x:['정상','26년 3월','26년 8월'],u:'주',f:int,zero:1,h:380,hm:340,s:[{n:'DDR5',c:Y,v:[6,17,50]},{n:'NAND',c:B,v:[9,18,33]},{n:'DDR4',c:O,v:[8,23,29]}]});
- foot(p,[['자료가 다릅니다','아래 두 차트(ECIA·Z2Data)는 트렌드포스와 조사 대상이 달라 숫자를 바로 이어 붙이면 안 됩니다. 방향만 보세요.'],['시작점','트렌드포스 주간 표는 2026년 9월 14일이 창간호입니다. CPU는 9월 28일부터 추가됐습니다.'],['GPU 9/21','정상 기준도 20~30주에서 30~40주로 함께 바뀌어, 공급이 나빠진 것은 아닙니다.'],['10/19~11/9','원본 표가 유료라 숫자는 iM증권 재인용 표, 상태 색은 실리콘 인프라 알파 정리본으로 확인했습니다.'],['배수','범위(예: 48~56주)는 가운데 값으로 계산했습니다. 트렌드포스 공식 수치가 아닙니다.'],['ECIA','연준 보고서 차트를 눈금으로 읽은 값이라 오차가 약 ±0.3주 있습니다.'],['출처','<a href="https://insights.trendforce.com/archive">트렌드포스</a> · <a href="https://siliconinfraalpha.substack.com/p/fifteen-weeks-of-the-ai-supply-chain">실리콘 인프라 알파</a> · <a href="https://www.federalreserve.gov/econres/notes/feds-notes/when-the-chips-went-down-motor-vehicle-production-and-the-2021-2022-semiconductor-shortages-20260928.html">연준</a> · <a href="https://www.z2data.com/insights/9-semiconductor-lead-times-that-exemplify-the-chip-market-right-now/">Z2Data</a>']])}],
+ foot(p,[['시작점','트렌드포스 주간 표는 2026년 9월 14일이 창간호입니다. CPU는 9월 28일부터 추가됐습니다.'],['GPU 9/21','정상 기준도 20~30주에서 30~40주로 함께 바뀌어, 공급이 나빠진 것은 아닙니다.'],['10/19~11/9','원본 표가 유료라 숫자는 iM증권 재인용 표, 상태 색은 실리콘 인프라 알파 정리본으로 확인했습니다.'],['배수','범위(예: 48~56주)는 가운데 값으로 계산했습니다. 트렌드포스 공식 수치가 아닙니다.'],['출처','<a href="https://insights.trendforce.com/archive">트렌드포스</a> · <a href="https://siliconinfraalpha.substack.com/p/fifteen-weeks-of-the-ai-supply-chain">실리콘 인프라 알파</a>']])}],
 capex:['AI 투자',(p,D)=>{const q=D.capex,ks=Object.keys(q.s),sum=q.x.map((_,i)=>ks.some(k=>q.s[k][i]==null)?null:ks.reduce((a,k)=>a+q.s[k][i],0)),c={'아마존':O,'마이크로소프트':B,'구글':G,'메타':V,'오라클':P};
  card(p,'빅테크 5사 설비투자 합계','단위: bil USD','미국 증권거래위원회 공시',{grp:'cx',def:36,bar:1,x:q.x,u:'',h:360,hm:300,s:[{n:'5사 합계',c:B,v:bil(sum)}]});
  card(p,'5사 합계 YoY','단위: %','미국 증권거래위원회 공시',{grp:'cx',def:36,x:q.x,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:B,v:yoy(sum,4)}]});
@@ -287,10 +285,16 @@ ai:['AI 산업',(p,_,__,___,D)=>{if(!secTop(p,'ai',D,AIS))return;
  foot(p,[['질문 변경','인구조사국은 25년 11월 17일 조사부터 질문을 바꾸면서 별개 시계열로 나눴습니다. 26년 10월 19일부터는 질문 속 용어도 인공지능(AI)에서 초지능(SI)으로 바뀌었습니다. 마지막 조사 '+secDay(b.last)+'.'],['직원 수·업종별','표본이 작아 달마다 몇 %씩 흔들립니다. 큰 흐름만 보세요.'],['집계 중','흐린 막대는 아직 끝나지 않은 분기입니다. YoY에서는 뺐습니다. 채용공고의 마지막 분기는 지금까지의 평균입니다.'],['갱신','매일 아침 새로 받습니다. 인구조사국은 2주마다, 램프와 인디드 AI 공고는 매달 새 숫자가 나옵니다.'],['출처','<a href="https://www.census.gov/hfp/btos/data_downloads">미국 인구조사국</a> · <a href="https://ramp.com/data/ai-index">램프 AI 지수</a> · <a href="https://www.npmjs.com/">npm</a> · <a href="https://github.com/hiring-lab/ai-tracker">인디드 하이어링 랩</a>(CC BY 4.0) · <a href="https://stackoverflow.com/">스택오버플로</a>']])}],
 aic:['AI 산업',(p,_,__,___,D)=>{if(!secTop(p,'aic',D,AIS))return;
  const c={'앤트로픽':O,'오픈AI':B},ep='에포크 AI',pal=[B,V,G,O,P,T,K,'#9FB4C7'],S=(v,f=a=>a)=>Object.keys(v).map((n,i)=>({n,c:c[n]||pal[i],v:f(v[n])}));
- card(p,'오픈AI·앤트로픽 연 환산 매출','단위: bil USD',ep,{x:D.rev.x.map(mon),join:1,all:1,h:480,hm:430,s:S(D.rev.v,bil)});
- card(p,'그 밖의 AI 회사 연 환산 매출','단위: mil USD',ep,{x:D.rev2.x.map(mon),join:1,all:1,wide:1,f:int,h:520,hm:480,s:S(D.rev2.v)});
- note(p,'최근 한 달 매출이 1년 이어진다고 보고 계산한 금액','회사 발표와 언론 보도를 연구기관 에포크 AI가 모은 것','AI 투자가 실제 매출로 돌아오는지. 보도가 있는 달만 점이 있고, 실제 1년 매출이 아님');
- card(p,'챗GPT 주간 이용자','단위: 억 명',ep,{x:D.wau.x.map(mon),join:1,all:1,h:380,hm:340,names:false,s:[{n:'챗GPT',c:B,v:D.wau.v['챗GPT'].map(v=>v==null?null:v/100)}]});
+ /* 보도가 끊긴 최근 달은 06.ai 추정을 점선으로 잇는다. 진짜 숫자가 나온 달은 저절로 빠진다 */
+ const E=D.est,rx=[...D.rev.x],rl={};for(const n in D.rev.v){rl[n]=D.rev.x[D.rev.v[n].findLastIndex(v=>v!=null)];if(E)for(const m in E.v[n]||{})while(m>rx.at(-1)){const[y,q]=rx.at(-1).split('-').map(Number);rx.push(q<12?`${y}-${String(q+1).padStart(2,'0')}`:`${y+1}-01`)}}
+ const eo=(n,m)=>E&&m>rl[n]?E.v[n]?.[m]??null:null,rs=S(D.rev.v,bil).map(s=>({...s,v:rx.map((m,i)=>s.v[i]??eo(s.n,m)),fc:rx.findIndex(m=>eo(s.n,m)!=null)})).map(s=>s.fc<0?{...s,fc:null}:s),has=rs.some(s=>s.fc!=null);
+ card(p,'오픈AI·앤트로픽 연 환산 매출','단위: bil USD',ep+(has?', 추정은 06.ai':''),{x:rx.map(mon),join:1,all:1,h:480,hm:430,s:rs});
+ const lm=m=>+m.slice(5)+'월 말',ro=Object.keys(E?.end||{}).filter(n=>rs.find(s=>s.n==n)?.fc!=null).map(n=>`${n} ${E.end[n].join('~')}`),rt=(E?.etc||[]).filter(([n,,m])=>eo(n,m)!=null).at(-1);
+ note(p,'최근 한 달 매출이 1년 이어진다고 보고 계산한 금액','실선은 회사 발표와 언론 보도(에포크 AI), 점선은 06.ai가 매일 다시 계산하는 추정','AI 투자가 실제 매출로 돌아오는지. 보도가 있는 달만 점이 있고, 실제 1년 매출이 아님',has&&(ro.length||rt)?'추정은 차이가 큼. '+[ro.length?'06.ai도 '+lm(rx.at(-1))+'을 '+ro.join(', ')+' 사이로 넓게 봄':'',rt?`${rt[0]} ${lm(rt[2])}은 ${rt[1]} ${one(rt[3])}, 06.ai ${one(eo(rt[0],rt[2]))}`:''].filter(Boolean).join('. '):'');
+ /* 마지막 값이 두 달 넘게 지난 차트는 숨긴다. 새 숫자가 붙으면 저절로 다시 보인다 */
+ const nw=new Date(),fresh=g=>nw.getFullYear()*12+nw.getMonth()+1-(+g.x.at(-1).slice(0,4)*12+ +g.x.at(-1).slice(5))<=2;
+ if(fresh(D.rev2))card(p,'그 밖의 AI 회사 연 환산 매출','단위: mil USD',ep,{x:D.rev2.x.map(mon),join:1,all:1,wide:1,f:int,h:520,hm:480,s:S(D.rev2.v)});
+ if(fresh(D.wau))card(p,'챗GPT 주간 이용자','단위: 억 명',ep,{x:D.wau.x.map(mon),join:1,all:1,h:380,hm:340,names:false,s:[{n:'챗GPT',c:B,v:D.wau.v['챗GPT'].map(v=>v==null?null:v/100)}]});
  const k=D.dc,o={x:k.x,fc:k.fc,all:1};
  card(p,'AI 데이터센터 가동 전력','단위: GW, 분기 말',ep,{...o,grp:'dw',h:420,hm:380,names:false,s:[{n:'전체',c:B,v:bil(k.all)}]});
  card(p,'AI 데이터센터 가동 전력 YoY','단위: %',ep,{...o,grp:'dw',f:pct,h:320,hm:280,names:false,s:[{n:'YoY',c:B,v:yoy(k.all,4)}]});
@@ -304,7 +308,7 @@ aic:['AI 산업',(p,_,__,___,D)=>{if(!secTop(p,'aic',D,AIS))return;
  card(p,'버지니아 상업용 전력 판매','단위: TWh, 월별','미국 에너지정보청',{...wo,bar:1,all:1,h:370,hm:310,s:[{n:'버지니아',c:B,v:w.v['버지니아']}]});
  card(p,'상업용 전력 판매 YoY','단위: %, 월별','미국 에너지정보청',{...wo,all:1,f:pct,h:440,hm:400,s:[['버지니아',B],['텍사스',O],['미국 전체',Y]].map(([n,cc])=>({n,c:cc,v:yoy(w.v[n],12)}))});
  note(p,'가게·사무실·데이터센터에 팔린 전기의 양','미국 에너지정보청 월간 자료. 두 달쯤 늦게 나옴','버지니아는 데이터센터가 세계에서 가장 많이 몰린 곳이라, 전국보다 빨리 늘면 데이터센터 전기 수요로 볼 수 있음');
- foot(p,[['추정치','에포크 AI의 매출·전력·칩 숫자는 보도와 추정을 모은 것이라 회사 공식 수치가 아니고, 새 자료가 나오면 지난 값도 바뀝니다.'],['매출 기준','회사마다 클라우드 회사 몫을 매출에 넣는 방식이 달라 오픈AI와 앤트로픽 금액을 그대로 비교하면 안 됩니다.'],['칩','아직 자료가 덜 모인 분기는 비워 두었습니다. 구글은 23년부터, 아마존·AMD·화웨이는 24년부터 있습니다.'],['점선','AI 데이터센터의 점선은 전망입니다.'],['갱신','매일 아침 새로 받습니다.'],['출처','<a href="https://epoch.ai/data/ai-companies">에포크 AI 회사</a> · <a href="https://epoch.ai/data/data-centers">에포크 AI 데이터센터</a> · <a href="https://epoch.ai/data/ai-chip-sales">에포크 AI 칩 판매</a>(모두 CC BY 4.0) · <a href="https://www.eia.gov/electricity/data/eia861m/">미국 에너지정보청</a>']])}]};
+ foot(p,[['추정치','에포크 AI의 매출·전력·칩 숫자는 보도와 추정을 모은 것이라 회사 공식 수치가 아니고, 새 자료가 나오면 지난 값도 바뀝니다.'],['매출 기준','회사마다 클라우드 회사 몫을 매출에 넣는 방식이 달라 오픈AI와 앤트로픽 금액을 그대로 비교하면 안 됩니다.'],['칩','아직 자료가 덜 모인 분기는 비워 두었습니다. 구글은 23년부터, 아마존·AMD·화웨이는 24년부터 있습니다.'],['점선','매출의 점선은 추정, AI 데이터센터의 점선은 전망입니다. 매출 추정은 그 달의 진짜 숫자가 나오면 저절로 바뀝니다.'],['숨긴 차트','챗GPT 주간 이용자와 그 밖의 AI 회사 매출은 새 숫자가 두 달 넘게 없으면 숨기고, 나오면 다시 보여 줍니다.'],['갱신','매일 아침 새로 받습니다.'],['출처','<a href="https://epoch.ai/data/ai-companies">에포크 AI 회사</a> · <a href="https://epoch.ai/data/data-centers">에포크 AI 데이터센터</a> · <a href="https://epoch.ai/data/ai-chip-sales">에포크 AI 칩 판매</a>(모두 CC BY 4.0) · <a href="https://06.ai/trackers/openai-anthropic-revenue/">06.ai</a> · <a href="https://www.eia.gov/electricity/data/eia861m/">미국 에너지정보청</a>']])}]};
 const done=v=>v.map((e,i)=>i==v.length-1?null:e),secDay=t=>{const[y,m,d]=t.split('-').map(Number);return `${y}년 ${m}월 ${d}일`};
 const AIS=[['ail','코딩·GPU·모델·전력'],['ai','도입·활용'],['aic','회사·인프라']];
 const secTop=(p,on,D,L=[['sec','해킹'],['seco','보안 회사']])=>{if(!D){p.append($('<div class="card">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>'));return 0}

@@ -7,6 +7,7 @@ npm    npm 공식 집계: AI 코딩 도구와 개발 라이브러리 월 내려�
 jobs   인디드 하이어링 랩: AI 언급 채용공고 비중, 소프트웨어 개발자 채용공고 지수(2020년 2월 1일 = 100)
 stack  스택오버플로에 새로 올라온 질문 수
 epoch  에포크 AI: AI 회사 연 환산 매출·챗GPT 이용자, AI 데이터센터 전력, AI 칩 판매
+est    06.ai: 오픈AI·앤트로픽 연 환산 매출 추정. 아직 보도가 없는 최근 달을 점선으로 잇는 데 쓴다
 power  미국 에너지정보청: 주별 상업용 전력 판매량
 사용: python3 ai.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다
 """
@@ -279,6 +280,40 @@ def epoch(d):
     d.update(t)
 
 
+# ---------- 06.ai 추정 ----------
+Z = "https://06.ai/data/openai-anthropic-"
+HOUSE = {"GF Securities": "GF증권", "SemiAnalysis": "세미애널리시스", "YipitData": "이핏데이터"}
+
+
+def est(d):
+    """에포크 보도 뒤의 달만 담는다. 달마다 그 달의 마지막 추정(이번 달은 오늘까지), 이번 달 말 80% 범위, 같은 달을 다르게 본 다른 조사기관 값"""
+    rev = d["rev"]
+    t = {"v": {}, "end": {}, "etc": []}
+    r = rows(Z + "run-rate.csv")
+    for n, e in FIRM.items():
+        i = max(i for i, v in enumerate(rev["v"][n]) if v is not None)
+        last, real = rev["x"][i], rev["v"][n][i] / 1e3
+        p = sorted((q["date"], float(q["run_rate_usd_b"])) for q in r if q["lab"] == e and q["type"] == "estimate" and q["date"] <= TODAY)
+        if not p or p[-1][0] < (NOW.date() - datetime.timedelta(days=14)).isoformat():
+            raise RuntimeError("%s 추정이 멈춤: %s" % (n, p[-1:]))
+        at = last_of_month(p, 2024)[1]
+        if abs(at[last] / real - 1) > .12:        # 보도된 달과 안 맞으면 기준이 다른 추정이다
+            raise RuntimeError("%s %s 추정 %.1f 이 보도 %.1f 과 다름" % (n, last, at[last], real))
+        t["v"][n] = {k: round(v, 1) for k, v in at.items() if k > last}
+        if any(not .6 < v / real < 2 for v in t["v"][n].values()):
+            raise RuntimeError("%s 추정이 튐: %s" % (n, t["v"][n]))
+        for q in r:
+            if q["lab"] == e and q["type"] == "forecast" and q["date"][:7] == TODAY[:7] and q["low_80"]:
+                t["end"][n] = [round(float(q["low_80"])), round(float(q["high_80"]))]
+        t["day"] = p[-1][0]
+    for q in rows(Z + "reported.csv"):
+        n = {e: n for n, e in FIRM.items()}.get(q["lab"])
+        h = HOUSE.get(q["source"].split(",")[0].strip())
+        if n and h and q["kind"] == "rr" and q["quality"] == "tp" and q["period"][:7] in t["v"][n]:
+            t["etc"].append([n, h, q["period"][:7], round(float(q["value_usd_b"]), 1)])
+    d["est"] = t
+
+
 # ---------- 미국 에너지정보청 ----------
 def power(d):
     w = book("https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx")["Monthly-States"]
@@ -305,7 +340,7 @@ def power(d):
 def main():
     raw = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else "{}"
     bad = []
-    for name in sys.argv[1:] or ["btos", "ramp", "npm", "jobs", "stack", "epoch", "power"]:
+    for name in sys.argv[1:] or ["btos", "ramp", "npm", "jobs", "stack", "epoch", "est", "power"]:
         d = json.loads(raw)
         try:
             globals()[name](d)
