@@ -1,7 +1,7 @@
 import sys,os,json,re,html,time,urllib.request,subprocess
 sys.path.insert(0,'tech-samurai')
 import update as U
-T="AMZN GOOGL META ORCL NVDA AVGO MU INTC AMD QCOM AMAT LRCX KLAC COHR LITE CIEN FN CRDO ANET SNDK WDC STX DELL PANW FTNT CRWD ZS OKTA S PLTR SNOW DDOG NOW CRM ADBE NET GEV PWR FLNC POWL VRT ETN MSFT".split()
+T="RBRK SAIL TENB NTSK RPD VRNS QLYS".split()
 m={v['ticker']:v['cik_str'] for v in json.loads(U.get('https://www.sec.gov/files/company_tickers.json')).values()}
 os.makedirs('probe/out',exist_ok=True)
 def text(b):
@@ -23,11 +23,11 @@ for t in T:
             if n==6: break
         print(t,cik,n,flush=True)
     except Exception as e: print('ERR',t,repr(e),flush=True)
-for fy,q in ((2026,1),(2026,2),(2026,3),(2026,4),(2027,1)):
+for fy,q in ():
     try:
         b=U.get('https://www.microsoft.com/en-us/investor/events/fy-%d/earnings-fy-%d-q%d'%(fy,fy,q)).decode('utf-8','replace'); open('probe/out/CALL_MSFT_%d_%d.txt'%(fy,q),'w').write(text(b)); print('msft',fy,q,len(b))
     except Exception as e: print('ERR msft',fy,q,repr(e))
-for u in ('2026/Oct/28/2026_Q3','2026/Jul/22/2026_Q2','2026/Apr/29/2026_Q1','2026/Feb/04/2025_Q4','2025/Oct/29/2025_Q3'):
+for u in ():
     try:
         b=U.get('https://s206.q4cdn.com/479360582/files/doc_events/%s_Earnings_Transcript.pdf'%u); f='/tmp/a.pdf'; open(f,'wb').write(b)
         subprocess.run(['pdftotext','-layout',f,'probe/out/CALL_GOOG_%s.txt'%u.split('/')[-1]],check=True); print('goog',u,len(b))
