@@ -118,7 +118,7 @@ function chart(card,o){
  svg.addEventListener('pointermove',e=>{const i=idx(e);grp.list.forEach(c=>c.show(i))});svg.addEventListener('pointerleave',()=>grp.list.forEach(c=>c.clr()));
  grp.list.push({draw,show,clr});draw()}
 const card=(p,t,u,src,o)=>{const c=$(`<div class="card"><h2>${t} <span>(${u})</span></h2><div class="chart"></div><div class="src">자료: ${src}</div></div>`);p.append(c);if(o.s.length>1){c.lg=$('<div class="lg"></div>');p.append(c.lg);c.classList.add('hl')}chart(c,o)};
-const note=(p,a,b,c)=>p.append($(`<div class="note"><div><b>무엇</b>${a}</div><div><b>출처</b>${b}</div><div><b>의미</b>${c}</div></div>`));
+const note=(p,a,b,c)=>p.append($(`<div class="note"><div><b>숫자</b>${a}</div><div><b>출처</b>${b}</div><div><b>의미</b>${c}</div></div>`));
 const foot=(p,a)=>p.append($(`<div class="card foot">${a.map(([b,t])=>`<p><b>${b}</b> ${t}</p>`).join('')}</div>`));
 const mon=m=>m.slice(2,4)+'년 '+ +m.slice(5)+'월',yoy=(v,k)=>v.map((x,i)=>x!=null&&v[i-k]>0?(x/v[i-k]-1)*100:null);
 const bil=v=>v.map(x=>x==null?null:x/1e3);
@@ -184,8 +184,8 @@ dram:['디램 캐파',(p,_,D)=>{const M=v=>v.map(x=>x==null?null:x/10),dd=(t,n)=
   ['출처',D.src.map(([n,h])=>`<a href="${h}">${n}</a>`).join(' · ')]])}],
 sec:['보안',(p,_,__,D)=>{if(!secTop(p,'sec',D))return;
  const r=D.ransom,A=D.ai,x=r.x.map(mon),n=x.length-1,wn=r.wx.length-1,src='랜섬룩',t='랜섬웨어 조직의 공격 주장 글';
- const M=(g,name,u,sr,o,v,nt)=>{const k=o.x.length-1,wide=Math.max(...v)>=1e4?2:Math.max(...v)>=1000;card(p,name,u,sr,{grp:g,def:36,bar:1,all:1,part:k,x:o.x.map(mon),u:'건',f:int,h:370,hm:310,wide,s:[{n:name,c:B,v}]});note(p,...nt);
-  card(p,name+' YoY','단위: %, 월별',sr,{grp:g,def:36,all:1,x:o.x.map(mon),f:pct,h:320,hm:280,wide,names:false,s:[{n:'YoY',c:B,v:done(yoy(v,12))}]})};
+ const M=(g,name,u,sr,o,v,nt)=>{const k=o.x.length-1,wide=Math.max(...v)>=1e4?2:Math.max(...v)>=1000;card(p,name,u,sr,{grp:g,def:36,bar:1,all:1,part:k,x:o.x.map(mon),u:'건',f:int,h:370,hm:310,wide,s:[{n:name,c:B,v}]});
+  card(p,name+' YoY','단위: %, 월별',sr,{grp:g,def:36,all:1,x:o.x.map(mon),f:pct,h:320,hm:280,wide,names:false,s:[{n:'YoY',c:B,v:done(yoy(v,12))}]});note(p,...nt)};
  M('rs',t,'단위: 건, 월별',src,r,r.v,['해커 조직이 "이 회사를 해킹했다"고 다크웹에 올린 글의 수','그 글을 자동으로 모으는 공개 사이트 랜섬룩','랜섬웨어 조직이 얼마나 활발한지. 해커 쪽 주장이라 과장·중복이 섞여 있음']);
  card(p,t,'단위: 건, 주별',src,{def:40,bar:1,all:1,part:wn,x:r.wx.map(d=>d.slice(2).replace(/-/g,'.')),u:'건',f:int,h:380,hm:320,s:[{n:'랜섬웨어',c:B,v:r.w}]});
  M('kv','해킹에 실제 악용된 보안 취약점','단위: 건, 월별 신규','미국 사이버보안청',D.kev,D.kev.v,['해커가 실제 공격에 썼다고 확인된 취약점의 수','미국 사이버보안청(CISA)이 공개하는 목록. 목록에 오른 달 기준','지금 진짜로 뚫리고 있는 곳이 얼마나 느는지']);
@@ -195,7 +195,6 @@ sec:['보안',(p,_,__,D)=>{if(!secTop(p,'sec',D))return;
  card(p,'새로 확인된 개인정보 유출 사건','단위: 건, 월별','해브아이빈폰드',{def:36,bar:1,all:1,part:D.leak.x.length-1,x:D.leak.x.map(mon),u:'건',f:int,h:360,hm:300,s:[{n:'유출 사건',c:B,v:D.leak.v}]});
  note(p,'개인정보가 새어 나간 것이 새로 확인된 사이트·회사의 수','유출 여부를 조회해 주는 사이트 해브아이빈폰드. 사건이 난 달이 아니라 등록된 달 기준','실제 피해로 이어진 유출이 얼마나 나오는지');
  card(p,'한국 침해사고 신고','단위: 건, 반기','한국인터넷진흥원',{x:D.kr.x,zero:1,all:1,u:'건',f:int,h:400,hm:360,wide:1,s:[{n:'전체',c:B,v:D.kr.all},{n:'랜섬웨어',c:O,v:D.kr.ransom}]});
- note(p,'국내 기업이 해킹당했다고 신고한 건수','한국인터넷진흥원(KISA) 반기 보고서','국내 해킹 피해가 얼마나 느는지. 신고한 것만 잡힘');
  card(p,'해커에게 낸 몸값','단위: 만 달러, 분기','코브웨어',{x:D.cov.x,zero:1,all:1,u:'만 달러',f:int,h:400,hm:360,s:[{n:'평균',c:O,v:D.cov.avg},{n:'중간값',c:B,v:D.cov.med}]});
  note(p,'랜섬웨어에 당한 회사가 해커에게 실제로 낸 돈','협상을 대신해 주는 미국 회사 코브웨어의 분기 보고서','한 번 당하면 얼마를 잃는지. 코브웨어가 맡은 사건만의 숫자');
  foot(p,[['몸값','3Q26 외 분기는 인시던트코스트가 정리한 표에서 옮겼습니다.'],['집계 중','흐린 막대는 아직 끝나지 않은 달과 주입니다. YoY에서는 뺐습니다. 신규 등록된 보안 취약점은 최근 석 달 숫자가 나중에 조금 바뀔 수 있습니다.'],['갱신','매일 아침 새로 받습니다. 한국 신고와 몸값은 새 보고서가 나오면 손으로 더합니다. 마지막 확인 '+secDay(r.asof)],['출처','<a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0) · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">미국 사이버보안청</a> · <a href="https://nvd.nist.gov/">미국 국립표준기술연구소</a> · <a href="https://hackingincidents.ai/">AI 해킹 인시던트</a> · <a href="https://haveibeenpwned.com/">해브아이빈폰드</a>(CC BY 4.0) · <a href="https://www.boho.or.kr/">한국인터넷진흥원</a> · <a href="https://coveware.com/category/quarterly-report/">코브웨어</a> · <a href="https://incidentcost.com/ir-firms/coveware">인시던트코스트</a>']])}],
@@ -203,19 +202,17 @@ seco:['보안',(p,_,__,D)=>{if(!secTop(p,'seco',D))return;
  const r=D.ransom,q=D.stocks,W=D.taiwan,n=r.x.length-1,cs='미국 증권거래위원회 공시',ks=Object.keys(q.rev),c={'팔로알토':O,'포티넷':G,'크라우드스트라이크':P,'지스케일러':B,'옥타':V,'센티넬원':T};
  const S=f=>ks.map(k=>({n:k,c:c[k],v:f(k)})),so={grp:'ss',def:12,all:1,x:q.x};
  card(p,'보안 회사 수주잔고','단위: bil USD',cs,{...so,h:560,hm:520,s:S(k=>bil(q.rpo[k]))});
- note(p,'계약은 했지만 아직 매출로 잡지 않은 금액(RPO)','각 회사가 미국 증권거래위원회에 낸 공시','앞으로 나올 매출을 먼저 보여줌');
  card(p,'보안 회사 수주잔고 YoY','단위: %',cs,{...so,f:pct,h:560,hm:520,s:S(k=>yoy(q.rpo[k],4))});
  card(p,'보안 회사 매출','단위: mil USD',cs,{...so,f:int,wide:1,h:560,hm:520,s:S(k=>q.rev[k])});
  card(p,'보안 회사 매출 YoY','단위: %',cs,{...so,f:pct,h:560,hm:520,s:S(k=>yoy(q.rev[k],4))});
  card(p,'보안 회사 영업이익률','단위: %',cs,{...so,floor:-20,f:pct,h:560,hm:520,s:S(k=>q.x.map((_,i)=>q.rev[k][i]&&q.op[k][i]!=null?q.op[k][i]/q.rev[k][i]*100:null))});
  const po={grp:'fp',def:q.x.length,all:1,x:q.x};
  card(p,'포티넷 장비 매출','단위: mil USD',cs,{...po,bar:1,f:int,h:370,hm:310,s:[{n:'장비 매출',c:B,v:q.prod}]});
- note(p,'포티넷이 판 방화벽 같은 보안장비 매출','포티넷이 미국 증권거래위원회에 낸 공시','기업이 보안장비를 새로 사거나 바꾸는 흐름');
  card(p,'포티넷 장비 매출 YoY','단위: %',cs,{...po,f:pct,h:320,hm:280,names:false,s:[{n:'YoY',c:B,v:yoy(q.prod,4)}]});
  const ws=f=>[['란너',B],['에이윈',O]].map(([k,cc])=>({n:k,c:cc,v:f(W.s[k])})),wo={grp:'tw',def:24,all:1,x:W.x.map(mon)};
  card(p,'대만 보안장비 제조사 월매출','단위: 백만 대만달러','대만 거래소 공시',{...wo,f:int,wide:1,h:440,hm:400,s:ws(v=>v)});
- note(p,'보안장비를 만드는 대만 회사 란너와 에이윈의 월매출','대만 거래소 공시. 매달 10일쯤 전달 매출이 나옴','장비 수요를 분기 실적보다 빨리 보는 참고용. 포티넷 납품은 확인 안 됨');
  card(p,'대만 보안장비 제조사 월매출 YoY','단위: %','대만 거래소 공시',{...wo,f:pct,h:440,hm:400,s:ws(v=>yoy(v,12))});
+ note(p,'보안장비를 만드는 대만 회사 란너와 에이윈의 월매출','대만 거래소 공시. 매달 10일쯤 전달 매출이 나옴','장비 수요를 분기 실적보다 빨리 보는 참고용. 포티넷 납품은 확인 안 됨');
  const sum=q.x.map((_,i)=>ks.some(k=>q.rev[k][i]==null)?null:ks.reduce((a,k)=>a+q.rev[k][i],0));
  const rq=q.x.map(t=>{const m0=(+t[0]-1)*3+1,ms=[0,1,2].map(j=>r.x.indexOf('20'+t.slice(2)+'-'+String(m0+j).padStart(2,'0')));return ms.some(i=>i<0||i>=n)?null:ms.reduce((a,i)=>a+r.v[i],0)}),from=q.x.indexOf('1Q24');
  card(p,'랜섬웨어 공격 주장과 보안주 매출 YoY','단위: %, 분기','랜섬룩, '+cs,{all:1,x:q.x.slice(from),f:pct,h:440,hm:400,s:[{n:'공격 주장 글',c:B,v:yoy(rq,4).slice(from)},{n:'보안 6사 매출',c:Y,v:yoy(sum,4).slice(from)}]});
