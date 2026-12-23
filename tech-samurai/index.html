@@ -267,7 +267,7 @@ ail:['AI 산업',(p,_,__,___,A)=>{const D=A&&A.live;if(!secTop(p,'ail',D&&D.git?
  const us=v=>v.toFixed(1);
  const gen=(t,g,src,e)=>card(p,'엔비디아 GPU 한 장 빌리는 값: '+t,'단위: USD/시간, 분기 말',src,{x:g.x,all:1,f:us,u:' USD',...e,s:S(g.v)});
  gen('아마존',D.rent.a,'아마존 공식 요금표',{h:640,hm:640,pb:.04});
- gen('람다',D.rent.l,'스카이파일럿이 모은 람다 요금표',{h:520,hm:480,pb:.06});
+ gen('람다',D.rent.l,'스카이파일럿이 모은 람다 요금표',{h:520,hm:480,pb:.06,f:v=>v<1?v.toFixed(2):us(v)});
  card(p,'최근 1년 GPU 종류별 시세','단위: USD/시간, 주별','겟디플로잉',{x:D.gpuw.x.map(wk),all:1,def:53,defm:53,f:us,h:540,hm:600,s:S(D.gpuw.v)});
  note(p,'엔비디아 AI 칩 한 장을 한 시간 빌리는 값. V100(17년)부터 B300(25년)까지 세대 순','아마존과 람다는 회사가 내건 정가, 최근 1년 시세는 클라우드 수십 곳이 내건 값의 한가운데. 실제 계약가는 다를 수 있음','오르면 AI 연산이 모자란다는 뜻, 내리면 남는다는 뜻. 나온 지 오래된 칩까지 오르면 그만큼 많이 모자란 것');
  card(p,'회사별 최고 AI 모델 점수','단위: 점, 월말','LM아레나 글쓰기 순위',{...M(D.arena),cut:D.arena.x.indexOf('2025-06'),ev:[[D.arena.x.indexOf('2025-06'),'25년 6월 점수 기준 변경']],f:int,wide:1,off:['xAI','딥시크','알리바바'],pb:.05,h:640,hm:760,s:S(D.arena.v)});
