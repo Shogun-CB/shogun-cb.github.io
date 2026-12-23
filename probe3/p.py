@@ -21,15 +21,16 @@ def debt():
                 if v: print(n,k,sorted(v.items())[-8:],min(x["end"] for x in g[k]["units"]["USD"]))
 def chal():
     P=[]
-    for p in range(1,6):
-        try: b=J("https://www.challengergray.com/wp-json/wp/v2/posts?per_page=20&page=%d&search=challenger+report+job+cuts&_fields=id,date,slug,title,content,link&after=2023-01-01T00:00:00"%p)
+    for p in range(1,9):
+        try: b=J("https://www.challengergray.com/wp-json/wp/v2/posts?per_page=50&page=%d&_fields=id,date,slug,content&after=2023-05-15T00:00:00&search=job+cuts"%p)
         except Exception as e: print(repr(e));break
         P+=b
-    for q in sorted(P,key=lambda x:x["date"]):
+    for q in sorted({x["id"]:x for x in P}.values(),key=lambda x:x["date"]):
         t=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",q["content"]["rendered"])))
-        m=[t[max(0,i.start()-130):i.end()+230] for i in re.finditer(r"Artificial Intelligence|\bAI\b",t)][:3]
-        h=re.search(r"announced ([\d,]+) (?:job )?cuts",t)
-        print(q["date"][:10],q["slug"][:90],h and h.group(1),"|",m[:2])
+        h=re.search(r"announced ([\d,]+) (?:job )?cuts in (\w+)",t)
+        if not h: continue
+        m=[x.strip()[:330] for x in re.split(r"(?<=[a-z\d%)])\. ",t) if re.search(r"Artificial Intelligence|artificial intelligence|\bAI\b",x) and re.search(r"\d{2,}",x) and re.search("cut|layoff|led to",x)]
+        print("#",q["date"][:10],q["slug"][:60],h.group(1),h.group(2));[print("   ",x) for x in m[:7]]
 def msrc():
     for i in ("2023-Jan","2024-Jan","2025-Jun","2025-Dec","2026-Mar","2026-Jun","2026-Sep","2026-Oct","2026-Nov","2026-Dec"):
         d=J("https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/"+i,h={"Accept":"application/json"},t=120);V=d["Vulnerability"]
@@ -54,4 +55,16 @@ def usa():
 def arxiv():
     for a,b in (("202311","202312"),("202511","202512"),("202611","202612")):
         t=get("https://export.arxiv.org/api/query?max_results=1&search_query="+urllib.parse.quote("cat:cs.AI AND submittedDate:[%s010000 TO %s010000]"%(a,b),safe=":")).decode();print(a,re.findall(r"totalResults[^>]*>(\d+)",t));time.sleep(3)
+def sec2():
+    c=collections.Counter()
+    for a,b in (("2024-01-01","2024-03-31"),("2026-10-01","2026-12-22")):
+        n=0;S=set()
+        while True:
+            j=J("https://efts.sec.gov/LATEST/search-index?"+urllib.parse.urlencode({"q":"cybersecurity incident","forms":"8-K","startdt":a,"enddt":b,"dateRange":"custom","from":n}));h=j["hits"]["hits"]
+            for x in h:
+                if "1.05" in (x["_source"].get("items") or []): S.add((x["_source"]["file_date"],x["_source"]["form"],x["_source"]["display_names"][0][:30]))
+            n+=len(h)
+            if not h or n>=min(j["hits"]["total"]["value"],1500): break
+            time.sleep(.15)
+        print(a,j["hits"]["total"],n,len(S),sorted(S))
 globals()[sys.argv[1]]()
