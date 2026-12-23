@@ -146,23 +146,16 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import sys,re,time,json
+    import sys,re,time
     sys.path.insert(0,"tech-samurai")
     import industry as I
     from live import filing
     for form,day,rep,acc,doc,items in I.sec_docs(1297996,("8-K",)):
-        if "2.02" not in items or day<"2018-04-01": continue
-        try: raw=filing(1297996,acc)
-        except Exception as e: print("ERR",day,repr(e)); continue
+        if "2.02" not in items or day<"2021-06-01": continue
+        raw=filing(1297996,acc)
+        for a,b,c in re.findall(r"<TYPE>([^\n<]+)\s*<SEQUENCE>\d+\s*<FILENAME>([^\n<]+)(.*?)</DOCUMENT>",raw,re.S):
+            if a.strip()!="EX-99.2": continue
+            t=I.flat(c);print("@@",day)
+            for m in re.finditer(r"(?i)historical bookings|full share|partner share|TOTAL BOOKINGS \$",t): print("   >",t[max(0,m.start()-300):m.end()+300])
         time.sleep(.2)
-        ds=re.findall(r"<TYPE>([^\n<]+)\s*<SEQUENCE>\d+\s*<FILENAME>([^\n<]+)(.*?)</DOCUMENT>",raw,re.S)
-        print("@@",day,rep,[(a.strip(),b.strip(),len(c)) for a,b,c in ds if a.startswith("EX")][:6])
-        for a,b,c in ds:
-            if not a.strip().startswith("EX-99"): continue
-            t=I.flat(c); last=-9999;k=0
-            for m in re.finditer(r"annualized (?:GAAP )?(?:base )?rent|cash (?:basis|rental rates)|[Rr]enewal [Ll]eases [Ss]igned|rental rates on renewal",t):
-                if m.start()-last<500: continue
-                last=m.start();k+=1
-                if k>6: break
-                print("   >",a.strip(),t[max(0,m.start()-420):m.end()+330])
 globals()[sys.argv[1]]()
