@@ -1,16 +1,16 @@
-"""AI 산업 > 실시간 칸 자료(ai_live.json) 갱신. GitHub Actions(.github/workflows/tech-ai-live.yml)가 하루 네 번 돌린다.
+"""AI 산업 > 코딩·GPU·모델·전력 칸 자료(ai_live.json) 갱신. GitHub Actions(.github/workflows/tech-ai-live.yml)가 하루 네 번 돌린다.
 
-tool   npm 공식 집계: AI 코딩 도구 내려받기 (하루)
-sdk    파이썬 패키지 집계(pypistats): AI 회사 개발 라이브러리 내려받기 (하루). 180일만 주므로 받은 값을 쌓아 간다
-gpu    GPU 대여료. 하루: United Compute, 주: GetDeploying (둘 다 CC BY 4.0). 주간은 1년만 주므로 쌓아 간다
-arena  LM아레나 글쓰기 순위: 회사별 가장 높은 점수 (CC BY 4.0)
-wiki   영어 위키백과 문서 조회수 (하루)
-grid   미국 에너지정보청: 버지니아 도미니언 구역 전력 수요 (시간별 → 하루 평균)
+모두 달마다 묶고, 구할 수 있으면 2023년 12월부터 담는다. 마지막 달은 지금까지 모인 날만으로 낸 값이다.
 git    깃허브 공개 저장소에 올라온 코드 제출(PR) 가운데 AI 도구가 만든 가지 이름(codex/·claude/ …)으로 센 것
-하루 자료는 최근 날부터 거꾸로 7일씩 묶어 평균 낸다. 그래서 맨 오른쪽 점은 늘 '최근 7일'이고 매일 움직인다.
+tool   npm 공식 집계: AI 코딩 도구 내려받기. 도구가 나온 달부터
+sdk    파이썬 공식 저장소 내려받기 기록(ClickHouse 공개 창고 ClickPy). 미러 복사는 뺀다
+rent   회사별 H100 요금표: 스카이파일럿이 매일 받아 두는 클라우드 요금표의 깃 기록
+gpuw   GPU 종류별 대여료: GetDeploying (CC BY 4.0). 1년만 주므로 쌓아 간다
+arena  LM아레나 글쓰기 순위: 회사별 가장 높은 점수 (CC BY 4.0)
+grid   미국 에너지정보청: 버지니아 도미니언 구역 전력 수요 (시간별 → 하루 평균 → 달 평균)
 사용: python3 ai_live.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다
 """
-import collections, csv, datetime, io, json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import calendar, collections, csv, datetime, io, json, os, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from update import get
@@ -26,18 +26,23 @@ def rows(url):
     return list(csv.DictReader(io.StringIO(get(url, timeout=240).decode("utf-8-sig"))))
 
 
-def week7(s, since, digits=0, need=5, ref=None):
-    """{이름: {날: 값}} → 최근 날부터 7일씩 묶은 하루 평균. x 는 묶음의 마지막 날"""
-    end = iso(min(max(m) for m in s.values()))
-    x = []
-    while end >= iso(since):
-        x.append(end); end -= 7 * DAY
-    x.reverse()
+def months(first, last=None):
+    y, m = map(int, first.split("-")); out = []
+    while "%d-%02d" % (y, m) <= (last or D0.isoformat()[:7]):
+        out.append("%d-%02d" % (y, m)); m += 1
+        if m > 12: y, m = y + 1, 1
+    return out
 
-    def avg(m, e):
-        v = [m[k] for k in ((e - i * DAY).isoformat() for i in range(7)) if m.get(k) is not None]
-        return round(sum(v) / len(v), digits) if len(v) >= need else None
-    return {"x": [e.isoformat() for e in x], "v": {n: [avg(m, e) for e in x] for n, m in s.items()}}
+
+def monthly(s, first, need=5):
+    """{이름: {날: 값}} → 달마다 하루 평균. 날이 need 개 안 되는 달은 비운다(첫 달·마지막 달)"""
+    x = months(first, max(max(m) for m in s.values())[:7])
+    c = {n: collections.defaultdict(list) for n in s}
+    for n, m in s.items():
+        for k, v in m.items():
+            if v is not None: c[n][k[:7]].append(v)
+    if all(len(c[n][x[-1]]) < need for n in s): x.pop()       # 달이 막 바뀜
+    return {"x": x, "v": {n: [round(sum(c[n][k]) / len(c[n][k])) if len(c[n][k]) >= need else None for k in x] for n in s}}
 
 
 def fresh(day, limit, name):
@@ -47,14 +52,18 @@ def fresh(day, limit, name):
 
 # ---------- 내려받기 ----------
 TOOL = {"클로드 코드": "@anthropic-ai/claude-code", "코덱스": "@openai/codex", "제미나이 CLI": "@google/gemini-cli", "코파일럿 CLI": "@github/copilot", "오픈코드": "opencode-ai"}
-SDK = {"오픈AI": "openai", "앤트로픽": "anthropic", "구글": "google-genai"}
+SDK = {"openai": "오픈AI", "anthropic": "앤트로픽", "google-generativeai": "구글", "google-genai": "구글"}      # 구글은 옛 것과 새 것(24년 12월)을 더한다
 
 
 def tool(d):
     s = {}
     for n, p in TOOL.items():
-        j = json.loads(get("https://api.npmjs.org/downloads/range/%s:%s/%s" % (D0 - 540 * DAY, D0 - DAY, p), tries=6))
-        m = {r["day"]: r["downloads"] for r in j["downloads"]}
+        m, a = {}, iso("2025-02-01")
+        while a < D0:                                  # 한 번에 18개월까지만 준다
+            b = min(a + 365 * DAY, D0 - DAY)
+            j = json.loads(get("https://api.npmjs.org/downloads/range/%s:%s/%s" % (a, b, p), tries=6))
+            m.update({r["day"]: r["downloads"] for r in j["downloads"]}); a = b + DAY; time.sleep(4)
+            if a >= D0: break
         while m and not m[max(m)]: m.pop(max(m))      # 아직 집계 안 된 날은 0 으로 온다
         for k in sorted(m):                            # 처음 나오기 전 날도 0 으로 온다
             if m[k]: break
@@ -63,35 +72,35 @@ def tool(d):
         for k in list(m):
             v = sorted(m[q] for q in ((iso(k) + i * DAY).isoformat() for i in range(-14, 15)) if m.get(q) is not None)
             if m[k] > 5e6 and m[k] > 8 * v[len(v) // 2]: m[k] = None
-        s[n] = m; time.sleep(4)
-    d["tool"] = week7(s, (D0 - 530 * DAY).isoformat())
-    fresh(d["tool"]["x"][-1], 5, "npm")
+        print(n, "첫날", min(m), "끝날", max(m)); s[n] = m
+    fresh(max(max(m) for m in s.values()), 5, "npm")
+    d["tool"] = monthly(s, min(min(m) for m in s.values())[:7])
+
+
+def click(q):
+    """ClickHouse 공개 창고(읽기 전용 demo 계정)"""
+    u = "https://sql-clickhouse.clickhouse.com/?user=demo&query=" + urllib.parse.quote(q + " FORMAT JSONCompact")
+    return json.loads(get(u, timeout=240, tries=4))["data"]
 
 
 def sdk(d):
-    s = {n: dict(m) for n, m in d.get("sdk", {}).get("raw", {}).items()}
-    for n, p in SDK.items():
-        for r in json.loads(get("https://pypistats.org/api/packages/%s/overall?mirrors=false" % p, tries=6))["data"]:
-            s.setdefault(n, {})[r["date"]] = r["downloads"]
-        time.sleep(3)
-    d["sdk"] = {**week7(s, min(min(m) for m in s.values())), "raw": s}
-    fresh(d["sdk"]["x"][-1], 6, "pypistats")
+    q = ("SELECT project, date, sum(count) FROM pypi.pypi_downloads_per_day_by_version_by_installer_by_type WHERE project IN (%s) AND date >= '2023-12-01' "
+         "AND installer NOT IN ('bandersnatch', 'z3c.pypimirror', 'Artifactory', 'devpi') GROUP BY project, date" % ", ".join("'%s'" % p for p in SDK))
+    s = {n: collections.Counter() for n in SDK.values()}
+    for p, k, c in click(q): s[SDK[p]][k] += int(c)
+    last = max(max(m) for m in s.values())
+    fresh(last, 6, "파이썬 내려받기")
+    for m in s.values(): m.pop(last, None)             # 마지막 날은 덜 모였을 수 있다
+    n = {p: len(m) for p, m in s.items()}
+    if min(n.values()) < 1000: raise RuntimeError("지난 날이 빠짐: %s" % n)
+    d["sdk"] = monthly(s, "2023-12")
 
 
 # ---------- GPU 대여료 ----------
 CARD = {"B300": "nvidia-b300", "B200": "nvidia-b200", "H200": "nvidia-h200", "H100": "nvidia-h100"}
 
 
-def gpu(d):
-    s = collections.defaultdict(dict)
-    for r in rows("https://raw.githubusercontent.com/United-Compute/gpu-price-tracker/main/data/index_daily.csv"):
-        n = r["index"].upper()
-        if n in CARD and r["close"]: s[n][r["date"]] = round(float(r["close"]), 2)
-    x = sorted({k for m in s.values() for k in m})
-    if set(s) != set(CARD) or len(x) < 30:
-        raise RuntimeError("하루 자료 모양이 바뀜: %s" % {n: len(m) for n, m in s.items()})
-    fresh(x[-1], 5, "GPU 하루")
-    day = {"x": x, "v": {n: [s[n].get(k) for k in x] for n in CARD}}
+def gpuw(d):
     o = d.get("gpuw", {"x": [], "v": {}})
     w = {n: dict(zip(o["x"], o["v"].get(n, []))) for n in CARD}
     for n, f in CARD.items():
@@ -102,7 +111,34 @@ def gpu(d):
     if len(x) < 45:
         raise RuntimeError("주간 자료가 짧음: %d" % len(x))
     fresh(x[-1], 14, "GPU 주간")
-    d["gpu"], d["gpuw"] = day, {"x": x, "v": {n: [w[n].get(k) for k in x] for n in CARD}}
+    d["gpuw"] = {"x": x, "v": {n: [w[n].get(k) for k in x] for n in CARD}}
+
+
+# H100 SXM 8장짜리 서버의 정가를 한 장 값으로 나눈 것. 지역마다 다르면 가장 싼 곳
+RENT = {"아마존": ("aws", "p5.48xlarge", "2023-08"), "람다": ("lambda", "gpu_8x_h100_sxm5", "2024-02"), "네비우스": ("nebius", "gpu-h100-sxm_8gpu", "2025-02")}
+
+
+def rent(d):
+    raw = {k: dict(v) for k, v in d.get("rent", {}).get("raw", {}).items()}
+    now, old = D0.isoformat()[:7], [m for m in months("2023-12") if m not in raw and m != D0.isoformat()[:7]]
+    with tempfile.TemporaryDirectory() as t:
+        g = lambda *a: subprocess.run(["git", *a], cwd=t, capture_output=True, text=True, check=True, timeout=900).stdout
+        since = [] if old else ["--shallow-since=" + (D0 - 45 * DAY).isoformat()]       # 빠진 달이 있으면 기록 전체를 받아 채운다
+        g("clone", "-q", "--filter=blob:none", "--no-checkout", *since, "https://github.com/skypilot-org/skypilot-catalog", ".")
+        for m in sorted({*old, now}):
+            y, q = map(int, m.split("-"))
+            c = g("rev-list", "-1", "--before=%s-%02dT23:59:59Z" % (m, calendar.monthrange(y, q)[1]), "HEAD").strip()
+            ls, box = g("ls-tree", "-r", "--name-only", c, "catalogs").split(), {}
+            for n, (cl, ins, first) in RENT.items():
+                f = sorted((int(p.split("/")[1][1:]), p) for p in ls if p.endswith("/%s/vms.csv" % cl) and p.count("/") == 3)
+                v = [float(r["Price"]) / float(r["AcceleratorCount"]) for r in csv.DictReader(io.StringIO(g("show", c + ":" + f[-1][1]))) if r["InstanceType"].startswith(ins) and r["Price"]] if f and m >= first else []
+                if m >= first and not v: raise RuntimeError("%s %s 요금이 없음" % (m, n))
+                if v: box[n] = round(min(v), 2)
+            raw[m] = box
+        for cl in ("aws", "nebius"):                   # 날마다 바뀌는 파일이 멈췄으면 알린다. 람다는 값이 바뀔 때만 올라온다
+            if not g("log", "-1", "--since=" + (D0 - 40 * DAY).isoformat(), "--format=%cs", "--", "catalogs/*/%s/vms.csv" % cl).strip(): raise RuntimeError(cl + " 요금표가 40일 넘게 멈춤")
+    x = sorted(raw)
+    d["rent"] = {"x": x, "v": {n: [raw[k].get(n) for k in x] for n in RENT}, "raw": raw}
 
 
 # ---------- LM아레나 ----------
@@ -132,28 +168,6 @@ def arena(d):
     d["arena"] = {"x": x, "v": {n: [at(s[n], e) for e in x] for n in LAB}}
 
 
-# ---------- 위키백과 ----------
-PAGE = {"챗GPT": ["ChatGPT"], "제미나이": ["Google_Gemini"], "클로드": ["Claude_(AI)", "Claude_(language_model)"], "그록": ["Grok_(chatbot)"], "딥시크": ["DeepSeek", "DeepSeek_(chatbot)"], "퍼플렉시티": ["Perplexity_AI"]}
-
-
-def wiki(d):
-    H = {"User-Agent": "TechSamurai/1.0 (https://shogun-cb.github.io/tech-samurai/; https://github.com/Shogun-CB/shogun-cb.github.io)"}
-    s = {}
-    for n, ps in PAGE.items():
-        c = collections.Counter()
-        for p in ps:                                   # 문서 이름이 바뀐 적이 있으면 더한다
-            u = "https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/en.wikipedia/all-access/user/%s/daily/20221201/%s" % (urllib.parse.quote(p, safe=""), D0.strftime("%Y%m%d"))
-            for r in json.loads(get(u, headers=H))["items"]:
-                t = r["timestamp"]; c["%s-%s-%s" % (t[:4], t[4:6], t[6:8])] += r["views"]
-            time.sleep(1)
-        s[n] = c = dict(c)
-        for k in list(c):                              # 자동 접속으로 하루만 튄 날은 뺀다
-            v = sorted(c[q] for q in ((iso(k) + i * DAY).isoformat() for i in range(-14, 15)) if c.get(q) is not None)
-            if len(v) > 14 and c[k] > 8 * v[len(v) // 2] and all((c.get((iso(k) + i * DAY).isoformat()) or 0) < c[k] / 4 for i in (-1, 1)): c[k] = None
-    d["wiki"] = week7(s, "2024-01-01")
-    fresh(d["wiki"]["x"][-1], 6, "위키백과")
-
-
 # ---------- 전력 ----------
 def grid(d):
     m = dict(d.get("grid", {}).get("raw", {}))
@@ -172,13 +186,14 @@ def grid(d):
                 if 5000 < v < 60000: c[q["Data Date"]].append(v)
         for k, v in c.items():
             if len(v) >= 23: m["%s-%s-%s" % (k[6:], k[:2], k[3:5])] = round(sum(v) / len(v))
-    w = week7({"now": m, "ago": {(iso(k) + 364 * DAY).isoformat(): v for k, v in m.items() if (iso(k) + 364 * DAY).isoformat() <= max(m)}}, "2023-01-08")
-    fresh(w["x"][-1], 8, "전력")
-    d["grid"] = {**w, "raw": m}
+    fresh(max(m), 8, "전력")
+    year = lambda k: "%d%s" % (int(k[:4]) - 1, k[4:])
+    ago = {k: m.get(year(k)) for k in m if k[:4] > "2022"}                                # 같은 날짜끼리 견준다
+    d["grid"] = {**monthly({"now": {k: v for k, v in m.items() if k[:4] > "2022"}, "ago": ago}, "2023-01"), "raw": m}
 
 
 # ---------- 깃허브 ----------
-HEAD = {"클로드 코드": "claude", "코덱스": "codex", "커서": "cursor", "코파일럿": "copilot"}
+HEAD = {"클로드 코드": ("claude", "2025-02"), "코덱스": ("codex", "2025-05"), "커서": ("cursor", "2025-05"), "코파일럿": ("copilot", "2025-05")}      # 가지 앞이름, 도구가 나온 달
 
 
 class Stop(Exception): pass
@@ -187,47 +202,42 @@ class Stop(Exception): pass
 def git(d):
     T0, H = time.time(), {"Accept": "application/vnd.github+json", "User-Agent": "tech-samurai", **({"Authorization": "Bearer " + os.environ["GH_TOKEN"]} if os.environ.get("GH_TOKEN") else {})}
 
-    def count(q):
-        for i in range(8):
+    def count(h, a, b):
+        q = "is:pr %screated:%s..%s" % ("head:%s/ " % h if h else "", a, b)
+        for i in range(6):
             if time.time() - T0 > 60 * float(os.environ.get("GIT_MIN", 25)): raise Stop
             time.sleep(6)
             try:
                 j = json.load(urllib.request.urlopen(urllib.request.Request("https://api.github.com/search/issues?per_page=1&q=" + urllib.parse.quote(q), headers=H), timeout=60))
                 if not j["incomplete_results"]: return j["total_count"]
+                if i > 0 and a < b: break              # 너무 넓어 다 못 셈 → 반씩 나눠 센다
             except urllib.error.HTTPError as e:
                 if e.code not in (403, 429, 502, 503): raise
                 time.sleep(max(60, int(e.headers.get("Retry-After") or 0)))
-        raise RuntimeError("깃허브가 계속 막음: " + q)
-    raw = d.setdefault("gitraw", {"day": {}, "week": {}})
-    names = {**HEAD, "전체": None}
-
-    def fill(box, key, rng):
-        for n, h in names.items():
-            if n not in box.setdefault(key, {}): box[key][n] = count("is:pr %screated:%s" % ("head:%s/ " % h if h else "", rng))
+        else: raise RuntimeError("깃허브가 계속 막음: " + q)
+        c = a + (b - a) // 2
+        return count(h, a, c) + count(h, c + DAY, b)
+    raw = d.setdefault("gitraw", {})
+    names, now, y = {**HEAD, "전체": (None, "2025-02")}, D0.isoformat()[:7], D0 - DAY
     try:
-        for i in range(1, 36):                         # 하루: 최근 35일. 어제·그제는 다시 센다
-            k = (D0 - i * DAY).isoformat()
-            if i <= 2 and raw.get("asof") != D0.isoformat(): raw["day"].pop(k, None)
-            fill(raw["day"], k, k)
-        raw["asof"] = D0.isoformat()
-        e = D0 - DAY * (D0.weekday() + 1)              # 지난 일요일
-        while e >= iso("2025-05-25"):
-            fill(raw["week"], e.isoformat(), "%s..%s" % (e - 6 * DAY, e)); e -= 7 * DAY
+        for m in reversed(months("2025-02", y.isoformat()[:7])):                          # 최근 달부터. 끝난 달은 다음 달 7일까지 다시 센다
+            a = iso(m + "-01"); b = min(a.replace(day=calendar.monthrange(a.year, a.month)[1]), y)
+            if raw.get(m, {}).get("to") != b.isoformat() or (D0 - b).days <= 7 and raw[m].get("at") != D0.isoformat(): raw[m] = {"to": b.isoformat(), "at": D0.isoformat()}
+            for n, (h, first) in names.items():
+                if m >= first and n not in raw[m]: raw[m][n] = count(h, a, b)
     except Stop:
         print("시간을 다 써서 나머지는 다음에 이어서 셈")
-    raw["day"] = {k: v for k, v in raw["day"].items() if k >= (D0 - 60 * DAY).isoformat()}
-    ok = lambda box: sorted(k for k, v in box.items() if len(v) == len(names))
-    a, b = ok(raw["day"]), ok(raw["week"])
-    if not a: raise RuntimeError("하루 자료 없음")
-    fresh(a[-1], 4, "깃허브")
-    d["gitd"] = {"x": a, "v": {n: [raw["day"][k][n] for k in a] for n in names}}
-    d["gitw"] = {"x": b, "v": {n: [round(raw["week"][k][n] / 7) for k in b] for n in names}}
+    x = sorted(m for m, v in raw.items() if all(n in v for n, (h, f) in names.items() if m >= f))
+    if not x: raise RuntimeError("깃허브 자료 없음")
+    if int(raw[x[-1]]["to"][8:]) < 5: x.pop()          # 달이 막 바뀌면 며칠 모일 때까지 기다린다
+    fresh(raw[x[-1]]["to"], 9, "깃허브")
+    d["git"] = {"x": x, "v": {n: [round(raw[m][n] / int(raw[m]["to"][8:])) if n in raw[m] else None for m in x] for n in names}}
 
 
 def main():
     raw = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else "{}"
     bad = []
-    for name in sys.argv[1:] or ["tool", "sdk", "gpu", "arena", "wiki", "grid", "git"]:
+    for name in sys.argv[1:] or ["tool", "sdk", "rent", "gpuw", "arena", "grid", "git"]:
         d = json.loads(raw)
         try:
             globals()[name](d)
