@@ -149,16 +149,24 @@ def jp():
     import urllib.request,re
     def g(u):
         r=urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0","Accept-Language":"ja"})
-        return urllib.request.urlopen(r,timeout=60).read()
+        return urllib.request.urlopen(r,timeout=120).read()
     B="https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013180&tclass2=000001013181&cycle_facet=cycle&tclass3val=0&metadata=1&data=1"
-    t=g(B).decode("utf-8","replace")
-    print("@@A",len(t))
-    print(sorted(set(re.findall(r"statInfId=\w+|stat_infid=\w+|year=\d+|month=\d+",t)))[:80])
-    i=t.find("2026年");print(re.sub(r"\s+"," ",t[max(0,i-1500):i+3500]))
-    for y in ("20260",):
-        for m in ("24101210","12040610",):
-            u=B+"&year=%s&month=%s"%(y,m)
-            t=g(u).decode("utf-8","replace")
-            print("@@",m,len(t),re.findall(r"(?:statInfId|stat_infid)=\d+",t)[:40])
-            print(re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",t))[4000:9000])
+    for y,m in ((2026,"24101210"),(2025,"24101212"),(2018,"24101212")):
+        t=g(B+"&year=%d0&month=%s"%(y,m)).decode("utf-8","replace")
+        for q in re.finditer(r"84-85類",t):
+            seg=t[q.start()-1500:q.start()+3000]
+            print("@@",y,sorted(set(re.findall(r'href="([^"]*file-download[^"]*)"',seg))), re.findall(r"表番号.{0,200}?(\d\d-\d\d)",re.sub(r"<[^>]+>|\s+"," ",seg)))
+            break
+        ids=re.findall(r'file-download\?statInfId=(\d+)&(?:amp;)?fileKind=1',t)
+        print(len(ids),ids[15:17], t.count("84-85類"))
+        u=re.search(r'84-85類.*?file-download\?statInfId=(\d+)&(?:amp;)?fileKind=1',t,re.S)
+        if not u: continue
+        b=g("https://www.e-stat.go.jp/stat-search/file-download?statInfId=%s&fileKind=1"%u[1])
+        for enc in("utf-8-sig","cp932"):
+            try:s=b.decode(enc);break
+            except Exception:pass
+        L=s.splitlines();print("  size",len(b),enc,len(L));print("\n".join("  "+x[:400] for x in L[:3]))
+        R=[x for x in L if "'8486" in x or ",8486" in x or '"8486' in x]
+        print(len(R));print("\n".join("  "+x[:400] for x in R[:4]))
+        print(sorted(set(re.search(r"8486\d{5}",x)[0] for x in R if re.search(r"8486\d{5}",x))))
 globals()[sys.argv[1]]()
