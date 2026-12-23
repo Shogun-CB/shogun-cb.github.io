@@ -150,13 +150,15 @@ def jp():
     def g(u):
         r=urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0","Accept-Language":"ja"})
         return urllib.request.urlopen(r,timeout=60).read()
-    for u in ("https://www.e-stat.go.jp/stat-search/files?page=1&toukei=00350300&tstat=000001013141","https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013180&tclass2=000001013181","https://www.customs.go.jp/toukei/download/index_d012_j.htm","https://www.customs.go.jp/toukei/suii/html/time.htm","https://www.customs.go.jp/toukei/info/tsdl.htm"):
-        try:
-            b=g(u);t=b.decode("utf-8","replace")
-            if t.count("\ufffd")>50:t=b.decode("cp932","replace")
-            print("@@",u,len(t))
-            for m in list(dict.fromkeys(re.findall(r'<a[^>]*href="([^"]+)"[^>]*>(.*?)</a>',t,re.S)))[:140]:
-                x=re.sub(r"<[^>]+>|\s+"," ",m[1]).strip()
-                if re.search("tclass|statInf|csv|zip|lsx|品別|download",m[0]+x): print("  ",x[:70],"|",m[0][:200])
-        except Exception as e: print("@@ERR",u,e)
+    B="https://www.e-stat.go.jp/stat-search/files?page=1&layout=datalist&toukei=00350300&tstat=000001013141&cycle=1&tclass1=000001013180&tclass2=000001013181&cycle_facet=cycle&tclass3val=0&metadata=1&data=1"
+    t=g(B).decode("utf-8","replace")
+    print("@@A",len(t))
+    print(sorted(set(re.findall(r"statInfId=\w+|stat_infid=\w+|year=\d+|month=\d+",t)))[:80])
+    i=t.find("2026年");print(re.sub(r"\s+"," ",t[max(0,i-1500):i+3500]))
+    for y in ("20260",):
+        for m in ("24101210","12040610",):
+            u=B+"&year=%s&month=%s"%(y,m)
+            t=g(u).decode("utf-8","replace")
+            print("@@",m,len(t),re.findall(r"(?:statInfId|stat_infid)=\d+",t)[:40])
+            print(re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",t))[4000:9000])
 globals()[sys.argv[1]]()
