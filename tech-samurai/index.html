@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tech Samurai · 테크 사무라이</title><link rel="icon" href="samurai-icon.png"><link rel="apple-touch-icon" href="samurai-icon.png">
-<meta name="description" content="AI 서버 부품 리드타임, 빅테크 설비투자, 반도체 수출, 칩 회사 실적, 디램 캐파">
+<meta name="description" content="AI 서버 부품 리드타임, 빅테크 설비투자, 반도체 수출, 칩 회사 실적, 디램 캐파, 보안">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -65,7 +65,7 @@ function chart(card,o){
  el.innerHTML='<svg></svg><div class="tip"></div>';const svg=el.firstChild,tip=el.lastChild;let X,M;
  const on=()=>o.s.filter(s=>!off.has(s.n));
  function draw(){
-  const {a,b}=grp,m=phone(),w=m?420:880,H=m?o.hm:o.h,N=b-a+1,bar=o.bar,l=m?30:44,t=m?22:28;
+  const {a,b}=grp,m=phone(),w=m?420:880,H=m?o.hm:o.h,N=b-a+1,bar=o.bar,l=m?(o.wide?37:30):44,t=m?22:28;
   const z=m?(N>26?10.5:12):N>30?14:N>16?15.5:18,names=!bar&&o.names!==false,r=names?Math.max(...on().map(s=>tw(s.n,m?13:19)))+(m?16:26):m?6:12;
   const step=(w-l-r)/N,xw=Math.max(...o.x.slice(a,b+1).map(s=>tw(s,m?12:15))),flat=xw<step-3,bt=flat?(m?26:32):xw+16,pw=H-t-bt;
   let vals=on().flatMap(s=>s.v.slice(a,b+1)).filter(v=>v!=null);if(o.base)vals.push(o.base[0]);if(!vals.length)vals=[0,1];
@@ -82,7 +82,7 @@ function chart(card,o){
   const S=on(),ends=[],todo=[];
   const segs=[];
   S.forEach(s=>{let d='',d2='',pen='M',last;for(let i=a;i<=b;i++){const v=s.v[i];if(v==null){pen='M';continue}
-    if(bar){const bw=step*.74;h+=`<rect class="p" data-i="${i}" x="${X(i)-bw/2}" width="${bw}" y="${Math.min(y(v),y(0))}" height="${Math.max(1,Math.abs(y(0)-y(v)))}" fill="${s.c}"/>`}
+    if(bar){const bw=step*.74;h+=`<rect class="p" data-i="${i}" x="${X(i)-bw/2}" width="${bw}" y="${Math.min(y(v),y(0))}" height="${Math.max(1,Math.abs(y(0)-y(v)))}" fill="${s.c}"${i===o.part?' opacity=".5"':''}/>`}
     else{const F=o.fc!=null&&i>=o.fc,pt=X(i).toFixed(1)+','+y(v).toFixed(1);if(F)d2+=pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L${pt}`:'M'+pt;else d+=pen+pt;if(pen=='L')segs.push([X(last),y(s.v[last]),X(i),y(v)]);pen='L';top+=`<circle class="p" data-i="${i}" cx="${X(i)}" cy="${y(v)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" ${F?`fill="#161d25" stroke="${s.c}" stroke-width="${m?1.4:2}"`:`fill="${s.c}" stroke="#161d25" stroke-width="1.3"`}/>`}
     last=i;todo.push([i,v,s])}
    if(d)h+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-linejoin="round"/>`;
@@ -91,7 +91,7 @@ function chart(card,o){
   /* 숫자: 최신부터, 다른 숫자·선과 안 겹치는 자리를 찾는다. 자리가 없으면 그 점만 비운다 */
   const cross=q=>segs.reduce((c,[x1,y1,x2,y2])=>{if(x2<q[0]||x1>q[2])return c;const at=x=>y1+(y2-y1)*(x-x1)/(x2-x1),u=at(Math.max(q[0],x1)),v=at(Math.min(q[2],x2));return c+(Math.max(u,v)>q[1]+2&&Math.min(u,v)<q[3]-2?1:0)},0);
   todo.sort((p,q)=>q[0]-p[0]||q[1]-p[1]).forEach(([i,v,s])=>{const big=i==o.x.length-1||ends.some(e=>e[1]==s&&e[2]==i),zz=big?z*1.18:z,tx=f(v),W=tw(tx,zz),g=m?5:8,hh=zz*.76;let best,bs=99;
-    const cand=bar?[[0,v<0?hh+4:-5]]:[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1],...(o.all?[[W*.5,-g-hh*1.1],[-W*.5,-g-hh*1.1],[W*.5,g+hh*2.1],[-W*.5,g+hh*2.1],[0,-g-hh*2.3],[0,g+hh*3.3],[0,-g-hh*3.5],[0,g+hh*4.5]]:[])];
+    const cand=bar?[[0,v<0?hh+4:-5],...(o.all?[1,2,3,4].map(k=>[0,-5-k*(hh+3)]):[])]:[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1],...(o.all?[[W*.5,-g-hh*1.1],[-W*.5,-g-hh*1.1],[W*.5,g+hh*2.1],[-W*.5,g+hh*2.1],[0,-g-hh*2.3],[0,g+hh*3.3],[0,-g-hh*3.5],[0,g+hh*4.5]]:[])];
     cand.forEach(([dx,dy],k)=>{const cx=Math.min(X(i)+dx,w-r+W/2,w-W/2-1),by=y(v)+dy,q=[cx-W/2-.5,by-hh-1,cx+W/2+.5,by+1];if(q[1]<0||q[3]>H-bt+3||hit(q)||(o.all&&names&&q[2]>w-r+(m?11:17)))return;const sc=k*.35+(bar?0:cross(q)*1.5);if(sc<bs){bs=sc;best=[cx,by,q]}});
     if(!best)return;box.push(best[2]);top+=`<text x="${best[0]}" y="${best[1]}" text-anchor="middle" font-size="${zz}" font-weight="800" fill="${bar?(big?Y:'#fff'):s.c}" stroke="#161d25" stroke-width="3.5" paint-order="stroke">${tx}</text>`});
   if(names){const g=m?14.5:21;ends.sort((p,q)=>p[0]-q[0]);let min=t;ends.forEach(e=>{e[0]=Math.max(e[0],min);min=e[0]+g});let max=H-bt;[...ends].reverse().forEach(e=>{e[0]=Math.min(e[0],max);max=e[0]-g});
@@ -108,7 +108,7 @@ function chart(card,o){
  const clr=()=>{tip.style.display='none';svg.querySelector('.cur')?.setAttribute('opacity',0);svg.querySelectorAll('.p[data-f]').forEach(c=>{c.setAttribute('fill',c.dataset.f);delete c.dataset.f})};
  const show=i=>{clr();const hv=on().filter(s=>s.v[i]!=null);if(!hv.length)return;const c=svg.querySelector('.cur');c.setAttribute('x',X(i)-M.step/2);c.setAttribute('opacity',.1);
   svg.querySelectorAll(`.p[data-i="${i}"]`).forEach(c=>{c.dataset.f=c.getAttribute('fill');c.setAttribute('fill',Y)});
-  tip.innerHTML=o.x[i]+(o.fc!=null&&i>=o.fc?' 전망':'')+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.c}">${s.n} ${f(s.v[i])}${o.u||''}</span>`).join('');tip.style.display='block';
+  tip.innerHTML=o.x[i]+(o.fc!=null&&i>=o.fc?' 전망':i===o.part?' 집계 중':'')+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.c}">${s.n} ${f(s.v[i])}${o.u||''}</span>`).join('');tip.style.display='block';
   const R=svg.getBoundingClientRect(),px=X(i)/M.w*R.width;tip.style.top='6px';tip.style.left=(px>R.width/2?px-tip.offsetWidth-14:px+14)+'px'};
  svg.addEventListener('pointermove',e=>{const i=idx(e);grp.list.forEach(c=>c.show(i))});svg.addEventListener('pointerleave',()=>grp.list.forEach(c=>c.clr()));
  grp.list.push({draw,show,clr});draw()}
@@ -175,9 +175,26 @@ dram:['디램 캐파',(p,_,D)=>{const M=v=>v.map(x=>x==null?null:x/10),dd=(t,n)=
   ['공장','화성 17은 16라인을 더한 숫자이고, 마이크론 대만은 타오위안과 타이중을 더한 숫자입니다. 공장 합계는 회사 합계와 조금 다를 수 있습니다.'],
   ['일반 디램용','3사 캐파에서 HBM용을 뺀 자체 계산입니다.'],
   ['마지막 반영',dd(D.asof)+'에 보고서에서 옮겼습니다. 매일 아침 하나증권과 DS투자증권 홈페이지를 확인해 새 캐파 표가 실리면 바꿉니다.'],
-  ['출처',D.src.map(([n,h])=>`<a href="${h}">${n}</a>`).join(' · ')]])}]};
-let D,DR;
-function go(){const k=TABS[location.hash.slice(1)]?location.hash.slice(1):'lead';nav.innerHTML=Object.entries(TABS).map(([i,[t]])=>`<a href="#${i}"${i==k?' class="on" aria-current="page"':''}>${t}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';TABS[k][1](main,D,DR)}
+  ['출처',D.src.map(([n,h])=>`<a href="${h}">${n}</a>`).join(' · ')]])}],
+sec:['보안',(p,_,__,D)=>{if(!D)return void p.append($('<div class="card">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>'));
+ const r=D.ransom,A=D.ai,q=D.stocks,x=r.x.map(mon),n=x.length-1,wn=r.wx.length-1,day=d=>d.slice(2).replace(/-/g,'.'),dd=t=>{const[y,m,d]=t.split('-').map(Number);return `${y}년 ${m}월 ${d}일`};
+ const done=v=>v.map((e,i)=>i==v.length-1?null:e),src='랜섬룩',cs='미국 증권거래위원회 공시';
+ card(p,'랜섬웨어 피해 주장 글','단위: 건, 월별',src,{grp:'rs',def:36,bar:1,all:1,wide:1,part:n,x,u:'건',f:int,h:400,hm:330,s:[{n:'랜섬웨어',c:B,v:r.v}]});
+ card(p,'랜섬웨어 피해 주장 글 YoY','단위: %, 월별',src,{grp:'rs',def:36,all:1,x,f:pct,h:320,hm:280,names:false,s:[{n:'YoY',c:O,v:done(yoy(r.v,12))}]});
+ card(p,'랜섬웨어 피해 주장 글','단위: 건, 주별',src,{def:40,bar:1,all:1,part:wn,x:r.wx.map(day),u:'건',f:int,h:380,hm:320,s:[{n:'랜섬웨어',c:B,v:r.w}]});
+ card(p,'AI를 쓴 해킹','단위: 건, 월별','AI 해킹 인시던트',{def:36,bar:1,all:1,part:A.x.length-1,x:A.x.map(mon),u:'건',f:int,h:360,hm:300,s:[{n:'AI 해킹',c:O,v:A.v}]});
+ const ks=Object.keys(q.rev),c={'팔로알토':O,'포티넷':G,'크라우드스트라이크':P,'지스케일러':B,'옥타':V,'센티넬원':T};
+ const sum=q.x.map((_,i)=>ks.some(k=>q.rev[k][i]==null)?null:ks.reduce((a,k)=>a+q.rev[k][i],0));
+ const rq=q.x.map(t=>{const m0=(+t[0]-1)*3+1,ms=[0,1,2].map(j=>r.x.indexOf('20'+t.slice(2)+'-'+String(m0+j).padStart(2,'0')));return ms.some(i=>i<0||i>=n)?null:ms.reduce((a,i)=>a+r.v[i],0)});
+ const cy=[yoy(rq,4),yoy(sum,4)],from=q.x.indexOf('1Q24');
+ card(p,'랜섬웨어 건수와 보안주 매출 YoY','단위: %, 분기',src+', '+cs,{all:1,x:q.x.slice(from),f:pct,h:440,hm:400,s:[{n:'랜섬웨어 건수',c:O,v:cy[0].slice(from)},{n:'보안 6사 매출',c:B,v:cy[1].slice(from)}]});
+ const S=f=>ks.map(k=>({n:k,c:c[k],v:f(k)})),so={grp:'ss',def:12,all:1,x:q.x};
+ card(p,'보안 회사 매출','단위: mil USD',cs,{...so,f:int,wide:1,h:560,hm:520,s:S(k=>q.rev[k])});
+ card(p,'보안 회사 매출 YoY','단위: %',cs,{...so,f:pct,h:560,hm:520,s:S(k=>yoy(q.rev[k],4))});
+ card(p,'보안 회사 영업이익률','단위: %',cs,{...so,f:pct,h:560,hm:520,s:S(k=>q.x.map((_,i)=>q.rev[k][i]&&q.op[k][i]!=null?q.op[k][i]/q.rev[k][i]*100:null))});
+ foot(p,[['랜섬웨어 건수','해커 조직이 다크웹에 올린 피해 주장 글을 올라온 날로 센 숫자입니다. 확인된 피해가 아니고 과장이나 중복이 섞여 있습니다. 한 조직이 한꺼번에 올려 튀는 달도 있습니다.'],['AI 해킹','공개된 보고서에서 공격자가 AI를 썼다고 밝혔거나 의심되는 사건만 모은 숫자입니다. 늦게 알려지는 사건이 많아 최근 달은 나중에 늘 수 있습니다.'],['집계 중','흐린 막대는 아직 끝나지 않은 달과 주입니다. YoY에서는 뺐습니다. 주는 월요일에 시작합니다.'],['보안주 분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 팔로알토 8~10월 분기는 3Q입니다. 인수한 회사 매출도 들어 있습니다.'],['마지막 확인',dd(r.asof)+'. 매일 아침 새로 받습니다.'],['출처','<a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0) · <a href="https://hackingincidents.ai/">AI 해킹 인시던트</a> · <a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>(어닝 사무라이 수집분)']])}]};
+let D,DR,DS;
+function go(){const k=TABS[location.hash.slice(1)]?location.hash.slice(1):'lead';nav.innerHTML=Object.entries(TABS).map(([i,[t]])=>`<a href="#${i}"${i==k?' class="on" aria-current="page"':''}>${t}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';TABS[k][1](main,D,DR,DS)}
 const nav=document.getElementById('nav'),main=document.getElementById('main');
-Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),fetch('dram.json',{cache:'no-cache'}).then(r=>r.json()),document.fonts.load("800 16px '42dot Sans'").catch(()=>{})]).then(([d,e])=>{D=d;DR=e;go();setInterval(()=>document.hidden||fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{if(JSON.stringify(n)!=JSON.stringify(D)){D=n;go()}}).catch(()=>{}),60000);addEventListener('hashchange',()=>{go();scrollTo(0,0)});let s=phone();addEventListener('resize',()=>{if(phone()!=s){s=phone();go()}})}).catch(()=>{main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
+Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),fetch('dram.json',{cache:'no-cache'}).then(r=>r.json()),fetch('security.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),document.fonts.load("800 16px '42dot Sans'").catch(()=>{})]).then(([d,e,f])=>{D=d;DR=e;DS=f;go();setInterval(()=>document.hidden||fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{if(JSON.stringify(n)!=JSON.stringify(D)){D=n;go()}}).catch(()=>{}),60000);addEventListener('hashchange',()=>{go();scrollTo(0,0)});let s=phone();addEventListener('resize',()=>{if(phone()!=s){s=phone();go()}})}).catch(()=>{main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
 </script></body></html>
