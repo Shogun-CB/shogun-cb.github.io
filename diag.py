@@ -1,20 +1,18 @@
-import sys,io,json,collections
+import sys,io,json,collections,pickle,pickletools
 sys.path.insert(0,'tech-samurai')
 from update import get
-import pyarrow.parquet as pq
-b=get("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/full-00000-of-00001.parquet",timeout=240)
-r=[q for q in pq.read_table(io.BytesIO(b)).to_pylist() if q.get('category','overall')=='overall']
-K={'gpt':'openai','o1':'openai','o3':'openai','o4':'openai','chatgpt':'openai','claude':'anthropic','gemini':'google','bard':'google','palm':'google','grok':'xai','deepseek':'deepseek','qwen':'alibaba'}
-bad=collections.defaultdict(set)
-for q in r:
-    n=q['model_name'].lower(); o=str(q['organization']).lower()
-    for k,v in K.items():
-        if n.startswith(k) and o!=v: bad[(q['model_name'],o)].add(str(q['leaderboard_publish_date'])[:10])
-for k,v in sorted(bad.items()): print(k,len(v),min(v),max(v))
-by=collections.defaultdict(list)
-for q in r: by[str(q['leaderboard_publish_date'])[:10]].append((round(q['rating']),q['model_name'],q['organization']))
-last={}
-for k in sorted(by): last[k[:7]]=k
-for m,k in last.items():
-    if m<'2025-09': print(k,len(by[k]),sorted(by[k],reverse=True)[:7])
-print([ (k,len(by[k]),max(by[k])) for k in sorted(by) if '2025-04-10'<k<'2025-08-10'])
+for s in ('lmarena-ai/chatbot-arena-leaderboard','lmarena-ai/arena-leaderboard'):
+    try: t=json.loads(get("https://huggingface.co/api/spaces/%s/tree/main?limit=1000"%s,tries=1))
+    except Exception as e: print(s,e); continue
+    fs=[(f['path'],f['size']) for f in t]; print(s,len(fs),fs)
+    base=s
+    pk=sorted(f for f,_ in fs if f.startswith('elo_results_') and f.endswith('.pkl'))
+    for f in (pk[0:1]+pk[len(pk)//2:len(pk)//2+1]+pk[-1:]):
+        b=get("https://huggingface.co/spaces/%s/resolve/main/%s"%(base,f),timeout=120)
+        g=collections.Counter()
+        prev=[]
+        for op,arg,_ in pickletools.genops(b):
+            if op.name in('SHORT_BINUNICODE','BINUNICODE','UNICODE'): prev=(prev+[arg])[-2:]
+            if op.name=='STACK_GLOBAL': g[tuple(a[:60] for a in prev)]+=1
+            if op.name=='GLOBAL': g[arg]+=1
+        print(f,len(b),g)

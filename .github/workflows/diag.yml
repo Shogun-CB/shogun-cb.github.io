@@ -5,7 +5,7 @@ jobs:
   d:
     runs-on: ubuntu-latest
     timeout-minutes: 25
-    strategy: {fail-fast: false, matrix: {p: [arena2]}}
+    strategy: {fail-fast: false, matrix: {p: [files]}}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
