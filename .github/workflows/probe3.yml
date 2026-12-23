@@ -10,7 +10,8 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      matrix: {j: [titles, xb2]}
+      max-parallel: 4
+      matrix: {j: [xs 6951, xs 707549, xs 319201, xs 1045810, xs 2488, xs 50863, xs 1835632, xs 723125, xs 2023554, xs 24741, xs 820313, xs 820318, xs 18230, xs 26172, xs 1996810, xs 1341439, xs 1571996]}
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q openpyxl; python3 -u probe3/p.py ${{ matrix.j }}

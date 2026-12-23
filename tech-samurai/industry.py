@@ -110,7 +110,8 @@ def flash(d, raw):
 
 
 KCS = {"디램": "8542321010", "묶음 메모리": "8542323000", "낸드": "8542321030", "기판": "853400", "적층세라믹콘덴서": "853224", "동박적층판": "741021",
-       "반도체 장비": "848620", "후공정·이송 장비": "848640", "대형 변압기": "850423", "중형 변압기": "850422", "전력 케이블": "854460"}
+       "반도체 장비": "848620", "후공정·이송 장비": "848640", "대형 변압기": "850423", "중형 변압기": "850422", "전력 케이블": "854460",
+       "서버": "847150", "컴퓨터 부품": "847330", "SSD": "852351", "검사 장비": "903082"}
 CTY = {"묶음 메모리": ("exp", ["대만", "홍콩", "중국", "말레이시아", "베트남"]), "반도체 장비": ("imp", ["네덜란드", "일본", "미국", "싱가포르", "말레이시아"]),
        "대형 변압기": ("exp", ["미국"])}
 
@@ -153,7 +154,7 @@ def kcs(d, raw):
     last = min(max(S) for S in R.values())
     x = span("2018-01", last)
     A = lambda n, f, k=1e3: [round(R[n + "A"][m][f] / k, 1) for m in x]                    # 천 달러 → mil USD
-    o = {"x": x, "exp": {n: A(n, "e") for n in KCS if n != "반도체 장비" }, "imp": {"반도체 장비": A("반도체 장비", "i")},
+    o = {"x": x, "exp": {n: A(n, "e") for n in KCS if n != "반도체 장비" }, "imp": {n: A(n, "i") for n in ("반도체 장비", "서버", "검사 장비")},
          "eq": {"전공정 장비": A("반도체 장비", "e"), "후공정·이송 장비": A("후공정·이송 장비", "e")},
          "unit": {n: [round(R[n + "A"][m]["e"] / R[n + "A"][m]["w"] / 1e3, 1) if R[n + "A"][m]["w"] else None for m in x] for n in ("디램", "묶음 메모리", "낸드")}}   # 천 USD/kg
     for n, (f, cs) in CTY.items():
@@ -505,10 +506,13 @@ def fred(d, raw):
         r = [ln.split(",") for ln in get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=2017-01-01" % i).decode().splitlines()[1:]]
         return {a[:7]: float(b) for a, b in r if b not in ("", ".")}
     for key, ids, k in (("job", {"컴퓨터 시스템 설계": "CES6054150001", "콜센터·사무 대행": "CES6056140001", "데이터센터·호스팅": "CES5051800001"}, 10),    # 만 명
-                        ("ppi", {"변압기": "PCU335311335311", "배전반·개폐기": "PCU335313335313"}, 1), ("elec", {"수주잔고": "A35SUO", "신규 수주": "A35SNO"}, 1)):
+                        ("ppi", {"변압기": "PCU335311335311", "배전반·개폐기": "PCU335313335313"}, 1), ("elec", {"수주잔고": "A35SUO", "신규 수주": "A35SNO"}, 1),
+                        ("px", {"수입 반도체": "IR21320", "미국산 서버": "PCU3341113341115", "전자부품": "WPU1178", "소비자 컴퓨터": "CUSR0000SEEE01"}, 1),
+                        ("ip", {"반도체": "IPG3344S", "컴퓨터": "IPG3341S", "반도체 공장 가동률": "CAPUTLG3344S"}, 1),
+                        ("fuel", {"천연가스": "MHHNGSP", "우라늄": "PURANUSDM"}, 1)):
         s = {n: f(i) for n, i in ids.items()}
         x = span("2017-01", min(max(v) for v in s.values()))
-        d[key] = keep(d.get(key), {"x": x, "v": {n: [None if v.get(m) is None else round(v[m] / k, 1) for m in x] for n, v in s.items()}}, key)
+        d[key] = keep(d.get(key), {"x": x, "v": {n: [None if v.get(m) is None else round(v[m] / k, 2 if key == "fuel" else 1) for m in x] for n, v in s.items()}}, key)
     a, b = f("A679RC1Q027SBEA"), f("B985RC1Q027SBEA")          # 정보처리장비+소프트웨어, 소프트웨어. 1년으로 부풀린 값이라 4로 나눈다
     q = lambda s: {"%dQ%s" % ((int(m[5:]) + 2) // 3, m[2:4]): v / 4 for m, v in s.items() if m >= "2018"}
     a, b = q(a), q(b)
@@ -653,23 +657,26 @@ def layoff(d, raw):
 
 def ms_month(m):
     j = json.loads(get("https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/%s-%s" % (m[:4], MN[int(m[5:]) - 1][:3].title()), headers={"Accept": "application/json"}, timeout=180))
-    n = 0
+    n = c = 0
     for v in j["Vulnerability"]:
         tag = next((a.get("Value") or "" for a in v.get("Notes", []) if a.get("Type") == 7), "")
-        n += v["CVE"].startswith("CVE") and tag.lower() not in ("mariner", "azure linux") and "chromium" not in tag.lower()
-    return m, n
+        ok = v["CVE"].startswith("CVE") and tag.lower() not in ("mariner", "azure linux")
+        n += ok and "chromium" not in tag.lower()
+        c += ok and "chromium" in tag.lower()
+    return m, [n, c]
 
 
 def ms(d, raw):
     R = raw.setdefault("ms", {})
+    for m in [m for m, v in R.items() if isinstance(v, int)]: del R[m]      # 크롬 엔진 수를 세기 전에 쌓은 것
     end = THIS if NOW.day >= 16 else add_m(THIS, -1)          # 매달 둘째 화요일에 나온다
     want = [m for m in span("2022-01", end) if m not in R or m >= add_m(end, -1)]
     with concurrent.futures.ThreadPoolExecutor(3) as ex:
         for m, n in ex.map(ms_month, want):
-            if n < 20: raise RuntimeError("마이크로소프트 %s: %d건뿐" % (m, n))
+            if n[0] < 20: raise RuntimeError("마이크로소프트 %s: %s건뿐" % (m, n))
             R[m] = n
     x = span("2022-01", end)
-    d["ms"] = {"x": x, "v": {"취약점": [R[m] for m in x]}}
+    d["ms"] = {"x": x, "v": {"취약점": [R[m][0] for m in x], "크롬": [R[m][1] for m in x]}}
 
 
 def gov(d, raw):
@@ -696,20 +703,139 @@ def debt(d, raw):
     d["debt"] = keep(d.get("debt"), table(s, 1e9, nd=1), "debt")
 
 
+ST = {"VA": "버지니아", "OH": "오하이오", "AZ": "애리조나", "TX": "텍사스", "IN": "인디애나", "NE": "네브래스카"}
+
+
 def elecp(d, raw):
     import openpyxl
     w = openpyxl.load_workbook(io.BytesIO(get("https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx", timeout=180)), read_only=True, data_only=True)["Monthly-States"]
-    a = collections.defaultdict(lambda: [0, 0])
+    a, b = collections.defaultdict(lambda: [0, 0]), {}
     for i, r in enumerate(w.iter_rows(values_only=True)):
         if i == 0 and (r[4], r[8]) != ("RESIDENTIAL", "COMMERCIAL"): raise RuntimeError("전기요금 표 모양이 바뀜")
         if not isinstance(r[0], (int, float)) or r[0] < 2017: continue
         m = "%d-%02d" % (r[0], r[1])
+        if r[2] in ST: b[ST[r[2]], m] = r[9]
         for n, k in (("가정용", 4), ("상업용", 8)):
             for st in ("미국", "버지니아") if r[2] == "VA" else ("미국",):
                 if isinstance(r[k], (int, float)) and isinstance(r[k + 1], (int, float)):
                     a[st + " " + n, m][0] += r[k]; a[st + " " + n, m][1] += r[k + 1]
     x = span("2017-01", max(m for _, m in a))
+    d["state"] = keep(d.get("state"), {"x": x, "v": {n: [round(b[n, m] / 1e6, 2) for m in x] for n in ST.values()}}, "state")          # MWh → TWh
     d["elecp"] = keep(d.get("elecp"), {"x": x, "v": {n: [round(a[n, m][0] * 1000 / a[n, m][1], 1) for m in x] for n in ("미국 가정용", "미국 상업용", "버지니아 가정용", "버지니아 상업용")}}, "elecp")
+
+
+# ---------- 대만 재정부·에포크 AI·허깅페이스 ----------
+def twx(d, raw):
+    """대만 세관 수출. 세로는 달(민국 기년), 가로는 품목"""
+    r = list(csv.reader(io.StringIO(get("https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8121&cycle=41&outmode=12"
+        "&compmode=00&outkind=1&fld0=1&codlst0=1101111010100011110111100111110110100&utf=1", timeout=90).decode("utf-8-sig"))))
+    c = {n: next(i for i, h in enumerate(r[0]) if h.endswith(k) and "百萬美元" in h) for n, k in (("서버·통신장비", "資通與視聽產品"), ("반도체·전자부품", "電子零組件"), ("전체", "總計"))}
+    s = {}
+    for a in r[1:]:
+        g = re.fullmatch(r"(\d+)年 ?(\d+)月", a[0].strip())
+        if g and int(g[1]) >= 107: s["%d-%02d" % (int(g[1]) + 1911, int(g[2]))] = {n: num(a[i]) for n, i in c.items()}
+    x = span("2018-01", max(s))
+    d["twx"] = keep(d.get("twx"), {"x": x, "v": {n: [round(s[m][n]) for m in x] for n in c}}, "twx")
+
+
+EP = "https://epoch.ai/data/"
+
+
+def epoch(d, raw):
+    rd = lambda b: list(csv.DictReader(io.StringIO(b.decode("utf-8"))))
+    a = {r["date"][:7]: float(r["value"]) for r in rd(get(EP + "ai-impacts/series/cps-swe-employment-all-ages.csv"))}
+    x = span("2020-01", max(a))
+    d["swe"] = keep(d.get("swe"), {"x": x, "v": {"개발자": [None if m not in a else round(a[m] / 1e4) for m in x]}}, "swe")                       # 만 명
+    a = {"%dQ%s" % ((int(r["date"][5:7]) + 2) // 3, r["date"][2:4]): int(r["value"]) for r in rd(get(EP + "ai-impacts/series/uk-data-breach-reports-cyber-attacks-quarterly.csv"))}
+    d["uk"] = keep(d.get("uk"), table({"신고": a}, 1, "1Q19"), "uk")
+    N = {("arxiv", "math"): "수학", ("arxiv", "physics"): "물리", ("arxiv", "stat"): "통계", ("biorxiv", "biology"): "생물"}
+    s = collections.defaultdict(dict)
+    for r in rd(get(EP + "ai_research_use_monthly.csv")):
+        k = N.get((r["source"], r["field"]))
+        if k and not r["subfield"] and int(r["examined"]) >= 200: s[k][r["period"]] = 100 * int(r["acknowledged"]) / int(r["examined"])
+    x = span("2023-01", min(max(v) for v in s.values()))
+    d["paper"] = keep(d.get("paper"), {"x": x, "v": {n: [None if m not in s[n] else round(s[n][m], 1) for m in x] for n in N.values()}}, "paper")
+    z = zipfile.ZipFile(io.BytesIO(get(EP + "frontier_lab_hiring.zip", timeout=180)))
+    c = {"Go-to-market": "영업·고객 지원", "Corporate": "경영 지원", "Product": "제품 개발", "Research": "연구", "Compute": "데이터센터·컴퓨팅"}
+    H = collections.defaultdict(collections.Counter)
+    for r in rd(z.read("frontier_lab_hiring_open_roles_by_category.csv")):
+        n = int(r["open_postings"])
+        H[r["date"]][{"OpenAI": "오픈AI", "Anthropic": "앤트로픽"}[r["lab"]]] += n
+        if r["category"] in c: H[r["date"]][c[r["category"]]] += n
+    wk = {}                                                      # 한 주에 하나: 그 주 마지막 날
+    for t in sorted(H): wk[datetime.date.fromisoformat(t).isocalendar()[:2]] = t
+    x = [t for t in wk.values() if len(H[t]) >= 7]
+    d["hire"] = {"x": x, "v": {n: [H[t][n] for t in x] for n in ("오픈AI", "앤트로픽", *c.values())}}
+
+
+FAM = {"큐원": "qwen|qwq", "라마": "llama", "젬마": "gemma", "미스트랄": "mistral|mixtral|ministral|magistral|devstral", "딥시크": "deepseek", "오픈AI": "gpt-oss"}
+
+
+def hub(d, raw):
+    """허깅페이스 모델 목록(apache-2.0): 그 달에 새로 올라온 파생 모델을, 올린 사람 수로 센다. 한 사람이 수만 개씩 올리는 달이 있어 모델 수는 못 쓴다"""
+    import duckdb
+    c = duckdb.connect()
+    c.execute("install httpfs; load httpfs; set enable_progress_bar=false")
+    q = c.execute("""with t as (select strftime(createdAt,'%Y-%m') m, author a, lower(baseModels.models[1].id) b
+        from read_parquet('https://huggingface.co/datasets/cfahlgren1/hub-stats/resolve/main/models.parquet') where baseModels is not null and createdAt >= '2023-07-01')
+        select m, count(distinct a), """ + ", ".join("count(distinct case when regexp_matches(b, '%s') then a end)" % r for r in FAM.values()) + " from t group by 1 order by 1").fetchall()
+    s = {r[0]: r[1:] for r in q}
+    x = span("2023-07", add_m(THIS, -1))
+    if any(s[m][0] < 300 for m in x): raise RuntimeError("허깅페이스 올린 사람이 너무 적음 %s" % s)
+    d["hub"] = keep(d.get("hub"), {"x": x, "v": {n: [s[m][i] for m in x] for i, n in enumerate(["전체", *FAM])}}, "hub")
+
+
+# ---------- 공시 원자료(XBRL)에서 사업부·나라별 매출 ----------
+# 이름: (회사 번호, {항목: 항목 이름표 정규식}). 이름표는 차원 값들을 소문자로 | 로 이은 것(순서는 가나다). "" 은 회사 전체
+XB = {}
+TAGS = {"Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet"}
+
+
+def xfacts(cik, acc):
+    """분기·누적·연간 매출 줄만: [(시작, 끝, 이름표, 값)]"""
+    import xml.etree.ElementTree as E
+    B = "https://www.sec.gov/Archives/edgar/data/%d/%s/" % (cik, acc.replace("-", ""))
+    n = [a["name"] for a in json.loads(get(B + "index.json"))["directory"]["item"]]
+    f = [a for a in n if a.endswith("_htm.xml")] or [a for a in n if re.search(r"-\d{8}\.xml$", a)]
+    if not f: return []
+    X, D, C, out = "{http://www.xbrl.org/2003/instance}", "{http://xbrl.org/2006/xbrldi}", {}, {}
+    t = E.fromstring(get(B + f[0], timeout=120))
+    for k in t.iter(X + "context"):
+        p = k.find(X + "period")
+        a, b = p.findtext(X + "startDate"), p.findtext(X + "endDate")
+        dim = [e for e in k.iter(D + "explicitMember")]
+        m = sorted(re.sub("member$|segment(member)?$", "", (e.text or "").split(":")[-1].strip().lower()) for e in dim)
+        m = [e for e in m if e not in ("operatingsegments", "operatingsegmentsexcludingintersegmentelimination", "operating")]
+        if a and len(m) < 3 and (m or not dim): C[k.get("id")] = (a.strip(), b.strip(), "|".join(m))
+    for e in t:
+        c = C.get(e.get("contextRef"))
+        if c and e.tag.split("}")[1] in TAGS and (e.text or "").strip(): out.setdefault(c, float(e.text))
+    return [(*c, v) for c, v in out.items()]
+
+
+def xseg(cik, want, R):
+    """{항목: {분기: 값}}. 4분기는 연간에서 앞 세 분기를 빼서 낸다. 나중에 낸 서류의 숫자가 앞선다"""
+    docs = [t for t in sec_docs(cik, ("10-Q", "10-K")) if t[3] not in R]
+    def one(t):
+        o = []
+        for a, b, m, v in xfacts(cik, t[3]):
+            k = next((k for k, r in want.items() if re.fullmatch(r, m)), None)
+            if k is not None: o.append([k, a, b, v])
+        return t, o
+    with concurrent.futures.ThreadPoolExecutor(3) as ex:
+        for t, o in ex.map(one, docs): R[t[3]] = [t[1], o]
+    P = {}
+    for day, o in sorted(R.values()):
+        for k, a, b, v in o: P[k, a, b] = v
+    out = collections.defaultdict(dict)
+    n = lambda a, b: (datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a)).days
+    for (k, a, b), v in P.items():
+        if 80 < n(a, b) < 100: out[k][cal(b)] = v
+    for (k, a, b), v in P.items():
+        if 350 < n(a, b) < 380 and cal(b) not in out[k]:
+            q = [e for (k2, a2, b2), e in P.items() if k2 == k and 80 < n(a2, b2) < 100 and a2 >= a and b2 < b]
+            if len(q) == 3: out[k][cal(b)] = v - sum(q)
+    return {k: {q: e for q, e in v.items() if qkey(q) >= qkey("1Q18")} for k, v in out.items()}
 
 
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "layoff": 2, "ms": 2, "elecp": 4,
@@ -726,7 +852,7 @@ def stale(d):
     return out
 
 
-JOBS = ["flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp"]
+JOBS = ["twx", "epoch", "hub", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp"]
 
 
 def main():

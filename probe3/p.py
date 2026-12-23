@@ -1,4 +1,4 @@
-import json,sys,re,urllib.request,urllib.parse,io,zipfile,collections,time,html,csv,os
+import datetime,json,sys,re,urllib.request,urllib.parse,io,zipfile,collections,time,html,csv,os
 UA={"User-Agent":"Mozilla/5.0 (compatible; tech-samurai-bot/1.0)"}
 def get(u,data=None,h={},t=60):
     for i in range(3):
@@ -131,4 +131,20 @@ def xb2():
                     z=("|".join("%s=%s"%(k.replace("Axis","")[-16:],v.replace("Member","")) for k,v in q[2].items()),a.text[:-6])
                     if z not in seen: seen.add(z);print(" ",*z)
         except Exception as e: print("!!",n,repr(e)[:200])
+def xs():
+    sys.path.insert(0,"tech-samurai");import industry as I,concurrent.futures as cf
+    c=int(sys.argv[2]);docs=I.sec_docs(c,("10-Q","10-K"));S=collections.defaultdict(dict)
+    def g(t):
+        try: return t,I.xfacts(c,t[3])
+        except Exception as e: return t,repr(e)[:80]
+    with cf.ThreadPoolExecutor(3) as ex:
+        for t,f in ex.map(g,docs):
+            if not f or isinstance(f,str): print("없음",t[:3],f);continue
+            for a,b,m,v in f:
+                n=(datetime.date.fromisoformat(b)-datetime.date.fromisoformat(a)).days
+                if 80<n<100 and b==t[2]: S[m][I.cal(b)]=v
+    print("공시",len(docs))
+    for m in sorted(S,key=lambda m:-len(S[m])):
+        q=sorted(S[m],key=I.qkey)
+        if len(q)>2 or q[-1][2:]=="26": print(len(q),m[:80],q[0],round(S[m][q[0]]/1e6),q[-1],round(S[m][q[-1]]/1e6))
 globals()[sys.argv[1]]()
