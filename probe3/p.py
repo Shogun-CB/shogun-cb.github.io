@@ -146,16 +146,19 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import urllib.request,re,csv,io
+    import urllib.request,re,csv,io,collections
     def g(u,t=90):
         r=urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"})
         return urllib.request.urlopen(r,timeout=t).read().decode("utf-8-sig","replace")
-    for u in ("https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=10000&kind=21&type=4&funid=i8142&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&cod01=1&cod15155=1&utf=1",
-      "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=10000&kind=21&type=4&funid=i8142&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codspc0=1,1,&codspc1=5154,3,&utf=1",
-      "https://web02.mof.gov.tw/njswww/webMain.aspx?sys=220&ym=9000&kind=21&type=4&funid=i8162&cycle=41&outmode=12&compmode=00&outkind=1&fld0=1&codlst0="+"1"*58+"&utf=1"):
+    for u in ("https://epoch.ai/data/eci_scores.csv",):
         try:
-            t=g(u); R=list(csv.reader(io.StringIO(t))); print("@@",len(t),len(R)); print([ (i,h) for i,h in enumerate(R[0]) if len(R[0])<9 or "半導體" in h])
-            k=[i for i,h in enumerate(R[0]) if len(R[0])<9 or "半導體" in h]
-            for r in R[1:4]+R[-20:]: print([r[i] for i in [0]+k if i<len(r)])
-        except Exception as e: print(repr(e))
+            t=g(u); R=list(csv.DictReader(io.StringIO(t))); print("@@",u,len(t),len(R)); print(list(R[0])); 
+            for r in R[:4]+R[-3:]: print(r)
+            for k in R[0]:
+                c=collections.Counter(r[k] for r in R)
+                if len(c)<70: print(k,c.most_common(70))
+            dk=[k for k in R[0] if "date" in k.lower()][0]; sk=[k for k in R[0] if "eci" in k.lower() or "score" in k.lower()]
+            print(sk); 
+            for r in sorted(R,key=lambda r:r[dk])[-45:]: print([v[:60] for v in r.values()])
+        except Exception as e: print(u,repr(e))
 globals()[sys.argv[1]]()
