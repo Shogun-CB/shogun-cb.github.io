@@ -10,7 +10,7 @@ jobs:
     timeout-minutes: 15
     strategy:
       fail-fast: false
-      matrix: {j: [xb, kc, hf, ep3, eia, tw, fts, oth]}
+      matrix: {j: [titles, xb2]}
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q openpyxl; python3 -u probe3/p.py ${{ matrix.j }}

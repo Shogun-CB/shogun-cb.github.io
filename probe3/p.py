@@ -107,4 +107,28 @@ def oth():
             r=[a for a in get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=1990-01-01"%i).decode().splitlines()[1:] if a.split(",")[1] not in("",".")];print(i,len(r),r[0],r[-13],r[-3:])
         except Exception as e: print("!!",i,repr(e)[:100])
     for u in ("https://wikimedia.org/api/rest_v1/metrics/pageviews/per-article/all-access/en.wikipedia/user/monthly/en.wikipedia.org/2022010100/2026120100",):T(g,u)
+def titles():
+    for i in ("IR213","IR21320","IR21300","IR21301","WPU1178","PCU3341113341115","IPG3344S","IPG3341S","CAPUTLG3344S","CUSR0000SEEE01","PURANUSDM","MHHNGSP","IR21380","IR40700"):
+        try: print(i,re.search(r"<title>(.*?)</title>",get("https://fred.stlouisfed.org/series/"+i).decode("utf8","replace"),re.S)[1].strip()[:200])
+        except Exception as e: print("!!",i,repr(e)[:80])
+def xb2():
+    import xml.etree.ElementTree as E
+    from datetime import date as d
+    for n,c in (("AMAT",6951),("LRCX",707549),("KLAC",319201),("CMI",26172),("APH",820313),("GEV",1996810),("MRVL",1835632),("AVGO",1730168),("MU",723125),("STX",1137789),("SNDK",2023554),("COHR",820318),("LITE",1633978),("CIEN",936395),("ETN",1551182),("VRT",1674101),("PWR",1050915),("ORCL",1341439),("EQIX",1101239)):
+        try:
+            r=J("https://data.sec.gov/submissions/CIK%010d.json"%c)["filings"]["recent"]
+            i=next(i for i,f in enumerate(r["form"]) if f=="10-Q");acc=r["accessionNumber"][i].replace("-","");rep=r["reportDate"][i]
+            L=J("https://www.sec.gov/Archives/edgar/data/%d/%s/index.json"%(c,acc))["directory"]["item"]
+            x=[a["name"] for a in L if a["name"].endswith("_htm.xml")][0]
+            b=get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s"%(c,acc,x));t=E.fromstring(b)
+            X="{http://www.xbrl.org/2003/instance}";D="{http://xbrl.org/2006/xbrldi}";C={}
+            for k in t.iter(X+"context"):
+                p=k.find(X+"period");C[k.get("id")]=(p.findtext(X+"startDate"),p.findtext(X+"endDate"),{a.get("dimension").split(":")[1]:a.text.split(":")[1] for a in k.iter(D+"explicitMember")})
+            print("@@",n,rep,len(b));seen=set()
+            for a in t:
+                tag=a.tag.split("}")[1];q=C.get(a.get("contextRef"))
+                if q and q[1]==rep and q[0] and len(q[2])<3 and tag in ("Revenues","RevenueFromContractWithCustomerExcludingAssessedTax","RevenueFromContractWithCustomerIncludingAssessedTax","SalesRevenueNet") and a.text and 80<(d.fromisoformat(q[1])-d.fromisoformat(q[0])).days<100:
+                    z=("|".join("%s=%s"%(k.replace("Axis","")[-16:],v.replace("Member","")) for k,v in q[2].items()),a.text[:-6])
+                    if z not in seen: seen.add(z);print(" ",*z)
+        except Exception as e: print("!!",n,repr(e)[:200])
 globals()[sys.argv[1]]()
