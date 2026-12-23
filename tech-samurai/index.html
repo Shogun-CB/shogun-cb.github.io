@@ -55,7 +55,8 @@ td small{font-size:7px;top:1px;right:1px}td.r{font-size:12.3px;letter-spacing:-.
 </style></head><body><div class="wrap">
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Tech Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
-<script src="industry.js?v=1224f"></script>
+<script src="guide.js?v=1224a"></script>
+<script src="industry.js?v=1224g"></script>
 <script src="keyed.js?v=1224f"></script>
 <script>
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
@@ -81,7 +82,7 @@ function pack(o,a,b,cap,ex=0){
  const val=(v,l)=>{const r=v.raw,ok=l.filter(i=>v[i]!=null);if(!ok.length)return null;if(r){const q=ok.filter(i=>r[i+v.d]!=null&&r[i+v.d-v.k]>0),t=d=>q.reduce((c,i)=>c+r[i+v.d-d],0);if(q.length)return (t(0)/t(v.k)-1)*100}return ok.reduce((c,i)=>c+v[i],0)/ok.length};
  const pb=bin(o.part);
  return{...o,nm,of,bin,x,s:o.s.map(s=>({...s,v:use.map(l=>val(s.v,l)),fc:s.fc==null?s.fc:bin(s.fc)})),fc:o.fc==null?o.fc:bin(o.fc),cut:o.cut==null?o.cut:bin(o.cut),part:pb>=0&&pb<x.length&&lone(pb)?pb:-1,ev:(o.ev||[]).map(([i,n])=>[bin(i),n])}}
-function chart(card,O){if(O.bar)O.all??=1;let o=O;
+function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc??=s.v.fc;s.gd=1}}); /* gd: 회사 가이던스(guide.js) */let o=O;
  const n=o.x.length,grp=groups[o.grp||Symbol()]??={a:0,b:0,init:0,list:[]};if(o.grp)groups[o.grp]=grp;
  const cap=()=>grp.cap??=o0.cap&&!phone()?o0.cap:phone()?o0.cap?22:Math.max(o0.defm||Math.round((o0.def||0)*.55),22):Math.max(o0.def||0,40),sr=card.querySelector('.src'),s0=sr.textContent,o0=O;
  if(!grp.init){grp.init=1;grp.b=n-1;grp.a=o.def?Math.max(0,n-(phone()?(o.defm||Math.round(o.def*.55)):o.def)):0}
@@ -105,7 +106,8 @@ function chart(card,O){if(O.bar)O.all??=1;let o=O;
   const y=v=>fl!=null&&v<fl?t+pw-bd+bd*(.28+.5*(fl-v)/(fl-vm)):t+(pw-bd)*(1-(v-lo)/(hi-lo));X=i=>l+step*(i-a+.5);M={w,l,step,a,b};let h='',top='';const box=[];
   for(let v=Math.ceil(lo/tk)*tk;v<=hi;v+=tk){v=+v.toFixed(6);h+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#53616e':'#2a3540'}"/><text x="${l-7}" y="${y(v)+5}" text-anchor="end" font-size="${m?12:16}" font-weight="700">${o.tick?o.tick(v):+v.toFixed(2)}</text>`;const W=tw(''+ +v.toFixed(2),m?12:16);box.push([l-7-W,y(v)-(m?5:7),l-7,y(v)+(m?5:6)])}
   if(o.base)h+=`<line x1="${l}" x2="${w-r}" y1="${y(o.base[0])}" y2="${y(o.base[0])}" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${l+6}" y="${y(o.base[0])-7}" font-size="${m?13:18}" font-weight="800">${o.base[1]}</text>`,box.push([l+6,y(o.base[0])-(m?17:22),l+6+tw(o.base[1],m?13:18),y(o.base[0])-4]);
-  if(o.fc!=null&&o.fc<=b){const fx=l+step*(Math.max(o.fc,a)-a);h+=`<rect x="${fx}" y="${t-10}" width="${w-r-fx}" height="${H-bt-t+10}" fill="#fff" opacity=".06"/><text x="${w-r-6}" y="${t+(m?4:6)}" text-anchor="end" font-size="${m?13:18}" font-weight="800">전망</text>`;const W=tw('전망',m?13:18);box.push([w-r-6-W,t-(m?8:11),w-r-6,t+(m?6:9)])}
+  const gf=Math.min(...on().filter(s=>s.gd&&s.v.slice(s.fc,b+1).some(v=>v!=null)).map(s=>s.fc)),fs=o.fc!=null?o.fc:gf,fn=o.fc!=null?'전망':'가이던스';
+  if(fs<=b){const fx=l+step*(Math.max(fs,a)-a);h+=`<rect x="${fx}" y="${t-10}" width="${w-r-fx}" height="${H-bt-t+10}" fill="#fff" opacity=".06"/><text x="${w-r-6}" y="${t+(m?4:6)}" text-anchor="end" font-size="${m?13:18}" font-weight="800">${fn}</text>`;const W=tw(fn,m?13:18);box.push([w-r-6-W,t-(m?8:11),w-r-6,t+(m?6:9)])}
   (o.ev||[]).forEach(([i,n])=>{if(i<a||i>b)return;const W=tw(n,m?13:18),ex=Math.max(l+2,Math.min(X(i)-W/2,w-r-W));h+=`<text x="${ex}" y="${t+(m?4:6)}" font-size="${m?13:18}" font-weight="800">${n}</text><line x1="${X(i)}" x2="${X(i)}" y1="${t+(m?9:13)}" y2="${H-bt}" stroke="#fff" stroke-width="1.3" stroke-dasharray="3 5" opacity=".55"/>`;box.push([ex,t-(m?8:11),ex+W,t+(m?6:9)])});
   const every=Math.ceil((m?12:16)/step);
   for(let i=a;i<=b;i++){if((b-i)%every)continue;h+=flat?`<text x="${X(i)}" y="${H-bt+(m?18:24)}" text-anchor="middle" font-size="${m?12:15}" font-weight="700">${o.x[i]}</text>`:`<text transform="translate(${X(i)+(m?4:5)},${H-bt+8}) rotate(-90)" text-anchor="end" font-size="${m?11:15}" font-weight="700">${o.x[i]}</text>`}
@@ -113,7 +115,7 @@ function chart(card,O){if(O.bar)O.all??=1;let o=O;
   const S=on(),ends=[],todo=[];let far=0;
   const segs=[];
   S.forEach(s=>{let d='',d2='',pen='M',last;for(let i=a;i<=b;i++){const v=s.v[i];if(v==null){if(!o.join)pen='M';continue}if(i===o.cut)pen='M';
-    if(bar){const bw=step*.74;h+=`<rect class="p" data-i="${i}" x="${X(i)-bw/2}" width="${bw}" y="${Math.min(y(v),y(0))}" height="${Math.max(1,Math.abs(y(0)-y(v)))}" fill="${s.c}"${i===o.part?' opacity=".5"':''}/>`}
+    if(bar){const bw=step*.74;h+=`<rect class="p" data-i="${i}" x="${X(i)-bw/2}" width="${bw}" y="${Math.min(y(v),y(0))}" height="${Math.max(1,Math.abs(y(0)-y(v)))}" fill="${s.c}"${i===o.part?' opacity=".5"':s.gd&&i>=s.fc?` fill-opacity=".3" stroke="${s.c}" stroke-width="${m?1.2:1.8}" stroke-dasharray="${m?'3 2':'5 3'}"`:''}/>`}
     else{const F=o.fc!=null&&i>=o.fc||s.fc!=null&&i>=s.fc,pt=X(i).toFixed(1)+','+y(v).toFixed(1);if(F)d2+=pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L${pt}`:'M'+pt;else d+=pen+pt;if(pen=='L')segs.push([X(last),y(s.v[last]),X(i),y(v)]);pen='L';top+=`<circle class="p" data-i="${i}" cx="${X(i)}" cy="${y(v)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" ${F?`fill="#161d25" stroke="${s.c}" stroke-width="${m?1.4:2}"`:`fill="${s.c}" stroke="#161d25" stroke-width="1.3"`}/>`}
     last=i;todo.push([i,v,s])}
    if(d)h+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-linejoin="round"/>`;
@@ -124,7 +126,7 @@ function chart(card,O){if(O.bar)O.all??=1;let o=O;
   const cross=q=>segs.reduce((c,[x1,y1,x2,y2])=>{if(x2<q[0]||x1>q[2])return c;const at=x=>y1+(y2-y1)*(x-x1)/(x2-x1),u=at(Math.max(q[0],x1)),v=at(Math.min(q[2],x2));return c+(Math.max(u,v)>q[1]+2&&Math.min(u,v)<q[3]-2?1:0)},0);
   /* 선이 여럿이고 칸이 좁으면 숫자 뒤 %는 뺀다(단위는 제목에 있다) */
   const slim=!bar&&S.length>1&&step<tw('-10%',z)*1.1;
-  const sz=([i,v,s])=>{const big=i==o.x.length-1||ends.some(e=>e[1]==s&&e[2]==i),z0=big?z*1.18:z,tx=(s.fc!=null&&i>=s.fc&&ends.some(e=>e[1]==s&&e[2]==i)?'추정 ':'')+(slim?f(v).replace('%',''):f(v)),w0=tw(tx,z0),zz=bar&&w0>step*1.9?Math.max(z0*.8,z0*step*1.9/w0):z0;return{big,tx,zz,W:tw(tx,zz),hh:zz*.76}};
+  const sz=([i,v,s])=>{const big=s.gd?i<s.fc&&!s.v.slice(i+1,s.fc).some(q=>q!=null):i==o.x.length-1||ends.some(e=>e[1]==s&&e[2]==i),z0=big?z*1.18:z,tx=(!s.gd&&s.fc!=null&&i>=s.fc&&ends.some(e=>e[1]==s&&e[2]==i)?'추정 ':'')+(slim?f(v).replace('%',''):f(v)),w0=tw(tx,z0),zz=bar&&w0>step*1.9?Math.max(z0*.8,z0*step*1.9/w0):z0;return{big,tx,zz,W:tw(tx,zz),hh:zz*.76}};
   /* 막대 숫자: 겹치면 겹친 숫자 바로 위까지만 올린다. 놓는 순서를 몇 가지 해 보고 가장 덜 뜨는 순서를 쓴다 */
   const lift=(i,v,W,hh,bx)=>{let by=y(v)-5;for(let k=0;k<30;k++){const c=bx.filter(e=>X(i)-W/2-.5<e[2]&&X(i)+W/2+.5>e[0]&&by-hh-1<e[3]&&by+1>e[1]);if(!c.length)break;by=Math.min(...c.map(e=>e[1]))-1.5}return by-y(v)};
   let list=todo.filter(q=>fl==null||q[1]>=fl).sort((p,q)=>q[0]-p[0]||q[1]-p[1]);
@@ -154,7 +156,7 @@ function chart(card,O){if(O.bar)O.all??=1;let o=O;
  const clr=()=>{tip.style.display='none';svg.querySelector('.cur')?.setAttribute('opacity',0);svg.querySelectorAll('.p[data-f]').forEach(c=>{c.setAttribute('fill',c.dataset.f);delete c.dataset.f})};
  const show=i0=>{clr();const i=o.nm?o.bin(i0):i0;if(i<0||i>=o.x.length)return;const hv=on().filter(s=>s.v[i]!=null);if(!hv.length)return;const c=svg.querySelector('.cur');c.setAttribute('x',X(i)-M.step/2);c.setAttribute('opacity',.1);
   svg.querySelectorAll(`.p[data-i="${i}"]`).forEach(c=>{c.dataset.f=c.getAttribute('fill');c.setAttribute('fill',Y)});
-  tip.innerHTML=o.x[i]+(o.fc!=null&&i>=o.fc?' 전망':i===o.part?' 집계 중':'')+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.c}">${s.n} ${s.fc!=null&&i>=s.fc?'추정 ':''}${(f.tip||f)(s.v[i])}${/\d$/.test(f(s.v[i]))?o.u||'':''}</span>`).join('');tip.style.display='block';
+  tip.innerHTML=o.x[i]+(o.fc!=null&&i>=o.fc?' 전망':i===o.part?' 집계 중':'')+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.c}">${s.n} ${s.fc!=null&&i>=s.fc?s.gd?'가이던스 ':'추정 ':''}${(f.tip||f)(s.v[i])}${/\d$/.test(f(s.v[i]))?o.u||'':''}</span>`).join('');tip.style.display='block';
   const R=svg.getBoundingClientRect(),px=X(i)/M.w*R.width;tip.style.top='6px';tip.style.left=(px>R.width/2?px-tip.offsetWidth-14:px+14)+'px'};
  svg.addEventListener('pointermove',e=>{const i=idx(e),k=o.nm?o.of[i][0]:i;grp.list.forEach(c=>c.show(k))});svg.addEventListener('pointerleave',()=>grp.list.forEach(c=>c.clr()));
  /* 숫자가 선에서 멀어지는 비율(crowd)이 크면: 처음 화면은 기간을 줄이고, 넓게 볼 때는 한 단계 더 크게 묶는다 */
@@ -164,7 +166,7 @@ function chart(card,O){if(O.bar)O.all??=1;let o=O;
  if(!o.nm&&!O.join){const lo=phone()?10:O.fc!=null?16:13;while(bad()&&grp.b-grp.a+1>lo){grp.a++;all()}}else if(o.nm&&bad())fit();
  /* 그래도 몰려 있으면 그 차트만 위아래로 늘린다 */
  if(!O.bar)while(me.crowd>.06&&me.tall<1.4){me.tall+=.13;draw()}}
-const card=(p,t,u,src,o)=>{const e=slot(t);if(e===null)return;if(e){p=e;PUT.out.at(-1).src+=src+' '}const c=$(`<div class="card"><h2>${t} <span>(${u})</span></h2><div class="chart"></div><div class="src">자료: ${src}</div></div>`);p.append(c);if(o.s.length>1){c.lg=$('<div class="lg"></div>');p.append(c.lg);c.classList.add('hl')}chart(c,o)};
+const card=(p,t,u,src,o)=>{const e=slot(t);if(e===null)return;const gn=o.s.filter(s=>s.v.fc!=null).map(s=>s.n);if(gn.length)src+=', 회사 가이던스';if(e){p=e;const c=PUT.out.at(-1);c.src+=src+' ';(c.gn??=[]).push(...gn)}const c=$(`<div class="card"><h2>${t} <span>(${u})</span></h2><div class="chart"></div><div class="src">자료: ${src}</div></div>`);p.append(c);if(o.s.length>1){c.lg=$('<div class="lg"></div>');p.append(c.lg);c.classList.add('hl')}chart(c,o)};
 const note=(p,a,b,c,e)=>{const q=slot();if(q===null)return;(q||p).append($(`<div class="note"><div><b>숫자</b>${a}</div><div><b>출처</b>${b}</div><div><b>의미</b>${c}</div>${e?`<div><b>추정</b>${e}</div>`:''}</div>`))};
 const secM=p=>{const M=(g,name,u,sr,o,v,nt,e={})=>{const k=e.full?-1:o.x.length-1,dn=e.full?z=>z:done,wide=Math.max(...v)>=1e4?2:Math.max(...v)>=1000;card(p,name,u,sr,{grp:g,def:36,bar:1,all:1,part:k,x:o.x.map(mon),u:e.un||'건',f:e.f||int,h:370,hm:310,wide,s:[{n:name,c:B,v}]});
   card(p,name+' YoY','단위: %',sr,{grp:g,def:36,all:1,x:o.x.map(mon),f:pct,h:320,hm:280,wide,names:false,s:[{n:'YoY',c:B,v:dn(yoy(v,12))}]});if(nt.length)note(p,...nt)};return M};
@@ -174,8 +176,8 @@ const qtr=(x,v,f)=>{const k=[],m={};x.forEach((d,i)=>{const q=(Math.floor((+d.sl
 const foot=(p,a)=>{if(PUT){const on=PUT.out.filter(c=>c.on);if(!on.length)return;const src=on.map(c=>c.src).join(' ');
   PUT.foot.push(...a.filter(([,,w])=>!w||on.some(c=>[w].flat().some(k=>c.t.includes(k)))).map(([b,t])=>{if(b!='출처')return[b,t];const l=t.split(' · '),f=l.filter(v=>v.replace(/<[^>]*>|\(.*/g,'').split(/[ ·]/).some(w=>w.length>1&&!['미국','공식','AI'].includes(w)&&src.includes(w)));return[b,(f.length?f:l).join(' · ')]}));return}
  p.append($(`<div class="card foot">${a.map(([b,t])=>`<p><b>${b}</b> ${t}</p>`).join('')}</div>`))};
-const mon=m=>m.slice(2,4)+'년 '+ +m.slice(5)+'월',yoy=(v,k)=>Object.assign(v.map((x,i)=>x!=null&&v[i-k]>0?(x/v[i-k]-1)*100:null),{raw:v,k,d:0});
-const bil=v=>v.map(x=>x==null?null:x/1e3);
+const mon=m=>m.slice(2,4)+'년 '+ +m.slice(5)+'월',yoy=(v,k)=>gKeep(Object.assign(v.map((x,i)=>x!=null&&v[i-k]>0?(x/v[i-k]-1)*100:null),{raw:v,k,d:0}),v);
+const bil=v=>gKeep(v.map(x=>x==null?null:x/1e3),v);
 const cut=(x,v,from)=>{const i=x.findIndex(q=>q>=from);return[x.slice(i),v.map(s=>s.slice(i))]};
 
 /* 자료별로 차트를 그리는 곳. 어느 탭에 놓을지는 아래 MENU 가 정한다 */
@@ -189,9 +191,9 @@ lead:(p,D)=>{const L=D.lead,W=L.dates.map(d=>+d.slice(5,7)+'/'+ +d.slice(8)),n=W
  card(p,'DRAM · eSSD 리드타임','단위: 주','트렌드포스',{x:W,u:'주',h:340,hm:300,def:26,base:[8,'정상 8주'],s:['DRAM','eSSD'].map(k=>({n:k,c:c[k],v:L.items[k].v.map(mid)}))});
  card(p,'정상 대비 몇 배 걸리나','단위: 배','트렌드포스, 배수는 자체 계산',{x:W,u:'배',f:v=>v.toFixed(1),h:560,hm:540,def:26,s:['ABF','MLCC','HDD','DRAM','eSSD','CPU','GPU'].map(k=>({n:k,c:c[k],v:W.map((_,i)=>mult(L.items[k],i))}))});
  foot(p,[['시작점','트렌드포스 주간 표는 2026년 9월 14일이 창간호입니다. CPU는 9월 28일부터 추가됐습니다.'],['GPU 9/21','정상 기준도 20~30주에서 30~40주로 함께 바뀌어, 공급이 나빠진 것은 아닙니다.'],['10/19~11/9','원본 표가 유료라 숫자는 iM증권 재인용 표, 상태 색은 실리콘 인프라 알파 정리본으로 확인했습니다.'],['배수','범위(예: 48~56주)는 가운데 값으로 계산했습니다. 트렌드포스 공식 수치가 아닙니다.'],['출처','<a href="https://insights.trendforce.com/archive">트렌드포스</a> · <a href="https://siliconinfraalpha.substack.com/p/fifteen-weeks-of-the-ai-supply-chain">실리콘 인프라 알파</a>']])},
-capex:(p,D)=>{const q=D.capex,ks=Object.keys(q.s),sum=q.x.map((_,i)=>ks.some(k=>q.s[k][i]==null)?null:ks.reduce((a,k)=>a+q.s[k][i],0)),c={'아마존':O,'마이크로소프트':B,'구글':G,'메타':V,'오라클':P};
- card(p,'빅테크 5사 설비투자 합계','단위: bil USD','미국 증권거래위원회 공시',{grp:'cx',def:36,bar:1,x:q.x,u:'',h:360,hm:300,s:[{n:'5사 합계',c:B,v:bil(sum)}]});
- card(p,'5사 합계 YoY','단위: %','미국 증권거래위원회 공시',{grp:'cx',def:36,x:q.x,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:B,v:yoy(sum,4)}]});
+capex:(p,D)=>{const q=D.capex,ks=Object.keys(q.s),[sx,sum]=gSum(q.x,q.s),c={'아마존':O,'마이크로소프트':B,'구글':G,'메타':V,'오라클':P};
+ card(p,'빅테크 5사 설비투자 합계','단위: bil USD','미국 증권거래위원회 공시',{grp:'cx',def:36,bar:1,x:sx,u:'',h:360,hm:300,s:[{n:'5사 합계',c:B,v:bil(sum)}]});
+ card(p,'5사 합계 YoY','단위: %','미국 증권거래위원회 공시',{grp:'cx',def:36,x:sx,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:B,v:yoy(sum,4)}]});
  card(p,'회사별 설비투자','단위: bil USD','미국 증권거래위원회 공시',{x:q.x,h:540,hm:500,def:16,s:ks.map(k=>({n:k,c:c[k],v:bil(q.s[k])}))});
  const z=D.census,x=z.x.map(mon),s=z.s;
  card(p,'미국 데이터센터 연 환산 건설 지출','단위: bil USD','미국 통계청',{grp:'dc',bar:1,def:36,x,h:360,hm:300,s:[{n:'데이터센터',c:B,v:bil(s['데이터센터'])}]});
@@ -205,7 +207,7 @@ export:(p,D,_,__,___,I)=>{iFlash(p,I);const z=D.customs,x=z.x.map(mon),s=z.s,m='
  card(p,'품목별 수출 YoY','단위: %','관세청',{grp:'e2',def:16,x,f:pct,h:480,hm:440,s:Object.keys(s).map(k=>({n:k,c:c[k],v:yoy(s[k],12)}))});
  foot(p,[['품목 번호','메모리 반도체 854232 · 프로세서·컨트롤러 854231 · 컴퓨터 부품·모듈 847330(메모리 모듈 포함) · SSD 852351'],['갱신','매달 중순 관세청 확정치 기준이라, 매달 1일 나오는 산업부 속보와는 숫자와 묶음이 다릅니다.'],['출처','<a href="https://tradedata.go.kr/">관세청 수출입무역통계</a>']])},
 chip:(p,D)=>{const q=D.rev,o=D.op,c={'엔비디아':G,'브로드컴':O,'마이크론':Y,'인텔':B,'AMD':P,'퀄컴':V,'어플라이드':B,'램리서치':O,'KLA':G},A=['엔비디아','브로드컴','마이크론','인텔','AMD','퀄컴'],E=['어플라이드','램리서치','KLA'];
- const mg=k=>q.x.map((_,i)=>o.s[k]&&o.s[k][i]!=null&&q.s[k][i]?o.s[k][i]/q.s[k][i]*100:null),S=(ks,f)=>ks.map(k=>({n:k,c:c[k],v:f(k)})),src='미국 증권거래위원회 공시';
+ const mg=k=>gFill(q.x,q.x.map((_,i)=>o.s[k]&&o.s[k][i]!=null&&q.s[k][i]?o.s[k][i]/q.s[k][i]*100:null),GD?.opm?.[k]),S=(ks,f)=>ks.map(k=>({n:k,c:c[k],v:f(k)})),src='미국 증권거래위원회 공시';
  card(p,'반도체 회사 매출','단위: bil USD',src,{grp:'c',def:13,x:q.x,h:540,hm:500,off:['인텔','퀄컴'],s:S(A,k=>bil(q.s[k]))});
  card(p,'반도체 회사 매출 YoY','단위: %',src,{grp:'c',def:13,x:q.x,f:pct,h:540,hm:500,off:['인텔','퀄컴'],s:S(A,k=>yoy(q.s[k],4))});
  card(p,'반도체 회사 영업이익률','단위: %',src,{grp:'c',def:13,x:q.x,f:pct,h:540,hm:500,off:['인텔','퀄컴'],s:S(A,mg)});
@@ -272,7 +274,7 @@ sec:(p,_,__,D,____,I)=>{if(!D)return;
  note(p,'기업이 해킹 피해 보험을 다시 들 때 보험료가 1년 전보다 얼마나 변했는지','세계 최대 보험 중개사 마시의 분기 보험지수','플러스로 돌아서면 보험사가 해킹 위험을 더 크게 본다는 뜻')}
  foot(p,[['디도스','서버로 가는 길목(네트워크)을 노린 공격만 셌습니다. 1Q24, 2Q24, 4Q25는 보고서의 증가율과 연간 합계로 계산했습니다. 1Q26과 2Q26은 상반기 합본 보고서를 다룬 기사에서 가져왔고 두 분기 합은 보고서와 같습니다.',['디도스 공격']],['악용된 취약점','미국 사이버보안청이 21년 말 목록을 만들면서 옛 취약점을 한꺼번에 올려 22년 상반기가 높습니다.',['악용']],['의료정보 유출','24년 7월에는 미국 의료 결제 회사 체인지헬스케어 해킹(약 1억 9천만 명)이 들어 있습니다. 해킹이 아닌 분실·도난 신고도 일부 섞여 있습니다.',['의료정보']],['가상자산 해킹','25년 2월은 바이비트(약 1,500 mil USD), 26년 10월은 바이낸스(약 6,300 mil USD) 해킹이 들어 있습니다. 되찾은 돈은 빼지 않았습니다.',['가상자산']],['집계 중','흐린 막대는 아직 끝나지 않은 달과 주입니다. 회사별 취약점과 랜섬웨어 조직별 차트의 마지막 분기도 집계 중입니다. YoY에서는 뺐습니다. 신규 등록 취약점은 최근 석 달 숫자가 나중에 조금 바뀔 수 있습니다.'],['갱신','매일 아침 확인합니다. 한국 신고, 몸값, 디도스는 매일 아침 확인해 새 보고서가 나오면 저절로 붙습니다. 마지막 확인 '+secDay(r.asof)],['출처','<a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0) · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">미국 사이버보안청</a> · <a href="https://nvd.nist.gov/">미국 국립표준기술연구소</a> · <a href="https://hackingincidents.ai/">AI 해킹 인시던트</a> · <a href="https://haveibeenpwned.com/">해브아이빈폰드</a>(CC BY 4.0) · <a href="https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf">미국 보건복지부</a> · <a href="https://blog.cloudflare.com/tag/ddos/">클라우드플레어</a> · <a href="https://apwg.org/trendsreports/">피싱방지실무그룹</a> · <a href="https://defillama.com/hacks">디파이라마</a> · <a href="https://www.marsh.com/en/services/international-placement-services/insights/global-insurance-market-index.html">마시</a> · <a href="https://www.boho.or.kr/">한국인터넷진흥원</a> · <a href="https://coveware.com/ransomware-blog/">코브웨어</a>']])},
 seco:(p,_,__,D)=>{if(!D)return;
- const r=D.ransom,q=D.stocks,W=D.taiwan,n=r.x.length-1,cs='미국 증권거래위원회 공시',ks=Object.keys(q.rev),c={'팔로알토':O,'포티넷':G,'크라우드스트라이크':P,'지스케일러':B,'옥타':V,'센티넬원':T};
+ const r=D.ransom,q=D.stocks,q0=D.act||q,W=D.taiwan,n=r.x.length-1,cs='미국 증권거래위원회 공시',ks=Object.keys(q.rev),c={'팔로알토':O,'포티넷':G,'크라우드스트라이크':P,'지스케일러':B,'옥타':V,'센티넬원':T};
  const S=f=>ks.map(k=>({n:k,c:c[k],v:f(k)})),so={grp:'ss',def:12,all:1,x:q.x};
  card(p,'보안 회사 수주잔고','단위: bil USD',cs,{...so,h:560,hm:520,s:S(k=>bil(q.rpo[k]))});
  card(p,'보안 회사 수주잔고 YoY','단위: %',cs,{...so,f:pct,h:560,hm:520,s:S(k=>yoy(q.rpo[k],4))});
@@ -284,19 +286,19 @@ seco:(p,_,__,D)=>{if(!D)return;
  card(p,'크라우드스트라이크 순증 ARR YoY','단위: %',src,{...w,f:pct,h:320,hm:280,names:false,s:[{n:'YoY',c:B,v:yoy(a.n,4)}]})}
  card(p,'보안 회사 매출','단위: mil USD',cs,{...so,f:int,wide:1,h:560,hm:520,s:S(k=>q.rev[k])});
  card(p,'보안 회사 매출 YoY','단위: %',cs,{...so,f:pct,h:560,hm:520,s:S(k=>yoy(q.rev[k],4))});
- card(p,'보안 회사 영업이익률','단위: %',cs,{...so,floor:-20,f:pct,h:560,hm:520,s:S(k=>q.x.map((_,i)=>q.rev[k][i]&&q.op[k][i]!=null?q.op[k][i]/q.rev[k][i]*100:null))});
+ card(p,'보안 회사 영업이익률','단위: %',cs,{...so,grp:'sm',x:q0.x,floor:-20,f:pct,h:560,hm:520,s:S(k=>q0.x.map((_,i)=>q0.rev[k][i]&&q0.op[k][i]!=null?q0.op[k][i]/q0.rev[k][i]*100:null))});
  if(D.fund){secM(p)('fu','보안 스타트업 투자금','단위: mil USD','핀포인트',D.fund,D.fund.v,[],{full:1,un:' mil USD'});
  secM(p)('fm','보안 회사 인수','단위: 건','핀포인트',D.fund,D.fund.m,['보안 스타트업이 투자받은 금액과, 보안 회사가 팔리거나 합쳐진 건수','보안 전문 채용회사 핀포인트의 월간 집계. 금액을 공개한 투자만 합산','보안에 돈이 몰리는지, 인수 경쟁이 붙는지'],{full:1})}
- const po={grp:'fp',def:q.x.length,all:1,x:q.x};
- card(p,'포티넷 장비 매출','단위: mil USD',cs,{...po,bar:1,f:int,h:370,hm:310,s:[{n:'장비 매출',c:B,v:q.prod}]});
- card(p,'포티넷 장비 매출 YoY','단위: %',cs,{...po,f:pct,h:320,hm:280,names:false,s:[{n:'YoY',c:B,v:yoy(q.prod,4)}]});
+ const po={grp:'fp',def:q0.x.length,all:1,x:q0.x};
+ card(p,'포티넷 장비 매출','단위: mil USD',cs,{...po,bar:1,f:int,h:370,hm:310,s:[{n:'장비 매출',c:B,v:q0.prod}]});
+ card(p,'포티넷 장비 매출 YoY','단위: %',cs,{...po,f:pct,h:320,hm:280,names:false,s:[{n:'YoY',c:B,v:yoy(q0.prod,4)}]});
  const ws=f=>[['란너',B],['에이윈',O]].map(([k,cc])=>({n:k,c:cc,v:f(W.s[k])})),wo={grp:'tw',def:24,all:1,x:W.x.map(mon)};
  card(p,'대만 보안장비 제조사 월매출','단위: 억 대만달러','대만 거래소 공시',{...wo,u:'억 대만달러',f:sm,wide:1,h:440,hm:400,s:ws(v=>v.map(a=>a==null?null:a/100))});
  card(p,'대만 보안장비 제조사 월매출 YoY','단위: %','대만 거래소 공시',{...wo,f:pct,h:440,hm:400,s:ws(v=>yoy(v,12))});
  note(p,'보안장비를 만드는 대만 회사 란너와 에이윈의 월매출','대만 거래소 공시. 매달 10일쯤 전달 매출이 나옴','장비 수요를 분기 실적보다 빨리 보는 참고용. 포티넷 납품은 확인 안 됨');
- const sum=q.x.map((_,i)=>ks.some(k=>q.rev[k][i]==null)?null:ks.reduce((a,k)=>a+q.rev[k][i],0));
- const rq=q.x.map(t=>{const m0=(+t[0]-1)*3+1,ms=[0,1,2].map(j=>r.x.indexOf('20'+t.slice(2)+'-'+String(m0+j).padStart(2,'0')));return ms.some(i=>i<0||i>=n)?null:ms.reduce((a,i)=>a+r.v[i],0)}),from=q.x.indexOf('1Q24');
- card(p,'랜섬웨어 피해 게시글과 보안주 매출 YoY','단위: %','랜섬룩, '+cs,{all:1,x:q.x.slice(from),f:pct,h:440,hm:400,s:[{n:'피해 게시글',c:B,v:yoy(rq,4).slice(from)},{n:'보안 6사 매출',c:Y,v:yoy(sum,4).slice(from)}]});
+ const sum=q0.x.map((_,i)=>ks.some(k=>q0.rev[k][i]==null)?null:ks.reduce((a,k)=>a+q0.rev[k][i],0));
+ const rq=q0.x.map(t=>{const m0=(+t[0]-1)*3+1,ms=[0,1,2].map(j=>r.x.indexOf('20'+t.slice(2)+'-'+String(m0+j).padStart(2,'0')));return ms.some(i=>i<0||i>=n)?null:ms.reduce((a,i)=>a+r.v[i],0)}),from=q0.x.indexOf('1Q24');
+ card(p,'랜섬웨어 피해 게시글과 보안주 매출 YoY','단위: %','랜섬룩, '+cs,{all:1,x:q0.x.slice(from),f:pct,h:440,hm:400,s:[{n:'피해 게시글',c:B,v:yoy(rq,4).slice(from)},{n:'보안 6사 매출',c:Y,v:yoy(sum,4).slice(from)}]});
  foot(p,[['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 팔로알토 8~10월 분기는 3Q입니다. 인수한 회사의 매출과 수주잔고도 들어 있습니다.'],['ARR','구독 계약을 1년 기준으로 환산한 매출입니다. 팔로알토는 차세대 보안 부문만 공개하고, 1Q26부터 인수한 사이버아크·크로노스피어가 들어 있습니다(1Q26 1.6 bil USD). 지스케일러는 2Q25부터 있고 3Q25부터 인수한 레드카나리가 들어 있습니다. YoY는 회사 발표 숫자입니다. 포티넷은 일부 부문만, 옥타는 공개하지 않아 뺐습니다.',['ARR']],['영업이익률','-20% 아래는 맨 밑에 눌러 흐리게 표시했습니다.',['영업이익률']],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>(어닝 사무라이 수집분) · <a href="https://pinpointsearchgroup.com/cybersecurity-industry-reports/">핀포인트</a> · <a href="https://www.tpex.org.tw/">대만 거래소</a> · <a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0)']])},
 ail:(p,_,__,___,A)=>{const D=A&&A.live;if(!D||!D.git)return;
  const c={'클로드 코드':O,'코덱스':B,'코파일럿':V,'커서':G,'앤트로픽':O,'오픈AI':B,'구글':G,'xAI':V,'딥시크':P,'알리바바':T,'V100':P,'A100':V,'B300':O,'B200':Y,'H200':G,'H100':B};
@@ -408,12 +410,12 @@ const TAB={},HOME={},ALL=new Set;
 MENU.forEach(([n,subs])=>subs.forEach(([id,t,list])=>{TAB[id]={n,subs,list};(list||[]).forEach(k=>{if(k[0]=='#')return;ALL.add(k);HOME[k.split('|')[0]]??=id})}));
 /* 한 탭 그리기: 필요한 자료만 돌려 그 탭의 차트만 그리고, 적어 둔 순서로 놓는다 */
 let PUT=null;const dot=k=>k=='출처'||k=='품목 번호';
-const run=(k,p)=>SRC[k](p,D,DR,DS,DA.none&&k!='ail'?null:DA,DI);
+let GA=[];const run=(k,p)=>SRC[k](p,GA[0],DR,GA[1],DA.none&&k!='ail'?null:DA,GA[2]);
 function lay(p,id){const {list}=TAB[id];if(!list)return run(id,p);
  const out=[],foots=[];
  for(const s of new Set(list.filter(k=>k[0]!='#').map(k=>k.split('|')[0]))){PUT={s,id,list,out:[],foot:[]};try{run(s,p)}catch(e){console.error(s,e)}
   out.push(...PUT.out.filter(c=>c.on));foots.push(...PUT.foot);PUT=null}
- if(!out.length)return iNo(p);
+ if(!out.length)return iNo(p);const og=out.filter(c=>c.gn?.length);if(og.length)foots.push(...gFoot(og));
  out.sort((a,b)=>a.on-b.on);const gs=[];out.forEach(c=>{const h=list.slice(0,c.on).findLast(k=>k[0]=='#')||'';if(gs.at(-1)?.h!=h)gs.push({h,el:$(`<section class="grp">${h&&`<h3>${h.slice(2)}</h3>`}</section>`)});gs.at(-1).el.append(c.el)});
  /* 이 탭에 어떤 주제가 있는지: 누르면 그 묶음으로 내려간다 */
  if(gs.length>1){const j=$('<div class="jump"></div>');gs.forEach(g=>{const b=$(`<button>${g.h.slice(2)}</button>`);b.onclick=()=>g.el.scrollIntoView({behavior:'smooth'});j.append(b)});p.append(j)}
@@ -426,9 +428,9 @@ const slot=t=>{if(!PUT)return 0;if(t!=null){const k=PUT.s+'|'+t,i=PUT.list.index
   if(!(/ YoY$/.test(t)&&!ALL.has(k)&&c))PUT.out.push({t,on:i>=0?i+1:!ALL.has(k)&&HOME[PUT.s]==PUT.id?1e3:0,el:document.createDocumentFragment(),src:''})}
  const c=PUT.out.at(-1);return c?.on?c.el:null};
 const at=()=>{const h=location.hash.slice(1);return TAB[h]?h:OLD[h]||'lead'};
-function go(){const k=at(),{subs}=TAB[k];nav.innerHTML=MENU.map(([t,s])=>`<a href="#${s[0][0]}"${s==subs?' class="on" aria-current="page"':''}>${t}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';
+function go(){GA=gApply(D,DS,DI);const k=at(),{subs}=TAB[k];nav.innerHTML=MENU.map(([t,s])=>`<a href="#${s[0][0]}"${s==subs?' class="on" aria-current="page"':''}>${t}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';
  if(subs.length>1)main.append($(`<div class="sub">${subs.map(([i,t])=>`<a href="#${i}"${i==k?' class="on" aria-current="true"':''}>${t}</a>`).join('')}</div>`));lay(main,k)}
 const live=()=>fetch('ai_live.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null);
 const nav=document.getElementById('nav'),main=document.getElementById('main');
-Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),fetch('dram.json',{cache:'no-cache'}).then(r=>r.json()),fetch('security.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('ai.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),live(),fetch('industry.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('keyed.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),document.fonts.load("800 16px '42dot Sans'").catch(()=>{})]).then(([d,e,f,g,l,i,kd])=>{D=d;DI=i;kInit(kd);DR=e;DS=f;DA=g||{};DA.live=l;if(!g)DA.none=1;go();setInterval(()=>document.hidden||live().then(n=>{if(n&&n.at!=DA.live?.at){DA.live=n;if(TAB[at()].list?.some(k=>k.startsWith('ail|')))go()}}),300000);setInterval(()=>document.hidden||fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{if(JSON.stringify(n)!=JSON.stringify(D)){D=n;go()}}).catch(()=>{}),60000);addEventListener('hashchange',()=>{go();scrollTo(0,0)});let s=phone();addEventListener('resize',()=>{if(phone()!=s){s=phone();go()}})}).catch(()=>{main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
+Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),fetch('dram.json',{cache:'no-cache'}).then(r=>r.json()),fetch('security.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('ai.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),live(),fetch('industry.json',{cache:'no-cache'}).then(r=>r.json()).catch(()=>null),fetch('keyed.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),fetch('guide.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).catch(()=>null),document.fonts.load("800 16px '42dot Sans'").catch(()=>{})]).then(([d,e,f,g,l,i,kd,gd])=>{D=d;GD=gd?.g;DI=i;kInit(kd);DR=e;DS=f;DA=g||{};DA.live=l;if(!g)DA.none=1;go();setInterval(()=>document.hidden||live().then(n=>{if(n&&n.at!=DA.live?.at){DA.live=n;if(TAB[at()].list?.some(k=>k.startsWith('ail|')))go()}}),300000);setInterval(()=>document.hidden||fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{if(JSON.stringify(n)!=JSON.stringify(D)){D=n;go()}}).catch(()=>{}),60000);addEventListener('hashchange',()=>{go();scrollTo(0,0)});let s=phone();addEventListener('resize',()=>{if(phone()!=s){s=phone();go()}})}).catch(()=>{main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
 </script></body></html>

@@ -1,10 +1,10 @@
 /* 업계 지표 화면. index.html 의 차트 부품(card·note·foot·yoy …)을 그대로 쓰고 industry.json(industry.py 가 매일 갱신)을 그린다 */
-const kM=x=>x.map(mon),d1=v=>v.toFixed(1),iS=(o,c,f=v=>v,ns=Object.keys(c).filter(n=>o[n]))=>ns.map(n=>({n:c[n]?.n||n,c:c[n]?.c||c[n],v:f(o[n])})),iK=v=>v.map(a=>a==null?null:a/1e3);
+const kM=x=>x.map(mon),d1=v=>v.toFixed(1),iS=(o,c,f=v=>v,ns=Object.keys(c).filter(n=>o[n]))=>ns.map(n=>({n:c[n]?.n||n,c:c[n]?.c||c[n],v:f(o[n])})),iK=v=>gKeep(v.map(a=>a==null?null:a/1e3),v);
 /* 금액은 막대, 전년비는 같은 기간의 꺾은선 */
 const iB=(p,t,u,src,x,v,g,o={})=>{const w={grp:g,def:36,x,all:1};card(p,t,`단위: ${u}`,src,{...w,bar:1,u:' '+u.split(',')[0],h:360,hm:300,s:[{n:t,c:B,v}],...o});
  card(p,t+' YoY','단위: %',src,{...w,f:pct,h:300,hm:260,names:false,wide:o.wide,s:[{n:'YoY',c:B,v:o.y||yoy(v,o.k||12)}],...(o.def?{def:o.def}:{})})};
 /* 여러 선: 금액과 전년비 */
-const iL=(p,t,u,src,x,s,g,o={})=>{const {k=12,hy={},from=0,...r}=o,cut=v=>Object.assign(v.slice(from),v.raw?{raw:v.raw,k:v.k,d:from}:{}),w={grp:g,def:24,x:x.slice(from),all:1,h:480,hm:460,...r};card(p,t,`단위: ${u}`,src,{...w,s:s.map(q=>({...q,v:cut(q.v)})),u:' '+u.split(',')[0]});
+const iL=(p,t,u,src,x,s,g,o={})=>{const {k=12,hy={},from=0,...r}=o,cut=v=>gKeep(Object.assign(v.slice(from),v.raw?{raw:v.raw,k:v.k,d:from}:{}),v,from),w={grp:g,def:24,x:x.slice(from),all:1,h:480,hm:460,...r};card(p,t,`단위: ${u}`,src,{...w,s:s.map(q=>({...q,v:cut(q.v)})),u:' '+u.split(',')[0]});
  card(p,t+' YoY','단위: %',src,{...w,f:pct,...hy,s:s.map(q=>({...q,v:cut(yoy(q.v,k))}))})};
 const iFlash=(p,I)=>{if(!I?.flash)return;const a=I.flash['반도체'],c=I.flash['컴퓨터 주변기기'],n=a['20'].at(-1)==null?-1:a.x.length,cut=v=>v.slice(0,n),x=kM(cut(a.x)),s='관세청 10일 단위 잠정치',w={grp:'fl',def:36,x,all:1};
  card(p,'매달 1~20일 반도체 수출','단위: bil USD',s,{...w,bar:1,u:' bil USD',h:360,hm:300,s:[{n:'반도체',c:B,v:iK(cut(a['20']))}]});
