@@ -1,0 +1,46 @@
+name: 테크사무라이 AI 실시간
+# 깃허브 AI 코드 제출·AI 도구 내려받기·GPU 대여료·모델 순위·전력 자료를 하루 네 번 받는다
+on:
+  schedule:
+    - cron: "41 0,6,12,18 * * *"   # 매일 03:41, 09:41, 15:41, 21:41 KST
+  workflow_dispatch:
+  push:
+    paths: ["tech-samurai/ai_live.py", ".github/workflows/tech-ai-live.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: tech-ai-live-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q pyarrow
+      - name: 자료 받기
+        id: up
+        run: python3 -u tech-samurai/ai_live.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GIT_MIN: ${{ github.event_name == 'schedule' && 25 || 60 }}
+      # 한 곳이 실패해도 나머지에서 받은 것은 올린다
+      - name: 올리기
+        if: always() && steps.up.outcome != 'skipped'
+        run: |
+          git add tech-samurai/ai_live.json
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3; do
+            cp tech-samurai/ai_live.json /tmp/ai_live.json
+            git commit -qm "테크사무라이: AI 실시간 자료 갱신"
+            git push -q origin HEAD:$GITHUB_REF_NAME && exit 0
+            git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
+            cp /tmp/ai_live.json tech-samurai/ai_live.json
+            git add tech-samurai/ai_live.json
+          done
+          exit 1
