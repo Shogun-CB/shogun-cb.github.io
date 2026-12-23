@@ -9,14 +9,18 @@ cloud   어닝사무라이가 모은 아마존·구글 클라우드 매출, 마�
 rpo     미국 증권거래위원회: 클라우드·메모리·전력장비 회사 수주잔고. 아마존은 분기보고서 문장에서 읽는다
 cash    미국 증권거래위원회: 빅테크 5사 영업현금·설비투자·감가상각비, 칩 회사 재고일수
 peers   어닝사무라이가 모은 광통신·저장장치·전력장비 회사 분기 매출
-fred    세인트루이스 연준: 변압기·배전반 생산자물가, 전기장비 신규 수주·수주잔고
+fred    세인트루이스 연준: 변압기·배전반 생산자물가, 전기장비 신규 수주·수주잔고, 반도체·서버 값, 미국 반도체·컴퓨터 생산, 천연가스·우라늄 값
 copper  세계은행 월평균 구리 값
 plant   미국 에너지정보청 860M: 새로 지을 발전소 계획 용량, 연료별
 layoff  챌린저 그레이 월간 보고서 글: 미국 기업 감원 계획과 그중 AI를 까닭으로 든 수
 ms      마이크로소프트 보안 업데이트 안내: 달마다 고친 자기 제품 취약점 수(Azure 리눅스에 든 남의 부품과 크롬 엔진은 뺌)
 gov     미국 연방 지출 공개 사이트: 팔란티어가 받은 정부 계약 금액
 debt    미국 증권거래위원회: 빅테크 5사 장기 빚
-elecp   미국 에너지정보청 861M: 미국·버지니아 전기요금
+elecp   미국 에너지정보청 861M: 미국·버지니아 전기요금, 데이터센터가 몰리는 주의 상업용 전력 판매
+twx     대만 재정부: 서버·통신장비와 반도체·전자부품 수출
+epoch   에포크 AI(CC BY 4.0): 미국 개발자 취업자, 영국 해킹 유출 신고, 논문에 AI를 썼다고 밝힌 비율, 오픈AI·앤트로픽 채용공고
+hub     허깅페이스 모델 목록: 공개 모델을 고쳐 올린 사람 수, 바탕이 된 모델별
+seg     미국 증권거래위원회 공시 원자료(XBRL): 데이터센터 매출, 중국 매출 비중, 마이크론 디램·낸드, 델 서버, 광통신 부품, 발전기, 오라클 클라우드 인프라
 
 지난 달까지 다 받아 둔 느린 자료(us·tw·plant)의 원본 합계는 industry_raw.json 에 쌓는다.
 사용: python3 industry.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다. 새 숫자가 제때 안 나오면 실패로 남긴다
@@ -709,18 +713,19 @@ ST = {"VA": "버지니아", "OH": "오하이오", "AZ": "애리조나", "TX": "�
 def elecp(d, raw):
     import openpyxl
     w = openpyxl.load_workbook(io.BytesIO(get("https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx", timeout=180)), read_only=True, data_only=True)["Monthly-States"]
-    a, b = collections.defaultdict(lambda: [0, 0]), {}
+    a, b = collections.defaultdict(lambda: [0, 0]), collections.Counter()
     for i, r in enumerate(w.iter_rows(values_only=True)):
         if i == 0 and (r[4], r[8]) != ("RESIDENTIAL", "COMMERCIAL"): raise RuntimeError("전기요금 표 모양이 바뀜")
         if not isinstance(r[0], (int, float)) or r[0] < 2017: continue
         m = "%d-%02d" % (r[0], r[1])
-        if r[2] in ST: b[ST[r[2]], m] = r[9]
+        for n in (ST.get(r[2]), "미국 전체"):
+            if n and isinstance(r[9], (int, float)): b[n, m] += r[9]
         for n, k in (("가정용", 4), ("상업용", 8)):
             for st in ("미국", "버지니아") if r[2] == "VA" else ("미국",):
                 if isinstance(r[k], (int, float)) and isinstance(r[k + 1], (int, float)):
                     a[st + " " + n, m][0] += r[k]; a[st + " " + n, m][1] += r[k + 1]
     x = span("2017-01", max(m for _, m in a))
-    d["state"] = keep(d.get("state"), {"x": x, "v": {n: [round(b[n, m] / 1e6, 2) for m in x] for n in ST.values()}}, "state")          # MWh → TWh
+    d["state"] = keep(d.get("state"), {"x": x, "v": {n: [round(b[n, m] / 1e6, 2) for m in x] for n in ("미국 전체", *ST.values())}}, "state")          # MWh → TWh
     d["elecp"] = keep(d.get("elecp"), {"x": x, "v": {n: [round(a[n, m][0] * 1000 / a[n, m][1], 1) for m in x] for n in ("미국 가정용", "미국 상업용", "버지니아 가정용", "버지니아 상업용")}}, "elecp")
 
 
@@ -787,7 +792,17 @@ def hub(d, raw):
 
 # ---------- 공시 원자료(XBRL)에서 사업부·나라별 매출 ----------
 # 이름: (회사 번호, {항목: 항목 이름표 정규식}). 이름표는 차원 값들을 소문자로 | 로 이은 것(순서는 가나다). "" 은 회사 전체
-XB = {}
+XB = {
+    "엔비디아": (1045810, {"all": "", "dc": "datacenter", "cn": "chinaincludinghongkong"}),
+    "AMD": (2488, {"dc": "datacenter"}), "인텔": (50863, {"dc": "datacenterandai"}), "마벨": (1835632, {"dc": "datacenter"}), "샌디스크": (2023554, {"dc": "datacenter"}),
+    "마이크론": (723125, {"dram": "dramproducts", "nand": "nandproducts", "cmbu": "cmbu", "cdbu": "cdbu"}),
+    "델": (1571996, {"ai": r"aioptimizedserversandnetworking\|infrastructuresolutionsgroup", "std": r"infrastructuresolutionsgroup\|traditionalserversandnetworking",
+                    "all": r"infrastructuresolutionsgroup\|serversandnetworking"}),
+    "어플라이드": (6951, {"all": "", "cn": "cn"}), "램리서치": (707549, {"all": "", "cn": "cn"}), "KLA": (319201, {"all": "", "cn": "cn"}),
+    "코닝 광통신": (24741, {"net": "telecommunicationproducts|opticalcommunications(products)?"}), "암페놀 통신": (820313, {"net": "communicationssolutions"}),
+    "캐터필러": (18230, {"pg": r"energyandtransportation\|powergeneration|powerenergy\|powergeneration"}),
+    "커민스": (26172, {"a": r"psbupowergeneration|powersystems\|psbupowergeneration", "b": r"dbupowergeneration(domain)?|dbupowergeneration(domain)?\|distribution"}),
+    "GE버노바": (1996810, {"pg": r"gaspower\|power"}), "오라클": (1341439, {"oci": "cloudinfrastructure"})}
 TAGS = {"Revenues", "RevenueFromContractWithCustomerExcludingAssessedTax", "RevenueFromContractWithCustomerIncludingAssessedTax", "SalesRevenueNet"}
 
 
@@ -838,8 +853,30 @@ def xseg(cik, want, R):
     return {k: {q: e for q, e in v.items() if qkey(q) >= qkey("1Q18")} for k, v in out.items()}
 
 
-LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "layoff": 2, "ms": 2, "elecp": 4,
-       "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6}
+def seg(d, raw):
+    A, C = raw.setdefault("xb", {}), {}
+    for n, (cik, want) in XB.items():
+        w = json.dumps(want, sort_keys=True)
+        if A.get(n, {}).get("w") != w: A[n] = {"w": w, "r": {}}
+        C[n] = xseg(cik, want, A[n]["r"])
+        print("사업부", n, {k: (min(v, key=qkey), max(v, key=qkey), len(v)) for k, v in C[n].items()}, flush=True)
+        if set(want) - set(C[n]): raise RuntimeError("%s 공시에서 %s 줄을 못 찾음" % (n, set(want) - set(C[n])))
+    add = lambda *v: {q: sum(a[q] for a in v) for q in v[0] if all(q in a for a in v)}
+    dc = {n: C[n]["dc"] for n in ("엔비디아", "AMD", "인텔", "마벨", "샌디스크")}
+    dc["마이크론"] = add(C["마이크론"]["cmbu"], C["마이크론"]["cdbu"])
+    dl = {"AI 서버": C["델"]["ai"], "일반 서버": C["델"]["std"], "전체": {**C["델"]["all"], **add(C["델"]["ai"], C["델"]["std"])}}
+    for k, t in (("dc", table(dc)), ("mu", table({"디램": C["마이크론"]["dram"], "낸드": C["마이크론"]["nand"]})), ("dell", table(dl)),
+                 ("cnsh", table({n: {q: 100 * v / C[n]["all"][q] for q, v in C[n]["cn"].items() if C[n]["all"].get(q)} for n in ("어플라이드", "램리서치", "KLA", "엔비디아")}, 1)),
+                 ("net", table({n: C[n]["net"] for n in ("코닝 광통신", "암페놀 통신")})),
+                 ("gen", table({"캐터필러": C["캐터필러"]["pg"], "커민스": add(C["커민스"]["a"], C["커민스"]["b"]), "GE버노바": C["GE버노바"]["pg"]})),
+                 ("oci", table({"오라클": C["오라클"]["oci"]}))):
+        if any(v is not None and v < 0 for a in t["v"].values() for v in a): raise RuntimeError("%s: 음수" % k)
+        d[k] = keep(d.get(k), t, k)
+
+
+LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
+       "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
+       "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6}
 
 
 def stale(d):
@@ -848,26 +885,31 @@ def stale(d):
         if k not in d: out.append(k + " 없음"); continue
         x = (d[k]["반도체"] if k == "flash" else d[k])["x"][-1]
         if "Q" in x: x = "20%s-%02d" % (x[2:], int(x[0]) * 3)
-        if x < add_m(THIS, -n): out.append("%s %s 까지뿐" % (k, x))
+        if x[:7] < add_m(THIS, -n): out.append("%s %s 까지뿐" % (k, x))
     return out
 
 
-JOBS = ["twx", "epoch", "hub", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp"]
+JOBS = ["twx", "epoch", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp"]
 
 
 def main():
     want = [a for a in sys.argv[1:] if a in JOBS] or JOBS
     load = lambda p: json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
     d, raw, bad = load(DATA), load(RAW), []
-    for name in want:
-        t = time.time()
-        old = json.dumps(d)
-        try:
-            globals()[name](d, raw)
-            print(name, "확인 완료 %.0f초" % (time.time() - t), flush=True)
-        except Exception as e:
-            d = json.loads(old); bad.append(name)
-            print("::error::%s 갱신 실패 (기존 값 유지): %r" % (name, e), flush=True)
+    todo = want
+    for turn in (1, 2):                                         # 잠깐 끊긴 곳은 2분 뒤 한 번 더
+        bad = []
+        for name in todo:
+            t = time.time()
+            old = json.dumps(d)
+            try:
+                globals()[name](d, raw)
+                print(name, "확인 완료 %.0f초" % (time.time() - t), flush=True)
+            except Exception as e:
+                d = json.loads(old); bad.append(name)
+                print("::%s::%s 갱신 실패 (기존 값 유지): %r" % ("warning" if turn == 1 else "error", name, e), flush=True)
+        if not bad or turn == 2: break
+        time.sleep(120); todo = bad
     d["at"] = NOW.strftime("%Y-%m-%d %H:%M")
     for p, j in ((DATA, d), (RAW, raw)):
         open(p, "w", encoding="utf-8").write(json.dumps(j, ensure_ascii=False, separators=(",", ":"), sort_keys=p == RAW))
