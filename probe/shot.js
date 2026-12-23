@@ -9,3 +9,4 @@ await Promise.all([[1280,900,'pc'],[390,844,'ph']].map(async([w,h,n])=>{const c=
    document.querySelectorAll('.card').forEach(c=>{if(!/가이던스/.test(c.textContent)){const l=c.nextElementSibling;if(l?.classList.contains('lg'))l.remove();c.remove()}});document.querySelectorAll('.note,.jump,h3').forEach(e=>e.remove());return{o,f,sw}});
   log.push('## '+n+' '+t+' 폭 '+r.sw,...(n=='pc'?[...r.o,r.f]:[]));await p.screenshot({path:`probe/shot/${t}_${n}.png`,fullPage:true});await p.close()}}));
 await b.close();fs.writeFileSync('probe/shot/log.txt',log.join('\n'))})().catch(e=>{console.error(e);process.exit(1)});
+// 1798047453
