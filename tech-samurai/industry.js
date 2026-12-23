@@ -6,8 +6,8 @@ const kM=x=>x.map(mon),d1=v=>v.toFixed(1),iS=(o,c,f=v=>v,ns=Object.keys(c).filte
 const iB=(p,t,u,src,x,v,g,o={})=>{const w={grp:g,def:36,x,all:1};card(p,t,`단위: ${u}`,src,{...w,bar:1,u:' '+u.split(',')[0],h:360,hm:300,s:[{n:t,c:B,v}],...o});
  card(p,t+' YoY','단위: %',src,{...w,f:pct,h:300,hm:260,names:false,wide:o.wide,s:[{n:'YoY',c:B,v:o.y||yoy(v,o.k||12)}],...(o.def?{def:o.def}:{})})};
 /* 여러 선: 금액과 전년비 */
-const iL=(p,t,u,src,x,s,g,o={})=>{const {k=12,hy={},...r}=o,w={grp:g,def:24,x,all:1,h:480,hm:460,...r};card(p,t,`단위: ${u}`,src,{...w,s,u:' '+u.split(',')[0]});
- card(p,t+' YoY','단위: %',src,{...w,f:pct,...hy,s:s.map(q=>({...q,v:yoy(q.v,k)}))})};
+const iL=(p,t,u,src,x,s,g,o={})=>{const {k=12,hy={},from=0,...r}=o,cut=v=>Object.assign(v.slice(from),v.raw?{raw:v.raw,k:v.k,d:from}:{}),w={grp:g,def:24,x:x.slice(from),all:1,h:480,hm:460,...r};card(p,t,`단위: ${u}`,src,{...w,s:s.map(q=>({...q,v:cut(q.v)})),u:' '+u.split(',')[0]});
+ card(p,t+' YoY','단위: %',src,{...w,f:pct,...hy,s:s.map(q=>({...q,v:cut(yoy(q.v,k))}))})};
 const iFlash=(p,I)=>{if(!I?.flash)return;const a=I.flash['반도체'],c=I.flash['컴퓨터 주변기기'],n=a['20'].at(-1)==null?-1:a.x.length,cut=v=>v.slice(0,n),x=kM(cut(a.x)),s='관세청 10일 단위 잠정치',w={grp:'fl',def:36,x,all:1};
  card(p,'매달 1~20일 반도체 수출','단위: bil USD',s,{...w,bar:1,u:' bil USD',h:360,hm:300,s:[{n:'반도체',c:B,v:iK(cut(a['20']))}]});
  card(p,'매달 1~20일 수출 YoY','단위: %',s,{...w,f:pct,h:460,hm:420,s:[{n:'반도체',c:B,v:yoy(cut(a['20']),12)},{n:'컴퓨터 주변기기',c:O,v:yoy(cut(c['20']),12)}]});
@@ -26,7 +26,7 @@ aij(p,I){const L=I.layoff,x=kM(L.x),a=L.v.AI,t=L.v['전체'],s='챌린저 그레
  card(p,'미국 기업 감원 계획 중 AI 때문인 비중','단위: %',s,{...w,f:pct,h:320,hm:280,names:false,s:[{n:'AI 비중',c:O,v:a.map((v,i)=>v==null?null:v/t[i]*100)}]});
  note(p,'기업이 감원을 발표하면서 AI를 까닭으로 든 인원','미국 재취업 지원 회사 챌린저 그레이의 월간 보고서. 매달 첫째 주에 나옴','AI가 일자리를 얼마나 빨리 바꾸는지. 회사가 직접 밝힌 것만 세고, 한 회사의 큰 발표로 크게 튐');
  const j=I.job,jc={'컴퓨터 시스템 설계':B,'콜센터·사무 대행':O,'데이터센터·호스팅':G};
- iL(p,'AI 영향이 큰 업종의 미국 일자리','만 명','미국 노동통계국',kM(j.x),iS(j.v,jc),'j2',{f:int,h:420,hm:400,hy:{h:420,hm:400}});
+ iL(p,'AI 영향이 큰 업종의 미국 일자리','만 명','미국 노동통계국',kM(j.x),iS(j.v,jc),'j2',{f:int,def:999,defm:999,cap:36,from:j.x.indexOf('2018-01'),h:420,hm:400,hy:{h:640,hm:560}});
  note(p,'개발 외주, 콜센터와 사무 대행, 데이터센터 운영 회사에서 일하는 사람의 수','미국 노동통계국 고용 통계. 매달 첫째 주에 나옴','AI가 대신할 일이 많은 업종에서 실제로 사람이 줄고 있는지');
  const f=I.soft,fc={'팔란티어':O,'스노우플레이크':B,'데이터독':V,'서비스나우':G,'세일즈포스':P,'어도비':Y,'클라우드플레어':T};
  iL(p,'소프트웨어 회사 매출','bil USD','각 회사 공시',f.x,iS(f.v,fc,iK),'j3',{k:4,def:14,h:520,hm:500,off:['클라우드플레어','어도비'],hy:{h:520,hm:500}});
@@ -157,7 +157,7 @@ part(p,I){const s='미국 증권거래위원회 공시',a=I.dc,c={'엔비디아'
 air(p,I){const e='에포크 AI',a=I.paper,h=I.hub,q=I.hire,w=I.swe;
  card(p,'논문에 AI를 썼다고 밝힌 비율','단위: %, 월별',e,{def:24,all:1,x:kM(a.x),f:pct,h:480,hm:460,s:iS(a.v,{'수학':O,'물리':B,'통계':G,'생물':P})});
  note(p,'새로 올라온 논문 중 챗GPT·클로드 같은 AI를 썼다고 적은 논문의 비율','논문 공개 사이트 아카이브·바이오아카이브의 원문을 에포크 AI가 읽어 셈','AI가 연구 현장에 얼마나 빨리 들어가는지. 쓰고도 밝히지 않은 논문은 빠져 실제는 더 높을 수 있음');
- card(p,'공개 AI 모델을 고쳐 올린 사람: 바탕 모델별','단위: 명, 월별','허깅페이스',{def:24,all:1,wide:1,x:kM(h.x),f:nf,u:'명',h:600,hm:600,off:['오픈AI'],s:iS(h.v,{'큐원':{n:'알리바바 큐원',c:O},'젬마':{n:'구글 젬마',c:B},'라마':{n:'메타 라마',c:G},'딥시크':P,'미스트랄':T,'오픈AI':V},undefined,['큐원','젬마','라마','딥시크','미스트랄','오픈AI'])});
+ card(p,'공개 AI 모델을 고쳐 올린 사람: 바탕 모델별','단위: 명, 월별','허깅페이스',{def:24,all:1,wide:1,x:kM(h.x),f:nf,u:'명',h:600,hm:600,off:['오픈AI','미스트랄'],s:iS(h.v,{'큐원':{n:'알리바바 큐원',c:O},'젬마':{n:'구글 젬마',c:B},'라마':{n:'메타 라마',c:G},'딥시크':P,'미스트랄':T,'오픈AI':V},undefined,['큐원','젬마','라마','딥시크','미스트랄','오픈AI'])});
  note(p,'누구나 받아 쓰는 AI 모델을 자기 용도로 고쳐 다시 올린 사람의 수','세계 최대 AI 모델 공유 사이트 허깅페이스의 전체 모델 목록','개발자들이 실제로 어느 회사 모델 위에 만드는지. 중국 모델이 미국 모델을 얼마나 앞서는지 볼 수 있음');
  const x=q.x.map(d=>d.slice(2).replace(/-/g,'.')),o={def:24,all:1,wide:2,x,f:nf,u:'개'};
  card(p,'오픈AI·앤트로픽 채용공고','단위: 개, 주별',e,{...o,h:380,hm:360,s:iS(q.v,{'오픈AI':B,'앤트로픽':O})});
