@@ -135,16 +135,16 @@ lead:['리드타임',(p,D)=>{const L=D.lead,W=L.dates.map(d=>+d.slice(5,7)+'/'+ 
  foot(p,[['자료가 다릅니다','아래 두 차트(ECIA·Z2Data)는 트렌드포스와 조사 대상이 달라 숫자를 바로 이어 붙이면 안 됩니다. 방향만 보세요.'],['시작점','트렌드포스 주간 표는 2026년 9월 14일이 창간호입니다. CPU는 9월 28일부터 추가됐습니다.'],['GPU 9/21','정상 기준도 20~30주에서 30~40주로 함께 바뀌어, 공급이 나빠진 것은 아닙니다.'],['10/19~11/9','원본 표가 유료라 숫자는 iM증권 재인용 표, 상태 색은 실리콘 인프라 알파 정리본으로 확인했습니다.'],['배수','범위(예: 48~56주)는 가운데 값으로 계산했습니다. 트렌드포스 공식 수치가 아닙니다.'],['ECIA','연준 보고서 차트를 눈금으로 읽은 값이라 오차가 약 ±0.3주 있습니다.'],['출처','<a href="https://insights.trendforce.com/archive">트렌드포스</a> · <a href="https://siliconinfraalpha.substack.com/p/fifteen-weeks-of-the-ai-supply-chain">실리콘 인프라 알파</a> · <a href="https://www.federalreserve.gov/econres/notes/feds-notes/when-the-chips-went-down-motor-vehicle-production-and-the-2021-2022-semiconductor-shortages-20260928.html">연준</a> · <a href="https://www.z2data.com/insights/9-semiconductor-lead-times-that-exemplify-the-chip-market-right-now/">Z2Data</a>']])}],
 capex:['AI 투자',(p,D)=>{const q=D.capex,ks=Object.keys(q.s),sum=q.x.map((_,i)=>ks.some(k=>q.s[k][i]==null)?null:ks.reduce((a,k)=>a+q.s[k][i],0)),c={'아마존':O,'마이크로소프트':B,'구글':G,'메타':V,'오라클':P};
  card(p,'빅테크 5사 설비투자 합계','단위: bil USD','미국 증권거래위원회 공시',{grp:'cx',def:36,bar:1,x:q.x,u:'',h:360,hm:300,s:[{n:'5사 합계',c:B,v:bil(sum)}]});
- card(p,'5사 합계 YoY','단위: %','미국 증권거래위원회 공시',{grp:'cx',def:36,x:q.x,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:O,v:yoy(sum,4)}]});
+ card(p,'5사 합계 YoY','단위: %','미국 증권거래위원회 공시',{grp:'cx',def:36,x:q.x,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:B,v:yoy(sum,4)}]});
  card(p,'회사별 설비투자','단위: bil USD','미국 증권거래위원회 공시',{x:q.x,h:540,hm:500,def:16,s:ks.map(k=>({n:k,c:c[k],v:bil(q.s[k])}))});
  const z=D.census,x=z.x.map(mon),s=z.s;
  card(p,'미국 데이터센터 건설 지출','단위: bil USD, 연율','미국 통계청',{grp:'dc',bar:1,def:36,x,h:360,hm:300,s:[{n:'데이터센터',c:B,v:bil(s['데이터센터'])}]});
- card(p,'데이터센터 건설 지출 YoY','단위: %','미국 통계청',{grp:'dc',def:36,x,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:O,v:yoy(s['데이터센터'],12)}]});
- card(p,'미국 건설 지출 비교','단위: bil USD, 연율','미국 통계청',{x,def:36,h:440,hm:400,s:[['발전·송배전',G],['데이터센터',Y],['반도체·전자 공장',B]].map(([k,c])=>({n:k,c,v:bil(s[k])}))});
+ card(p,'데이터센터 건설 지출 YoY','단위: %','미국 통계청',{grp:'dc',def:36,x,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:B,v:yoy(s['데이터센터'],12)}]});
+ card(p,'미국 건설 지출 비교','단위: bil USD, 연율','미국 통계청',{x,def:36,h:440,hm:400,s:[['발전·송배전',G],['데이터센터',B],['반도체·전자 공장',Y]].map(([k,c])=>({n:k,c,v:bil(s[k])}))});
  foot(p,[['설비투자','현금흐름표의 유형자산 취득액입니다. 리스로 빌려 쓰는 설비는 빠져 있어 회사가 말하는 총투자보다 작을 수 있습니다.'],['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 5사가 모두 발표한 분기만 합계를 냅니다.'],['연율','그 달의 속도로 1년을 지었을 때의 금액입니다. 최근 석 달은 잠정치라 바뀔 수 있습니다.'],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a> · <a href="https://www.census.gov/construction/c30/c30index.html">미국 통계청</a>']])}],
-export:['반도체 수출',(p,D)=>{const z=D.customs,x=z.x.map(mon),s=z.s,m='메모리 반도체',c={[m]:Y,'프로세서·컨트롤러':G,'컴퓨터 부품·모듈':B,'SSD':O};
+export:['반도체 수출',(p,D)=>{const z=D.customs,x=z.x.map(mon),s=z.s,m='메모리 반도체',c={[m]:B,'프로세서·컨트롤러':G,'컴퓨터 부품·모듈':Y,'SSD':O};
  card(p,'한국 메모리 반도체 수출','단위: bil USD','관세청 HS 854232',{grp:'ex',bar:1,def:36,x,h:360,hm:300,s:[{n:m,c:B,v:bil(s[m])}]});
- card(p,'메모리 반도체 수출 YoY','단위: %','관세청 HS 854232',{grp:'ex',def:36,x,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:O,v:yoy(s[m],12)}]});
+ card(p,'메모리 반도체 수출 YoY','단위: %','관세청 HS 854232',{grp:'ex',def:36,x,f:pct,h:300,hm:260,names:false,s:[{n:'YoY',c:B,v:yoy(s[m],12)}]});
  card(p,'품목별 수출','단위: bil USD','관세청',{grp:'e2',def:16,x,h:480,hm:440,s:Object.keys(s).map(k=>({n:k,c:c[k],v:bil(s[k])}))});
  card(p,'품목별 수출 YoY','단위: %','관세청',{grp:'e2',def:16,x,f:pct,h:480,hm:440,s:Object.keys(s).map(k=>({n:k,c:c[k],v:yoy(s[k],12)}))});
  foot(p,[['품목 번호','메모리 반도체 854232 · 프로세서·컨트롤러 854231 · 컴퓨터 부품·모듈 847330(메모리 모듈 포함) · SSD 852351'],['갱신','매달 중순 관세청 확정치 기준이라, 매달 1일 나오는 산업부 속보와는 숫자와 묶음이 다릅니다.'],['출처','<a href="https://tradedata.go.kr/">관세청 수출입무역통계</a>']])}],
