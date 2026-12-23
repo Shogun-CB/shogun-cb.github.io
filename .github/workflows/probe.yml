@@ -4,12 +4,11 @@ permissions: {contents: write}
 jobs:
   p:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -u tech-samurai/probe.py > probe.txt 2>&1 || true
-        env: {GH_TOKEN: "${{ github.token }}"}
+      - run: pip install -q pyarrow
+      - run: python3 -u tech-samurai/ai_live.py tool sdk gpu arena wiki grid > probe.txt 2>&1 || true
       - run: |
-          [ -f /tmp/or.html ] && gzip -c /tmp/or.html > or.html.gz
           git config user.name bot; git config user.email bot@users.noreply.github.com
-          git add -A; git commit -qm "probe 결과 [skip ci]"; git push -q
+          git add -A; git commit -qm "probe 결과 [skip ci]"; git fetch -q; git rebase -q origin/ai-live-probe; git push -q
