@@ -7,7 +7,9 @@ kev     미국 사이버보안청(CISA)이 실제 공격에 쓰였다고 확인�
 cve     미국 국립표준기술연구소(NIST) 취약점 데이터베이스에 새로 공개된 취약점 수
 leak    해브아이빈폰드(HIBP)에 새로 등록된 개인정보 유출 사건 수와 계정 수
 taiwan  대만 보안장비 제조사 란너·에이윈 월매출. 거래소 공개 자료에서 새 달을 붙인다
-hand    사람이 보고서에서 옮긴 값(한국인터넷진흥원 반기 신고, 코브웨어 분기 몸값). 새 보고서가 나오면 아래 KR·COV 에 더한다
+health  미국 보건복지부에 신고된 의료정보 유출(500명 이상). 신고한 달별 건수와 피해자 수. 사이트가 화면으로만 자료를 줘서 플레이라이트로 받는다
+hand    사람이 보고서에서 옮긴 값. 새 보고서가 나오면 아래 KR·COV·DDOS·ARR·NNEW 에 더한다
+        KR 한국인터넷진흥원 반기 신고 · COV 코브웨어 분기 몸값 · DDOS 클라우드플레어 분기 보고서 · ARR·NNEW 실적 보도자료(8-K)의 연간 반복 매출
 사용: python3 security.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다
 """
 import collections, datetime, json, os, sys, time
@@ -163,15 +165,74 @@ COV = [("4Q24", 553959, 110890), ("1Q25", 552777, 200000), ("2Q25", 1130070, 400
        ("4Q25", 591988, 325000), ("1Q26", 680081, 300750), ("2Q26", 1880612, 150000), ("3Q26", 1025278, 400000)]
 
 
+# 클라우드플레어가 막은 네트워크 디도스 공격, 만 건. 3Q24~3Q26 은 분기 보고서 값.
+# 1Q24·2Q24 는 1Q25 보고서의 YoY 509%, 3Q24 보고서의 QoQ 51% 로, 4Q25 는 25년 연간 3,440만에서 앞 세 분기를 빼서 구했다
+DDOS = [("1Q24", 276), ("2Q24", 199), ("3Q24", 300), ("4Q24", 340), ("1Q25", 1680), ("2Q25", 320), ("3Q25", 590), ("4Q25", 850),
+        ("1Q26", 1004), ("2Q26", 1317), ("3Q26", 1820)]
+# 연간 반복 매출(mil USD)과 회사가 발표한 YoY(%). 분기는 달력 분기(10월 말 결산 = 3Q). 팔로알토는 차세대 보안 부문만
+ARR = {
+    "팔로알토": {"2Q22": (1890, 60), "3Q22": (2110, 67), "4Q22": (2330, 63), "1Q23": (2570, 60), "2Q23": (2950, 56), "3Q23": (3230, 53), "4Q23": (3490, 50),
+             "1Q24": (3790, 47), "2Q24": (4220, 43), "3Q24": (4500, 40), "4Q24": (4800, 37), "1Q25": (5100, 34), "2Q25": (5600, 32), "3Q25": (5850, 29),
+             "4Q25": (6300, 33), "1Q26": (8100, 60), "2Q26": (9100, 63), "3Q26": (9730, 66)},
+    "크라우드스트라이크": {"4Q21": (1730, 65), "1Q22": (1920, 61), "2Q22": (2140, 59), "3Q22": (2340, 54), "4Q22": (2560, 48), "1Q23": (2730, 42), "2Q23": (2930, 37),
+                "3Q23": (3150, 35), "4Q23": (3440, 34), "1Q24": (3650, 33), "2Q24": (3860, 32), "3Q24": (4020, 27), "4Q24": (4240, 23), "1Q25": (4440, 22),
+                "2Q25": (4660, 20), "3Q25": (4920, 23), "4Q25": (5250, 24), "1Q26": (5510, 24), "2Q26": (5840, 25), "3Q26": (6260, 27)},
+    "지스케일러": {"2Q25": (3015, 22), "3Q25": (3204, 26), "4Q25": (3359, 25), "1Q26": (3525, 25), "2Q26": (3771, 25), "3Q26": (3882, 21)},
+    "센티넬원": {"4Q21": (292.3, 123), "1Q22": (339, 110), "2Q22": (438.6, 122), "3Q22": (487.4, 106), "4Q22": (548.7, 88), "1Q23": (563.6, 75), "2Q23": (612.2, 47),
+             "3Q23": (663.9, 43), "4Q23": (724.4, 39), "1Q24": (762, 35), "2Q24": (806, 32), "3Q24": (859.7, 29), "4Q24": (920.1, 27), "1Q25": (948.1, 24),
+             "2Q25": (1000, 24), "3Q25": (1055.3, 23), "4Q25": (1119.1, 22), "1Q26": (1163, 23), "2Q26": (1218, 22), "3Q26": (1276.1, 21)}}
+# 크라우드스트라이크가 그 분기에 새로 늘린 연간 반복 매출, mil USD (4Q21 부터)
+NNEW = [216.9, 190.5, 218.1, 198.1, 221.7, 174.2, 196.2, 223.1, 281.9, 211.7, 217.6, 153.0, 224.3, 193.8, 221.1, 265.3, 330.7, 255.8, 332.8, 419.2]
+
+
+def health(d):
+    """진행 중(최근 24개월)과 보관 목록을 표 내려받기로 받아 합친다"""
+    import csv, io
+    from playwright.sync_api import sync_playwright
+    u, rows = "https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf", []
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        g = b.new_page()
+        for tab in (None, "Archive"):
+            g.goto(u, timeout=90000)
+            if tab:
+                g.get_by_role("tab", name=tab).click()
+                g.wait_for_timeout(15000)
+            with g.expect_download(timeout=180000) as dl:
+                g.locator('img[alt="CSV"]').first.click()
+            r = list(csv.reader(io.StringIO(open(dl.value.path(), encoding="utf-8", errors="replace").read())))
+            if r[0][3:5] != ["Individuals Affected", "Breach Submission Date"]:
+                raise RuntimeError("표 모양이 바뀜: %s" % r[0])
+            print("health", tab or "진행 중", len(r) - 1)
+            rows.append({tuple(x[:7]) for x in r[1:] if len(x) > 6})
+        b.close()
+    if len(rows[1]) < 7000 or not rows[0]:
+        raise RuntimeError("목록이 줄어듦: %s" % [len(r) for r in rows])
+    n, a = collections.Counter(), collections.Counter()
+    for x in rows[0] | rows[1]:
+        m, _, y = x[4].split("/")
+        n[y + "-" + m] += 1
+        a[y + "-" + m] += int(x[3] or 0)
+    x = months()
+    while not n[x[-1]]:                       # 신고가 공개되기까지 몇 주 걸린다. 아직 하나도 없는 달은 뺀다
+        x.pop()
+    d["health"] = {"x": x, "v": [n[k] for k in x], "a": [round(a[k] / 1e4) for k in x]}
+
+
 def hand(d):
     d["kr"] = {"x": [r[0] for r in KR], "all": [r[1] for r in KR], "ransom": [r[2] for r in KR]}
     d["cov"] = {"x": [r[0] for r in COV], "avg": [round(r[1] / 1e4) for r in COV], "med": [round(r[2] / 1e4) for r in COV]}
+    d["ddos"] = {"x": [r[0] for r in DDOS], "v": [r[1] for r in DDOS]}
+    q = ["4Q21"] + ["%dQ%02d" % (i, y) for y in range(22, NOW.year % 100 + 1) for i in (1, 2, 3, 4)]
+    q = q[:max(q.index(k) for s in ARR.values() for k in s) + 1]
+    d["arr"] = {"x": q, "v": {n: [s.get(k, (None, None))[0] for k in q] for n, s in ARR.items()},
+                "y": {n: [s.get(k, (None, None))[1] for k in q] for n, s in ARR.items()}, "n": NNEW + [None] * (len(q) - len(NNEW))}
 
 
 def main():
     raw = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else "{}"
     bad = []
-    for name in sys.argv[1:] or ["ransom", "ai", "stocks", "kev", "cve", "leak", "taiwan", "hand"]:
+    for name in sys.argv[1:] or ["ransom", "ai", "stocks", "kev", "cve", "leak", "taiwan", "health", "hand"]:
         d = json.loads(raw)
         try:
             globals()[name](d)

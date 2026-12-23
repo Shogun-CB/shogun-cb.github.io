@@ -185,24 +185,37 @@ dram:['디램 캐파',(p,_,D)=>{const M=v=>v.map(x=>x==null?null:x/10),dd=(t,n)=
 sec:['보안',(p,_,__,D)=>{if(!secTop(p,'sec',D))return;
  const r=D.ransom,A=D.ai,x=r.x.map(mon),n=x.length-1,wn=r.wx.length-1,src='랜섬룩',t='랜섬웨어 조직의 공격 주장 글';
  const M=(g,name,u,sr,o,v,nt)=>{const k=o.x.length-1,wide=Math.max(...v)>=1e4?2:Math.max(...v)>=1000;card(p,name,u,sr,{grp:g,def:36,bar:1,all:1,part:k,x:o.x.map(mon),u:'건',f:int,h:370,hm:310,wide,s:[{n:name,c:B,v}]});
-  card(p,name+' YoY','단위: %, 월별',sr,{grp:g,def:36,all:1,x:o.x.map(mon),f:pct,h:320,hm:280,wide,names:false,s:[{n:'YoY',c:B,v:done(yoy(v,12))}]});note(p,...nt)};
+  card(p,name+' YoY','단위: %, 월별',sr,{grp:g,def:36,all:1,x:o.x.map(mon),f:pct,h:320,hm:280,wide,names:false,s:[{n:'YoY',c:B,v:done(yoy(v,12))}]});if(nt.length)note(p,...nt)};
  M('rs',t,'단위: 건, 월별',src,r,r.v,['해커 조직이 "이 회사를 해킹했다"고 다크웹에 올린 글의 수','그 글을 자동으로 모으는 공개 사이트 랜섬룩','랜섬웨어 조직이 얼마나 활발한지. 해커 쪽 주장이라 과장·중복이 섞여 있음']);
  card(p,t,'단위: 건, 주별',src,{def:40,bar:1,all:1,part:wn,x:r.wx.map(d=>d.slice(2).replace(/-/g,'.')),u:'건',f:int,h:380,hm:320,s:[{n:'랜섬웨어',c:B,v:r.w}]});
+ if(D.ddos){const o={grp:'dd',all:1,x:D.ddos.x};
+ card(p,'디도스 공격','단위: 만 건, 분기','클라우드플레어',{...o,bar:1,u:'만 건',f:int,h:370,hm:310,wide:1,s:[{n:'디도스 공격',c:B,v:D.ddos.v}]});
+ card(p,'디도스 공격 YoY','단위: %, 분기','클라우드플레어',{...o,f:pct,h:320,hm:280,wide:1,names:false,s:[{n:'YoY',c:B,v:yoy(D.ddos.v,4)}]});
+ note(p,'한꺼번에 접속을 몰아 서비스를 마비시키는 공격을 막아낸 횟수','세계 최대급 인터넷 보안망 클라우드플레어의 분기 보고서. 이 회사가 막은 것만 셈','디도스 방어 수요가 얼마나 느는지. 1Q25는 18일 동안 이어진 대규모 공격이 섞여 튐')}
  M('kv','해킹에 실제 악용된 보안 취약점','단위: 건, 월별 신규','미국 사이버보안청',D.kev,D.kev.v,['해커가 실제 공격에 썼다고 확인된 취약점의 수','미국 사이버보안청(CISA)이 공개하는 목록. 목록에 오른 달 기준','지금 진짜로 뚫리고 있는 곳이 얼마나 느는지']);
  M('cv','신규 등록된 보안 취약점','단위: 건, 월별 신규','미국 국립표준기술연구소',D.cve,D.cve.v,['전 세계 소프트웨어에서 새로 발견돼 등록된 보안 약점의 수','미국 국립표준기술연구소(NIST)가 운영하는 취약점 데이터베이스','기업이 점검하고 고쳐야 할 일이 얼마나 느는지. 실제 해킹 건수는 아님']);
  card(p,'AI를 쓴 해킹','단위: 건, 월별','AI 해킹 인시던트',{def:36,bar:1,all:1,part:A.x.length-1,x:A.x.map(mon),u:'건',f:int,h:360,hm:300,s:[{n:'AI 해킹',c:B,v:A.v}]});
  note(p,'해커가 AI를 썼다고 알려졌거나 의심되는 사건의 수','공개된 사건을 모으는 사이트 AI 해킹 인시던트','AI가 해킹에 얼마나 쓰이는지. 늦게 알려지는 사건이 많아 최근 달은 더 늘 수 있음');
  card(p,'새로 확인된 개인정보 유출 사건','단위: 건, 월별','해브아이빈폰드',{def:36,bar:1,all:1,part:D.leak.x.length-1,x:D.leak.x.map(mon),u:'건',f:int,h:360,hm:300,s:[{n:'유출 사건',c:B,v:D.leak.v}]});
  note(p,'개인정보가 새어 나간 것이 새로 확인된 사이트·회사의 수','유출 여부를 조회해 주는 사이트 해브아이빈폰드. 사건이 난 달이 아니라 등록된 달 기준','실제 피해로 이어진 유출이 얼마나 나오는지');
+ if(D.health){M('he','미국 의료정보 유출 신고','단위: 건, 월별 신규','미국 보건복지부',D.health,D.health.v,[]);
+ card(p,'미국 의료정보 유출 피해자','단위: 만 명, 월별','미국 보건복지부',{def:28,bar:1,all:1,wide:1,part:D.health.x.length-1,x:D.health.x.map(mon),u:'만 명',f:int,h:370,hm:310,s:[{n:'피해자',c:B,v:D.health.a}]});
+ note(p,'병원·보험사가 환자 정보가 새어 나갔다고 정부에 신고한 건수와 피해자 수','미국 보건복지부 공개 목록. 500명 이상 피해면 법으로 신고해야 함','해커 주장이 아니라 확인된 피해. 늦게 올라오는 신고가 있어 최근 두세 달은 더 늘 수 있음')}
  card(p,'한국 침해사고 신고','단위: 건, 반기','한국인터넷진흥원',{x:D.kr.x,zero:1,all:1,u:'건',f:int,h:400,hm:360,wide:1,s:[{n:'전체',c:B,v:D.kr.all},{n:'랜섬웨어',c:O,v:D.kr.ransom}]});
  card(p,'해커에게 낸 몸값','단위: 만 달러, 분기','코브웨어',{x:D.cov.x,zero:1,all:1,u:'만 달러',f:int,h:400,hm:360,s:[{n:'평균',c:O,v:D.cov.avg},{n:'중간값',c:B,v:D.cov.med}]});
  note(p,'랜섬웨어에 당한 회사가 해커에게 실제로 낸 돈','협상을 대신해 주는 미국 회사 코브웨어의 분기 보고서','한 번 당하면 얼마를 잃는지. 코브웨어가 맡은 사건만의 숫자');
- foot(p,[['몸값','3Q26 외 분기는 인시던트코스트가 정리한 표에서 옮겼습니다.'],['집계 중','흐린 막대는 아직 끝나지 않은 달과 주입니다. YoY에서는 뺐습니다. 신규 등록된 보안 취약점은 최근 석 달 숫자가 나중에 조금 바뀔 수 있습니다.'],['갱신','매일 아침 새로 받습니다. 한국 신고와 몸값은 새 보고서가 나오면 손으로 더합니다. 마지막 확인 '+secDay(r.asof)],['출처','<a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0) · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">미국 사이버보안청</a> · <a href="https://nvd.nist.gov/">미국 국립표준기술연구소</a> · <a href="https://hackingincidents.ai/">AI 해킹 인시던트</a> · <a href="https://haveibeenpwned.com/">해브아이빈폰드</a>(CC BY 4.0) · <a href="https://www.boho.or.kr/">한국인터넷진흥원</a> · <a href="https://coveware.com/category/quarterly-report/">코브웨어</a> · <a href="https://incidentcost.com/ir-firms/coveware">인시던트코스트</a>']])}],
+ foot(p,[['몸값','3Q26 외 분기는 인시던트코스트가 정리한 표에서 옮겼습니다.'],['디도스','서버로 가는 길목(네트워크)을 노린 공격만 셌습니다. 1Q24, 2Q24, 4Q25는 보고서의 증가율과 연간 합계로 계산했습니다.'],['의료정보 유출','24년 7월에는 미국 의료 결제 회사 체인지헬스케어 해킹(약 1억 9천만 명)이 들어 있습니다.'],['집계 중','흐린 막대는 아직 끝나지 않은 달과 주입니다. YoY에서는 뺐습니다. 신규 등록된 보안 취약점은 최근 석 달 숫자가 나중에 조금 바뀔 수 있습니다.'],['갱신','매일 아침 새로 받습니다. 한국 신고, 몸값, 디도스는 새 보고서가 나오면 손으로 더합니다. 마지막 확인 '+secDay(r.asof)],['출처','<a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0) · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">미국 사이버보안청</a> · <a href="https://nvd.nist.gov/">미국 국립표준기술연구소</a> · <a href="https://hackingincidents.ai/">AI 해킹 인시던트</a> · <a href="https://haveibeenpwned.com/">해브아이빈폰드</a>(CC BY 4.0) · <a href="https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf">미국 보건복지부</a> · <a href="https://blog.cloudflare.com/tag/ddos-reports/">클라우드플레어</a> · <a href="https://www.boho.or.kr/">한국인터넷진흥원</a> · <a href="https://coveware.com/category/quarterly-report/">코브웨어</a> · <a href="https://incidentcost.com/ir-firms/coveware">인시던트코스트</a>']])}],
 seco:['보안',(p,_,__,D)=>{if(!secTop(p,'seco',D))return;
  const r=D.ransom,q=D.stocks,W=D.taiwan,n=r.x.length-1,cs='미국 증권거래위원회 공시',ks=Object.keys(q.rev),c={'팔로알토':O,'포티넷':G,'크라우드스트라이크':P,'지스케일러':B,'옥타':V,'센티넬원':T};
  const S=f=>ks.map(k=>({n:k,c:c[k],v:f(k)})),so={grp:'ss',def:12,all:1,x:q.x};
  card(p,'보안 회사 수주잔고','단위: bil USD',cs,{...so,h:560,hm:520,s:S(k=>bil(q.rpo[k]))});
  card(p,'보안 회사 수주잔고 YoY','단위: %',cs,{...so,f:pct,h:560,hm:520,s:S(k=>yoy(q.rpo[k],4))});
+ if(D.arr){const a=D.arr,o={grp:'ar',def:12,all:1,x:a.x},AS=k=>Object.keys(a.v).map(n=>({n,c:c[n],v:k(n)})),src='각 회사 실적 발표';
+ card(p,'보안 회사 연간 반복 매출','단위: bil USD',src,{...o,h:560,hm:520,s:AS(n=>bil(a.v[n]))});
+ card(p,'보안 회사 연간 반복 매출 YoY','단위: %',src,{...o,f:pct,h:560,hm:520,s:AS(n=>a.y[n])});
+ const w={grp:'nn',def:a.x.length,all:1,x:a.x};
+ card(p,'크라우드스트라이크 신규 연간 반복 매출','단위: mil USD',src,{...w,bar:1,f:int,h:370,hm:310,s:[{n:'신규',c:B,v:a.n}]});
+ card(p,'크라우드스트라이크 신규 연간 반복 매출 YoY','단위: %',src,{...w,f:pct,h:320,hm:280,names:false,s:[{n:'YoY',c:B,v:yoy(a.n,4)}]})}
  card(p,'보안 회사 매출','단위: mil USD',cs,{...so,f:int,wide:1,h:560,hm:520,s:S(k=>q.rev[k])});
  card(p,'보안 회사 매출 YoY','단위: %',cs,{...so,f:pct,h:560,hm:520,s:S(k=>yoy(q.rev[k],4))});
  card(p,'보안 회사 영업이익률','단위: %',cs,{...so,floor:-20,f:pct,h:560,hm:520,s:S(k=>q.x.map((_,i)=>q.rev[k][i]&&q.op[k][i]!=null?q.op[k][i]/q.rev[k][i]*100:null))});
@@ -216,7 +229,7 @@ seco:['보안',(p,_,__,D)=>{if(!secTop(p,'seco',D))return;
  const sum=q.x.map((_,i)=>ks.some(k=>q.rev[k][i]==null)?null:ks.reduce((a,k)=>a+q.rev[k][i],0));
  const rq=q.x.map(t=>{const m0=(+t[0]-1)*3+1,ms=[0,1,2].map(j=>r.x.indexOf('20'+t.slice(2)+'-'+String(m0+j).padStart(2,'0')));return ms.some(i=>i<0||i>=n)?null:ms.reduce((a,i)=>a+r.v[i],0)}),from=q.x.indexOf('1Q24');
  card(p,'랜섬웨어 공격 주장과 보안주 매출 YoY','단위: %, 분기','랜섬룩, '+cs,{all:1,x:q.x.slice(from),f:pct,h:440,hm:400,s:[{n:'공격 주장 글',c:B,v:yoy(rq,4).slice(from)},{n:'보안 6사 매출',c:Y,v:yoy(sum,4).slice(from)}]});
- foot(p,[['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 팔로알토 8~10월 분기는 3Q입니다. 인수한 회사의 매출과 수주잔고도 들어 있습니다.'],['영업이익률','-20% 아래는 맨 밑에 눌러 흐리게 표시했습니다.'],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>(어닝 사무라이 수집분) · <a href="https://www.tpex.org.tw/">대만 거래소</a> · <a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0)']])}]};
+ foot(p,[['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 팔로알토 8~10월 분기는 3Q입니다. 인수한 회사의 매출과 수주잔고도 들어 있습니다.'],['연간 반복 매출','구독으로 1년에 들어올 돈(ARR)입니다. 팔로알토는 차세대 보안 부문만 공개하고, 1Q26부터 인수한 사이버아크·크로노스피어가 들어 있습니다(1Q26 1.6 bil USD). 지스케일러는 2Q25부터 있고 3Q25부터 인수한 레드카나리가 들어 있습니다. YoY는 회사 발표 숫자입니다. 포티넷은 일부 부문만, 옥타는 공개하지 않아 뺐습니다.'],['영업이익률','-20% 아래는 맨 밑에 눌러 흐리게 표시했습니다.'],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>(어닝 사무라이 수집분) · <a href="https://www.tpex.org.tw/">대만 거래소</a> · <a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0)']])}]};
 const done=v=>v.map((e,i)=>i==v.length-1?null:e),secDay=t=>{const[y,m,d]=t.split('-').map(Number);return `${y}년 ${m}월 ${d}일`};
 const secTop=(p,on,D)=>{if(!D){p.append($('<div class="card">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>'));return 0}
  p.append($(`<div class="sub">${[['sec','해킹'],['seco','보안 회사']].map(([k,t])=>`<a href="#${k}"${k==on?' class="on" aria-current="true"':''}>${t}</a>`).join('')}</div>`));return 1};
