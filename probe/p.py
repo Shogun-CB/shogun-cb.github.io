@@ -4,31 +4,20 @@ def g(u,data=None,h={},t=60):
     try:
         r=urllib.request.urlopen(urllib.request.Request(u,data=data,headers={**UA,**h}),timeout=t);b=r.read();print("##",r.status,len(b),r.headers.get("content-type"),r.url);return b
     except Exception as e: print("## 실패",u,type(e).__name__,str(e)[:200],(e.read()[:200] if hasattr(e,'read') else ''));return b""
-u="https://www.meti.go.jp/statistics/tyo/iip/b2020_result-2.html"
-b=g(u);
-for c in ("utf-8","cp932"):
-    try: s=b.decode(c);break
-    except: s=""
-L=[urllib.parse.urljoin(u,x) for x in re.findall(r'href="([^"]+?(?:xlsx?|csv))"',s)];print(L)
-for x in [l for l in L if re.search("h[so]m1j",l)]:
-    z=g(x)
-    if z:
-        z=zipfile.ZipFile(io.BytesIO(z));print(z.namelist()[:20])
-        ss=re.findall(r"<si>(.*?)</si>",z.read("xl/sharedStrings.xml").decode(),re.S);ss=[re.sub("<[^>]+>","",q) for q in ss]
-        print([q for q in ss if re.search("集積|半導体|メモリ|ロジック|電子部品|デバイス",q)][:80]); print(ss[:30]); print(re.findall(r'<sheet [^>]+>',z.read("xl/workbook.xml").decode()))
-b=g("https://tablebuilder.singstat.gov.sg/api/table/resourceid?keyword=industrial%20production&searchOption=all")
-try:
-    for r in json.loads(b)["Data"]["records"]: print(r.get("id"),r.get("title"),r.get("tableType"))
-except Exception as e: print(e,b[:300])
-b=g("https://open.dosm.gov.my/data-catalogue/ipi_5d").decode("utf-8","replace");print(set(re.findall(r'https://[^"\\ ]+?\.(?:csv|parquet)',b)))
-for x in set(re.findall(r'https://[^"\\ ]+?\.csv',b)):
-    c=g(x).decode("utf-8","replace").split("\n");print(c[:3],c[-3:]);
-b=g("https://ec.europa.eu/eurostat/api/dissemination/statistics/1.0/data/sts_inpr_m?format=JSON&nace_r2=C261&s_adj=SCA&unit=I21&sinceTimePeriod=2026-01")
-try:
-    j=json.loads(b);G=j["dimension"]["geo"]["category"]["index"];T=j["dimension"]["time"]["category"]["index"];print(j["updated"],T)
-    for k,i in sorted(G.items(),key=lambda a:a[1]): print(k,[j["value"].get(str(i*len(T)+q)) for q in range(len(T))])
-except Exception as e: print(e,b[:300])
-for u in ("https://service.moea.gov.tw/EE521/query/Query.aspx","https://service.moea.gov.tw/GA/common/Common.aspx","https://data.gov.tw/api/v2/rest/dataset?q=","https://nstatdb.dgbas.gov.tw/dgbasall/webMain.aspx?sys=210&funid=A046301010"):
-    b=g(u).decode("utf-8","replace");print(re.sub(r"\s+"," ",re.sub("<script.*?</script>|<[^>]+>"," ",b,flags=re.S))[:1500]); print(re.findall(r'(?:href|src)="([^"]+)"',b)[:40])
-b=g("https://data.stats.gov.cn/easyquery.htm?m=QueryData&dbcode=hgyd&rowcode=zb&colcode=sj&wds=%5B%5D&dfwds=%5B%7B%22wdcode%22%3A%22zb%22%2C%22valuecode%22%3A%22A0209%22%7D%5D&k1=1");print(b[:600])
-g("https://www.stats.gov.cn/robots.txt"); print(g("https://data.stats.gov.cn/robots.txt")[:300])
+
+import csv,collections
+b=g("https://service.moea.gov.tw/EE520/opendata/d.csv");t=b.decode("utf-8-sig","replace")
+R=list(csv.reader(io.StringIO(t)));print(R[:3],R[-2:],len(R))
+C=collections.Counter((r[0],r[1],r[2]) for r in R[1:] if len(r)>3 and re.search("積體|半導體|電子零組件|電腦|印刷電路|記憶",r[2]));print(C)
+for k in C:
+    if "積體" in k[2] or "半導體" in k[2]:
+        q=[r for r in R if tuple(r[:3])==k];print(k,q[0],q[-3:])
+t=g("https://storage.dosm.gov.my/ipi/ipi_5d.csv").decode();print(sorted({l.split(",")[2] for l in t.split("\n")[1:] if l.count(",")==3 and l.split(",")[2].startswith("26")}))
+for i in ("26111","26112","26113","26120","26104","26101","26109","26103"): print([l for l in t.split("\n") if l.startswith("abs,") and f",{i}," in l][-3:])
+b=g("https://www.stats.gov.cn/sj/zxfb/202612/t20261215_1966083.html").decode("utf-8","replace");x=re.sub(r"\s+"," ",re.sub("<[^>]+>"," ",b))
+i=x.find("集成电路");print(x[i-200:i+200]); print([x[m.start()-60:m.end()+80] for m in re.finditer("版权",x)])
+b=g("https://www.stats.gov.cn/wzgl/202302/t20230217_1912857.html").decode("utf-8","replace");print(re.sub(r"\s+"," ",re.sub("<script.*?</script>|<[^>]+>"," ",b,flags=re.S))[:2500])
+b=g("https://www.e-stat.go.jp/stat-search/files?toukei=00550300").decode("utf-8","replace");print([ (h,re.sub("<[^>]+>|\s+"," ",a)[:80]) for h,a in re.findall(r'<a[^>]+href="([^"]*stat-search/files[^"]*)"[^>]*>(.*?)</a>',b,re.S)][:60])
+b=g("https://data.gov.sg/api/action/datastore_search?resource_id=d_1542bea404763e82c30a61fad0368834&limit=2");print(b[:300])
+b=g("https://data.gov.sg/collections/60/view").decode("utf-8","replace");print(set(re.findall(r'd_[0-9a-f]{32}',b)), re.findall(r"Index Of Industrial[^\"<\\]{0,120}",b)[:20])
+b=g("https://api-production.data.gov.sg/v2/public/api/datasets?page=1&query=index%20of%20industrial%20production");print(b[:1500])
