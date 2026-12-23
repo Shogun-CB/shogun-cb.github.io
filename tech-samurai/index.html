@@ -52,7 +52,7 @@ td small{font-size:7px;top:1px;right:1px}td.r{font-size:12.3px;letter-spacing:-.
 <script>
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
 const Y='#FFCB05',B='#74B0E4',O='#ED7D31',G='#7FC97F',V='#B58BE0',P='#E8799A',T='#4FC1C9',K='#D3AC55';
-const one=v=>Math.abs(v)>=9.95?String(Math.round(v)):v.toFixed(1).replace(/\.0$/,''),pct=v=>Math.round(v)+'%',int=v=>String(Math.round(v));
+const one=v=>Math.abs(v)>=9.95?String(Math.round(v)):(v+(v<0?-1e-9:1e-9)).toFixed(1).replace(/\.0$/,''),pct=v=>Math.round(v)+'%',int=v=>String(Math.round(v));
 const phone=()=>innerWidth<=600;
 const mctx=document.createElement('canvas').getContext('2d');
 const tw=(t,z)=>{mctx.font=`800 ${z}px '42dot Sans',sans-serif`;return mctx.measureText(t).width};
@@ -200,11 +200,11 @@ sec:['보안',(p,_,__,D)=>{if(!secTop(p,'sec',D))return;
  note(p,'개인정보가 새어 나간 것이 새로 확인된 사이트·회사의 수','유출 여부를 조회해 주는 사이트 해브아이빈폰드. 사건이 난 달이 아니라 등록된 달 기준','실제 피해로 이어진 유출이 얼마나 나오는지');
  if(D.health){M('he','미국 의료정보 유출 신고','단위: 건, 월별 신규','미국 보건복지부',D.health,D.health.v,[]);
  card(p,'미국 의료정보 유출 피해자','단위: 만 명, 월별','미국 보건복지부',{def:28,bar:1,all:1,wide:1,part:D.health.x.length-1,x:D.health.x.map(mon),u:'만 명',f:int,h:370,hm:310,s:[{n:'피해자',c:B,v:D.health.a}]});
- note(p,'병원·보험사가 환자 정보가 새어 나갔다고 정부에 신고한 건수와 피해자 수','미국 보건복지부 공개 목록. 500명 이상 피해면 법으로 신고해야 함','해커 주장이 아니라 확인된 피해. 늦게 올라오는 신고가 있어 최근 두세 달은 더 늘 수 있음')}
+ note(p,'병원·보험사가 환자 정보가 새어 나갔다고 정부에 신고한 건수와 피해자 수','미국 보건복지부 공개 목록. 500명 이상 피해면 법으로 신고해야 함','해커 주장이 아니라 피해 기관이 직접 신고한 숫자. 늦게 올라오는 신고가 있어 최근 두세 달은 더 늘 수 있음')}
  card(p,'한국 침해사고 신고','단위: 건, 반기','한국인터넷진흥원',{x:D.kr.x,zero:1,all:1,u:'건',f:int,h:400,hm:360,wide:1,s:[{n:'전체',c:B,v:D.kr.all},{n:'랜섬웨어',c:O,v:D.kr.ransom}]});
  card(p,'해커에게 낸 몸값','단위: 만 달러, 분기','코브웨어',{x:D.cov.x,zero:1,all:1,u:'만 달러',f:int,h:400,hm:360,s:[{n:'평균',c:O,v:D.cov.avg},{n:'중간값',c:B,v:D.cov.med}]});
  note(p,'랜섬웨어에 당한 회사가 해커에게 실제로 낸 돈','협상을 대신해 주는 미국 회사 코브웨어의 분기 보고서','한 번 당하면 얼마를 잃는지. 코브웨어가 맡은 사건만의 숫자');
- foot(p,[['몸값','3Q26 외 분기는 인시던트코스트가 정리한 표에서 옮겼습니다.'],['디도스','서버로 가는 길목(네트워크)을 노린 공격만 셌습니다. 1Q24, 2Q24, 4Q25는 보고서의 증가율과 연간 합계로 계산했습니다.'],['의료정보 유출','24년 7월에는 미국 의료 결제 회사 체인지헬스케어 해킹(약 1억 9천만 명)이 들어 있습니다.'],['집계 중','흐린 막대는 아직 끝나지 않은 달과 주입니다. YoY에서는 뺐습니다. 신규 등록된 보안 취약점은 최근 석 달 숫자가 나중에 조금 바뀔 수 있습니다.'],['갱신','매일 아침 새로 받습니다. 한국 신고, 몸값, 디도스는 새 보고서가 나오면 손으로 더합니다. 마지막 확인 '+secDay(r.asof)],['출처','<a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0) · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">미국 사이버보안청</a> · <a href="https://nvd.nist.gov/">미국 국립표준기술연구소</a> · <a href="https://hackingincidents.ai/">AI 해킹 인시던트</a> · <a href="https://haveibeenpwned.com/">해브아이빈폰드</a>(CC BY 4.0) · <a href="https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf">미국 보건복지부</a> · <a href="https://blog.cloudflare.com/tag/ddos-reports/">클라우드플레어</a> · <a href="https://www.boho.or.kr/">한국인터넷진흥원</a> · <a href="https://coveware.com/category/quarterly-report/">코브웨어</a> · <a href="https://incidentcost.com/ir-firms/coveware">인시던트코스트</a>']])}],
+ foot(p,[['몸값','3Q26 외 분기는 인시던트코스트가 정리한 표에서 옮겼습니다.'],['디도스','서버로 가는 길목(네트워크)을 노린 공격만 셌습니다. 1Q24, 2Q24, 4Q25는 보고서의 증가율과 연간 합계로 계산했습니다.'],['의료정보 유출','24년 7월에는 미국 의료 결제 회사 체인지헬스케어 해킹(약 1억 9천만 명)이 들어 있습니다. 해킹이 아닌 분실·도난 신고도 일부 섞여 있습니다.'],['집계 중','흐린 막대는 아직 끝나지 않은 달과 주입니다. YoY에서는 뺐습니다. 신규 등록된 보안 취약점은 최근 석 달 숫자가 나중에 조금 바뀔 수 있습니다.'],['갱신','매일 아침 새로 받습니다. 한국 신고, 몸값, 디도스는 새 보고서가 나오면 손으로 더합니다. 마지막 확인 '+secDay(r.asof)],['출처','<a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0) · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">미국 사이버보안청</a> · <a href="https://nvd.nist.gov/">미국 국립표준기술연구소</a> · <a href="https://hackingincidents.ai/">AI 해킹 인시던트</a> · <a href="https://haveibeenpwned.com/">해브아이빈폰드</a>(CC BY 4.0) · <a href="https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf">미국 보건복지부</a> · <a href="https://blog.cloudflare.com/tag/ddos-reports/">클라우드플레어</a> · <a href="https://www.boho.or.kr/">한국인터넷진흥원</a> · <a href="https://coveware.com/category/quarterly-report/">코브웨어</a> · <a href="https://incidentcost.com/ir-firms/coveware">인시던트코스트</a>']])}],
 seco:['보안',(p,_,__,D)=>{if(!secTop(p,'seco',D))return;
  const r=D.ransom,q=D.stocks,W=D.taiwan,n=r.x.length-1,cs='미국 증권거래위원회 공시',ks=Object.keys(q.rev),c={'팔로알토':O,'포티넷':G,'크라우드스트라이크':P,'지스케일러':B,'옥타':V,'센티넬원':T};
  const S=f=>ks.map(k=>({n:k,c:c[k],v:f(k)})),so={grp:'ss',def:12,all:1,x:q.x};
