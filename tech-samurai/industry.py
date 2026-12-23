@@ -26,7 +26,6 @@ cust    미국 증권거래위원회 공시 문장: 1년에 10만 달러 넘게 
 fast    미국 국립표준기술연구소·사이버보안청: 공개 일주일 안에 공격이 확인된 취약점
 aivul   미국 국립표준기술연구소: AI 제품에서 나온 취약점(설명에 든 말로 찾음)
 govs    미국 연방 지출 공개 사이트: 보안 용역과 구독 계약 금액
-sg      싱가포르 정부 열린 자료(data.gov.sg): 반도체 생산지수
 twe     대만 에너지서 열린 자료: 전자·전력설비 제조업의 월 전기 사용량
 seg     미국 증권거래위원회 공시 원자료(XBRL): 데이터센터 매출, 중국 매출 비중, 마이크론 디램·낸드, 델 서버, 광통신 부품, 발전기, 오라클 클라우드 인프라
 
@@ -639,16 +638,7 @@ def govs(d, raw):
     d["govs"] = keep(d.get("govs"), table({"보안 계약": {q: v for q, v in s.items() if qkey(q) >= qkey("1Q22")}}, start="1Q22"), "govs")
 
 
-# ---------- 싱가포르·대만 ----------
-def sg(d, raw):
-    r = json.loads(get("https://data.gov.sg/api/action/datastore_search?resource_id=d_52926e784b63ebccae2a9819568b2f0e&limit=100"))["result"]["records"]
-    v = next(a for a in r if a["DataSeries"].strip() == "Semiconductors")
-    M = {n: i + 1 for i, n in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
-    s = {"%s-%02d" % (k[:4], M[k[4:]]): num(a) for k, a in v.items() if re.fullmatch(r"20\d\d[A-Z][a-z]{2}", k) and re.fullmatch(r"[\d.]+", str(a))}
-    x = span("2017-01", max(s))
-    d["sg"] = keep(d.get("sg"), {"x": x, "v": {"반도체": [s.get(m) for m in x]}}, "sg")
-
-
+# ---------- 대만 전력 ----------
 def twe(d, raw):
     """대만 에너지서 전력 소비 월자료: 전자·전력설비 제조업. 백만 kWh → 억 kWh"""
     s = {}
@@ -892,6 +882,18 @@ def twx(d, raw):
     d["twx"] = keep(d.get("twx"), {"x": x, "v": {n: [round(s[m][n]) for m in x] for n in c}}, "twx")
 
 
+def two(d, raw):
+    """대만 경제부 수출수주(정부 열린 자료 16361·16362). 이미 mil USD 라 환율 계산이 없다"""
+    s = {}
+    for n, f in (("서버·통신장비", "資訊通訊產品"), ("반도체·전자부품", "電子產品")):
+        t = get("https://service.moea.gov.tw/EE520/opendata/" + urllib.parse.quote("經濟部統計處_外銷訂單_%s.csv" % f), timeout=90).decode("utf-8-sig")
+        R = list(csv.reader(io.StringIO(t)))
+        if any(r[4] != "百萬美元" or "美元" not in r[0] for r in R[1:] if len(r) > 4): raise RuntimeError("단위가 바뀜: %s" % R[1])
+        s[n] = {"%d-%s" % (int(r[2][:3]) + 1911, r[2][3:5]): num(r[3]) for r in R[1:] if len(r) > 4 and len(r[2]) == 5}
+    x = span("2017-01", min(max(v) for v in s.values()))
+    d["two"] = keep(d.get("two"), {"x": x, "v": {n: [None if v.get(m) is None else round(v[m]) for m in x] for n, v in s.items()}}, "two")
+
+
 EP = "https://epoch.ai/data/"
 
 
@@ -1033,7 +1035,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "govs": 7, "sg": 3, "twe": 3}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2}
 
 
 def stale(d):
@@ -1046,8 +1048,8 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "epoch", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "fast", "aivul", "govs", "sg", "twe"]
+JOBS = ["twx", "two", "epoch", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
+        "csco", "fcf", "cust", "fast", "aivul", "govs", "twe"]
 
 
 def main():
