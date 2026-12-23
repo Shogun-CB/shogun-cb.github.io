@@ -6,6 +6,7 @@
 표의 앞뒤가 안 맞거나(공장 합≠합계) 지금 값과 너무 다르면 넣지 않고 실패로 남긴다. 추측해서 채우지 않는다.
 사용: python3 dram.py            최근 21일 보고서 확인
       python3 dram.py update 40  최근 40일 보고서 확인
+      python3 dram.py show 3800 명목   DS투자증권 글 하나에서 그 말이 든 곳을 보여 주기(글 번호는 주소의 wr_id)
       python3 dram.py scan hana 2024-01-01   지난 보고서에서 표가 실린 것을 찾아 보여 주기만 한다
 """
 import datetime, html, http.cookiejar, json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
@@ -260,7 +261,8 @@ def years(txt):
             raise RuntimeError("4사 합과 합계가 다름")
         return dict(y=[x[1] for x in h], v=out)
     if out:
-        raise RuntimeError("연말 표가 일부만 읽힘: %s" % list(out))
+        # 한 회사만 다룬 보고서일 수 있어 실패로 보지 않는다
+        print("::warning::연말 표가 일부 회사만 있음: %s" % list(out))
     return None
 
 
@@ -476,5 +478,10 @@ def scan(which, since):
 if __name__ == "__main__":
     if sys.argv[1:2] == ["scan"]:
         scan(*sys.argv[2:4])
+    elif sys.argv[1:2] == ["show"]:
+        L = pdf(("", "", "", None, DS + "&wr_id=" + sys.argv[2])).splitlines()
+        for i, l in enumerate(L):
+            if re.search(sys.argv[3], l):
+                print("----", i, *(x[:200] for x in L[max(0, i - 4):i + 14]), sep="\n")
     elif update(*sys.argv[2:3]):
         sys.exit(1)
