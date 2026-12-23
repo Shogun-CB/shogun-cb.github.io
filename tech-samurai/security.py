@@ -13,8 +13,11 @@ phish   피싱방지실무그룹(APWG) 분기 보고서 PDF 에서 달별 피싱
 cyins   마시 글로벌 보험지수: 사이버 보험료 등락률(YoY). 첫 화면이 새 분기로 바뀌면 붙인다
 coin    디파이라마: 가상자산 해킹 건수와 피해액(mil USD), 달별
 kevco   kev 목록을 회사별·분기별로 센다
-hand    사람이 보고서에서 옮긴 값. 새 보고서가 나오면 아래 KR·COV·DDOS·ARR·NNEW 에 더한다
-        KR 한국인터넷진흥원 반기 신고 · COV 코브웨어 분기 몸값 · DDOS 클라우드플레어 분기 보고서 · ARR·NNEW 실적 보도자료(8-K)의 연간 반복 매출
+kr      과기정통부·한국인터넷진흥원 반기 사이버위협 동향 보도자료의 첨부 원문에서 침해사고·랜섬웨어 신고 건수를 읽는다
+cov     코브웨어 분기 보고서(빔 블로그)에서 낸 몸값 평균·중간값을 읽는다
+ddos    클라우드플레어 분기 디도스 보고서에서 막은 네트워크 공격 수를 읽는다
+arr_*   실적 보도자료 전문에서 연간 반복 매출을 읽는다 (팔로알토, 크라우드스트라이크, 지스케일러, 센티넬원)
+        KR·COV·DDOS·ARR·NNEW 상수는 자동으로 바꾸기 전까지의 값. 새 분기는 security.json 에 바로 붙으니 손댈 일이 없다
 사용: python3 security.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다
 """
 import collections, datetime, json, os, sys, time
@@ -319,20 +322,259 @@ def health(d):
     d["health"] = {"x": x, "v": [n[k] for k in x], "a": [round(a[k] / 1e4) for k in x]}
 
 
-def hand(d):
-    d["kr"] = {"x": [r[0] for r in KR], "all": [r[1] for r in KR], "ransom": [r[2] for r in KR]}
-    d["cov"] = {"x": [r[0] for r in COV], "avg": [round(r[1] / 1e4) for r in COV], "med": [round(r[2] / 1e4) for r in COV]}
-    d["ddos"] = {"x": [r[0] for r in DDOS], "v": [r[1] for r in DDOS]}
-    q = ["4Q21"] + ["%dQ%02d" % (i, y) for y in range(22, NOW.year % 100 + 1) for i in (1, 2, 3, 4)]
-    q = q[:max(q.index(k) for s in ARR.values() for k in s) + 1]
-    d["arr"] = {"x": q, "v": {n: [s.get(k, (None, None))[0] for k in q] for n, s in ARR.items()},
-                "y": {n: [s.get(k, (None, None))[1] for k in q] for n, s in ARR.items()}, "n": NNEW + [None] * (len(q) - len(NNEW))}
+def nxt(k):
+    """다음 분기: 4Q26 → 1Q27"""
+    return "%dQ%02d" % (int(k[0]) % 4 + 1, int(k[2:]) + (k[0] == "4"))
+
+
+def days(k):
+    """분기가 끝나고 지난 날 수"""
+    q, y = int(k[0]), 2000 + int(k[2:])
+    return (NOW.date() - datetime.date(y + q // 4, q * 3 % 12 + 1, 1)).days
+
+
+def wait(name, k, limit):
+    """아직 안 나온 보고서는 기다리고, 나올 때가 한참 지났으면 실패로 알린다"""
+    if days(k) > limit:
+        raise RuntimeError("%s 값을 못 찾음 (분기 끝나고 %d일)" % (k, days(k)))
+    print(name, k, "아직 없음")
+
+
+def first(name, urls, read):
+    """앞에서부터 열어 보고 read(글) 이 값을 준 첫 주소를 쓴다"""
+    for u in urls:
+        try:
+            r = read(text(get(u, headers=BR, timeout=25, tries=2)))
+        except Exception as e:
+            print(name, u, str(e)[:80]); continue
+        if r:
+            print(name, r, u); return r
+
+
+def ddos(d):
+    import re
+    m = dict(zip(d["ddos"]["x"], d["ddos"]["v"])) if d.get("ddos") else dict(DDOS)
+    k = nxt(list(m)[-1])
+    d["ddos"] = {"x": list(m), "v": list(m.values())}
+    if days(k) <= 0:                          # 다음 분기가 아직 안 끝났다
+        return
+    raw = get("https://blog.cloudflare.com/tag/ddos/", headers=BR, timeout=40, tries=2).decode("utf-8", "replace")
+    slugs = sorted(set(re.findall(r'/([a-z0-9-]*ddos[a-z0-9-]*20\d\d[a-z0-9-]*)/?["<]', raw)))
+    if not slugs:
+        raise RuntimeError("보고서 목록을 못 찾음")
+    url = lambda a: ["https://blog.cloudflare.com/%s/" % u for u in a]
+    N = r"([\d.]+) million (?:network-layer|L3/4|layer 3/4)"
+    while days(k) > 0:
+        q, y, v = k[0], "20" + k[2:], None
+
+        def read(t):
+            for p in (N + r" DDoS attacks in (?:Q%s %s|%s Q%s)" % (q, y, y, q), r"([\d.]+) million were network-layer DDoS attacks",
+                      r"Network-layer DDoS attacks, accounting for [^.]{0,60}?or ([\d.]+) million", r"L3/4\) DDoS attacks [^.]{0,60}?to ([\d.]+) million"):
+                f = re.search(p, t)
+                if f:
+                    return {k: float(f[1]) * 100}
+            f = re.search(N + r" DDoS attacks in %s\b" % y, t)
+            if q == "4" and f:                # 4분기 보고서는 연간 합계만 적을 때가 있다
+                return {k: float(f[1]) * 100 - sum(m["%dQ%s" % (n, k[2:])] for n in (1, 2, 3))}
+
+        def half(t):
+            f = re.search(r"mitigated " + N, t)
+            return f and float(f[1])
+
+        v = first("ddos", url(u for u in slugs if re.search("%s-q%s|q%s-%s" % (y, q, q, y), u)), read)
+        if not v and q == "1":
+            # 26년처럼 1·2분기를 묶어 내면 보고서에는 합계만 있다. 분기 숫자를 실은 기사를 찾아 합이 맞을 때만 쓴다
+            h = first("ddos", url(u for u in slugs if y in u and "h1" in u), half)
+            if h:
+                news = []
+                for u in ("https://www.bleepingcomputer.com/tag/cloudflare/", "https://www.techzine.eu/tag/ddos/"):
+                    try:
+                        r = get(u, headers=BR, timeout=25, tries=2).decode("utf-8", "replace")
+                        news += dict.fromkeys(re.findall(r'href="(https://[^"#?]*/news/[^"#?]*ddos[^"#?]*)"', r))
+                    except Exception as e:
+                        print("ddos", u, str(e)[:80])
+
+                def split(t):
+                    for p, o in ((r"from ([\d.]+) million[^.$]{0,60} to ([\d.]+) million", 1), (r"([\d.]+) million network-layer[^$]{0,80}?(?:from|with) ([\d.]+) million", -1)):
+                        for f in re.finditer(p, t):
+                            a, b = [float(x.rstrip(".")) for x in f.groups()][::o]
+                            if abs(a + b - h) < 0.06:
+                                return {k: a * 100, nxt(k): b * 100}
+                v = first("ddos", news[:30], split)
+        if not v:
+            wait("ddos", k, 330 if q == "1" else 130); break
+        if not all(50 < x < 20000 for x in v.values()):
+            raise RuntimeError("값이 이상함: %s" % v)
+        m.update({a: round(x) for a, x in v.items()})
+        k = nxt(list(m)[-1])
+    d["ddos"] = {"x": list(m), "v": list(m.values())}
+
+
+def cov(d):
+    import re
+    o = d.get("cov") or {"x": [r[0] for r in COV], "avg": [round(r[1] / 1e4) for r in COV], "med": [round(r[2] / 1e4) for r in COV]}
+    while days(nxt(o["x"][-1])) > 0:
+        k = nxt(o["x"][-1]); q, y = int(k[0]), 2000 + int(k[2:])
+        def read(t):
+            c = collections.Counter(re.findall(r"Q[1-4] 20\d\d", t))
+            if not c or max(c, key=c.get) != "Q%d %d" % (q, y):
+                return None                   # 다른 분기 얘기가 더 많은 글
+            # "Average Ransom Payment $1,025,278" 처럼 바로 붙은 것을 먼저, 없으면 문장에서
+            f = [next(filter(None, (re.search(r"%s (?:ransom )?payment[^$]{0,%d}\$([\d,]{6,})" % (w, n), t, re.I) for n in (4, 80))), None) for w in ("average", "median")]
+            return all(f) and tuple(int(g[1].replace(",", "")) for g in f)
+        raw = get("https://coveware.com/ransomware-blog/", headers=BR, timeout=40, tries=2).decode("utf-8", "replace")
+        e = "%d/%02d" % (y + q // 4, q * 3 % 12 + 1)
+        posts = sorted({u for u in re.findall(r'href="(https://coveware\.com/20\d\d/\d\d/[^"#?]+)"', raw) if u[21:28] >= e})
+        r = first("cov", ["https://www.veeam.com/blog/cyber-extortion-payment-trends-q%d-%d.html" % (q, y)] + posts[:6], read)
+        if not r:
+            wait("cov", k, 130); break
+        if not 1e4 < r[1] < r[0] < 2e7:
+            raise RuntimeError("값이 이상함: %s" % (r,))
+        o["x"].append(k); o["avg"].append(round(r[0] / 1e4)); o["med"].append(round(r[1] / 1e4))
+    d["cov"] = o
+
+
+def kr(d):
+    """과기정통부 보도자료(1월 말 연간, 7월 말 상반기)에 붙은 원문 파일에서 읽는다.
+    이미 가진 지난 값과 이어지는 숫자만 받는다"""
+    import re, urllib.parse
+    o = d.get("kr") or {"x": [r[0] for r in KR], "all": [r[1] for r in KR], "ransom": [r[2] for r in KR]}
+    B = "https://www.msit.go.kr"
+    while True:
+        l = o["x"][-1]; y = int(l[:2]) + (l[3] == "하"); h = "상" if l[3] == "하" else "하"
+        end = datetime.date(2000 + y, 7, 1) if h == "상" else datetime.date(2001 + y, 1, 1)
+        age = (NOW.date() - end).days
+        if age < 0:
+            break
+        raw = get(B + "/bbs/list.do?sCode=user&mPid=208&mId=307&searchOpt=ALL&searchTxt=" + urllib.parse.quote("사이버위협 동향"), headers=BR, timeout=40, tries=2).decode("utf-8", "replace")
+        ids = [n for n, t in re.findall(r'nttSeqNo=(\d+)".*?"pstg_bgng_dt":"(20\d\d-\d\d-\d\d)', raw, re.S) if 0 <= (datetime.date.fromisoformat(t) - end).days < 75]
+        r = None
+        for n in ids:
+            page = get(B + "/bbs/view.do?sCode=user&mId=307&mPid=208&bbsSeqNo=94&nttSeqNo=" + n, headers=BR, timeout=40, tries=2).decode("utf-8", "replace")
+            for u, ext in re.findall(r'href="(/ssm/file/fileDown\.do[^"]*)"[^>]*data-ext="(md|pdf)"', page):
+                b = get(B + u.replace("&amp;", "&"), headers=BR, timeout=40, tries=2)
+                if ext == "pdf":
+                    import io
+                    from pypdf import PdfReader
+                    t = " ".join(g.extract_text() or "" for g in PdfReader(io.BytesIO(b)).pages[:8])
+                else:
+                    t = b.decode("utf-8", "replace")
+                t = re.sub(r"(?<=\d),(?=\d{3})", "", re.sub(r"[\s*|]+", " ", t))
+                num = {int(v) for v in re.findall(r"\d+(?= ?건)", t)} | {int(v) for v in re.findall(r"(?<![\d.])\d{2,4}(?![\d.%])", t)}
+                pct = {float(v) for v in re.findall(r"(\d+(?:\.\d+)?) ?%", t)}
+                i = {k: v for v, k in enumerate(o["x"])}
+                # 표 먼저: 연간 자료는 (올해 상, 올해 하, 종합), 상반기 자료는 (작년 상, 작년 하, 올해 상)이 차례로 적힌 줄
+                out = []
+                for s, w in (("all", "합 ?계"), ("ransom", "랜섬웨어")):
+                    c = set()
+                    for f in re.finditer(w, t):
+                        n = [int(v) for v in re.findall(r"(?<![\d.])\d+(?![\d.%])", re.sub(r"\d+(?:\.\d+)? ?%|\d+\.\d+", " ", t[f.end():f.end() + 300]))]
+                        if h == "하":
+                            c |= {q for p, q, z in zip(n, n[1:], n[2:]) if p == o[s][i["%d.상" % y]] and p + q == z}
+                        else:
+                            a = [o[s][i["%d.%s" % (y - 1, g)]] for g in "상하"]
+                            for e in range(len(n) - 2):
+                                if n[e:e + 2] == a:
+                                    z = e + 2 + (n[e + 2] == sum(a))      # 종합 칸이 끼어 있으면 건너뛴다
+                                    c |= set(n[z:z + 1])
+                    out.append(c)
+                print("kr", l, "다음", ext, "표", out)
+                if all(len(c) == 1 for c in out):
+                    r = [c.pop() for c in out]; break
+                if h == "하":
+                    continue
+                # 표를 못 읽으면 문장에서: 작년 값과 발표된 증가율이 서로 맞아떨어지는 숫자
+                out = []
+                for s, lo in (("all", 300), ("ransom", 40)):
+                    base = o[s][i["%d.상" % (y - 1)]]
+                    c = {v for v in num if v > lo and v != base and round(abs(v / base - 1) * 100, 1) in pct}
+                    # 침해사고 전체는 '침해사고', 랜섬웨어는 '랜섬웨어' 가까이에 적힌 것만
+                    w = {"all": "침해사고", "ransom": "랜섬웨어"}[s]
+                    c = {v for v in c if re.search(r"%s.{0,160}?(?<!\d)%d(?!\d)" % (w, v), t)}
+                    out.append(c)
+                print("kr", l, "다음", ext, out)
+                if all(len(c) == 1 for c in out):
+                    r = [c.pop() for c in out]; break
+            if r:
+                break
+        if not r:
+            if age > 75:
+                raise RuntimeError("%d.%s 신고 건수를 못 찾음" % (y, h))
+            print("kr %d.%s 아직 없음" % (y, h)); break
+        o["x"].append("%d.%s" % (y, h)); o["all"].append(r[0]); o["ransom"].append(r[1])
+    d["kr"] = o
+
+
+def arr(d, n):
+    """실적 보도자료 전문에서 연간 반복 매출과 회사 발표 YoY 를 읽는다. 회사 투자자 사이트·배포처를 먼저, 안 되면 실적 모음 사이트"""
+    import re
+    if not d.get("arr"):
+        x = ["4Q21"]
+        while x[-1] != "3Q26":
+            x.append(nxt(x[-1]))
+        d["arr"] = {"x": x, "v": {c: [s.get(k, (None, None))[0] for k in x] for c, s in ARR.items()},
+                    "y": {c: [s.get(k, (None, None))[1] for k in x] for c, s in ARR.items()}, "n": list(NNEW)}
+    a = d["arr"]
+    have = [k for k, v in zip(a["x"], a["v"][n]) if v is not None]
+    while days(nxt(have[-1])) > 0:
+        k = nxt(have[-1]); q, y = int(k[0]), 2000 + int(k[2:])
+        # 회계 분기는 한 달 늦게 끝난다: 4Q = 1월 31일
+        end = "%s, %d" % (("April 30", "July 31", "October 31", "January 31")[q - 1], y + q // 4)
+        def read(t):
+            if end not in t[:9000]:
+                return None
+            f = re.search({"팔로알토": r"Next-Generation Security ARR for the fiscal [^.]{0,40}grew (\d+)% year over year to \$([\d.,]+) (billion|million)",
+                           "크라우드스트라이크": r"(?:Annual Recurring Revenue \(ARR\)|Ending ARR):? (?:[Ii]ncreased|[Gg]rew) (\d+)% year.over.year to \$([\d.,]+) (billion|million)",
+                           "지스케일러": r"(?:Annual Recurring Revenue[^.$]{0,30}?|\bARR: ?)(?:[Gg]rew|[Ii]ncreased|[Gg]rows) (\d+)% (?:year.over.year )?to \$([\d.,]+) (billion|million)",
+                           "센티넬원": r"nnualized recurring revenue \(ARR\) (?:grew|increased) (\d+)%(?: year-over-year)? to \$([\d.,]+) (billion|million)"}[n], t)
+            if not f:
+                return None
+            v = float(f[2].rstrip(".,").replace(",", "")) * (1000 if f[3] == "billion" else 1)
+            w = re.search(r"of which \$([\d.]+) million was net new ARR", t) if n == "크라우드스트라이크" else None
+            return (round(v, 1), int(f[1]), float(w[1]) if w else None)
+        def listing(u, pat, base=""):
+            try:
+                raw = get(u, headers=BR, timeout=25, tries=2).decode("utf-8", "replace").replace("\\/", "/")
+            except Exception as e:
+                print("arr", n, u, str(e)[:80]); return []
+            return [base + v for v in dict.fromkeys(re.findall(pat, raw))][:3]
+        urls = {"팔로알토": lambda: listing("https://www.prnewswire.com/news/palo-alto-networks%2C-inc./", r'href="(/news-releases/palo-alto-networks-reports-fiscal[^"]*results[^"]*)"', "https://www.prnewswire.com"),
+                "지스케일러": lambda: listing("https://mfn.se/all/a/zscaler-inc", r'href="(/one/a/zscaler-inc/zscaler-[^"]*quarter[^"]*results[^"]*)"', "https://mfn.se"),
+                "센티넬원": lambda: listing("https://investors.sentinelone.com/feed/PressRelease.svc/GetPressReleaseList?LanguageId=1&bodyType=0&pressReleaseDateFilter=3&categoryId=1cb807d2-208f-4bc3-9133-6a9ad45ac3b0&pageSize=-1&pageNumber=0&tagList=&includeTags=true&year=-1&excludeSelection=1",
+                                          r'"(/press-releases/news-details/[^"]*Announces-(?:First|Second|Third|Fourth)-Quarter[^"]*)"', "https://investors.sentinelone.com"),
+                "크라우드스트라이크": lambda: listing("https://www.stocktitan.net/news/CRWD/", r'href="(?:https://www\.stocktitan\.net)?(/news/CRWD/crowd-strike-reports-[^"]*quarter[^"]*)"', "https://www.stocktitan.net")}[n]()
+        r = first("arr " + n, urls + ["https://www.earningswhispers.com/epsdetails/" + CO[n]], read)
+        if not r:
+            wait("arr " + n, k, 170); break
+        p = a["v"][n][a["x"].index("%dQ%02d" % (q, y % 100 - 1))]
+        if p and abs((r[0] / p - 1) * 100 - r[1]) > 1.6:
+            raise RuntimeError("%s 금액과 YoY 가 안 맞음: %s" % (k, r))
+        if k not in a["x"]:
+            a["x"].append(k); a["n"].append(None)
+            for m in (a["v"], a["y"]):
+                for c in m.values():
+                    c.append(None)
+        i = a["x"].index(k)
+        a["v"][n][i], a["y"][n][i] = (int(r[0]) if r[0] == int(r[0]) else r[0]), r[1]
+        if n == "크라우드스트라이크":
+            if r[2] is None:
+                raise RuntimeError("신규 연간 반복 매출을 못 찾음")
+            a["n"][i] = r[2]
+        have.append(k)
+
+
+# 회사 하나가 막혀도 나머지는 들어가게 따로 돌린다
+def arr_panw(d): arr(d, "팔로알토")
+def arr_crwd(d): arr(d, "크라우드스트라이크")
+def arr_zs(d): arr(d, "지스케일러")
+def arr_s(d): arr(d, "센티넬원")
 
 
 def main():
     raw = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else "{}"
     bad = []
-    for name in sys.argv[1:] or ["ransom", "ai", "stocks", "kev", "cve", "leak", "taiwan", "health", "fund", "phish", "cyins", "coin", "kevco", "hand"]:
+    for name in sys.argv[1:] or ["ransom", "ai", "stocks", "kev", "cve", "leak", "taiwan", "health", "fund", "phish", "cyins", "coin", "kevco",
+                                 "kr", "cov", "ddos", "arr_panw", "arr_crwd", "arr_zs", "arr_s"]:
         d = json.loads(raw)
         try:
             globals()[name](d)
