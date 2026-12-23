@@ -1,7 +1,12 @@
 """디램 캐파 갱신. GitHub Actions(.github/workflows/tech-dram.yml)가 돌린다.
 
-하나증권·DS투자증권 홈페이지에 공개된 반도체 보고서를 살펴 디램 캐파 표가 새로 실렸는지 확인한다.
-사용: python3 dram.py scan 2024-01-01   지난 보고서에서 표가 실린 것을 찾아 보여 주기만 한다
+하나증권·DS투자증권 홈페이지에 공개된 반도체 보고서를 살펴 디램 캐파 표가 새로 실렸으면 dram.json 에 넣는다.
+  하나증권   회사·공장별 분기 표(트렌드포스 자료) → q co fab world fc, HBM 그림 → hx hbm big3
+  DS투자증권  4사 연말 캐파 표 → yr year 의 전망 해
+표의 앞뒤가 안 맞거나(공장 합≠합계) 지금 값과 너무 다르면 넣지 않고 실패로 남긴다. 추측해서 채우지 않는다.
+사용: python3 dram.py            최근 21일 보고서 확인
+      python3 dram.py update 40  최근 40일 보고서 확인
+      python3 dram.py scan hana 2024-01-01   지난 보고서에서 표가 실린 것을 찾아 보여 주기만 한다
 """
 import datetime, html, http.cookiejar, json, os, re, subprocess, sys, tempfile, time, urllib.parse, urllib.request
 
@@ -44,48 +49,53 @@ def text(raw):
 
 
 def hana(since):
-    h = page(HANA + "list.cmd?pid=3&cid=1")
-    opt = re.findall(r'<option[^>]*value="([^"]*)"[^>]*>\s*([^<]+?)\s*</option>', h)
-    print("하나 검색 분류", opt)
-    who = next((v for v, n in opt if n == "작성자"), None)
-    n = 1
-    while n < 80:
-        u = HANA + "list.cmd?" + urllib.parse.urlencode(dict(pid=3, cid=1, srchTitle=who or "", srchWord="김록호", startDate="1900-01-01", endDate="9999-12-31", curPage=n))
-        h = page(u)
-        items = re.split(r"<h3", h)[1:]
-        k = 0
-        for it in items:
+    """반도체 담당 연구원의 보고서. 한 쪽에 산업·기업 목록이 섞여 있어 날짜순이 아니다"""
+    seen = set()
+    for n in range(1, 60):
+        u = HANA + "list.cmd?" + urllib.parse.urlencode(dict(pid=3, cid=1, srchTitle="USERNAME", srchWord="김록호", startDate="1900-01-01", endDate="9999-12-31", curPage=n))
+        new = 0
+        for it in re.split(r"<h3", page(u))[1:]:
             d = re.search(r"(20\d\d)\.(\d\d)\.(\d\d)", it)
             f = re.search(r'href="([^"]*download\.cmd[^"]*)"[^>]*>(.*?)</a>', it, re.S)
             if not d or not f:
                 continue
-            k += 1
-            t = re.sub(r"<[^>]+>|\s+", " ", re.split("</h3>", it)[0].split(">", 1)[1]).strip()
-            yield "-".join(d.groups()), html.unescape(t), re.sub(r"<[^>]+>|\s+", "", f[2]), urllib.parse.urljoin(HANA, html.unescape(f[1])), u
-        if n == 1:
-            print("하나 1쪽", k, "건", len(h))
-        if not k:
+            day, link = "-".join(d.groups()), urllib.parse.urljoin(HANA, html.unescape(f[1]))
+            if day < since or link in seen:
+                continue
+            seen.add(link)
+            new += 1
+            t = re.sub(r"<[^>]+>|\s+", " ", it.split("</h3>")[0].split(">", 1)[1])
+            yield day, re.sub(r"\s+", " ", html.unescape(t)).strip(), re.sub(r"<[^>]+>|\s+", "", f[2]), link, u
+        if not new:
             return
-        n += 1
 
 
 def ds(since):
+    """제목에 반도체가 든 보고서. 파일 주소는 글을 열어야 나와서 여기서는 비워 둔다"""
     for n in range(1, 12):
         u = DS + "&" + urllib.parse.urlencode(dict(sfl="wr_subject", stx="반도체", page=n))
-        h = page(u)
-        rows = re.findall(r'<a href="([^"]*wr_id=\d+[^"]*)"[^>]*>(.*?)</a>.*?(20\d\d-\d\d-\d\d)', h, re.S)
-        if n == 1:
-            print("DS 1쪽", len(rows), "건")
+        rows = re.findall(r'<a href="([^"]*wr_id=\d+[^"]*)"[^>]*>(.*?)</a>.*?(20\d\d-\d\d-\d\d)', page(u), re.S)
         for a, t, d in rows:
             if d < since:
                 return
-            a = urllib.parse.urljoin(u, html.unescape(a))
-            p = page(a, u)
-            for f, nm in re.findall(r'href="([^"]*download\.php[^"]*)"[^>]*>(.*?)</a>', p, re.S):
-                yield d, re.sub(r"<[^>]+>|\s+", " ", t).strip(), re.sub(r"<[^>]+>|\s+", " ", nm).strip(), urllib.parse.urljoin(a, html.unescape(f)), a
+            i = re.search(r"wr_id=(\d+)", a)[1]
+            yield d, re.sub(r"\s+", " ", re.sub(r"<[^>]+>", "", html.unescape(t))).strip(), "", None, DS + "&wr_id=" + i
+        if not rows:
+            return
+
+
+def pdf(x):
+    """목록의 한 줄 → 보고서 글자"""
+    if x[3]:
+        return text(get(x[3], x[4]))
+    f = [html.unescape(a) for a in re.findall(r'href=["\']([^"\']*download\.php[^"\']*)', page(x[4]))]
+    if not f:
+        raise RuntimeError("첨부파일을 못 찾음")
+    return text(get(urllib.parse.urljoin(x[4], f[0]), x[4]))
 
 
 # ---------- 표 읽기 ----------
+CO = ["삼성전자", "SK하이닉스", "마이크론", "창신메모리"]
 FAB = {
     "삼성전자": [(r"Fab\s*11\b|Line\s*11\b", "화성 11"), (r"Fab\s*13\b|Line\s*13\b", "화성 13"), (r"Fab\s*15\b|Line\s*15\b", "화성 15"),
               (r"Line\s*1[67]\b|Fab\s*1[67]\b|S3", "화성 17"), (r"\bP(\d)L?\b", "평택 %s"), (r"기흥|NRD|Giheung", "기흥"), (r"용인|Yongin", "용인")],
@@ -133,7 +143,7 @@ def fabs(txt):
         cols = [(x.start() + x.end()) / 2 for x in h] + [(x.start() + x.end()) / 2 for x in re.finditer(r"\b20\d\d\s?[FE]?(?!\w)", l[h[-1].end():])]
         cols = cols[:n] + [c + h[-1].end() for c in cols[n:]]
         fc = next((x[1] for x in h if x[2]), None)
-        co, fab, world, blk = {}, {}, None, []
+        co, fab, world, blk, lone = {}, {}, None, [], ""
         for l2 in L[i + 1:i + 70]:
             name, v = row(l2, cols)
             if re.search(r"글로벌|Global|Worldwide", name) and v and v[0]:
@@ -142,7 +152,10 @@ def fabs(txt):
             if v is None:
                 if re.match(r"\s*자료\s*:", l2):
                     break
+                lone = name or lone
                 continue
+            # 이름이 두 줄로 나뉘면(Dominion / Fab2) 숫자 줄에는 이름이 없다
+            name, lone = name or lone, ""
             if re.search(r"합계|TTL|Total|소계", name):
                 names = "\n".join(b[0] for b in blk)
                 who = next((w for w, p in WHO if re.search(p, names) and w not in co), None)
@@ -162,27 +175,36 @@ def fabs(txt):
                 blk = []
             else:
                 blk.append((name, v))
-        if len(co) != 4 or not world or None in world:
+        # 창신메모리나 세계 합계 줄이 없는 표도 있다. 그때는 그 줄만 예전 값을 둔다
+        if any(c not in co for c in CO[:3]) or (world and None in world):
             raise RuntimeError("표를 끝까지 못 읽음: 회사 %s, 세계 %s" % (list(co), world))
-        if any(sum(co[c][j] for c in co) > world[j] for j in range(n)):
+        if world and any(sum(co[c][j] for c in co) > world[j] for j in range(n)):
             raise RuntimeError("회사 합이 세계 합계보다 큼")
         return dict(q=q, fc=fc, co=co, fab=fab, world=world)
     return None
 
 
 def hbm(txt):
-    """하나증권 '주요 DRAM 3사의 HBM CAPA' 그림에 적힌 숫자. 못 읽으면 None(예전 값을 그대로 둔다)."""
-    m = re.search(r"도표\s*\d+\.[^\n]*HBM CAPA[^\n]*(.*?)자료\s*:", txt, re.S)
-    if not m:
-        return None
-    b = m[1]
-    y = [re.findall(r"\b(20\d\d)F?\b", l) for l in b.splitlines()]
-    y = max(y, key=len, default=[])
+    """하나증권 '주요 DRAM 3사의 HBM CAPA' 막대그림. 해마다 막대 셋이 범례 순서로 선다. 못 읽으면 None(예전 값을 그대로 둔다)."""
     names = {"삼성전자": r"삼성전자|Samsung", "SK하이닉스": r"SK\s?하이닉스|SK\s?[Hh]ynix", "마이크론": r"Micron|마이크론"}
-    leg = next((l for l in b.splitlines() if all(re.search(p, l) for p in names.values())), None)
-    if len(y) < 3 or not leg:
-        return None
-    return y, sorted(names, key=lambda k: re.search(names[k], leg).start()), b
+    for m in re.finditer(r"도표\s*\d+\.[^\n]*HBM CAPA[^\n]*(.*?)자료\s*:", txt, re.S):
+        L = m[1].splitlines()
+        leg = next((l for l in L if all(re.search(p, l) for p in names.values())), None)
+        k = next((i for i, l in enumerate(L) if len(re.findall(r"\b20\d\d[FE]?\b", l)) >= 3), None)
+        if not leg or k is None:
+            continue
+        order = sorted(names, key=lambda n: re.search(names[n], leg).start())
+        ys = [(x[1], (x.start() + x.end()) / 2) for x in re.finditer(r"\b(20\d\d)[FE]?\b", L[k])]
+        gap = min(b[1] - a[1] for a, b in zip(ys, ys[1:]))
+        got = {y: [] for y, _ in ys}
+        for l in L[:k]:
+            for x in re.finditer(r"(?<![\w.,])\d{1,3}(?![\w.,%])", l):
+                y, c = min(ys, key=lambda t: abs(t[1] - (x.start() + x.end()) / 2))
+                if abs(c - (x.start() + x.end()) / 2) < gap * .5:
+                    got[y].append((x.start(), int(x.group())))
+        if all(len(v) == 3 for v in got.values()):
+            return {y: dict(zip(order, [n for _, n in sorted(v)])) for y, v in got.items()}
+    return None
 
 
 def years(txt):
@@ -210,6 +232,178 @@ def years(txt):
     return None
 
 
+# ---------- dram.json 에 넣기 ----------
+HERE = os.path.dirname(os.path.abspath(__file__))
+DATA = os.path.join(HERE, "dram.json")
+
+
+def qn(q):
+    return int(q[2:]) * 4 + int(q[0])
+
+
+def num(v):
+    return None if v is None else int(v) if v == int(v) else v
+
+
+def near(name, old, new, lim):
+    """이미 있는 값과 lim 넘게 다르면 표를 잘못 읽었거나 기준이 바뀐 것이다"""
+    if old and new and abs(new / old - 1) > lim:
+        raise RuntimeError("%s 값이 너무 다름: %s → %s" % (name, old, new))
+
+
+def put_fabs(d, t):
+    q = d["q"]
+    for x in t["q"]:
+        if qn(x) == qn(q[-1]) + 1:
+            q.append(x)
+            for v in [*d["co"].values(), d["world"], *(f for c in d["fab"].values() for f in c.values())]:
+                v.append(None)
+    if any(x not in q for x in t["q"]):
+        raise RuntimeError("분기가 이어지지 않음: %s" % t["q"])
+    ix = [q.index(x) for x in t["q"]]
+    for c in t["co"]:
+        for j, i in enumerate(ix):
+            near(c + " " + q[i], d["co"][c][i], t["co"][c][j], .3 if t["fc"] and qn(q[i]) >= qn(t["fc"]) else .12)
+        for j, i in enumerate(ix):
+            d["co"][c][i] = num(t["co"][c][j])
+        for k in {*d["fab"][c], *t["fab"][c]}:
+            old = d["fab"][c].setdefault(k, [None] * len(q))
+            for j, i in enumerate(ix):
+                old[i] = num(t["fab"][c].get(k, [0] * len(ix))[j]) or None
+    for j, i in enumerate(ix if t["world"] else []):
+        d["world"][i] = num(t["world"][j])
+    if t["fc"]:
+        d["fc"] = t["fc"]
+    # 끝난 해의 연말 값은 분기 표의 4분기로 바꾼다
+    f = qn(d["fc"])
+    for i, y in enumerate(d["yr"]):
+        x = "4Q" + y[2:]
+        if x in q and qn(x) < f:
+            for c in CO:
+                d["year"][c][i] = d["co"][c][q.index(x)]
+    d["yfc"] = "20" + d["fc"][2:]
+
+
+def put_hbm(d, t):
+    for a in t:
+        if a in d["hx"]:
+            i = d["hx"].index(a)
+            for c, v in t[a].items():
+                if abs(d["hbm"][c][i] - v) > max(25, v * .35):
+                    return False
+        elif int(a) > int(d["hx"][-1]) + 1:
+            return False
+    for a in sorted(t):
+        if a < d["hx"][0]:
+            continue
+        if a not in d["hx"]:
+            d["hx"].append(a)
+            d["big3"].append(None)
+            for c in d["hbm"]:
+                d["hbm"][c].append(None)
+        for c, v in t[a].items():
+            d["hbm"][c][d["hx"].index(a)] = v
+    return True
+
+
+def big3(d, qs):
+    for i, a in enumerate(d["hx"]):
+        if "4Q" + a[2:] in qs or d["big3"][i] is None:
+            d["big3"][i] = sum(d["co"][c][d["q"].index("4Q" + a[2:])] for c in CO[:3])
+
+
+def put_years(d, t, rep):
+    end = int(rep[:4]) + 4
+    for j, a in enumerate(t["y"]):
+        if int(a) > end or int(a) < int(d["yfc"]):
+            continue
+        if a not in d["yr"]:
+            if int(a) != int(d["yr"][-1]) + 1:
+                raise RuntimeError("해가 이어지지 않음: %s" % t["y"])
+            d["yr"].append(a)
+            for c in CO:
+                d["year"][c].append(None)
+        i = d["yr"].index(a)
+        for c in CO:
+            near(c + " " + a, d["year"][c][i], t["v"][c][j], .35)
+            d["year"][c][i] = num(t["v"][c][j])
+
+
+def dump(d):
+    def rows(o, ind=1):
+        if isinstance(o, dict) and any(isinstance(v, (dict, list)) for v in o.values()):
+            p = " " * ind
+            return "{\n" + ",\n".join(p + json.dumps(k, ensure_ascii=False) + ":" + rows(v, ind + 1) for k, v in o.items()) + "\n" + " " * (ind - 1) + "}"
+        return json.dumps(o, ensure_ascii=False, separators=(",", ":"))
+    return rows(d) + "\n"
+
+
+def apply(d, who, x, t):
+    """보고서 하나를 넣는다. 넣은 것이 있으면 True"""
+    day, title, _, _, ref = x[:5]
+    if day <= d["rep"][who]:
+        return False
+    if who == "hana":
+        f = fabs(t)
+        if not f:
+            return False
+        f["fc"] = f["fc"] or "%dQ%s" % ((int(day[5:7]) + 2) // 3, day[2:4])
+        put_fabs(d, f)
+        b = hbm(t)
+        ok = b and put_hbm(d, b)
+        if not ok:
+            print("::warning::HBM 그림은 못 읽어 예전 값을 둠")
+        if all("4Q" + a[2:] in d["q"] for a in d["hx"]):
+            big3(d, f["q"])
+    else:
+        f = years(t)
+        if not f:
+            return False
+        put_years(d, f, day)
+    d["rep"][who] = day
+    d["asof"] = (datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=9)).strftime("%Y-%m-%d")
+    nm = {"hana": "하나증권", "ds": "DS투자증권"}[who] + " %s년 %d월" % (day[2:4], int(day[5:7]))
+    d["src"] = [[nm, x[3] if who == "hana" else ref]] + [s for s in d["src"] if s[0] != nm]
+    print("넣음:", nm, title)
+    return True
+
+
+def update(days=21):
+    d = json.load(open(DATA, encoding="utf-8"))
+    since = (datetime.date.today() - datetime.timedelta(days=int(days))).isoformat()
+    bad = []
+    for who, src in (("hana", hana), ("ds", ds)):
+        try:
+            items = []
+            for x in src(since):
+                if x[0] < since:
+                    break
+                items.append(x)
+            print(who, since, "부터", len(items), "건")
+            if not items:
+                raise RuntimeError("보고서 목록이 비어 있음")
+            # 오래된 것부터 넣어야 마지막 보고서가 남는다
+            for x in sorted(items, key=lambda x: x[0]):
+                if x[0] <= d["rep"][who] or (x[2] and not re.search(r"\.pdf", x[2], re.I)):
+                    continue
+                keep = json.dumps(d)
+                try:
+                    hit = apply(d, who, x, pdf(x))
+                    print(" ", x[0], x[1], "→ 새 표" if hit else "→ 표 없음")
+                except Exception as e:
+                    d = json.loads(keep)
+                    bad.append("%s %s %s: %s" % (who, x[0], x[1], e))
+        except Exception as e:
+            bad.append("%s: %s" % (who, e))
+    s = dump(d)
+    if s != open(DATA, encoding="utf-8").read():
+        open(DATA, "w", encoding="utf-8").write(s)
+        print("dram.json 바뀜")
+    for b in bad:
+        print("::error::디램 캐파 " + b)
+    return bad
+
+
 def scan(which, since):
     from concurrent.futures import ThreadPoolExecutor
     t0 = time.time()
@@ -223,7 +417,7 @@ def scan(which, since):
 
     def one(x):
         try:
-            return x, text(get(x[3], x[4]))
+            return x, pdf(x)
         except Exception as e:
             return x, e
     with ThreadPoolExecutor(5) as ex:
@@ -248,4 +442,7 @@ def scan(which, since):
 
 
 if __name__ == "__main__":
-    scan(*sys.argv[2:4])
+    if sys.argv[1:2] == ["scan"]:
+        scan(*sys.argv[2:4])
+    elif update(*sys.argv[2:3]):
+        sys.exit(1)
