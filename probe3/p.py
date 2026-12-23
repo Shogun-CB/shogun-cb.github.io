@@ -129,4 +129,20 @@ def hc():
                 t=" ".join(re.sub(r"\s+"," ",H.unescape(re.sub(r"<[^>]+>"," ",get(B+f).decode("utf-8","replace")))) for f in x[:4])
                 print(day,x[:3],[g[:330] for g in re.findall(pat,t)[:3]]);time.sleep(.3)
         except Exception as e: print("!!",n,repr(e)[:200])
+def ord():
+    import urllib.request,ssl,re
+    def g(u):
+        r=urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"})
+        c=ssl.create_default_context();c.verify_flags&=~ssl.VERIFY_X509_STRICT
+        return urllib.request.urlopen(r,timeout=60,context=c).read()
+    for n in (16362,16361,16360,16363):
+        try:
+            j=json.loads(g("https://data.gov.tw/api/v2/rest/dataset/%d"%n))["result"]
+            print("@@",n,json.dumps({k:v for k,v in j.items() if k in("title","datasetId","license","notes","temporalCoverageFrom","updateFrequency","agencyName","modifiedDate")},ensure_ascii=False)[:900])
+            for d in j.get("distribution",[]):
+                u=d.get("resourceDownloadUrl");print("  U",u,d.get("resourceFormat"),d.get("resourceDescription"),d.get("resourceModifiedDate"))
+                try:
+                    b=g(u);t=b.decode("utf-8-sig","replace");L=t.splitlines();print("  len",len(b),len(L));print("\n".join("   "+x[:900] for x in L[:4]+L[-14:]))
+                except Exception as e: print("  ERR",e)
+        except Exception as e: print("@@ERR",n,e)
 globals()[sys.argv[1]]()
