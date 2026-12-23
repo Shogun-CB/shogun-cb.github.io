@@ -14,14 +14,12 @@ def T(f,*a):
     except Exception as e: print("!!",a,repr(e)[:300])
 
 def cp():
-    for q in ("Global+Cyber+Attacks","average+weekly+attacks+per+organization","cyber+threat+landscape"):
-        for pg in (1,2,3):
-            try: r=J("https://blog.checkpoint.com/wp-json/wp/v2/posts?search=%s&per_page=50&page=%d&_fields=date,link,title,content"%(q,pg))
-            except Exception as e: print("!!",q,pg,repr(e)[:200]);break
-            for p in r:
-                t=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",p["content"]["rendered"])))
-                g=[t[max(0,m.start()-160):m.end()+130] for m in re.finditer(r"(?:weekly|per week|each week)",t)][:2]
-                print(p["date"][:10],p["title"]["rendered"][:110],"|",g)
+    for u in ("https://blog.checkpoint.com/sitemap_index.xml","https://blog.checkpoint.com/post-sitemap.xml","https://blog.checkpoint.com/wp-sitemap.xml","https://blog.checkpoint.com/sitemap.xml","https://blog.checkpoint.com/feed/?paged=2","https://blog.checkpoint.com/research/","https://blog.checkpoint.com/research/page/2/","https://blog.checkpoint.com/robots.txt","https://blog.checkpoint.com/tag/cyber-attack-trends/"):
+        try:
+            t=get(u).decode("utf-8","replace");L=re.findall(r"https://blog\.checkpoint\.com/[^\s\"'<>]+",t);print("##",u,len(t),len(L),[a for a in dict.fromkeys(L) if re.search("global-cyber|threat-landscape|weekly|sitemap|attacks-(?:in|per|inc|rem)",a)][:60])
+        except Exception as e: print("!!",u,repr(e)[:200])
+    for u in ("https://blog.checkpoint.com/security/november-2026-cyber-threat-landscape-record-ransomware-rising-genai-risk-and-n0n-taking-the-top-spot/","https://blog.checkpoint.com/?p=248600","https://blog.checkpoint.com/?p=248314"):
+        t=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",get(u).decode("utf-8","replace"))));print(u,[t[max(0,m.start()-200):m.end()+200] for m in re.finditer(r"weekly",t)][:3])
 def nv():
     r,i=[],0
     while 1:

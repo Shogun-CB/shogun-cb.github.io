@@ -20,6 +20,15 @@ elecp   미국 에너지정보청 861M: 미국·버지니아 전기요금, 데�
 twx     대만 재정부: 서버·통신장비와 반도체·전자부품 수출
 epoch   에포크 AI(CC BY 4.0): 미국 개발자 취업자, 영국 해킹 유출 신고, 논문에 AI를 썼다고 밝힌 비율, 오픈AI·앤트로픽 채용공고
 hub     허깅페이스 모델 목록: 공개 모델을 고쳐 올린 사람 수, 바탕이 된 모델별
+csco    어닝사무라이가 모은 시스코 보안 매출
+fcf     미국 증권거래위원회: 보안 6사 현금흐름과 직원 주식 보상이 매출에서 차지하는 비중
+cust    미국 증권거래위원회 공시 문장: 1년에 10만 달러 넘게 내는 고객 수(클라우드플레어·루브릭·센티넬원)
+fast    미국 국립표준기술연구소·사이버보안청: 공개 일주일 안에 공격이 확인된 취약점
+aivul   미국 국립표준기술연구소: AI 제품에서 나온 취약점(설명에 든 말로 찾음)
+zero    구글 프로젝트 제로 공개 표: 고치기 전에 공격에 쓰인 취약점
+govs    미국 연방 지출 공개 사이트: 보안 용역과 구독 계약 금액
+sg      싱가포르 정부 열린 자료(data.gov.sg): 반도체 생산지수
+twe     대만 에너지서 열린 자료: 전자·전력설비 제조업의 월 전기 사용량
 seg     미국 증권거래위원회 공시 원자료(XBRL): 데이터센터 매출, 중국 매출 비중, 마이크론 디램·낸드, 델 서버, 광통신 부품, 발전기, 오라클 클라우드 인프라
 
 지난 달까지 다 받아 둔 느린 자료(us·tw·plant)의 원본 합계는 industry_raw.json 에 쌓는다.
@@ -487,7 +496,8 @@ def cash(d, raw):
 PEER = {"opt": {"코히런트": "COHR", "루멘텀": "LITE", "시에나": "CIEN", "패브리넷": "FN", "크레도": "CRDO", "아리스타": "ANET"},
         "sto": {"샌디스크": "SNDK", "웨스턴디지털": "WDC", "시게이트": "STX"},
         "soft": {"팔란티어": "PLTR", "스노우플레이크": "SNOW", "데이터독": "DDOG", "서비스나우": "NOW", "세일즈포스": "CRM", "어도비": "ADBE", "클라우드플레어": "NET"},
-        "pow": {"버티브": "VRT", "이튼": "ETN", "GE버노바": "GEV", "콴타서비스": "PWR"}}
+        "pow": {"버티브": "VRT", "이튼": "ETN", "GE버노바": "GEV", "콴타서비스": "PWR"},
+        "sek": {"클라우드플레어": "NET", "루브릭": "RBRK", "세일포인트": "SAIL", "테너블": "TENB", "넷스코프": "NTSK", "래피드7": "RPD", "바로니스": "VRNS", "퀄리스": "QLYS"}}
 
 
 def peers(d, raw):
@@ -502,6 +512,152 @@ def peers(d, raw):
                     # 웨스턴디지털은 낸드(샌디스크)를 떼어 낸 뒤 고쳐 낸 숫자가 있는 3Q23부터만 쓴다
                     if y >= 2018 and not (n == "웨스턴디지털" and p["mid"] < "2023-07"): s[n]["%dQ%02d" % ((m + 2) // 3, y % 100)] = p["rev"]
         d[k] = keep(d.get(k), table(s), k)
+
+
+# ---------- 보안 회사 ----------
+SCO = {"팔로알토": ("PANW", 1327567), "포티넷": ("FTNT", 1262039), "크라우드스트라이크": ("CRWD", 1535527), "지스케일러": ("ZS", 1713683), "옥타": ("OKTA", 1660134), "센티넬원": ("S", 1583708)}
+
+
+def csco(d, raw):
+    s = {}
+    for f in ("segments.json", "segments_sec.json", "segments_edgar.json"):      # 뒤에 읽은 정기보고서가 앞선다
+        t = es(f)["CSCO"]
+        i = t["names"].index("Security") + 1
+        s.update({cal(p[0]): p[i] for p in t["pts"] if p[i] and p[0] >= "2018-02-01"})
+    d["csco"] = keep(d.get("csco"), table({"시스코 보안": s}), "csco")
+
+
+def fcf(d, raw):
+    """최근 네 분기 합으로: 영업으로 번 현금에서 설비 산 돈을 뺀 것, 직원에게 준 주식 ÷ 매출"""
+    j = es("financials.json")
+    def back(q):
+        n = qkey(q) - 1
+        return ["%dQ%02d" % ((n - i) % 4 + 1, (n - i) // 4) for i in range(4)]
+    ttm = lambda s, q: None if any(s.get(k) is None for k in back(q)) else sum(s[k] for k in back(q))
+    f, b = {}, {}
+    for n, (t, c) in SCO.items():
+        rev = {"%dQ%02d" % ((int(p["mid"][5:7]) + 2) // 3, int(p["mid"][2:4])): p["rev"] for p in j[t]["points"] if p.get("rev") and p.get("mid")}
+        cfo = U.quarters(c, ["NetCashProvidedByUsedInOperatingActivities"])
+        cap = U.quarters(c, ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"])
+        sb = U.quarters(c, ["ShareBasedCompensation"])
+        qs = [q for q in rev if qkey(q) >= qkey("1Q18") and ttm(rev, q)]
+        f[n] = {q: (ttm(cfo, q) - ttm(cap, q)) / ttm(rev, q) * 100 for q in qs if ttm(cfo, q) is not None and ttm(cap, q) is not None}
+        b[n] = {q: ttm(sb, q) / ttm(rev, q) * 100 for q in qs if ttm(sb, q) is not None}
+    d["fcf"], d["sbc"] = keep(d.get("fcf"), table(f, 1, nd=1), "fcf"), keep(d.get("sbc"), table(b, 1, nd=1), "sbc")
+
+
+def cust(d, raw):
+    """1년에 10만 달러 넘게 내는 고객 수. 센티넬원·루브릭은 실적 보도자료 문장, 클라우드플레어는 정기보고서 표에서 읽는다"""
+    from live import filing
+    A = raw.setdefault("cust", {})
+    for n, c, forms, pat in (("클라우드플레어", 1477333, ("10-Q", "10-K"), r"[Pp]aying customers \( ?> ?\$ ?100,000 [^)]{0,40}\)[^\d]{0,12}([\d,]{3,7})"),
+                             ("루브릭", 1943896, ("8-K",), r"had ([\d,]+) customers with Subscription ARR of \$100,000 or more"),
+                             ("센티넬원", 1583708, ("8-K",), r"[Cc]ustomers with ARR (?:of |over )\$100,000(?: or more)? (?:grew|increased)[^.]{0,40}? to ([\d,]+)")):
+        o = A.setdefault(n, {})
+        for form, day, rep, acc, doc, items in sec_docs(c, forms):
+            if form == "8-K" and "2.02" not in items: continue
+            q = cal(rep) if form != "8-K" else cal((datetime.date.fromisoformat(day).replace(day=1) - datetime.timedelta(days=1)).isoformat())
+            if q in o: continue
+            x = flat(filing(c, acc) if form == "8-K" else get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s" % (c, acc.replace("-", ""), doc)))
+            g = re.search(pat, x)
+            if g: o[q] = int(g[1].replace(",", ""))
+            print("큰 고객", n, form, day, q, g and g[0][-90:], flush=True)
+            time.sleep(.25)
+    d["cust"] = keep(d.get("cust"), table(A, 1), "cust")
+
+
+# ---------- 보안 흐름 ----------
+def part_q(day):
+    return "%dQ%s" % ((int(day[5:7]) + 2) // 3, day[2:4])
+
+
+def nvd(q):
+    out, i = [], 0
+    while True:
+        j = json.loads(get("https://services.nvd.nist.gov/rest/json/cves/2.0/?%s&resultsPerPage=2000&startIndex=%d" % (q, i), timeout=200, tries=6))
+        out += [v["cve"] for v in j["vulnerabilities"]]; i += 2000
+        time.sleep(6.5)                                       # 30초에 5번까지
+        if i >= j["totalResults"]: return out
+
+
+def fast(d, raw):
+    """미국 사이버보안청이 악용을 확인한 취약점 가운데, 공개된 지 7일 안에(또는 공개 전에) 목록에 오른 것"""
+    a, b, n = collections.Counter(), collections.Counter(), 0
+    for v in nvd("hasKev"):
+        k = v.get("cisaExploitAdd")
+        if not k: continue
+        n += 1; q = part_q(k); a[q] += 1
+        if (datetime.date.fromisoformat(k) - datetime.date.fromisoformat(v["published"][:10])).days <= 7: b[q] += 1
+    if n < 1800: raise RuntimeError("목록이 줄어듦: %d" % n)
+    ok = lambda s: {q: s[q] for q in a if qkey(q) >= qkey("1Q23")}
+    d["fast"] = keep(d.get("fast"), table({"일주일 안": ok(b), "전체": ok(a)}, 1, "1Q23"), "fast")
+
+
+def aivul(d, raw):
+    """설명에 AI 말이 든 취약점. 여러 말에 걸려도 한 번만 센다"""
+    s = {}
+    for w in ("LLM", "large language model", "prompt injection", "AI agent", "Model Context Protocol", "MCP server", "langchain"):
+        for v in nvd("keywordExactMatch&noRejected&keywordSearch=" + urllib.parse.quote(w)):
+            s[v["id"]] = part_q(v["published"])
+    c = collections.Counter(s.values())
+    if len(s) < 800: raise RuntimeError("너무 적음: %d" % len(s))
+    d["aivul"] = keep(d.get("aivul"), table({"AI 제품": {q: v for q, v in c.items() if qkey(q) >= qkey("1Q23")}}, 1, "1Q23"), "aivul")
+
+
+def zero(d, raw):
+    """구글 프로젝트 제로 표: 고치기 전에 이미 공격에 쓰이고 있던 취약점. 고친 날로 센다"""
+    t = get("https://docs.google.com/spreadsheets/d/1lkNJ0uQwbeC1ZTRrxdtuPLCIl7mlUreoKfSIgajnSyY/gviz/tq?tqx=out:csv&sheet=All").decode("utf-8", "replace")
+    R = [r for r in csv.DictReader(io.StringIO(t)) if (r["CVE"] or "").startswith("CVE-")]
+    c, w, no = collections.Counter(), collections.defaultdict(collections.Counter), 0
+    for r in {r["CVE"]: r for r in R}.values():
+        k = next((r[h] for h in ("Date Patched", "Date Discovered") if re.match(r"20\d\d-\d\d-\d\d", r[h] or "")), None)
+        if not k: no += 1; continue
+        c[part_q(k)] += 1; w[r["Vendor"]][part_q(k)] += 1
+    print("제로데이", len(R), "날짜 없음", no, {k: sum(v.values()) for k, v in w.items()})
+    if len(R) < 350: raise RuntimeError("표가 줄어듦: %d" % len(R))
+    d["zero"] = keep(d.get("zero"), table({"제로데이": {q: v for q, v in c.items() if qkey(q) >= qkey("1Q18")}}, 1), "zero")
+
+
+def spend(filters, late=80):
+    """미국 연방 계약 금액을 달력 분기로. 국방부 계약은 90일 늦게 공개되므로, 끝난 지 80일이 넘은 분기까지만"""
+    body = {"group": "month", "filters": {"time_period": [{"start_date": "2017-10-01", "end_date": NOW.strftime("%Y-%m-%d")}], **filters}}
+    j = json.loads(get("https://api.usaspending.gov/api/v2/search/spending_over_time/", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, timeout=180))
+    s = collections.Counter()
+    for a in j["results"]:                                    # 회계연도는 10월에 시작
+        y, m = int(a["time_period"]["fiscal_year"]), int(a["time_period"]["month"]) + 9
+        y, m = (y - 1, m) if m <= 12 else (y, m - 12)
+        s["%dQ%02d" % ((m + 2) // 3, y % 100)] += a["aggregated_amount"]
+    ok = lambda q: qkey(q) >= qkey("1Q18") and datetime.date(2000 + int(q[2:]) + (q[0] == "4"), int(q[0]) % 4 * 3 + 1, 1) + datetime.timedelta(late) <= NOW.date()
+    return {q: v for q, v in s.items() if ok(q)}
+
+
+def govs(d, raw):
+    """보안 용역(DJ01)과 보안 구독 서비스(DJ10). 20년 10월에 새로 생긴 번호라 자리 잡은 22년부터"""
+    s = spend({"psc_codes": ["DJ01", "DJ10"], "award_type_codes": ["A", "B", "C", "D"]})
+    d["govs"] = keep(d.get("govs"), table({"보안 계약": {q: v for q, v in s.items() if qkey(q) >= qkey("1Q22")}}, start="1Q22"), "govs")
+
+
+# ---------- 싱가포르·대만 ----------
+def sg(d, raw):
+    r = json.loads(get("https://data.gov.sg/api/action/datastore_search?resource_id=d_52926e784b63ebccae2a9819568b2f0e&limit=100"))["result"]["records"]
+    v = next(a for a in r if a["DataSeries"].strip() == "Semiconductors")
+    M = {n: i + 1 for i, n in enumerate("Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split())}
+    s = {"%s-%02d" % (k[:4], M[k[4:]]): num(a) for k, a in v.items() if re.fullmatch(r"20\d\d[A-Z][a-z]{2}", k) and re.fullmatch(r"[\d.]+", str(a))}
+    x = span("2017-01", max(s))
+    d["sg"] = keep(d.get("sg"), {"x": x, "v": {"반도체": [s.get(m) for m in x]}}, "sg")
+
+
+def twe(d, raw):
+    """대만 에너지서 전력 소비 월자료: 전자·전력설비 제조업. 백만 kWh → 억 kWh"""
+    s = {}
+    for i in (256, 236):
+        t = get("https://www.moeaea.gov.tw/ECW/populace/opendata/wHandOpenData_File.ashx?set_id=%d" % i, timeout=120).decode("utf-8-sig", "replace")
+        R = list(csv.reader(io.StringIO(t)))
+        k = [n for n, h in enumerate(R[0]) if re.search("工業部門_電.*製造業", h)]
+        if len(k) != 1 or "日期" not in R[0][0]: raise RuntimeError("칸 이름이 바뀜: %s" % R[0])
+        s.update({r[0][:4] + "-" + r[0][4:6]: num(r[k[0]]) / 100 for r in R[1:] if len(r) > k[0] and r[k[0]]})
+    x = span("2017-01", max(s))
+    d["twe"] = keep(d.get("twe"), {"x": x, "v": {"전자업종": [None if s.get(m) is None else round(s[m], 2) for m in x]}}, "twe")
 
 
 # ---------- 연준·세계은행·에너지정보청 ----------
@@ -684,17 +840,8 @@ def ms(d, raw):
 
 
 def gov(d, raw):
-    body = {"group": "month", "filters": {"time_period": [{"start_date": "2017-10-01", "end_date": NOW.strftime("%Y-%m-%d")}], "recipient_search_text": ["PALANTIR"],
-            "award_type_codes": ["A", "B", "C", "D", "IDV_A", "IDV_B", "IDV_B_A", "IDV_B_B", "IDV_B_C", "IDV_C", "IDV_D", "IDV_E"]}}
-    j = json.loads(get("https://api.usaspending.gov/api/v2/search/spending_over_time/", data=json.dumps(body).encode(), headers={"Content-Type": "application/json"}, timeout=180))
-    s = collections.Counter()
-    for a in j["results"]:                                    # 회계연도는 10월에 시작
-        y, m = int(a["time_period"]["fiscal_year"]), int(a["time_period"]["month"]) + 9
-        y, m = (y - 1, m) if m <= 12 else (y, m - 12)
-        s["%dQ%02d" % ((m + 2) // 3, y % 100)] += a["aggregated_amount"]
-    # 국방부 계약은 90일 늦게 공개되므로, 끝난 지 80일이 넘은 분기까지만
-    ok = lambda q: qkey(q) >= qkey("1Q18") and datetime.date(2000 + int(q[2:]) + (q[0] == "4"), int(q[0]) % 4 * 3 + 1, 1) + datetime.timedelta(80) <= NOW.date()
-    d["gov"] = keep(d.get("gov"), table({"팔란티어": {q: v for q, v in s.items() if ok(q)}}), "gov")
+    s = spend({"recipient_search_text": ["PALANTIR"], "award_type_codes": ["A", "B", "C", "D", "IDV_A", "IDV_B", "IDV_B_A", "IDV_B_B", "IDV_B_C", "IDV_C", "IDV_D", "IDV_E"]})
+    d["gov"] = keep(d.get("gov"), table({"팔란티어": s}), "gov")
 
 
 def debt(d, raw):
@@ -793,7 +940,7 @@ def hub(d, raw):
 # ---------- 공시 원자료(XBRL)에서 사업부·나라별 매출 ----------
 # 이름: (회사 번호, {항목: 항목 이름표 정규식}). 이름표는 차원 값들을 소문자로 | 로 이은 것(순서는 가나다). "" 은 회사 전체
 XB = {
-    "엔비디아": (1045810, {"all": "", "dc": "datacenter", "cn": "chinaincludinghongkong"}),
+    "엔비디아": (1045810, {"dc": "datacenter"}),
     "AMD": (2488, {"dc": "datacenter"}), "인텔": (50863, {"dc": "datacenterandai"}), "마벨": (1835632, {"dc": "datacenter"}), "샌디스크": (2023554, {"dc": "datacenter"}),
     "마이크론": (723125, {"dram": "dramproducts", "nand": "nandproducts", "cmbu": "cmbu", "cdbu": "cdbu"}),
     "델": (1571996, {"ai": r"aioptimizedserversandnetworking\|infrastructuresolutionsgroup", "std": r"infrastructuresolutionsgroup\|traditionalserversandnetworking",
@@ -839,17 +986,21 @@ def xseg(cik, want, R):
         return t, o
     with concurrent.futures.ThreadPoolExecutor(3) as ex:
         for t, o in ex.map(one, docs): R[t[3]] = [t[1], o]
-    P = {}
+    P = collections.defaultdict(list)
     for day, o in sorted(R.values()):
-        for k, a, b, v in o: P[k, a, b] = v
+        for k, a, b, v in o: P[k, a, b].append((day, v))
     out = collections.defaultdict(dict)
     n = lambda a, b: (datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a)).days
     for (k, a, b), v in P.items():
-        if 80 < n(a, b) < 100: out[k][cal(b)] = v
+        if 80 < n(a, b) < 100: out[k][cal(b)] = v[-1][1]
     for (k, a, b), v in P.items():
         if 350 < n(a, b) < 380 and cal(b) not in out[k]:
-            q = [e for (k2, a2, b2), e in P.items() if k2 == k and 80 < n(a2, b2) < 100 and a2 >= a and b2 < b]
-            if len(q) == 3: out[k][cal(b)] = v - sum(q)
+            # 부문을 다시 나누면 연간과 분기의 기준이 어긋난다: 이듬해 연간 보고서까지만 쓰고, 분기도 그날까지 나온 숫자로 뺀다
+            v = [e for e in v if n(b, e[0]) < 500]
+            if not v: continue
+            day, y = v[-1]
+            q = [[e for e in w if e[0] <= day][-1:] or w[:1] for (k2, a2, b2), w in P.items() if k2 == k and 80 < n(a2, b2) < 100 and a2 >= a and b2 < b]
+            if len(q) == 3 and all(q): out[k][cal(b)] = y - sum(e[0][1] for e in q)
     return {k: {q: e for q, e in v.items() if qkey(q) >= qkey("1Q18")} for k, v in out.items()}
 
 
@@ -863,10 +1014,13 @@ def seg(d, raw):
         if set(want) - set(C[n]): raise RuntimeError("%s 공시에서 %s 줄을 못 찾음" % (n, set(want) - set(C[n])))
     add = lambda *v: {q: sum(a[q] for a in v) for q in v[0] if all(q in a for a in v)}
     dc = {n: C[n]["dc"] for n in ("엔비디아", "AMD", "인텔", "마벨", "샌디스크")}
+    # AMD 는 23년 공시의 이름표가 뒤바뀌어(데이터센터 자리에 게임 매출) 24년부터만 쓴다
+    # 인텔은 부문을 다시 나눠 고쳐 낸 숫자가 있는 23년부터
+    for k, a in (("AMD", "1Q24"), ("인텔", "1Q23")): dc[k] = {q: v for q, v in dc[k].items() if qkey(q) >= qkey(a)}
     dc["마이크론"] = add(C["마이크론"]["cmbu"], C["마이크론"]["cdbu"])
     dl = {"AI 서버": C["델"]["ai"], "일반 서버": C["델"]["std"], "전체": {**C["델"]["all"], **add(C["델"]["ai"], C["델"]["std"])}}
-    for k, t in (("dc", table(dc)), ("mu", table({"디램": C["마이크론"]["dram"], "낸드": C["마이크론"]["nand"]})), ("dell", table(dl)),
-                 ("cnsh", table({n: {q: 100 * v / C[n]["all"][q] for q, v in C[n]["cn"].items() if C[n]["all"].get(q)} for n in ("어플라이드", "램리서치", "KLA", "엔비디아")}, 1)),
+    for k, t in (("dc", table(dc)), ("mu", table({n: {q: v for q, v in C["마이크론"][k].items() if qkey(q) >= qkey("4Q18")} for n, k in (("디램", "dram"), ("낸드", "nand"))})), ("dell", table(dl)),
+                 ("cnsh", table({n: {q: 100 * v / C[n]["all"][q] for q, v in C[n]["cn"].items() if C[n]["all"].get(q)} for n in ("어플라이드", "램리서치", "KLA")}, 1)),
                  ("net", table({n: C[n]["net"] for n in ("코닝 광통신", "암페놀 통신")})),
                  ("gen", table({"캐터필러": C["캐터필러"]["pg"], "커민스": add(C["커민스"]["a"], C["커민스"]["b"]), "GE버노바": C["GE버노바"]["pg"]})),
                  ("oci", table({"오라클": C["오라클"]["oci"]}))):
@@ -876,7 +1030,8 @@ def seg(d, raw):
 
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6}
+       "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "zero": 6, "govs": 7, "sg": 3, "twe": 3}
 
 
 def stale(d):
@@ -889,7 +1044,8 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "epoch", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp"]
+JOBS = ["twx", "epoch", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
+        "csco", "fcf", "cust", "fast", "aivul", "zero", "govs", "sg", "twe"]
 
 
 def main():
