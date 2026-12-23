@@ -22,10 +22,9 @@ epoch   에포크 AI(CC BY 4.0): 미국 개발자 취업자, 영국 해킹 유�
 hub     허깅페이스 모델 목록: 공개 모델을 고쳐 올린 사람 수, 바탕이 된 모델별
 csco    어닝사무라이가 모은 시스코 보안 매출
 fcf     미국 증권거래위원회: 보안 6사 현금흐름과 직원 주식 보상이 매출에서 차지하는 비중
-cust    미국 증권거래위원회 공시 문장: 1년에 10만 달러 넘게 내는 고객 수(클라우드플레어·루브릭·센티넬원)
+cust    미국 증권거래위원회 공시 문장: 1년에 10만 달러 넘게 내는 고객 수(루브릭·센티넬원)
 fast    미국 국립표준기술연구소·사이버보안청: 공개 일주일 안에 공격이 확인된 취약점
 aivul   미국 국립표준기술연구소: AI 제품에서 나온 취약점(설명에 든 말로 찾음)
-zero    구글 프로젝트 제로 공개 표: 고치기 전에 공격에 쓰인 취약점
 govs    미국 연방 지출 공개 사이트: 보안 용역과 구독 계약 금액
 sg      싱가포르 정부 열린 자료(data.gov.sg): 반도체 생산지수
 twe     대만 에너지서 열린 자료: 전자·전력설비 제조업의 월 전기 사용량
@@ -527,6 +526,24 @@ def csco(d, raw):
     d["csco"] = keep(d.get("csco"), table({"시스코 보안": s}), "csco")
 
 
+def both_q(cik, tags):
+    """분기는 이 이름, 연간은 저 이름으로 공시하는 회사: 두 이름을 한데 모아 누계 차이로 분기를 낸다"""
+    per = {}
+    for t in tags:
+        for f in sorted(concept(cik, t), key=lambda f: f["filed"]):
+            if "start" in f: per.setdefault(f["start"], {})[f["end"]] = f["val"]
+    D, o = datetime.date.fromisoformat, {}
+    for s, e in per.items():
+        ends = sorted(e)
+        for i, x in enumerate(ends):
+            n = (D(x) - D(s)).days
+            if n <= 100: o[cal(x)] = e[x]
+            else:
+                p = [y for y in ends[:i] if 80 <= (D(x) - D(y)).days <= 100]
+                if p: o.setdefault(cal(x), e[x] - e[p[0]])
+    return o
+
+
 def fcf(d, raw):
     """최근 네 분기 합으로: 영업으로 번 현금에서 설비 산 돈을 뺀 것, 직원에게 준 주식 ÷ 매출"""
     j = es("financials.json")
@@ -538,7 +555,7 @@ def fcf(d, raw):
     for n, (t, c) in SCO.items():
         rev = {"%dQ%02d" % ((int(p["mid"][5:7]) + 2) // 3, int(p["mid"][2:4])): p["rev"] for p in j[t]["points"] if p.get("rev") and p.get("mid")}
         cfo = U.quarters(c, ["NetCashProvidedByUsedInOperatingActivities"])
-        cap = U.quarters(c, ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"])
+        cap = both_q(c, ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"])
         sb = U.quarters(c, ["ShareBasedCompensation"])
         qs = [q for q in rev if qkey(q) >= qkey("1Q18") and ttm(rev, q)]
         f[n] = {q: (ttm(cfo, q) - ttm(cap, q)) / ttm(rev, q) * 100 for q in qs if ttm(cfo, q) is not None and ttm(cap, q) is not None}
@@ -547,23 +564,22 @@ def fcf(d, raw):
 
 
 def cust(d, raw):
-    """1년에 10만 달러 넘게 내는 고객 수. 센티넬원·루브릭은 실적 보도자료 문장, 클라우드플레어는 정기보고서 표에서 읽는다"""
+    """1년에 10만 달러 넘게 내는 고객 수. 실적 보도자료 문장에서 읽는다. 두 회사 모두 회계 분기가 1·4·7·10월 말에 끝난다"""
     from live import filing
     A = raw.setdefault("cust", {})
-    for n, c, forms, pat in (("클라우드플레어", 1477333, ("10-Q", "10-K"), r"[Pp]aying customers \( ?> ?\$ ?100,000 [^)]{0,40}\)[^\d]{0,12}([\d,]{3,7})"),
-                             ("루브릭", 1943896, ("8-K",), r"had ([\d,]+) customers with Subscription ARR of \$100,000 or more"),
-                             ("센티넬원", 1583708, ("8-K",), r"[Cc]ustomers with ARR (?:of |over )\$100,000(?: or more)? (?:grew|increased)[^.]{0,40}? to ([\d,]+)")):
+    for n, c, pat in (("루브릭", 1943896, r"had ([\d,]+) customers with Subscription ARR of \$100,000 or more"),
+                      ("센티넬원", 1583708, r"[Cc]ustomers with ARR (?:of |over )\$100,000(?: or more)? (?:grew|increased)[^.]{0,40}? to ([\d,]+)")):
         o = A.setdefault(n, {})
-        for form, day, rep, acc, doc, items in sec_docs(c, forms):
-            if form == "8-K" and "2.02" not in items: continue
-            q = cal(rep) if form != "8-K" else cal((datetime.date.fromisoformat(day).replace(day=1) - datetime.timedelta(days=1)).isoformat())
-            if q in o: continue
-            x = flat(filing(c, acc) if form == "8-K" else get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s" % (c, acc.replace("-", ""), doc)))
-            g = re.search(pat, x)
+        for _, day, rep, acc, doc, items in sec_docs(c, ("8-K",)):
+            t = datetime.date.fromisoformat(day)
+            e = max(x for y in (t.year - 1, t.year) for x in (datetime.date(y, 1, 31), datetime.date(y, 4, 30), datetime.date(y, 7, 31), datetime.date(y, 10, 31)) if x < t)
+            q = cal(e.isoformat())
+            if "2.02" not in items or q in o: continue
+            g = re.search(pat, flat(filing(c, acc)))
             if g: o[q] = int(g[1].replace(",", ""))
-            print("큰 고객", n, form, day, q, g and g[0][-90:], flush=True)
+            print("큰 고객", n, day, q, g and g[0][-90:], flush=True)
             time.sleep(.25)
-    d["cust"] = keep(d.get("cust"), table(A, 1), "cust")
+    d["cust"] = keep(d.get("cust"), table(A, 1, "1Q23"), "cust")
 
 
 # ---------- 보안 흐름 ----------
@@ -601,21 +617,7 @@ def aivul(d, raw):
             s[v["id"]] = part_q(v["published"])
     c = collections.Counter(s.values())
     if len(s) < 800: raise RuntimeError("너무 적음: %d" % len(s))
-    d["aivul"] = keep(d.get("aivul"), table({"AI 제품": {q: v for q, v in c.items() if qkey(q) >= qkey("1Q23")}}, 1, "1Q23"), "aivul")
-
-
-def zero(d, raw):
-    """구글 프로젝트 제로 표: 고치기 전에 이미 공격에 쓰이고 있던 취약점. 고친 날로 센다"""
-    t = get("https://docs.google.com/spreadsheets/d/1lkNJ0uQwbeC1ZTRrxdtuPLCIl7mlUreoKfSIgajnSyY/gviz/tq?tqx=out:csv&sheet=All").decode("utf-8", "replace")
-    R = [r for r in csv.DictReader(io.StringIO(t)) if (r["CVE"] or "").startswith("CVE-")]
-    c, w, no = collections.Counter(), collections.defaultdict(collections.Counter), 0
-    for r in {r["CVE"]: r for r in R}.values():
-        k = next((r[h] for h in ("Date Patched", "Date Discovered") if re.match(r"20\d\d-\d\d-\d\d", r[h] or "")), None)
-        if not k: no += 1; continue
-        c[part_q(k)] += 1; w[r["Vendor"]][part_q(k)] += 1
-    print("제로데이", len(R), "날짜 없음", no, {k: sum(v.values()) for k, v in w.items()})
-    if len(R) < 350: raise RuntimeError("표가 줄어듦: %d" % len(R))
-    d["zero"] = keep(d.get("zero"), table({"제로데이": {q: v for q, v in c.items() if qkey(q) >= qkey("1Q18")}}, 1), "zero")
+    d["aivul"] = keep(d.get("aivul"), table({"AI 제품": {q: v for q, v in c.items() if qkey(q) >= qkey("1Q24")}}, 1, "1Q24"), "aivul")
 
 
 def spend(filters, late=80):
@@ -1031,7 +1033,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "zero": 6, "govs": 7, "sg": 3, "twe": 3}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "govs": 7, "sg": 3, "twe": 3}
 
 
 def stale(d):
@@ -1045,7 +1047,7 @@ def stale(d):
 
 
 JOBS = ["twx", "epoch", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "fast", "aivul", "zero", "govs", "sg", "twe"]
+        "csco", "fcf", "cust", "fast", "aivul", "govs", "sg", "twe"]
 
 
 def main():

@@ -22,6 +22,12 @@ def cp():
             b=get(u).decode("utf-8","replace");t=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",b)))
             g=[t[max(0,m.start()-110):m.end()+100] for m in re.finditer(r"\b\d[,.]?\d{3}\b",t) if re.search("week",t[max(0,m.start()-110):m.end()+90])]
             print("@@",u[28:90],len(b),re.findall(r"<title>([^<]*)",b)[:1],g[:3]);time.sleep(12)
+def ts():
+    sys.path.insert(0,"tech-samurai");import security as S
+    d={};S.CPA=[S.CPA[0][:14],S.CPA[1][:14]]
+    d["cpa"]={"x":["2025-%02d"%m for m in range(9,13)]+["2026-%02d"%m for m in range(1,11)],"v":list(S.CPA[0]),"y":list(S.CPA[1])}
+    S.cpa(d);print("@@",d["cpa"])
+    d=json.load(open("tech-samurai/security.json"));S.ransom(d);print("@@GROUP",json.dumps(d["group"],ensure_ascii=False))
 def ft():
     j=J("https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",t=200)["facts"]
     for ns in j:

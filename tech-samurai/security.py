@@ -1,6 +1,6 @@
 """보안 탭 자료(security.json) 갱신. GitHub Actions(.github/workflows/tech-security.yml)가 매일 돌린다.
 
-ransom  랜섬룩: 해커 조직이 다크웹에 올린 피해 주장 글을 달별·주별로 센다 (올라온 날, 협정세계시 기준)
+ransom  랜섬룩: 해커 조직이 다크웹에 올린 피해 게시글을 달별·주별, 조직별로 센다 (올라온 날, 협정세계시 기준)
 ai      AI 해킹 인시던트: AI를 쓴 해킹을 달별로 센다
 stocks  어닝사무라이가 모아 둔 미국 보안주 분기 매출·영업이익·수주잔고, 포티넷 장비 매출
 kev     미국 사이버보안청(CISA)이 실제 공격에 쓰였다고 확인한 취약점을 목록에 오른 달별로 센다
@@ -15,6 +15,7 @@ coin    디파이라마: 가상자산 해킹 건수와 피해액(mil USD), 달�
 kevco   kev 목록을 회사별·분기별로 센다
 kr      과기정통부·한국인터넷진흥원 반기 사이버위협 동향 보도자료의 첨부 원문에서 침해사고·랜섬웨어 신고 건수를 읽는다
 cov     코브웨어 분기 보고서(빔 블로그)에서 낸 몸값 평균·중간값을 읽는다
+cpa     체크포인트 월간 보고서에서 조직 한 곳이 일주일에 받는 사이버 공격 수(세계 평균)를 읽는다
 ddos    클라우드플레어 분기 디도스 보고서에서 막은 네트워크 공격 수를 읽는다
 arr_*   실적 보도자료 전문에서 연간 반복 매출을 읽는다 (팔로알토, 크라우드스트라이크, 지스케일러, 센티넬원)
         KR·COV·DDOS·ARR·NNEW 상수는 자동으로 바꾸기 전까지의 값. 새 분기는 security.json 에 바로 붙으니 손댈 일이 없다
@@ -31,12 +32,16 @@ BR = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, 
 CO = {"팔로알토": "PANW", "포티넷": "FTNT", "크라우드스트라이크": "CRWD", "지스케일러": "ZS", "옥타": "OKTA", "센티넬원": "S"}
 
 
+# 체크포인트 월간 보고서 25년 9월~26년 11월(자동으로 바꾸기 전까지의 값)
+CPA = [[1900, 1938, 2003, 2027, 2090, 2086, 1995, 2201, 2055, 2270, 2336, 2422, 2803, 2550, 2332], [None, 5, 4, 9, 17, 10, -5, 8, 2, 17, 16, 22, 48, 32, 16]]
+
+
 def months(start=2023):
     return ["%d-%02d" % (y, m) for y in range(start, NOW.year + 1) for m in range(1, 13) if (y, m) <= (NOW.year, NOW.month)]
 
 
 def ransom(d):
-    m, w = collections.Counter(), collections.Counter()
+    m, w, g = collections.Counter(), collections.Counter(), collections.defaultdict(collections.Counter)
     for y in range(2023, NOW.year + 1):
         rows = json.loads(get("https://www.ransomlook.io/api/posts?from=%d-01-01&to=%d-12-31" % (y, y), timeout=180))
         rows = rows if isinstance(rows, list) else rows["posts"]
@@ -44,6 +49,7 @@ def ransom(d):
             day = datetime.date.fromisoformat(r["discovered"][:10])
             m[day.isoformat()[:7]] += 1
             w[day - datetime.timedelta(days=day.weekday())] += 1
+            g[(r.get("group_name") or "?").replace("clop torrents", "clop").strip()]["%dQ%02d" % ((day.month + 2) // 3, day.year % 100)] += 1
     x = months()
     v = [m[k] for k in x]
     old = d.get("ransom")
@@ -52,6 +58,11 @@ def ransom(d):
     mon = datetime.date(2023, 1, 2)
     wx = [mon + datetime.timedelta(days=7 * i) for i in range((NOW.date() - mon).days // 7 + 1)]
     d["ransom"] = {"x": x, "v": v, "wx": [k.isoformat() for k in wx], "w": [w[k] for k in wx], "asof": NOW.strftime("%Y-%m-%d")}
+    # 조직별: 최근 네 분기에 가장 많은 다섯 곳과, 통틀어 가장 많았던 세 곳
+    qx = sorted({q for c in g.values() for q in c}, key=lambda q: (q[2:], q[0]))
+    top = lambda f, n: sorted(g, key=f)[:n]
+    ns = list(dict.fromkeys(top(lambda k: -sum(g[k][q] for q in qx[-4:]), 5) + top(lambda k: -sum(g[k].values()), 3)))
+    d["group"] = {"x": qx, "v": {n: [g[n][q] or None for q in qx] for n in ns}}
 
 
 def ai(d):
@@ -132,7 +143,7 @@ def cve(d):
         old[k] = j["totalResults"]
         time.sleep(6.5)                       # 30초에 5번까지
     v = [old[k] for k in x]
-    if min(v[:-1]) < 1000:
+    if min(v[:-1]) < 500:
         raise RuntimeError("너무 적은 달이 있음: %s" % v)
     d["cve"] = {"x": x, "v": v}
 
@@ -168,7 +179,7 @@ def taiwan(d):
 
 
 # 반기, 침해사고 신고 전체, 랜섬웨어 신고 (한국인터넷진흥원 사이버 위협 동향 보고서)
-KR = [("23.상", 664, 134), ("23.하", 613, 124), ("24.상", 899, 92), ("24.하", 988, 103), ("25.상", 1034, 82), ("25.하", 1349, 192), ("26.상", 1236, 145)]
+KR = [("1H23", 664, 134), ("2H23", 613, 124), ("1H24", 899, 92), ("2H24", 988, 103), ("1H25", 1034, 82), ("2H25", 1349, 192), ("1H26", 1236, 145)]
 # 분기, 낸 몸값 평균, 중간값 (달러, 코브웨어 분기 보고서)
 COV = [("4Q24", 553959, 110890), ("1Q25", 552777, 200000), ("2Q25", 1130070, 400000), ("3Q25", 376941, 140000),
        ("4Q25", 591988, 325000), ("1Q26", 680081, 300750), ("2Q26", 1880612, 150000), ("3Q26", 1025278, 400000)]
@@ -410,6 +421,38 @@ def ddos(d):
     d["ddos"] = {"x": list(m), "v": list(m.values())}
 
 
+def cpa(d):
+    """체크포인트 월간 보고서: 조직 한 곳이 일주일에 받는 사이버 공격 수(세계 평균)와 회사가 밝힌 YoY"""
+    import re
+    if not d.get("cpa"):
+        d["cpa"] = {"x": ["2025-%02d" % m for m in range(9, 13)] + ["2026-%02d" % m for m in range(1, 12)], "v": list(CPA[0]), "y": list(CPA[1])}
+    a = d["cpa"]
+    while True:
+        y, m = map(int, a["x"][-1].split("-")); y, m = (y, m + 1) if m < 12 else (y + 1, 1)
+        end = datetime.date(y + m // 12, m % 12 + 1, 1)
+        if end > NOW.date(): return
+        name = datetime.date(y, m, 1).strftime("%B").lower()
+        raw = "".join(get(u, headers=BR, tries=2).decode("utf-8", "replace") for u in ("https://blog.checkpoint.com/research/", "https://blog.checkpoint.com/feed/"))
+        urls = [u for u in dict.fromkeys(re.findall(r"https://blog\.checkpoint\.com/[a-z-]+/[a-z0-9-]+/", raw)) if "%s-%d" % (name, y) in u and re.search("threat|attack", u)]
+        ref = a["v"][a["x"].index("%d-%02d" % (y - 1, m))]
+        got = None
+        for u in urls[:2]:
+            t = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", get(u, headers=BR, tries=2).decode("utf-8", "replace")))
+            for g in re.finditer(r"\b(\d,\d{3})\b", t):
+                c = t[max(0, g.start() - 120):g.end() + 260]; v = int(g[1].replace(",", ""))
+                if "week" not in c or "rganization" not in c or not .6 < v / a["v"][-1] < 1.6: continue
+                p = [int(float(k)) for k in re.findall(r"(\d+(?:\.\d+)?)%", c)]
+                r = (v / ref - 1) * 100
+                if any(abs(abs(r) - k) <= 1.2 for k in p):         # 회사가 적은 YoY 와 맞는 숫자만
+                    got = (v, round(r)); break
+            if got: break
+            print("cpa", u, "숫자를 못 찾음")
+        if not got:
+            if (NOW.date() - end).days > 45: raise RuntimeError("%d-%02d 보고서를 못 읽음 %s" % (y, m, urls))
+            return
+        a["x"].append("%d-%02d" % (y, m)); a["v"].append(got[0]); a["y"].append(got[1])
+
+
 def cov(d):
     import re
     o = d.get("cov") or {"x": [r[0] for r in COV], "avg": [round(r[1] / 1e4) for r in COV], "med": [round(r[2] / 1e4) for r in COV]}
@@ -441,7 +484,7 @@ def kr(d):
     o = d.get("kr") or {"x": [r[0] for r in KR], "all": [r[1] for r in KR], "ransom": [r[2] for r in KR]}
     B = "https://www.msit.go.kr"
     while True:
-        l = o["x"][-1]; y = int(l[:2]) + (l[3] == "하"); h = "상" if l[3] == "하" else "하"
+        l = o["x"][-1]; y = int(l[2:]) + (l[0] == "2"); h = "상" if l[0] == "2" else "하"
         end = datetime.date(2000 + y, 7, 1) if h == "상" else datetime.date(2001 + y, 1, 1)
         age = (NOW.date() - end).days
         if age < 0:
@@ -470,9 +513,9 @@ def kr(d):
                     for f in re.finditer(w, t):
                         n = [int(v) for v in re.findall(r"(?<![\d.])\d+(?![\d.%])", re.sub(r"\d+(?:\.\d+)? ?%|\d+\.\d+", " ", t[f.end():f.end() + 300]))]
                         if h == "하":
-                            c |= {q for p, q, z in zip(n, n[1:], n[2:]) if p == o[s][i["%d.상" % y]] and p + q == z}
+                            c |= {q for p, q, z in zip(n, n[1:], n[2:]) if p == o[s][i["1H%d" % y]] and p + q == z}
                         else:
-                            a = [o[s][i["%d.%s" % (y - 1, g)]] for g in "상하"]
+                            a = [o[s][i["%dH%d" % (g, y - 1)]] for g in (1, 2)]
                             for e in range(len(n) - 2):
                                 if n[e:e + 2] == a:
                                     z = e + 2 + (n[e + 2] == sum(a))      # 종합 칸이 끼어 있으면 건너뛴다
@@ -486,7 +529,7 @@ def kr(d):
                 # 표를 못 읽으면 문장에서: 작년 값과 발표된 증가율이 서로 맞아떨어지는 숫자
                 out = []
                 for s, lo in (("all", 300), ("ransom", 40)):
-                    base = o[s][i["%d.상" % (y - 1)]]
+                    base = o[s][i["1H%d" % (y - 1)]]
                     c = {v for v in num if v > lo and v != base and round(abs(v / base - 1) * 100, 1) in pct}
                     # 침해사고 전체는 '침해사고', 랜섬웨어는 '랜섬웨어' 가까이에 적힌 것만
                     w = {"all": "침해사고", "ransom": "랜섬웨어"}[s]
@@ -499,9 +542,9 @@ def kr(d):
                 break
         if not r:
             if age > 75:
-                raise RuntimeError("%d.%s 신고 건수를 못 찾음" % (y, h))
-            print("kr %d.%s 아직 없음" % (y, h)); break
-        o["x"].append("%d.%s" % (y, h)); o["all"].append(r[0]); o["ransom"].append(r[1])
+                raise RuntimeError("%d년 %s반기 신고 건수를 못 찾음" % (y, h))
+            print("kr %d년 %s반기 아직 없음" % (y, h)); break
+        o["x"].append("%dH%d" % (1 + (h == "하"), y)); o["all"].append(r[0]); o["ransom"].append(r[1])
     d["kr"] = o
 
 
@@ -574,7 +617,7 @@ def main():
     raw = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else "{}"
     bad = []
     for name in sys.argv[1:] or ["ransom", "ai", "stocks", "kev", "cve", "leak", "taiwan", "health", "fund", "phish", "cyins", "coin", "kevco",
-                                 "kr", "cov", "ddos", "arr_panw", "arr_crwd", "arr_zs", "arr_s"]:
+                                 "kr", "cov", "ddos", "cpa", "arr_panw", "arr_crwd", "arr_zs", "arr_s"]:
         d = json.loads(raw)
         try:
             globals()[name](d)
