@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tech Samurai · 테크 사무라이</title><link rel="icon" href="samurai-icon.png"><link rel="apple-touch-icon" href="samurai-icon.png">
-<meta name="description" content="AI 서버 부품 리드타임, 빅테크 설비투자, 반도체 수출, 칩 회사 실적">
+<meta name="description" content="AI 서버 부품 리드타임, 빅테크 설비투자, 반도체 수출, 칩 회사 실적, 디램 캐파">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -37,7 +37,7 @@ tfoot td{font-size:25px}
 @media(min-width:601px) and (max-width:780px){td{font-size:18px}th{font-size:18px}tbody th,tfoot th{font-size:17px}col.d{width:66px}tfoot td{font-size:17px}nav a{font-size:20px;padding:8px 14px 10px}}
 @media(max-width:600px){
 .wrap{padding:14px 8px 30px}.brand{gap:9px}.brand img{width:44px;height:44px}h1{font-size:28px}.home{font-size:14px;padding:4px 10px}
-nav{margin:12px 0}nav a{flex:1;text-align:center;font-size:15.5px;padding:7px 0 8px;border-width:3px}
+nav{margin:12px 0}nav a{flex:1 1 auto;text-align:center;font-size:14.8px;padding:7px 0 8px;border-width:3px}
 .card{padding:12px 8px 9px;margin-bottom:11px}h2{font-size:21px;margin-bottom:5px}h2 span{font-size:14.5px}
 .key{font-size:13.5px;gap:4px 11px}.key i{width:13px;height:13px;margin-right:4px;vertical-align:-1px}
 .card.hl{margin-bottom:4px}.lg{gap:1px 14px;margin-bottom:20px}.lg button{font-size:16px;padding:3px 0}.lg i{width:16px;height:4px}
@@ -74,22 +74,25 @@ function chart(card,o){
   const y=v=>t+pw*(1-(v-lo)/(hi-lo));X=i=>l+step*(i-a+.5);M={w,l,step};let h='',top='';const box=[];
   for(let v=Math.ceil(lo/tk)*tk;v<=hi;v+=tk){v=+v.toFixed(6);h+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#53616e':'#2a3540'}"/><text x="${l-7}" y="${y(v)+5}" text-anchor="end" font-size="${m?12:16}" font-weight="700">${+v.toFixed(2)}</text>`}
   if(o.base)h+=`<line x1="${l}" x2="${w-r}" y1="${y(o.base[0])}" y2="${y(o.base[0])}" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${l+6}" y="${y(o.base[0])-7}" font-size="${m?13:18}" font-weight="800">${o.base[1]}</text>`;
+  if(o.fc!=null&&o.fc<=b){const fx=l+step*(Math.max(o.fc,a)-a);h+=`<rect x="${fx}" y="${t-10}" width="${w-r-fx}" height="${H-bt-t+10}" fill="#fff" opacity=".06"/><text x="${w-r-6}" y="${t+(m?4:6)}" text-anchor="end" font-size="${m?13:18}" font-weight="800">전망</text>`;const W=tw('전망',m?13:18);box.push([w-r-6-W,t-(m?8:11),w-r-6,t+(m?6:9)])}
+  (o.ev||[]).forEach(([i,n])=>{if(i<a||i>b)return;const W=tw(n,m?13:18),ex=Math.max(l+2,Math.min(X(i)-W/2,w-r-W));h+=`<text x="${ex}" y="${t+(m?4:6)}" font-size="${m?13:18}" font-weight="800">${n}</text><line x1="${X(i)}" x2="${X(i)}" y1="${t+(m?9:13)}" y2="${H-bt}" stroke="#fff" stroke-width="1.3" stroke-dasharray="3 5" opacity=".55"/>`;box.push([ex,t-(m?8:11),ex+W,t+(m?6:9)])});
   const every=Math.ceil((m?12:17)/step);
   for(let i=a;i<=b;i++){if((b-i)%every)continue;h+=flat?`<text x="${X(i)}" y="${H-bt+(m?18:24)}" text-anchor="middle" font-size="${m?12:15}" font-weight="700">${o.x[i]}</text>`:`<text transform="translate(${X(i)+(m?4:5)},${H-bt+8}) rotate(-90)" text-anchor="end" font-size="${m?11:15}" font-weight="700">${o.x[i]}</text>`}
   const hit=q=>box.some(k=>q[0]<k[2]&&q[2]>k[0]&&q[1]<k[3]&&q[3]>k[1]);
   const S=on(),ends=[],todo=[];
   const segs=[];
-  S.forEach(s=>{let d='',pen='M',last;for(let i=a;i<=b;i++){const v=s.v[i];if(v==null){pen='M';continue}
+  S.forEach(s=>{let d='',d2='',pen='M',last;for(let i=a;i<=b;i++){const v=s.v[i];if(v==null){pen='M';continue}
     if(bar){const bw=step*.74;h+=`<rect class="p" data-i="${i}" x="${X(i)-bw/2}" width="${bw}" y="${Math.min(y(v),y(0))}" height="${Math.max(1,Math.abs(y(0)-y(v)))}" fill="${s.c}"/>`}
-    else{d+=pen+X(i).toFixed(1)+','+y(v).toFixed(1);if(pen=='L')segs.push([X(last),y(s.v[last]),X(i),y(v)]);pen='L';top+=`<circle class="p" data-i="${i}" cx="${X(i)}" cy="${y(v)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" fill="${s.c}" stroke="#161d25" stroke-width="1.3"/>`}
+    else{const F=o.fc!=null&&i>=o.fc,pt=X(i).toFixed(1)+','+y(v).toFixed(1);if(F)d2+=pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L${pt}`:'M'+pt;else d+=pen+pt;if(pen=='L')segs.push([X(last),y(s.v[last]),X(i),y(v)]);pen='L';top+=`<circle class="p" data-i="${i}" cx="${X(i)}" cy="${y(v)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" ${F?`fill="#161d25" stroke="${s.c}" stroke-width="${m?1.4:2}"`:`fill="${s.c}" stroke="#161d25" stroke-width="1.3"`}/>`}
     last=i;todo.push([i,v,s])}
    if(d)h+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-linejoin="round"/>`;
+   if(d2)h+=`<path d="${d2}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-dasharray="${m?'4 3':'7 5'}"/>`;
    if(last!=null)ends.push([y(s.v[last]),s,last])});
   /* 숫자: 최신부터, 다른 숫자·선과 안 겹치는 자리를 찾는다. 자리가 없으면 그 점만 비운다 */
   const cross=q=>segs.reduce((c,[x1,y1,x2,y2])=>{if(x2<q[0]||x1>q[2])return c;const at=x=>y1+(y2-y1)*(x-x1)/(x2-x1),u=at(Math.max(q[0],x1)),v=at(Math.min(q[2],x2));return c+(Math.max(u,v)>q[1]+2&&Math.min(u,v)<q[3]-2?1:0)},0);
   todo.sort((p,q)=>q[0]-p[0]||q[1]-p[1]).forEach(([i,v,s])=>{const big=i==o.x.length-1||ends.some(e=>e[1]==s&&e[2]==i),zz=big?z*1.18:z,tx=f(v),W=tw(tx,zz),g=m?5:8,hh=zz*.76;let best,bs=99;
-    const cand=bar?[[0,v<0?hh+4:-5]]:[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1]];
-    cand.forEach(([dx,dy],k)=>{const cx=Math.min(X(i)+dx,w-r+W/2,w-W/2-1),by=y(v)+dy,q=[cx-W/2-.5,by-hh-1,cx+W/2+.5,by+1];if(q[1]<0||q[3]>H-bt+3||hit(q))return;const sc=k*.35+(bar?0:cross(q)*1.5);if(sc<bs){bs=sc;best=[cx,by,q]}});
+    const cand=bar?[[0,v<0?hh+4:-5]]:[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1],...(o.all?[[W*.5,-g-hh*1.1],[-W*.5,-g-hh*1.1],[W*.5,g+hh*2.1],[-W*.5,g+hh*2.1],[0,-g-hh*2.3],[0,g+hh*3.3],[0,-g-hh*3.5],[0,g+hh*4.5]]:[])];
+    cand.forEach(([dx,dy],k)=>{const cx=Math.min(X(i)+dx,w-r+W/2,w-W/2-1),by=y(v)+dy,q=[cx-W/2-.5,by-hh-1,cx+W/2+.5,by+1];if(q[1]<0||q[3]>H-bt+3||hit(q)||(o.all&&names&&q[2]>w-r+(m?11:17)))return;const sc=k*.35+(bar?0:cross(q)*1.5);if(sc<bs){bs=sc;best=[cx,by,q]}});
     if(!best)return;box.push(best[2]);top+=`<text x="${best[0]}" y="${best[1]}" text-anchor="middle" font-size="${zz}" font-weight="800" fill="${bar?(big?Y:'#fff'):s.c}" stroke="#161d25" stroke-width="3.5" paint-order="stroke">${tx}</text>`});
   if(names){const g=m?14.5:21;ends.sort((p,q)=>p[0]-q[0]);let min=t;ends.forEach(e=>{e[0]=Math.max(e[0],min);min=e[0]+g});let max=H-bt;[...ends].reverse().forEach(e=>{e[0]=Math.min(e[0],max);max=e[0]-g});
    ends.forEach(([yy,s])=>top+=`<text x="${w-r+(m?13:20)}" y="${yy+(m?4:6)}" font-size="${m?13:19}" font-weight="800" fill="${s.c}">${s.n}</text>`)}
@@ -105,7 +108,7 @@ function chart(card,o){
  const clr=()=>{tip.style.display='none';svg.querySelector('.cur')?.setAttribute('opacity',0);svg.querySelectorAll('.p[data-f]').forEach(c=>{c.setAttribute('fill',c.dataset.f);delete c.dataset.f})};
  const show=i=>{clr();const hv=on().filter(s=>s.v[i]!=null);if(!hv.length)return;const c=svg.querySelector('.cur');c.setAttribute('x',X(i)-M.step/2);c.setAttribute('opacity',.1);
   svg.querySelectorAll(`.p[data-i="${i}"]`).forEach(c=>{c.dataset.f=c.getAttribute('fill');c.setAttribute('fill',Y)});
-  tip.innerHTML=o.x[i]+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.c}">${s.n} ${f(s.v[i])}${o.u||''}</span>`).join('');tip.style.display='block';
+  tip.innerHTML=o.x[i]+(o.fc!=null&&i>=o.fc?' 전망':'')+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.c}">${s.n} ${f(s.v[i])}${o.u||''}</span>`).join('');tip.style.display='block';
   const R=svg.getBoundingClientRect(),px=X(i)/M.w*R.width;tip.style.top='6px';tip.style.left=(px>R.width/2?px-tip.offsetWidth-14:px+14)+'px'};
  svg.addEventListener('pointermove',e=>{const i=idx(e);grp.list.forEach(c=>c.show(i))});svg.addEventListener('pointerleave',()=>grp.list.forEach(c=>c.clr()));
  grp.list.push({draw,show,clr});draw()}
@@ -149,9 +152,32 @@ chip:['칩 회사 실적',(p,D)=>{const q=D.rev,o=D.op,c={'엔비디아':G,'브�
  card(p,'칩 회사 영업이익률','단위: %',src,{grp:'c',def:13,x:q.x,f:pct,h:540,hm:500,s:S(A,mg)});
  card(p,'반도체 장비 회사 매출','단위: bil USD',src,{grp:'e',def:20,x:q.x,h:400,hm:360,s:S(E,k=>bil(q.s[k]))});
  card(p,'반도체 장비 회사 매출 YoY','단위: %',src,{grp:'e',def:20,x:q.x,f:pct,h:400,hm:360,s:S(E,k=>yoy(q.s[k],4))});
- foot(p,[['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 엔비디아 8~10월 분기는 3Q입니다.'],['영업이익률','일회성 비용까지 들어간 회계 기준입니다. KLA는 영업이익을 따로 공시하지 않아 뺐습니다.'],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>']])}]};
-let D;
-function go(){const k=TABS[location.hash.slice(1)]?location.hash.slice(1):'lead';nav.innerHTML=Object.entries(TABS).map(([i,[t]])=>`<a href="#${i}"${i==k?' class="on" aria-current="page"':''}>${t}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';TABS[k][1](main,D)}
+ foot(p,[['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 엔비디아 8~10월 분기는 3Q입니다.'],['영업이익률','일회성 비용까지 들어간 회계 기준입니다. KLA는 영업이익을 따로 공시하지 않아 뺐습니다.'],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>']])}],
+dram:['디램 캐파',(p,_,D)=>{const M=v=>v.map(x=>x==null?null:x/10),q=D.q,fc=q.indexOf(D.fc),yf=D.yr.indexOf(D.yfc),hf=D.hx.indexOf(D.yfc),ks=Object.keys(D.co),c={'삼성전자':B,'SK하이닉스':O,'마이크론':Y,'창신메모리':G},pal=[B,O,Y,G,P,V,T,K];
+ const u='단위: 만 장/월',src='트렌드포스, 국내 증권사 보고서',S=(o,f)=>Object.keys(o).map(k=>({n:k,c:c[k],v:f(o[k])})),sum=(o,n)=>o[ks[0]].map((_,i)=>n.some(k=>o[k][i]==null)?null:n.reduce((a,k)=>a+o[k][i],0)),b3=sum(D.co,ks.slice(0,3)),y4=sum(D.year,ks),ev=[[q.indexOf('2Q23'),'2023년 감산']];
+ const qo={grp:'dq',x:q,fc,def:40,all:1};
+ card(p,'회사별 디램 캐파',u,src,{...qo,ev,u:'만 장',h:600,hm:470,s:S(D.co,M)});
+ card(p,'회사별 디램 캐파 YoY','단위: %',src,{...qo,f:pct,h:620,hm:520,off:['창신메모리'],s:S(D.co,v=>yoy(v,4))});
+ card(p,'세계 디램 캐파',u,src,{...qo,ev,u:'만 장',h:430,hm:380,s:[{n:'세계 합계',c:Y,v:M(D.world)},{n:'3사 합계',c:B,v:M(b3)}]});
+ card(p,'세계 디램 캐파 YoY','단위: %',src,{...qo,f:pct,h:380,hm:340,s:[{n:'세계 합계',c:Y,v:yoy(D.world,4)},{n:'3사 합계',c:B,v:yoy(b3,4)}]});
+ const yo={grp:'dy',x:D.yr,fc:yf,all:1},ds='트렌드포스, DS투자증권 전망';
+ card(p,'2030년까지 연말 캐파',u,ds,{...yo,u:'만 장',h:520,hm:450,s:S(D.year,M)});
+ card(p,'2030년까지 연말 캐파 YoY','단위: %',ds,{...yo,f:pct,h:380,hm:340,s:[{n:'4사 합계',c:Y,v:yoy(y4,1)},{n:'3사 합계',c:B,v:yoy(sum(D.year,ks.slice(0,3)),1)}]});
+ card(p,'HBM용 캐파',u+', 연말','트렌드포스, 하나증권',{grp:'dh',x:D.hx,fc:hf,all:1,u:'만 장',h:400,hm:350,s:S(D.hbm,M)});
+ const hs=D.hx.map((_,i)=>Object.values(D.hbm).reduce((a,v)=>a+v[i],0));
+ card(p,'3사 캐파: HBM용과 일반 디램용',u+', 연말','트렌드포스, 하나증권',{grp:'dh',x:D.hx,fc:hf,all:1,u:'만 장',h:400,hm:350,s:[{n:'일반 디램용',c:B,v:M(D.big3.map((v,i)=>v-hs[i]))},{n:'HBM용',c:O,v:M(hs)}]});
+ ks.forEach(k=>card(p,k+' 공장별 캐파',u,src,{grp:'df',x:q,fc,def:28,all:1,u:'만 장',h:k=='삼성전자'?620:480,hm:k=='삼성전자'?520:420,s:Object.entries(D.fab[k]).map(([n,v],i)=>({n,c:pal[i],v:M(v)}))}));
+ foot(p,[['캐파','한 달에 투입하는 12인치 웨이퍼 장수입니다. HBM용도 들어 있습니다. 2023년 감소는 장비를 뜯어낸 것이 아니라 투입을 줄인 감산입니다.'],
+  ['실제와 전망','삼성전자·SK하이닉스·마이크론은 캐파를 공시하지 않아, 지난 분기도 조사기관·증권사 추정치입니다. 점선은 전망입니다. 4Q26~4Q27은 하나증권(2026년 11월 12일), 2030년까지는 DS투자증권(2026년 7월 20일)이라 2026·2027년 숫자가 서로 조금 다릅니다.'],
+  ['시기별 출처','1Q18~4Q19 하나금융투자(2020년 5월) · 1Q20~4Q21 유안타증권(2021년 11월·2022년 9월), 삼성전자와 마이크론 일부 분기는 유진투자증권(2020년 11월·2022년 2월) · 2022년 하나증권(2023년 11월) · 2023~24년 LS증권(2024년 7월·2025년 7월) · 2025년 하나증권(2026년 2월), 삼성전자와 세계 합계는 키움증권(2025년 11월) · 2026년부터 하나증권(2026년 11월)'],
+  ['빈 분기','같은 기준의 공개 숫자를 찾지 못한 분기는 비워 두었습니다. 마이크론 2Q21·3Q21, 창신메모리 2022년 이전 대부분, 세계 합계 2020~22년 1~3분기입니다.'],
+  ['삼성전자 2024년','하나증권은 뒤에 화성 17라인을 낮춰 4Q24를 67만이 아니라 62만 장으로 봅니다. HBM 비교 차트는 이 숫자로 계산했습니다.'],
+  ['공장','화성 17은 16라인을 더한 숫자이고, 마이크론 대만은 타오위안과 타이중을 더한 숫자입니다. 공장 합계는 회사 합계와 조금 다를 수 있습니다.'],
+  ['일반 디램용','3사 캐파에서 HBM용을 뺀 자체 계산입니다.'],
+  ['정리한 날',D.asof.replace(/-(\d+)-(\d+)/,(_,a,b)=>'년 '+ +a+'월 '+ +b+'일')+'에 보고서에서 옮겨 적었습니다. 자동 갱신이 아닙니다.'],
+  ['출처',D.src.map(([n,h])=>`<a href="${h}">${n}</a>`).join(' · ')]])}]};
+let D,DR;
+function go(){const k=TABS[location.hash.slice(1)]?location.hash.slice(1):'lead';nav.innerHTML=Object.entries(TABS).map(([i,[t]])=>`<a href="#${i}"${i==k?' class="on" aria-current="page"':''}>${t}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';TABS[k][1](main,D,DR)}
 const nav=document.getElementById('nav'),main=document.getElementById('main');
-Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),document.fonts.load("800 16px '42dot Sans'").catch(()=>{})]).then(([d])=>{D=d;go();setInterval(()=>document.hidden||fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{if(JSON.stringify(n)!=JSON.stringify(D)){D=n;go()}}).catch(()=>{}),60000);addEventListener('hashchange',()=>{go();scrollTo(0,0)});let s=phone();addEventListener('resize',()=>{if(phone()!=s){s=phone();go()}})}).catch(()=>{main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
+Promise.all([fetch('data.json',{cache:'no-cache'}).then(r=>r.json()),fetch('dram.json',{cache:'no-cache'}).then(r=>r.json()),document.fonts.load("800 16px '42dot Sans'").catch(()=>{})]).then(([d,e])=>{D=d;DR=e;go();setInterval(()=>document.hidden||fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(n=>{if(JSON.stringify(n)!=JSON.stringify(D)){D=n;go()}}).catch(()=>{}),60000);addEventListener('hashchange',()=>{go();scrollTo(0,0)});let s=phone();addEventListener('resize',()=>{if(phone()!=s){s=phone();go()}})}).catch(()=>{main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
 </script></body></html>

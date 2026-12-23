@@ -1,0 +1,61 @@
+{
+ "asof":"2026-12-23",
+ "q":["1Q18","2Q18","3Q18","4Q18","1Q19","2Q19","3Q19","4Q19","1Q20","2Q20","3Q20","4Q20","1Q21","2Q21","3Q21","4Q21","1Q22","2Q22","3Q22","4Q22","1Q23","2Q23","3Q23","4Q23","1Q24","2Q24","3Q24","4Q24","1Q25","2Q25","3Q25","4Q25","1Q26","2Q26","3Q26","4Q26","1Q27","2Q27","3Q27","4Q27"],
+ "fc":"4Q26",
+ "co":{
+  "삼성전자":[400,400,420,470,465,460,460,465,490,490,510,535,550,560,580,625,635,640,665,670,651,513,490,455,535,600,650,670,645,645,650,650,640,670,710,730,750,775,805,835],
+  "SK하이닉스":[305,325,340,345,345,350,350,350,350,350,350,350,345,348,350,380,380,390,390,410,378,333,338,358,368,380,435,480,495,510,520,535,555,580,590,600,630,650,660,690],
+  "마이크론":[340,347,350,350,350,340,338,335,343,351,351,345,355,null,null,355,360,360,360,333,303,260,250,300,320,310,310,315,320,330,340,340,345,360,375,385,395,400,425,440],
+  "창신메모리":[null,null,null,null,null,null,null,null,null,null,null,40,null,null,null,null,null,null,null,57,65,81,93,122,140,155,185,210,230,260,270,280,290,300,300,300,320,340,350,360]
+ },
+ "world":[1195,1221,1257,1316,1311,1293,1293,1295,null,null,null,1418,null,null,null,1563,null,null,null,1591,1507,1306,1288,1351,1486,1574,1715,1803,1801,1860,1928,1956,1985,2069,2139,2187,2274,2349,2426,2511],
+ "fab":{
+  "삼성전자":{
+   "화성 11":[25,20,15,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+   "화성 13":[100,100,100,100,100,100,100,95,80,70,60,70,70,70,70,65,65,65,60,60,50,35,35,35,30,30,20,10,null,null,null,null,null,null,null,null,null,null,null,null],
+   "화성 15":[185,185,185,185,185,185,185,185,190,190,190,195,195,195,195,195,195,195,200,200,190,150,150,150,160,170,180,180,175,175,170,170,180,190,200,200,200,200,200,200],
+   "화성 17":[90,90,100,125,120,115,115,125,150,150,160,145,null,null,null,160,160,160,170,170,170,135,100,70,100,130,150,150,140,130,120,100,95,90,85,85,85,85,85,85],
+   "평택 1":[null,5,20,60,60,60,60,60,70,80,90,95,95,95,95,105,105,105,115,115,110,100,100,100,100,100,105,110,110,110,120,120,120,120,120,120,120,120,120,120],
+   "평택 2":[null,null,null,null,null,null,null,null,null,null,10,30,40,50,60,100,110,115,120,125,130,90,75,45,80,90,100,110,110,120,130,140,140,140,140,140,140,140,140,140],
+   "평택 3":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,1,3,30,55,65,80,95,110,100,100,110,110,95,105,120,120,120,120,120,120],
+   "평택 4":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5,10,10,25,45,65,85,110,140,170]
+  },
+  "SK하이닉스":{
+   "M10":[80,80,80,80,75,70,60,45,35,30,25,20,15,15,15,15,10,10,5,5,3,3,3,3,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null],
+   "M14":[95,110,120,125,130,140,150,165,165,170,170,170,170,170,165,155,155,150,145,145,135,125,125,130,138,145,160,170,170,170,170,170,165,165,160,160,160,160,160,160],
+   "M16":[null,null,null,null,null,null,null,null,null,null,null,null,null,3,10,20,30,40,50,60,60,65,70,75,80,85,110,130,145,160,170,185,200,205,210,210,210,210,210,210],
+   "중국 우시":[130,135,140,140,140,140,140,140,150,150,155,160,160,160,160,190,185,190,190,200,180,140,140,150,150,150,165,180,180,180,180,180,190,190,190,190,200,200,200,200],
+   "M15X":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,20,30,40,60,80,80,80],
+   "용인":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,10,40]
+  },
+  "마이크론":{
+   "대만":[210,212,215,215,215,215,215,215,204,204,204,205,null,null,null,215,220,220,220,203,188,160,150,190,195,190,190,195,200,210,220,220,225,240,250,260,265,270,280,290],
+   "일본 히로시마":[105,110,110,110,110,100,98,95,115,115,115,115,null,null,null,115,115,115,115,105,90,80,80,90,105,100,100,100,100,100,100,100,100,100,105,105,105,105,105,105],
+   "미국 버지니아":[25,25,25,25,25,25,25,25,24,32,32,25,null,null,null,25,25,25,25,25,25,20,20,20,20,20,20,20,20,20,20,20,20,20,20,20,25,25,30,30],
+   "미국 아이다호":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,10,15]
+  },
+  "창신메모리":{
+   "허페이 1":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,60,75,85,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100,100],
+   "허페이 2":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5,15,35,50,60,80,90,100,100,100,100,100,100,100,100,100],
+   "베이징 1":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5,6,8,22,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30,30],
+   "베이징 2":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,5,10,20,30,40,50,50,50,60,70,70,70,70,70,70,70],
+   "상하이":[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,20,40,50,60]
+  }
+ },
+ "yr":["2018","2019","2020","2021","2022","2023","2024","2025","2026","2027","2028","2029","2030"],
+ "yfc":"2026",
+ "year":{
+  "삼성전자":[470,465,535,625,670,455,670,650,740,875,1025,1175,1295],
+  "SK하이닉스":[345,350,350,380,410,358,480,535,610,710,800,880,990],
+  "마이크론":[350,335,345,355,333,300,315,340,365,385,435,510,595],
+  "창신메모리":[null,null,40,null,57,122,210,280,290,340,460,580,630]
+ },
+ "hx":["2022","2023","2024","2025","2026","2027"],
+ "hbm":{
+  "삼성전자":[20,30,120,150,190,260],
+  "SK하이닉스":[20,50,120,160,200,260],
+  "마이크론":[5,10,25,45,60,80]
+ },
+ "big3":[1413,1113,1415,1525,1715,1965],
+ "src":[["하나증권 26년 11월","https://file.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/11/11/Semi_Indepth_261112_F.pdf"],["DS투자증권 26년 7월","https://file.alphasquare.co.kr/media/pdfs/market-report/%EB%B0%98%EB%8F%84%EC%B2%B4%EA%B3%B5%EA%B8%8920260720DS%ED%88%AC%EC%9E%90%EC%A6%9D%EA%B6%8C.pdf"],["하나증권 26년 2월","https://www.hanaw.com/download/research/FileServer/WEB/industry/industry/2026/02/23/Semi_260224.pdf"],["키움증권 25년 11월","https://file.alphasquare.co.kr/media/pdfs/market-report/%EB%B0%98%EB%8F%84%EC%B2%B4DRAM20251124%ED%82%A4%EC%9B%80%EC%A6%9D%EA%B6%8C."],["LS증권 25년 7월","https://msg.ls-sec.co.kr/eum/K_20250701_31780_147.pdf"],["LS증권 24년 7월","https://msg.ls-sec.co.kr/eum/K_20240702_31780_75.pdf"],["하나증권 23년 11월","https://www.hanaw.com/download/research/FileServer/WEB/industry/industry/2023/11/26/Semi_2024F.pdf"],["유안타증권 22년 9월","http://file.myasset.com/sitemanager/upload/2022/0918/210920/20220918210920160_0.pdf"],["유진투자증권 22년 2월","https://www.eugenefn.com/common/files/amail//20220209_B45_swlee6591_667.pdf"],["유안타증권 21년 11월","https://file.alphasquare.co.kr/media/pdfs/company-report/%EC%9C%A0%EC%95%88%ED%83%8020211124%EC%A0%84%EA%B8%B0%EC%A0%84%EC%9E%90.pdf"],["키움증권 21년 6월","https://invest.kiwoom.com/inv/resource/202106/UploadFile_20210602145400000955.pdf"],["유진투자증권 20년 11월","https://www.eugenefn.com/common/files/amail//20201124_B45_swlee6591_525.pdf"],["하나금융투자 20년 5월","https://ssl.pstatic.net/imgstock/upload/research/industry/1589761939648.pdf"],["코글린 어소시에이츠 21년 6월","https://tomcoughlin.com/wp-content/uploads/2021/06/First-CXMT-White-Paper-20210605-final.pdf"]]
+}
