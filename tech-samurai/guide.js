@@ -10,13 +10,13 @@ const gFill=(x,v,g)=>{const e=gLast(v),r=x.map((_,i)=>v[i]??null);if(g)x.forEach
 const gLong=(x,...w)=>{let m=gNo(x.at(-1));w.forEach(([s,g])=>{for(const n in s)if(g?.[n]){const e=gLast(s[n]),k=e<0?0:gNo(x[e]);for(const q in g[n])if(gNo(q)>k)m=Math.max(m,gNo(q))}});const r=[...x];while(gNo(r.at(-1))<m)r.push(gNext(r.at(-1)));return r};
 const gAll=(x,s,g)=>Object.fromEntries(Object.entries(s).map(([n,v])=>[n,gFill(x,v,g?.[n])]));
 /* 화면이 쓸 복사본을 만든다. 받은 자료는 그대로 둔다 */
-function gApply(D,S,I){if(!GD)return[D,S,I];const g=GD,E=(o,k,w)=>{const x=gLong(o.x,[o[k],w]);return{...o,x,[k]:gAll(x,o[k],w)}};
+function gApply(D,S,I){if(!GD)return[D,S,I];const g=GD,E=(o,k,w,no)=>{const x=gLong(o.x,[no?Object.fromEntries(Object.entries(o[k]).filter(([n])=>n!=no)):o[k],w]);return{...o,x,[k]:gAll(x,o[k],w)}};
  D={...D,capex:E(D.capex,'s',g.capex),rev:E(D.rev,'s',g.rev)};
  if(S?.stocks){const o=S.stocks,x=gLong(o.x,[o.rev,g.rev],[o.rpo,g.rpo]);S={...S,act:o,stocks:{...o,x,rev:gAll(x,o.rev,g.rev),rpo:gAll(x,o.rpo,g.rpo)}}}
  if(S?.arr){const o=S.arr,x=gLong(o.x,[o.v,g.arr]),v=gAll(x,o.v,g.arr),c=v['크라우드스트라이크'],at=f=>Object.fromEntries(x.map((q,i)=>[q,f(i)])),y={};
   for(const n in o.y)y[n]=gFill(x,o.y[n],v[n]?.fc!=null&&at(i=>i>=v[n].fc&&v[n][i]!=null&&v[n][i-4]>0?(v[n][i]/v[n][i-4]-1)*100:null));
   S={...S,arr:{...o,x,v,y,n:gFill(x,o.n,c?.fc!=null&&at(i=>i>=c.fc&&c[i]!=null&&c[i-1]!=null?c[i]-c[i-1]:null))}}}
- if(I){I={...I};['opt','sto','soft','pow','sek'].forEach(k=>I[k]&&(I[k]=E(I[k],'v',g.rev)));if(I.dell)I.dell=E(I.dell,'v',{'AI 서버':g.dell?.['델 AI 서버']});if(I.cloud)I.cloud=E(I.cloud,'y',{'마이크로소프트 애저':g.azure?.['마이크로소프트']})}
+ if(I){I={...I};['opt','sto','soft','pow','sek'].forEach(k=>I[k]&&(I[k]=E(I[k],'v',g.rev,'어도비'))); /* 어도비는 혼자 한 분기 앞서고 처음엔 꺼 둔 선이라, 빈 칸이 생기지 않게 날짜를 늘리지 않는다 */if(I.dell)I.dell=E(I.dell,'v',{'AI 서버':g.dell?.['델 AI 서버']});if(I.cloud)I.cloud=E(I.cloud,'y',{'마이크로소프트 애저':g.azure?.['마이크로소프트']})}
  return[D,S,I]}
 /* 모든 회사 값이 있는 분기만 더한다. 한 곳이라도 전망이면 그 분기부터 전망이다 */
 const gSum=(x,s)=>{const ks=Object.keys(s),v=x.map((_,i)=>ks.some(k=>s[k][i]==null)?null:ks.reduce((a,k)=>a+s[k][i],0)),n=gLast(v)+1,r=v.slice(0,n),f=Math.min(...ks.map(k=>s[k].fc??n));if(f<n)r.fc=f;return[x.slice(0,n),r]};
