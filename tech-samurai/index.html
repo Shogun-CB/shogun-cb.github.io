@@ -40,7 +40,7 @@ tfoot td{font-size:25px}
 @media(max-width:600px){
 .wrap{padding:14px 8px 30px}.brand{gap:9px}.brand img{width:44px;height:44px}h1{font-size:28px}.home{font-size:14px;padding:4px 10px}
 nav{margin:12px 0;flex-wrap:wrap}nav a{flex:1 1 24%;text-align:center;font-size:15.5px;padding:7px 0 8px;border-width:3px}
-.card{padding:12px 8px 9px;margin-bottom:11px}.sub{margin-bottom:11px;gap:7px}.sub a{flex:1;text-align:center;font-size:16px;padding:6px 0}h2{font-size:21px;margin-bottom:5px}h2 span{font-size:14.5px}
+.card{padding:12px 8px 9px;margin-bottom:11px}.sub{margin-bottom:11px;gap:7px}.sub a{flex:1 1 auto;text-align:center;font-size:16px;padding:6px 3px;white-space:nowrap}h2{font-size:21px;margin-bottom:5px}h2 span{font-size:14.5px}
 .key{font-size:13.5px;gap:4px 11px}.key i{width:13px;height:13px;margin-right:4px;vertical-align:-1px}
 .card.hl{margin-bottom:4px}.lg{gap:1px 14px;margin-bottom:20px}.lg button{font-size:16px;padding:3px 0}.lg i{width:16px;height:4px}
 table{border-spacing:2px}th,td{height:33px;font-size:14px;letter-spacing:-.4px}th,tbody th,tfoot th{font-size:13px}col.d{width:41px}
@@ -254,7 +254,7 @@ ail:['AI 산업',(p,_,__,___,A)=>{const D=A&&A.live;if(!secTop(p,'ail',D&&D.git?
  note(p,'개발자가 코딩 도구와, 앱에 AI를 붙이는 라이브러리를 내려받은 횟수','npm과 파이썬 공식 저장소 기록. 코딩 도구는 각자 나온 달부터','누가 개발 현장을 잡고 있는지. 자동 설치와 업데이트도 세어 사용자 수는 아님');
  const us=v=>v.toFixed(1);
  card(p,'엔비디아 H100 한 장 빌리는 값: 회사별','단위: USD/시간, 월말','스카이파일럿이 모은 각 회사 요금표',{...M(D.rent),f:us,pb:.08,h:520,hm:520,s:S(D.rent.v)});
- card(p,'GPU 종류별 한 장 빌리는 값','단위: USD/시간, 주별','겟디플로잉',{x:D.gpuw.x.map(wk),all:1,def:53,f:us,h:540,hm:480,s:S(D.gpuw.v)});
+ card(p,'GPU 종류별 한 장 빌리는 값','단위: USD/시간, 주별','겟디플로잉',{x:D.gpuw.x.map(wk),all:1,def:53,defm:53,f:us,h:540,hm:600,s:S(D.gpuw.v)});
  note(p,'엔비디아 AI 칩 한 장을 한 시간 빌리는 값','회사별은 각 회사가 내건 정가, 종류별은 클라우드 수십 곳이 내건 값의 한가운데. 실제 계약가는 다를 수 있음','오르면 AI 연산이 모자란다는 뜻, 내리면 남는다는 뜻. 네오클라우드 실적과 GPU 수요를 먼저 볼 수 있음');
  card(p,'회사별 최고 AI 모델 점수','단위: 점, 월말','LM아레나 글쓰기 순위',{...M(D.arena),cut:D.arena.x.indexOf('2025-06'),ev:[[D.arena.x.indexOf('2025-06'),'25년 6월 점수 기준 변경']],f:int,wide:1,off:['xAI','딥시크','알리바바'],pb:.05,h:640,hm:760,s:S(D.arena.v)});
  note(p,'사람들이 두 AI의 답을 이름 없이 비교해 더 나은 쪽을 고른 결과로 매긴 점수','LM아레나 공개 순위표. 회사마다 가장 높은 모델 하나','누가 앞서는지, 새 모델이 순위를 바꿨는지. 10점 안팎 차이는 사실상 비슷한 수준');
