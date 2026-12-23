@@ -66,13 +66,13 @@ function chart(card,o){
  el.innerHTML='<svg></svg><div class="tip"></div>';const svg=el.firstChild,tip=el.lastChild;let X,M;
  const on=()=>o.s.filter(s=>!off.has(s.n));
  function draw(){
-  const {a,b}=grp,m=phone(),w=m?420:880,H=m?o.hm:o.h,N=b-a+1,bar=o.bar,l=m?(o.wide?37:30):44,t=m?22:28;
+  const {a,b}=grp,m=phone(),w=m?420:880,H=m?o.hm:o.h,N=b-a+1,bar=o.bar,l=m?(o.wide>1?45:o.wide?37:30):o.wide>1?54:44,t=m?22:28;
   const z=m?(N>26?10.5:12):N>30?14:N>16?15.5:18,names=!bar&&o.names!==false,r=names?Math.max(...on().map(s=>tw(s.n,m?13:19)))+(m?16:26):m?6:12;
   const step=(w-l-r)/N,xw=Math.max(...o.x.slice(a,b+1).map(s=>tw(s,m?12:15))),flat=xw<step-3,bt=flat?(m?26:32):xw+16,pw=H-t-bt;
   let vals=on().flatMap(s=>s.v.slice(a,b+1)).filter(v=>v!=null);if(o.base)vals.push(o.base[0]);if(!vals.length)vals=[0,1];
   /* floor: 이 값 아래는 맨 밑 얇은 띠에 눌러 흐리게 두고 숫자를 달지 않는다 */
   const vm=Math.min(...vals),fl=o.floor!=null&&vm<o.floor?o.floor:null,bd=fl==null?0:m?16:24;if(fl!=null)vals=vals.map(v=>Math.max(v,fl));
-  let lo=Math.min(...vals),hi=Math.max(...vals);if(bar||o.zero)lo=Math.min(0,lo);const pad=(hi-lo||1)*(bar?(o.all?.1:.02):.09);hi+=pad;if(fl==null&&(lo!==0||!(bar||o.zero)))lo-=pad;
+  let lo=Math.min(...vals),hi=Math.max(...vals);if(bar||o.zero)lo=Math.min(0,lo);const pad=(hi-lo||1)*(bar?(o.all?(o.wide>1?.24:.1):.02):.09);hi+=pad;if(fl==null&&(lo!==0||!(bar||o.zero)))lo-=pad;
   const raw=(hi-lo)/4,p10=10**Math.floor(Math.log10(raw)),tk=[1,2,2.5,5,10].map(k=>k*p10).find(k=>k>=raw);
   const y=v=>fl!=null&&v<fl?t+pw-bd+bd*(.28+.5*(fl-v)/(fl-vm)):t+(pw-bd)*(1-(v-lo)/(hi-lo));X=i=>l+step*(i-a+.5);M={w,l,step};let h='',top='';const box=[];
   for(let v=Math.ceil(lo/tk)*tk;v<=hi;v+=tk){v=+v.toFixed(6);h+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#53616e':'#2a3540'}"/><text x="${l-7}" y="${y(v)+5}" text-anchor="end" font-size="${m?12:16}" font-weight="700">${+v.toFixed(2)}</text>`}
@@ -182,17 +182,17 @@ dram:['디램 캐파',(p,_,D)=>{const M=v=>v.map(x=>x==null?null:x/10),dd=(t,n)=
   ['출처',D.src.map(([n,h])=>`<a href="${h}">${n}</a>`).join(' · ')]])}],
 sec:['보안',(p,_,__,D)=>{if(!secTop(p,'sec',D))return;
  const r=D.ransom,A=D.ai,x=r.x.map(mon),n=x.length-1,wn=r.wx.length-1,src='랜섬룩',t='랜섬웨어 조직의 공격 주장 글';
- const M=(g,name,u,sr,o,v,un='건',ff=int)=>{const k=o.x.length-1;card(p,name,u,sr,{grp:g,def:36,bar:1,all:1,part:k,x:o.x.map(mon),u:un,f:ff,h:370,hm:310,wide:Math.max(...v)>=1000,s:[{n:name,c:B,v}]});
+ const M=(g,name,u,sr,o,v,un='건',ff=int)=>{const k=o.x.length-1;card(p,name,u,sr,{grp:g,def:36,bar:1,all:1,part:k,x:o.x.map(mon),u:un,f:ff,h:370,hm:310,wide:Math.max(...v)>=1e4?2:Math.max(...v)>=1000,s:[{n:name,c:B,v}]});
   card(p,name+' YoY','단위: %, 월별',sr,{grp:g,def:36,all:1,x:o.x.map(mon),f:pct,h:320,hm:280,names:false,s:[{n:'YoY',c:B,v:done(yoy(v,12))}]})};
  M('rs',t,'단위: 건, 월별',src,r,r.v);
  card(p,t,'단위: 건, 주별',src,{def:40,bar:1,all:1,part:wn,x:r.wx.map(d=>d.slice(2).replace(/-/g,'.')),u:'건',f:int,h:380,hm:320,s:[{n:'랜섬웨어',c:B,v:r.w}]});
- M('kv','실제 공격에 쓰인 취약점','단위: 건, 월별','미국 사이버보안청',D.kev,D.kev.v);
- M('cv','새로 공개된 취약점','단위: 천 건, 월별','미국 국립표준기술연구소',D.cve,bil(D.cve.v),'천 건',one);
+ M('kv','해커가 실제로 쓴 보안 구멍','단위: 건, 월별','미국 사이버보안청',D.kev,D.kev.v);
+ M('cv','새로 공개된 취약점','단위: 건, 월별','미국 국립표준기술연구소',D.cve,D.cve.v);
  card(p,'AI를 쓴 해킹','단위: 건, 월별','AI 해킹 인시던트',{def:36,bar:1,all:1,part:A.x.length-1,x:A.x.map(mon),u:'건',f:int,h:360,hm:300,s:[{n:'AI 해킹',c:B,v:A.v}]});
  card(p,'새로 확인된 개인정보 유출 사건','단위: 건, 월별','해브아이빈폰드',{def:36,bar:1,all:1,part:D.leak.x.length-1,x:D.leak.x.map(mon),u:'건',f:int,h:360,hm:300,s:[{n:'유출 사건',c:B,v:D.leak.v}]});
  card(p,'한국 침해사고 신고','단위: 건, 반기','한국인터넷진흥원',{x:D.kr.x,zero:1,all:1,u:'건',f:int,h:400,hm:360,wide:1,s:[{n:'전체',c:B,v:D.kr.all},{n:'랜섬웨어',c:O,v:D.kr.ransom}]});
  card(p,'해커에게 낸 몸값','단위: 만 달러, 분기','코브웨어',{x:D.cov.x,zero:1,all:1,u:'만 달러',f:int,h:400,hm:360,s:[{n:'평균',c:O,v:D.cov.avg},{n:'중간값',c:B,v:D.cov.med}]});
- foot(p,[['공격 주장 글','랜섬웨어 조직이 "이 회사를 해킹했다"고 다크웹에 직접 올린 글의 수입니다. 공격한 쪽의 주장이라 확인된 사건이 아니고, 과장이나 중복이 섞여 있습니다. 한 조직이 한꺼번에 올려 튀는 달도 있습니다.'],['실제 공격에 쓰인 취약점','미국 사이버보안청(CISA)이 해커가 실제로 쓴 것을 확인해 목록에 올린 보안 구멍입니다. 목록에 오른 달로 셌습니다.'],['새로 공개된 취약점','아직 공격에 쓰였는지와 상관없이 그 달에 새로 등록된 보안 구멍 전체입니다. 최근 석 달은 나중에 조금 바뀔 수 있습니다.'],['AI 해킹','공격자가 AI를 썼다고 알려졌거나 의심되는 사건입니다. 늦게 알려지는 사건이 많아 최근 달은 나중에 늘 수 있습니다.'],['유출 사건','사건이 난 달이 아니라 해브아이빈폰드에 등록된 달 기준입니다.'],['몸값','코브웨어가 직접 맡은 사건만의 숫자라 시장 전체 평균이 아닙니다. 3Q26 외 분기는 인시던트코스트가 정리한 표에서 옮겼습니다.'],['집계 중','흐린 막대는 아직 끝나지 않은 달과 주입니다. YoY에서는 뺐습니다.'],['갱신','매일 아침 새로 받습니다. 한국 신고와 몸값은 새 보고서가 나오면 손으로 더합니다. 마지막 확인 '+secDay(r.asof)],['출처','<a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0) · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">미국 사이버보안청</a> · <a href="https://nvd.nist.gov/">미국 국립표준기술연구소</a> · <a href="https://hackingincidents.ai/">AI 해킹 인시던트</a> · <a href="https://haveibeenpwned.com/">해브아이빈폰드</a>(CC BY 4.0) · <a href="https://www.boho.or.kr/">한국인터넷진흥원</a> · <a href="https://coveware.com/category/quarterly-report/">코브웨어</a> · <a href="https://incidentcost.com/ir-firms/coveware">인시던트코스트</a>']])}],
+ foot(p,[['공격 주장 글','랜섬웨어 조직이 "이 회사를 해킹했다"고 다크웹에 직접 올린 글의 수입니다. 공격한 쪽의 주장이라 확인된 사건이 아니고, 과장이나 중복이 섞여 있습니다. 한 조직이 한꺼번에 올려 튀는 달도 있습니다.'],['해커가 실제로 쓴 보안 구멍','미국 사이버보안청(CISA)이 실제 공격에 쓰였다고 확인해 목록에 올린 취약점입니다. 목록에 오른 달로 셌습니다.'],['새로 공개된 취약점','아직 공격에 쓰였는지와 상관없이 그 달에 새로 등록된 보안 구멍 전체입니다. 최근 석 달은 나중에 조금 바뀔 수 있습니다.'],['AI 해킹','공격자가 AI를 썼다고 알려졌거나 의심되는 사건입니다. 늦게 알려지는 사건이 많아 최근 달은 나중에 늘 수 있습니다.'],['유출 사건','사건이 난 달이 아니라 해브아이빈폰드에 등록된 달 기준입니다.'],['몸값','코브웨어가 직접 맡은 사건만의 숫자라 시장 전체 평균이 아닙니다. 3Q26 외 분기는 인시던트코스트가 정리한 표에서 옮겼습니다.'],['집계 중','흐린 막대는 아직 끝나지 않은 달과 주입니다. YoY에서는 뺐습니다.'],['갱신','매일 아침 새로 받습니다. 한국 신고와 몸값은 새 보고서가 나오면 손으로 더합니다. 마지막 확인 '+secDay(r.asof)],['출처','<a href="https://www.ransomlook.io/stats">랜섬룩</a>(CC BY 4.0) · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog">미국 사이버보안청</a> · <a href="https://nvd.nist.gov/">미국 국립표준기술연구소</a> · <a href="https://hackingincidents.ai/">AI 해킹 인시던트</a> · <a href="https://haveibeenpwned.com/">해브아이빈폰드</a>(CC BY 4.0) · <a href="https://www.boho.or.kr/">한국인터넷진흥원</a> · <a href="https://coveware.com/category/quarterly-report/">코브웨어</a> · <a href="https://incidentcost.com/ir-firms/coveware">인시던트코스트</a>']])}],
 seco:['보안',(p,_,__,D)=>{if(!secTop(p,'seco',D))return;
  const r=D.ransom,q=D.stocks,W=D.taiwan,n=r.x.length-1,cs='미국 증권거래위원회 공시',ks=Object.keys(q.rev),c={'팔로알토':O,'포티넷':G,'크라우드스트라이크':P,'지스케일러':B,'옥타':V,'센티넬원':T};
  const S=f=>ks.map(k=>({n:k,c:c[k],v:f(k)})),so={grp:'ss',def:12,all:1,x:q.x};
