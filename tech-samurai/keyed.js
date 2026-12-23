@@ -36,11 +36,8 @@ prod(p){const a=DK.kosis.prod,b=DK.kosis.cap,s='국가데이터처',v=a.v,x=a.x.
  if(Object.keys(b.v).length){card(p,'한국 반도체 공장 가동률과 생산능력','단위: 지수, 20년 = 100',s,{x:b.x.map(mon),all:1,def:24,f:int,h:440,hm:400,s:kS(b.v,{'생산능력':B,'가동률':O})});
  note(p,'공장이 만들 수 있는 양과, 그 가운데 실제로 돌린 정도','국가데이터처 제조업 생산능력과 가동률 조사','생산능력이 늘면 새 공장이나 장비가 들어갔다는 뜻, 가동률이 떨어지면 감산')}
  foot(p,[['지수','20년 평균을 100으로 놓은 숫자입니다. 생산·출하·재고 차트는 명절과 계절 영향을 뺀 값이고, YoY는 빼지 않은 값으로 계산했습니다.'],['갱신','매일 아침 확인합니다. 최근 두 달은 잠정치라 바뀔 수 있습니다.'],['출처','<a href="https://kosis.kr/statHtml/statHtml.do?orgId=101&tblId=DT_1F02001">국가데이터처 국가통계포털</a>']])}};
-/* 자료가 있을 때만 칸을 만든다 */
-function kInit(k){DK=k;if(!k)return;
- const add=(id,L,n,t,par)=>{L.push([id,n]);SUB[id]=par;TABS[id]=[t,p=>{secTop(p,id,1,L);kPlot[id](p)}]};
- if(k.openrouter||k.radar)add('aiu',AIS,'모델 사용량'+(k.radar?'·AI 봇':''),'AI 산업','ail');
- if(k.kosis)add('prod',XS,'한국 생산·재고','반도체 수출입','export')}
+/* 어느 탭에 놓을지는 index.html 의 MENU 가 정한다. 자료가 없으면 그 차트만 빠진다 */
+function kInit(k){DK=k}
 /* 보안 칸의 분기 디도스 차트 바로 아래 */
 function kDdos(p){const r=DK?.radar;if(!r?.l7)return;const s='클라우드플레어 레이더',x=r.l7.x.map(mon);
  card(p,'월별 디도스 공격량','단위: 지수, '+mon(r.l7.x[0])+' = 100',s,{x,all:1,def:24,f:int,h:420,hm:380,s:[{n:'웹사이트 공격',c:B,v:r.l7.v},{n:'통신망 공격',c:O,v:r.l3.v}]});

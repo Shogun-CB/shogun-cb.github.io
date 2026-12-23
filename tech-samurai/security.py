@@ -168,7 +168,7 @@ def taiwan(d):
 
 
 # 반기, 침해사고 신고 전체, 랜섬웨어 신고 (한국인터넷진흥원 사이버 위협 동향 보고서)
-KR = [("23.상", 664, 134), ("23.하", 613, 124), ("24.상", 899, 92), ("24.하", 988, 103), ("25.상", 1034, 82), ("25.하", 1349, 192), ("26.상", 1236, 145)]
+KR = [("1H23", 664, 134), ("2H23", 613, 124), ("1H24", 899, 92), ("2H24", 988, 103), ("1H25", 1034, 82), ("2H25", 1349, 192), ("1H26", 1236, 145)]
 # 분기, 낸 몸값 평균, 중간값 (달러, 코브웨어 분기 보고서)
 COV = [("4Q24", 553959, 110890), ("1Q25", 552777, 200000), ("2Q25", 1130070, 400000), ("3Q25", 376941, 140000),
        ("4Q25", 591988, 325000), ("1Q26", 680081, 300750), ("2Q26", 1880612, 150000), ("3Q26", 1025278, 400000)]
@@ -441,7 +441,7 @@ def kr(d):
     o = d.get("kr") or {"x": [r[0] for r in KR], "all": [r[1] for r in KR], "ransom": [r[2] for r in KR]}
     B = "https://www.msit.go.kr"
     while True:
-        l = o["x"][-1]; y = int(l[:2]) + (l[3] == "하"); h = "상" if l[3] == "하" else "하"
+        l = o["x"][-1]; y = int(l[2:]) + (l[0] == "2"); h = "상" if l[0] == "2" else "하"
         end = datetime.date(2000 + y, 7, 1) if h == "상" else datetime.date(2001 + y, 1, 1)
         age = (NOW.date() - end).days
         if age < 0:
@@ -470,9 +470,9 @@ def kr(d):
                     for f in re.finditer(w, t):
                         n = [int(v) for v in re.findall(r"(?<![\d.])\d+(?![\d.%])", re.sub(r"\d+(?:\.\d+)? ?%|\d+\.\d+", " ", t[f.end():f.end() + 300]))]
                         if h == "하":
-                            c |= {q for p, q, z in zip(n, n[1:], n[2:]) if p == o[s][i["%d.상" % y]] and p + q == z}
+                            c |= {q for p, q, z in zip(n, n[1:], n[2:]) if p == o[s][i["1H%d" % y]] and p + q == z}
                         else:
-                            a = [o[s][i["%d.%s" % (y - 1, g)]] for g in "상하"]
+                            a = [o[s][i["%dH%d" % (g, y - 1)]] for g in (1, 2)]
                             for e in range(len(n) - 2):
                                 if n[e:e + 2] == a:
                                     z = e + 2 + (n[e + 2] == sum(a))      # 종합 칸이 끼어 있으면 건너뛴다
@@ -486,7 +486,7 @@ def kr(d):
                 # 표를 못 읽으면 문장에서: 작년 값과 발표된 증가율이 서로 맞아떨어지는 숫자
                 out = []
                 for s, lo in (("all", 300), ("ransom", 40)):
-                    base = o[s][i["%d.상" % (y - 1)]]
+                    base = o[s][i["1H%d" % (y - 1)]]
                     c = {v for v in num if v > lo and v != base and round(abs(v / base - 1) * 100, 1) in pct}
                     # 침해사고 전체는 '침해사고', 랜섬웨어는 '랜섬웨어' 가까이에 적힌 것만
                     w = {"all": "침해사고", "ransom": "랜섬웨어"}[s]
@@ -499,9 +499,9 @@ def kr(d):
                 break
         if not r:
             if age > 75:
-                raise RuntimeError("%d.%s 신고 건수를 못 찾음" % (y, h))
-            print("kr %d.%s 아직 없음" % (y, h)); break
-        o["x"].append("%d.%s" % (y, h)); o["all"].append(r[0]); o["ransom"].append(r[1])
+                raise RuntimeError("%d년 %s반기 신고 건수를 못 찾음" % (y, h))
+            print("kr %d년 %s반기 아직 없음" % (y, h)); break
+        o["x"].append("%dH%d" % (1 + (h == "하"), y)); o["all"].append(r[0]); o["ransom"].append(r[1])
     d["kr"] = o
 
 
