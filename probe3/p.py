@@ -146,35 +146,23 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import sys,csv,io,json,subprocess,re,datetime
+    import sys,re,time,json
     sys.path.insert(0,"tech-samurai")
     import industry as I
-    R=list(csv.DictReader(io.StringIO(I.get(I.EP+"eci_scores.csv").decode("utf-8-sig"))))
-    print("cols",list(R[0]),R[-1])
-    for o in("OpenAI","Anthropic","Google","xAI","DeepSeek","Meta"):
-        m=-1
-        for r in sorted(R,key=lambda r:r["date"]):
-            if r["Organization"].startswith(o) and r["eci"] and r["date"]>="2023-01" and float(r["eci"])>m: m=float(r["eci"]);print("TOP",o,r["date"][:10],round(m),r["Model"])
-    subprocess.run("git clone -q --filter=blob:none --no-checkout https://github.com/BerriAI/litellm /tmp/ll",shell=True)
-    F="model_prices_and_context_window.json"
-    g=lambda *a:subprocess.run(["git","-C","/tmp/ll",*a],capture_output=True,text=True).stdout
-    print("first",g("log","--reverse","--format=%cs","--",F).split()[:2],"n",len(g("log","--format=%h","--",F).split()))
-    S={}
-    d=datetime.date(2023,10,1)
-    while d<=datetime.date(2026,12,31):
-        h=g("log","-1","--before=%s"%d,"--format=%H","origin/HEAD","--",F).strip()
-        if h:
-            try: j=json.loads(g("show",h+":"+F))
-            except Exception as e: print("bad",d,e); j={}
-            for k,v in j.items():
-                if not isinstance(v,dict) or v.get("litellm_provider") not in("openai","anthropic","gemini","xai","deepseek") : continue
-                try:o=float(v.get("output_cost_per_token") or 0)*1e6;i=float(v.get("input_cost_per_token") or 0)*1e6
-                except: continue
-                if not o or v.get("mode") not in("chat","responses"): continue
-                if re.search(r"\d{4}-?\d\d-?\d\d|\d{4}$|exp|audio|realtime|image|search|tts|live|ft:|vision|preview-\d",k): continue
-                s=S.setdefault((v["litellm_provider"],k),[])
-                t=(round(i,3),round(o,3),v.get("mode"))
-                if not s or s[-1][1]!=t: s.append((d.isoformat()[:7],t))
-        d=(d.replace(day=28)+datetime.timedelta(days=5)).replace(day=1)
-    for k in sorted(S): print("LL",*k,S[k])
+    from live import filing
+    for form,day,rep,acc,doc,items in I.sec_docs(1297996,("8-K",)):
+        if "2.02" not in items or day<"2018-04-01": continue
+        try: raw=filing(1297996,acc)
+        except Exception as e: print("ERR",day,repr(e)); continue
+        time.sleep(.2)
+        ds=re.findall(r"<TYPE>([^\n<]+)\s*<SEQUENCE>\d+\s*<FILENAME>([^\n<]+)(.*?)</DOCUMENT>",raw,re.S)
+        print("@@",day,rep,[(a.strip(),b.strip(),len(c)) for a,b,c in ds if a.startswith("EX")][:6])
+        for a,b,c in ds:
+            if not a.strip().startswith("EX-99"): continue
+            t=I.flat(c); last=-9999;k=0
+            for m in re.finditer(r"annualized (?:GAAP )?(?:base )?rent|cash (?:basis|rental rates)|[Rr]enewal [Ll]eases [Ss]igned|rental rates on renewal",t):
+                if m.start()-last<500: continue
+                last=m.start();k+=1
+                if k>6: break
+                print("   >",a.strip(),t[max(0,m.start()-420):m.end()+330])
 globals()[sys.argv[1]]()
