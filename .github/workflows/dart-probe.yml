@@ -16,14 +16,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           D=/tmp/dart; mkdir -p $D; bad=0
-          for q in 3Q22 4Q22 3Q23 4Q23 3Q21 4Q21 3Q19 4Q19 1Q22 2Q22 3Q24 4Q24 1Q24 2Q24 3Q25 4Q25 1Q25 2Q25 3Q20 4Q20 1Q20 2Q20 1Q23 2Q23 1Q21 2Q21 1Q19 2Q19; do
-            [ -f probe/$q.json.gz ] && continue
+          for q in 4Q25 3Q26; do
             timeout 420 node bio-samurai/dart.mjs $D $q > /tmp/get.txt 2>&1 || true
             [ -f $D/$q.txt ] || { sleep 120; timeout 420 node bio-samurai/dart.mjs $D $q > /tmp/get.txt 2>&1 || true; }
-            if [ -f $D/$q.txt ] && python3 probe/extract.py $D $q > /tmp/ex.txt 2>&1; then
-              bad=0; rm -f $D/$q.zip; git add probe; git commit -qm "뽑음 $q"; git push -q origin HEAD:refs/heads/claude/bio-dart-probe || true
-            else
-              bad=$((bad+1)); echo "::warning title=못 받음 $q::$(tail -3 /tmp/get.txt /tmp/ex.txt 2>/dev/null | tr '\n' ' ' | cut -c1-600)"; [ $bad -ge 3 ] && exit 1
-            fi
+            python3 probe/look.py $D $q > /tmp/ex.txt 2>&1 || echo "::warning title=실패 $q::$(tail -3 /tmp/get.txt /tmp/ex.txt 2>/dev/null | tr '\n' ' ' | cut -c1-600)"
+            git add probe; git commit -qm "다시 읽음 $q"; git push -q origin HEAD:refs/heads/claude/bio-dart-probe || true
             sleep 15
           done

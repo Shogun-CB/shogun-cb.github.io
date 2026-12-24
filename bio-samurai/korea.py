@@ -16,6 +16,7 @@ PHARM = {"211", "212"}                                   # 업종 번호: 기초
 # 전체 합계에서 빼는 곳. 지주회사(대웅, 종근당홀딩스, 일동홀딩스, 휴온스글로벌)와 모회사 연결 실적에 이미 들어간 자회사(셀트리온제약, 한올바이오파마, 동국생명과학, 옵투스제약, 에이프로젠바이오로직스)는 두 번 세게 되고, 차바이오텍은 매출의 60%가 병원이다
 SKIP = {"003090", "001630", "000230", "084110", "068760", "009420", "303810", "131030", "003060", "085660"}
 NAME = re.compile(r"(?:[ⅠI1]\.)?(?:매출액?|영업수익|수익)(?:\((?:매출액?|영업수익|수익)\))?$")
+OPER = re.compile(r"(?:[ⅠⅡⅢⅣⅤIV\d]+\.)?영업(?:이익|손익)(?:\(손실\))?$")          # 표준 이름표(dart_OperatingIncomeLoss)를 안 붙인 영업이익. '영업손실'은 부호를 알 수 없어 안 읽는다
 
 
 def read(path):
@@ -31,11 +32,15 @@ def read(path):
         for l in L[1:]:
             c = [a.strip() for a in l.split("\t")]
             if len(c) <= A[-1] or not re.fullmatch(r"\[\w{6}\]", c[1]) or c[6] != "12": continue          # 12월에 한 해를 닫는 회사만. 다른 회사는 분기가 달력과 어긋난다
-            code, tag, t = c[1][1:-1], c[10], c[11].replace(" ", ""); f = "o" if tag == "dart_OperatingIncomeLoss" else "r" if tag in ("ifrs-full_Revenue", "ifrs_Revenue") or tag.startswith("entity") and NAME.match(t) else None
+            code, tag, t = c[1][1:-1], c[10], c[11].replace(" ", ""); f = "o" if tag == "dart_OperatingIncomeLoss" else "r" if tag in ("ifrs-full_Revenue", "ifrs_Revenue") or tag.startswith("entity") and NAME.match(t) else "p" if OPER.match(t) else None
             if not f: continue
             S = O.setdefault(code, [c[4], c[2], {}])[2].setdefault(k, {}); v = [round(int(a.replace(",", "")) / 1e6, 1) if a else None for a in (c[j] for j in A)]
             if c[9] == "KRW" and any(a is not None for a in v) and (f not in S or tag in ("ifrs-full_Revenue", "ifrs_Revenue")): S[f] = v
     if len(O) < 1500: raise RuntimeError("회사가 너무 적음 %s %d" % (path, len(O)))
+    for e in O.values():
+        for S in e[2].values():
+            p = S.pop("p", None)
+            if p: S.setdefault("o", p)
     return O
 
 
@@ -49,22 +54,25 @@ def krx(d, raw):
             if c not in keep and ind not in PHARM: continue
             n += 1
             if c not in R["co"] or qkey(q) >= qkey(max(R["file"], key=qkey, default=q)): R["co"][c] = [ind, who]
-            for k, e in S.items():
-                if "r" not in e or c not in keep and k == "s" and "r" in S.get("c", {}): continue          # 연결이 있으면 연결만. 이름을 따로 쓰는 회사는 둘 다
-                r, o, T = e["r"], e.get("o") or [None] * 4, V.setdefault(c + k, {})
+            for k in "cs":                                  # 연결부터
+                e, m = S.get(k, {}), N.get(c + k, {}).get(y)
+                if "r" not in e: continue
+                r, o = e["r"], e.get("o") or [None] * 4
+                if q[0] == "3": N.setdefault(c + k, {})[y] = [r[1], o[1], r[3], o[3]]          # 아홉 달 값은 두 기준 다 둔다. 사업보고서에서 연결과 별도를 바꿔 내는 회사가 있다
+                if c not in keep and k == "s" and q in V.get(c + "c", {}): continue          # 연결이 있으면 연결만. 이름을 따로 쓰는 회사는 둘 다
                 if q[0] == "4":                             # 4분기 = 한 해 − 아홉 달
-                    m = N.get(c + k, {}).get(y)
                     if not m: continue
                     a = [None if None in w else round(w[0] - w[1], 1) for w in zip((r[0], o[0], r[1], o[1]), m)]
-                else:
-                    a = [r[0], o[0], r[2], o[2]]
-                    if q[0] == "3": N.setdefault(c + k, {})[y] = [r[1], o[1], r[3], o[3]]
+                    for i in (0, 2):                        # 한 해 숫자만 나중에 고쳐 낸 회사는 4분기 매출이 0 아래로 나온다. 버린다
+                        if (a[i] or 0) < 0 and m[i] > 1e4: a[i:i + 2] = [None, None]
+                else: a = [r[0], o[0], r[2], o[2]]
                 if a[0] is None: continue
-                b = T.get(back(q, 4))
+                T = V.setdefault(c + k, {}); b = T.get(back(q, 4))
                 if b is None and a[2] is not None: T[back(q, 4)] = b = a[2:]
                 T[q] = a[:2] if a[2] is None or b[:2] == a[2:] else a
         if n < 90: raise RuntimeError("제약·바이오 회사가 너무 적음 %s %d" % (q, n))
         R["file"][q] = [name, TODAY.isoformat()]
+    V.get("007570c", {}).update({"4Q22": [101120.7, 7338.9], "4Q23": [104226.0, 9509.5], "4Q24": [82395.4, 2083.9]})          # 일양약품은 25년 3월에 옛 한 해 숫자만 고쳐 냈다. 처음 낸 숫자로 셈한 값(24년은 한 해와 아홉 달 모두 고친 숫자)
     for T in filter(None, V.values()):                      # 천 원을 원으로 잘못 적어 낸 보고서는 천 배로 튄다 (CMG제약 1Q24)
         m = statistics.median(v[0] for v in T.values())
         for v in T.values():
@@ -75,8 +83,8 @@ def krx(d, raw):
     if qkey(x[-1]) < qkey(done(130)): raise RuntimeError("전자공시 파일이 %s 에서 멈춤" % x[-1])
 
     def val(c, q):
-        """(매출, 영업이익, 1년 전 매출). 연결이 있으면 연결"""
-        e, k = next(((V[c + k][q], k) for k in "cs" if q in V.get(c + k, {})), (None, 0))
+        """(매출, 영업이익, 1년 전 매출). 연결이 있으면 연결. 삼성바이오로직스는 약을 파는 자회사를 떼어 내 연결 숫자가 이어지지 않아 별도"""
+        e, k = next(((V[c + k][q], k) for k in ("s" if c == "207940" else "cs") if q in V.get(c + k, {})), (None, 0))
         return (None, None, None) if e is None else (e[0], e[1], e[2] if len(e) > 2 else (V[c + k].get(back(q, 4)) or [None])[0])
 
     def yoy(L, q, least=0):
