@@ -505,6 +505,9 @@ def rpo(d, raw):
     d["rpop"] = keep(d.get("rpop"), table(p, 1e9, nd=1), "rpop")
     # 소프트웨어 회사의 전체 수주잔고. 12개월 안에 매출로 잡힐 몫(cRPO)만 따로 적은 값은 차원이 붙어 있어 여기 안 섞인다
     w = {n: {q: v for q, v in inst(c, T).items() if qkey(q) >= qkey("1Q18")} for n, c in (("세일즈포스", 1108524), ("서비스나우", 1373715), ("어도비", 796343), ("스노우플레이크", 1640147), ("팔란티어", 1321655), ("데이터독", 1561550), ("클라우드플레어", 1477333))}
+    w["데이터독"] = {q: v for q, v in w["데이터독"].items() if qkey(q) >= qkey("4Q21")}      # 그 앞은 분기마다 이름표가 달려 있지 않다
+    w["세일즈포스"].pop("1Q18", None)      # 회사가 200억 달러를 2천만 달러로 잘못 신고했다
+    if any(v < 1e8 for a in w.values() for v in a.values()): raise RuntimeError("소프트웨어 수주잔고: 자릿수가 이상한 값")
     d["rpos"] = keep(d.get("rpos"), table(w, 1e6), "rpos")
 
 
