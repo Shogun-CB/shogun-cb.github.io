@@ -16,7 +16,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           stop=
-          for y in 19 21 23 25 26; do
+          for y in 25; do
             export DART_DIR=/tmp/dart$y; : > /tmp/get.txt; mkdir -p $DART_DIR
             for q in 1Q$y 2Q$y 3Q$y 4Q$y; do
               [ $q = 4Q26 ] && continue
