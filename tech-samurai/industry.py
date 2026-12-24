@@ -627,7 +627,7 @@ def cust(d, raw):
 
 
 _P = r"(\d{2,3}(?:\.\d)?) ?%"
-_T = r"(?: \( ?\d ?\))? ?" + _P + r"(?: " + _P + r")?(?: " + _P + r")?(?! ?%)"       # 표: 이번, 1년 전, 2년 전
+_T = r"(?: \( ?\d ?\))? ?" + _P + r"(?: 1\.\d\d)?(?: " + _P + r")?(?: " + _P + r")?(?! ?%)"       # 표: 이번, 1년 전, 2년 전
 NRR = {"보안": {"클라우드플레어": (1477333, [r"net retention rates (?:for the three months ended [^.]{10,90}? )?were " + _P + r"(?:, " + _P + r")?,? and " + _P, r"net retention rates for the three months ended [^.]{10,90}? were (\d+)% for each"]),
                  "넷스코프": (2063196, [r"Dollar-based net retention rate" + _T]),
                  "세일포인트": (2030781, [r"Dollar-based net retention rate" + _T, r"net retention rate has (?:increased|decreased|remained[a-z ]*)[^.%]{0,20}?" + _P + r" as of [^%]{5,45}?from " + _P, r"net retention rate has remained[a-z ]*? at " + _P + r" as of both",
@@ -654,14 +654,17 @@ def nrr(d, raw):
                 t = flat(filing(c, acc)); m = next((m for p in pats for m in [re.search(p, t)] if m), None)
                 v = [float(z) for z in m.groups() if z] if m else []
                 if any(not 80 <= z <= 200 for z in v): raise RuntimeError("%s %s NRR 값이 이상함 %s" % (n, day, m[0]))
-                if n == "클라우드플레어" and "for each" in t[m.end() - 9:m.end() + 9] if m else False: v = v * 3
+                if n == "클라우드플레어" and "for each" in t[m.end() - 9:m.end() + 9] if m else False: v = v * 3      # "세 해 모두 119%"
+                if not v and day > (NOW - datetime.timedelta(days=200)).strftime("%Y-%m-%d"): raise RuntimeError("%s %s 공시에서 NRR 을 못 읽음 (문장이 바뀌었거나 공개를 멈춤)" % (n, day))
                 o[acc] = [rep, v]
                 print("NRR", n, form, day, cal(rep), v, "| " + m[0][-110:] if m else "못 읽음", flush=True)
                 time.sleep(.15)
             q = {}
             for rep, v in sorted(o.values()):
-                for i, z in enumerate(v): q["%s%02d" % (cal(rep)[:2], int(cal(rep)[2:]) - i)] = z
-            S[n] = q
+                for i, z in enumerate(v[:1] if n == "깃랩" else v): q["%s%02d" % (cal(rep)[:2], int(cal(rep)[2:]) - i)] = z   # 깃랩은 24년 7월 공시의 1년 전 값(129)이 그때 공시(124)와 달라 그때 값을 쓴다
+            if n == "클라우드플레어": q.pop("3Q18", None)       # 20년에 계산법이 바뀌었고 이 분기는 새 기준 값이 없다
+            ks = sorted(q, key=qkey, reverse=True)
+            S[n] = {k: q[k] for i, k in enumerate(ks) if qkey(ks[0]) - qkey(k) == i}      # 빈 분기가 나오면 그 앞은 쓰지 않는다
         out[g] = table(S, 1, "3Q18")
     d["nrr"], d["nrrs"] = keep(d.get("nrr"), out["보안"], "nrr"), keep(d.get("nrrs"), out["소프트웨어"], "nrrs")
 
