@@ -6,8 +6,8 @@
                                 파일을 안 적으면 이 컴퓨터의 Claude Code 기록에서 찾는다
 
 fin.json: 열쇠는 상장사 종목코드, 비상장사 DART 고유번호(known.json 의 dart). 금액은 백만 원
-  q  분기 {a 첫 분기, b 연결·별도, k 기준이 바뀐 분기, s 어닝사무라이에서 온 것, r 매출, o 영업이익}
-  y  연간 [[결산 달, 매출, 영업이익, 매출 YoY, 연결이면 1, 열두 달이 아니면 달 수], …]. 상장사는 상장 전 몇 해만
+  q  분기 {a 첫 분기, b 연결·별도, k 기준이 바뀐 분기, n 연결·별도가 아닌 다른 까닭이면 그 말, s 어닝사무라이에서 온 것, r 매출, o 영업이익}
+  y  연간 [[결산 달, 매출, 영업이익, 매출 YoY, 연결이면 1, 열두 달이 아니면 달 수], …]. 상장사는 네 분기를 더해 만들 수 없는 해만(상장 전, 분기가 빠졌거나 기준이 해 중간에 바뀐 해)
 """
 import datetime, glob, html, json, os, re, sys, tempfile, time, urllib.parse, urllib.request
 from collections import defaultdict
@@ -136,8 +136,8 @@ def back(e):
     return f"{int(e[:4]) - 1}{e[4:]}"
 
 
-def yearly(old, A):
-    """감사보고서들(한 회사) → 연간. 끝에서부터 연결로 이어지는 해까지는 연결, 그 앞은 별도(기준은 한 번만 바뀐다). YoY 는 한 보고서 안의 당기와 전기로 센다"""
+def yearly(old, A, con=1):
+    """감사보고서들(한 회사) → 연간. con 은 먼저 찾을 기준(1 연결). 끝에서부터 연결로 이어지는 해까지는 연결, 그 앞은 별도(기준은 한 번만 바뀐다). YoY 는 한 보고서 안의 당기와 전기로 센다"""
     V, Y = {}, {}
     for e, r, o, y, c, *m in old:
         V[e, c] = [r, o, m[0] if m else 12]
@@ -154,7 +154,7 @@ def yearly(old, A):
     E = sorted({e for e, _ in V})
     if not E:
         return []
-    con, swap, use = 1, 0, {}
+    swap, use = 0, {}
     for e in reversed(E):
         if (e, con) not in V:
             if swap:
@@ -184,7 +184,37 @@ def quarterly(q, new, basis):
     if not K:
         return q
     K = [qn(k) for k in range(min(K), max(K) + 1)]
-    return {**({"k": q["k"]} if q and q.get("k") else {}), "a": K[0], "b": basis, "r": [D.get(k, (None, None))[0] for k in K], "o": [D.get(k, (None, None))[1] for k in K]}
+    return {**{x: q[x] for x in "kn" if q and q.get(x)}, "a": K[0], "b": basis, "r": [D.get(k, (None, None))[0] for k in K], "o": [D.get(k, (None, None))[1] for k in K]}
+
+
+def annual(f, Y, back):
+    """상장사에서 네 분기를 더할 수 없는 해를 사업보고서 값으로 채운다. Y {해: (매출, 영업이익, 연결이면 1)}, back 다음 해 보고서가 고쳐 실은 매출"""
+    q, L = f["q"], {int(e[0][:4]): e for e in f.get("y", [])}
+    V, k, con = dict(zip(range(qk(q["a"]), 999), q["r"])), qk(q["k"]) if q.get("k") else 0, 1 if q["b"] == "연결" else 0
+    S = {}
+    for y in Y:
+        w = [V.get(i) for i in range(y % 100 * 4 + 1, y % 100 * 4 + 5)]
+        if None not in w and not w_mid(y, k):
+            S[y] = con if y % 100 * 4 + 1 >= k or q.get("n") else 1 - con
+    turn, last, new = 0, None, []
+    for y in sorted({*Y, *L, *S}, reverse=True):
+        c = S[y] if y in S else L[y][4] if y in L else Y[y][2]
+        turn += last is not None and c != last
+        last = c
+        if turn > 1:                      # 기준이 두 번 바뀌면 그 앞은 두지 않는다
+            L.pop(y, None)
+        elif y not in S and y not in L and Y[y][0]:
+            L[y] = [f"{y}-12", *Y[y][:2], None, c]
+            new.append(y)
+    for y in new:
+        p = L.get(y - 1) or [0, *Y.get(y - 1, (0, 0, 9))[:2], 0, Y.get(y - 1, (0, 0, 9))[2]]
+        b = (back.get(y - 1) if w_mid(y, k) else None) or (p[1] if p[4] == L[y][4] and len(p) == 5 else 0)
+        L[y][3] = round((L[y][1] / b - 1) * 100) if b and b > 0 else None
+    if L:
+        f["y"] = [L[y] for y in sorted(L)]
+
+
+w_mid = lambda y, k: (k - 1) // 4 == y % 100 and k % 4 != 1       # 기준이 그해 중간에 바뀌었나
 
 
 def earn():
@@ -292,7 +322,7 @@ def want():
         print(f"사업보고서 {len(biz)}건. kr_disclosure_text(rcept_no=한 줄, section='III. 재무에 관한 사항', max_chars=14000):")
         for i in range(0, len(biz), 8):
             print("  ", ",".join(biz[i:i + 8]))
-    print("분기 실적이 아예 없는 상장사. kr_financials(mode='quarterly', periods=12):", ",".join(c for c, q, _ in Q if not q))
+    print("분기 실적이 아예 없는 상장사. kr_financials(mode='quarterly', periods=12)와 (mode='annual', periods=10):", ",".join(c for c, q, _ in Q if not q))
     print(f"{qn(last)}보다 늦거나 새 분기를 볼 상장사. kr_earnings_screen(codes=…, limit=100):")
     L = [c for c, q, s in Q if q and not s]
     for i in range(0, len(L), 100):
@@ -330,21 +360,37 @@ def results(files):
                     pass
 
 
+def pair(rows):
+    """kr_financials 의 줄에서 매출과 영업이익"""
+    R = O = None
+    for r in rows:
+        n = sq(re.sub(r"\((IS|CIS|CF)\)$", "", r["item"]))
+        if not r["item"].endswith("(CF)"):
+            R = R or (REV.match(n) and r["values"]) or None
+            O = O or (OPI.match(n) and r["values"]) or None
+    return R, O
+
+
 def take(files):
     F, D, K = read(FIN, {}), read(DATA, {"co": []}), read(KNOWN, {})
-    texts, bad, off = {}, [], []
+    texts, bad, off, ann, scr = {}, [], [], {}, {}
     kr = {str(c["c"]) for c in D["co"] if c.get("c")}
+    t = datetime.date.today()
+    now = t.year % 100 * 4 + (t.month - 1) // 3     # 끝난 마지막 분기
     for j in results(files):
         if "columns" in j:                # kr_earnings_screen
             ix = {k: i for i, k in enumerate(j["columns"])}
             for r in j["rows"]:
+                v = {c: r[i] for c, i in ix.items()}
+                if v["quarter"] >= scr.get(v["code"], v)["quarter"]:
+                    scr[v["code"]] = v
                 q = F.get(r[ix["code"]], {}).get("q")
                 if not q or q.get("s") or r[ix["code"]] not in kr:
                     continue
                 k = r[ix["quarter"]]
                 k = f"{k[5]}Q{k[2:4]}"
-                if qk(k) < qk(q["a"]) + len(q["r"]):
-                    continue              # 이미 있는 분기
+                if qk(k) < qk(q["a"]) + len(q["r"]) or qk(k) > now:
+                    continue              # 이미 있는 분기, 12월 결산이 아니라 이름이 앞서간 분기
                 if r[ix["basis"]] != q["b"]:
                     off.append(r[ix["name"]])
                     continue
@@ -354,6 +400,13 @@ def take(files):
             if d.get("text") and d.get("rcept_no") and (not d.get("offset") or d["text"].startswith("III. 재무")):
                 if len(d["text"]) > len(texts.get(d["rcept_no"], "")):
                     texts[d["rcept_no"]] = d["text"]
+            elif d.get("rows") and d.get("stock_code") in kr and d.get("basis") == "auto" and str(d["periods"][0]).endswith("FY"):
+                if d.get("fiscal_month", 12) == 12 and not d.get("account_matches"):
+                    R, O = pair(d["rows"])
+                    B = d.get("basis_by_period") or [d["basis_used"]] * len(d["periods"])
+                    short = {x["period"] for x in d.get("short_fiscal_year", [])}      # 막 세운 해의 몇 달치
+                    ann[d["stock_code"]] = ({int(p[:4]): (mil(R[i]) if R else None, mil(O[i]) if O else None, int(B[i] == "CFS")) for i, p in enumerate(d["periods"]) if p not in short},
+                                            {int(x["period"][:4]): mil(x["restated"]) for x in d.get("restated", []) if REV.match(sq(x["item"]))})
             elif d.get("periods") and d.get("rows") and d.get("stock_code") in kr and "Q" in d["periods"][0] and "FY" not in d["periods"][0]:
                 f = F.setdefault(d["stock_code"], {})
                 if f.get("q", {}).get("s") or (d.get("basis_used") not in ("CFS", "OFS")):
@@ -362,15 +415,10 @@ def take(files):
                 if f.get("q") and f["q"]["b"] != b:
                     off.append(d["company"])
                     continue
-                R = O = None
-                for r in d["rows"]:
-                    n = sq(re.sub(r"\((IS|CIS|CF)\)$", "", r["item"]))
-                    if r["item"].endswith("(CF)"):
-                        continue
-                    R = R or (REV.match(n) and r["values"]) or None
-                    O = O or (OPI.match(n) and r["values"]) or None
-                new = {f"{p[5]}Q{p[2:4]}": (mil(R[i]) if R else None, mil(O[i]) if O else None) for i, p in enumerate(d["periods"])}
-                f["q"] = quarterly(None, {**new, **({qn(qk(f["q"]["a"]) + i): v for i, v in enumerate(zip(f["q"]["r"], f["q"]["o"])) if v[0] is not None} if f.get("q") else {})}, b)
+                R, O = pair(d["rows"])
+                E = d.get("period_ends") or [f"{p[:4]}-{int(p[5]) * 3:02d}" for p in d["periods"]]   # periods 는 사업연도 기준이라 12월 결산이 아니면 달력과 어긋난다
+                new = {f"{(int(e[5:7]) + 2) // 3}Q{e[2:4]}": (mil(R[i]) if R else None, mil(O[i]) if O else None) for i, e in enumerate(E)}
+                f["q"] = quarterly({**f["q"], "r": [], "o": []} if f.get("q") else None, {**new, **({qn(qk(f["q"]["a"]) + i): v for i, v in enumerate(zip(f["q"]["r"], f["q"]["o"])) if v[0] is not None} if f.get("q") else {})}, b)
     A, own, W = defaultdict(list), {v: k for k, v in K.get("dart", {}).items()}, read(TODO, {})
     for n, t in texts.items():
         if n in K.get("skipdoc", []):
@@ -388,13 +436,47 @@ def take(files):
     for c, L in A.items():
         k = own[c]
         f = F.setdefault(k if k in kr else c, {})
-        f["y"] = yearly(f.get("y", []), L)
+        f["y"] = yearly(f.get("y", []), L, int(f.get("q", {}).get("b") != "별도"))
+    for k, a in ann.items():
+        if F.get(k, {}).get("q"):
+            annual(F[k], *a)
     write({k: v for k, v in F.items() if v.get("q") or v.get("y")})
     print(f"보고서 {len(texts)}건에서 {len(A)}곳. fin.json {len(F)}곳")
     if bad:
         print("손익계산서를 못 읽은 것(max_chars 를 22000 으로 다시 받거나, 의견거절이면 그대로 둔다):", "; ".join(bad))
     if off:
         print("연결·별도가 달라 넣지 않은 것:", ", ".join(sorted(set(off))))
+    odd = check(F, scr, ann)
+    if odd:
+        print("눈으로 볼 것(단위·회사가 틀렸는지. 회사가 나중에 고쳐 낸 값이면 그대로 둔다):")
+        print("\n".join("  " + o for o in odd))
+
+
+def check(F, scr, ann):
+    """상장사 숫자를 다른 표와 맞춰 본다: 마지막 분기와 최근 네 분기 영업이익은 kr_earnings_screen, 네 분기 합은 사업보고서"""
+    far = lambda a, b, p, m: a is not None and b is not None and abs(a - b) > max(m, abs(b) * p)
+    out = []
+    for c, f in F.items():
+        q = f.get("q")
+        if not q:
+            continue
+        a, s, k = qk(q["a"]), scr.get(c), qk(q["k"]) if q.get("k") else 0
+        if s and qk(f"{s['quarter'][5]}Q{s['quarter'][2:4]}") == a + len(q["r"]) - 1:
+            o = q["o"][-4:]
+            if s["basis"] == q["b"] and (far(q["r"][-1], s["rev"] and s["rev"] * 100, .01, 60) or far(q["o"][-1], s["op"] and s["op"] * 100, .01, 60)):
+                out.append(f"{s['name']} {c} {s['quarter']} 매출 {q['r'][-1]}, 영업이익 {q['o'][-1]} / 표 {s['rev']}억, {s['op']}억")
+            elif len(o) == 4 and None not in o and far(sum(o), s.get("op_ttm") and s["op_ttm"] * 100, .03, 200):
+                out.append(f"{s['name']} {c} 최근 네 분기 영업이익 {sum(o)} / 표 {s['op_ttm']}억")
+        for y, (R, O, _) in ann.get(c, ({},))[0].items():
+            i = y % 100 * 4 + 1 - a
+            w = q["r"][i:i + 4] if i >= 0 else []
+            if len(w) == 4 and None not in w and not w_mid(y, k) and far(sum(w), R, .03, 100) and far(sum(w), ann[c][1].get(y, R), .03, 100):
+                out.append(f"{c} {y}년 분기 매출 합 {sum(w)} / 사업보고서 {R}")
+        for i, v in enumerate(q["r"]):
+            w = sorted(x for x in q["r"][max(0, i - 4):i] + q["r"][i + 1:i + 5] if x and x > 0)
+            if v is not None and i >= len(q["r"]) - 2 and w and (v <= 0 or v > w[len(w) // 2] * 8 or v < w[len(w) // 2] / 8):
+                out.append(f"{c} {qn(a + i)} 매출 {v} / 둘레 가운데값 {w[len(w) // 2]}")
+    return out
 
 
 if __name__ == "__main__":

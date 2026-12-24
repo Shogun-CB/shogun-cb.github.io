@@ -29,6 +29,9 @@ fcf     미국 증권거래위원회: 보안 6사 현금흐름과 직원 주식 
 book    미국 증권거래위원회 8-K: 액센츄어·코그니전트 신규 수주
 tsm     미국 증권거래위원회 6-K: TSMC 분기 연결 보고서의 용도별·공정별 매출
 amat    미국 증권거래위원회 8-K: 어플라이드 장비 매출의 파운드리·로직, 디램, 낸드 구분
+gast    미국 증권거래위원회 10-Q·10-K·8-K: GE버노바 가스터빈 수주·출하·신규 계약, 수주잔고와 슬롯 예약(GW)
+cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
+metad   미국 증권거래위원회 8-K·10-Q: 메타 광고 매출, 광고 노출 수·평균 단가 증감률
 gads    미국 증권거래위원회 10-Q: 구글 검색 광고 클릭 수·클릭당 단가 증감률, 검색 매출
 fbil    미국 증권거래위원회 8-K: 포티넷 청구액과 다음 분기 청구액 가이던스
 nrr     미국 증권거래위원회 분기·연간 보고서: 보안·소프트웨어 회사의 순매출유지율(NRR)
@@ -864,6 +867,133 @@ def gads(d, raw):
     d["gads"] = keep(d.get("gads"), table({"검색 매출": g, "클릭 수": c, "클릭당 단가": p}, 1, "1Q21"), "gads")
 
 
+def cloudm(d, raw):
+    """AWS·구글 클라우드 영업이익률. 실적 보도자료 부문 표의 석 달 값(1년 전, 이번)만 읽고, 고쳐 낸 값이 있으면 나중 것을 쓴다.
+    구글은 23년에 비용 배분을 바꾸며 22년 분기까지만 고쳐 냈다(21년 분기는 옛 기준)"""
+    from live import filing
+    A = raw.setdefault("cloudm", {})
+    N = r" ?\$? ?(\(?) ?([\d,]+) ?\)?"
+    for n, cik, start in (("아마존", 1018724, "2018-04-01"), ("구글", 1652044, "2021-02-01")):
+        for form, day, rep, acc, doc, items in sec_docs(cik, ("8-K",)):
+            if "2.02" not in items or acc in A or day < start: continue
+            t = flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(cik, acc)))
+            if n == "아마존":
+                m = re.search(r"AWS(?: Segment)? Net sales" + N * 2 + r".{0,40}? Operating expenses .{0,60}?Operating income(?: \(loss\))?" + N * 2, t)
+                g = m and m.groups()
+            else:
+                if "Total revenues" not in t: A[acc] = None; continue          # 지난 분기를 고쳐 낸 표만 있는 공시(23년 4월). 고친 값은 다음 보도자료들에 다시 나온다
+                r = re.search(r"Google Cloud" + N * 2 + r" .{0,60}?Other Bets .{0,160}?Total revenues", t)
+                o = re.search(r"Operating income \(loss\): Google Services.{0,90}? Google Cloud" + N * 2, t)
+                g = r and o and r.groups() + o.groups()
+            if not g: raise RuntimeError("%s %s 보도자료에서 클라우드 부문 표를 못 읽음" % (n, day))
+            v = [int(g[i + 1].replace(",", "")) * (-1 if g[i] else 1) for i in (0, 2, 4, 6)]
+            if not (0 < v[0] < v[1] * 1.2 and all(-.8 < v[i + 2] / v[i] < .7 for i in (0, 1))): raise RuntimeError("%s %s 클라우드 부문 값이 이상함 %s" % (n, day, v))
+            y, mo = int(day[:4]), (int(day[5:7]) - 1) // 3
+            A[acc] = [n, "%dQ%02d" % (mo or 4, (y if mo else y - 1) % 100), v]
+            print("클라우드 이익률", day, A[acc], flush=True)
+            time.sleep(.12)
+    R = {"아마존": {}, "구글": {}}
+    for n, q, v in sorted(filter(None, A.values()), key=lambda z: qkey(z[1])):
+        for i, k in ((0, q[:2] + "%02d" % (int(q[2:]) - 1)), (1, q)):
+            if qkey(k) >= qkey("1Q18"): R[n][k] = 100 * v[i + 2] / v[i]
+    d["cloudm"] = keep(d.get("cloudm"), table(R, 1, nd=1), "cloudm")
+
+
+def metad(d, raw):
+    """메타 광고 매출·노출 수·평균 단가 YoY. 매출은 실적 보도자료 표의 석 달 값, 노출 수와 단가는 회사가 문장으로 밝힌 증감률.
+    3Q21까지는 분기 보고서(10-Q) 문장에서 읽는다. 4Q18·4Q19·4Q20 은 연간 값만 공시돼 비워 둔다"""
+    from live import filing
+    A = raw.setdefault("metad", {})
+    w = r"(increased|decreased) by (\d+)%"
+    sg = lambda a, b: int(b) * (1 if a == "increased" else -1)
+    for form, day, rep, acc, doc, items in sec_docs(1326801, ("8-K", "10-Q")):
+        if acc in A or day < "2018-04-01": continue
+        q = cal((datetime.date.fromisoformat(day).replace(day=1) - datetime.timedelta(days=1)).isoformat())
+        if form == "8-K":
+            if "2.02" not in items: continue
+            t = flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(1326801, acc)))
+            m = re.search(r"Advertising \$ ?([\d,]+) \$ ?([\d,]+)", t)
+            if not m: raise RuntimeError("메타 %s 보도자료에서 광고 매출을 못 읽음" % day)
+            A[acc] = {"q": q, "r": [int(z.replace(",", "")) for z in m.groups()]}
+            if day > "2022-01-01":
+                m = re.search(r"Ad impressions delivered across our Family of Apps " + w + r".{0,150}?average price per ad " + w, t, re.I)
+                if not m: raise RuntimeError("메타 %s 보도자료에서 노출 수·단가 문장을 못 읽음" % day)
+                A[acc]["i"], A[acc]["p"] = sg(m[1], m[2]), sg(m[3], m[4])
+        elif day < "2022-01-01":
+            t = flat(get("https://www.sec.gov/Archives/edgar/data/1326801/%s/%s" % (acc.replace("-", ""), doc)))
+            i, p = re.search("number of ads delivered " + w, t), re.search("average price per ad " + w, t)
+            if not i or not p: raise RuntimeError("메타 %s 분기 보고서에서 노출 수·단가 문장을 못 읽음" % day)
+            A[acc] = {"q": q, "i": sg(i[1], i[2]), "p": sg(p[1], p[2])}
+        else: continue
+        print("메타 광고", form, day, A[acc], flush=True)
+        time.sleep(.12)
+    r, c, p = {}, {}, {}
+    for a in sorted(A.values(), key=lambda a: qkey(a["q"])):
+        q = a["q"]
+        if "r" in a:
+            r[q] = a["r"][0]
+            if q[2:] == "18": r[q[:2] + "17"] = a["r"][1]            # 뒤로는 둘째 칸이 직전 분기인 보도자료가 있어 첫 칸만 쓴다
+        if "i" in a: c[q], p[q] = a["i"], a["p"]
+    g = {q: (v / r[b] - 1) * 100 for q, v in r.items() for b in [q[:2] + "%02d" % (int(q[2:]) - 1)] if b in r}
+    for q in c:                                                     # 노출 × 단가 = 매출이어야 한다. 다른 기간의 숫자를 집으면 여기서 걸린다
+        if q in g and abs((1 + c[q] / 100) * (1 + p[q] / 100) * 100 - 100 - g[q]) > 3: raise RuntimeError("메타 %s 노출·단가가 매출과 안 맞음 %s %s %.1f" % (q, c[q], p[q], g[q]))
+    d["metad"] = keep(d.get("metad"), table({"광고 매출": g, "노출 수": c, "평균 단가": p}, 1), "metad")
+
+
+def gast(d, raw):
+    """GE버노바 가스터빈(GW). 수주·출하는 분기 보고서 표(4Q는 연간에서 1~9월을 뺀다), 신규 계약·수주잔고·슬롯 예약은 실적 보도자료 문장(1Q25부터).
+    수주에는 예전에 맺은 슬롯 예약이 정식 주문으로 바뀐 것도 들어 있어, 새 수요는 신규 계약(슬롯 예약 포함)으로 본다"""
+    from live import filing
+    A = raw.setdefault("gast", {})
+    for form, day, rep, acc, doc, items in sec_docs(1996810, ("10-Q", "10-K", "8-K")):
+        if acc in A: continue
+        if form == "8-K":
+            if day < "2025-04-01" or not ("2.02" in items or "2.01" in items): continue      # 2Q25 보도자료는 2.01 로 접수됐다
+            t = flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(1996810, acc)))
+            G = r"(?: ?GW| gigawatts)?"
+            both = re.search(r"Gas Power equipment backlog and slot reservation agreements (?:grew|increased|declined|decreased|fell|remained)[^.]{0,30}? (?:to|at) (\d+) GW", t)
+            m = re.search(r"backlog (?:growth|decline|decrease|increase|reduction|remaining|growing|declining)[^.]{0,30}?(?:from \d+" + G + r" to|at) (\d+) GW[^.]{0,60}? slot reservation agreements (?:from \d+" + G + r" to|(?:remaining )?at) (\d+) GW", t)
+            m = m or re.search(r"(\d+) gigawatts of Gas Power equipment in backlog, with (\d+) gigawatts of slot reservation", t)      # 1Q25 만 문장이 다르다
+            n = re.search(r"(?i)s ?igned (?:just over |over |nearly |approximately |about )?(\d+) gigawatts (?:\(GW\) )?of new gas equipment contracts", t)
+            if not m or not (both or day < "2025-06-01") or not (n or day < "2025-06-01"):
+                if "2.02" in items: raise RuntimeError("GE버노바 %s 보도자료에서 가스터빈 잔고 문장을 못 읽음" % day)
+                A[acc] = None; continue
+            b, s = int(m[1]), int(m[2])
+            if both and abs(b + s - int(both[1])) > 1: raise RuntimeError("GE버노바 %s 잔고 합계가 안 맞음 %s %s %s" % (day, b, s, both[1]))
+            y, mo = int(day[:4]), (int(day[5:7]) - 1) // 3
+            A[acc] = {"q": "%dQ%02d" % (mo or 4, (y if mo else y - 1) % 100), "b": b, "s": s, "t": int(both[1]) if both else b + s, "n": n and int(n[1])}
+        else:
+            t = flat(get("https://www.sec.gov/Archives/edgar/data/1996810/%s/%s" % (acc.replace("-", ""), doc)))
+            y, n = int(rep[:4]), int(rep[5:7]) // 3 if form == "10-Q" else 0
+            yr = {0: [y, y - 1, y - 2], 1: [y, y - 1]}.get(n, [y, y - 1] * 2)
+            A[acc] = {"y": y, "k": n}
+            for k, lab in (("o", "Orders"), ("r", "Sales")):
+                m = re.search(r"(?<!Wind )" + lab + r" in units ((?:20\d\d ){2,4})Gas Turbines .{0,220}?Gas Turbine Gigawatts ((?:[\d.]+ ){2,4})", t, re.I)
+                if not m and k == "o" and rep == "2024-03-31": continue                       # 첫 보고서에는 출하만 있다
+                if not m or [int(z) for z in m[1].split()] != yr or len(m[2].split()) != len(yr): raise RuntimeError("GE버노바 %s 보고서에서 가스터빈 GW를 못 읽음" % rep)
+                A[acc][k] = [float(z) for z in m[2].split()]
+        print("가스터빈", form, day, A[acc], flush=True)
+        time.sleep(.12)
+    B, O = {"수주잔고": {}, "슬롯 예약": {}, "합계": {}}, {"신규 계약": {}, "수주": {}, "출하": {}}
+    for a in sorted(filter(None, A.values()), key=lambda a: qkey(a["q"]) if "q" in a else a["y"] % 100 * 4 + (a["k"] or 4) - 1):
+        if "q" in a:
+            B["수주잔고"][a["q"]], B["슬롯 예약"][a["q"]], B["합계"][a["q"]] = a["b"], a["s"], a["t"]
+            if a["n"]: O["신규 계약"][a["q"]] = a["n"]
+    for k, n in (("o", "수주"), ("r", "출하")):
+        X, N = O[n], {}
+        for a in sorted((a for a in A.values() if a and k in a), key=lambda a: (a["y"], a["k"] or 4)):
+            for i in range(len(a[k]) if not a["k"] else 2):
+                yy = a["y"] - i
+                if a["k"]:
+                    X["%dQ%02d" % (a["k"], yy % 100)] = a[k][i]
+                    if a["k"] == 2: X.setdefault("1Q%02d" % (yy % 100), a[k][2 + i] - a[k][i])
+                    if a["k"] == 3: N[yy] = a[k][2 + i]
+                elif yy in N: X["4Q%02d" % (yy % 100)] = a[k][i] - N[yy]
+        if any(v <= 0 for v in X.values()): raise RuntimeError("GE버노바 가스터빈 %s 값이 이상함 %s" % (n, X))
+    d["gasb"] = keep(d.get("gasb"), table(B, 1, "1Q25"), "gasb")
+    d["gaso"] = keep(d.get("gaso"), table(O, 1, "1Q23", nd=1), "gaso")
+
+
 def fbil(d, raw):
     """포티넷 청구액(매출 + 이연수익 증가분)과 매출, 다음 분기 청구액 가이던스. 실적 보도자료의 청구액 계산표에서 읽는다"""
     from live import filing
@@ -1525,7 +1655,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
 def stale(d):
@@ -1539,7 +1669,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
