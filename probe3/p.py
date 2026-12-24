@@ -146,17 +146,24 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import re, sys, collections
+    import re, sys
     sys.path.insert(0,"tech-samurai")
     from industry import sec_docs, flat
     from live import filing
-    for n,c in (("ACN",1467373),("CTSH",1058290),("KD",1867072),("DXC",1688568)):
-        L=[a for a in sec_docs(c,("8-K",)) if "2.02" in (a[5] or "") and a[1]>="2018-01-01"]
-        print("@@",n,len(L))
-        for form, day, rep, acc, doc, it in L:
-            try: t=flat(filing(c,acc))
-            except Exception as e: print(day,repr(e)); continue
-            S=[t[max(0,m.start()-70):m.end()+150] for m in re.finditer(r"[Bb]ookings|[Ss]ignings",t)]
-            S=[s for s in S if re.search(r"\$ ?[\d.]+ ?billion",s)]
-            print(day,rep,"|| ".join(S[:2])[:430])
+    N=r"\$ ?([\d.]+) billion"
+    for form, day, rep, acc, doc, it in [a for a in sec_docs(1467373,("8-K",)) if "2.02" in (a[5] or "") and a[1]>="2016-12-01"]:
+        t=flat(filing(1467373,acc))
+        a=re.search(r"New bookings for the (?:[a-z]+ )?quarter(?: of fiscal \d{4})? were (?:a record )?"+N,t)
+        b=[m for m in re.finditer(r"[Nn]ew bookings (?:are|were|of) (?:a record )?"+N,t)]
+        c=re.search(r"onsulting (?:new )?bookings (?:were|of) (?:a record )?"+N,t); o=re.search(r"(?:utsourcing|anaged services) (?:new )?bookings (?:were|of) (?:a record )?"+N,t,)
+        i=t.find("ew Bookings"); 
+        print("A",day,a and a[1],[m[1] for m in b][:4],c and c[1],o and o[1])
+        if day>"2025-02" or not a or not c or not o: 
+            for m in list(re.finditer(r"ew bookings for the|onsulting (?:new )?bookings|anaged services (?:new )?bookings",t))[:3]: print("     ",t[m.start()-10:m.end()+140])
+    for form, day, rep, acc, doc, it in [a for a in sec_docs(1058290,("8-K",)) if "2.02" in (a[5] or "") and a[1]>="2021-01-01"]:
+        t=flat(filing(1058290,acc))
+        a=re.search(r"(?:railing[- ]?(?:12|twelve)[- ]month|ull-year) bookings of "+N,t); 
+        print("C",day,a and a[1])
+        if day<"2023-06" or not a:
+            for m in list(re.finditer(r"(?:[Tt]railing.(?:12|[Tt]welve).[Mm]onth|TTM|Full.[Yy]ear) [Bb]ookings|bookings grew|[Bb]ookings (?:in the|declined|increased)",t))[:4]: print("     ",t[max(0,m.start()-190):m.end()+190])
 globals()[sys.argv[1]]()
