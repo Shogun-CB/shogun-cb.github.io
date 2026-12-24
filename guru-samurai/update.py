@@ -623,7 +623,14 @@ def page(R, C, KN):
         pa = lambda n: None if len(v) < n or None in v[-n:] else round(100 * (math.prod(1 + x / 100 for x in v[-n:]) ** (4 / n) - 1))
         top[f] = {"q": qn(q), "day": R[f]["raw"][q]["day"], "tot": round(TOT[f][q]), "k": len(L), "hp": stay(f), "r": [pa(4), pa(12), pa(20)], "top": [[name(t), t, r2(wt(f, q, t)), act(f, q, t)[0]] for t in L[:10]], **({} if at[q] and qs[at[q] - 1] in P[f] else {"x": 1}), "buy": buy[:5], "sell": [e for e in sell if e[2] != GONE][:5]}
     z = at[q1]; order = sorted(S, key=lambda t: (-sum(r[1] <= z < r[1] + len(r[2]) and r[2][z - r[1]] > 0 for r in S[t]), t))
-    save("stock.json", {"q": [qn(q) for q in qs], "f": ids, "r": ["".join(str(int(q in P[f])) for q in qs) for f in ids], "s": [[t, name(t), S[t]] for t in order]})
+    M = {}                                                # 이번 분기 매매 {종목: [[펀드, 한 일, 자산의 몇 %어치, 주식 수 변화 %, 앞 비중, 지금 비중]]}. 자산의 0.05%도 안 되게 사고판 것은 뺀다
+    for f in ids:
+        for t in {*P[f].get(q1, {}), *P[f].get(q0, {})}:
+            k, x, p, _ = act(f, q1, t)
+            if k in (NEW, UP, DOWN, OUT, LIST) and abs(p) >= .05: M.setdefault(t, []).append([f, k, r2(abs(p)), None if x is None else round(x) or (x > 0) - (x < 0), r2(wt(f, q0, t)), r2(wt(f, q1, t))])
+    for L in M.values(): L.sort(key=lambda e: (-e[2], e[0]))
+    save("stock.json", {"q": [qn(q) for q in qs], "f": ids, "r": ["".join(str(int(q in P[f])) for q in qs) for f in ids], "s": [[t, name(t), S[t]] for t in order],
+         "m": {t: [[ids.index(e[0]), *e[1:4]] for e in M[t]] for t in sorted(M)}})
 
     def how(f, t, day):
         """처음 나온 5% 공시가 13F 로 보면 어떤 것인지. 전부터 들고 있었거나 합병으로 받은 것 h, 이번에 상장한 회사 l, 새로 산 것 빈칸, 13F 로 알 수 없으면 None"""
@@ -631,14 +638,9 @@ def page(R, C, KN):
         if a and t in P[f][a] and A not in (NEW, LIST) or GOT in (A, B): return "h"
         return "l" if LIST in (A, B) or NEW not in (A, B) and any(t in new.get(q, ()) for q in [q for q in qs if q < day][-1:] + [q for q in qs if q >= day][:1]) else "" if NEW in (A, B) else None
 
-    M = {}                                                # 이번 분기 매매. 자산의 0.05%도 안 되게 사고판 것은 빼고, 두 곳 넘게 사고판 종목만
-    for f in ids:
-        for t in {*P[f].get(q1, {}), *P[f].get(q0, {})}:
-            k, _, p, v = act(f, q1, t)
-            if k not in (0, SAME_, GONE, LIST, GOT) and abs(p) >= .05: M.setdefault(t, []).append([f, k, r2(abs(p))])
     sp = PF["spy"]; spa = lambda n: round(100 * (math.prod(1 + x / 100 for x in sp[-n:]) ** (4 / n) - 1)) if len(sp) >= n else None
     return {"q": qn(q1), "wait": wait, "funds": [{"id": F[0], "n": F[1], "o": F[2], "w": F[3], "g": F[4], "d": F[6], **top[F[0]]} for F in FUNDS if F[0] in P], "only": [dict(zip(("id", "n", "o", "w", "g", "d"), (*F[:5], F[6]))) for F in FUNDS if not F[5]], "spy": [spa(4), spa(12), spa(20)], "pq": (PF["q"] or [None])[-1],
-            "moves": [[t, name(t), sorted(M[t], key=lambda e: -e[2])] for t in sorted(M) if len(M[t]) > 1]}, {t: name(t) for t in NM}, code, how
+            "moves": [[t, name(t), M[t]] for t in sorted(M) if len(M[t]) > 1]}, {t: name(t) for t in NM}, code, how
 
 
 def debut(ciks):
