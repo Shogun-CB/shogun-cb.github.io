@@ -151,36 +151,11 @@ def jp():
     def tx(u):
         b=get(u,h=H).decode("utf-8","replace")
         return b,re.sub(r"\s+"," ",html.unescape(re.sub(r"(?s)<(script|style).*?</\1>|<[^>]+>"," ",b)))
-    L=[]
-    for u in ("https://www.coveware.com/ransomware-quarterly-reports","https://coveware.com/ransomware-quarterly-reports","https://www.coveware.com/sitemap.xml","https://coveware.com/sitemap.xml","https://coveware.com/post-sitemap.xml"):
-        try:
-            b,t=tx(u); k=re.findall(r'https?://(?:www\.)?coveware\.com/(?:blog/)?20\d\d/[^"<\s\']+|/blog/20\d\d/[^"<\s\']+',b); print("@@IDX",u,len(b),len(k)); L+=k
-        except Exception as e: print("!!",u,e)
-    S={}
-    for u in L:
-        if u.startswith("/"): u="https://www.coveware.com"+u
-        m=re.search(r"/(20\d\d)/0?(\d+)/(?:\d+/)?([^/?#]+)",u)
-        if m: S.setdefault((int(m[1]),int(m[2]),m[3][:40]),u)
-    for k in sorted(S):
-        u=S[k]
-        if k[0]>2025 : continue
+    for u in ("https://coveware.com/2020/11/q3-2020-ransomware-marketplace-report/","https://coveware.com/?p=203","https://coveware.com/2020/04/q1-2020-ransomware-marketplace-report/","https://coveware.com/2020/01/ransomware-costs-double-in-q4-as-ryuk-sodinokibi-proliferate/","https://coveware.com/2019/07/ransomware-amounts-rise-3x-in-q2-as-ryuk-amp-sodinokibi-spread/","https://coveware.com/2019/04/ransom-amounts-rise-90-in-q1-as-ryuk-ransomware-increases/","https://coveware.com/?p=103","https://coveware.com/?p=105","https://coveware.com/?p=107","https://coveware.com/?p=183"):
         try: b,t=tx(u)
         except Exception as e: print("!!",u,e); continue
-        g=[t[max(0,m.start()-140):m.end()+260] for m in re.finditer(r"(?i)average ransom payment|median ransom payment|average payment|average ransom",t) if re.search(r"\$\d",t[max(0,m.start()-140):m.end()+260])]
-        if g:
-            print("@@",k,u)
-            for x in g[:4]: print("   >",x)
+        print("@@",u,re.findall(r"<title>([^<]*)",b)[:1],re.findall(r'rel="canonical" href="([^"]+)',b)[:1])
+        for m in list(re.finditer(r"\$\d[\d,]{4,}",t))[:9]: print("   >",t[max(0,m.start()-130):m.end()+130])
+        for k in re.findall(r'https?://(?:www\.)?coveware\.com/(?:blog/)?20(?:18|19|20)[^"<\s\']+',b)[:12]: print("   L",k)
         time.sleep(1)
-    for q in ("2022-q4","2023-q1","2023-q2","2023-q3","2023-q4","2024-q1","2024-q2"):
-        for f in ("https://blog.cloudflare.com/ddos-threat-report-%s/"%q,"https://blog.cloudflare.com/ddos-threat-report-for-%s/"%q):
-            try: b,t=tx(f)
-            except Exception as e: print("!!",f,str(e)[:80]); continue
-            print("@@CF",f,len(t))
-            for m in list(re.finditer(r"[^.]{0,250}(?:[Nn]etwork-layer|L3/4)[^.]{0,120}(?:%| million)[^.]{0,200}",t))[:12]: print("   >",m[0])
-            break
-    for u in ("https://www.newsis.com/view/NISX20230731_0002396411","https://www.kisa.or.kr/20205/form?postSeq=1022","https://byline.network/2023/07/31-172"):
-        try: b,t=tx(u)
-        except Exception as e: print("!!",u,str(e)[:80]); continue
-        print("@@KR",u,len(t))
-        for m in list(re.finditer(r"[^.]{0,160}\d{3}건[^.]{0,200}",t))[:8]: print("   >",m[0])
 globals()[sys.argv[1]]()
