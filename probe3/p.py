@@ -146,14 +146,13 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import re, sys
+    import re, json, time, sys
     sys.path.insert(0, 'tech-samurai')
     import industry as I
-    for c, reps in ((883241, ("2024-01-31", "2024-04-30", "2025-07-31", "2026-07-31", "2026-10-31")), (813672, ("2026-03-31", "2026-09-30"))):
-        for form, day, rep, acc, doc, _ in I.sec_docs(c, ("10-Q", "10-K")):
-            if rep not in reps: continue
-            x = I.flat(I.get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s" % (c, acc.replace("-", ""), doc)))
-            print("##", c, rep, form)
-            for p, k in ((r"Ansys (?:Merger|acquisition)|acquisition of A[Nn][Ss][Yy][Ss]", 1), (r"discontinued operations", 2), (r"Software Integrity (?:segment|business)", 2), (r"Hexagon", 3), (r"[Bb]acklog|unsatisfied performance obligations", 4), (r"divest", 3), (r"non-cancell?able FSA|Flexible Spending", 2)):
-                for m in list(re.finditer(p, x))[:k]: print("   *", p[:14], "|", x[max(0, m.start() - 150):m.start() + 330])
+    from live import filing
+    L = I.sec_docs(1046179, ("6-K",))
+    print("6K", len(L), L[0][:3], L[-1][:3])
+    # 각 분기 보고서 후보: 본문 파일 이름과 제출일
+    for y in ("2018", "2020", "2023", "2026"):
+        print(y, [(d, r, a, doc) for f, d, r, a, doc, _ in L if d.startswith(y)][:40])
 globals()[sys.argv[1]]()
