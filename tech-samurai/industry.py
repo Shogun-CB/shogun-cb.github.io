@@ -503,6 +503,9 @@ def rpo(d, raw):
     d["rpom"] = keep(d.get("rpom"), table(m, 1e9, "1Q23", 1), "rpom")
     p = {n: inst(c, T) for n, c in (("GE버노바", 1996810), ("콴타서비스", 1050915), ("플루언스", 1868941), ("파월", 80420))}
     d["rpop"] = keep(d.get("rpop"), table(p, 1e9, nd=1), "rpop")
+    # 소프트웨어 회사의 전체 수주잔고. 12개월 안에 매출로 잡힐 몫(cRPO)만 따로 적은 값은 차원이 붙어 있어 여기 안 섞인다
+    w = {n: {q: v for q, v in inst(c, T).items() if qkey(q) >= qkey("1Q18")} for n, c in (("세일즈포스", 1108524), ("서비스나우", 1373715), ("어도비", 796343), ("스노우플레이크", 1640147), ("팔란티어", 1321655), ("데이터독", 1561550), ("클라우드플레어", 1477333))}
+    d["rpos"] = keep(d.get("rpos"), table(w, 1e6), "rpos")
 
 
 # 현금흐름표의 감가상각비 줄. 마이크로소프트는 분기 값이 4Q24부터만 있다
@@ -1301,7 +1304,7 @@ def seg(d, raw):
 
 
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
-       "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
+       "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
