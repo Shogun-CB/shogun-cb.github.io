@@ -961,7 +961,7 @@ def gast(d, raw):
             b, s = int(m[1]), int(m[2])
             if both and abs(b + s - int(both[1])) > 1: raise RuntimeError("GE버노바 %s 잔고 합계가 안 맞음 %s %s %s" % (day, b, s, both[1]))
             y, mo = int(day[:4]), (int(day[5:7]) - 1) // 3
-            A[acc] = {"q": "%dQ%02d" % (mo or 4, (y if mo else y - 1) % 100), "b": b, "s": s, "n": n and int(n[1])}
+            A[acc] = {"q": "%dQ%02d" % (mo or 4, (y if mo else y - 1) % 100), "b": b, "s": s, "t": int(both[1]) if both else b + s, "n": n and int(n[1])}
         else:
             t = flat(get("https://www.sec.gov/Archives/edgar/data/1996810/%s/%s" % (acc.replace("-", ""), doc)))
             y, n = int(rep[:4]), int(rep[5:7]) // 3 if form == "10-Q" else 0
@@ -977,7 +977,7 @@ def gast(d, raw):
     B, O = {"수주잔고": {}, "슬롯 예약": {}, "합계": {}}, {"신규 계약": {}, "수주": {}, "출하": {}}
     for a in sorted(filter(None, A.values()), key=lambda a: qkey(a["q"]) if "q" in a else a["y"] % 100 * 4 + (a["k"] or 4) - 1):
         if "q" in a:
-            B["수주잔고"][a["q"]], B["슬롯 예약"][a["q"]], B["합계"][a["q"]] = a["b"], a["s"], a["b"] + a["s"]
+            B["수주잔고"][a["q"]], B["슬롯 예약"][a["q"]], B["합계"][a["q"]] = a["b"], a["s"], a["t"]
             if a["n"]: O["신규 계약"][a["q"]] = a["n"]
     for k, n in (("o", "수주"), ("r", "출하")):
         X, N = O[n], {}
