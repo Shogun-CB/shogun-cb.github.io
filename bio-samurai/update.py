@@ -5,9 +5,12 @@ seg   사업부 매출 (미국 증권거래위원회 XBRL)
 rpo   수주잔고 (미국 증권거래위원회 XBRL)
 nhp   실험용 원숭이 미국 수입, 분기 (미국 인구조사국 통관 파일, HS 010611)
 fd    바이오 사모 투자금 (미국 증권거래위원회 Form D)
-사용: python3 update.py [co seg rpo nhp fd]   (없으면 전부). 한 곳이 실패하면 그 자료만 전 값을 두고 실패로 남긴다
+ct    새로 시작한 제약사 신약 임상, 단계별·나라별 (미국 국립보건원 ClinicalTrials.gov)
+fda   FDA 신약 승인, 화학약과 항체·단백질 약 (openFDA)
+ai    AI 신약 논문(PubMed)과 단백질 AI 모델 내려받기(PyPI, ClickHouse 공개 창고)
+사용: python3 update.py [co seg rpo nhp fd ct fda ai]   (없으면 전부). 한 곳이 실패하면 그 자료만 전 값을 두고 실패로 남긴다
 """
-import collections, concurrent.futures, csv, datetime, io, json, os, re, sys, time, zipfile
+import collections, concurrent.futures, csv, datetime, io, json, os, re, sys, time, urllib.parse, zipfile, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tech-samurai"))
@@ -142,10 +145,18 @@ class Census(I.Remote):
 
 
 def nhp_month(m):
+    """(달, 값). 파일이 없거나 여러 번 깨져서 오면 없는 달로 둔다"""
+    for k in range(3):
+        try: return m, nhp_read(m)
+        except FileNotFoundError: return m, None
+        except (zipfile.BadZipFile, zlib.error, EOFError, OSError) as e: err = e; time.sleep(3)          # 서버마다 다른 조각을 보내면 깨진 파일이 된다
+    print("원숭이 깨진 파일", m, err, flush=True)
+    return m, None
+
+
+def nhp_read(m):
     """{나라: [마리, 달러]}. 품목 1~10, 나라 11~14, 연월 23~28, 일반수입 수량 149~163, 금액 179~193 자리"""
-    try: src = Census("https://www.census.gov/trade/downloads/%s/Merch/im_m/IMDB%s%s.ZIP" % (m[:4], m[2:4], m[5:]))
-    except FileNotFoundError: return m, None
-    out = {}
+    src, out = Census("https://www.census.gov/trade/downloads/%s/Merch/im_m/IMDB%s%s.ZIP" % (m[:4], m[2:4], m[5:])), {}
     with zipfile.ZipFile(src) as z, z.open(next(i for i in z.namelist() if i.upper().endswith("IMP_DETL.TXT"))) as f:
         for ln in f:
             h = ln[:6].decode()
@@ -155,7 +166,7 @@ def nhp_month(m):
             q, v = int(ln[148:163]), int(ln[178:193])
             for c in (NC.get(ln[10:14].decode(), "기타"), "전체"):
                 e = out.setdefault(c, [0, 0]); e[0] += q; e[1] += v
-    return m, out
+    return out
 
 
 def nhp(d, raw):
@@ -164,7 +175,8 @@ def nhp(d, raw):
     want = [m for m in I.span("2018-01", I.add_m(this, -1)) if m not in R]
     if R and any(m > max(R) for m in want): want += [I.add_m(max(R), -k) for k in range(3)]      # 새 달이 나오면 정정된 앞 석 달도 다시
     # "~" 가 붙은 달은 파일이 안 열려서 통계청 조회값으로 채워 둔 것. 파일이 다시 열리면 파일 값으로 바꾼다
-    want += [m for m in R if "~" in R[m]]; Census.tries = 10 if any(m not in R for m in want) else 3
+    if TODAY.weekday() == 0 or "nhp" in sys.argv: want += [m for m in R if "~" in R[m]]          # 오래 걸려서 월요일에만
+    Census.tries = 10 if any(m not in R for m in want) else 3
     with concurrent.futures.ThreadPoolExecutor(3) as ex:
         for m, r in ex.map(nhp_month, sorted(set(want))):
             if r is not None:
@@ -207,7 +219,111 @@ def fd(d, raw):
     d["fd"] = {"x": x, "v": [R.get(q, [None] * 3)[0] for q in x], "n": [R.get(q, [None] * 3)[1] for q in x], "b": [R.get(q, [None] * 3)[2] for q in x]}
 
 
-JOBS = [co, seg, rpo, nhp, fd]
+# ---------- 끝난 분기 ----------
+def done(days):
+    """분기가 끝나고 days 일이 지난 가장 최근 분기"""
+    t = TODAY - datetime.timedelta(days=days); q, y = (t.month - 1) // 3, t.year
+    return "%dQ%02d" % ((q, y % 100) if q else (4, y % 100 - 1))
+
+
+def ends(q):
+    """분기의 첫날과 마지막 날"""
+    y, m = 2000 + int(q[2:]), int(q[0]) * 3
+    return datetime.date(y, m - 2, 1), datetime.date(y + m // 12, m % 12 + 1, 1) - datetime.timedelta(days=1)
+
+
+grow = lambda v: [round(100 * (x / v[i - 4] - 1), 1) if i > 3 and x is not None and v[i - 4] else None for i, x in enumerate(v)]
+
+
+# ---------- 새로 시작한 임상 ----------
+AREA = {"United States": "미국", "China": "중국", "Australia": "호주", "South Korea": "한국", "Korea, Republic of": "한국", "Japan": "일본",
+        **{c: "유럽" for c in ("Germany", "France", "United Kingdom", "Spain", "Italy", "Netherlands", "Belgium", "Poland", "Sweden", "Denmark", "Switzerland", "Austria", "Czechia", "Hungary", "Bulgaria", "Romania",
+                              "Greece", "Portugal", "Finland", "Norway", "Ireland", "Slovakia", "Croatia", "Estonia", "Latvia", "Lithuania", "Slovenia")}}
+
+
+def trials(q):
+    """한 분기에 실제로 첫 환자를 받은 제약사 신약 시험. {1상, 2상, 3상, 나라…: 건수}"""
+    a, b = ends(q); n, tok = collections.Counter(), ""
+    w = ("AREA[StartDate]RANGE[%s,%s] AND AREA[StartDateType]ACTUAL AND AREA[StudyType]INTERVENTIONAL AND AREA[LeadSponsorClass]INDUSTRY "
+         "AND (AREA[InterventionType]DRUG OR AREA[InterventionType]BIOLOGICAL) AND (AREA[Phase]EARLY_PHASE1 OR AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3)" % (a, b))
+    while True:
+        p = {"filter.advanced": w, "fields": "NCTId|Phase|LocationCountry", "pageSize": 1000, "countTotal": "true", **({"pageToken": tok} if tok else {})}
+        j = json.loads(get("https://clinicaltrials.gov/api/v2/studies?" + urllib.parse.urlencode(p), timeout=180))
+        for s in j["studies"]:
+            s = s["protocolSection"]; ph = s["designModule"]["phases"]; n["전체"] += 1
+            n["3상" if "PHASE3" in ph else "2상" if "PHASE2" in ph else "1상"] += 1          # 1·2상을 묶은 시험은 뒤 단계로
+            for c in {AREA[l["country"]] for l in s.get("contactsLocationsModule", {}).get("locations", []) if l.get("country") in AREA}: n[c] += 1
+        tok = j.get("nextPageToken")
+        if not tok: return q, dict(n)
+
+
+def ct(d, raw):
+    x = quarters("1Q18", done(45))                       # 첫 환자를 받고 나서 등록하는 곳이 많아 분기가 끝나고 45일은 기다린다
+    with concurrent.futures.ThreadPoolExecutor(2) as ex: R = dict(ex.map(trials, x))
+    if min(R[q].get("전체", 0) for q in x) < 200: raise RuntimeError("임상 건수가 너무 적음")
+    v = {k: [R[q].get(k, 0) for q in x] for k in ("전체", "1상", "2상", "3상", "미국", "중국", "유럽", "일본", "한국", "호주")}
+    d["ct"] = {"x": x, "v": v, "y": grow(v["전체"])}
+
+
+# ---------- FDA 승인 ----------
+def drugs(search):
+    out, n = [], 1
+    while len(out) < n:
+        j = json.loads(get("https://api.fda.gov/drug/drugsfda.json?" + urllib.parse.urlencode({"search": search, "limit": 1000, "skip": len(out)}), timeout=120))
+        n = j["meta"]["results"]["total"]; out += j["results"]
+    return out
+
+
+def fda(d, raw):
+    """화학약은 새 성분(TYPE 1), 항체·단백질 약은 그 성분으로 처음 승인된 것만. 같은 성분을 따라 만든 바이오시밀러와 제형만 바꾼 약은 뺀다"""
+    N = {"화학약": collections.Counter(), "항체·단백질 약": collections.Counter()}; q = lambda day: "%dQ%s" % ((int(day[4:6]) + 2) // 3, day[2:4])
+    orig = lambda r, ok: min((s["submission_status_date"] for s in r.get("submissions", []) if s.get("submission_type") == "ORIG" and s.get("submission_status") == "AP" and ok(s)), default=None)
+    for r in drugs('submissions.submission_class_code:"TYPE 1"'):
+        a = r["application_number"].startswith("NDA") and orig(r, lambda s: re.match(r"TYPE 1(?!\d)", s.get("submission_class_code") or ""))
+        if a and a >= "2018": N["화학약"][q(a)] += 1
+    B = []
+    for r in drugs("application_number:BLA*"):
+        c = {re.sub(r"-[A-Z]{4}$", "", w.strip()) for p in r.get("products", []) for i in p.get("active_ingredients", []) for w in re.split(r"[;,]", i["name"].upper())}
+        a = orig(r, lambda s: True)
+        if a: B.append((a, {w for w in c if w and "HYALURONIDASE" not in w}))
+    seen = set()
+    for a, c in sorted(B, key=lambda e: e[0]):
+        if c - seen and a >= "2018": N["항체·단백질 약"][q(a)] += 1
+        seen |= c
+    x = quarters("1Q18", done(20)); v = {k: [c.get(e, 0) for e in x] for k, c in N.items()}
+    v = {"전체": [sum(e) for e in zip(*v.values())], **v}
+    if min(v["전체"]) < 4: raise RuntimeError("승인 건수가 너무 적음")
+    d["fda"] = {"x": x, "v": v, "y": grow(v["전체"])}
+
+
+# ---------- AI 연구 ----------
+AI_ = "(\"artificial intelligence\"[tiab] OR \"machine learning\"[tiab] OR \"deep learning\"[tiab] OR \"generative AI\"[tiab] OR \"language model\"[tiab] OR \"language models\"[tiab])"
+PAPER = {"AI 신약": AI_ + ' AND ("drug discovery"[tiab] OR "drug design"[tiab] OR "antibody design"[tiab] OR "protein design"[tiab])', "알파폴드": "AlphaFold*[tiab]"}
+MODEL = {"boltz": "볼츠", "chai-lab": "차이", "esm": "이에스엠", "fair-esm": "이에스엠", "openfold": "오픈폴드"}
+
+
+def ai(d, raw):
+    x, R = quarters("1Q18", done(10)), raw.setdefault("pubmed", {}); out = {}
+    for n, w in PAPER.items():
+        P = R.setdefault(n, {})
+        for q in x:
+            if q in P and q not in x[-2:]: continue          # 지난 분기는 더 안 바뀐다
+            a, b = ends(q)
+            P[q] = int(json.loads(get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?" + urllib.parse.urlencode(
+                {"db": "pubmed", "retmode": "json", "rettype": "count", "term": w, "datetype": "crdt", "mindate": a.strftime("%Y/%m/%d"), "maxdate": b.strftime("%Y/%m/%d")})))["esearchresult"]["count"]); time.sleep(.4)
+    v = {n: [R[n].get(q, 0) for q in x] for n in PAPER}
+    if min(v["AI 신약"][-4:]) < 200: raise RuntimeError("논문 수가 너무 적음")
+    out["pm"] = {"n": "AI 신약 논문", "x": x, "v": v, "y": grow(v["AI 신약"])}
+    sql = ("SELECT project, toString(toStartOfQuarter(date)) q, sum(count) FROM pypi.pypi_downloads_per_day_by_version_by_installer_by_type WHERE project IN (%s) AND date >= '2020-01-01' "
+           "AND installer NOT IN ('bandersnatch', 'z3c.pypimirror', 'Artifactory', 'devpi') GROUP BY project, q FORMAT JSONCompact" % ", ".join("'%s'" % p for p in MODEL))
+    s = {n: collections.Counter() for n in MODEL.values()}
+    for p, k, c in json.loads(get("https://sql-clickhouse.clickhouse.com/?user=demo&query=" + urllib.parse.quote(sql), timeout=240))["data"]: s[MODEL[p]][cal(str(ends("%dQ%s" % ((int(k[5:7]) + 2) // 3, k[2:4]))[1]))] += int(c)
+    x = [q for q in quarters("1Q20", done(3))]; v = {n: [c.get(q) for q in x] for n, c in s.items()}; t = [sum(e or 0 for e in z) for z in zip(*v.values())]
+    out["dl"] = {"n": "단백질 AI 모델 내려받기", "x": x, "v": {"전체": t, **v}, "y": grow(t)}
+    d["ai"] = out
+
+
+JOBS = [co, seg, rpo, nhp, fd]                          # ct, fda, ai 는 시험을 마치면 넣는다
 
 
 def main():
