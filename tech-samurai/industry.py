@@ -27,6 +27,8 @@ hub     허깅페이스 모델 목록: 공개 모델을 고쳐 올린 사람 수
 csco    어닝사무라이가 모은 시스코 보안 매출
 fcf     미국 증권거래위원회: 보안 6사 현금흐름과 직원 주식 보상이 매출에서 차지하는 비중
 book    미국 증권거래위원회 8-K: 액센츄어·코그니전트 신규 수주
+tsm     미국 증권거래위원회 6-K: TSMC 분기 연결 보고서의 용도별·공정별 매출
+fbil    미국 증권거래위원회 8-K: 포티넷 청구액과 다음 분기 청구액 가이던스
 nrr     미국 증권거래위원회 분기·연간 보고서: 보안·소프트웨어 회사의 순매출유지율(NRR)
 cust    미국 증권거래위원회 공시 문장: 1년에 10만 달러 넘게 내는 고객 수(루브릭·센티넬원)
 lease   미국 증권거래위원회 공시 문장: 빅테크가 맺어 놓고 아직 시작하지 않은 리스 약정
@@ -725,6 +727,92 @@ def book(d, raw):
     d["bookt"] = keep(d.get("bookt"), table({"액센츄어": ttm, "코그니전트": c}, 1e-3), "bookt")
 
 
+# TSMC 분기 연결 보고서(6-K)의 용도별·공정별 매출 표. 단위는 천 대만달러
+TSM_USE = [("HPC", "High Performance Computing"), ("스마트폰", "Smartphone"), ("IoT", "Internet of Things"), ("자동차", "Automotive"), ("가전", "Digital Consumer Electronics"), ("기타", "Others")]
+TSM_NODE = [("2나노", ["2"]), ("3나노", ["3"]), ("5나노", ["5"]), ("7나노", ["7"]), ("10~20나노", ["10", "16", "20"]), ("28나노 이상", ["28", "40/45", "65", "90"])]
+
+
+def tsm_table(t):
+    """보고서 글 → (분기 1~3 또는 0(연간), 해, {줄: [값들]}). 석 달 값 둘, 누계 둘 순서다"""
+    m = re.search(r"(?:Three Months Ended (March|June|September) 3[01]|Years? Ended December 31)[^$]{0,60}? Platform ((?:20\d\d ){2,4})(.*?) Resolution ((?:20\d\d ){2,4})(.*?)Wafer revenue(.{0,160})", t)
+    if not m: return None
+    n = len(m[2].split())
+    if len(m[4].split()) != n: raise RuntimeError("TSMC 용도별·공정별 표의 칸 수가 다름")
+    cell = r"\s*" + r"\s*".join([r"\$?\s*([\d,]+|-|—|–)"] * n)
+    f = lambda g: [0 if z in "-—–" else int(z.replace(",", "")) for z in g]
+    def row(lab, x):
+        g = re.search(r"(?<![\d/.])" + lab + cell, x)
+        return f(g.groups()) if g else None
+    o = {}
+    for k, lab in TSM_USE:
+        o[k] = row(lab, m[3])
+        if not o[k]: raise RuntimeError("TSMC 용도별 표에서 %s 줄을 못 읽음 (분류가 바뀜)" % k)
+    tot = f(re.search(cell, m[3][re.search(r"Others" + cell, m[3]).end():]).groups())
+    if [sum(v[i] for v in o.values()) for i in range(n)] != tot: raise RuntimeError("TSMC 용도별 합이 전체와 다름 %s" % tot)
+    waf = f(re.match(cell, m[6]).groups())
+    p = {k: [sum(z) for z in zip(*[row(a + "-nanometer", m[5]) or [0] * n for a in ls])] for k, ls in TSM_NODE}
+    mic = [f(g) for g in re.findall(r"(?:micron(?: and above)?)" + cell, m[5])]
+    p["28나노 이상"] = [a + sum(z[i] for z in mic) for i, a in enumerate(p["28나노 이상"])]
+    if any(abs(sum(v[i] for v in p.values()) - waf[i]) > 5 for i in range(n)): raise RuntimeError("TSMC 공정별 합이 웨이퍼 매출과 다름 %s %s" % (waf, p))
+    return [{"March": 1, "June": 2, "September": 3}.get(m[1], 0), int(m[2][:4]), {**o, **{"p" + k: v for k, v in p.items()}}]
+
+
+def tsm(d, raw):
+    """TSMC 용도별 매출과 공정별 매출 비중. 4분기는 연간에서 1~9월 누계를 뺀다. 용도별 표는 1Q19 보고서부터 있고 1년 전 값이 같이 적혀 1Q18부터 나온다"""
+    from live import filing
+    A = raw.setdefault("tsm", {})
+    for form, day, rep, acc, doc, _ in sec_docs(1046179, ("6-K",)):
+        md = day[5:]
+        if acc in A or day < "2019-05-01" or not ("02-18" <= md <= "03-10" or "05-08" <= md <= "05-25" or "08-08" <= md <= "08-25" or "11-08" <= md <= "11-25"): continue
+        A[acc] = tsm_table(flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(1046179, acc))))
+        if A[acc]: print("TSMC", day, A[acc][:2], A[acc][2]["HPC"], flush=True)
+        time.sleep(.12)
+    R, nine = {}, {}
+    def put(q, k, v, src):
+        old = R.setdefault(k, {}).get(q)
+        if old and abs(v / old - 1) > .005: print("::warning::TSMC %s %s 값이 바뀜 %d → %d (%s)" % (q, k, old, v, src))
+        R[k][q] = v
+    for acc, z in sorted(((a, z) for a, z in A.items() if z), key=lambda t: (t[1][1], t[1][0] or 4)):
+        n, y, o = z
+        for k, v in o.items():
+            for i in (0, 1):
+                if n: put("%dQ%02d" % (n, (y - i) % 100), k, v[i], acc)
+                if n == 3: nine[k, y - i, y] = v[2 + i]
+                if not n and (k, y - i, y) in nine: put("4Q%02d" % ((y - i) % 100), k, v[i] - nine[k, y - i, y], acc)
+    use = {k: R[k] for k, _ in TSM_USE}
+    d["tsm"] = keep(d.get("tsm"), table(use, 1e6, nd=1), "tsm")
+    w = {q: sum(R["p" + k][q] for k, _ in TSM_NODE) for q in R["p2나노"]}
+    d["tsmn"] = keep(d.get("tsmn"), table({k: {q: v / w[q] * 100 for q, v in R["p" + k].items() if v or k in ("7나노", "10~20나노", "28나노 이상")} for k, _ in TSM_NODE}, 1, nd=1), "tsmn")
+    if any(None in v for v in d["tsm"]["v"].values()): raise RuntimeError("TSMC 용도별 매출에 빈 분기가 있음")
+
+
+def fbil(d, raw):
+    """포티넷 청구액(매출 + 이연수익 증가분)과 매출, 다음 분기 청구액 가이던스. 실적 보도자료의 청구액 계산표에서 읽는다"""
+    from live import filing
+    A = raw.setdefault("fbil", {})
+    for form, day, rep, acc, doc, items in sec_docs(1262039, ("8-K",)):
+        if "2.02" not in items or acc in A or day < "2018-04-01": continue
+        t = flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(1262039, acc)))
+        c = r" ?\$ ?([\d,.]+) \$ ?([\d,.]+)"
+        m = re.search(r"Total revenue" + c + r"(?: \$ ?[\d,.]+){0,2} Add: ?Change in deferred revenue.{0,420}?Total billings(?: \(Non-GAAP\))?" + c, t)
+        if not m: raise RuntimeError("포티넷 %s 보도자료에서 청구액 표를 못 읽음" % day)
+        v = [float(z.replace(",", "")) for z in m.groups()]
+        if not all(.7 < v[i + 2] / v[i] < 2 for i in (0, 1)): raise RuntimeError("포티넷 %s 청구액 값이 이상함 %s" % (day, v))
+        g = re.search(r"quarter of 20\d\d, Fortinet currently expects: .{0,260}?Billings in the range of \$([\d.,]+) (billion|million) to \$([\d.,]+) (billion|million)", t)
+        y, mo = int(day[:4]), (int(day[5:7]) - 1) // 3
+        A[acc] = ["%dQ%02d" % (mo or 4, (y if mo else y - 1) % 100), v, g and [float(g[i].replace(",", "")) * (1e3 if g[i + 1] == "billion" else 1) for i in (1, 3)]]
+        print("포티넷 청구액", day, A[acc], flush=True)
+        time.sleep(.12)
+    b, r = {}, {}
+    for q, v, g in sorted(A.values(), key=lambda z: qkey(z[0])):
+        for i, k in ((1, q[:2] + "%02d" % (int(q[2:]) - 1)), (0, q)):
+            if qkey(k) >= qkey("1Q18"): r[k], b[k] = v[i], v[i + 2]
+    q, _, g = max(A.values(), key=lambda z: qkey(z[0]))
+    d["fbil"] = keep(d.get("fbil"), table({"청구액": b, "매출": r}, 1), "fbil")
+    n = qkey(q)
+    d["fbil"]["g"] = {"%dQ%02d" % (n % 4 + 1, n // 4): round(sum(g) / 2)} if g else {}
+
+
 # ---------- 공시 문장 속 약정 ----------
 _M = r"\$ ?([\d.,]+) (billion|million)"
 _NC = r"(?:have|had|has) not yet commenced ?,?(?: with| of| as of)\b[^$]{0,160}?" + _M + "(?: and " + _M + ")?"
@@ -1359,7 +1447,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
 def stale(d):
@@ -1373,7 +1461,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
