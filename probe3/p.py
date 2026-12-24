@@ -150,12 +150,12 @@ def jp():
     sys.path.insert(0,"tech-samurai")
     import industry as I
     from live import filing
-    for n,cik,lo,hi in (("AMD",2488,"2022-04-01","2024-12-31"),("MU",723125,"2025-04-01","2026-01-31"),("INTC",50863,"2024-03-01","2025-12-31")):
-        for form,day,rep,acc,doc,items in I.sec_docs(cik,("8-K",)):
-            if not lo<=day<=hi: continue
+    for n,cik,lo,hi,F in (("SNDK",2023554,"2024-11-01","2026-02-28",("8-K",)),("SNDK-Q",2023554,"2024-11-01","2025-12-28",("10-Q","10-K","10-12B","10-12B/A")),("MRVL",1835632,"2021-04-01","2022-06-30",("8-K",)),("MRVL0",1058057,"2020-01-01","2021-06-30",("8-K",))):
+        for form,day,rep,acc,doc,items in I.sec_docs(cik,F):
+            if not lo<=day<=hi or (form=="8-K" and "2.02" not in items and "7.01" not in items): continue
             t=I.flat(filing(cik,acc))
-            print("@@",n,day,items,len(t))
-            pat={"AMD":r"Data Center (?:\( ?1 ?\) )?(?:Net revenue )?\$ ?[\d,]+|recast","MU":r"(?i)cloud memory business unit.{0,20}revenue|CMBU.{0,30}\d|Core Data Center","INTC":r"Data Center and AI(?: \(DCAI\))? \$? ?[\d.,]+|recast"}[n]
-            for m in list(re.finditer(pat,t))[:7]: print("   >",t[max(0,m.start()-160):m.end()+260])
+            print("@@",n,form,day,rep,items,len(t))
+            pat=r"(?:Cloud|Datacenter) \$? ?[\d,]+ " if "SNDK" in n else r"Data [Cc]enter \$? ?[\d.,]+"
+            for m in list(re.finditer(pat,t))[:3]: print("   >",t[max(0,m.start()-330):m.end()+200])
             time.sleep(.2)
 globals()[sys.argv[1]]()
