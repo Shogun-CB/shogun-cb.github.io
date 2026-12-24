@@ -134,27 +134,28 @@ def imp_read(m, tries=14):
     return {"k": {i: [round(v / 1e6, 2) for v in e] for i, e in k.items()}, "c": {i: [round(v / s, 2) for v, s in zip(e, (1e6, 1e6, 1e6, 1e6, 1e3, 1e6, 1e3))] for i, e in c.items()}}
 
 
-def months(R, read, name, raw):
+def months(R, read, name, raw, box="raw/trade.json"):
     """안 받은 달을 받아 raw 에 둔다. 새 달이 나오면 고쳐 나온 앞 석 달도, 4월분이 나오는 6월(해마다 하는 정정)에는 지난해 전체도 다시 받는다.
     한 달치는 다음다음 달 첫 주에 나온다. 그 전에는 묻지 않는다"""
-    end = add_m(THIS, -2 if TODAY.day > 2 else -3); had = max(R, default=""); err = []
+    end = add_m(THIS, -2 if TODAY.day > 2 else -3); had = max(R, default=""); err = {}
 
     def one(m):
         for k in range(3):
             try: return m, read(m, 14 if had and m <= had or m < end else 5)
             except FileNotFoundError: return m, None                                      # 아직 안 나온 달
             except (zlib.error, struct.error, EOFError, OSError, RuntimeError) as e: x = e; time.sleep(3)
-        err.append("%s %s" % (m, x)); return m, None
+        err[m] = str(x); return m, None
 
     def fetch(want):
         with concurrent.futures.ThreadPoolExecutor(3) as ex:
             for i, (m, r) in enumerate(ex.map(one, sorted(set(want), reverse=True))):
                 if r: R[m] = r
-                if i % 12 == 11: save("raw/trade.json", raw); print(name, m, flush=True)
+                if i % 12 == 11: save(box, raw); print(name, m, flush=True)
     fetch([m for m in span("2018-01", end) if m not in R])
     if had and max(R) > had: fetch([add_m(had, -k) for k in range(3)] + ([m for m in R if m[:4] == str(int(end[:4]) - 1)] if end[5:] == "04" else []))
-    gone = [m for m in span("2018-01", max(R)) if m not in R] if R else ["전부"]
-    if gone or err: raise RuntimeError("%s: 못 받은 달 %s %s (다시 돌리면 이어서 받는다)" % (name, gone, err))
+    gone = [m for m in span("2018-01", max([*R, *err])) if m not in R] if R or err else ["전부"]
+    if gone: raise RuntimeError("%s: 못 받은 달 %s %s (다시 돌리면 이어서 받는다)" % (name, gone, err))
+    if err: print(name, "고친 값을 못 받아 전 값을 둔 달", err, flush=True)
 
 
 def imp(d, raw):
@@ -170,8 +171,8 @@ def imp(d, raw):
     t["share"] = [round(100 * v / b, 1) for v, b in zip(t["v"]["한국"], a)]; put(d, "impb", t, .2, 10)                                # share: 미국이 사 온 바이오의약품 중 한국산 %
     # 실제로 낸 관세 / 통관액. 달마다 (관세가 바뀐 달이 보이도록)
     x = span("2025-01", X[-1]); K = lambda j, m: sum(R[m]["k"][i][j] for i in "bdhr"); G = lambda ns, j, m: sum(R[m]["c"].get(n, [0] * 7)[j] for n in ns); pc = lambda a, b: round(100 * a / b, 2) if b else None
-    put(d, "tar", {"x": x, "v": {"전체": [pc(K(2, m), K(1, m)) for m in x], **{n: [pc(G(s, 3, m), G(s, 2, m)) for m in x] for n, s in (("유럽", EURO), ("인도", ["인도"]), ("한국", ["한국"]), ("일본", ["일본"]), ("중국", ["중국"]))}},
-                   "usd": [round(K(2, m), 1) for m in x]}, 0, 60)
+    put(d, "tar", {"x": x, "imp": [round(allc[m], 1) for m in x], "v": {"전체": [pc(K(2, m), K(1, m)) for m in x], **{n: [pc(G(s, 3, m), G(s, 2, m)) for m in x] for n, s in (("유럽", EURO), ("인도", ["인도"]), ("한국", ["한국"]), ("일본", ["일본"]), ("중국", ["중국"]))}},
+                   "usd": [round(K(2, m), 1) for m in x], "hold": [round((K(0, m) - K(1, m)) / 1e3, 1) for m in x]}, 0, 60)          # hold: 그달에 들어왔지만 통관하지 않고 보세창고에 둔 약(bil USD, 음수는 꺼낸 것). 관세는 꺼낼 때 낸다
     # 단백질·펩타이드 호르몬 원료(HS 2937.19, 비만약 원료가 여기 들어간다): 무게(톤)와 아일랜드산 1g 에 적힌 값
     t = byq({n: c(n, 6) for n in ("아일랜드", "중국")}, nd=2)
     a, b = (byq({"a": c("아일랜드", j)}, nd=4)["v"]["a"] for j in (5, 6)); t["p"] = [round(1e3 * p / w) if w > .1 else None for p, w in zip(a, b)]       # bil USD ÷ 톤 x 1000 = 1g 값(USD)
@@ -242,7 +243,7 @@ def xlsx(b, want):
 def fab(d, raw):
     """민간 건설비, 계절 조정 전 실제 쓴 돈(mil USD, 달마다). 화학 공장 칸에 제약 공장이 들어 있고 따로 나눠 주지 않는다"""
     T = xlsx(get("https://www.census.gov/construction/c30/xlsx/privtime.xlsx", timeout=120), ""); clean = lambda s: re.sub(r"\s+|_x000D_|\d+$", "", str(s))
-    h = next(i for i, r in enumerate(T) if clean(r[0]) == "Date"); col = [clean(c) for c in T[h]]; S = collections.defaultdict(dict)
+    T = [r for r in T if r]; h = next(i for i, r in enumerate(T) if clean(r[0]) == "Date"); col = [clean(c) for c in T[h]]; S = collections.defaultdict(dict)
     for r in T[h + 1:]:
         g = re.match(r"([A-Z][a-z]{2})-(\d\d)[pr]?$", str(r[0]).strip())
         if g and int(g[2]) < 80:

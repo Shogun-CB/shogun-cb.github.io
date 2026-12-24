@@ -187,16 +187,19 @@ const AIX=()=>{const R=[],add=(ok,...r)=>ok&&R.push(r);
  add(D.dur,'임상','3상에 걸리는 시간',G,D.dur?.x,D.dur?.v['3상'],'달','long',0);
  add(D.fda,'승인','FDA 신약 승인, 최근 1년',P,D.fda?.x,D.fda&&yr4(D.fda.v['전체']),'건','fda',0);
  add(D.fih,'승인','첫 사람 시험부터 승인까지',P,D.fih?.x,D.fih?.v['가운데 값'],'년','long',0);
+ add(D.rnd,'비용','제약사 매출 대비 연구개발비',P,D.rnd?.x,D.rnd?.s['매출 대비 (가운데 회사)'],'%','rnd',0);
+ add(D.per,'비용','승인된 신약 하나에 든 연구개발비',P,D.per?.x,D.per?.v['신약 1개당 연구비'],' bil USD','rnd',0);
  add(D.aidev,'진단','AI 의료기기 허가, 최근 1년',V,D.aidev?.x,D.aidev&&yr4(D.aidev.v['전체']),'건','med',0);
  return R};
 function chg(p){const R=AIX(),s=sec(p,'AI로 달라진 곳'),x=quarters('1Q20',X.at(-1)),V=r=>x.map(q=>{const v=r[4][r[3].indexOf(q)],b=r[4][r[3].indexOf(Z0)];return v!=null&&b?v/b*100:null}),m=phone();
+ const T_=r=>r[4].filter(e=>e!=null).at(-1)/r[4][r[3].indexOf(Z0)],up=[...new Set(R.filter(r=>!['승인','임상','비용'].includes(r[0])&&T_(r)>=1.5).map(r=>r[0]))].join(', '),H_=R.filter(r=>/시간$|까지$/.test(r[1])),same=H_.length&&H_.every(r=>T_(r)>.8&&T_(r)<1.25),cost=R.some(r=>r[6]=='rnd'&&T_(r)>.9&&T_(r)<1.15);
+ say(s,...(up?[['달라진 곳',up,'약 후보를 찾는 앞 단계와 병을 찾아내는 진단에 몰려 있음']]:[]),...(same?[['그대로인 곳','사람 시험과 승인에 걸리는 시간'+(cost?', 제약사가 연구개발에 쓰는 돈의 비율':''),'약이 듣는지 몸에서 지켜보는 시간은 AI로 줄이지 못함']]:[]));
  aiTime(s);say(s,['인실리코','약 후보를 AI로 설계하는 홍콩 상장사. 후보 하나를 정하는 데 평균 12~15개월 걸렸다고 밝힘'],['그대로인 시간','동물시험, 사람 시험, 허가 심사는 몸에서 일어나는 일을 지켜봐야 해서 거의 줄지 않음']);
  card(s,'단계마다 얼마나 늘었나','단위: 3Q22=100','아래 표의 자료마다 같음',{x,def:X.length-X.indexOf(Z0),defm:12,join:!m,f:int,wide:0,h:440,hm:440,ev:[[x.indexOf('4Q22'),'챗GPT 공개']],s:R.filter(r=>r[7]).map(r=>({n:r[1].replace(', 최근 1년','').replace('사람 시험에 들어간 AI 신약','AI 신약 임상'),c:r[2],v:V(r)}))});
  const G_=q=>q>=1.5?'u2':q>=1.1?'u1':q>.9?'u0':q>.67?'d1':'d2',spark=(r,w=170,h=34)=>{const i0=Math.max(0,r[3].indexOf('1Q19')),v=r[4].slice(i0).map(e=>e??null),k=v.findIndex(e=>e!=null),u=v.slice(k),a=Math.min(...u,0),b=Math.max(...u),X_=i=>4+(w-8)*i/(u.length-1),Y_=e=>h-4-(h-8)*(e-a)/(b-a||1),z=r[3].slice(i0).indexOf(Z0)-k;return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><path d="M${u.map((e,i)=>X_(i).toFixed(1)+','+Y_(e??0).toFixed(1)).join('L')}" fill="none" stroke="${r[2]}" stroke-width="2.6" stroke-linejoin="round"/><path d="M${X_(z).toFixed(1)},2V${h-2}" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 4" opacity=".6"/><circle cx="${X_(u.length-1)}" cy="${Y_(u.at(-1)??0).toFixed(1)}" r="3.6" fill="${r[2]}"/></svg>`};
  const row=(r,i)=>{const v=r[4].filter(e=>e!=null).at(-1),b=r[4][r[3].indexOf(Z0)],q=v/b;return `<tr${i&&R[i-1][0]!=r[0]?' class="st"':''}><th>${i&&R[i-1][0]==r[0]?'':r[0]}</th><th><a href="#${r[6]}">${r[1].replace('최근 1년','최근&nbsp;1년')}</a></th>${m?'':`<td class="sp">${spark(r)}</td>`}<td>${one(b)}<u>${r[5]}</u></td><td>${one(v)}<u>${r[5]}</u></td><td class="${G_(q)}">${one(q)}배</td></tr>`};
  s.append($(`<div class="card"><h2>챗GPT가 나오기 직전과 지금</h2><table class="ch"><colgroup><col class="c1"><col class="c2">${m?'':'<col class="c3">'}<col><col><col class="c4"></colgroup><thead><tr><th></th><th></th>${m?'':'<th>1Q19부터</th>'}<th>${Z0}</th><th>${X.at(-1)}</th><th>변화</th></tr></thead><tbody>${R.map(row).join('')}</tbody></table></div>`));
- const T_=r=>r[4].filter(e=>e!=null).at(-1)/r[4][r[3].indexOf(Z0)],up=[...new Set(R.filter(r=>r[0]!='승인'&&r[0]!='임상'&&T_(r)>=1.5).map(r=>r[0]))].join(', '),H_=R.filter(r=>/시간$|까지$/.test(r[1])),same=H_.length&&H_.every(r=>T_(r)>.8&&T_(r)<1.25);
- say(s,...(up?[['달라진 곳',up,'약 후보를 찾는 앞 단계와 병을 찾아내는 진단에 몰려 있음']]:[]),...(same?[['그대로인 곳','사람 시험과 승인에 걸리는 시간','약이 듣는지 몸에서 지켜보는 시간은 AI로 줄이지 못함']]:[]),['AI와 상관없는 것','늘어난 FDA 승인: 지금 승인되는 약은 대부분 10년쯤 전에 찾은 약',...(D.nhp?['줄어든 원숭이 수입: 22년 말 캄보디아 밀수 사건 때문']:[])],['다음에 볼 것',`<a href="#aipipe">AI로 찾은 약의 3상 결과</a>. 여기서 효과가 나와야 AI가 신약 성공률까지 바꿨다고 볼 수 있음`]);
+ say(s,['AI와 상관없는 것','늘어난 FDA 승인: 지금 승인되는 약은 대부분 10년쯤 전에 찾은 약',...(D.nhp?['줄어든 원숭이 수입: 22년 말 캄보디아 밀수 사건 때문']:[])],['다음에 볼 것',`<a href="#aipipe">AI로 찾은 약의 3상 결과</a>. 여기서 효과가 나와야 AI가 신약 성공률까지 바꿨다고 볼 수 있음`]);
  const e=sec(p,'AI 신약 성공률');aiRate(e);say(e,['1상','안전한지 보는 시험. AI가 해롭지 않은 물질을 잘 고른다는 뜻'],['2상','병에 정말 듣는지 보는 시험. 여기서는 아직 보통 신약보다 낫지 않음'],['세는 법','26년 3월까지 사람 시험에 들어간 AI 신약 129개','절반 넘게 암 약이라 원래 성공률이 낮은 편','2상을 마친 약이 24개뿐이라 숫자가 더 바뀔 수 있음']);notes(p,['분기'])}
 
 /* AI 로 찾은 약: 약마다 시험 일정을 막대로 */

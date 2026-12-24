@@ -18,7 +18,7 @@ medai.py  AI 의료기기 허가, AI 진단 회사, 혈액 암 검사
 사용: python3 update.py [co comap ... firm trial ...]   (없으면 전부. 자료 이름이나 묶음 이름). 한 곳이 실패하거나 숫자가 크게 줄어들면 그 자료만 전 값을 두고 실패로 남긴다
 받아 둔 옛 분기는 raw/묶음이름.json
 """
-import collections, concurrent.futures, csv, datetime, io, json, os, re, statistics, sys, time, urllib.error, urllib.parse, zipfile, zlib
+import collections, concurrent.futures, csv, datetime, io, json, os, re, statistics, sys, time, urllib.error, urllib.parse, zipfile
 
 from kit import *
 import firm, medai, trade, trial
@@ -215,60 +215,27 @@ def rpo(d, raw):
 NC = {"5550": "캄보디아", "7850": "모리셔스", "5520": "베트남", "5700": "중국", "5600": "인도네시아", "5650": "필리핀"}
 
 
-class Census(I.Remote):
-    """통계청 옛 파일은 서버 몇 대에만 있어서 같은 주소가 되다 안 되다 한다(404). 2초 쉬고 다시, 다 없으면 없는 달"""
-    tries = 10
-
-    def ask(self, rng):
-        for k in range(self.tries):
-            try: return super().ask(rng)
-            except FileNotFoundError: time.sleep(2)
-        raise FileNotFoundError(self.url)
-
-
-def nhp_month(m):
-    """(달, 값). 파일이 없거나 여러 번 깨져서 오면 없는 달로 둔다"""
-    for k in range(3):
-        try: return m, nhp_read(m)
-        except FileNotFoundError: return m, None
-        except (zipfile.BadZipFile, zlib.error, EOFError, OSError) as e: err = e; time.sleep(3)          # 서버마다 다른 조각을 보내면 깨진 파일이 된다
-    print("원숭이 깨진 파일", m, err, flush=True)
-    return m, None
-
-
-def nhp_read(m):
-    """{나라: [마리, 달러]}. 품목 1~10, 나라 11~14, 연월 23~28, 일반수입 수량 149~163, 금액 179~193 자리"""
-    src, out = Census("https://www.census.gov/trade/downloads/%s/Merch/im_m/IMDB%s%s.ZIP" % (m[:4], m[2:4], m[5:])), {}
-    with zipfile.ZipFile(src) as z, z.open(next(i for i in z.namelist() if i.upper().endswith("IMP_DETL.TXT"))) as f:
-        for ln in f:
-            h = ln[:6].decode()
-            if h > "010611": break
-            if h != "010611": continue
-            if ln[22:28].decode() != m.replace("-", ""): raise RuntimeError("미국 %s 파일에 다른 달" % m)
-            q, v = int(ln[148:163]), int(ln[178:193])
-            for c in (NC.get(ln[10:14].decode(), "기타"), "전체"):
-                e = out.setdefault(c, [0, 0]); e[0] += q; e[1] += v
+def nhp_read(m, tries=14):
+    """{나라: [마리, 달러]}. 품목 1~10, 나라 11~14, 연월 23~28, 일반수입 수량 149~163, 금액 179~193 자리. 원숭이(010611)는 앞쪽에 있어서 01류를 지나면 끊는다"""
+    out, b = {}, b""
+    for name, body in trade.members(m, "im_m/IMDB", tries):
+        if name != "IMP_DETL.TXT": continue
+        for z in body:
+            *L, b = (b + z).split(b"\n")
+            for l in L:
+                if l[:6] != b"010611": continue
+                if l[22:28] != m.replace("-", "").encode(): raise RuntimeError("미국 %s 파일에 다른 달" % m)
+                for c in (NC.get(l[10:14].decode(), "기타"), "전체"): e = out.setdefault(c, [0, 0]); e[0] += int(l[148:163]); e[1] += int(l[178:193])
+            if L and L[-1][:6] > b"010611": return out
     return out
 
 
 def nhp(d, raw):
     R = raw.setdefault("nhp", {})
     this = "%d-%02d" % (TODAY.year, TODAY.month)
-    want = [m for m in I.span("2018-01", I.add_m(this, -1)) if m not in R]
-    if R and any(m > max(R) for m in want): want += [I.add_m(max(R), -k) for k in range(3)]      # 새 달이 나오면 정정된 앞 석 달도 다시
-    # "~" 가 붙은 달은 파일이 안 열려서 통계청 조회값으로 채워 둔 것. 파일이 다시 열리면 파일 값으로 바꾼다
-    if TODAY.weekday() == 0 or "nhp" in sys.argv: want += [m for m in R if "~" in R[m]]          # 오래 걸려서 월요일에만
-    Census.tries = 10 if any(m not in R for m in want) else 3
-    with concurrent.futures.ThreadPoolExecutor(3) as ex:
-        for m, r in ex.map(nhp_month, sorted(set(want))):
-            if r is not None:
-                R[m] = r
-                if len(R) % 6 == 0: save("raw/base.json", raw); print("원숭이", m, flush=True)
-    x = I.span("2018-01", max(R)); gone = [m for m in x if m not in R]
-    if gone: print("원숭이 빠진 달(다음에 다시)", gone, flush=True)
+    trade.months(R, nhp_read, "원숭이 수입", raw, "raw/base.json")
     if I.add_m(max(R), 3) < this: raise RuntimeError("원숭이 수입이 %s에서 멈춤" % max(R))
-    only = lambda m: set(R[m]) - {"~"} == {"전체"}          # 나라별은 없고 합계만 있는 달
-    at = lambda m, c, i: None if m not in R or c != "전체" and only(m) else R[m].get(c, [0, 0])[i]
+    at = lambda m, c, i: R[m].get(c, [0, 0])[i] if m in R else None
     Q = quarters("1Q18", "%dQ%s" % ((int(max(R)[5:]) + 2) // 3, max(R)[2:4])); ms = lambda q: ["20%s-%02d" % (q[2:], int(q[0]) * 3 - k) for k in (2, 1, 0)]
 
     def tot(q, c, i, back=0):
@@ -519,7 +486,9 @@ def main():
             save("raw/%s.json" % part, raw)
     if d != load("data.json", {}): d["at"] = datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"); save("data.json", d)
     else: print("새 숫자 없음")
-    if bad: sys.exit("받지 못한 곳: " + " / ".join(bad))
+    if bad:
+        if os.environ.get("GITHUB_ACTIONS"): print("::error title=받지 못한 곳::" + " / ".join(bad).replace("\n", " ")[:3000], flush=True)          # 실행 요약 화면에 까닭이 바로 보이게
+        sys.exit("받지 못한 곳: " + " / ".join(bad))
 
 
 if __name__ == "__main__":
