@@ -1940,22 +1940,19 @@ def util(d, raw):
 
 
 def adv_split(t):
-    """발표 자료의 '분기 매출' 쪽 글 → (SoC용 줄, 메모리용 줄). 그림 속 숫자라 줄 이름이 떨어져 있어,
-    나란한 두(또는 기타까지 세) 줄의 합이 다른 한 줄(테스트 장비 전체)과 모든 분기에서 맞는 것을 찾는다"""
-    v = [float(z.replace(",", "")) for z in re.findall(r"\d{1,3}(?:,\d{3})*\.\d", t)]
+    """발표 자료의 '분기 매출' 쪽 글 → [(SoC용 줄, 메모리용 줄)] 후보들. 그림 속 숫자라 줄 이름이 떨어져 있어,
+    나란한 두(또는 기타까지 세) 줄의 합이 다른 한 줄(테스트 장비 전체)과 모든 분기에서 맞는 것을 찾는다. 다른 부문도 걸리므로 고르는 일은 tst 가 한다"""
+    v, out = [float(z.replace(",", "")) for z in re.findall(r"\d{1,3}(?:,\d{3})*\.\d", t)], []
     for n in range(9, 4, -1):
         W = [v[i:i + n] for i in range(len(v) - n + 1)]
-        best = None
         for i in range(len(W) - n):
             for k in (2, 3):
                 if i + (k - 1) * n >= len(W): continue
                 L = [W[i + j * n] for j in range(k)]
-                a = sum(L[0])
-                if a <= max(map(sum, L[1:])): continue                        # SoC용이 늘 가장 크다
                 T = [sum(z) for z in zip(*L)]
-                if any(all(abs(x - y) < .16 for x, y in zip(T, w)) for j, w in enumerate(W) if abs(j - i) >= n or j < i) and (best is None or a > sum(best[0])): best = L
-        if best: return best[0], best[1]
-    return None
+                if any(all(abs(x - y) < .16 for x, y in zip(T, w)) for j, w in enumerate(W) if j < i or j >= i + k * n): out.append((L[0], L[1]))
+        if out: break
+    return out
 
 
 def tst(d, raw):
@@ -1969,19 +1966,21 @@ def tst(d, raw):
         if u in A["adv"]: continue
         import pypdf
         P = [re.sub(r"\s+", " ", p.extract_text()) for p in pypdf.PdfReader(io.BytesIO(get(B + urllib.parse.quote(u)))).pages]
-        got = next(filter(None, (adv_split(t) for t in P if re.search(r"Quarterly Sales\b(?! by Region)", t) and "SoC" in t)), None)
-        if not got: raise RuntimeError("어드반테스트 %s 발표 자료에서 SoC·메모리 매출을 못 읽음" % day)
-        n = (int(day[2:4]) - 1) // 3
-        A["adv"][u] = ["%dQ%02d" % (n or 4, int(day[:2]) - (not n)), *got]
+        C = [c for t in P if re.search(r"Quarterly Sales\b(?! by Region)", t) and "SoC" in t for c in adv_split(t)]
+        q = "%dQ%02d" % ((int(day[2:4]) - 1) // 3 or 4, int(day[:2]) - (int(day[2:4]) < 4))
+        # 앞 자료에서 읽은 분기들과 겹치는 값이 같은 후보만 진짜다. 맨 처음 자료는 SoC용이 가장 큰 후보
+        K = {(k, a): v for z in A["adv"].values() for k in (0, 1) for a, v in zip((prev(z[0], i) for i in range(9)), reversed(z[k + 1]))}
+        def same(c):
+            o = [abs(K[k, prev(q, i)] - x) < .16 for k in (0, 1) for i, x in enumerate(reversed(c[k])) if (k, prev(q, i)) in K]
+            return len(o) >= 8 and all(o)
+        G = [c for c in C if same(c)] if K else sorted(C, key=lambda c: -sum(c[0]))[:1]
+        if not G: raise RuntimeError("어드반테스트 %s 발표 자료에서 SoC·메모리 매출을 못 읽음 %s" % (day, C[:3]))
+        A["adv"][u] = [q, *G[0]]
         print("어드반테스트", A["adv"][u], flush=True)
         time.sleep(.5)
     S = {"SoC용": {}, "메모리용": {}}
-    for q, *g in sorted(A["adv"].values(), key=lambda z: qkey(z[0])):
-        for k, v in zip(S, g):
-            for i, x in enumerate(reversed(v)):
-                o = S[k].get(prev(q, i))
-                if o is not None and abs(o - x) > .15: print("::warning::어드반테스트 %s %s 값이 바뀜 %s → %s (%s 자료)" % (prev(q, i), k, o, x, q))
-                S[k][prev(q, i)] = x
+    for q, *g in A["adv"].values():
+        for k, v in zip(S, g): S[k].update({prev(q, i): x for i, x in enumerate(reversed(v))})
     x = xseg(97210, {"SoC용": r"semiconductortest\|(?:soc|system-?on-?a-?chip.*)", "메모리용": r"memory\|semiconductortest"}, A["ter"])
     print("테라다인", {k: {q: round(v[q] / 1e6) for q in sorted(v, key=qkey)} for k, v in x.items()})
     for n, s in (("어드반테스트", S), ("테라다인", x)):
