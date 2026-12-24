@@ -34,6 +34,7 @@ mpsv    미국 증권거래위원회 8-K: 모놀리식파워 용도별 매출(�
 fabc    미국 증권거래위원회 6-K·10-Q, 삼성전자 IR 발표 자료, 전자공시: 삼성전자·TSMC·SK하이닉스·마이크론·인텔 분기 설비투자
 pltr    미국 증권거래위원회 10-Q·10-K·8-K: 팔란티어 부문별 매출(미국·해외, 민간·정부)과 신규 계약액
 util    미국 증권거래위원회 6-K, 홍콩거래소 분기 실적 공시: 파운드리 공장 가동률(UMC·SMIC·화홍반도체)
+tst     어드반테스트 분기 발표 자료, 미국 증권거래위원회 공시 원자료(XBRL): 어드반테스트·테라다인 테스트 장비 매출(SoC용·메모리용)
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
 metad   미국 증권거래위원회 8-K·10-Q: 메타 광고 매출, 광고 노출 수·평균 단가 증감률
 gads    미국 증권거래위원회 10-Q: 구글 검색 광고 클릭 수·클릭당 단가 증감률, 검색 매출
@@ -1938,10 +1939,65 @@ def util(d, raw):
     d["util"] = {**keep(d.get("util"), table(S, 1, nd=1), "util"), "over": sorted(over, key=qkey)}
 
 
+def adv_split(t):
+    """발표 자료의 '분기 매출' 쪽 글 → (SoC용 줄, 메모리용 줄). 그림 속 숫자라 줄 이름이 떨어져 있어,
+    나란한 두(또는 기타까지 세) 줄의 합이 다른 한 줄(테스트 장비 전체)과 모든 분기에서 맞는 것을 찾는다"""
+    v = [float(z.replace(",", "")) for z in re.findall(r"\d{1,3}(?:,\d{3})*\.\d", t)]
+    for n in range(9, 4, -1):
+        W = [v[i:i + n] for i in range(len(v) - n + 1)]
+        best = None
+        for i in range(len(W) - n):
+            for k in (2, 3):
+                if i + (k - 1) * n >= len(W): continue
+                L = [W[i + j * n] for j in range(k)]
+                a = sum(L[0])
+                if a <= max(map(sum, L[1:])): continue                        # SoC용이 늘 가장 크다
+                T = [sum(z) for z in zip(*L)]
+                if any(all(abs(x - y) < .16 for x, y in zip(T, w)) for j, w in enumerate(W) if abs(j - i) >= n or j < i) and (best is None or a > sum(best[0])): best = L
+        if best: return best[0], best[1]
+    return None
+
+
+def tst(d, raw):
+    """테스트 장비 매출. 어드반테스트(bil JPY)는 분기 발표 자료 PDF 의 그림 숫자(자료마다 최근 5~9개 분기가 들어 있어 서로 맞춰 본다), 테라다인(mil USD)은 XBRL 의 제품별 매출"""
+    A = raw.setdefault("tst", {"adv": {}, "ter": {}})
+    prev = lambda q, k: "%dQ%02d" % ((qkey(q) - 1 - k) % 4 + 1, (qkey(q) - 1 - k) // 4)
+    B = "https://www.advantest.com"
+    L = sorted({(m[1], u) for u in re.findall(r'href="([^"]+\.pdf)', get(B + "/en/investors/ir-library/result/").decode("utf-8", "replace")) for m in [re.search(r"BIZ_(\d{6})_slide", u)] if m and m[1] > "200401"})
+    if len(L) < 20: raise RuntimeError("어드반테스트 발표 자료 목록이 줄어듦 %d" % len(L))
+    for day, u in L:
+        if u in A["adv"]: continue
+        import pypdf
+        P = [re.sub(r"\s+", " ", p.extract_text()) for p in pypdf.PdfReader(io.BytesIO(get(B + urllib.parse.quote(u)))).pages]
+        got = next(filter(None, (adv_split(t) for t in P if re.search(r"Quarterly Sales\b(?! by Region)", t) and "SoC" in t)), None)
+        if not got: raise RuntimeError("어드반테스트 %s 발표 자료에서 SoC·메모리 매출을 못 읽음" % day)
+        n = (int(day[2:4]) - 1) // 3
+        A["adv"][u] = ["%dQ%02d" % (n or 4, int(day[:2]) - (not n)), *got]
+        print("어드반테스트", A["adv"][u], flush=True)
+        time.sleep(.5)
+    S = {"SoC용": {}, "메모리용": {}}
+    for q, *g in sorted(A["adv"].values(), key=lambda z: qkey(z[0])):
+        for k, v in zip(S, g):
+            for i, x in enumerate(reversed(v)):
+                o = S[k].get(prev(q, i))
+                if o is not None and abs(o - x) > .15: print("::warning::어드반테스트 %s %s 값이 바뀜 %s → %s (%s 자료)" % (prev(q, i), k, o, x, q))
+                S[k][prev(q, i)] = x
+    x = xseg(97210, {"SoC용": r"semiconductortest\|(?:soc|system-?on-?a-?chip.*)", "메모리용": r"memory\|semiconductortest"}, A["ter"])
+    print("테라다인", {k: {q: round(v[q] / 1e6) for q in sorted(v, key=qkey)} for k, v in x.items()})
+    for n, s in (("어드반테스트", S), ("테라다인", x)):
+        for k in S:
+            s[k] = {q: v for q, v in s.get(k, {}).items() if qkey(q) >= qkey("1Q18")}
+            z = sorted(s[k], key=qkey)
+            if not z or len(z) != qkey(z[-1]) - qkey("1Q18") + 1: raise RuntimeError("%s %s 매출에 빈 분기가 있음 %s" % (n, k, z))
+            if min(s[k].values()) <= 0: raise RuntimeError("%s %s 매출이 이상함" % (n, k))
+    d["adv"] = keep(d.get("adv"), table(S, 1, nd=1), "adv")
+    d["tery"] = keep(d.get("tery"), table(x, 1e6, nd=1), "tery")
+
+
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
 def stale(d):
@@ -1955,7 +2011,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
