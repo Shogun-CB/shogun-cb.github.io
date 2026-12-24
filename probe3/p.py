@@ -146,17 +146,41 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import base64,time
-    from PIL import Image
-    B="https://blog.checkpoint.com/wp-content/uploads/"
-    for im0 in ("2022/10/Picture1-2.png","2023/01/sum1.jpg","2023/07/Overall-Global-Attacks.jpg","2023/10/Picture1-1.png","2024/04/sts1.png","2024/07/q1-1.png","2024/10/global-attacks-Q3-2024-fixed.png","2025/04/q1-stats-pic-1.png","2025/07/q2-attack-pic-1.png","2025/08/monthly-attack-july-1.png"):
-        time.sleep(4)
+    import time
+    H={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140 Safari/537.36","Accept":"text/html,*/*"}
+    def tx(u):
+        b=get(u,h=H).decode("utf-8","replace")
+        return b,re.sub(r"\s+"," ",html.unescape(re.sub(r"(?s)<(script|style).*?</\1>|<[^>]+>"," ",b)))
+    L=[]
+    for u in ("https://www.coveware.com/ransomware-quarterly-reports","https://coveware.com/ransomware-quarterly-reports","https://www.coveware.com/sitemap.xml","https://coveware.com/sitemap.xml","https://coveware.com/post-sitemap.xml"):
         try:
-            d=get(B+im0)
-            if not d: print("!!빈",im0); time.sleep(20); d=get(B+im0)
-            g=Image.open(io.BytesIO(d)).convert("RGB"); g.thumbnail((900,900)); o=io.BytesIO(); g.save(o,"JPEG",quality=60); s=base64.b64encode(o.getvalue()).decode()
-            print("<<B64 %s"%im0.replace("/","_"))
-            for i in range(0,len(s),4000): print(s[i:i+4000])
-            print("B64>>")
-        except Exception as e: print("!img",im0,repr(e)[:200])
+            b,t=tx(u); k=re.findall(r'https?://(?:www\.)?coveware\.com/(?:blog/)?20\d\d/[^"<\s\']+|/blog/20\d\d/[^"<\s\']+',b); print("@@IDX",u,len(b),len(k)); L+=k
+        except Exception as e: print("!!",u,e)
+    S={}
+    for u in L:
+        if u.startswith("/"): u="https://www.coveware.com"+u
+        m=re.search(r"/(20\d\d)/0?(\d+)/(?:\d+/)?([^/?#]+)",u)
+        if m: S.setdefault((int(m[1]),int(m[2]),m[3][:40]),u)
+    for k in sorted(S):
+        u=S[k]
+        if k[0]>2025 : continue
+        try: b,t=tx(u)
+        except Exception as e: print("!!",u,e); continue
+        g=[t[max(0,m.start()-140):m.end()+260] for m in re.finditer(r"(?i)average ransom payment|median ransom payment|average payment|average ransom",t) if re.search(r"\$\d",t[max(0,m.start()-140):m.end()+260])]
+        if g:
+            print("@@",k,u)
+            for x in g[:4]: print("   >",x)
+        time.sleep(1)
+    for q in ("2022-q4","2023-q1","2023-q2","2023-q3","2023-q4","2024-q1","2024-q2"):
+        for f in ("https://blog.cloudflare.com/ddos-threat-report-%s/"%q,"https://blog.cloudflare.com/ddos-threat-report-for-%s/"%q):
+            try: b,t=tx(f)
+            except Exception as e: print("!!",f,str(e)[:80]); continue
+            print("@@CF",f,len(t))
+            for m in list(re.finditer(r"[^.]{0,250}(?:[Nn]etwork-layer|L3/4)[^.]{0,120}(?:%| million)[^.]{0,200}",t))[:12]: print("   >",m[0])
+            break
+    for u in ("https://www.newsis.com/view/NISX20230731_0002396411","https://www.kisa.or.kr/20205/form?postSeq=1022","https://byline.network/2023/07/31-172"):
+        try: b,t=tx(u)
+        except Exception as e: print("!!",u,str(e)[:80]); continue
+        print("@@KR",u,len(t))
+        for m in list(re.finditer(r"[^.]{0,160}\d{3}건[^.]{0,200}",t))[:8]: print("   >",m[0])
 globals()[sys.argv[1]]()
