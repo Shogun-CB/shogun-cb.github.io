@@ -12,7 +12,6 @@ leak    해브아이빈폰드(HIBP)에 새로 등록된 개인정보 유출 사�
 taiwan  대만 보안장비 제조사 란너·에이윈 월매출. 거래소 공개 자료에서 새 달을 붙인다
 health  미국 보건복지부에 신고된 의료정보 유출(500명 이상). 신고한 달별 건수와 피해자 수. 사이트가 화면으로만 자료를 줘서 플레이라이트로 받는다
 fund    핀포인트: 보안 스타트업 투자금(mil USD)과 인수 건수, 달별
-phish   피싱방지실무그룹(APWG) 분기 보고서 PDF 에서 달별 피싱 사이트 수를 읽는다. 새 분기 보고서가 뜨면 붙인다
 cyins   마시 글로벌 보험지수: 사이버 보험료 등락률(YoY). 첫 화면이 새 분기로 바뀌면 붙인다
 coin    디파이라마: 가상자산 해킹 건수와 피해액(mil USD), 달별
 kevco   kev 목록을 회사별·분기별로 센다
@@ -287,37 +286,6 @@ def fund(d):
     if len(x) < 71 or len(x) != (int(x[-1][:4]) - 2021) * 12 + int(x[-1][5:]):
         raise RuntimeError("빠진 달이 있음: %d" % len(x))
     d["fund"] = {"x": x, "v": [m[k][0] for k in x], "m": [m[k][1] for k in x]}
-
-
-def phish(d):
-    import io, re
-    from pypdf import PdfReader
-    old = d.get("phish", {"x": [], "v": []})
-    m = dict(zip(old["x"], old["v"]))
-    y, q = 2022, 1
-    while (y, q) < (NOW.year, (NOW.month + 2) // 3):
-        ks = ["%d-%02d" % (y, q * 3 - 2 + i) for i in range(3)]
-        if not all(k in m for k in ks):
-            try:
-                b = get("https://docs.apwg.org/reports/apwg_trends_report_q%d_%d.pdf" % (q, y), headers=BR, tries=2)
-            except Exception as e:
-                age = (NOW.date() - datetime.date(y + q // 4, q * 3 % 12 + 1, 1)).days
-                if age < 150:                 # 보고서는 분기가 끝나고 두세 달 뒤에 나온다
-                    print("phish %dQ%d 아직 없음" % (q, y)); break
-                raise
-            t = "\n".join(g.extract_text() or "" for g in PdfReader(io.BytesIO(b)).pages[:6])
-            f = re.search(r"Number of unique phishing Web ?sites[^\d]*([\d,]{6,}) +([\d,]{6,}) +([\d,]{6,})", t, re.I)
-            if not f:
-                raise RuntimeError("%dQ%d 보고서에서 숫자를 못 찾음" % (q, y))
-            m.update({k: int(v.replace(",", "")) for k, v in zip(ks, f.groups())})
-        y, q = (y, q + 1) if q < 4 else (y + 1, 1)
-    x = sorted(m)
-    d["phish"] = {"x": x, "v": [m[k] for k in x]}
-
-
-# 마시 분기 보도자료에서 옮긴 지난 분기 값, %
-CYINS = [("3Q22", 53), ("4Q22", 28), ("1Q23", 11), ("2Q23", 1), ("3Q23", -2), ("4Q23", -3), ("1Q24", -6), ("2Q24", -6), ("3Q24", -6), ("4Q24", -7),
-         ("1Q25", -6), ("2Q25", -7), ("3Q25", -6), ("4Q25", -7), ("1Q26", -5), ("2Q26", -4), ("3Q26", -4)]
 
 
 def cyins(d):
