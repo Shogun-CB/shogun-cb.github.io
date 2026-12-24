@@ -19,8 +19,8 @@ const S = {
       d[i].id = 'shot0'; d[i + 1].id = 'shot1';
     }}},
   screen: {url: E + 'Screening-Samurai/', ready: '#watch .wr', cut: '.wr',
-    pc: {w: 1060, k: 1.65, r: BIG, at: '#watch', pad: [6, 12]},
-    m: {w: 340, phone: 1, k: 2.1, r: PHONE, at: '#watch', pad: [2, 4]}},
+    pc: {w: 1130, k: 1.6, r: BIG, at: '#watch', pad: [6, 12]},             // 카드 두 줄이 되는 너비
+    m: {w: 390, phone: 1, k: 1.85, r: PHONE, at: '#watch', pad: [2, 4]}},
   tech: {url: 'https://shogun-cb.github.io/tech-samurai/#lead', ready: 'table td', cut: 'tr',
     // 가장 최근 주가 맨 아래라, 오래된 주를 접어 최근 n주만 남긴다
     prep: n => {
