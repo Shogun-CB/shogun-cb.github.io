@@ -213,13 +213,17 @@ def fresh(c, pad=0):
 
 
 # ---------- 받기 ----------
+class Down(RuntimeError):
+    """사이트가 안 열림"""
+
+
 def curl(*a, out=None, tries=5, sec=900):
     for i in range(tries):
         p = subprocess.run(["curl", "-sSfL", "--connect-timeout", "30", "-m", str(sec), "-A", UA, "-e", PAGE, *(["-o", out] if out else []), *a], capture_output=True)
         if not p.returncode:
             return p.stdout.decode("utf-8", "replace")
         time.sleep(6 * (i + 1))
-    raise RuntimeError(f"못 받음 {a[-1][:90]}: {p.stderr.decode('utf-8', 'replace')[-200:]}")
+    raise Down(f"못 받음 {a[-1][:90]}: {p.stderr.decode('utf-8', 'replace')[-200:]}")
 
 
 def files():
@@ -501,14 +505,22 @@ def code(P, now, L, known):
 
 
 def update():
-    """새 달이 있으면 표에 붙이고, 있든 없든 data.json 은 다시 고른다"""
+    """새 달이 있으면 표에 붙이고, 있든 없든 data.json 은 다시 고른다. 공공데이터포털이 안 열리면 쌓아 둔 표로 고르고 다음 날 다시 본다"""
     to, P = load()
-    known, L, F = knows(), listing(), [(ymof(n), pk) for pk, n in files()]
-    if not F[0][0]:
+    known, L, F, was = knows(), listing(), [], to
+    try:
+        F = [(ymof(n), pk) for pk, n in files()]
+    except Down as e:
+        print("공공데이터포털이 안 열림:", e)
+    if F and not F[0][0]:
         raise RuntimeError("새 파일의 이름 모양이 바뀌어 어느 달인지 모름")
     new = sorted((m, pk) for m, pk in F if m and m > to)
     for m, pk in new:
-        ym, R = slim(pk)
+        try:
+            ym, R = slim(pk)
+        except Down as e:
+            print("새 파일을 못 받음:", e)
+            break
         if ym != before(to, -1):
             raise RuntimeError(f"달이 이어지지 않음: {to} 다음에 {ym}")
         a = sum(e["v"][0] or 0 for e in P)
@@ -523,13 +535,13 @@ def update():
         to = ym
         print("못 찾은 상장사", len(miss), ", ".join(r["Name"] for r in miss))
     pick(to, P, L, known)
-    if new:
+    if to != was:
         save(to, P)
         return
     today = datetime.date.today().isoformat()
     print("새 달 없음")
     if today[8:] == "28" and to < before(today[:7]):   # 보통 26일 전에 올라온다. 하루만 알린다
-        return f"공공데이터포털에 {before(today[:7])} 자료가 아직 안 올라옴"
+        return f"공공데이터포털에 {before(today[:7])} 자료를 아직 못 받음"
 
 
 def read(f):
