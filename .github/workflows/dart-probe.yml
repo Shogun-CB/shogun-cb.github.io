@@ -5,7 +5,7 @@ concurrency: {group: dart-probe}
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 200
     env: {NODE_PATH: /tmp/pw/node_modules, PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"}
     steps:
       - uses: actions/checkout@v4
@@ -15,23 +15,15 @@ jobs:
       - name: 옛 분기 받기
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          stop=
-          for y in 25; do
-            export DART_DIR=/tmp/dart$y; : > /tmp/get.txt; mkdir -p $DART_DIR
-            for q in 1Q$y 2Q$y 3Q$y 4Q$y; do
-              [ $q = 4Q26 ] && continue
-              python3 -c "import json,os,sys; p='bio-samurai/raw/korea.json'; sys.exit(not(os.path.exists(p) and '$q' in json.load(open(p)).get('krx',{}).get('file',{})))" && { echo "$q 이미 있음" >> /tmp/get.txt; continue; }
-              timeout 420 node bio-samurai/dart.mjs $DART_DIR $q 2>&1 | grep "^$q\|Error" >> /tmp/get.txt || true
-              if [ ! -f $DART_DIR/$q.txt ]; then sleep 120; timeout 420 node bio-samurai/dart.mjs $DART_DIR $q 2>&1 | grep "^$q\|Error" >> /tmp/get.txt || true; fi
-              if [ ! -f $DART_DIR/$q.txt ]; then stop=1; break; fi
-              sleep 15
-            done
-            echo "::notice title=받기 $y::$(tr '\n' ' ' < /tmp/get.txt | cut -c1-900)"
-            if ls $DART_DIR/*.txt > /dev/null 2>&1; then
-              python3 -u bio-samurai/update.py krx > /tmp/krx.txt 2>&1 || true
-              echo "::notice title=정리 $y::$(tail -4 /tmp/krx.txt | tr '\n' ' ' | cut -c1-900)"
-              git add bio-samurai/raw/korea.json; git commit -qm "국내 손익계산서 $y년" && git push -q origin HEAD:refs/heads/claude/bio-dart-probe || true
+          D=/tmp/dart; mkdir -p $D; bad=0
+          for q in 3Q22 4Q22 3Q23 4Q23 3Q21 4Q21 3Q19 4Q19 1Q22 2Q22 3Q24 4Q24 1Q24 2Q24 3Q25 4Q25 1Q25 2Q25 3Q20 4Q20 1Q20 2Q20 1Q23 2Q23 1Q21 2Q21 1Q19 2Q19; do
+            [ -f probe/$q.json.gz ] && continue
+            timeout 420 node bio-samurai/dart.mjs $D $q > /tmp/get.txt 2>&1 || true
+            [ -f $D/$q.txt ] || { sleep 120; timeout 420 node bio-samurai/dart.mjs $D $q > /tmp/get.txt 2>&1 || true; }
+            if [ -f $D/$q.txt ] && python3 probe/extract.py $D $q > /tmp/ex.txt 2>&1; then
+              bad=0; rm -f $D/$q.zip; git add probe; git commit -qm "뽑음 $q"; git push -q origin HEAD:refs/heads/claude/bio-dart-probe || true
+            else
+              bad=$((bad+1)); echo "::warning title=못 받음 $q::$(tail -3 /tmp/get.txt /tmp/ex.txt 2>/dev/null | tr '\n' ' ' | cut -c1-600)"; [ $bad -ge 3 ] && exit 1
             fi
-            [ -n "$stop" ] && { echo "::warning title=멈춤::$y"; break; }
-            sleep 20
+            sleep 15
           done
