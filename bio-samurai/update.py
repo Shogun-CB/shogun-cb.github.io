@@ -22,7 +22,7 @@ money.py  새 기술 약 매출, 제약사가 돈을 쓴 곳, 신약 하나에 �
 import collections, concurrent.futures, csv, datetime, io, json, os, re, statistics, sys, time, urllib.error, urllib.parse, zipfile
 
 from kit import *
-import firm, medai, money, paper, trade, trial
+import firm, korea, medai, money, paper, trade, trial
 
 
 # ---------- 회사 실적 ----------
@@ -450,7 +450,7 @@ def ai(d, raw):
 
 
 JOBS = [co, comap, seg, nhp, fd, ct, fda, pipe, ai]
-PART = {"base": JOBS, **{m.__name__: m.JOBS for m in (firm, trial, trade, medai, paper, money)}}          # 묶음마다 받아 둔 옛 분기를 raw/이름.json 에 따로 둔다
+PART = {"base": JOBS, **{m.__name__: m.JOBS for m in (firm, trial, trade, medai, paper, money, korea)}}          # 묶음마다 받아 둔 옛 분기를 raw/이름.json 에 따로 둔다
 size = lambda o: sum(map(size, o.values() if isinstance(o, dict) else o)) if isinstance(o, (dict, list)) else o not in (None, 0, "")
 
 
