@@ -22,8 +22,8 @@ const BIN=[['월',s=>/^\d\d\.\d\d\.\d\d$/.test(s)&&`${s.slice(0,2)}년 ${+s.slic
 /* half: 폰에서 자릿수가 많은 차트만 반기까지 묶는다. 기간의 마지막 값(end)을 찍을 때만 쓴다 */
 const HALF=['반기',s=>{const m=s.match(/^(\d)Q(\d\d)$/);return m&&(m[1]<3?1:2)+'H'+m[2]}];
 function pack(o,a,b,cap,ex=0){
- /* 달을 분기로 묶을 때 첫 분기도 석 달을 다 채운다. 한두 달 평균이 그 분기 값처럼 보이지 않게 */
- if((b-a+1>cap||ex)&&!o.join&&/월$/.test(o.x[a]))while(a&&!/ (1|4|7|10)월$/.test(o.x[a]))a--;
+ /* 달을 분기로 묶을 때 양 끝 분기도 석 달을 다 채운다. 한두 달 평균이 그 분기 값처럼 보이지 않게 */
+ if((b-a+1>cap||ex)&&!o.join&&/월$/.test(o.x[a])){while(a&&!/ (1|4|7|10)월$/.test(o.x[a]))a--;while(b<o.x.length-1&&!/ (3|6|9|12)월$/.test(o.x[b]))b++}
  let x=o.x.slice(a,b+1),at=x.map((_,i)=>i),nm='';
  while((x.length>cap||ex-->0)&&!o.join){const k=BIN.find(([,g])=>g(x[0]))||(o.half&&HALF[1](x[0])&&HALF);if(!k)break;const nx=[],to=x.map(q=>{const t=k[1](q);if(nx.at(-1)!=t)nx.push(t);return nx.length-1});at=at.map(i=>to[i]);x=nx;nm=k[0]+'별'}
  if(!nm)return null;
