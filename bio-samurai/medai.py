@@ -1,17 +1,11 @@
-"""Bio Samurai 추가 자료: 의료 AI, 진단, 병원, 그리고 AI 가 바이오를 정말 바꾸는지 보는 신호
+"""의료 AI 와 진단: AI 의료기기 허가, 병원이 AI 에 맡긴 분석, 피로 하는 암 검사, 실적 발표문 속 AI
 
 aidev  미국 FDA 가 허가한 AI 의료기기: 쓰임새, 회사 나라, AI 비중, 심사 기간 (openFDA)
-aiuse  최근 2주 안에 일에 AI 를 쓴 미국 사업체 비율: 전체, 병·의원, 요양시설, 전문 서비스 (미국 인구조사국 BTOS)
-ffr    하트플로가 병원에 해 준 AI 심장 혈관 분석 건수 (10-Q, 10-K)
-hosp   수술 로봇 다빈치(인튜이티브)와 AI 뇌파 장비(세리벨)를 쓰는 병원 (8-K 실적 발표문)
-blood  혈액 암 검사 건수: 나테라, 가던트, 그레일 (8-K 실적 발표문)
+cases  병원이 AI 에 맡긴 분석 건수: 하트플로 심장 혈관, 소피아 제네틱스 유전자 (10-Q, 6-K, 20-F)
+blood  피로 하는 암 검사 건수: 나테라, 가던트, 그레일 (8-K 실적 발표문)
 medco  AI 로 진단하는 회사 매출 (어닝사무라이 자료, 래드넷은 미국 증권거래위원회 XBRL)
-talk   실적 발표문에서 AI 를 사업으로 말한 헬스케어 회사 비율 (8-K 실적 발표문)
-kit    의료 영상 AI, 유전체·세포 AI, AI 연구 비서 내려받기 (PyPI, ClickHouse 공개 창고)
-repo   깃허브에 새로 올라온 유전자 분석·의료 영상·신약 발굴 프로그램 수 (GitHub 검색)
-mjob   미국 채용 공고 지수: 의사, 의료 사무, 과학 연구직 (인디드 하이어링랩)
-cell   공개된 유전자 활동 실험 묶음, 그 가운데 세포 하나하나를 잰 것 (미국 국립보건원 GEO)"""
-import collections, concurrent.futures, csv, datetime, io, json, os, re, statistics, sys, time, urllib.parse, xml.etree.ElementTree as E, zipfile
+talk   실적 발표문에서 AI 를 사업으로 말한 헬스케어 회사 비율 (8-K 실적 발표문)"""
+import collections, concurrent.futures, datetime, json, re, statistics, time
 
 from kit import *
 
@@ -76,72 +70,6 @@ def aidev(d, raw):
     d["aiday"] = {"x": x, "v": {"AI 의료기기": [statistics.median(day[q]) for q in x], "다른 의료기기": [N[q][1] for q in x]}}
 
 
-# ---------- 일터의 AI 사용 (미국 인구조사국 BTOS, 2주마다) ----------
-BT = "https://www.census.gov/hfp/btos/downloads/"
-USE = {"전체 업종": ("National", "National Estimates", None, ""), "병·의원": ("Subsector", "Subsector Estimates", "Subsector", "621"), "요양시설": ("Subsector", "Subsector Estimates", "Subsector", "623"),
-       "전문 서비스(법률·회계·연구)": ("Subsector", "Subsector Estimates", "Subsector", "541")}
-
-
-def xlsx(b, only):
-    """엑셀 파일에서 only 에 든 시트만 {이름: 줄들}. 표준 라이브러리만 쓴다"""
-    N, z = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}", zipfile.ZipFile(io.BytesIO(b)); ss, out = [], {}
-    if "xl/sharedStrings.xml" in z.namelist(): ss = ["".join(t.text or "" for t in e.iter(N + "t")) for e in E.fromstring(z.read("xl/sharedStrings.xml")).iter(N + "si")]
-    rel = {r.get("Id"): r.get("Target") for r in E.fromstring(z.read("xl/_rels/workbook.xml.rels"))}
-    for s in E.fromstring(z.read("xl/workbook.xml")).iter(N + "sheet"):
-        if s.get("name") not in only: continue
-        p, rows = rel[s.get("{http://schemas.openxmlformats.org/officeDocument/2006/relationships}id")].lstrip("/"), []
-        with z.open(p if p.startswith("xl/") else "xl/" + p) as f:
-            for _, e in E.iterparse(f):
-                if e.tag != N + "row": continue
-                r = {}
-                for c in e.iter(N + "c"):
-                    k = 0
-                    for h in re.match(r"[A-Z]+", c.get("r")).group(): k = k * 26 + ord(h) - 64
-                    v, t = c.find(N + "v"), c.get("t")
-                    r[k - 1] = "".join(a.text or "" for a in c.iter(N + "t")) if t == "inlineStr" else None if v is None else ss[int(v.text)] if t == "s" else v.text
-                rows.append(r); e.clear()
-        w = max((max(r, default=0) for r in rows), default=0) + 1; out[s.get("name")] = [[r.get(k) for k in range(w)] for r in rows]
-    return out
-
-
-def yes(rows, key, code):
-    """'지난 2주 동안 AI 를 썼다' 줄을 {조사 회차: %}. S(표본이 적어 감춤)와 점(안 물음)은 버린다"""
-    h, o = rows[0], {}; q, a = h.index("Question"), h.index("Answer")
-    for r in rows[1:]:
-        t = str(r[q] or "")
-        if r[a] == "Yes" and (not key or str(r[h.index(key)]) == code) and t.startswith("In the last two weeks") and ("in any of its business functions" in t or "in producing goods or services" in t):
-            o.update({c: float(v[:-1]) for c, v in zip(h, r) if re.fullmatch(r"20\d{4}", str(c)) and re.fullmatch(r"[\d.]+%", str(v))})
-    return o
-
-
-def aiuse(d, raw):
-    """2025년 11월부터 질문이 '물건·서비스를 만들 때'에서 '회사 일 어디서든'으로 넓어져 앞뒤를 이으면 안 된다 → cut"""
-    R = raw.setdefault("btos", {})
-    if "day" not in R:                                   # 옛 질문 자료는 더 안 바뀐다
-        B = xlsx(get(BT + "AI%20Core%20Questions.xlsx", timeout=240), {v[1] for v in USE.values()} | {"Collection and Reference Dates"})
-        R["old"] = {n: yes(B[s], k, c) for n, (_, s, k, c) in USE.items()}; R["day"] = days(B["Collection and Reference Dates"])
-    new = {}
-    for f in ("National", "Subsector"):
-        B = xlsx(get(BT + f + ".xlsx", timeout=240), {"Response Estimates", "Collection and Reference Dates"}); R["day"].update(days(B["Collection and Reference Dates"]))
-        new.update({n: yes(B["Response Estimates"], k, c) for n, (g, _, k, c) in USE.items() if g == f})
-    S = {n: collections.defaultdict(list) for n in USE}
-    for n in USE:
-        for c, v in {**R["old"][n], **new[n]}.items():
-            if c in R["day"]: S[n][qof(R["day"][c])].append(v)
-    x = quarters("4Q23", done(20)); v = {n: [round(sum(s[q]) / len(s[q]), 1) if len(s[q]) > 1 else None for q in x] for n, s in S.items()}      # 3Q23 은 회차가 하나뿐
-    for n in USE: check(n, v[n], 1)
-    d["aiuse"] = {"x": x, "v": v, "cut": ["4Q25"]}
-
-
-def days(rows):
-    """{조사 회차: 조사가 끝난 날}. 옛 파일은 글자 날짜, 새 파일은 엑셀 날짜 번호"""
-    H = [str(c or "").strip().lower() for c in rows[0]]; c, e, o = H.index("smpdt"), H.index("col end"), {}
-    for r in rows[1:]:
-        if re.fullmatch(r"20\d{4}", str(r[c])) and r[e]:
-            o[r[c]] = str(datetime.date(1899, 12, 30) + datetime.timedelta(int(r[e]))) if r[e].isdigit() else str(datetime.datetime.strptime(r[e].strip(), "%m/%d/%Y").date())
-    return o
-
-
 # ---------- 실적 발표문 ----------
 def news(cik, R, pick, since="2018-04-01"):
     """실적 발표 8-K(항목 2.02)마다 붙임 글을 pick 에 넘겨 결과만 raw 에 둔다 → [(접수일, 결과)]"""
@@ -204,51 +132,35 @@ def blood(d, raw):
     d["blood"] = {"x": x, "v": v}
 
 
-def davinci(T):
-    t, o = " ".join(T), {}
-    m = re.search(r"grew its (?:da Vinci [Ss]urgical [Ss]ystem )?installed base to ([\d,]+) systems as of (\w+ \d+, 20\d\d)[^.]*? compared with ([\d,]+) as of", t)
-    if m: o["대"], o["전"] = num(m[1]), num(m[3])
-    m = re.search(r"(?:placed|shipped) ([\d,]+) da Vinci [Ss]urgical [Ss]ystems", t)
-    if m: o["새"] = num(m[1])
-    m = re.search(r"[Dd]a Vinci procedures (grew|increased|decreased|declined) (?:approximately |nearly |about )?(\d+)%", t)
-    if m: o["술"] = int(m[2]) * (-1 if m[1] in ("decreased", "declined") else 1)
-    return o
-
-
-def hosp(d, raw):
-    R = raw.setdefault("hosp", {}); s = collections.defaultdict(dict)
-    for day, o in news(1035267, R.setdefault("ISRG", {}), davinci):
-        q = told(day)
-        if "대" in o: s["대"][q] = o["대"]; s["대"].setdefault(back(q, 4), o["전"])
-        for k in ("새", "술"):
-            if k in o: s[k][q] = o[k]
-    x = quarters("1Q18", max(s["새"], key=qkey)); v = {n: [s[k].get(q) for q in x] for k, n in (("새", "새로 놓은 로봇"), ("대", "깔려 있는 로봇"), ("술", "로봇 수술 건수 YoY"))}
-    check("다빈치", v["새로 놓은 로봇"], 100, len(x)); check("다빈치 설치", v["깔려 있는 로봇"], 4000, len(x)); check("다빈치 수술", v["로봇 수술 건수 YoY"], -30, len(x))
-    e = {}
-    for day, o in news(1861107, R.setdefault("CBLL", {}), lambda T: [num(m) for m in re.findall(r"with ([\d,]+) total active accounts", " ".join(T))[:1]]):
-        if o: e[told(day)] = o[0]
-    y = quarters("3Q24", max(e, key=qkey)); w = [e.get(q) for q in y]; check("세리벨", w, 400, len(y))
-    for q in (x[-1], y[-1]):
-        if qkey(q) < qkey(done(60)): raise RuntimeError("새 분기 발표문을 못 읽음: %s" % q)
-    d["robot"], d["eeg"] = {"x": x, "v": v}, {"x": y, "v": {"세리벨 AI 뇌파 장비를 쓰는 병원": w}}
-
-
-# ---------- AI 심장 혈관 분석 건수 ----------
-def ffr(d, raw):
-    """하트플로는 의사가 분석을 하나 받을 때마다 돈을 받는다. 10-Q, 10-K 에 분기별 유료 분석 건수 표가 있다"""
-    R, s = raw.setdefault("ffr", {}), {}
+# ---------- 병원이 AI 에 맡긴 분석 건수 ----------
+def cases(d, raw):
+    """하트플로(심장 CT 를 받아 막힌 혈관을 계산)와 소피아 제네틱스(유전자 검사 자료를 읽음). 둘 다 한 건마다 돈을 받아 보고서에 분기 건수를 적는다"""
+    arc = "https://www.sec.gov/Archives/edgar/data/%d/%s/%s"; H, h = raw.setdefault("ffr", {}), {}
     for t in I.sec_docs(1464521, ("10-Q", "10-K")):
-        if t[3] in R: continue
-        x = I.flat(get("https://www.sec.gov/Archives/edgar/data/1464521/%s/%s" % (t[3].replace("-", ""), t[4]), timeout=180))
-        m = re.search(r"((?:Q\d 20\d\d\s+){4,})Revenue cases\s+((?:[\d,]{5,}\s+){4,})", x + " "); R[t[3]] = [t[1], {}]
-        if m:
-            q, v = re.findall(r"Q(\d) 20(\d\d)", m[1]), m[2].split()
-            if len(q) != len(v): raise RuntimeError("하트플로 표가 바뀜")
-            R[t[3]][1] = {"%sQ%s" % k: num(e) for k, e in zip(q, v)}
-    for day, o in sorted(R.values(), key=lambda e: e[0]): s.update(o)
-    x = quarters(min(s, key=qkey), max(s, key=qkey)); v = [s.get(q) for q in x]; check("하트플로", v, 15000, len(x), 12)
+        if t[3] in H: continue
+        x = I.flat(get(arc % (1464521, t[3].replace("-", ""), t[4]), timeout=180)); m = re.search(r"((?:Q\d 20\d\d\s+){4,})Revenue cases\s+((?:[\d,]{5,}\s+){4,})", x + " ")
+        q, v = (re.findall(r"Q(\d) 20(\d\d)", m[1]), m[2].split()) if m else ([], [])
+        if len(q) != len(v): raise RuntimeError("하트플로 표가 바뀜")
+        H[t[3]] = [t[1], {"%sQ%s" % k: num(e) for k, e in zip(q, v)}]
+    for day, o in sorted(H.values(), key=lambda e: e[0]): h.update(o)
+    G, Q, C, Y = raw.setdefault("soph", {}), {}, {}, {}      # 분기, 아홉 달 누적, 연간. 4분기는 연간에서 아홉 달을 뺀다
+    for t in I.sec_docs(1840706, ("6-K", "20-F")):
+        if t[3] in G or t[1] < "2021-08" or t[0] == "6-K" and t[1][5:7] not in ("04", "05", "07", "08", "09", "10", "11"): continue          # 실적을 내는 달의 6-K 만 본다
+        if t[0] == "20-F": x = I.flat(get(arc % (1840706, t[3].replace("-", ""), t[4]), timeout=240))
+        else: x = " ".join(I.flat(e) for e in re.findall(r"<DOCUMENT>\s*<TYPE>EX-99.*?</DOCUMENT>", get(arc % (1840706, t[3].replace("-", ""), t[3] + ".txt"), timeout=240).decode("utf-8", "replace"), re.S))
+        G[t[3]] = [t[1], [[m[1][0].lower(), m[2], m[3].split(), [num(e) for e in m[4].split()]] for m in re.finditer(
+            r"(Three months|Year) ended (March|June|September|December) \d+,?(?: (?:Six|Nine) months ended \w+ \d+,?)? ((?:20\d\d ){2,4})(?:SOPHiA )?(?:DDM\S? )?Platform analysis volume\*? ((?:[\d,]{6,} ){2,4})", x + " ", re.I)]]; time.sleep(.12)
+    for day, L in sorted(G.values(), key=lambda e: e[0]):
+        for k, m, y, v in L:
+            for i, (a, e) in enumerate(zip(y, v)):
+                if k == "y": Y[a[2:]] = e
+                elif i < 2: Q["%dQ%s" % (("March", "June", "September").index(m.capitalize()) + 1, a[2:])] = e
+                elif m.capitalize() == "September": C[a[2:]] = e
+    Q.update({"4Q" + a: v - C[a] for a, v in Y.items() if a in C})
+    x = quarters("1Q21", max(h, key=qkey)); v = {"하트플로 (심장 혈관)": [h.get(q) for q in x], "소피아 제네틱스 (유전자)": [Q.get(q) for q in x]}
+    check("하트플로", v["하트플로 (심장 혈관)"], 15000, 12); check("소피아", v["소피아 제네틱스 (유전자)"], 50000, len(x))
     if qkey(x[-1]) < qkey(done(60)): raise RuntimeError("새 분기 보고서를 못 읽음")
-    d["ffr"] = {"x": x, "v": {"AI 심장 혈관 분석": v}}
+    d["cases"] = {"x": x, "v": v}
 
 
 # ---------- AI 로 진단하는 회사 매출 ----------
@@ -276,6 +188,7 @@ AIW = re.compile(r"\bartificial intelligence\b|\bmachine[- ]learning\b|\bdeep[- 
 # 법으로 붙이는 위험 문구(쉼표·세미콜론으로 이어진 목록)에 나온 AI 는 사업 이야기가 아니다
 BOIL = re.compile(r"risk|uncertaint|exacerbat|forward[- ]looking|cyber|adversarial|could cause|differ materially|malfeasance|breach|inability|infring|ability to|\bfail|\(\d{1,2}\)|\([ivx]{1,4}\)|privacy|introduced by competitors", re.I)
 NOTAI = re.compile(r"avian influenza|aromatase|insemination", re.I)
+FIN = 4                                                  # 재무 낱말이 이보다 많아야 실적 발표문으로 본다 (예고 발표는 0~3, 실적 발표문은 6 이상)
 
 
 def talkpick(T):
@@ -291,11 +204,11 @@ def talkpick(T):
 
 def talk(d, raw):
     R, G = raw.setdefault("talk", {}), {g: dict(e.split("=") for e in s.split()) for g, s in TALK.items()}; new = done(12); B = {}
-    late = [(t, int(c)) for g in G.values() for t, c in g.items() if "all" not in R.setdefault(t, {}) or not any(told(e[0]) == new and e[1][0] > 9 for k, e in R[t].items() if k != "all")]      # 새 분기를 아직 못 받은 회사만 본다
+    late = [(t, int(c)) for g in G.values() for t, c in g.items() if "all" not in R.setdefault(t, {}) or not any(told(e[0]) == new and e[1][0] > FIN for k, e in R[t].items() if k != "all")]      # 새 분기를 아직 못 받은 회사만 본다
     with concurrent.futures.ThreadPoolExecutor(3) as ex: list(ex.map(lambda e: news(e[1], R[e[0]], talkpick), late))
     for t in R:
         for k, e in R[t].items():
-            if k == "all" or e[1][0] < 10: continue       # 재무제표가 없는 예고 발표는 뺀다
+            if k == "all" or e[1][0] <= FIN: continue     # 재무제표가 없는 예고 발표는 뺀다
             q = told(e[0])
             if (t, q) not in B or e[1][0] > B[t, q][0]: B[t, q] = e[1]
     x = quarters("1Q18", new); have = lambda q: sum((t, q) in B for g in G.values() for t in g)
@@ -308,66 +221,4 @@ def talk(d, raw):
     d["talk2"] = {"x": x, "v": {"사업으로 말한 제약사": [sum(e[1] > 0 for e in a[q]) for q in x], "위험 문구에만 넣은 제약사": [sum(e[1] == 0 < e[2] for e in a[q]) for q in x], "말하지 않은 제약사": [sum(e[1] + e[2] == 0 for e in a[q]) for q in x]}}
 
 
-# ---------- 내려받기 ----------
-KIT = {"의료 영상 AI": "monai nnunetv2 nnunet totalsegmentator", "유전체·세포 AI": "scvi-tools cellpose alphagenome enformer-pytorch borzoi-pytorch evo2 scgpt", "AI 연구 비서": "paper-qa tooluniverse biomni biomcp-python edison-client futurehouse-client"}
-
-
-def kit(d, raw):
-    """하루 내려받은 횟수를 묶음마다 더해, 분기 한가운데 날의 값을 쓴다. 자동 검사가 하루 이틀 몰아 받은 것에 안 흔들린다"""
-    lst = lambda s: ", ".join("'%s'" % p for p in s.split()); N = list(KIT)
-    sql = ("SELECT k, toString(toStartOfQuarter(date)) q, quantileExact(0.5)(c), count() FROM (SELECT multiIf(project IN (%s), 0, project IN (%s), 1, 2) k, date, sum(count) c FROM pypi.pypi_downloads_per_day_by_version_by_installer_by_type "
-           "WHERE project IN (%s) AND date >= '2021-01-01' AND installer NOT IN ('bandersnatch', 'z3c.pypimirror', 'Artifactory', 'devpi') GROUP BY k, date) GROUP BY k, q ORDER BY k, q FORMAT JSONCompact" % (lst(KIT[N[0]]), lst(KIT[N[1]]), lst(" ".join(KIT.values()))))
-    s = {n: {} for n in KIT}
-    for k, q, c, n in json.loads(get("https://sql-clickhouse.clickhouse.com/?user=demo&query=" + urllib.parse.quote(sql), timeout=240))["data"]:
-        if int(n) > 80: s[N[int(k)]][qof(q)] = int(c)    # 날짜가 빈 분기는 뺀다
-    x = quarters("1Q21", done(3)); v = {n: [e.get(q) for q in x] for n, e in s.items()}
-    for n in v: check(n, v[n], 500)
-    d["kit"] = {"x": x, "v": v}
-
-
-# ---------- 깃허브에 새로 올라온 프로그램 ----------
-TOPIC = {"유전자 자료 분석": "bioinformatics", "의료 영상": "medical-imaging", "신약 발굴": "drug-discovery"}
-
-
-def repo(d, raw):
-    """주제표를 단 공개 저장소를 만든 날로 센다. 끝난 분기는 한 번만 세어 raw 에 둔다. 토큰 없이는 1분에 10번까지라 천천히 묻는다"""
-    R, x = raw.setdefault("repo", {}), quarters("1Q18", done(3))
-    for n, t in TOPIC.items():
-        P = R.setdefault(n, {})
-        for q in x:
-            if q in P: continue
-            j = json.loads(get("https://api.github.com/search/repositories?per_page=1&q=" + urllib.parse.quote("topic:%s created:%s..%s" % (t, *ends(q))), timeout=60)); time.sleep(7)
-            if j.get("incomplete_results"): raise RuntimeError("깃허브가 덜 센 답을 줌")
-            P[q] = j["total_count"]
-    v = {n: [R[n][q] for q in x] for n in TOPIC}; check("깃허브", v["유전자 자료 분석"], 300); d["repo"] = {"x": x, "v": v}
-
-
-# ---------- 채용 ----------
-MJ = {"의사": "Physicians & Surgeons", "의료 사무(접수·보험 청구)": "Medical Information", "과학 연구직": "Scientific Research & Development"}
-
-
-def mjob(d, raw):
-    G, s = "https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/US/", {n: collections.defaultdict(list) for n in (*MJ, "전체 직종")}; w = {v: k for k, v in MJ.items()}
-    f = lambda u: csv.DictReader(io.StringIO(get(G + u, timeout=180).decode("utf-8-sig")))
-    for r in f("job_postings_by_sector_US.csv"):
-        if r["variable"] == "total postings" and r["display_name"] in w: s[w[r["display_name"]]][qof(r["date"])].append(float(r["indeed_job_postings_index"]))
-    for r in f("aggregate_job_postings_US.csv"):
-        if r["variable"] == "total postings" and r["indeed_job_postings_index_SA"]: s["전체 직종"][qof(r["date"])].append(float(r["indeed_job_postings_index_SA"]))
-    x = quarters("1Q20", done(3)); v = {n: [round(sum(e[q]) / len(e[q]), 1) if len(e[q]) > 50 else None for q in x] for n, e in s.items()}
-    for n in v: check(n, v[n], 20, len(x))
-    d["mjob"] = {"x": x, "v": v}
-
-
-# ---------- 공개된 유전자 활동 실험 ----------
-def cell(d, raw):
-    R, x = raw.setdefault("geo", {}), quarters("1Q18", done(5)); T = {"전체": "gse[ETYP]", "세포 하나하나를 잰 실험": 'gse[ETYP] AND "single cell"[All Fields]'}
-    for n, w in T.items():
-        P = R.setdefault(n, {})
-        for q in x:
-            if q in P and q not in x[-2:]: continue      # 공개한 날로 세므로 지난 분기는 거의 안 바뀐다
-            a, b = (e.strftime("%Y/%m/%d") for e in ends(q))
-            P[q] = int(json.loads(get("https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?" + urllib.parse.urlencode({"db": "gds", "retmode": "json", "rettype": "count", "term": '%s AND ("%s"[PDAT] : "%s"[PDAT])' % (w, a, b)}), timeout=90))["esearchresult"]["count"]); time.sleep(.4)
-    v = {n: [R[n][q] for q in x] for n in T}; check("GEO", v["전체"], 3000); check("GEO 단일세포", v["세포 하나하나를 잰 실험"], 500); d["cell"] = {"x": x, "v": v}
-
-
-JOBS = [aidev, aiuse, ffr, hosp, blood, medco, talk, kit, repo, mjob, cell]
+JOBS = [aidev, cases, blood, medco, talk]

@@ -94,8 +94,9 @@ function home(p){const n=innerWidth<=780?6:12,x=X.slice(-n),c=(t,v=t==null?null:
  co('실험','dna',['트위스트']);co('실험','tool',['써모피셔','다나허','애질런트','일루미나','브루커','레비티','바이오테크네','레플리젠','10x지노믹스']);
  co('비임상','pre',['찰스리버','우시앱텍','파마론','자오옌']);add('비임상','원숭이 수입','nhp',ser(D.nhp.x,D.nhp.y));
  if(D.ct)add('임상','새 임상시험','ct',ser(D.ct.x,D.ct.y));co('임상','cl',['아이큐비아','아이콘','메드페이스']);
- if(D.fda){const v=D.fda.v['전체'],y=v.map((_,i)=>i<3?null:v[i]+v[i-1]+v[i-2]+v[i-3]);add('승인','FDA 신약 승인 1년','fda',ser(D.fda.x,yoy(y,4)))}co('생산','cdmo',['삼성바이오로직스','우시바이오']);
- co('진단','dx',['템퍼스','나테라','가던트']);add('투자금','바이오 사모 투자금','fd',ser(D.fd.x,yoy(D.fd.v,4)));
+ if(D.fda){const v=D.fda.v['전체'],y=v.map((_,i)=>i<3?null:v[i]+v[i-1]+v[i-2]+v[i-3]);add('승인','FDA 신약 승인 1년','fda',ser(D.fda.x,yoy(y,4)))}co('생산','cdmo',['삼성바이오로직스','우시바이오']);if(D.imp)add('생산','미국 의약품 수입','imp',ser(D.imp.x,yoy(D.imp.v['전체'],4)));
+ const fm=(g,h,A,ns)=>A&&ns.forEach(k=>A.y[k]&&add(g,k,h,ser(A.x,A.y[k])));fm('제약사','pharma',D.f_ph,['일라이릴리','노보노디스크','존슨앤드존슨','머크','애브비','화이자','아스트라제네카','노바티스']);fm('국내','kr',D.f_kr,['셀트리온','유한양행','한미약품','SK바이오팜']);fm('중국','cn',D.f_cnq,['비원메디슨','헝루이제약']);
+ co('진단','dx',['템퍼스','나테라','가던트']);if(D.aidev)add('진단','AI 의료기기 허가','med',ser(D.aidev.x,yoy(yr4(D.aidev.v['전체']),4)));add('투자금','바이오 사모 투자금','fd',ser(D.fd.x,yoy(D.fd.v,4)));
  const e=sec(p,'바이오 한눈에'),wg=phone()?56:innerWidth<=1000?84:108,wi=phone()?86:innerWidth<=1000?124:162,z=phone()?12.5:innerWidth<=1000?14.5:18;
  const k=$(`<div class="card"><h2>매출과 지표 YoY <span>(단위: %)</span></h2><div class="key">${[['u2','20 이상'],['u1','5~20'],['u0','-5~5'],['d1','-20~-5'],['d2','-20 이하']].map(([a,t])=>`<span><i class="${a}"></i>${t}</span>`).join('')}</div><table class="ht"><colgroup><col class="g"><col class="i">${x.map(()=>'<col>').join('')}</colgroup><thead><tr><th></th><th></th>${x.map(q=>`<th>${q}</th>`).join('')}</tr></thead><tbody>${R.map(([g,i,h,v],j)=>`<tr${j&&R[j-1][0]!=g?' class="st"':''}><th style="font-size:${fit(g,wg,z,8)}px">${g}</th><th><a href="#${h}" style="font-size:${fit(i,wi,z,8.5)}px">${i}</a></th>${v.map(a=>{const[s,t]=c(a);return `<td class="${s}">${t}</td>`}).join('')}</tr>`).join('')}</tbody></table><div class="src" style="margin-top:8px">자료: 회사 공시, 미국 통계청, 미국 임상 등록부, 미국 식품의약국, 펍메드, 파이썬 패키지 저장소</div></div>`);e.append(k);
  notes(p,['분기','우시앱텍','서타라','바이오테크네','반기',...(D.fda?['승인']:[])])}
@@ -114,14 +115,12 @@ function cl(p){const s=sec(p,'임상 대행'),ns=['아이큐비아','아이콘',
  say(s,['임상 대행','제약사 대신 병원을 찾고 환자를 모아 사람 시험을 진행하는 일(CRO)'],['차트 뜻','사람 시험에 들어가는 약이 많을수록 매출이 늘어남'],['아이콘','3Q21에 경쟁사를 합병해 매출이 두 배로 뜀']);
  const K_={x:D.back.x,v:Object.fromEntries(['아이큐비아','아이콘','포트리아','메드페이스'].map(n=>[n,D.back.v[n].map(v=>v==null?null:v/1e3)]))};
  pair(s,'임상 대행 회사 수주잔고','bil USD',US,'rp',K_,[['아이큐비아',B],['아이콘',O],['포트리아',V],['메드페이스',G]],{f:one});
- say(s,['수주잔고','계약은 했지만 아직 매출로 잡지 않은 금액'],['차트 뜻','앞으로 나올 매출. 매출보다 먼저 오르고 먼저 꺾임'],['아이큐비아','3Q26에 멈춘 임상 계약을 한 번에 정리해 줄어듦'],['포트리아','23년에 검사 회사 랩코프에서 떨어져 나온 임상 대행 회사']);
+ say(s,['수주잔고','계약은 했지만 아직 매출로 잡지 않은 금액. 분기 보고서에 적힌 값','보도자료에 나오는 수주잔고는 회사마다 세는 법이 달라 숫자가 다를 수 있음'],['차트 뜻','앞으로 나올 매출. 매출보다 먼저 오르고 먼저 꺾임'],['아이큐비아','3Q26에 멈춘 임상 계약을 한 번에 정리해 줄어듦'],['포트리아','23년에 검사 회사 랩코프에서 떨어져 나온 임상 대행 회사']);
  notes(p,['분기'])}
 
 function pre(p){let s=sec(p,'찰스리버');const c={'안전성 시험':Y,'실험동물':B,'생산 지원':O},t=D.seg['찰스리버'],o={grp:'cs',def:16,defm:10,x:X,h:420,hm:400},S=f=>Object.keys(c).map(n=>({n,c:c[n],v:f(at(t[n]))}));
  card(s,'찰스리버 사업별 매출','단위: mil USD',US,{...o,u:' mil USD',s:S(v=>v)});card(s,'찰스리버 사업별 매출 YoY','단위: %',US,{...o,f:pct,s:S(v=>yoy(v,4))});
  say(s,['안전성 시험','사람에게 쓰기 전 동물로 독성을 확인하는 시험'],['찰스리버','이 시험을 대신해 주는 세계 1위 회사'],['차트 뜻','약 후보가 늘면 가장 먼저 붐비는 시험','FDA가 동물시험을 줄이려 해서 길게 보면 줄어들 수도 있음']);
- const bk=D.back.v['찰스리버'],i0=bk.findIndex(v=>v!=null);duo(s,'찰스리버 수주잔고','mil USD',US,'cb',bk.slice(i0),yoy(bk,4).slice(i0),{x:D.back.x.slice(i0),c:Y});
- say(s,['수주잔고','계약은 했지만 아직 매출로 잡지 않은 금액. 앞으로 나올 매출']);
  s=sec(p,'중국 신약 대행 회사');comp(s,'중국 신약 대행 회사',['우시앱텍','파마론','자오옌'],'cc','mil CNY',CNs,{m:0});
  say(s,['우시앱텍·파마론','약 후보를 만드는 일부터 시험과 생산까지 대신하는 중국 회사'],['자오옌','원숭이를 직접 기르는 동물시험 전문 회사'],['차트 뜻','미국 제약사 일감이 중국에 남는지 떠나는지']);
  notes(p,['분기','우시앱텍'])}
@@ -142,8 +141,7 @@ function tool(p){const A=[['대형 장비 회사',['써모피셔','다나허'],'
 function aibio(p){const ns=['리커전','슈뢰딩거','앱셀레라','서타라','깅코'];let s=sec(p,'AI 신약 회사');const o={grp:'ab',def:16,defm:9,x:X,h:480,hm:460,u:' mil USD'};
  card(s,'AI 신약 회사 매출','단위: mil USD',US,{...o,s:L(ns,rev)});card(s,'AI 신약 회사 영업이익','단위: mil USD',US,{...o,floor:-250,wide:1,s:L(ns,n=>at(D.co[n].o))});
  say(s,['리커전·앱셀레라','약 후보를 직접 찾는 회사'],['슈뢰딩거·서타라','약 설계와 임상 예측 소프트웨어를 파는 회사'],['깅코','세포와 유전자 설계 실험을 대신하는 회사'],['차트 뜻','제약사가 AI에 실제로 돈을 내는지','개발 단계를 넘을 때 받는 돈이 한꺼번에 잡혀 크게 출렁임','리커전은 4Q24에 엑센시아를 합병해 손실이 커짐']);
- s=sec(p,'엑스탈파이');const x=Object.keys(D.co['엑스탈파이'].r);duo(s,'엑스탈파이 매출','mil CNY',HK,'xt',at(D.co['엑스탈파이'].r,x),at(D.co['엑스탈파이'].y,x),{x,def:20,defm:20});
- say(s,['엑스탈파이','AI와 로봇 실험실로 약 후보를 찾는 중국 회사'],['1H25','큰 계약금이 한꺼번에 들어온 반기']);
+ aiMoney(p);
  notes(p,['분기','서타라'])}
 
 function dx(p){const s=sec(p,'유전자 진단 회사'),t=D.seg['템퍼스'],c={'진단':O,'데이터':B};
@@ -174,17 +172,29 @@ function money(p){const F=D.fd,s=sec(p,'바이오 사모 투자금'),src='미국
 
 /* AI 로 달라졌나: 챗GPT 가 나오기 직전 분기(3Q22)를 100 으로 놓고 신약이 나오는 순서로 견준다. [단계, 지표, 색, 분기, 값, 단위, 탭, 차트에 넣나] */
 const Z0='3Q22',yr4=v=>v.map((_,i)=>i<3||v.slice(i-3,i+1).some(e=>e==null)?null:v.slice(i-3,i+1).reduce((a,b)=>a+b,0));
-const AIX=()=>[D.ai?.pm&&['연구','AI 신약 논문',B,D.ai.pm.x,D.ai.pm.v['AI 신약'],'편','ai',1],D.ai?.dl&&['설계','단백질 AI 모델 다운로드',T,D.ai.dl.x,D.ai.dl.v['전체'].map(v=>v/1e4),'만','ai',0],
-  ['실험','트위스트 DNA 합성 매출',O,X,at(D.seg['트위스트']['DNA 합성·단백질']),' mil USD','dna',1],D.pipe&&['임상','사람 시험에 들어간 AI 신약',Y,D.pipe.x,D.pipe.v['임상 시작'],'개','aipipe',1],
-  D.ct&&['임상','새 1상 임상',G,D.ct.x,D.ct.v['1상'],'건','ct',1],D.fda&&['승인','FDA 신약 승인, 최근 1년',P,D.fda.x,yr4(D.fda.v['전체']),'건','fda',0]].filter(Boolean);
+const AIX=()=>{const R=[],add=(ok,...r)=>ok&&R.push(r);
+ add(D.ai?.pm,'연구','AI 신약 논문',B,D.ai?.pm?.x,D.ai?.pm?.v['AI 신약'],'편','ai',1);
+ add(D.pstep,'설계','약 설계 논문에서 AI 비율',T,D.pstep?.x,D.pstep?.v['약 설계'],'%','use',0);
+ add(D.ai?.dl,'설계','단백질 AI 모델 다운로드',T,D.ai?.dl?.x,D.ai?.dl?.v['전체'].map(v=>v/1e4),'만','ai',0);
+ add(1,'실험','트위스트 DNA 합성 매출',O,X,at(D.seg['트위스트']['DNA 합성·단백질']),' mil USD','dna',1);
+ add(D.nhp,'비임상','실험용 원숭이 수입, 최근 1년',K,...(nx=>[nx,nx&&yr4(D.nhp.n['전체']).slice(0,nx.length).map(v=>v==null?null:v/1e4)])(D.nhp&&(D.nhp.part<0?D.nhp.x:D.nhp.x.slice(0,D.nhp.part))),'만 마리','nhp',0);
+ add(D.pipe,'임상','사람 시험에 들어간 AI 신약',Y,D.pipe?.x,D.pipe?.v['임상 시작'],'개','aipipe',1);
+ add(D.aitr,'임상','AI를 쓰는 임상시험',Y,D.aitr?.x,D.aitr&&D.aitr.v['해 보는 시험'].map((v,i)=>v+D.aitr.v['지켜보는 연구'][i]),'건','use',0);
+ add(D.ct,'임상','새 1상 임상',G,D.ct?.x,D.ct?.v['1상'],'건','ct',1);
+ add(D.dur,'임상','2상에 걸리는 시간',G,D.dur?.x,D.dur?.v['2상'],'달','long',0);
+ add(D.dur,'임상','3상에 걸리는 시간',G,D.dur?.x,D.dur?.v['3상'],'달','long',0);
+ add(D.fda,'승인','FDA 신약 승인, 최근 1년',P,D.fda?.x,D.fda&&yr4(D.fda.v['전체']),'건','fda',0);
+ add(D.fih,'승인','첫 사람 시험부터 승인까지',P,D.fih?.x,D.fih?.v['가운데 값'],'년','long',0);
+ add(D.aidev,'진단','AI 의료기기 허가, 최근 1년',V,D.aidev?.x,D.aidev&&yr4(D.aidev.v['전체']),'건','med',0);
+ return R};
 function chg(p){const R=AIX(),s=sec(p,'AI로 달라진 곳'),x=quarters('1Q20',X.at(-1)),V=r=>x.map(q=>{const v=r[4][r[3].indexOf(q)],b=r[4][r[3].indexOf(Z0)];return v!=null&&b?v/b*100:null}),m=phone();
  aiTime(s);say(s,['인실리코','약 후보를 AI로 설계하는 홍콩 상장사. 후보 하나를 정하는 데 평균 12~15개월 걸렸다고 밝힘'],['그대로인 시간','동물시험, 사람 시험, 허가 심사는 몸에서 일어나는 일을 지켜봐야 해서 거의 줄지 않음']);
  card(s,'단계마다 얼마나 늘었나','단위: 3Q22=100','아래 표의 자료마다 같음',{x,def:X.length-X.indexOf(Z0),defm:12,join:!m,f:int,wide:0,h:440,hm:440,ev:[[x.indexOf('4Q22'),'챗GPT 공개']],s:R.filter(r=>r[7]).map(r=>({n:r[1].replace(', 최근 1년','').replace('사람 시험에 들어간 AI 신약','AI 신약 임상'),c:r[2],v:V(r)}))});
  const G_=q=>q>=1.5?'u2':q>=1.1?'u1':q>.9?'u0':q>.67?'d1':'d2',spark=(r,w=170,h=34)=>{const i0=Math.max(0,r[3].indexOf('1Q19')),v=r[4].slice(i0).map(e=>e??null),k=v.findIndex(e=>e!=null),u=v.slice(k),a=Math.min(...u,0),b=Math.max(...u),X_=i=>4+(w-8)*i/(u.length-1),Y_=e=>h-4-(h-8)*(e-a)/(b-a||1),z=r[3].slice(i0).indexOf(Z0)-k;return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><path d="M${u.map((e,i)=>X_(i).toFixed(1)+','+Y_(e??0).toFixed(1)).join('L')}" fill="none" stroke="${r[2]}" stroke-width="2.6" stroke-linejoin="round"/><path d="M${X_(z).toFixed(1)},2V${h-2}" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 4" opacity=".6"/><circle cx="${X_(u.length-1)}" cy="${Y_(u.at(-1)??0).toFixed(1)}" r="3.6" fill="${r[2]}"/></svg>`};
- const row=(r,i)=>{const v=r[4].filter(e=>e!=null).at(-1),b=r[4][r[3].indexOf(Z0)],q=v/b;return `<tr${i&&R[i-1][0]!=r[0]?' class="st"':''}><th>${i&&R[i-1][0]==r[0]?'':r[0]}</th><th><a href="#${r[6]}">${r[1]}</a></th>${m?'':`<td class="sp">${spark(r)}</td>`}<td>${one(b)}<u>${r[5]}</u></td><td>${one(v)}<u>${r[5]}</u></td><td class="${G_(q)}">${one(q)}배</td></tr>`};
+ const row=(r,i)=>{const v=r[4].filter(e=>e!=null).at(-1),b=r[4][r[3].indexOf(Z0)],q=v/b;return `<tr${i&&R[i-1][0]!=r[0]?' class="st"':''}><th>${i&&R[i-1][0]==r[0]?'':r[0]}</th><th><a href="#${r[6]}">${r[1].replace('최근 1년','최근&nbsp;1년')}</a></th>${m?'':`<td class="sp">${spark(r)}</td>`}<td>${one(b)}<u>${r[5]}</u></td><td>${one(v)}<u>${r[5]}</u></td><td class="${G_(q)}">${one(q)}배</td></tr>`};
  s.append($(`<div class="card"><h2>챗GPT가 나오기 직전과 지금</h2><table class="ch"><colgroup><col class="c1"><col class="c2">${m?'':'<col class="c3">'}<col><col><col class="c4"></colgroup><thead><tr><th></th><th></th>${m?'':'<th>1Q19부터</th>'}<th>${Z0}</th><th>${X.at(-1)}</th><th>변화</th></tr></thead><tbody>${R.map(row).join('')}</tbody></table></div>`));
- const T_=r=>r[4].filter(e=>e!=null).at(-1)/r[4][r[3].indexOf(Z0)],nm=f=>R.filter(r=>r[0]!='승인'&&f(T_(r))).map(r=>r[1]).join(', '),up=nm(q=>q>=1.5),no=nm(q=>q<1.25);
- say(s,...(up?[['많이 늘어난 곳',up,'약 후보를 찾는 앞 단계에 몰려 있음']]:[]),...(no?[['거의 그대로인 곳',no,'약이 듣는지 사람 몸에서 지켜보는 시간은 AI로 줄이지 못함']]:[]),['FDA 승인','지금 승인되는 약은 대부분 10년쯤 전에 찾은 약이라 AI 효과로 보기 어려움'],['다음에 볼 것',`<a href="#aipipe">AI로 찾은 약의 3상 결과</a>`,'3상에서도 효과가 나와야 AI가 신약 성공률까지 바꿨다고 볼 수 있음']);
+ const T_=r=>r[4].filter(e=>e!=null).at(-1)/r[4][r[3].indexOf(Z0)],up=[...new Set(R.filter(r=>r[0]!='승인'&&r[0]!='임상'&&T_(r)>=1.5).map(r=>r[0]))].join(', '),H_=R.filter(r=>/시간$|까지$/.test(r[1])),same=H_.length&&H_.every(r=>T_(r)>.8&&T_(r)<1.25);
+ say(s,...(up?[['달라진 곳',up,'약 후보를 찾는 앞 단계와 병을 찾아내는 진단에 몰려 있음']]:[]),...(same?[['그대로인 곳','사람 시험과 승인에 걸리는 시간','약이 듣는지 몸에서 지켜보는 시간은 AI로 줄이지 못함']]:[]),['AI와 상관없는 것','늘어난 FDA 승인: 지금 승인되는 약은 대부분 10년쯤 전에 찾은 약',...(D.nhp?['줄어든 원숭이 수입: 22년 말 캄보디아 밀수 사건 때문']:[])],['다음에 볼 것',`<a href="#aipipe">AI로 찾은 약의 3상 결과</a>. 여기서 효과가 나와야 AI가 신약 성공률까지 바꿨다고 볼 수 있음`]);
  const e=sec(p,'AI 신약 성공률');aiRate(e);say(e,['1상','안전한지 보는 시험. AI가 해롭지 않은 물질을 잘 고른다는 뜻'],['2상','병에 정말 듣는지 보는 시험. 여기서는 아직 보통 신약보다 낫지 않음'],['세는 법','26년 3월까지 사람 시험에 들어간 AI 신약 129개','절반 넘게 암 약이라 원래 성공률이 낮은 편','2상을 마친 약이 24개뿐이라 숫자가 더 바뀔 수 있음']);notes(p,['분기'])}
 
 /* AI 로 찾은 약: 약마다 시험 일정을 막대로 */
@@ -245,6 +255,6 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;const k=s=>
   ['임상',[['cl','임상 대행',cl],...(D.ct?[['ct','새 임상시험',ctp]]:[]),...(D.kind?[['type','약 종류·병',typeT]]:[]),...(D.dur?[['long','기간·중단',longT]]:[])]],
   [D.fda?'승인·생산':'생산',[...(D.fda?[['fda','FDA 승인',fdap]]:[]),['cdmo','생산 대행',cdmo],...(D.imp?[['imp','수입·관세',impT]]:[]),...(D.fab?[['fab','미국 공장',fabT]]:[])]],
   ...(D.f_ph?[['제약사',[['pharma','회사 실적',pharmaT],...(D.drug?[['drug','잘 팔리는 약',drugT]]:[]),...(D.rnd?[['rnd','연구개발비',rndT]]:[]),...(D.f_kr?[['kr','국내',krT]]:[]),...(D.f_cnq?[['cn','중국',cnT]]:[])]]]:[]),
-  ['진단',[['dx','유전자 진단',dx],...(D.aidev?[['med','AI 의료기기',medT]]:[])]],['투자금',[['fd','투자금',money]]]])
+  ['진단',[['dx','유전자 진단',dx],...(D.aidev?[['med','AI 의료기기',medT]]:[])]],['투자금',[['fd','사모 투자금',money],...(D.ipov?[['ipo','상장·증자',ipoT]]:[]),...(D.mav?[['ma','인수',maT]]:[]),...(D.runm?[['run','남은 현금',runT]]:[])]]])
 }).catch(e=>{console.error(e);main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
 </script></body></html>

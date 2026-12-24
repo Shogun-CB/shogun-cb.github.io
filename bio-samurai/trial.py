@@ -6,7 +6,7 @@ fih   사람에게 처음 시험한 날부터 FDA 승인까지 걸린 햇수 (op
 aitr  AI 를 쓰는 임상시험 수와 비중 (ClinicalTrials.gov)
 fda2  바이오시밀러 승인, 희귀질환·우선심사 비중, 새 쓰임새 승인, 복제약 승인 (openFDA)
 crl   FDA 가 승인을 미룬 편지와 까닭 (openFDA)"""
-import collections, concurrent.futures, datetime, json, os, re, statistics, sys, time, urllib.error, urllib.parse
+import collections, concurrent.futures, datetime, functools, json, re, statistics, time, urllib.parse
 
 from kit import *
 
@@ -201,4 +201,173 @@ def long(d, raw):
     if not 15 < d["dur"]["v"]["3상"][-1] < 40 or not 5 < d["stop"]["v"]["2상"][-1] < 45: raise RuntimeError("임상 기간이나 멈춘 비율이 이상함")
 
 
-JOBS = [tr, long]
+# ---------- FDA 승인 (openFDA) ----------
+@functools.lru_cache(None)
+def drugs(search):
+    out, n = [], 1
+    while len(out) < n:
+        j = json.loads(get("https://api.fda.gov/drug/drugsfda.json?" + urllib.parse.urlencode({"search": search, "limit": 1000, "skip": len(out)}), timeout=120))
+        n = j["meta"]["results"]["total"]; out += j["results"]; time.sleep(.5)          # 열쇠 없이 쓰는 주소라 천천히
+    return out
+
+
+SUF = re.compile(r"-[A-Z]{4}$")                          # 바이오의약품 이름 끝에 붙는 뜻 없는 네 글자(infliximab-dyyb)
+parts = lambda r: [w.strip() for p in r.get("products", []) for i in p.get("active_ingredients", []) for w in re.split(r"[;,]", i["name"].upper()) if w.strip()]          # 성분 이름
+fq = lambda a: "%dQ%s" % ((int(a[4:6]) + 2) // 3, a[2:4])          # 20260930 → 3Q26
+four = lambda c, q: sum(c[back(q, i)] for i in range(4))          # 최근 네 분기 합
+
+
+def okay(r, kind=""):
+    """처음 승인된 날과 그 서류. kind 가 있으면 그 갈래로 승인된 것만"""
+    L = [(e["submission_status_date"], i, e) for i, e in enumerate(r.get("submissions", [])) if e.get("submission_type") == "ORIG" and e.get("submission_status") == "AP" and e.get("submission_status_date") and re.match(kind, e.get("submission_class_code") or "")]
+    return min(L)[::2] if L else ("", None)
+
+
+def fresh(since):
+    """신약(update.py 의 fda 와 같은 규칙): (승인일, 성분들, 승인 서류). 같은 성분을 나눠 승인받은 것은 한 번"""
+    R = {r["application_number"]: r for t in ("TYPE 1", "TYPE 1/4") for r in drugs('submissions.submission_class_code:"%s"' % t)}; out, seen = [], set()
+    for no, r in sorted(R.items(), key=lambda e: (okay(e[1], r"TYPE 1(?!\d)")[0], e[0])):
+        a, e = okay(r, r"TYPE 1(?!\d)"); c = frozenset(SUF.sub("", w) for w in parts(r))
+        if a < since or c and c in seen: continue
+        seen.add(c); out.append((a, sorted(c), e))
+    if len(out) < 40: raise RuntimeError("신약 승인이 너무 적음")
+    return out
+
+
+# 성분 이름에서 뺄 소금 이름, 약 코드가 아닌 것, 혼자서는 어떤 약인지 모르는 말
+SALT = re.compile(r"\b(?:(?:DI|MONO)?HYDROCHLORIDE|HCL|(?:DI|TRI)?SODIUM|POTASSIUM|CALCIUM|MAGNESIUM|(?:DI)?MESYLATE|MALEATE|SUCCINATE|(?:DI)?TOSYLATE|(?:DI)?PHOSPHATE|(?:HEMI)?SULFATE|ACETATE|CITRATE|TARTRATE|(?:HEMI)?FUMARATE|BESYLATE|(?:HYDRO)?BROMIDE|LACTATE|OXALATE|ADIPATE|MEGLUMINE|TROMETHAMINE|(?:MONO|DI|HEMI|SESQUI|HEMIPENTA)?HYDRATE|ANHYDROUS|CAMSYLATE|EDISYLATE|ESYLATE|XINAFOATE|MALATE|PIDOLATE|CHOLINE|LYSINE|OLAMINE|MEDOXOMIL|HYCLATE|GLUTAMATE|NITRATE|DECANOATE|CHLORIDE|KIT)\b")
+MOL = re.compile(r"(?<![A-Za-z0-9])([A-Z]{1,6}[- ]?[A-Z]{0,3}\d{2,9}(?:-\d{2,4})?[A-Z]?)(?![A-Za-z0-9])")
+NOTMOL = re.compile(r"^(?:NCT|CD|IL|HER|PD|PDL|CYP|COVID|SARS|PHASE|PART|DAY|WEEK|DOSE|COHORT|ARM|MG|IGG|FGF|GLP|KRAS|EGFR|TYPE|LU|GA|F|I|Y|AC|ZR|CU|TC|IN|TNF|MM|ML|OF|AND|SC|IV|QD|H|C|A|B|T|N|D|U|PH|PS|SN|G|V|WHO|NUMBER|RIF)[- ]?[A-Z]?\d+[A-Z]?$")
+COMMON = {"INSULIN", "LUTETIUM", "COPPER", "GALLIUM", "ZIRCONIUM", "HUMAN", "RECOMBINANT", "ALPHA", "SODIUM", "FLUORINE", "TECHNETIUM", "INTERFERON", "PEGYLATED", "BOTULINUM", "COAGULATION", "ANTIHEMOPHILIC", "GADOLINIUM", "ESTRADIOL"}
+MIX = re.compile(r"\+|&|\band\b|\bwith\b|combin|/|,|;|placebo", re.I)
+plain = lambda c: re.sub(r"[- ]", "", c.upper())
+
+
+def ask(q):
+    """약 이름이나 코드로 찾은 시험들"""
+    out = []
+    for s in studies("AREA[StudyType]INTERVENTIONAL", "StartDate|Phase|LeadSponsorName|BriefTitle|OfficialTitle|InterventionName|InterventionOtherName", **{"query.intr": q}):
+        s = s["protocolSection"]; i = s["identificationModule"]; iv = [[v.get("name", ""), *v.get("otherNames", [])] for v in s.get("armsInterventionsModule", {}).get("interventions", [])]
+        out.append({"a": s["statusModule"].get("startDateStruct", {}).get("date", ""), "ph": set(s.get("designModule", {}).get("phases", [])), "sp": s["sponsorCollaboratorsModule"]["leadSponsor"]["name"], "iv": iv, "t": " | ".join([i.get("briefTitle", ""), i.get("officialTitle", "")] + [e for v in iv for e in v])})
+    return out
+
+
+def debut(n):
+    """성분 이름 → 그 약을 사람에게 처음 시험한 날. 초기 시험은 개발 코드로만 올라온 것이 많다.
+    그래서 이름과 코드가 나란히 적힌 시험에서 코드를 배워 한 번 더 찾는다. 여러 약을 한꺼번에 견주는 시험(약 8개 넘음)은 뺀다"""
+    b = re.sub(r"\s+", " ", SALT.sub(" ", re.sub(r"^(?:FAM|ADO)-", "", re.sub(r"\(.*?\)", " ", n)))).strip(" ,-"); b = re.sub(r"[ -]+[A-Z]$", "", b) or n
+    w = re.escape(next((e for e in b.split() if len(e) > 5 and e not in COMMON and not re.search(r"\d", e)), b)); me = re.compile(r"\b" + w, re.I); S = ask('"%s"' % b); c, form = collections.Counter(), {}
+    for t in S:
+        got = {m for v in t["iv"] if any(me.search(e) for e in v) for e in v if not MIX.search(me.sub("", e)) for m in MOL.findall(e)}
+        for m in re.finditer(r"\b%s\w*(?: \w+)?\s*[(\[]\s*([^)\]]{3,40})[)\]]|([A-Za-z0-9- ]{3,16}?)\s*[(\[]\s*%s\w*\s*[)\]]" % (w, w), t["t"], re.I): got |= set(MOL.findall(m[1] or m[2] or ""))
+        for k, g in {plain(g): g for g in sorted(got) if not NOTMOL.match(g.upper())}.items(): c[k] += 1; form.setdefault(k, g)
+    A = [k for k, v in c.most_common(6) if v >= .25 * max(c.values())]; X = [t for t in S if me.search(t["t"])]
+    if A:
+        Z = ask(" OR ".join('"%s"' % e for k in A for e in sorted({form[k], form[k].replace("-", ""), form[k].replace("-", " ")})))
+        for k in A:                                      # 짧은 코드는 다른 회사 약과 겹친다. 두 이름을 같이 쓴 회사의 시험만 믿는다
+            H = [t for t in Z if k in plain(t["t"])]; own = {t["sp"] for t in H if me.search(t["t"])}; sure = len(k) >= 7 or sum(bool(me.search(t["t"])) for t in H) >= .3 * len(H); X += [t for t in H if sure or t["sp"] in own]
+    hit = lambda t: sum(bool(me.search(" | ".join(v))) or any(k in plain("|".join(v)) for k in A) for v in t["iv"])
+    return min((t["a"] for t in X if t["a"] and t["ph"] - {"NA", "PHASE4"} and (len(t["iv"]) <= 8 or hit(t) >= .25 * len(t["iv"]))), default="")
+
+
+def fih(d, raw):
+    """승인된 해로 묶는다. 시작한 해로 묶으면 최근 것은 빨리 끝난 약만 남아 짧아 보인다. 성분이 여럿이면 가장 늦게 나온 성분.
+    1년 반보다 짧은 것은 옛날에 다른 나라에서 이미 쓰던 약이거나 등록이 빠진 것이라 뺀다"""
+    x = quarters("1Q18", done(20)); L = [e for e in fresh("201604") if qkey(fq(e[0])) <= qkey(x[-1])]; R = raw.setdefault("fih", {})
+    names = sorted({n for _, c, _ in L for n in c}); new = {n for a, c, _ in L if fq(a) in x[-2:] for n in c}; want = [n for n in names if n not in R or n in new]
+    want += sorted((n for n in names if n not in want), key=lambda n: R[n][1])[:20]          # 등록부는 옛 시험도 가끔 고친다. 하루 20개씩 돌아가며 다시 본다
+    with concurrent.futures.ThreadPoolExecutor(2) as ex:
+        for n, a in zip(want, ex.map(debut, want)): R[n] = [a, str(TODAY)]
+    day = lambda s: datetime.date(int(s[:4]), int(s[5:7] or 7), int(s[8:10] or 15)); G = collections.defaultdict(list)
+    for a, c, _ in L:
+        if c and all(R[n][0] for n in c):
+            y = (datetime.date(int(a[:4]), int(a[4:6]), int(a[6:])) - day(max(R[n][0] for n in c))).days / 365.25
+            if y >= 1.5: G[fq(a)].append(y)
+    W = [[y for i in range(8) for y in G[back(q, i)]] for q in x]
+    if min(map(len, W)) < 50: raise RuntimeError("첫 시험을 찾은 약이 너무 적음: %s" % list(map(len, W)))
+    d["fih"] = {"x": x, "v": {"가운데 값": [round(statistics.median(w), 1) for w in W], "빠른 4분의 1": [round(statistics.quantiles(w, n=4)[0], 1) for w in W]}, "n": [len(w) for w in W]}
+
+
+def fda2(d, raw):
+    """희귀질환·우선심사 비중은 승인 수가 적어 네 분기를 묶는다. 바이오시밀러: 앞서 다른 회사가 승인받은 지 8년이 넘은 성분을 이름 끝 네 글자만 바꿔 다시 승인받은 것"""
+    x = quarters("1Q18", done(20)); n, rare, fast = collections.Counter(), collections.Counter(), collections.Counter()
+    for a, _, e in fresh("2017"):
+        q = fq(a); n[q] += 1; rare[q] += any(z.get("code") == "Orphan" for z in e.get("submission_property_type", [])); fast[q] += e.get("review_priority") == "PRIORITY"
+    d["mix"] = {"x": x, "v": {k: [round(100 * four(c, q) / four(n, q), 1) for q in x] for k, c in (("희귀질환 약", rare), ("우선심사 약", fast))}}
+    first, seen, bios = {}, set(), collections.Counter(); own = lambda s: {w for w in re.findall(r"[A-Z]{5,}", s.upper()) if w not in ("PHARMA", "PHARMS", "BIOTECH", "BIOLOGICS", "LIMITED")}
+    for r in sorted(drugs("application_number:BLA*"), key=lambda r: okay(r)[0]):
+        a, e = okay(r); P = set(parts(r))
+        if not a: continue
+        core = lambda w: re.sub(r" RECOMBINANT$", "", SUF.sub("", w)); w = min(P, default="")
+        if len(P) == 1 and core(w) in first and w not in seen:
+            b, who = first[core(w)]
+            if a >= "2015" and r["application_number"][3] in "17" and int(a[:4]) - int(b[:4]) >= 8 and not re.match("TYPE 1", e.get("submission_class_code") or "") and not own(who) & own(r.get("sponsor_name", "")) and core(w) != "DENILEUKIN DIFTITOX": bios[fq(a)] += 1          # 뒤엣것은 오래전에 거둬들인 약을 다시 만든 새 약
+        for w in P: seen.add(w); first.setdefault(core(w), (a, r.get("sponsor_name", "")))
+    d["bios"] = {"x": x, "v": {"바이오시밀러": [bios[q] for q in x]}}
+    if sum(d["bios"]["v"]["바이오시밀러"][:4]) != 7 or not 20 < d["mix"]["v"]["희귀질환 약"][-1] < 90: raise RuntimeError("바이오시밀러나 희귀질환 약 수가 이상함: %s" % d["bios"]["v"])
+
+
+def anda(d, raw):
+    """복제약(ANDA) 첫 승인"""
+    x = quarters("1Q18", done(20)); R = raw.setdefault("anda", {})
+    for q in dict.fromkeys(stale(R, x, 1, 2)):
+        a, b = (e.strftime("%Y%m%d") for e in ends(q)); R[q] = [sum(a <= okay(r)[0] <= b for r in drugs("application_number:ANDA* AND submissions.submission_status_date:[%s TO %s]" % (a, b))), str(TODAY)]
+    if min(R[q][0] for q in x) < 80: raise RuntimeError("복제약 승인이 너무 적음")
+    d["anda"] = {"x": x, "v": {"복제약": [R[q][0] for q in x]}}
+
+
+# FDA 가 승인을 미루며 보낸 편지(CRL)의 까닭. 편지의 작은 제목을 보고, 제목이 없으면 본문 앞부분을 본다
+FAC = re.compile(r"facilit|product quality|\bcmc\b|chemistry,? manufacturing|microbiology|biopharmaceutics|\bdevice\b|manufacturing|sterility|inspection|human factors", re.I)
+CLI = re.compile(r"(?<!non)(?<!non-)clinical(?! pharmacology| inspection)|statistic|efficacy|effectiveness|benefit[-/ ]+risk", re.I)
+
+
+def reason(t):
+    H = [re.sub(r"^[\W\d]+", "", e).strip(" .:|") for e in t.split("\n")]; H = " | ".join(e for e in H if 5 < len(e) < 75 and sum(c.isupper() for c in e) > .85 * sum(c.isalpha() for c in e) and not re.search(r"\d{4}|ADMINISTRATION|COMPLETE RESPONSE|HUMAN SERVICES|FOOD", e))
+    if not FAC.search(H) and not CLI.search(H):
+        H = re.split(r"reasons for this action|deficienc(?:y|ies) outlined below", re.sub(r"\s+", " ", t), maxsplit=1)[-1]; H = re.split(r"PRESCRIBING INFORMATION|We reserve comment", H)[0]
+        if "established in combination" in H: return "그 밖"          # 짝이 되는 약이 먼저 승인받아야 하는 경우
+    return "임상 자료" if CLI.search(H) else "공장·품질" if FAC.search(H) else "그 밖"
+
+
+def crl(d, raw):
+    """승인되지 않은 약에 보낸 편지까지 공개한 것은 2024년 것부터다. 그 앞은 나중에 승인된 약의 편지뿐이라 건수를 못 잰다.
+    오리지널 약의 특허가 남아 잠정 승인만 한 편지는 거절이 아니라 뺀다"""
+    L, n = [], 1
+    while len(L) < n:
+        j = json.loads(get("https://api.fda.gov/transparency/crl.json?" + urllib.parse.urlencode({"limit": 100, "skip": len(L)}), timeout=120)); n = j["meta"]["results"]["total"]; L += j["results"]; time.sleep(.5)
+    x = quarters("1Q24", done(30)); C = collections.defaultdict(collections.Counter); seen = set()
+    for c in L:
+        a, t = c.get("letter_date") or "", c.get("text") or ""; k = (a, (c.get("application_number") or [c.get("file_name") or ""])[0].split("/")[0])
+        if a[6:] < "2024" or k in seen or "PROVISIONAL DETERMINATION" in t: continue
+        seen.add(k); C["%dQ%s" % ((int(a[:2]) + 2) // 3, a[8:])][reason(t)] += 1
+    v = {k: [C[q][k] for q in x] for k in ("공장·품질", "임상 자료", "그 밖")}; s = [sum(e) for e in zip(*v.values())]
+    if min(s) < 3 or not 50 <= sum(s[:4]) <= 90: raise RuntimeError("승인을 미룬 편지 수가 이상함: %s" % s)
+    d["crl"] = {"x": x, "v": v}
+
+
+# ---------- AI 를 쓰는 임상시험 ----------
+ASK = 'EXPANSION[None]("artificial intelligence" OR "machine learning" OR "deep learning" OR "large language model" OR "large language models" OR "language model" OR "neural network" OR "neural networks" OR "generative AI" OR "ChatGPT" OR "AI")'
+AIW = re.compile(r"(?i:artificial[- ]intelligen|machine[- ]learning|deep[- ]learning|(?:large |small )?language models?\b|\bLLMs?\b|chat-?gpt|\bgpt-?[45]|generative ai|neural networks?|reinforcement learning|computer vision|\bchatbot)|"
+                 r"\bA\.?I\.?(?i:[- ](?:based|powered|assisted|driven|enabled|guided|generated|supported|aided|augmented|enhanced|derived|integrated|algorithm|model|system|tool|software|platform|chatbot|assistant|agent|technolog|analysis|diagnos|application|app\b|support|interpret|prediction|read|detect|coach|companion|intervention))")
+LLM = re.compile(r"(?i:language models?\b|\bLLMs?\b|chat-?gpt|\bgpt-?[45]|generative (?:ai|artificial)|\bgemini\b|deepseek|copilot|chatbot)|\bClaude\b")
+
+
+def aitr(d, raw):
+    """제목·요약·열쇠말·시술 설명에 AI 가 나오는 시험(모든 의뢰자). 병원이나 대학이 한 시험이 대부분이다. 등록한 날로 센다.
+    회사가 아닌 곳은 공개가 늦어 75일을 기다린다. 제약사 신약 임상은 본문과 측정 항목까지 다 뒤진다"""
+    x = quarters("1Q18", done(75)); R = raw.setdefault("aitr", {})
+    def one(q):
+        w = "AREA[StudyFirstSubmitDate]RANGE[%s,%s]" % ends(q); n = json.loads(get(CT + urllib.parse.urlencode({"filter.advanced": w, "countTotal": "true", "pageSize": 1, "fields": "NCTId"}), timeout=120))["totalCount"]
+        c = collections.Counter({"전체": n})
+        for s in studies(w, "BriefTitle|OfficialTitle|BriefSummary|Keyword|Condition|InterventionName|InterventionOtherName|InterventionDescription|ArmGroupLabel|ArmGroupDescription|StudyType|LeadSponsorClass", 500, **{"query.term": ASK}):
+            p = s["protocolSection"]; t = json.dumps([p.get(k) for k in ("identificationModule", "descriptionModule", "conditionsModule", "armsInterventionsModule")], ensure_ascii=False)
+            if AIW.search(t): c["해 보는 시험" if p.get("designModule", {}).get("studyType") == "INTERVENTIONAL" else "지켜보는 연구"] += 1; c["대화형"] += bool(LLM.search(t)); c["회사"] += p["sponsorCollaboratorsModule"]["leadSponsor"].get("class") == "INDUSTRY"
+        c["신약"] = sum(bool(AIW.search(json.dumps(s["protocolSection"], ensure_ascii=False))) for s in studies(w + " AND " + NEW, "BriefTitle|OfficialTitle|BriefSummary|DetailedDescription|Keyword|InterventionName|InterventionOtherName|InterventionDescription|ArmGroupLabel|ArmGroupDescription|PrimaryOutcomeMeasure|PrimaryOutcomeDescription|SecondaryOutcomeMeasure|SecondaryOutcomeDescription|EligibilityCriteria", 500, **{"query.term": ASK}))
+        return q, {"day": str(TODAY), **c}
+    with concurrent.futures.ThreadPoolExecutor(2) as ex: R.update(ex.map(one, dict.fromkeys(stale(R, x, "day", 3))))
+    at = lambda k: [R[q].get(k, 0) for q in x]; a = [p + q for p, q in zip(at("해 보는 시험"), at("지켜보는 연구"))]
+    if a[-1] < 200 or min(at("전체")) < 5000: raise RuntimeError("AI 시험이나 전체 시험 수가 너무 적음: %s" % a[-4:])
+    d["aitr"] = {"x": x, "v": {k: at(k) for k in ("해 보는 시험", "지켜보는 연구")}, "part": [round(100 * p / n, 2) for p, n in zip(a, at("전체"))], "llm": at("대화형"), "co": at("회사"), "drug": at("신약")}
+
+
+JOBS = [tr, long, fih, fda2, anda, crl, aitr]

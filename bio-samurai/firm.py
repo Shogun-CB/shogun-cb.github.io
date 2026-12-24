@@ -2,8 +2,7 @@
 
 미국 회사는 SEC 재무 데이터(XBRL companyfacts)에서 바로 읽고, 유럽 제약사는 분기 보고서(6-K) 표에서 읽는다.
 사업을 떼어내거나 합친 회사가 많아 '같은 날 낸 서류 안의 올해와 작년'으로 YoY 를 낸다 → 기준이 섞이지 않는다."""
-import collections, concurrent.futures, datetime, gzip, html, json, os, re, statistics, sys, time
-import xml.etree.ElementTree as E
+import collections, concurrent.futures, datetime, gzip, html, json, re, statistics, sys, time, xml.etree.ElementTree as E
 
 from kit import *
 
@@ -31,8 +30,8 @@ def upto(B, names, share=.8, old=215):
     """묶음의 80% 이상이 발표한 가장 최근 분기"""
     q = last(14)
     while sum(q in B[n]["r"] for n in names) < share * len(names):
-        q = span("1Q10", q)[-2]
-        if (TODAY - end_day(q)).days > old: raise RuntimeError("분기가 늦음 %s %s" % (q, [n for n in names if q not in B[n]["r"]]))
+        miss, q = [n for n in names if q not in B[n]["r"]], span("1Q10", q)[-2]
+        if (TODAY - end_day(q)).days > old: raise RuntimeError("분기가 늦음 %s 까지만 있음. 다음 분기가 없는 회사 %s" % (q, miss))
     return q
 
 
@@ -357,13 +356,14 @@ def book(raw):
 
 
 def show(B, names, start="1Q18", half=False):
-    """회사 묶음 → {x, v 매출, o 영업이익, y YoY, cut, u}. 사업을 크게(10% 넘게) 떼어낸 회사는 그 전 매출을 비운다(YoY 는 같은 기준이라 이어진다)"""
+    """회사 묶음 → {x, v 매출, o 영업이익, y YoY, cut, u, old}. 사업을 크게(10% 넘게) 떼어낸 회사는 그 전 매출을 v 에서 비우고 old 에 따로 둔다(YoY 는 같은 기준이라 이어진다)"""
     x = span(start, upto(B, names)) if not half else ["%dH%02d" % (h, y) for y in range(18, TODAY.year % 100 + 1) for h in (1, 2) if "%dH%02d" % (h, y) in {q for n in names for q in B[n]["r"]}]
-    out = {"x": x, "v": {}, "o": {}, "y": {}, "cut": {}, "u": {n: B[n]["u"] for n in names}}
+    out = {"x": x, "v": {}, "o": {}, "y": {}, "cut": {}, "old": {}, "u": {n: B[n]["u"] for n in names}}
     for n in names:
         e = B[n]; big = [q for q, p in e["cut"].items() if abs(p) >= 10]; ok = lambda q: not big or qkey(q) >= max(map(qkey, big))
         if e["cut"]: out["cut"][n] = e["cut"]
         for k, s in (("v", "r"), ("o", "o")): out[k][n] = [e[s].get(q) if half or ok(q) else None for q in x]
+        if big and not half and any(e["r"].get(q) and not ok(q) for q in x): out["old"][n] = [None if ok(q) else e["r"].get(q) for q in x]
         out["y"][n] = [e["y"].get(q) for q in x]
         if out["v"][n][-1] is None: print("마지막 값이 아직 없음", n, x[-1], flush=True)
     return out
@@ -450,7 +450,7 @@ def lean(d, raw):
     V["오젬픽·위고비"], V["듀피젠트"] = {q: v[0] for q, v in raw["novo"].items()}, raw["dupi"]
     for n, L in LEAN.items():
         r = B[n.split(" ")[0]]["r"]; o[n] = [round(100 * sum(V[k].get(q) or 0 for k in L) / r[q], 1) if r.get(q) and any(V[k].get(q) for k in L) else None for q in x]
-    if any(v[-1] is None or not 0 < v[-1] < 95 for v in o.values()): raise RuntimeError("약 의존도가 이상함 %s" % {k: v[-1] for k, v in o.items()})
+    if any(v[-1] is None or not 0 < v[-1] < 95 for v in o.values()) or (TODAY - end_day(x[-1])).days > 170: raise RuntimeError("약 의존도가 이상하거나 늦음 %s %s" % (x[-1], {k: v[-1] for k, v in o.items()}))
     d["lean"] = {"x": x, "v": o, "drug": LEAN}
 
 
@@ -461,7 +461,7 @@ def airev(d, raw):
     two = lambda q: ["1Q" + q[2:], "2Q" + q[2:]] if q[0] == "1" else ["3Q" + q[2:], "4Q" + q[2:]]
     v = {n: [round(sum(B[n]["r"][k] for k in two(q)), 1) if all(k in B[n]["r"] for k in two(q)) else None for q in x] for n in us}
     v.update({n: [round(h[n]["r"][q] * statistics.mean(fx["CNY"][k] for k in two(q)), 1) if q in h[n]["r"] else None for q in x] for n in cn})
-    if any(v[n][-1] is None for n in v): raise RuntimeError("AI 신약 매출 최근 반기가 빔")
+    if any(v[n][-1] is None for n in v) or (TODAY - end_day(two(x[-1])[1])).days > 290: raise RuntimeError("AI 신약 매출 최근 반기가 비었거나 늦음 %s" % x[-1])          # 홍콩 회사: 상반기는 8월 말, 하반기는 3월 말까지 나온다
     d["airev"] = {"x": x, "v": v, "us": us, "cn": cn}
 
 
@@ -495,8 +495,8 @@ def chain(d, raw):
 
 
 def back(d, raw):
-    """수주잔고(백만 달러)"""
-    x = span("1Q18", last(DUE)); d["back"] = {"x": x, "v": {n: [raw["sec"][n]["b"].get(q) for q in x] for n in ("아이큐비아", "아이콘", "포트리아", "메드페이스", "찰스리버", "써모피셔", "GE헬스케어")}}
+    """수주잔고(백만 달러). 회계 기준(남은 이행의무)이라 회사가 말하는 수주잔고보다 작을 수 있다. 찰스리버는 1년 넘는 계약만 적고 기준이 바뀌어 뺐다"""
+    x = span("1Q18", last(DUE)); d["back"] = {"x": x, "v": {n: [raw["sec"][n]["b"].get(q) for q in x] for n in ("아이큐비아", "아이콘", "포트리아", "메드페이스", "써모피셔", "GE헬스케어")}}
     bad = [n for n, v in d["back"]["v"].items() if v[-1] is None]
     if len(bad) > 1: raise RuntimeError("수주잔고 최근 분기가 빔 %s" % bad)
     O = json.loads(get(ES + "segments_kr.json", timeout=240)); O = dict(O.get("stocks", O)["kr:207940"]["ord"]["pts"]); q = max(O, key=qkey)          # 삼성바이오로직스: 사람이 돌려야 갱신되는 파일이라 늦으면 그대로 둔다
