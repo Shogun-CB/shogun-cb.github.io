@@ -150,9 +150,16 @@ def jp():
     sys.path.insert(0, 'tech-samurai')
     import industry as I
     from live import filing
-    L = I.sec_docs(1046179, ("6-K",))
-    print("6K", len(L), L[0][:3], L[-1][:3])
-    # 각 분기 보고서 후보: 본문 파일 이름과 제출일
-    for y in ("2018", "2020", "2023", "2026"):
-        print(y, [(d, r, a, doc) for f, d, r, a, doc, _ in L if d.startswith(y)][:40])
+    L = [l for l in I.sec_docs(1046179, ("6-K",)) if l[1] >= "2018-01-01"]
+    E = [l for l in L if l[1][5:7] in ("01", "04", "07", "10") and "11" <= l[1][8:10] <= "22"]
+    F = [l for l in L if l[1][5:7] in ("02", "03", "05", "08", "11")]
+    n = 0
+    for f, d, r, a, doc, _ in E:
+        t = I.flat(filing(1046179, a)); time.sleep(.12)
+        m = re.search(r"High Performance Computing", t)
+        print("E", d, r, a, doc, len(t), bool(m), "| " + t[max(0, m.start() - 250):m.start() + 900] if m and (d[:4] in ("2018", "2019", "2023", "2026")) else "")
+    for f, d, r, a, doc, _ in F:
+        t = I.flat(filing(1046179, a)); time.sleep(.12)
+        m = [x.start() for x in re.finditer(r"High Performance Computing", t)]
+        if m: print("F", d, r, a, doc, len(t), len(m), "| " + t[max(0, m[0] - 350):m[0] + 700] if (d[:4] in ("2018", "2019", "2023", "2026")) else "")
 globals()[sys.argv[1]]()
