@@ -150,15 +150,16 @@ def jp():
     sys.path.insert(0, 'tech-samurai')
     import industry as I
     from live import filing
-    fl = lambda c, a: I.flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(c, a)))
-    for f, d, r, a, doc, it in [l for l in I.sec_docs(1262039, ("8-K",)) if "2.02" in l[5] and l[1] >= "2018-04-01"]:
-        t = fl(1262039, a); time.sleep(.1)
-        m = re.search(r"Total billings(?: \(Non-GAAP\))? \$ ?([\d,.]+) \$ ?([\d,.]+)", t)
-        p = m and t[max(0, m.start() - 420):m.end()]
-        acq = m and re.findall(r"Less: ?Deferred rev[^$]*?(?=Total billings)", p)
-        print("FTNT", d, m and m.groups(), acq)
-    for f, d, r, a, doc, it in [l for l in I.sec_docs(1015922, ("6-K", "8-K")) if l[1] >= "2018-01-01" and l[1][5:7] in ("01", "02", "04", "07", "10")]:
-        t = fl(1015922, a); time.sleep(.1)
-        M = [m.start() for m in re.finditer(r"[Cc]alculated [Bb]illings", t)]
-        if "uarter" in t and len(t) > 9000 or M: print("CHKP", d, f, a, len(t), len(M), "|", " ## ".join(t[max(0, p - 120):p + 260] for p in M[-2:]) if M else "")
+    for f, d, r, a, doc, it in [l for l in I.sec_docs(1652044, ("10-Q", "10-K")) if l[1] >= "2018-01-01"]:
+        x = I.get("https://www.sec.gov/Archives/edgar/data/1652044/%s/%s" % (a.replace("-", ""), doc)).decode("utf-8", "replace")
+        t = I.flat(x); time.sleep(.15)
+        M = [m.start() for m in re.finditer(r"[Pp]aid clicks change|Cost-per-click change", t)]
+        S = [m.start() for m in re.finditer(r"Google (?:Search & other|properties|Search)(?: revenues)? \$", t)]
+        print("==", f, d, r, len(t), len(M))
+        for p in M[:4]: print("   C", t[max(0, p - 170):p + 90])
+        for p in S[:2]: print("   S", t[max(0, p - 140):p + 90])
+        m = re.search(r"[Pp]aid clicks represent[^.]*\.[^.]*\.", t)
+        print("   D", m and m[0][:500])
+
+
 globals()[sys.argv[1]]()
