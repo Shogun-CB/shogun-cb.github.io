@@ -150,18 +150,11 @@ def jp():
     sys.path.insert(0,'tech-samurai')
     from industry import sec_docs, flat, get
     from live import filing
-    for f,day,rep,acc,doc,items in sec_docs(1321655,("8-K","10-Q","10-K")):
-        if f=="8-K" and "2.02" not in items: continue
-        if f=="8-K":
-            t=flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1321655,acc)))
-            print("==8K",day,len(t)); seen=set()
-            for x in re.finditer(r"(?i)[^•.]{0,60}(?:U\.S\. (?:commercial|government)|total contract value|TCV|total commercial|commercial revenue|government revenue)[^•]{0,190}",t):
-                s=x[0][:260]
-                if re.search(r"\d",s) and len(seen)<11: seen.add(s); print("  ",s)
-        else:
-            t=flat(get("https://www.sec.gov/Archives/edgar/data/1321655/%s/%s"%(acc.replace("-",""),doc)))
-            print("==",f,rep,len(t))
-            for p in (r"Government \$ ?[\d,]+[^A-Za-z]{0,60}[^A-Za-z]{0,40}Commercial [\d,]+.{0,200}",r"United States \$ ?[\d,]+.{0,260}",r"(?i)U\.?S\.? (?:government|commercial)[^.]{0,30} \$? ?[\d,]{5,}.{0,120}"):
-                m=re.search(p,t); print("  ",m and m[0][:330])
-        time.sleep(.1)
+    for f,day,rep,acc,doc,items in sec_docs(1321655,("8-K",)):
+        if "2.02" not in items or day<"2022-06": continue
+        t=flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1321655,acc)))
+        print("==",day); n=0
+        for x in re.finditer(r"(?i)(?:TCV|total contract value|RDV)",t):
+            print("   ",t[max(0,x.start()-130):x.start()+170]); n+=1
+            if n>7: break
 globals()[sys.argv[1]]()
