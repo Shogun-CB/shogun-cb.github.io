@@ -150,16 +150,13 @@ def jp():
     sys.path.insert(0, 'tech-samurai')
     import industry as I
     from live import filing
-    L = [l for l in I.sec_docs(1046179, ("6-K",)) if l[1] >= "2018-01-01"]
-    E = [l for l in L if l[1][5:7] in ("01", "04", "07", "10") and "11" <= l[1][8:10] <= "22"]
-    F = [l for l in L if l[1][5:7] in ("02", "03", "05", "08", "11")]
-    n = 0
+    E = [l for l in I.sec_docs(1046179, ("6-K",)) if l[1] >= "2018-01-01" and l[1][5:7] in ("01", "04", "07", "10") and "11" <= l[1][8:10] <= "22"]
     for f, d, r, a, doc, _ in E:
-        t = I.flat(filing(1046179, a)); time.sleep(.12)
-        m = re.search(r"High Performance Computing", t)
-        print("E", d, r, a, doc, len(t), bool(m), "| " + t[max(0, m.start() - 250):m.start() + 900] if m and (d[:4] in ("2018", "2019", "2023", "2026")) else "")
-    for f, d, r, a, doc, _ in F:
-        t = I.flat(filing(1046179, a)); time.sleep(.12)
-        m = [x.start() for x in re.finditer(r"High Performance Computing", t)]
-        if m: print("F", d, r, a, doc, len(t), len(m), "| " + t[max(0, m[0] - 350):m[0] + 700] if (d[:4] in ("2018", "2019", "2023", "2026")) else "")
+        if d[:4] not in ("2019", "2022", "2024", "2026"): continue
+        x = filing(1046179, a); time.sleep(.12)
+        docs = re.findall(r"<TYPE>([^\n<]+)[\s\S]{0,300}?<FILENAME>([^\n<]+)", x)
+        if len(x) < 100000: continue
+        t = I.flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", x))
+        print("E", d, a, len(t), [z[1] for z in docs][:14])
+        for m in list(re.finditer(r"HPC|by [Pp]latform|3-nanometer|3nm", t))[:3]: print("    |", t[max(0, m.start() - 150):m.start() + 450])
 globals()[sys.argv[1]]()
