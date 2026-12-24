@@ -177,9 +177,9 @@ function heat(p,groups){const c=box(p,'분기마다 들고 있는 펀드 수','�
 /* ---- 가로 막대 차트. 길이가 크기, 색이 한 일이다 ---- */
 const TH=1,DID=[1,2,8,4,5],sum=(L,f)=>L.reduce((a,e)=>a+f(e),0),tipOf=h=>h?` data-tip="${h.replace(/&/g,'&amp;').replace(/"/g,'&quot;')}"`:'';
 /* 막대 길이의 기준. 하나가 유난히 크면 거기서 자르고 틈을 내어 알린다. 숫자는 실제 값 */
-const cap=(v,k=.03)=>{v=v.filter(x=>x>0).sort((a,b)=>b-a);if(!v.length)return 1;const r=(v[Math.min(v.length-1,Math.max(1,Math.floor(v.length*k)))])*1.25;return v[0]>r*1.2?r:v[0]};
+const cap=(v,k=.03)=>{v=v.filter(x=>x>0).sort((a,b)=>b-a);if(!v.length)return 1;const r=v[Math.min(v.length-1,Math.max(1,Math.floor(v.length*k)))];return v[0]>r*2?r*1.25:v[0]};
 const bt=(v,hi,a,t,w0)=>{const x=Math.min(1,v/hi)*100,y=w0>0?Math.min(1,w0/hi)*100:0;return `<div class="bt">${v>0?`<i class="a${a}${v>hi*1.001?' cut':''}" style="width:${Math.max(.8,x)}%"></i>`:''}${y>x+.6?`<s style="width:${y-Math.max(.8,x)}%"></s>`:y?`<u style="left:calc((100% - var(--r))*${(y/100).toFixed(4)})"></u>`:''}<b>${t}</b></div>`};
-const amt=(a,x)=>a==1||a>4?ACT[a]:x==null?ACT[a]||'':a==3||!x?'그대로':x<-99?'거의 다 팜':x>=100?num(x/100+1)+'배':(x>0?'+':'−')+num(Math.abs(x))+'%',ww=w=>w>0?pc(w):'0';
+const amt=(a,x)=>a==9?'받음':a==1||a>4?ACT[a]:x==null?ACT[a]||'':a==3||!x?'그대로':x<-99?'거의 다 팜':x>=100?num(x/100+1)+'배':(x>0?'+':'−')+num(Math.abs(x))+'%',ww=w=>w>0?pc(w):'0';
 const deal=(n,q,a,x,p,w0,w1,v)=>`<h4>${n} <span>${q}</span></h4><table><tbody>${[['비중',w0==null?'':`${w0>0?pp(w0):'0%'} → ${w1>0?pp(w1):'0%'}`],['한 일',did(a,w0)],['주식 수',a==1||a>4?'':amt(a,x)],[a==4||a==5||a==6?'판 크기':'산 크기','자산의 '+pp(p)],['금액',v==null?'':usdt(v)]].filter(e=>e[1]).map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</tbody></table>`;
 
 /* 산 것과 판 것을 나란히. e = {h 이름, a 한 일, x 주식 수 변화, p 매매 크기, w0, w1, tip} */
@@ -189,8 +189,8 @@ function halves(c,L,R,n,unit,cnt){const hi=cap([...L,...R].map(e=>e.p)),d=$('<di
   grow(b,o,A.map(e=>`<div class="hv"${tipOf(e.tip)}><div class="nm">${e.h}</div>${bt(e.p,hi,e.a,g+pc(e.p))}<span>${amt(e.a,e.x)}</span><span>${ww(e.w0)} → ${ww(e.w1)}</span></div>`),n,unit,t)}
  c.append(d)}
 
-/* 한 줄만 다른 줄의 두 배를 넘으면 그 위를 눌러 그려 나머지가 납작해지지 않게 한다 */
-const lid=L=>{const v=L.map(e=>Math.max(...e.v.map(x=>x||0))).sort((a,b)=>b-a);return v.length>1&&v[0]>v[1]*2&&v[1]>2?{ceil:Math.ceil(v[1]*1.15)}:{}};
+/* 한 줄이 처음부터 끝까지 다른 줄들보다 훨씬 위에 있으면 그 줄만 위로 눌러 그려 나머지가 납작해지지 않게 한다. 오르내리며 겹치는 줄은 추이가 틀어져 보이니 그대로 둔다 */
+const lid=L=>{const E=L.map(e=>e.v.filter(x=>x!=null)).filter(v=>v.length).map(v=>[Math.max(...v),Math.min(...v)]).sort((a,b)=>b[0]-a[0]);if(E.length<2)return{};const c=Math.ceil(E[1][0]*1.15);return E[0][0]>E[1][0]*2&&E[0][1]>c&&E[1][0]>2?{ceil:c}:{}};
 /* 지금 비중. 막대는 이번 분기, 흰 눈금은 앞 분기. e = {h, a, x, w, w0, tip} */
 function weights(c,L,unit){const ks=seen(L.map(e=>({a:[e.a]}))),k=$(key(ks,'kb')),d=$('<div class="bu"></div>'),n=phone()?12:20;if(L.some(e=>e.w0>0))k.append($('<span><i class="tk"></i>앞 분기 비중</span>'));c.append(k,d);const hi=cap(L.map(e=>Math.max(e.w,e.w0||0)));
  more(c,'',()=>L.length,n,unit,all=>{const M=L.slice(0,all||L.length<=n+3?1e9:n),one=phone()||M.length<6;d.classList.toggle('one',one);d.style.gridTemplateRows=one?'':`repeat(${Math.ceil(M.length/2)},auto)`;
