@@ -5,12 +5,13 @@ seg   사업부 매출 (미국 증권거래위원회 XBRL)
 rpo   수주잔고 (미국 증권거래위원회 XBRL)
 nhp   실험용 원숭이 미국 수입, 분기 (미국 인구조사국 통관 파일, HS 010611)
 fd    바이오 사모 투자금 (미국 증권거래위원회 Form D)
-ct    새로 시작한 제약사 신약 임상, 단계별·나라별 (미국 국립보건원 ClinicalTrials.gov)
-fda   FDA 신약 승인, 화학약과 항체·단백질 약 (openFDA)
+ct    새로 등록된 제약사 신약 임상, 단계별·나라별 (미국 국립보건원 ClinicalTrials.gov)
+pipe  AI 로 찾은 약의 임상 일정과 승인 (ClinicalTrials.gov, openFDA)
+fda   FDA 신약 승인, 합성의약품과 바이오의약품 (openFDA)
 ai    AI 신약 논문(PubMed)과 단백질 AI 모델 내려받기(PyPI, ClickHouse 공개 창고)
-사용: python3 update.py [co seg rpo nhp fd ct fda ai]   (없으면 전부). 한 곳이 실패하면 그 자료만 전 값을 두고 실패로 남긴다
+사용: python3 update.py [co seg rpo nhp fd ct fda pipe ai]   (없으면 전부). 한 곳이 실패하면 그 자료만 전 값을 두고 실패로 남긴다
 """
-import collections, concurrent.futures, csv, datetime, io, json, os, re, sys, time, urllib.parse, zipfile, zlib
+import collections, concurrent.futures, csv, datetime, io, json, os, re, sys, time, urllib.error, urllib.parse, zipfile, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tech-samurai"))
@@ -235,33 +236,43 @@ def ends(q):
 grow = lambda v: [round(100 * (x / v[i - 4] - 1), 1) if i > 3 and x is not None and v[i - 4] else None for i, x in enumerate(v)]
 
 
-# ---------- 새로 시작한 임상 ----------
+# ---------- 새로 등록된 임상 ----------
+CT = "https://clinicaltrials.gov/api/v2/studies?"
+
+
+def phase(s):
+    """1·2상을 묶은 시험은 2상, 2·3상을 묶은 시험은 3상"""
+    ph = s.get("designModule", {}).get("phases", []); return 3 if "PHASE3" in ph or "PHASE4" in ph else 2 if "PHASE2" in ph else 1
+
+
 AREA = {"United States": "미국", "China": "중국", "Australia": "호주", "South Korea": "한국", "Korea, Republic of": "한국", "Japan": "일본",
         **{c: "유럽" for c in ("Germany", "France", "United Kingdom", "Spain", "Italy", "Netherlands", "Belgium", "Poland", "Sweden", "Denmark", "Switzerland", "Austria", "Czechia", "Hungary", "Bulgaria", "Romania",
                               "Greece", "Portugal", "Finland", "Norway", "Ireland", "Slovakia", "Croatia", "Estonia", "Latvia", "Lithuania", "Slovenia")}}
 
 
 def trials(q):
-    """한 분기에 실제로 첫 환자를 받은 제약사 신약 시험. {1상, 2상, 3상, 나라…: 건수}"""
+    """한 분기에 새로 등록된 제약사 신약 시험. {1상, 2상, 3상, 나라…: 건수}"""
     a, b = ends(q); n, tok = collections.Counter(), ""
-    w = ("AREA[StartDate]RANGE[%s,%s] AND AREA[StartDateType]ACTUAL AND AREA[StudyType]INTERVENTIONAL AND AREA[LeadSponsorClass]INDUSTRY "
+    w = ("AREA[StudyFirstSubmitDate]RANGE[%s,%s] AND AREA[StudyType]INTERVENTIONAL AND AREA[LeadSponsorClass]INDUSTRY "
          "AND (AREA[InterventionType]DRUG OR AREA[InterventionType]BIOLOGICAL) AND (AREA[Phase]EARLY_PHASE1 OR AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3)" % (a, b))
     while True:
-        p = {"filter.advanced": w, "fields": "NCTId|Phase|LocationCountry", "pageSize": 1000, "countTotal": "true", **({"pageToken": tok} if tok else {})}
-        j = json.loads(get("https://clinicaltrials.gov/api/v2/studies?" + urllib.parse.urlencode(p), timeout=180))
+        p = {"filter.advanced": w, "fields": "NCTId|Phase|LocationCountry", "pageSize": 1000, **({"pageToken": tok} if tok else {})}
+        j = json.loads(get(CT + urllib.parse.urlencode(p), timeout=180))
         for s in j["studies"]:
-            s = s["protocolSection"]; ph = s["designModule"]["phases"]; n["전체"] += 1
-            n["3상" if "PHASE3" in ph else "2상" if "PHASE2" in ph else "1상"] += 1          # 1·2상을 묶은 시험은 뒤 단계로
+            s = s["protocolSection"]; n["전체"] += 1; n["%d상" % phase(s)] += 1
             for c in {AREA[l["country"]] for l in s.get("contactsLocationsModule", {}).get("locations", []) if l.get("country") in AREA}: n[c] += 1
         tok = j.get("nextPageToken")
         if not tok: return q, dict(n)
 
 
 def ct(d, raw):
-    x = quarters("1Q18", done(45))                       # 첫 환자를 받고 나서 등록하는 곳이 많아 분기가 끝나고 45일은 기다린다
+    """시작한 날이 아니라 등록한 날로 센다. 시작한 날은 회사가 늦게 고쳐 적어서 최근 분기가 늘 적게 나온다.
+    공개까지 며칠 걸리니 분기가 끝나고 45일 뒤부터, 병원은 등록한 뒤에 더해지는 일이 많아 나라별은 240일 뒤부터 보인다"""
+    x = quarters("1Q18", done(45)); k = qkey(done(240))
     with concurrent.futures.ThreadPoolExecutor(2) as ex: R = dict(ex.map(trials, x))
-    if min(R[q].get("전체", 0) for q in x) < 200: raise RuntimeError("임상 건수가 너무 적음")
-    v = {k: [R[q].get(k, 0) for q in x] for k in ("전체", "1상", "2상", "3상", "미국", "중국", "유럽", "일본", "한국", "호주")}
+    if min(R[q].get("전체", 0) for q in x) < 400: raise RuntimeError("임상 건수가 너무 적음")
+    v = {n: [R[q].get(n, 0) for q in x] for n in ("전체", "1상", "2상", "3상")}
+    v.update({n: [R[q].get(n, 0) for q in x if qkey(q) <= k] for n in ("미국", "중국", "유럽", "일본", "한국", "호주")})
     d["ct"] = {"x": x, "v": v, "y": grow(v["전체"])}
 
 
@@ -275,31 +286,108 @@ def drugs(search):
 
 
 def fda(d, raw):
-    """화학약은 새 성분(TYPE 1), 항체·단백질 약은 그 성분으로 처음 승인된 것만. 같은 성분을 따라 만든 바이오시밀러와 제형만 바꾼 약은 뺀다"""
-    N = {"화학약": collections.Counter(), "항체·단백질 약": collections.Counter()}; q = lambda day: "%dQ%s" % ((int(day[4:6]) + 2) // 3, day[2:4])
-    orig = lambda r, ok: min((s["submission_status_date"] for s in r.get("submissions", []) if s.get("submission_type") == "ORIG" and s.get("submission_status") == "AP" and ok(s)), default=None)
-    for r in drugs('submissions.submission_class_code:"TYPE 1"'):
-        a = r["application_number"].startswith("NDA") and orig(r, lambda s: re.match(r"TYPE 1(?!\d)", s.get("submission_class_code") or ""))
-        if a and a >= "2018": N["화학약"][q(a)] += 1
-    B = []
-    for r in drugs("application_number:BLA*"):
-        c = {re.sub(r"-[A-Z]{4}$", "", w.strip()) for p in r.get("products", []) for i in p.get("active_ingredients", []) for w in re.split(r"[;,]", i["name"].upper())}
-        a = orig(r, lambda s: True)
-        if a: B.append((a, {w for w in c if w and "HYALURONIDASE" not in w}))
-    seen = set()
-    for a, c in sorted(B, key=lambda e: e[0]):
-        if c - seen and a >= "2018": N["항체·단백질 약"][q(a)] += 1
-        seen |= c
+    """FDA 가 신물질(TYPE 1, 새 성분을 섞은 복합제는 TYPE 1/4)로 분류한 첫 승인만 센다. 알약과 주사처럼 같은 성분을 나눠 낸 것은 한 번. 연도별 합계가 FDA 가 발표하는 신약 승인 수와 맞는다"""
+    R = {r["application_number"]: r for t in ("TYPE 1", "TYPE 1/4") for r in drugs('submissions.submission_class_code:"%s"' % t)}; L, seen = [], set()
+    for no, r in R.items():
+        a = min((e["submission_status_date"] for e in r.get("submissions", []) if e.get("submission_type") == "ORIG" and e.get("submission_status") == "AP" and re.match(r"TYPE 1(?!\d)", e.get("submission_class_code") or "")), default=None)
+        if a and a >= "2018": L.append((a, no, frozenset(re.sub(r"-[A-Z]{4}$", "", w.strip()) for p in r.get("products", []) for i in p.get("active_ingredients", []) for w in re.split(r"[;,]", i["name"].upper()) if w.strip())))
+    N = {"합성의약품": collections.Counter(), "바이오의약품": collections.Counter()}
+    for a, no, c in sorted(L, key=lambda e: e[:2]):
+        if c and c in seen: continue
+        seen.add(c); N["바이오의약품" if no.startswith("BLA") else "합성의약품"]["%dQ%s" % ((int(a[4:6]) + 2) // 3, a[2:4])] += 1
     x = quarters("1Q18", done(20)); v = {k: [c.get(e, 0) for e in x] for k, c in N.items()}
     v = {"전체": [sum(e) for e in zip(*v.values())], **v}
-    if min(v["전체"]) < 4: raise RuntimeError("승인 건수가 너무 적음")
+    if min(v["전체"]) < 3 or sum(v["전체"][:4]) < 55: raise RuntimeError("승인 건수가 너무 적음")
     d["fda"] = {"x": x, "v": v, "y": grow(v["전체"])}
+
+
+# ---------- AI 신약 임상 ----------
+# AI 로 약을 찾는다고 앞세우는 회사(등록부에 적힌 이름: 화면 이름). 아직 임상이 없는 곳도 넣어 두면 시작하는 날 나타난다
+AICO = {"Recursion Pharmaceuticals": "리커전", "Exscientia": "리커전", "Insilico Medicine": "인실리코", "Relay Therapeutics": "릴레이", "Schrödinger": "슈뢰딩거", "Absci": "앱사이", "Generate Biomedicines": "제너레이트",
+        "BenevolentAI": "베네볼런트", "Iambic Therapeutics": "아이앰빅", "Verge Genomics": "버지 지노믹스", "BigHat Biosciences": "빅햇", "Valo Health": "발로 헬스", "Lantern Pharma": "랜턴", "BPGbio": "비피지 바이오", "Evaxion": "이백시온",
+        "Healx Limited": "힐엑스", "Enveda": "엔베다", "Biolojic Design": "바이오로직", "Aulos Bioscience": "올로스", "MindRank": "마인드랭크", "METiS Pharmaceuticals": "메티스", "Helixon Biotechnology": "헬릭손",
+        "Superluminal Medicines": "슈퍼루미널", "Oncocross": "온코크로스", "Accutar Biotechnology": "어큐타", "CHARM Therapeutics": "참 테라퓨틱스", "BioXcel Therapeutics": "바이오엑셀", "AbCellera": "앱셀레라", "Gain Therapeutics": "게인",
+        "Isomorphic Labs": "아이소모픽", "Xaira Therapeutics": "자이라", "Nabla Bio": "나블라", "Chai Discovery": "차이", "Terray Therapeutics": "테레이", "insitro": "인시트로", "Deep Genomics": "딥지노믹스", "Cellarity": "셀래리티",
+        "Genesis Molecular": "제네시스", "Latent Labs": "레이턴트", "XtalPi": "엑스탈파이", "Standigm": "스탠다임", "Syntekabio": "신테카바이오", "Aqemia": "아케미아"}
+# 다른 회사가 이어받은 약. 약 이름: (지금 회사, 찾은 회사)
+MOVED = {"zasocitinib": ("다케다", "슈뢰딩거"), "TAK-279": ("다케다", "슈뢰딩거"), "NDI-034858": ("다케다", "슈뢰딩거"), "lirafugratinib": ("HLB 엘레바", "릴레이"), "RLY-4008": ("HLB 엘레바", "릴레이"),
+         "MEN2312": ("메나리니", "인실리코"), "XL309": ("엑셀릭시스", "인실리코"), "PHI-101": ("파로스 아이바이오", "")}
+# 이름이 여럿인 약은 하나로. 승인 여부는 뒤의 영문 이름으로 FDA 승인 목록에서 찾는다
+NAME = {"ZASOCITINIB": "자소시티닙", "TAK279": "자소시티닙", "NDI034858": "자소시티닙", "LIRAFUGRATINIB": "리라푸그라티닙", "RLY4008": "리라푸그라티닙", "ZOVEGALISIB": "조베갈리십", "RLY2608": "조베갈리십", "INS018": "렌토서팁", "RENTOSERTIB": "렌토서팁",
+        "GTAEXS617": "REC-617", "EXS73565": "REC-3565", "EXS74539": "REC-4539", "DEXMEDETOMIDINE": "이갈미", "BXCL501": "이갈미", "TALABOSTAT": "BXCL701", "API 31510": "BPM31510", "BP31510": "BPM31510"}
+OKED = {"자소시티닙": "ZASOCITINIB", "리라푸그라티닙": "LIRAFUGRATINIB", "조베갈리십": "ZOVEGALISIB", "렌토서팁": "RENTOSERTIB", "이갈미": "IGALMI"}
+CODE = re.compile(r"\b(?!(?:IL|CD|COVID|HER|PD|CYP|SARS|DAY|WEEK|PART|DOSE|COHORT|HCRN)[- ]?\d)([A-Z]{2,6})[- ]?(\d{2,6})")
+# 병 이름. 위에서부터 먼저 맞는 것
+CANCER = [("lung", "폐암"), ("breast", "유방암"), ("urothelial|bladder", "방광암"), ("gastric", "위암"), ("pancrea", "췌장암"), ("melanoma", "흑색종"), ("glioblastoma|glioma", "뇌종양"), ("prostate", "전립선암"), ("ovarian", "난소암"),
+          ("lymphoma|b-cell|chronic lymphocytic", "림프종"), ("leukemia|hematological", "혈액암"), ("cholangio|fgfr2", "담관암"), ("mesothelioma", "중피종")]
+ILL = [("pulmonary fibrosis", "폐섬유증"), ("colitis|crohn|inflammatory bowel", "장 염증"), ("psoria", "건선"), ("obes|overweight", "비만"), ("asthma", "천식"), ("copd|pulmonary disease", "폐질환"), ("atopic|dermatitis", "아토피"), ("alopecia", "탈모"),
+       ("cavernous", "뇌혈관 기형"), ("neurofibromatosis", "신경섬유종"), ("polyposis", "대장 용종증"), ("fragile x", "취약X증후군"), ("amyotrophic", "루게릭병"), ("parkinson", "파킨슨병"), ("retinopathy", "당뇨 망막증"), ("lupus", "루푸스"),
+       ("overgrowth", "과성장증후군"), ("cov-?2|covid", "코로나"), ("clostridi", "장 감염"), ("agitation|schizo|bipolar", "조현병 초조"), ("vasomotor|menopause", "갱년기"), ("cachexia", "암 악액질"), ("diabetes", "당뇨병"), ("myocardial|heart", "심장병"),
+       ("solid|tumou?r|cancer|carcinoma|neoplasm|malignan|oncology", "고형암")]
+
+
+ILLX = {"BEN8744": "장 염증", "ABCL575": "아토피", "리라푸그라티닙": "담관암"}          # 건강한 사람만 시험했거나 등록부에 유전자 이름만 적힌 약
+
+
+def illness(t):
+    t = t.lower(); c = [k for w, k in CANCER if re.search(w, t)]
+    if c and not re.search("solid|unresectable", t): return c[0] if len(c) == 1 else "림프종" if set(c) <= {"림프종", "혈액암"} else "고형암"
+    return "고형암" if c else next((k for w, k in ILL if re.search(w, t)), "")
+
+
+def yr(day):
+    """2026-09 → 2026.67"""
+    p = [int(e) for e in day.split("-")] + [1, 1]; return round(p[0] + (p[1] - 1) / 12 + (p[2] - 1) / 365, 2)
+
+
+def okday(n):
+    """FDA 첫 승인일. 성분 이름이나 상품 이름으로 찾는다"""
+    try: r = drugs('products.active_ingredients.name:"%s" OR products.brand_name:"%s"' % (n, n))
+    except urllib.error.HTTPError as e:
+        if e.code == 404: return None                    # 아직 승인된 약이 없다는 뜻
+        raise
+    return min((e["submission_status_date"] for a in r for e in a.get("submissions", []) if e.get("submission_type") == "ORIG" and e.get("submission_status") == "AP"), default=None)
+
+
+def pipe(d, raw):
+    """AI 로 찾은 약의 사람 시험. 약마다 단계별로 언제 시작해 언제 끝나는지, 시험에 들어간 약이 몇 개인지"""
+    w = "AREA[StudyType]INTERVENTIONAL AND (%s)" % " OR ".join(['AREA[LeadSponsorName]"%s"' % n for n in AICO] + ['AREA[InterventionName]"%s"' % n for n in MOVED])
+    j = json.loads(get(CT + urllib.parse.urlencode({"filter.advanced": w, "pageSize": 1000, "fields": "NCTId|BriefTitle|OfficialTitle|Phase|StartDate|LeadSponsorName|InterventionName|InterventionOtherName|Condition|OverallStatus|PrimaryCompletionDate"}), timeout=120))
+    now, G = yr(str(TODAY)), {}
+    for s in j["studies"]:
+        s = s["protocolSection"]; t = s["statusModule"]; st = t["overallStatus"]; a = t.get("startDateStruct", {}).get("date"); b = t.get("primaryCompletionDateStruct", {}).get("date") or a
+        if st == "WITHDRAWN" or not a or not s.get("designModule", {}).get("phases"): continue
+        ids = s["identificationModule"]; iv = [n for i in s.get("armsInterventionsModule", {}).get("interventions", []) if not re.search("placebo", i["name"], re.I) for n in [i["name"], *i.get("otherNames", [])]]
+        txt = re.sub(r"\s*-\s*", "-", " | ".join(iv + [ids.get("briefTitle", ""), ids.get("officialTitle", "")])).replace("_", " "); m = CODE.search(txt)
+        key = next((v for k, v in NAME.items() if re.search(r"\b%s\b" % re.sub(r"([A-Z])(\d)", r"\1[- ]?\2", k), txt, re.I)), None) or (m and m.group(1) + ("-" if m.group(1) + "-" in txt else "") + m.group(2))
+        sp = s["sponsorCollaboratorsModule"]["leadSponsor"]["name"].lower()
+        c = next(((v, "") for k, v in AICO.items() if k.lower() in sp), None) or next((v for k, v in MOVED.items() if re.search(k.replace("-", "[- ]*"), txt, re.I)), None)
+        if not key or not c: continue
+        G.setdefault(key, {"n": key, "c": c[0], "f": c[1], "t": []})["t"].append((phase(s), yr(a), max(yr(a), yr(b)), st, illness(" ".join(s.get("conditionsModule", {}).get("conditions", []) + [ids.get("briefTitle", "")]))))
+    live = {"RECRUITING", "ACTIVE_NOT_RECRUITING", "ENROLLING_BY_INVITATION", "NOT_YET_RECRUITING"}; out = []
+    for g in G.values():
+        T = sorted(g.pop("t"), key=lambda e: e[1]); wait = lambda e: e[3] == "NOT_YET_RECRUITING" or e[1] > now
+        if max(e[2] for e in T) < 2018: continue
+        L = [e for e in T if e[3] in live]; top = max((e[0] for e in L), default=max(e[0] for e in T)); P = []
+        for ph in (1, 2, 3):                             # 겹치는 시험은 한 막대로 잇고, 아직 시작하지 않은 시험은 따로 둔다
+            for w_ in (0, 1):
+                for e in (e for e in T if e[0] == ph and wait(e) == bool(w_)):
+                    if P and P[-1][0] == ph and P[-1][3] == w_ and e[1] <= P[-1][2] + .25: P[-1][2] = max(P[-1][2], e[2])
+                    else: P.append([ph, e[1], e[2], w_])
+        ill = list(dict.fromkeys(e[4] for e in sorted(T, key=lambda e: (e[3] not in live, -e[0], e[1])) if e[4])); end = min((e[2] for e in L if e[0] == top and e[2] > now), default=None)
+        g.update(i=ILLX.get(g["n"]) or "·".join(ill[:2]) or "건강한 사람", h=top, on=bool(L), stop=not L and T[-1][3] == "TERMINATED", p=P, e=end,
+                 s=[min((e[1] for e in T if e[0] >= ph and not wait(e)), default=None) for ph in (1, 2, 3)])
+        if g["n"] in OKED: g["ok"] = okday(OKED[g["n"]])
+        out.append({k: v for k, v in g.items() if v not in (None, "")})
+    if len(out) < 50: raise RuntimeError("AI 신약이 너무 적음")
+    x = quarters("1Q18", done(1)); d["pipe"] = {"co": len({e.get("f") or e["c"] for e in out}), "d": sorted(out, key=lambda e: (-e["h"], e["p"][0][1])), "x": x,
+        "v": {n: [sum(1 for e in out if e["s"][k] and e["s"][k] < yr(str(ends(q)[1])) + .003) for q in x] for k, n in enumerate(("임상 시작", "2상 시작", "3상 시작"))}}
 
 
 # ---------- AI 연구 ----------
 AI_ = "(\"artificial intelligence\"[tiab] OR \"machine learning\"[tiab] OR \"deep learning\"[tiab] OR \"generative AI\"[tiab] OR \"language model\"[tiab] OR \"language models\"[tiab])"
 PAPER = {"AI 신약": AI_ + ' AND ("drug discovery"[tiab] OR "drug design"[tiab] OR "antibody design"[tiab] OR "protein design"[tiab])', "알파폴드": "AlphaFold*[tiab]"}
-MODEL = {"boltz": "볼츠", "chai-lab": "차이", "esm": "이에스엠", "fair-esm": "이에스엠", "openfold": "오픈폴드"}
+MODEL = {"boltz": "볼츠", "boltzgen": "볼츠", "chai-lab": "차이", "esm": "이에스엠", "fair-esm": "이에스엠", "openfold3": "오픈폴드", "protenix": "프로테닉스", "colabfold": "콜랩폴드"}
 
 
 def ai(d, raw):
@@ -323,7 +411,7 @@ def ai(d, raw):
     d["ai"] = out
 
 
-JOBS = [co, seg, rpo, nhp, fd]                          # ct, fda, ai 는 시험을 마치면 넣는다
+JOBS = [co, seg, rpo, nhp, fd, ct, fda, pipe, ai]
 
 
 def main():

@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bio Samurai · 바이오 사무라이</title><link rel="icon" href="samurai-icon.png"><link rel="apple-touch-icon" href="samurai-icon.png">
-<meta name="description" content="AI로 달라지는 바이오: DNA 합성, 시험·생산 대행, 실험 장비, AI 신약 회사 실적과 실험용 원숭이 수입, 임상, 승인, 투자금">
+<meta name="description" content="AI로 달라지는 바이오: AI 신약 임상 일정, 새 임상과 FDA 승인, DNA 합성·시험·생산 대행·실험 장비 회사 실적, 실험용 원숭이 수입, 투자금">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../common/samurai.css?v=1224">
@@ -13,6 +13,11 @@
 .ht col.g{width:112px}.ht col.i{width:166px}
 @media(min-width:601px) and (max-width:1000px){.ht thead th{font-size:14.5px}.ht tbody th{font-size:14.5px}.ht td{font-size:15px}.ht col.g{width:88px}.ht col.i{width:128px}}
 @media(max-width:600px){.grp h3 small{display:block;font-size:16px;margin:0}.ht thead th{font-size:12px}.ht tbody th{font-size:12.5px;letter-spacing:-.6px}.ht td{font-size:14px;height:29px}.ht tr.st td{height:38px}.ht col.g{width:58px}.ht col.i{width:88px}}
+/* AI 신약 임상 일정 */
+.pt{width:100%;table-layout:fixed;border-collapse:collapse}.pt th,.pt td{padding:0 6px 0 0;text-align:left;font-weight:700;white-space:nowrap;overflow:hidden;height:30px;vertical-align:middle}.pt tbody th{font-weight:800}.pt thead th{font-size:16px;height:34px;color:#fff}
+.pt .gh th{height:44px;font-size:21px;vertical-align:bottom;padding-bottom:6px;border-bottom:1px solid #2a3540;overflow:visible}.pt .tk{padding:0;overflow:visible}.pt .tk div{position:relative;height:30px;background:linear-gradient(90deg,#2a3540 1px,transparent 1px) 0 0/calc(100%/14*2) 100%}.pt .tk div::after{content:"";position:absolute;top:0;bottom:0;left:var(--now);width:2px;background:#FFCB05;opacity:.75}
+.pt .tk i{position:absolute;border-radius:2px}.pt .tk u{position:absolute;top:2px;bottom:2px;width:5px;margin-left:-2px;background:#FFCB05;border-radius:2px;z-index:1}.pt thead .tk div{background:none}.pt thead .tk div::after{display:none}.pt thead .tk b{position:absolute;top:6px;font-size:14px;font-weight:700}
+@media(max-width:600px){.pt .w2{display:block;white-space:normal;word-break:keep-all;line-height:12px;letter-spacing:-.4px}.pt th,.pt td{padding-right:3px;height:26px}.pt thead th{font-size:12px;height:26px}.pt .gh th{height:36px;font-size:16px}.pt .tk div{height:26px}.pt thead .tk b{font-size:11px;top:5px}}
 </style></head><body><div class="wrap">
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Bio Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
@@ -35,15 +40,15 @@ const comp=(p,t,ns,g,u,src,o={})=>{const k=u=='bil USD'?1e3:1,W=Math.max(...ns.f
 function home(p){const n=phone()?6:12,x=X.slice(-n),c=v=>v==null?['k','']:[v>=20?'u2':v>=5?'u1':v>-5?'u0':v>-20?'d1':'d2',Math.abs(v)<.5?'0':String(Math.round(v))];
  const R=[],add=(g,i,h,o)=>R.push([g,i,h,x.map(q=>o[q]??null)]),co=(g,h,ns)=>ns.forEach(k=>add(g,k,h,D.co[k].hf?Object.fromEntries(Object.entries(D.co[k].y).map(([q,v])=>[(q[0]=='1'?'2Q':'4Q')+q.slice(2),v])):D.co[k].y));
  const ser=(xs,v)=>Object.fromEntries(xs.map((q,i)=>[q,v[i]]));
- if(D.ai)for(const k of Object.keys(D.ai))add('AI 신약',D.ai[k].n,'ai',ser(D.ai[k].x,D.ai[k].y));co('AI 신약','aibio',['리커전','슈뢰딩거','앱셀레라','서타라','깅코','엑스탈파이']);
+ if(D.pipe)add('AI 신약','임상 진입 누적','aipipe',ser(D.pipe.x,yoy(D.pipe.v['임상 시작'],4)));if(D.ai)[['pm','AI 신약 논문'],['dl','AI 모델 내려받기']].forEach(([k,n])=>D.ai[k]&&add('AI 신약',n,'ai',ser(D.ai[k].x,D.ai[k].y)));co('AI 신약','aibio',['리커전','슈뢰딩거','앱셀레라','서타라','깅코','엑스탈파이']);
  co('실험','dna',['트위스트']);co('실험','tool',['써모피셔','다나허','애질런트','일루미나','브루커','레비티','바이오테크네','레플리젠','10x지노믹스']);
  co('비임상','pre',['찰스리버','우시앱텍','파마론','자오옌']);add('비임상','원숭이 수입','nhp',ser(D.nhp.x,D.nhp.y));
  if(D.ct)add('임상','새 임상시험','ct',ser(D.ct.x,D.ct.y));co('임상','cl',['아이큐비아','아이콘','메드페이스']);
- if(D.fda)add('승인','FDA 신약 승인','fda',ser(D.fda.x,D.fda.y));co('생산','cdmo',['삼성바이오로직스','우시바이오']);
+ if(D.fda){const v=D.fda.v['전체'],y=v.map((_,i)=>i<3?null:v[i]+v[i-1]+v[i-2]+v[i-3]);add('승인','FDA 신약 승인 1년','fda',ser(D.fda.x,yoy(y,4)))}co('생산','cdmo',['삼성바이오로직스','우시바이오']);
  co('진단','dx',['템퍼스','나테라','가던트']);add('투자금','바이오 사모 투자금','fd',ser(D.fd.x,yoy(D.fd.v,4)));
  const e=sec(p,'바이오 한눈에'),wg=phone()?56:innerWidth<=1000?84:108,wi=phone()?86:innerWidth<=1000?124:162,z=phone()?12.5:innerWidth<=1000?14.5:18;
  const k=$(`<div class="card"><h2>매출과 지표 YoY <span>(단위: %)</span></h2><div class="key">${[['u2','20 이상'],['u1','5~20'],['u0','-5~5'],['d1','-20~-5'],['d2','-20 이하']].map(([a,t])=>`<span><i class="${a}"></i>${t}</span>`).join('')}</div><table class="ht"><colgroup><col class="g"><col class="i">${x.map(()=>'<col>').join('')}</colgroup><thead><tr><th></th><th></th>${x.map(q=>`<th>${q}</th>`).join('')}</tr></thead><tbody>${R.map(([g,i,h,v],j)=>`<tr${j&&R[j-1][0]!=g?' class="st"':''}><th style="font-size:${fit(g,wg,z,8)}px">${g}</th><th><a href="#${h}" style="font-size:${fit(i,wi,z,8.5)}px">${i}</a></th>${v.map(a=>{const[s,t]=c(a);return `<td class="${s}">${t}</td>`}).join('')}</tr>`).join('')}</tbody></table><div class="src" style="margin-top:8px">자료: ${US}, 거래소 공시, 미국 통계청</div></div>`);e.append(k);
- notes(p,['분기','우시앱텍','반기'])}
+ notes(p,['분기','우시앱텍','반기',...(D.fda?['승인']:[])])}
 
 function dna(p){const s=sec(p,'트위스트'),t=D.seg['트위스트'],c={NGS:B,'DNA 합성·단백질':O};
  duo(s,'트위스트 매출','mil USD',US,'tw',rev('트위스트'),gr('트위스트'),{x:X});
@@ -110,41 +115,59 @@ function money(p){const F=D.fd,s=sec(p,'바이오 사모 투자금'),src='미국
  card(s,'투자 유치 건수','단위: 건',src,{grp:'fd',def:40,defm:14,all:1,bar:1,x:F.x,u:'건',f:int,wide:1,h:340,hm:290,s:[{n:'건수',c:B,v:F.n}]});card(s,'1억 달러 이상 투자 건수','단위: 건',src,{grp:'fd',def:40,defm:14,all:1,bar:1,x:F.x,u:'건',f:int,wide:1,h:320,hm:270,s:[{n:'건수',c:O,v:F.b}]});
  notes(p,[])}
 
-/* 새 임상시험, FDA 승인, AI 연구: 자료가 있을 때만 탭이 나온다 */
-function ctp(p){const T=D.ct,s=sec(p,'새 임상시험'),src='미국 국립보건원 ClinicalTrials.gov',o={def:16,defm:10,x:T.x,u:'건',f:int,wide:1,h:440,hm:420},S=(c,f)=>Object.keys(c).map(n=>({n,c:c[n],v:f(T.v[n])}));
- duo(s,'새로 시작한 신약 임상','건',src,'ct',T.v['전체'],T.y,{x:T.x,u:'건',f:int});
- note(s,'제약사가 그 분기에 첫 환자를 받은 신약 임상시험 수','미국 국립보건원 등록부. 미국 밖 시험도 대부분 여기 등록함. 등록이 늦는 곳이 있어 분기가 끝나고 45일 뒤부터 표시','AI가 후보를 빨리 찾아낸다면 사람 시험에 들어가는 약이 늘어야 함');
- const a={'1상':B,'2상':O,'3상':G};card(s,'단계별 새 임상','단위: 건',src,{...o,grp:'cp',s:S(a,v=>v)});card(s,'단계별 새 임상 YoY','단위: %',src,{...o,grp:'cp',u:'%',f:pct,wide:0,s:S(a,v=>yoy(v,4))});
- note(s,'1상은 안전한지, 2상은 효과가 있는지, 3상은 큰 규모로 확인하는 시험. 1·2상을 묶은 시험은 2상으로 셈','미국 국립보건원 등록부','AI 신약 덕은 1상에서 가장 먼저 보임. 3상이 늘면 임상 대행과 생산 대행 일감이 커짐');
- const c={'미국':B,'중국':O,'유럽':G,'호주':V,'일본':T,'한국':Y};card(s,'나라별 새 임상','단위: 건',src,{...o,grp:'cc',h:480,hm:460,s:S(c,v=>v)});card(s,'나라별 새 임상 YoY','단위: %',src,{...o,grp:'cc',u:'%',f:pct,wide:0,h:480,hm:460,s:S(c,v=>yoy(v,4))});
- note(s,'시험하는 병원이 그 나라에 있는 임상 수. 여러 나라에서 하는 시험은 나라마다 셈','미국 국립보건원 등록부. 중국 안에만 등록하는 시험도 있어 중국은 실제보다 적게 나옴','신약 개발의 무게가 미국에서 중국으로 얼마나 옮겨 갔는지');
+/* AI 로 찾은 약: 약마다 시험 일정을 막대로 */
+const PH={1:B,2:O,3:G},YR=[2018,2032],qof=v=>`${Math.floor(v%1*4+1e-6)+1}Q${String(Math.floor(v)).slice(2)}`;
+function aipipe(p){const P=D.pipe,s=sec(p,'AI 신약 임상'),src='미국 국립보건원 ClinicalTrials.gov, 미국 식품의약국',m=phone(),c={'임상 시작':B,'2상 시작':O,'3상 시작':G};
+ card(s,'사람 시험에 들어간 AI 신약, 누적','단위: 개',src,{x:P.x,def:20,defm:11,u:'개',f:int,h:420,hm:380,zero:1,s:Object.keys(c).map(n=>({n,c:c[n],v:P.v[n]}))});
+ note(s,`AI로 약을 찾는다고 앞세우는 회사 ${P.co}곳이 발굴해 사람에게 써 보기 시작한 약의 수`,'미국 임상 등록부. 다른 제약사가 이어받은 약도 셈. 1·2상을 묶은 시험은 2상으로 셈','AI가 약을 정말 빨리 찾는지는 시험에 들어간 약 수로, 효과가 있는지는 3상까지 간 약 수로 드러남');
+ const day=new Date(),now=day.getFullYear()+(day.getMonth()+day.getDate()/31)/12,X_=v=>Math.max(0,Math.min(100,(v-YR[0])/(YR[1]-YR[0])*100)),g=e=>e.ok?9:e.on?e.h:0,nm={9:'승인',3:'3상',2:'2상',1:'1상',0:'지금 하는 시험이 없는 약'};
+ const R=[...P.d].sort((x,y)=>g(y)-g(x)||(g(x)==9?(x.ok<y.ok?1:-1):x.p.at(-1)[1]-y.p.at(-1)[1])),n=R.reduce((o,e)=>(o[g(e)]=(o[g(e)]||0)+1,o),{}),W=m?{n:78,c:60,i:56,e:0}:innerWidth<=1000?{n:112,c:98,i:128,e:68}:{n:136,c:118,i:162,e:86},z=m?12.5:innerWidth<=1000?15:17;
+ const cell=(t,w,k)=>{const q=fit(t,w-(m?5:12),z,11),two=m&&t.includes(' ')&&tw(t,q)>w-5;return `<${k||'td'}><span${two?' class="w2"':''} style="font-size:${two?10.5:q}px">${t}</span></${k||'td'}>`};
+ const bars=e=>{const L=[...new Set(e.p.map(q=>q[0]))].sort(),H=m?26:30,h=L.length==1?(m?11:13):L.length==2?(m?8:10):(m?6:7),t0=(H-h*L.length-2*(L.length-1))/2;
+  return e.p.map(([k,a,b,w])=>{const y=t0+L.indexOf(k)*(h+2),mid=w?a:Math.min(b,Math.max(a,now)),bar=(u,v,o)=>v>u&&v>YR[0]&&u<YR[1]?`<i style="left:${X_(u).toFixed(2)}%;width:${Math.max(.8,X_(v)-X_(u)).toFixed(2)}%;top:${y.toFixed(1)}px;height:${h}px;background:${PH[k]};opacity:${o}"></i>`:'';return bar(a,mid,1)+bar(mid,b,.38)}).join('')+(e.ok?`<u style="left:${X_(+e.ok.slice(0,4)+(+e.ok.slice(4,6)-1)/12+ +e.ok.slice(6)/365).toFixed(2)}%"></u>`:'')};
+ const yrs=[];for(let y=YR[0];y<YR[1];y++)if(m?y%4==2:innerWidth>1000||y%2==0)yrs.push(`<b style="left:${X_(y)}%">${String(y).slice(2)}년</b>`);
+ let rows='',last=null;for(const e of R){const k=g(e);if(k!==last){rows+=`<tr class="gh"><th colspan="${m?4:5}"><span${PH[k]?` style="color:${PH[k]}"`:k==9?' style="color:#FFCB05"':''}>${nm[k]}</span> ${n[k]}개</th></tr>`;last=k}
+  const end=e.ok?qof(+e.ok.slice(0,4)+(+e.ok.slice(4,6)-.5)/12)+' 승인':!e.on?(e.stop?'중단':'끝남'):e.e?qof(e.e):'';rows+=`<tr>${cell(e.n,W.n,'th')}${cell(e.f?`${e.c}`:e.c,W.c)}${cell(m?e.i.split('·')[0]:e.i,W.i)}${m?'':cell(end,W.e)}<td class="tk"><div>${bars(e)}</div></td></tr>`}
+ s.append($(`<div class="card pl"><h2>AI 신약 임상 일정</h2><div class="key"><span><i style="background:${B}"></i>1상</span><span><i style="background:${O}"></i>2상</span><span><i style="background:${G}"></i>3상</span><span><i style="background:#FFCB05"></i>승인</span></div><table class="pt" style="--now:${X_(now)}%"><colgroup><col style="width:${W.n}px"><col style="width:${W.c}px"><col style="width:${W.i}px">${m?'':`<col style="width:${W.e}px">`}<col></colgroup><thead><tr><th>약</th><th>회사</th><th>병</th>${m?'':'<th>끝 예정</th>'}<th class="tk"><div>${yrs.join('')}</div></th></tr></thead><tbody>${rows}</tbody></table><div class="src" style="margin-top:8px">자료: ${src}</div></div>`));
+ const mv=R.filter(e=>e.f).map(e=>`${e.n}(${e.f})`).join(', ');
+ note(s,'약마다 시험을 시작한 때부터 마지막 환자의 핵심 결과를 재는 때까지. 옅은 부분은 앞으로 남은 기간, 세로 노란 선은 오늘','회사가 미국 임상 등록부에 적은 날짜. 예정일은 자주 바뀜',`막대가 끝나는 무렵에 성공과 실패가 갈림. 다른 회사가 이어받은 약과 처음 찾은 곳: ${mv}`);
  notes(p,[])}
 
-function fdap(p){const F=D.fda,s=sec(p,'FDA 신약 승인'),src='미국 식품의약국 Drugs@FDA',c={'화학약':B,'항체·단백질 약':O};
- duo(s,'FDA 신약 승인','건',src,'fa',F.v['전체'],F.y,{x:F.x,u:'건',f:int});
- card(s,'종류별 FDA 신약 승인','단위: 건',src,{x:F.x,def:16,defm:12,u:'건',f:int,h:420,hm:400,s:Object.keys(c).map(n=>({n,c:c[n],v:F.v[n]}))});
- note(s,'처음 나온 성분의 약만 셈. 복제약, 바이오시밀러, 제형만 바꾼 약은 뺌. 세포·유전자 치료제와 백신은 다른 부서가 맡아 안 들어감','미국 식품의약국이 공개하는 승인 목록','신약이 끝까지 가는 속도. 항체·단백질 약이 늘수록 삼성바이오로직스 같은 생산 대행 회사 일감이 늘어남');
+/* 새 임상시험, FDA 승인, AI 논문: 자료가 있을 때만 탭이 나온다 */
+function ctp(p){const T=D.ct,s=sec(p,'새 임상시험'),src='미국 국립보건원 ClinicalTrials.gov',o={def:16,defm:10,x:T.x,u:'건',f:int,wide:1,h:440,hm:420},S=(c,f)=>Object.keys(c).map(n=>({n,c:c[n],v:f(T.v[n])}));
+ duo(s,'새로 등록된 신약 임상','건',src,'ct',T.v['전체'],T.y,{x:T.x,u:'건',f:int});
+ note(s,'제약사가 새로 시작하려고 등록한 1~3상 임상시험 수','미국 임상 등록부. 미국 밖 시험도 대부분 여기 올림. 처음 올린 날 기준이고, 공개까지 며칠 걸려 분기가 끝나고 45일 뒤부터 표시','AI가 후보를 빨리 찾아낸다면 사람 시험에 들어가는 약이 늘어야 함. 임상 대행 회사 일감보다 먼저 움직임');
+ const a={'1상':B,'2상':O,'3상':G};card(s,'단계별 새 임상','단위: 건',src,{...o,grp:'cp',s:S(a,v=>v)});card(s,'단계별 새 임상 YoY','단위: %',src,{...o,grp:'cp',u:'%',f:pct,wide:0,s:S(a,v=>yoy(v,4))});
+ note(s,'1상은 안전한지, 2상은 효과가 있는지, 3상은 큰 규모로 확인하는 시험. 1·2상을 묶은 시험은 2상으로 셈','미국 임상 등록부','AI 신약 덕은 1상에서 가장 먼저 보임. 3상이 늘면 임상 대행과 생산 대행 일감이 커짐');
+ const c={'미국':B,'중국':O,'유럽':G,'호주':V,'일본':'#4FC1C9','한국':Y},x=T.x.slice(0,T.v['미국'].length);card(s,'나라별 새 임상','단위: 건',src,{...o,x,grp:'cn',h:480,hm:460,s:S(c,v=>v)});card(s,'나라별 새 임상 YoY','단위: %',src,{...o,x,grp:'cn',u:'%',f:pct,wide:0,h:480,hm:460,s:S(c,v=>yoy(v,4))});
+ note(s,'시험하는 병원이 그 나라에 있는 임상 수. 여러 나라에서 하는 시험은 나라마다 셈','미국 임상 등록부. 병원은 등록한 뒤에 하나씩 더해져서 8개월이 지난 분기부터 표시. 중국은 자기 나라 등록부에만 올리는 시험도 있어 실제보다 적게 나옴','신약 개발의 무게가 미국에서 중국으로 얼마나 옮겨 갔는지');
+ notes(p,[])}
+
+function fdap(p){const F=D.fda,s=sec(p,'FDA 신약 승인'),src='미국 식품의약국 openFDA',c={'전체':Y,'합성의약품':B,'바이오의약품':O},Y4=v=>v.map((e,i)=>i<3?null:v.slice(i-3,i+1).reduce((x,y)=>x+y,0));
+ card(s,'FDA 신약 승인','단위: 건',src,{grp:'fa',x:F.x,def:40,defm:14,all:1,bar:1,u:'건',f:int,h:360,hm:300,s:[{n:'승인',c:B,v:F.v['전체']}]});
+ card(s,'최근 1년 신약 승인','단위: 건',src,{grp:'fb',x:F.x.slice(3),def:20,defm:11,u:'건',f:int,wide:1,h:440,hm:400,zero:1,s:Object.keys(c).map(n=>({n,c:c[n],v:Y4(F.v[n]).slice(3)}))});
+ note(s,'FDA가 새 물질로 분류해 처음 승인한 약의 수. 아래 차트는 분기마다 그때까지 네 분기를 더한 값. 복제약, 바이오시밀러, 제형만 바꾼 약은 빠짐','미국 식품의약국 승인 목록. 세포·유전자 치료제와 백신은 다른 부서가 맡아 여기 없음','신약이 끝까지 가는 속도. 항체 같은 바이오의약품이 늘수록 삼성바이오로직스 같은 생산 대행 회사 일감이 늘어남');
  notes(p,[])}
 
 function aip(p){const A=D.ai;let s=sec(p,'AI 신약 논문'),src='미국 국립의학도서관 PubMed';
- if(A.pm){duo(s,'AI 신약 논문','편',src,'pm',A.pm.v['AI 신약'],A.pm.y,{x:A.pm.x,u:'편',f:int});
-  note(s,'제목이나 요약에 인공지능과 신약 개발이 함께 나오는 논문 수','미국 국립의학도서관 논문 목록. 등록된 날 기준','연구자들이 신약 찾기에 AI를 얼마나 쓰는지');
-  const v=A.pm.v['알파폴드'].map(x=>x||null),i=v.findIndex(x=>x>=20);duo(s,'알파폴드가 나오는 논문','편',src,'af',v.slice(i),yoy(v,4).slice(i),{x:A.pm.x.slice(i),u:'편',f:int,c:O});
-  note(s,'제목이나 요약에 알파폴드가 나오는 논문 수','미국 국립의학도서관 논문 목록. 등록된 날 기준','단백질 모양을 맞히는 AI가 실제 연구에 얼마나 퍼졌는지')}
- if(A.dl){s=sec(p,'단백질 AI 모델 사용량');src='파이썬 패키지 저장소 PyPI';const W=v=>v.map(x=>x==null?null:x/1e4),c={'이에스엠':B,'볼츠':O,'차이':G,'오픈폴드':V},x=A.dl.x;
-  duo(s,'단백질 AI 모델 내려받기','만',src,'dl',W(A.dl.v['전체']),A.dl.y,{x,u:'만',f:one});
-  card(s,'모델별 내려받기','단위: 만',src,{x,def:12,defm:9,u:'만',f:one,h:420,hm:400,s:Object.keys(c).filter(n=>A.dl.v[n].some(Boolean)).map(n=>({n,c:c[n],v:W(A.dl.v[n]).map(x=>x||null)}))});
-  note(s,'단백질 구조를 맞히거나 항체를 설계하는 공개 AI 모델을 내려받은 횟수. 자동으로 받아 가는 복제 저장소는 뺌','파이썬 패키지 저장소 기록','제약사와 연구실이 AI 모델을 실제로 돌리는지. 볼츠와 차이는 알파폴드 3처럼 약과 단백질이 붙는 모양까지 맞히는 모델')}
+ if(A.pm){const M=A.pm.v,c={'AI 신약':B,'알파폴드':O},from=(v,k)=>v.map(e=>e>=k?e:null),o={grp:'pm',x:A.pm.x,def:20,defm:11,wide:1,h:440,hm:420},g=n=>yoy(from(M[n],n=='알파폴드'?100:0),4);
+  card(s,'AI 신약과 알파폴드 논문','단위: 편',src,{...o,u:'편',f:int,s:Object.keys(c).map(n=>({n,c:c[n],v:from(M[n],10)}))});
+  card(s,'AI 신약과 알파폴드 논문 YoY','단위: %',src,{...o,f:pct,s:Object.keys(c).map(n=>({n,c:c[n],v:g(n)}))});
+  note(s,'AI 신약은 제목이나 요약에 인공지능과 신약 개발이 함께 나오는 논문 수, 알파폴드는 알파폴드가 나오는 논문 수','미국 국립의학도서관 논문 목록. 목록에 올라온 날 기준','연구자들이 신약 찾기에 AI를 얼마나 쓰는지, 단백질 모양을 맞히는 AI가 실제 연구에 얼마나 퍼졌는지')}
+ if(A.dl){s=sec(p,'단백질 AI 모델');src='파이썬 패키지 저장소 PyPI';const W=v=>v.map(x=>x==null?null:x/1e4),c={'이에스엠':B,'볼츠':O,'콜랩폴드':Y,'프로테닉스':P,'차이':G,'오픈폴드':V},x=A.dl.x,f=sm,ns=Object.keys(c).filter(n=>A.dl.v[n]).sort((a,b)=>(A.dl.v[b].at(-1)||0)-(A.dl.v[a].at(-1)||0)).slice(0,4),i0=A.dl.v['전체'].findIndex(v=>v>=1e3),tot=A.dl.v['전체'];
+  duo(s,'단백질 AI 모델 내려받기','만',src,'dl',W(tot).slice(i0),A.dl.y.map((v,i)=>tot[i-4]>=1e4?v:null).slice(i0),{x:x.slice(i0),u:'만',f});
+  card(s,'많이 쓰는 모델 네 가지 내려받기','단위: 만',src,{x,def:12,defm:9,u:'만',f,h:440,hm:420,s:ns.map(n=>({n,c:c[n],v:W(A.dl.v[n]).map(x=>x||null)}))});
+  note(s,'단백질 모양을 맞히거나 항체를 설계하는 공개 AI 모델을 내려받은 횟수. 자동으로 받아 가는 복제 저장소는 뺌','파이썬 패키지 저장소 기록','제약사와 연구실이 AI 모델을 실제로 돌리는지. 이에스엠은 단백질을 글처럼 읽는 모델, 볼츠와 프로테닉스는 약이 단백질에 붙는 모양까지 맞히는 모델, 콜랩폴드는 알파폴드를 쉽게 돌리는 도구')}
  notes(p,[])}
 
-const T_={'분기':['분기','실제 달력 기준. 회계분기가 달력과 어긋나는 회사는 달이 더 많이 겹치는 분기에 넣음'],'우시앱텍':['우시앱텍','미국과 중국의 일부 사업을 판 뒤 앞 해 숫자를 고쳐 내서, 두 기준이 섞이는 4Q23과 4Q24 매출과 기준이 다른 분기끼리의 YoY는 비움'],'다나허':['다나허·레비티','물·품질 사업과 식품 사업을 떼어낸 뒤의 기준으로만 이어지는 1Q22부터 표시'],'일루미나':['일루미나','2Q24까지 자회사 그레일의 큰 손실이 섞여 영업이익률 선은 처음에 꺼 둠. 아래 이름을 누르면 나타남'],'반기':['반기 발표','우시바이오와 엑스탈파이는 반년에 한 번 실적을 내서 2Q와 4Q 칸에 적음'],'원숭이':['품목 번호','HS 010611 살아 있는 영장류. 통계청이 파일을 늦게 여는 달은 같은 통계청 조회값으로 채웠다가 파일이 열리면 바꿈']};
-const notes=(p,ks)=>foot(p,[...ks.map(k=>T_[k]),['갱신',`${D.at}. 실적은 발표되면 그날, 통관은 매달 초, 투자금은 분기마다`],['출처',`<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a> · <a href="https://www.census.gov/foreign-trade/data/IMDB.html">미국 통계청</a> · <a href="https://dart.fss.or.kr/">금융감독원</a> · <a href="https://www.hkexnews.hk/">홍콩 거래소</a>`]]);
+const T_={'분기':['분기','실제 달력 기준. 회계분기가 달력과 어긋나는 회사는 달이 더 많이 겹치는 분기에 넣음'],'우시앱텍':['우시앱텍','미국과 중국의 일부 사업을 판 뒤 앞 해 숫자를 고쳐 내서, 두 기준이 섞이는 4Q23과 4Q24 매출과 기준이 다른 분기끼리의 YoY는 비움'],'다나허':['다나허·레비티','물·품질 사업과 식품 사업을 떼어낸 뒤의 기준으로만 이어지는 1Q22부터 표시'],'일루미나':['일루미나','2Q24까지 자회사 그레일의 큰 손실이 섞여 영업이익률 선은 처음에 꺼 둠. 아래 이름을 누르면 나타남'],'반기':['반기 발표','우시바이오와 엑스탈파이는 반년에 한 번 실적을 내서 2Q와 4Q 칸에 적음'],'승인':['FDA 신약 승인 1년','분기 건수가 적어 최근 네 분기를 더한 값끼리 비교'],'원숭이':['품목 번호','HS 010611 살아 있는 영장류. 통계청이 파일을 늦게 여는 달은 같은 통계청 조회값으로 채웠다가 파일이 열리면 바꿈']};
+const notes=(p,ks)=>foot(p,[...ks.map(k=>T_[k]),['갱신',`${D.at}. 실적은 발표되면 그날, 통관은 매달 초, 투자금은 분기마다, 임상과 승인은 날마다`],['출처',`<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a> · <a href="https://www.census.gov/foreign-trade/data/IMDB.html">미국 통계청</a> · <a href="https://dart.fss.or.kr/">금융감독원</a> · <a href="https://www.hkexnews.hk/">홍콩 거래소</a> · <a href="https://clinicaltrials.gov/">미국 임상 등록부</a> · <a href="https://www.accessdata.fda.gov/scripts/cder/daf/">미국 식품의약국</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/">펍메드</a>`]]);
 
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;const k=s=>+s.slice(2)*4+ +s[0];
  for(const n of['우시바이오','엑스탈파이'])D.co[n].hf=1;X=quarters('1Q18',Object.values(D.co).filter(e=>!e.hf).flatMap(e=>Object.keys(e.r)).sort((a,b)=>k(b)-k(a))[0]);
  /* 탭은 신약이 나오는 순서 */
  return site([['한눈에',[['all','한눈에',home]]],
-  ['AI 신약',[['aibio','AI 신약 회사',aibio],...(D.ai?[['ai','AI 연구',aip]]:[])]],
+  ['AI 신약',[...(D.pipe?[['aipipe','임상 현황',aipipe]]:[]),['aibio','회사 실적',aibio],...(D.ai?[['ai','논문·AI 모델',aip]]:[])]],
   ['실험',[['dna','DNA 합성',dna],['tool','장비·소모품',tool]]],
   ['비임상',[['pre','비임상 대행',pre],['nhp','실험용 원숭이',nhp]]],
   ['임상',[['cl','임상 대행',cl],...(D.ct?[['ct','새 임상시험',ctp]]:[])]],
