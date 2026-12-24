@@ -5,6 +5,8 @@ ai      AI 해킹 인시던트: AI를 쓴 해킹을 달별로 센다
 stocks  어닝사무라이가 모아 둔 미국 보안주 분기 매출·영업이익·수주잔고, 포티넷 장비 매출
 kev     미국 사이버보안청(CISA)이 실제 공격에 쓰였다고 확인한 취약점을 목록에 오른 달별로 센다
 cve     미국 국립표준기술연구소(NIST) 취약점 데이터베이스에 새로 공개된 취약점 수
+aicve   AI가 찾았다고 적힌 취약점 (CVE 원본의 발견자 칸)
+short   보안주 공매도 잔고 비중 (미국 금융산업규제국, 증권거래위원회)
 npm     깃허브가 막은 npm 악성 패키지 (아워월드인데이터)
 leak    해브아이빈폰드(HIBP)에 새로 등록된 개인정보 유출 사건 수와 계정 수
 taiwan  대만 보안장비 제조사 란너·에이윈 월매출. 거래소 공개 자료에서 새 달을 붙인다
@@ -161,6 +163,72 @@ def npm(d):
     if (NOW.year - y) * 12 + NOW.month - m > 3:
         raise RuntimeError("석 달 넘게 새 숫자가 없음: %s" % x[-1])
     d["npm"] = {"x": x, "v": [c.get(k, 0) for k in x]}
+
+
+# 취약점을 찾은 사람 칸에 적힌 AI. 회사 이름에 .ai 가 붙었을 뿐인 곳(Horizon3.ai 등)은 세지 않는다
+AIS = (("앤트로픽", r"(?<![-\w])Claude(?! (?!Opus|Sonnet|Haiku|Fable|Mythos|Code|Security|AI\b)[A-Z][a-z])\b|\bAnthropic\b|\bMythos\b"),
+       ("오픈AI", r"\bOpenAI\b|\bChatGPT\b|\bGPT-?\d|\bCodex\b|\bAardvark\b"),
+       ("에이슬", r"\bAISLE\b"),
+       ("기타", r"\bBig ?Sleep\b|\bCodeMender\b|\bGoogle DeepMind\b|\bXBOW\b|\bdepthfirst\b|\bXint\b|\bZeroPath\b|\bRunSybil\b|\bHacktron\b|\bVulnhuntr\b|\bDeepSeek\b|\bGemini Cyber\b"
+                r"|\bAI[- ](?:security )?agent\b|\bLLM\b|^Artificial Intelligence$"))
+
+
+def aicve(d):
+    """CVE 원본(cvelistV5)의 발견자 칸에 AI 나 AI 회사가 적힌 취약점. 공개된 달 기준"""
+    import re, zipfile
+    j = json.loads(get("https://api.github.com/repos/CVEProject/cvelistV5/releases/latest"))
+    u = [a["browser_download_url"] for a in j["assets"] if "all_CVEs" in a["name"]]
+    z = zipfile.ZipFile(io.BytesIO(get(u[0], timeout=300)))
+    if z.namelist()[0].endswith(".zip"):      # 압축 안에 압축이 한 번 더 있다
+        z = zipfile.ZipFile(io.BytesIO(z.read(z.namelist()[0])))
+    x, pat = months(2025), [(n, re.compile(r, re.I)) for n, r in AIS]
+    t, c, seen = collections.Counter(), {n: collections.Counter() for n, _ in AIS}, 0
+    for f in z.namelist():
+        if not re.search(r"cves/20(?:2[4-9]|3\d)/.*CVE-.*\.json$", f):
+            continue
+        r = json.loads(z.read(f)); m = r["cveMetadata"]; k = m.get("datePublished", "")[:7]
+        if m["state"] != "PUBLISHED" or k < x[0]:
+            continue
+        seen += 1
+        w = [a.get("value", "") for a in r["containers"].get("cna", {}).get("credits", []) if not (a.get("type") or "").startswith(("sponsor", "remediation"))]
+        hit = [n for n, q in pat if any(q.search(v) for v in w)]
+        t[k] += bool(hit)
+        for n in hit:
+            c[n][k] += 1
+    old = sum(d.get("aicve", {}).get("v", []))
+    if seen < 60000 or sum(t.values()) < max(1200, old * .9):
+        raise RuntimeError("수가 줄어듦: 취약점 %d, AI %d (전 %d)" % (seen, sum(t.values()), old))
+    d["aicve"] = {"x": x, "v": [t[k] for k in x], "w": {n: [c[n][k] for k in x] for n in c}}
+
+
+def short(d):
+    """미국 금융산업규제국(FINRA)이 한 달에 두 번 내는 공매도 잔고를 발행 주식 수(증권거래위원회 공시)로 나눈다. 달마다 마지막 값"""
+    CIK = {"팔로알토": ("PANW", 1327567), "크라우드스트라이크": ("CRWD", 1535527), "포티넷": ("FTNT", 1262039), "지스케일러": ("ZS", 1713683), "옥타": ("OKTA", 1660134), "센티넬원": ("S", 1583708)}
+    day = datetime.date.fromisoformat
+    x, v = months(2023), {}
+    for n, (s, cik) in CIK.items():
+        q = {"limit": 5000, "compareFilters": [{"compareType": "EQUAL", "fieldName": "symbolCode", "fieldValue": s}]}
+        r = json.loads(get("https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest", json.dumps(q).encode(), {"Content-Type": "application/json", "Accept": "application/json"}))
+        r = sorted((a["settlementDate"], a["currentShortPositionQuantity"], a["stockSplitFlag"]) for a in r)
+        split = [t for t, _, f in r if f]
+        first = {}                            # 분기마다 처음 신고한 주식 수
+        for a in json.loads(get("https://data.sec.gov/api/xbrl/companyconcept/CIK%010d/us-gaap/WeightedAverageNumberOfSharesOutstandingBasic.json" % cik))["units"]["shares"]:
+            if 80 <= (day(a["end"]) - day(a["start"])).days <= 100 and a["filed"] < first.get(a["end"], ("9",))[0]:
+                first[a["end"]] = (a["filed"], a["val"])
+        o = {}
+        for t, k, _ in r:
+            if t[:7] < x[0]:
+                continue
+            # 주식 분할을 사이에 두지 않은 신고 가운데 가장 가까운 분기의 주식 수
+            ok = [(abs((day(t) - day(e)).days), w) for e, (f, w) in first.items() if not any(min(f, t) < g <= max(f, t) for g in split)]
+            o[t[:7]] = round(k / min(ok)[1] * 100, 1) if ok and min(ok)[0] < 200 else None
+        if len(o) < 40 or not all(0 < z < 40 for z in o.values() if z is not None):
+            raise RuntimeError("%s 값이 이상함: %s" % (n, list(o.items())[-5:]))
+        v[n] = o
+    x = [k for k in x if any(k in o for o in v.values())]
+    if (NOW.date() - day(x[-1] + "-01")).days > 75:
+        raise RuntimeError("새 숫자가 끊김: %s" % x[-1])
+    d["short"] = {"x": x, "v": {n: [o.get(k) for k in x] for n, o in v.items()}}
 
 
 def leak(d):
@@ -631,7 +699,7 @@ def arr_s(d): arr(d, "센티넬원")
 def main():
     raw = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else "{}"
     bad = []
-    for name in sys.argv[1:] or ["ransom", "ai", "stocks", "kev", "cve", "npm", "leak", "taiwan", "health", "fund", "phish", "cyins", "coin", "kevco",
+    for name in sys.argv[1:] or ["ransom", "ai", "stocks", "kev", "cve", "aicve", "npm", "leak", "taiwan", "health", "fund", "short", "cyins", "coin", "kevco",
                                  "kr", "cov", "ddos", "cpa", "arr_panw", "arr_crwd", "arr_zs", "arr_s"]:
         d = json.loads(raw)
         try:
