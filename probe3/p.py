@@ -154,18 +154,19 @@ def jp():
         try: L+=re.findall(r"<loc>(https://blog\.checkpoint\.com/[^<]+)</loc>",get("https://blog.checkpoint.com/post-sitemap%s.xml"%k).decode())
         except Exception as e: print("!!map",k,e)
     print("@@MAP",len(L))
-    for u in L:
+    for u in []:
         if re.search(r"(cyber-?attack|attacks?-|weekly).*(increase|rise|surge|average|weekly|percent|peak|week)|q[1-4]-20|quarter|snapshot",u) and not re.search("2026",u): print("  U",u[28:200])
-    P=[27293,27616,243203,243448,244606,245094,245549,245975,246328,246720]
-    X=[u for u in L if re.search("38-increase-in-2022|global-cyberattacks-continue-to-rise|july-snapshot|q2-snapshot|threats-september-2025|in-october-2025|in-november-2025|in-december-2025",u)]
+    P=[]
+    X=[u for u in L if re.search("security/check-point-research-cyber-attacks-increased-50|weekly-cyber-attacks-increased-by-32|third-quarter-of-2022|38-increase-in-2022|average-weekly-global|continuing-cyber-storm|shifting-attack|30-increase-in-q2-2024|closer-look-at-q3|july-snapshot|threats-september-2025",u)]
     seen=set()
     for u in [B+str(p) for p in P]+X:
         try: b=get(u).decode("utf-8","replace")
         except Exception as e: print("!!",u,e); continue
+        if not b: print("!!빈",u); time.sleep(40); b=get(u).decode("utf-8","replace")
         t=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<script.*?</script>","",b))))
         print("@@",u,re.findall(r"<title>([^<]*)",b)[:1],len(b))
         for m in list(re.finditer(r"(?i)[^.]*\b(?:\d[,.]?\d{3}|\d\.\dK|8\d\d|9\d\d)\b[^.]*(?:week|organi)[^.]*\.?[^.]*\.",t))[:6]: print("   >",m[0][:420])
-        n=0
+        n=0; time.sleep(3)
         for im in dict.fromkeys(re.findall(r'https://blog\.checkpoint\.com/wp-content/uploads/[^"\s\\ ]+?\.(?:png|jpg|jpeg)',b)):
             im0=re.sub(r"-\d+x\d+(?=\.\w+$)","",im)
             if im0 in seen: continue
@@ -177,5 +178,5 @@ def jp():
                 for i in range(0,len(s),4000): print(s[i:i+4000])
                 print("B64>>")
             except Exception as e: print("   !img",e)
-        time.sleep(4)
+        time.sleep(20)
 globals()[sys.argv[1]]()
