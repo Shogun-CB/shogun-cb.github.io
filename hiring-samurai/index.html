@@ -111,16 +111,16 @@ let F={},per='q';
 const QL=(a,n)=>Array.from({length:n},(_,i)=>{const k=+a.slice(2)*4+ +a[0]+i;return(k-1)%4+1+'Q'+String((k-1)/4|0).padStart(2,'0')});
 function fin(c,k){const f=F[c.c||c.d];if(!f)return;const q=f.q,ql=q?QL(q.a,q.r.length):[],E=[];let x,r,o,y,cut=-1,by='',from='DART 공시';
  if(k=='q'){if(!q||q.r.filter(v=>v!=null).length<3)return;x=ql;r=q.r;o=q.o;cut=q.k?x.indexOf(q.k):-1;y=r.map((v,i)=>v!=null&&r[i-4]>0&&!(cut>=0&&i>=cut&&i-4<cut)?(v/r[i-4]-1)*100:null);by=q.b;if(q.s)from='어닝사무라이'}
- else{/* 네 분기가 다 있는 해는 더하고, 그 앞은 상장 전 보고서 */
+ else{/* 네 분기가 다 있는 해는 더하고, 나머지는 사업보고서나 감사보고서. 기준이 중간에 바뀐 해는 더하지 않는다 */
   const S={};ql.forEach((l,i)=>{const s=S[l.slice(2)]??=[0,0,0];if(q.r[i]!=null){s[0]++;s[1]+=q.r[i];s[2]=q.o[i]==null?null:s[2]+q.o[i]}});
-  const sum=Object.entries(S).filter(e=>e[1][0]==4).map(([l,s])=>['20'+l+'-12',s[1],s[2],null,q.b=='연결'?1:0]).sort(),old=(f.y||[]).filter(e=>!sum.length||e[0]<sum[0][0]);
-  sum.forEach((e,i)=>{const p=i?sum[i-1]:old.at(-1);if(p&&p[1]>0&&p[4]==e[4]&&!p[5]&&+p[0].slice(0,4)==e[0].slice(0,4)-1&&!(q.k&&q.k.slice(2)==e[0].slice(2,4)))e[3]=(e[1]/p[1]-1)*100});
-  for(const e of old.concat(sum)){const p=E.at(-1);if(p)for(let n=+p[0].slice(0,4)+1;n<+e[0].slice(0,4);n++)E.push([n+e[0].slice(4),null,null,null,p[4]]);E.push(e)}
+  const now=q&&q.b=='연결'?1:0,ky=q&&q.k?q.k.slice(2):'',sum=Object.entries(S).filter(([l,s])=>s[0]==4&&(l!=ky||q.k[0]=='1')).map(([l,s])=>['20'+l+'-12',s[1],s[2],null,l>=ky?now:q.n?2:1-now]),old=(f.y||[]).filter(e=>!sum.some(s=>s[0]==e[0])),all=old.concat(sum).sort((a,b)=>a[0]<b[0]?-1:1);
+  sum.forEach(e=>{const p=all[all.indexOf(e)-1];if(p&&p[1]>0&&p[4]==e[4]&&!p[5]&&+p[0].slice(0,4)==e[0].slice(0,4)-1)e[3]=(e[1]/p[1]-1)*100});
+  for(const e of all){const p=E.at(-1);if(p)for(let n=+p[0].slice(0,4)+1;n<+e[0].slice(0,4);n++)E.push([n+e[0].slice(4),null,null,null,p[4]]);E.push(e)}
   if(q&&q.s&&!old.length)from='어닝사무라이';
   if(E.filter(e=>e[1]!=null||e[2]!=null).length<2)return;
   const dec=E.every(e=>e[0].endsWith('-12'));x=E.map(e=>dec?e[0].slice(2,4)+'년':mon(e[0]));r=E.map(e=>e[1]);o=E.map(e=>e[2]);y=E.map(e=>e[3]);
-  cut=E.findIndex((e,i)=>i&&e[4]!=E[i-1][4]);by=E.at(-1)[4]?'연결':'별도';const w=E.findIndex(e=>e[5]);if(w>=0)by+=`, ${x[w]}은 ${E[w][5]}개월치`}
- if(cut>0)by=by.replace(/^../,`${x[cut]}부터 $&`);
+  cut=E.findLastIndex((e,i)=>i&&e[4]!=E[i-1][4]);by=E.at(-1)[4]?'연결':'별도';const w=E.findIndex(e=>e[5]);if(w>=0)by+=`, ${x[w]}은 ${E[w][5]}개월치`}
+ if(cut>0)by=q&&q.n?`${by}, ${x[cut]}부터 ${q.n}`:by.replace(/^../,`${x[cut]}부터 $&`);
  const u=Math.max(...r.map(v=>Math.abs(v||0)))>=1e7?[1e6,'조원']:[100,'억원'],z=v=>v==null?null:v/u[0];
  return{x,r:r.map(z),o:o.map(z),m:r.map((v,i)=>v>0&&o[i]!=null?o[i]/v*100:null),y,u:u[1],cut:cut>0?cut:undefined,src:`${from}(${by})`}}
 const won=v=>Math.abs(v)>=999.5?num(v):one(v);
