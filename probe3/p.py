@@ -146,16 +146,22 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import time
-    H={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140 Safari/537.36","Accept":"text/html,*/*"}
-    def tx(u):
-        b=get(u,h=H).decode("utf-8","replace")
-        return b,re.sub(r"\s+"," ",html.unescape(re.sub(r"(?s)<(script|style).*?</\1>|<[^>]+>"," ",b)))
-    for u in ("https://coveware.com/2020/11/q3-2020-ransomware-marketplace-report/","https://coveware.com/?p=203","https://coveware.com/2020/04/q1-2020-ransomware-marketplace-report/","https://coveware.com/2020/01/ransomware-costs-double-in-q4-as-ryuk-sodinokibi-proliferate/","https://coveware.com/2019/07/ransomware-amounts-rise-3x-in-q2-as-ryuk-amp-sodinokibi-spread/","https://coveware.com/2019/04/ransom-amounts-rise-90-in-q1-as-ryuk-ransomware-increases/","https://coveware.com/?p=103","https://coveware.com/?p=105","https://coveware.com/?p=107","https://coveware.com/?p=183"):
-        try: b,t=tx(u)
-        except Exception as e: print("!!",u,e); continue
-        print("@@",u,re.findall(r"<title>([^<]*)",b)[:1],re.findall(r'rel="canonical" href="([^"]+)',b)[:1])
-        for m in list(re.finditer(r"\$\d[\d,]{4,}",t))[:9]: print("   >",t[max(0,m.start()-130):m.end()+130])
-        for k in re.findall(r'https?://(?:www\.)?coveware\.com/(?:blog/)?20(?:18|19|20)[^"<\s\']+',b)[:12]: print("   L",k)
-        time.sleep(1)
+    import sys,re,time
+    sys.path.insert(0,"tech-samurai")
+    import industry as I
+    from live import filing
+    m={v["ticker"]:v["cik_str"] for v in json.loads(I.get("https://www.sec.gov/files/company_tickers.json")).values()}
+    for n in ("OKTA","NET","SNOW","ZS","S","RBRK","TENB","NTSK","SAIL","GTLB","MDB","ESTC","DDOG","VRNS","CRWD","QLYS","RPD","DT"):
+        if n not in m: print("@@",n,"없음"); continue
+        print("@@",n,m[n])
+        for form,day,rep,acc,doc,items in I.sec_docs(m[n],("10-Q","10-K")):
+            if day<"2018-06-01": continue
+            try: t=I.flat(filing(m[n],acc))
+            except Exception as e: print("  !!",day,str(e)[:60]); continue
+            g=[]
+            for k in re.finditer(r"(?i)(?:net (?:dollar |revenue |subscription |recurring )?(?:revenue )?(?:retention|expansion) rate|net retention|net expansion rate|recurring revenue retention|NRR)",t):
+                w=t[max(0,k.start()-60):k.end()+230]
+                if re.search(r"\b1\d\d(?:\.\d)? ?%",w): g.append(re.sub(r"\s+"," ",t[max(0,k.start()-40):k.end()+170]))
+            print("  ",form,day,rep,"|"," || ".join(g[:2])[:430])
+            time.sleep(.12)
 globals()[sys.argv[1]]()
