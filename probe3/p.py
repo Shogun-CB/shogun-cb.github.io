@@ -150,15 +150,27 @@ def jp():
     sys.path.insert(0,'tech-samurai')
     from industry import sec_docs, flat, get
     from live import filing
-    for f,day,rep,acc,doc,items in sec_docs(1280452,("8-K",)):
-        if "2.02" not in items or day<"2018-01-01": continue
-        t=flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1280452,acc)))
-        print("=====",day,items,len(t))
-        for p in (r"(?i)revenue by end market",r"(?i)End Market",r"Enterprise Data \$? ?[\d.,]+"):
-            m=list(re.finditer(p,t))
-            if m:
-                for x in m[:2]: print("  >",p[:14],"|",t[max(0,x.start()-150):x.start()+720])
-                break
-        for x in list(re.finditer(r"(?i)[^.]{0,120}(?:reclassif|recast|prior period|previously)[^.]{0,200}\.",t))[:2]: print("  R",x[0][:330])
+    def F(cik,acc): return flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(cik,acc)))
+    k=sec_docs(1280452,("8-K","10-K","10-Q"))
+    n=0
+    for f,day,rep,acc,doc,items in reversed(k):
+        if f=="8-K" and "2.02" in items and day>"2025-01" :
+            t=F(1280452,acc)
+            print("==8K",day)
+            for x in list(re.finditer(r"[^.]{0,60}(?:Enterprise Data|Communications) [^.]{0,40}(?:revenue|end market)[\s\S]{0,420}",t))[:3]: print("  >",x[0][:480])
+        if f=="10-K" and day>"2026":
+            t=F(1280452,acc); print("==10K",day)
+            for x in list(re.finditer(r"Enterprise Data",t))[:5]: print("  >",t[max(0,x.start()-200):x.start()+450])
+        if f=="10-Q" and day>"2026-10":
+            t=F(1280452,acc); print("==10Q",day)
+            for x in list(re.finditer(r"(?i)(?:enterprise data|communications)[^.]{0,80}(?:increase|due to|driven)",t))[:5]: print("  >",t[max(0,x.start()-200):x.start()+500])
+            for x in list(re.finditer(r"(?i)reclassif",t))[:3]: print("  RC",t[max(0,x.start()-200):x.start()+300])
+    for nm,cik in (("TI",97476),("onsemi",1097864),("ADI",6281),("Vicor",751978),("Navitas",1821769),("AOS",1387467)):
+        q=[z for z in sec_docs(cik,("8-K","10-Q")) if z[1]>"2026-08" and (z[0]=="10-Q" or "2.02" in z[5])]
+        for z in q[-2:] if len(q)>1 else q:
+            t=F(cik,z[3]); print("==",nm,z[0],z[1])
+            for x in list(re.finditer(r"(?i)data ?center",t))[:60]:
+                s=t[max(0,x.start()-120):x.start()+200]
+                if re.search(r"\$ ?\d|\d+ ?%",s): print("  ",s); 
         time.sleep(.1)
 globals()[sys.argv[1]]()
