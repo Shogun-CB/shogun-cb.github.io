@@ -30,7 +30,7 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
  const cap=()=>grp.cap??=o0.cap&&!phone()?o0.cap:phone()?o0.cap?22:Math.max(o0.defm||Math.round((o0.def||0)*.55),22):Math.max(o0.def||0,40),sr=card.querySelector('.src'),s0=sr.textContent,o0=O;
  if(!grp.init){grp.init=1;grp.b=n-1;grp.a=o.def?Math.max(0,n-(phone()?(o.defm||Math.round(o.def*.55)):o.def)):0}
  const lg=card.lg,el=card.querySelector('.chart'),off=new Set(o.off||[]),f=o.f||one;
- if(lg)o.s.forEach(s=>{const k=$(`<button><i style="background:${s.c}"></i>${s.n}</button>`);const set=()=>{k.className=off.has(s.n)?'off':'';k.setAttribute('aria-pressed',String(!off.has(s.n)))};set();
+ const key=[];if(lg)o.s.forEach(s=>{const k=$(`<button><i style="background:${s.c}"></i>${s.n}</button>`);const set=()=>{k.className=off.has(s.n)?'off':'';k.setAttribute('aria-pressed',String(!off.has(s.n)))};set();key.push([s.n,k]);
   k.onclick=()=>{off.has(s.n)?off.delete(s.n):off.size<o.s.length-1&&off.add(s.n);set();draw()};lg.append(k)});
  el.innerHTML='<svg></svg><div class="tip"></div>';const svg=el.firstChild,tip=el.lastChild;let X,M;
  const on=()=>o.s.filter(s=>!off.has(s.n));
@@ -45,7 +45,7 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
   const step=(w-l-r)/N,xw=Math.max(...o.x.slice(a,b+1).map(s=>tw(s,m?12:15))),flat=xw<step-3,bt=flat?(m?26:32):xw+16,pw=H-t-bt;
   const gf=Math.min(...on().filter(s=>s.gd&&s.v.slice(s.fc,b+1).some(v=>v!=null)).map(s=>s.fc)),fs=o.fc!=null?o.fc:gf,fn=o.fc!=null?'전망':'가이던스';
   let vals=on().flatMap(s=>s.v.slice(a,b+1)).filter(v=>v!=null);if(o.base)vals.push(o.base[0]);if(!vals.length)vals=[0,1];
-  /* floor: 이 값 아래는 맨 밑 얇은 띠에 눌러 흐리게 두고 숫자를 달지 않는다 */
+  /* floor: 이 값 아래는 맨 밑 얇은 띠에 눌러 흐리게 두고, 숫자는 실제 값을 단다 */
   const vm=Math.min(...vals),fl=o.floor!=null&&vm<o.floor?o.floor:null,bd=fl==null?0:m?16:24;if(fl!=null)vals=vals.map(v=>Math.max(v,fl));
   let lo=Math.min(...vals),hi=Math.max(...vals);if(bar||o.zero)lo=Math.min(0,lo);const pad=(hi-lo||1)*(bar?(o.all?(o.wide>1?.24:.1):.02):.09);hi+=pad+(o.fc==null&&gf<=b?(hi-lo)*.09:0);if(fl==null&&(lo!==0||!(bar||o.zero)))lo-=pad;if(o.pb)lo-=(hi-lo)*o.pb;if(me.pb)lo-=(hi-lo)*me.pb;
   const raw=(hi-lo)/4,p10=10**Math.floor(Math.log10(raw)),tk=[1,2,2.5,5,10].map(k=>k*p10).find(k=>k>=raw);
@@ -59,22 +59,27 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
   const hit=q=>box.some(k=>q[0]<k[2]&&q[2]>k[0]&&q[1]<k[3]&&q[3]>k[1]);
   const S=on(),ends=[],todo=[];let far=0;
   const segs=[];
-  S.forEach(s=>{let d='',d2='',pen='M',last;for(let i=a;i<=b;i++){const v=s.v[i];if(v==null){if(!o.join)pen='M';continue}if(i===o.cut)pen='M';
+  S.forEach(s=>{let d='',d2='',d3='',pen='M',last;for(let i=a;i<=b;i++){const v=s.v[i];if(v==null){if(!o.join)pen='M';continue}if(i===o.cut)pen='M';
     if(bar){const bw=step*.74;h+=`<rect class="p" data-i="${i}" x="${X(i)-bw/2}" width="${bw}" y="${Math.min(y(v),y(0))}" height="${Math.max(1,Math.abs(y(0)-y(v)))}" fill="${s.c}"${i===o.part?' opacity=".5"':s.gd&&i>=s.fc?` fill-opacity=".3" stroke="${s.c}" stroke-width="${m?1.2:1.8}" stroke-dasharray="${m?'3 2':'5 3'}"`:''}/>`}
-    else{const F=o.fc!=null&&i>=o.fc||s.fc!=null&&i>=s.fc,pt=X(i).toFixed(1)+','+y(v).toFixed(1);if(F)d2+=pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L${pt}`:'M'+pt;else d+=pen+pt;if(pen=='L')segs.push([X(last),y(s.v[last]),X(i),y(v),s]);pen='L';top+=`<circle class="p" data-i="${i}" cx="${X(i)}" cy="${y(v)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" ${F?`fill="#161d25" stroke="${s.c}" stroke-width="${m?1.4:2}"`:`fill="${s.c}" stroke="#161d25" stroke-width="1.3"`}/>`}
+    else{const F=o.fc!=null&&i>=o.fc||s.fc!=null&&i>=s.fc,pt=X(i).toFixed(1)+','+y(v).toFixed(1);if(F)d2+=pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L${pt}`:'M'+pt;else if(i===o.part)d3=(pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L`:'M')+pt;else d+=pen+pt;if(pen=='L')segs.push([X(last),y(s.v[last]),X(i),y(v),s]);pen='L';top+=`<circle class="p" data-i="${i}" cx="${X(i)}" cy="${y(v)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" ${F?`fill="#161d25" stroke="${s.c}" stroke-width="${m?1.4:2}"`:`fill="${s.c}" stroke="#161d25" stroke-width="1.3"`}${i===o.part?' opacity=".5"':''}/>`}
     last=i;todo.push([i,v,s])}
    if(d)h+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-linejoin="round"/>`;
+   if(d3)h+=`<path d="${d3}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" opacity=".5"/>`;
    if(d2)h+=`<path d="${d2}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-dasharray="${m?'4 3':'7 5'}"/>`;
    if(last!=null)ends.push([y(s.v[last]),s,last])});
   if(fl!=null)top+=`<rect x="${l}" y="${y(fl)+1}" width="${w-r-l+4}" height="${bd+4}" fill="#161d25" opacity=".72"/>`;
+  /* 선이 중간에 끊긴 것은 오른쪽 끝이 아니라 끊긴 자리 옆에 이름을 단다 */
+  const cutName=names?ends.filter(e=>e[2]<b-1):[];
   /* 숫자: 최신부터, 다른 숫자·선과 안 겹치는 자리를 찾는다. 자리가 없으면 그 점만 비운다 */
   const cross=q=>segs.reduce((c,[x1,y1,x2,y2])=>{if(x2<q[0]||x1>q[2])return c;const at=x=>y1+(y2-y1)*(x-x1)/(x2-x1),u=at(Math.max(q[0],x1)),v=at(Math.min(q[2],x2));return c+(Math.max(u,v)>q[1]+2&&Math.min(u,v)<q[3]-2?1:0)},0);
+  cutName.forEach(([yy,s,i])=>{const z=m?13:19,W=tw(s.n,z),g=m?6:9,Q=[[g,m?4:6],[g,-g],[g,z+g/2],[-W/2,-z-g],[-W/2,z*2+g]].map(([dx,dy],k)=>{const x=Math.max(l+2,Math.min(X(i)+dx,w-r-W)),q=[x-1,yy+dy-z*.78,x+W+1,yy+dy+3];return{x,y:yy+dy,q,c:k*.3+cross(q)*2+(hit(q)?5:0)+(q[1]<0||q[3]>H-bt?20:0)}}).sort((p,q)=>p.c-q.c)[0];
+   box.push(Q.q);top+=`<text x="${Q.x}" y="${Q.y}" font-size="${z}" font-weight="800" fill="${s.c}" stroke="#161d25" stroke-width="3.5" paint-order="stroke">${s.n}</text>`});
   /* 선이 여럿이고 칸이 좁으면 숫자 뒤 %는 뺀다(단위는 제목에 있다) */
   const slim=!bar&&S.length>1&&step<tw('-10%',z)*1.1;
-  const sz=([i,v,s])=>{const big=s.gd?i<s.fc&&!s.v.slice(i+1,s.fc).some(q=>q!=null):i==o.x.length-1||ends.some(e=>e[1]==s&&e[2]==i),z0=big?z*1.18:z,tx=(!s.gd&&s.fc!=null&&i>=s.fc&&ends.some(e=>e[1]==s&&e[2]==i)?'추정 ':'')+(slim?f(v).replace('%',''):f(v)),w0=tw(tx,z0),zz=bar&&w0>step*1.9?Math.max(z0*.8,z0*step*1.9/w0):z0;return{big,tx,zz,W:tw(tx,zz),hh:zz*.76}};
+  const sz=([i,v,s])=>{const big=s.gd?i<s.fc&&!s.v.slice(i+1,s.fc).some(q=>q!=null):bar?i>o.x.length-3&&ends.some(e=>e[1]==s&&e[2]==i):i==o.x.length-1||ends.some(e=>e[1]==s&&e[2]==i),z0=big?z*1.18:z,tx=(!s.gd&&s.fc!=null&&i>=s.fc&&ends.some(e=>e[1]==s&&e[2]==i)?'추정 ':'')+(slim?f(v).replace('%',''):f(v)),w0=tw(tx,z0),zz=bar&&w0>step*1.9?Math.max(z0*.8,z0*step*1.9/w0):z0;return{big,tx,zz,W:tw(tx,zz),hh:zz*.76}};
   /* 막대 숫자: 겹치면 겹친 숫자 바로 위까지만 올린다. 놓는 순서를 몇 가지 해 보고 가장 덜 뜨는 순서를 쓴다 */
   const lift=(i,v,W,hh,bx)=>{let by=y(v)-5;for(let k=0;k<30;k++){const c=bx.filter(e=>X(i)-W/2-.5<e[2]&&X(i)+W/2+.5>e[0]&&by-hh-1<e[3]&&by+1>e[1]);if(!c.length)break;by=Math.min(...c.map(e=>e[1]))-1.5}return by-y(v)};
-  let list=todo.filter(q=>fl==null||q[1]>=fl).sort((p,q)=>q[0]-p[0]||q[1]-p[1]);
+  let list=[...todo].sort((p,q)=>q[0]-p[0]||q[1]-p[1]);
   if(bar&&o.all){const par=k=>[...list].sort((p,q)=>(p[0]+k)%2-(q[0]+k)%2),cost=l=>{const bx=[...box];return l.reduce((c,q)=>{const{W,hh}=sz(q),d=lift(q[0],q[1],W,hh,bx),by=y(q[1])+d;bx.push([X(q[0])-W/2-.5,by-hh-1,X(q[0])+W/2+.5,by+1]);return c+(d+5)**2+(by-hh<0?1e4:0)},0)};
    list=[list,par(0),par(1),[...list].sort((p,q)=>p[1]-q[1]),[...list].reverse()].map(l=>[cost(l),l]).sort((p,q)=>p[0]-q[0])[0][1]}
   /* 선 숫자: 같은 달에서 맨 위 선은 위쪽, 맨 아래 선은 아래쪽을 먼저 본다. 놓는 순서를 몇 가지 해 보고 가장 덜 흩어지는 것을 쓴다 */
@@ -90,7 +95,7 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
     const add=(cx,by,c,gap)=>{cx=Math.max(W/2+1,Math.min(cx,lim-W/2));const q=[cx-W/2-1,by-hh-1,cx+W/2+1,by+1];if(q[1]<0||q[3]>H-bt+3)return;
      if(hit(q))c+=5;let own=0;
      sg.forEach(([x1,y1,x2,y2,o])=>{if(x2<=q[0]||x1>=q[2])return;const at=x=>y1+(y2-y1)*(x-x1)/(x2-x1),A=at(Math.max(q[0],x1)),B=at(Math.min(q[2],x2)),n=Math.min(q[3]-2,Math.max(A,B))-Math.max(q[1]+2,Math.min(A,B));if(Math.max(A,B)>q[1]+2&&Math.min(A,B)<q[3]-2)o==s?own=Math.max(own,Math.abs(A-(q[1]+q[3])/2)<hh*.35&&Math.abs(B-(q[1]+q[3])/2)<hh*.35?1.6:1):c+=1+Math.max(0,n)/hh*.8});c+=own*3.6;
-     dt.forEach(([x,Y,o])=>{if(o==s){if(x!=px&&x>q[0]-3&&x<q[2]+3&&Y>q[1]-3&&Y<q[3]+3)c+=2;return}if(x>q[0]-2&&x<q[2]+2&&Y>q[1]-2&&Y<q[3]+2)c+=2.6;else if(x==px&&gap>1&&(Y-py)*(by-hh/2-Y)>0)c+=.7});
+     dt.forEach(([x,Y,o])=>{if(o==s){if(x!=px&&x>q[0]-3&&x<q[2]+3&&Y>q[1]-3&&Y<q[3]+3)c+=2;return}if(x>q[0]-2&&x<q[2]+2&&Y>q[1]-2&&Y<q[3]+2)c+=2.6;else if(x==px&&gap>1&&(Y-py)*(by-hh/2-Y)>0)c+=.7;if(k.big&&x==px&&Math.abs(by-hh/2-Y)<Math.abs(by-hh/2-py)-2)c+=1.6});
      C.push({cx,by,q,c,gap})};
     for(let n=0;n<(wd?18:13);n++){const e=n*hh*.5,c=n*.62+(n>2?(n-2)*(wd?.2:.5):0);(wd&&n>4?[[0,0],[-.4,.3],[.4,.3]]:[[0,0],[-.32,.25],[.32,.25],[-.58,.5],[.58,.5]]).forEach(([d,h])=>{add(px+d*W,py-g-e,c+h+(sd<0?.8:0),e);add(px+d*W,py+g+hh+e,c+h+(sd>0?.8:.12),e)})}
     [-1,1].forEach(d=>add(px+d*(W/2+g+1),py+hh/2,.7,0));
@@ -100,10 +105,12 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
    (wd?[[...L2].sort((p,q)=>p[0].i-q[0].i||q[0].v-p[0].v),[...L2].sort((p,q)=>q[0].i-p[0].i||p[0].v-q[0].v)]:[L2,[...L2].reverse(),[...L2].sort((p,q)=>p[0].v-q[0].v),[...L2].sort((p,q)=>q[0].v-p[0].v),[...L2].sort((p,q)=>(p[0].i%2)-(q[0].i%2))]).forEach((od,t)=>{L2.forEach(([p])=>p.at=t%2?null:p.C[0]);
     for(let n=0;n<(wd?9:14);n++){let mv=0;od.forEach(([p,N])=>{let bc=1e9,bq;for(const q of p.C){if(q.c>=bc)break;let c=q.c;for(const k of N){if(!k.at)continue;if(lap(q,k.at))c+=26;else if(k.i==p.i&&(q.by-k.at.by)*(p.v-k.v)>0)c+=1.3;if(c>=bc)break}if(c<bc){bc=c;bq=q}}if(bq!=p.at){p.at=bq;mv++}});if(!mv)break}
     let c=0,ov=0,far=0;L2.forEach(([p,N])=>{const o=N.filter(k=>lap(p.at,k.at)).length;c+=p.at.c+o*6+N.filter(k=>k.i==p.i&&(p.at.by-k.at.by)*(p.v-k.v)>0).length*.65;ov+=o/2;if(p.at.gap>p.k.hh*1.2||p.at.c>3.4)far++});if(!best||c<best.c)best={c,far:Math.min(L2.length,far+ov*2),at:L2.map(([p])=>p.at)}});
-   return{far:best?best.far:0,cost:best?best.c:0,out:L2.map(([p],n)=>{const q=best.at[n];return`<text x="${q.cx}" y="${q.by}" text-anchor="middle" font-size="${p.k.zz}" font-weight="800" fill="${p.s.c}" stroke="#161d25" stroke-width="3.5" paint-order="stroke">${p.k.tx}</text>`}).join('')}};
+   return{far:best?best.far:0,cost:best?best.c:0,out:L2.map(([p],n)=>{const q=best.at[n];return`<text x="${q.cx}" y="${q.by}" text-anchor="middle" font-size="${p.k.zz}" font-weight="800" fill="${p.s.c}"${p.i===o.part?' opacity=".5"':''} stroke="#161d25" stroke-width="3.5" paint-order="stroke">${p.k.tx}</text>`}).join('')}};
   const pick=bar?place(list):solve();top+=pick.out;far=pick.far;me.cost=pick.cost/(list.length||1);
   me.crowd=far/(list.length||1);me.pts=N;
-  if(names){const g=m?14.5:21;ends.sort((p,q)=>p[0]-q[0]);let min=t;ends.forEach(e=>{e[0]=Math.max(e[0],min);min=e[0]+g});let max=H-bt;[...ends].reverse().forEach(e=>{e[0]=Math.min(e[0],max);max=e[0]-g});
+  /* 보이는 기간에 값이 없는 것은 아래 이름에서도 뺀다 */
+  me.key.forEach(([n,k])=>{const q=o.s.find(q=>q.n==n);k.style.display=q.v.slice(a,b+1).some(v=>v!=null)?'':'none'});
+  if(names){const g=m?14.5:21;cutName.forEach(e=>ends.splice(ends.indexOf(e),1));ends.sort((p,q)=>p[0]-q[0]);let min=t;ends.forEach(e=>{e[0]=Math.max(e[0],min);min=e[0]+g});let max=H-bt;[...ends].reverse().forEach(e=>{e[0]=Math.min(e[0],max);max=e[0]-g});
    ends.forEach(([yy,s])=>top+=`<text x="${w-r+(m?13:20)}" y="${yy+(m?4:6)}" font-size="${m?13:19}" font-weight="800" fill="${s.c}">${s.n}</text>`)}
   svg.setAttribute('viewBox',`0 0 ${w} ${H}`);
   svg.innerHTML=`<rect class="cur" y="${t-10}" width="${step}" height="${H-t+10}" fill="#FFCB05" opacity="0"/><g fill="#fff">${h}${top}</g><rect class="sel" y="${t}" height="${H-t}" fill="#FFCB05" opacity=".16" width="0"/><rect class="ax" x="0" y="${H-bt}" width="${w}" height="${bt}" fill="transparent" style="cursor:ew-resize;touch-action:none"/>`;
@@ -123,7 +130,7 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
  /* 숫자가 선에서 멀어지는 비율(crowd)이 크면: 처음 화면은 기간을 줄이고, 넓게 볼 때는 한 단계 더 크게 묶는다(분기까지만) */
  const bad=(k=.12)=>grp.list.some(c=>c.crowd>k),all=()=>grp.list.forEach(c=>c.draw());
  const fit=()=>{for(grp.ex=0;;grp.ex++){all();if(grp.ex>1||!BIN.some(([,g])=>g(o.x[0]))||(o.nm?o.x.length:grp.b-grp.a+1)<20||!bad(.3))break}};
- const me={draw,show,clr,crowd:0,cost:0,pb:0,tall:1};grp.list.push(me);draw();
+ const me={draw,show,clr,key,crowd:0,cost:0,pb:0,tall:1};grp.list.push(me);draw();
  /* 숫자가 몰리면 한도(TALL)까지만 키우고, 그래도 몰리면 처음 보이는 기간을 줄인다 */
  if(!O.bar)while(me.crowd>.06&&(phone()?O.hm:O.h)*me.tall<TALL){me.tall+=.1;draw()}
  if(!o.nm&&!O.join){const lo=phone()?10:O.fc!=null?16:13;while(bad()&&grp.b-grp.a+1>lo){grp.a++;all()}}else if(o.nm&&bad(.3))fit()}

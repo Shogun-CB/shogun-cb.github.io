@@ -9,8 +9,8 @@ fd    바이오 사모 투자금 (미국 증권거래위원회 Form D)
 ct    새로 등록된 제약사 신약 임상, 단계별·나라별 (미국 국립보건원 ClinicalTrials.gov)
 pipe  AI 로 찾은 약의 임상 일정과 승인 (ClinicalTrials.gov, openFDA)
 fda   FDA 신약 승인, 합성의약품과 바이오의약품 (openFDA)
-ai    AI 신약 논문(PubMed)과 단백질 AI 모델 내려받기(PyPI, ClickHouse 공개 창고)
-사용: python3 update.py [co comap seg rpo nhp fd ct fda pipe ai]   (없으면 전부). 한 곳이 실패하면 그 자료만 전 값을 두고 실패로 남긴다
+ai    AI 신약 논문(PubMed)과 단백질 AI 모델 다운로드(PyPI, ClickHouse 공개 창고)
+사용: python3 update.py [co comap seg rpo nhp fd ct fda pipe ai]   (없으면 전부). 한 곳이 실패하거나 숫자가 크게 줄어들면 그 자료만 전 값을 두고 실패로 남긴다
 """
 import collections, concurrent.futures, csv, datetime, io, json, os, re, statistics, sys, time, urllib.error, urllib.parse, zipfile, zlib
 
@@ -55,6 +55,10 @@ HF = {"hk:02269": "우시바이오", "hk:02228": "엑스탈파이"}          # �
 CUT = {"다나허": ["1Q22"], "레비티": ["1Q22"], "우시앱텍": ["1Q24", "1Q25"]}      # 기준이 바뀐 첫 분기
 OLD = {"다나허", "레비티"}                                                   # 바뀌기 전 숫자는 아예 뺀다
 BAD = {"우시앱텍": ["4Q23", "4Q24"]}                                        # 두 기준이 섞여 계산된 분기
+# 앞 해 숫자를 고쳐 낸 회사는 어닝사무라이 4분기가 '고친 연간 - 고치기 전 9개월'로 계산돼 틀린다. 같은 기준끼리 뺀 값. 매출, 영업이익(천 USD)
+FIX = {"ICLR": {"4Q23": (2040603, 243533), "4Q24": (2061867, 330399), "4Q25": (2112517, 207847)}, "RGEN": {"4Q23": (166621, 9873)}, "A": {"3Q18": (1294000, 244000)}}
+# 사업을 판 뒤 앞 해 분기를 고쳐 낸 회사(서타라 26년 5월 규제 문서, 깅코 26년 4월 생물보안). 화면에는 그때 발표한 숫자를 두고, 고친 숫자는 이듬해 YoY 를 셀 때만 쓴다
+ORIG = {"CERT": {"2Q25": (104570, 9552), "3Q25": (104616, 3005), "4Q25": (103648, 836)}, "DNA": {"1Q25": (48318, -88968), "2Q25": (49604, -65541), "3Q25": (38837, -90017), "4Q25": (33396, -70752)}}
 
 
 def co(d, raw):
@@ -62,22 +66,29 @@ def co(d, raw):
     st = json.loads(get(ES + "financials.json", timeout=180))["stocks"]
     for t, n in US.items():
         P = {p["label"]: p for p in st[t]["points"] if re.fullmatch(r"\dQ\d\d", p["label"]) and qkey(p["label"]) >= qkey("1Q18")}
-        out[n] = {"r": {q: round(p["rev"] / 1e6, 1) for q, p in P.items() if p.get("rev") is not None}, "o": {q: round(p["opi"] / 1e6, 1) for q, p in P.items() if p.get("opi") is not None}}
+        for q, (r, o) in FIX.get(t, {}).items(): P[q].update(rev=r * 1e3, opi=o * 1e3)
+        base = {}
+        for q, (r, o) in ORIG.get(t, {}).items():
+            # 4분기는 원자료가 고친 연간으로 다시 계산되면 기준이 섞인다. 그때는 이듬해 YoY 를 비운다
+            base[q] = P[q]["rev"] / 1e6 if q[0] != "4" or abs(P[q]["rev"] / r / 1e3 - 1) < .005 else 0; P[q].update(rev=r * 1e3, opi=o * 1e3)
+        out[n] = {"r": {q: p["rev"] / 1e6 for q, p in P.items() if p.get("rev") is not None}, "o": {q: p["opi"] / 1e6 for q, p in P.items() if p.get("opi") is not None}, "b": base}
     em = json.loads(get(ES + "financials_hk_em.json", timeout=180)); em = em.get("stocks", em)
     for t, n in {**CN, **HF}.items():
         lab = (lambda e: cal(e)) if t in CN else (lambda e: ("1H" if e[5:7] == "06" else "2H") + e[2:4])
         P = [p for p in em[t]["points"] if p["end"] >= "2018-03-31"]
         if t == "hk:02269":                              # 이 회사는 누적으로만 와서 반기로 되돌린다
             P = halves(em[t]["cum"])
-        out[n] = {"r": {lab(p["end"]): round(p["rev"] / 1e6) for p in P if p.get("rev") is not None}, "o": {lab(p["end"]): round(p["opi"] / 1e6) for p in P if p.get("opi") is not None}}
+        out[n] = {"r": {lab(p["end"]): p["rev"] / 1e6 for p in P if p.get("rev") is not None}, "o": {lab(p["end"]): p["opi"] / 1e6 for p in P if p.get("opi") is not None}}
     kr = json.loads(get(ES + "financials_kr.json", timeout=120)); kr = kr.get("stocks", kr)
     P = [p for p in kr["kr:207940"]["points"] if qkey(p["label"]) >= qkey("1Q18")]
-    out["삼성바이오로직스"] = {"r": {p["label"]: round(p["rev"] / 1e8) for p in P if p.get("rev") is not None}, "o": {p["label"]: round(p["opi"] / 1e8) for p in P if p.get("opi") is not None}}
+    out["삼성바이오로직스"] = {"r": {p["label"]: p["rev"] / 1e8 for p in P if p.get("rev") is not None}, "o": {p["label"]: p["opi"] / 1e8 for p in P if p.get("opi") is not None}}
     for n, e in out.items():
         era = lambda q: sum(qkey(q) >= qkey(c) for c in CUT.get(n, [])) if n in CUT else 0
         for k in ("r", "o"): e[k] = {q: v for q, v in e[k].items() if q not in BAD.get(n, []) and not (n in OLD and not era(q))}
         ago = lambda q: "%s%02d" % (q[:2], int(q[2:]) - 1)
-        e["y"] = {q: round(100 * (v / e["r"][ago(q)] - 1), 1) for q, v in e["r"].items() if e["r"].get(ago(q), 0) > 0 and era(q) == era(ago(q))}
+        b = {**e["r"], **e.pop("b", {})}
+        e["y"] = {q: round(100 * (v / b[ago(q)] - 1), 3) for q, v in e["r"].items() if b.get(ago(q), 0) > 0 and era(q) == era(ago(q))}       # 화면에서 정수로 반올림하니 여기서는 소수 셋째 자리까지 둔다
+        for k in ("r", "o"): e[k] = {q: round(v, 1 if n in US.values() else None) for q, v in e[k].items()}
     if len(out["트위스트"]["r"]) < 30 or len(out["우시앱텍"]["r"]) < 30: raise RuntimeError("분기 수가 모자람")
     d["co"] = out
 
@@ -161,8 +172,23 @@ def seg(d, raw):
     for n, (cik, want) in SEG.items():
         s = I.xseg(cik, want, R.setdefault(n, {}))
         if n == "트위스트": s = I.xseg(cik, want, {k: [day, twist(day, o)] for k, (day, o) in R[n].items()})
-        out[n] = {k: {q: round(v / 1e6, 1) for q, v in sorted(e.items(), key=lambda e: qkey(e[0]))} for k, e in s.items()}
+        a = max(R[n], key=lambda k: R[n][k][0]); last = {max(v, key=qkey) for v in s.values() if v}
+        if not R[n][a][1] or len(last) > 1: del R[n][a]; raise RuntimeError(n + " 최근 보고서에서 사업부 줄을 못 찾음")       # 부문 이름을 바꾸면 SEG 를 고친다
+        gaps(s, R[n]); out[n] = {k: {q: round(v / 1e6, 1) for q, v in sorted(e.items(), key=lambda e: qkey(e[0]))} for k, e in s.items()}
     d["seg"] = out
+
+
+def gaps(s, R):
+    """석 달 숫자를 안 낸 분기를 누적끼리 빼서 채운다. 1Q = 상반기 - 2Q, 4Q = 연간 - 9개월(템퍼스는 24년 6월에 상장해 23년 1Q·4Q 가 따로 없다)"""
+    V = collections.defaultdict(dict)
+    for day, o in sorted(R.values()):
+        for k, a, b, v in o: V[k][a, b] = v
+    n = lambda a, b: (datetime.date.fromisoformat(b) - datetime.date.fromisoformat(a)).days
+    for k, e in V.items():
+        for (a, b), v in e.items():
+            for (c, d), w in e.items():
+                q = cal(b) if a == c and 80 < n(d, b) < 100 else cal(str(datetime.date.fromisoformat(c) - datetime.timedelta(days=1))) if b == d and 80 < n(a, c) < 100 else None
+                if q and k in s and qkey(q) >= qkey("1Q18") and q not in s[k]: s[k][q] = v - w
 
 
 def twist(day, o):
@@ -180,7 +206,7 @@ def rpo(d, raw):
     for n, cik in {"아이큐비아": 1478242, "메드페이스": 1668397}.items():
         b = {}
         for e in sorted(I.concept(cik, "RevenueRemainingPerformanceObligation"), key=lambda e: e["filed"]):
-            if e["end"] >= "2018-03": b[cal(e["end"])] = round(e["val"] / 1e6)
+            if e["end"] >= "2018-03": b.setdefault(cal(e["end"]), round(e["val"] / 1e6))          # 처음 낸 값. 메드페이스 20년 연간보고서는 앞 해 값에 날짜를 한 해씩 밀려 적었다
         out[n] = b
     d["rpo"] = out
 
@@ -256,10 +282,16 @@ def nhp(d, raw):
 
 
 # ---------- 바이오 사모 투자금 ----------
+# 신고서의 '판 금액'에 현금이 아닌 것(합병 대가로 준 주식, 대출을 바꾼 주식)이 든 큰 신고서. 접수번호: 그중 현금
+CASH = {"0001739614-18-000001": 0, "0001070081-18-000069": 0, "0001770121-20-000003": 660e6, "0001851657-21-000002": 0, "0001578563-24-000186": 115.6e6, "0002028496-25-000001": 50e6,
+        "0001829802-26-000001": 200e6, "0002105633-26-000001": 0, "0000950172-26-000183": 0}
+
+
 def fd(d, raw):
     R = raw.setdefault("fd", {})
     page = get("https://www.sec.gov/data-research/sec-markets-data/form-d-data-sets").decode("utf-8", "replace")
     L = {"%sQ%s" % (q, y[2:]): "https://www.sec.gov" + u for u, y, q in re.findall(r'href="([^"]*?/(\d{4})q(\d)_d(?:_\d+)?\.zip)"', page)}
+    if not L or qkey(max(L, key=qkey)) < qkey(done(60)): raise RuntimeError("Form D 파일을 못 찾음")
     csv.field_size_limit(10 ** 9)
     for k, u in sorted(L.items(), key=lambda e: qkey(e[0])):
         if qkey(k) < qkey("1Q18") or k in R: continue
@@ -267,7 +299,7 @@ def fd(d, raw):
         n = next(i for i in z.namelist() if i.upper().endswith("OFFERING.TSV")); s, c, big = 0, 0, 0
         for r in csv.DictReader(io.TextIOWrapper(z.open(n), "utf-8", "replace"), delimiter="\t"):
             if r["INDUSTRYGROUPTYPE"] != "Biotechnology" or r["ISAMENDMENT"].lower() == "true": continue
-            try: v = float(r["TOTALAMOUNTSOLD"] or 0)
+            try: v = CASH.get(r["ACCESSIONNUMBER"], float(r["TOTALAMOUNTSOLD"] or 0))
             except ValueError: continue
             if v > 0: s += v; c += 1; big += v >= 1e8
         R[k] = [round(s / 1e6), c, big]; print("Form D", k, R[k], flush=True)
@@ -365,11 +397,19 @@ AICO = {"Recursion Pharmaceuticals": "리커전", "Exscientia": "리커전", "In
         "Isomorphic Labs": "아이소모픽", "Xaira Therapeutics": "자이라", "Nabla Bio": "나블라", "Chai Discovery": "차이", "Terray Therapeutics": "테레이", "insitro": "인시트로", "Deep Genomics": "딥지노믹스", "Cellarity": "셀래리티",
         "Genesis Molecular": "제네시스", "Latent Labs": "레이턴트", "XtalPi": "엑스탈파이", "Standigm": "스탠다임", "Syntekabio": "신테카바이오", "Aqemia": "아케미아"}
 # 다른 회사가 이어받은 약. 약 이름: (지금 회사, 찾은 회사)
-MOVED = {"zasocitinib": ("다케다", "슈뢰딩거"), "TAK-279": ("다케다", "슈뢰딩거"), "NDI-034858": ("다케다", "슈뢰딩거"), "lirafugratinib": ("HLB 엘레바", "릴레이"), "RLY-4008": ("HLB 엘레바", "릴레이"),
-         "MEN2312": ("메나리니", "인실리코"), "XL309": ("엑셀릭시스", "인실리코"), "PHI-101": ("파로스 아이바이오", "")}
+MOVED = {"zasocitinib": ("다케다", "님버스·슈뢰딩거"), "TAK-279": ("다케다", "님버스·슈뢰딩거"), "NDI-034858": ("다케다", "님버스·슈뢰딩거"), "lirafugratinib": ("HLB 엘레바", "릴레이"), "RLY-4008": ("HLB 엘레바", "릴레이"),
+         "MEN2312": ("메나리니", "인실리코"), "XL309": ("엑셀릭시스", "인실리코"), "PHI-101": ("파로스 아이바이오", ""),
+         "MEN2501": ("메나리니", "인실리코"), "ISM4808": ("타이젠", "인실리코"), "RLY-1971": ("로슈", "릴레이"), "SIGX1094R": ("시그넷", "엑스탈파이"),
+         "GB-5267": ("제너레이트", ""), "MTS105": ("메티스", ""), "MTS109": ("메티스", ""), "EVAX-01": ("이백시온", "")}          # 뒤의 넷은 병원이 대신 하는 시험
+# 등록부 회사 이름으로는 알 수 없는 것. 약: (지금 회사, 찾은 회사)
+OWN = {"AU-007": ("올로스", "바이오로직")}
+# AI 회사가 시험했지만 이미 알려져 있던 물질이나 들여온 약. AI 로 찾은 약이 아니라서 세지 않는다
+KNOWN = {"REC-994", "REC-2282", "REC-4881", "LP-300", "LP-184", "LP-284", "BXCL701", "이갈미", "BEN-2001", "BPM31510", "OPL-0401", "OC514", "HLX-1502"}
+# 등록부가 늦는 시험. 회사가 첫 환자에게 썼다고 밝힌 달
+BEGAN = {"NCT07274137": "2026-02", "NCT07415304": "2026-03"}
 # 이름이 여럿인 약은 하나로. 승인 여부는 뒤의 영문 이름으로 FDA 승인 목록에서 찾는다
 NAME = {"ZASOCITINIB": "자소시티닙", "TAK279": "자소시티닙", "NDI034858": "자소시티닙", "LIRAFUGRATINIB": "리라푸그라티닙", "RLY4008": "리라푸그라티닙", "ZOVEGALISIB": "조베갈리십", "RLY2608": "조베갈리십", "INS018": "렌토서팁", "RENTOSERTIB": "렌토서팁",
-        "GTAEXS617": "REC-617", "EXS73565": "REC-3565", "EXS74539": "REC-4539", "DEXMEDETOMIDINE": "이갈미", "BXCL501": "이갈미", "TALABOSTAT": "BXCL701", "API 31510": "BPM31510", "BP31510": "BPM31510"}
+        "GTAEXS617": "REC-617", "EXS73565": "REC-3565", "EXS74539": "REC-4539", "DEXMEDETOMIDINE": "이갈미", "BXCL501": "이갈미", "TALABOSTAT": "BXCL701", "API 31510": "BPM31510", "BP31510": "BPM31510", "EVAX01": "EVX-01"}
 OKED = {"자소시티닙": "ZASOCITINIB", "리라푸그라티닙": "LIRAFUGRATINIB", "조베갈리십": "ZOVEGALISIB", "렌토서팁": "RENTOSERTIB", "이갈미": "IGALMI"}
 CODE = re.compile(r"\b(?!(?:IL|CD|COVID|HER|PD|CYP|SARS|DAY|WEEK|PART|DOSE|COHORT|HCRN)[- ]?\d)([A-Z]{2,6})[- ]?(\d{2,6})")
 # 병 이름. 위에서부터 먼저 맞는 것
@@ -381,7 +421,8 @@ ILL = [("pulmonary fibrosis", "폐섬유증"), ("colitis|crohn|inflammatory bowe
        ("solid|tumou?r|cancer|carcinoma|neoplasm|malignan|oncology", "고형암")]
 
 
-ILLX = {"BEN8744": "장 염증", "ABCL575": "아토피", "리라푸그라티닙": "담관암"}          # 건강한 사람만 시험했거나 등록부에 유전자 이름만 적힌 약
+ILLX = {"BEN8744": "장 염증", "ABCL575": "아토피", "리라푸그라티닙": "담관암", "MTS105": "간암", "ISM4808": "빈혈", "EVX-01": "흑색종", "BHB810": "위암",
+        "ISM8207": "고형암·림프종", "REC-1245": "고형암·림프종"}          # 건강한 사람만 시험했거나 등록부 글로는 병을 못 가리는 약
 
 
 def illness(t):
@@ -392,7 +433,7 @@ def illness(t):
 
 def yr(day):
     """2026-09 → 2026.67"""
-    p = [int(e) for e in day.split("-")] + [1, 1]; return round(p[0] + (p[1] - 1) / 12 + (p[2] - 1) / 365, 2)
+    p = [int(e) for e in day.split("-")] + [1, 1]; return round(p[0] + (p[1] - 1) / 12 + (p[2] - 1) / 365, 4)
 
 
 def okday(n):
@@ -411,7 +452,11 @@ def pipe(d, raw):
     now, G = yr(str(TODAY)), {}
     for s in j["studies"]:
         s = s["protocolSection"]; t = s["statusModule"]; st = t["overallStatus"]; a = t.get("startDateStruct", {}).get("date"); b = t.get("primaryCompletionDateStruct", {}).get("date") or a
+        nct = s["identificationModule"]["nctId"]
+        if st == "NOT_YET_RECRUITING" and nct in BEGAN: st, a = "RECRUITING", BEGAN[nct]
+        if st == "UNKNOWN" and nct == "NCT04678102": st = "RECRUITING"          # 회사가 아직 하고 있다고 밝힌 시험(PHI-101)
         if st == "WITHDRAWN" or not a or not s.get("designModule", {}).get("phases"): continue
+        if len(b) == 7: b += "-28"                       # 달까지만 적은 끝 날짜는 그달 말로
         ids = s["identificationModule"]; iv = [n for i in s.get("armsInterventionsModule", {}).get("interventions", []) if not re.search("placebo", i["name"], re.I) for n in [i["name"], *i.get("otherNames", [])]]
         txt = re.sub(r"\s*-\s*", "-", " | ".join(iv + [ids.get("briefTitle", ""), ids.get("officialTitle", "")])).replace("_", " "); m = CODE.search(txt)
         key = next((v for k, v in NAME.items() if re.search(r"\b%s\b" % re.sub(r"([A-Z])(\d)", r"\1[- ]?\2", k), txt, re.I)), None) or (m and m.group(1) + ("-" if m.group(1) + "-" in txt else "") + m.group(2))
@@ -421,8 +466,9 @@ def pipe(d, raw):
         G.setdefault(key, {"n": key, "c": c[0], "f": c[1], "t": []})["t"].append((phase(s), yr(a), max(yr(a), yr(b)), st, illness(" ".join(s.get("conditionsModule", {}).get("conditions", []) + [ids.get("briefTitle", "")]))))
     live = {"RECRUITING", "ACTIVE_NOT_RECRUITING", "ENROLLING_BY_INVITATION", "NOT_YET_RECRUITING"}; out = []
     for g in G.values():
+        g["c"], g["f"] = OWN.get(g["n"], (g["c"], g["f"]))
         T = sorted(g.pop("t"), key=lambda e: e[1]); wait = lambda e: e[3] == "NOT_YET_RECRUITING" or e[1] > now
-        if max(e[2] for e in T) < 2018: continue
+        if max(e[2] for e in T) < 2018 or g["n"] in KNOWN: continue
         L = [e for e in T if e[3] in live]; top = max((e[0] for e in L), default=max(e[0] for e in T)); P = []
         for ph in (1, 2, 3):                             # 겹치는 시험은 한 막대로 잇고, 아직 시작하지 않은 시험은 따로 둔다
             for w_ in (0, 1):
@@ -430,13 +476,13 @@ def pipe(d, raw):
                     if P and P[-1][0] == ph and P[-1][3] == w_ and e[1] <= P[-1][2] + .25: P[-1][2] = max(P[-1][2], e[2])
                     else: P.append([ph, e[1], e[2], w_])
         ill = list(dict.fromkeys(e[4] for e in sorted(T, key=lambda e: (e[3] not in live, -e[0], e[1])) if e[4])); end = min((e[2] for e in L if e[0] == top and e[2] > now), default=None)
-        g.update(i=ILLX.get(g["n"]) or "·".join(ill[:2]) or "건강한 사람", h=top, on=bool(L), stop=not L and T[-1][3] == "TERMINATED", p=P, e=end,
+        g.update(i=ILLX.get(g["n"]) or "·".join(ill[:2]) or "건강한 사람", h=top, on=bool(L), stop=not L and max(T, key=lambda e: e[2])[3] == "TERMINATED", p=P, e=end,
                  s=[min((e[1] for e in T if e[0] >= ph and not wait(e)), default=None) for ph in (1, 2, 3)])
         if g["n"] in OKED: g["ok"] = okday(OKED[g["n"]])
         out.append({k: v for k, v in g.items() if v not in (None, "")})
     if len(out) < 50: raise RuntimeError("AI 신약이 너무 적음")
-    x = quarters("1Q18", done(1)); d["pipe"] = {"co": len({e.get("f") or e["c"] for e in out}), "d": sorted(out, key=lambda e: (-e["h"], e["p"][0][1])), "x": x,
-        "v": {n: [sum(1 for e in out if e["s"][k] and e["s"][k] < yr(str(ends(q)[1])) + .003) for q in x] for k, n in enumerate(("임상 시작", "2상 시작", "3상 시작"))}}
+    x = quarters("1Q18", done(1)); d["pipe"] = {"co": len({(e.get("f") or e["c"]).split("·")[-1] for e in out if e["s"][0]}), "d": sorted(out, key=lambda e: (-e["h"], e["p"][0][1])), "x": x,
+        "v": {n: [sum(1 for e in out if e["s"][k] and e["s"][k] < yr(str(ends(q)[1])) + .001) for q in x] for k, n in enumerate(("임상 시작", "2상 시작", "3상 시작"))}}
 
 
 # ---------- AI 연구 ----------
@@ -457,25 +503,32 @@ def ai(d, raw):
     v = {n: [R[n].get(q, 0) for q in x] for n in PAPER}
     if min(v["AI 신약"][-4:]) < 200: raise RuntimeError("논문 수가 너무 적음")
     out["pm"] = {"n": "AI 신약 논문", "x": x, "v": v, "y": grow(v["AI 신약"])}
-    sql = ("SELECT project, toString(toStartOfQuarter(date)) q, sum(count) FROM pypi.pypi_downloads_per_day_by_version_by_installer_by_type WHERE project IN (%s) AND date >= '2020-01-01' "
+    sql = ("SELECT project, toString(toStartOfQuarter(date)) q, sum(count), toString(max(date)) FROM pypi.pypi_downloads_per_day_by_version_by_installer_by_type WHERE project IN (%s) AND date >= '2020-01-01' "
            "AND installer NOT IN ('bandersnatch', 'z3c.pypimirror', 'Artifactory', 'devpi') GROUP BY project, q FORMAT JSONCompact" % ", ".join("'%s'" % p for p in MODEL))
-    s = {n: collections.Counter() for n in MODEL.values()}
-    for p, k, c in json.loads(get("https://sql-clickhouse.clickhouse.com/?user=demo&query=" + urllib.parse.quote(sql), timeout=240))["data"]: s[MODEL[p]][cal(str(ends("%dQ%s" % ((int(k[5:7]) + 2) // 3, k[2:4]))[1]))] += int(c)
+    s, last = {n: collections.Counter() for n in MODEL.values()}, ""
+    for p, k, c, z in json.loads(get("https://sql-clickhouse.clickhouse.com/?user=demo&query=" + urllib.parse.quote(sql), timeout=240))["data"]: last = max(last, z); s[MODEL[p]][cal(str(ends("%dQ%s" % ((int(k[5:7]) + 2) // 3, k[2:4]))[1]))] += int(c)
     x = [q for q in quarters("1Q20", done(3))]; v = {n: [c.get(q) for q in x] for n, c in s.items()}; t = [sum(e or 0 for e in z) for z in zip(*v.values())]
-    out["dl"] = {"n": "단백질 AI 모델 내려받기", "x": x, "v": {"전체": t, **v}, "y": grow(t)}
+    if last < str(ends(x[-1])[1]): raise RuntimeError("다운로드 기록이 %s에서 멈춤" % last)
+    out["dl"] = {"n": "단백질 AI 모델 다운로드", "x": x, "v": {"전체": t, **v}, "y": grow(t)}
     d["ai"] = out
 
 
 JOBS = [co, comap, seg, rpo, nhp, fd, ct, fda, pipe, ai]
+size = lambda o: sum(map(size, o.values() if isinstance(o, dict) else o)) if isinstance(o, (dict, list)) else o not in (None, 0, "")
 
 
 def main():
     want = sys.argv[1:]; d, raw, bad = load("data.json", {}), load("raw.json", {}), []
     for j in JOBS:
-        if want and j.__name__ not in want: continue
-        t = time.time()
-        try: j(d, raw); print(j.__name__, "%.0f초" % (time.time() - t), flush=True)
-        except Exception as e: bad.append("%s: %s" % (j.__name__, e)); print("실패", bad[-1], flush=True)
+        if set(want) - {"force"} and j.__name__ not in want: continue
+        t = time.time(); k = j.__name__; old = json.loads(json.dumps({n: d[n] for n in ({"comap": ["map", "stage"]}.get(k, [k])) if n in d}))
+        try:
+            j(d, raw); less = [m for n, v in old.items() for m in (v if isinstance(v, dict) else range(len(v))) if m in d[n] or isinstance(m, int) if size(d[n][m]) < .9 * size(v[m])]
+            if less and "force" not in want: raise RuntimeError("전보다 숫자가 줄어듦 %s" % less)          # 자료를 준 곳이 빈 답을 보낸 것. 일부러 줄인 것이면 force 를 붙여 돌린다
+            print(k, "%.0f초" % (time.time() - t), flush=True)
+        except Exception as e:
+            d.update(old)
+            bad.append("%s: %s" % (k, e)); print("실패", bad[-1], flush=True)
         save("raw.json", raw)
     if json.loads(json.dumps(d)) != load("data.json", {}): d["at"] = datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"); save("data.json", d)
     else: print("새 숫자 없음")
