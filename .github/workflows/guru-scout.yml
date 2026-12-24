@@ -1,0 +1,56 @@
+name: 구루사무라이 발굴
+# 미국에 13F 를 내는 모든 곳(분기에 약 8,900곳)의 전체 자료로 주식 분할·인수·새 상장을 가르고, 펀드별 수익률과 아직 안 담은 고수를 찾는다
+# 날마다 새 자료가 나왔는지만 보고, 분기에 한 번 새 묶음이 나왔거나 펀드를 더한 날에만 셈한다(15분쯤)
+on:
+  schedule:
+    - cron: "23 1 * * *"        # 10:23 KST
+  workflow_dispatch:
+  push:
+    paths: ["guru-samurai/scout.py", "guru-samurai/update.py", ".github/workflows/guru-scout.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: guru-samurai-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  scout:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      # 앞 작업이 끝나기를 기다렸다가 돌면 그 작업이 올린 것부터 받아야 한다
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 할 일이 있는지 보기
+        id: see
+        shell: bash          # 이렇게 적어야 앞 명령이 실패했을 때 실패로 끝난다
+        run: python3 -u guru-samurai/scout.py check | tee -a "$GITHUB_OUTPUT"
+      # 새로 더한 펀드의 지난 명세부터 받고, 전체 자료로 셈한 뒤, 화면 자료를 다시 만든다
+      - name: 셈하기
+        if: steps.see.outputs.need == '1'
+        run: |
+          pip install -q polars
+          python3 -u guru-samurai/update.py
+          SCOUT_DIR=$RUNNER_TEMP/13f && mkdir -p $SCOUT_DIR && export SCOUT_DIR
+          python3 -u guru-samurai/scout.py
+          python3 -u guru-samurai/update.py page
+      - name: 올리기
+        if: steps.see.outputs.need == '1'
+        run: |
+          F="guru-samurai/f guru-samurai/v guru-samurai/guru.json guru-samurai/stock.json guru-samurai/dg.json guru-samurai/cusip.json guru-samurai/split.json guru-samurai/corp.json guru-samurai/perf.json guru-samurai/scout.json"
+          git add $F
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            rm -rf /tmp/guru && mkdir /tmp/guru && cp -r $F /tmp/guru/
+            git commit -qm "구루사무라이: 고수 다시 찾기"
+            git push -q origin HEAD:$GITHUB_REF_NAME && exit 0
+            git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
+            cp -r /tmp/guru/. guru-samurai/
+            git add $F
+          done
+          exit 1

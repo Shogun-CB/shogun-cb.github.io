@@ -1,127 +1,258 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Guru Samurai · 구루 사무라이</title><link rel="icon" href="samurai-icon.png"><link rel="apple-touch-icon" href="samurai-icon.png">
-<meta name="description" content="드러켄밀러, 버핏, 테퍼, 애크먼, 바이오 전문 펀드의 분기별 보유 종목과 매매, 5% 넘는 지분 공시">
+<meta name="description" content="드러켄밀러, 테퍼, 애크먼, 버크셔, 테크와 바이오 전문 펀드가 분기마다 산 종목, 판 종목, 보유 비중. 5% 넘는 지분 공시">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../common/samurai.css?v=1224">
 <style>
-/* 한 일 색: 산 쪽은 빨강, 판 쪽은 파랑. 진할수록 센 것(새로 삼, 다 팜) */
-.a1{background:#A8202A}.a2{background:#E04A50}.a3{background:#33404c}.a4{background:#3f86c4}.a5{background:#1c4f7c}
+/* 한 일 색: 산 쪽은 빨강, 판 쪽은 파랑. 새로 산 것과 다 판 것만 눈에 띄게 밝다. 빗금은 인수·상장폐지, 테두리만 있는 칸은 아직 안 낸 펀드의 앞 분기 보유 */
+.a1{background:#CF2E38}.a2{background:#7A2E36}.a3{background:#33404c}.a4{background:#2A5075}.a5{background:#2E86D9}.a6{background:repeating-linear-gradient(45deg,#4a5764 0 3px,#1b232c 3px 7px)}.a7{background:#1b232c;box-shadow:inset 0 0 0 2px #4a5764}.a8{background:#1F6E68}.a9{background:#5a6875}
 .grp:first-child{margin-top:12px}.grp h3 small{font-size:24px;font-weight:700;margin-left:8px}
 .w2{display:block;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.06}
 .card a{color:inherit;text-decoration:none}.card a:hover{color:#FFCB05}
-.gt col.w{width:200px}.gt thead th{font-size:20px}.gt tbody th{font-size:19px;overflow:hidden;padding-right:4px}.gt td{font-size:20px;height:34px}.gt td.s{font-size:15px}
-.gt td.l{text-align:left;padding-left:10px}.gt td.k,.gt td.n{background:#1b232c}
 .key{margin-bottom:8px}
+.pick{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}.pick button{font-size:18px;border:0;background:#1b232c;padding:7px 15px;white-space:nowrap}.pick button:hover{color:#FFCB05}.pick button.on{background:#FFCB05;color:#0f1419}
 .more{display:block;margin:10px auto 0;border:1px solid #2a3540;background:#1b232c;font-size:18px;padding:6px 22px}.more:hover{border-color:#FFCB05}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}.two h4{font-size:22px;font-weight:800;margin:2px 0 4px}
+/* 펀드별 대표 종목 */
+.gt thead th{font-size:18px;line-height:1.15;height:44px}.gt tbody th{font-size:19px;overflow:hidden;padding-right:4px}.gt td{font-size:19px;height:34px}.gt td.k,.gt td.n{background:#1b232c}.gt td.l{text-align:left;padding-left:10px}
+.gt .go{cursor:pointer}.gt .go:hover,.gt .go.on{color:#FFCB05}
+.nw{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 13px;height:100%}.nw a,.nw span{text-align:left}.nw b{font-size:24px;flex:none}
+.none{font-size:19px;font-weight:800;margin:8px 0;padding:8px 13px;background:#1b232c}.tri th small{display:block;font-size:15px;font-weight:700;margin-top:3px}.facts{width:auto!important;border-spacing:0!important;margin:0 0 8px}.facts th,.facts td{height:auto!important;font-size:14.5px!important;line-height:1.35!important;padding:1px 0!important;background:none!important;text-align:left!important;outline:0!important;letter-spacing:0!important}.facts td{padding-left:16px!important}
+.tri thead th{font-size:19px;height:32px}.tri tbody th{font-size:22px;height:50px}.tri td{height:50px;background:#1b232c}.tri td.a1{background:#CF2E38}.tri td.a2{background:#7A2E36}.tri td.a4{background:#2A5075}.tri td.a5{background:#2E86D9}.tri td.a8{background:#1F6E68}.tri .y b{color:#FFCB05}.tri td.no{background:none;text-align:left;padding-left:13px;font-size:18px}
+/* 분기가 가로로 늘어선 표 */
+.qt{border-spacing:2px}.qt col.w{width:158px}.qt thead th{height:50px;font-size:14px;padding:0;position:sticky;top:0;z-index:2;background:#161d25}.qt thead th i{display:inline-block;writing-mode:vertical-rl;transform:rotate(180deg);font-style:normal;line-height:1}
+.qt.go thead th[data-k]{cursor:pointer}.qt.go thead th[data-k]:hover,.qt thead th.on{color:#FFCB05}
+.qt tbody th{font-size:18px;height:30px;overflow:hidden;padding-right:4px}.qt td{font-size:14px;height:30px;background:#1b232c;letter-spacing:-.4px}.qt td.z{font-size:12.5px;letter-spacing:-.8px}
+.qt td.a1{background:#CF2E38}.qt td.a2{background:#7A2E36}.qt td.a3{background:#33404c}.qt td.a4{background:#2A5075}.qt td.a5{background:#2E86D9}.qt td.a7{background:#1b232c;box-shadow:inset 0 0 0 2px #4a5764}.qt td.a8{background:#1F6E68}.qt td.a9{background:#5a6875}.qt td.a6{background:repeating-linear-gradient(45deg,#4a5764 0 3px,#1b232c 3px 7px)}
+.qt tr.o{cursor:pointer}.qt tr.o th::before{content:'▸';color:#FFCB05;font-size:13px;display:inline-block;width:15px;vertical-align:2px}.qt tr.o.on th::before{content:'▾'}.qt tr.o th a{display:inline-block;vertical-align:middle}.qt tr.o:hover th{color:#FFCB05}
+.qt tr.x th{padding-left:15px;font-size:16px}.qt tr.c td{background:none}
+.qt td.key{height:auto;padding:9px 0 5px 15px;background:none;text-align:left;font-size:16px;letter-spacing:0;display:table-cell;outline:0!important}.qt td.key span{margin-right:16px}.qt td.key i{width:15px;height:15px;vertical-align:-2px;margin-right:5px}
+.st thead th{line-height:1.15;height:46px}.st tr.o{cursor:pointer}.st tr.o:hover th{color:#FFCB05}.st td.f{font-size:20px}.st td.ten{height:auto;padding:4px 0 8px;outline:0!important;background:none;text-align:left;white-space:normal}.st td.ten p{font-size:18px;font-weight:700;line-height:1.4;margin:2px 0 8px;word-break:keep-all}.st .nw b{font-size:22px}
+/* 말풍선 */
+.pop{position:fixed;z-index:9;display:none;pointer-events:none;background:#0f1419;border:1px solid #FFCB05;padding:11px 14px;font-size:17px;font-weight:700;line-height:1.45;max-width:min(560px,calc(100vw - 16px))}
+.pop h4{margin:0 0 6px;font-size:19px;font-weight:800;line-height:1.3}.pop h4 span{color:#FFCB05}.pop p{margin:0 0 6px;word-break:keep-all}.pop .L{display:grid;grid-template-columns:auto;gap:3px 26px}.pop .L.c2{grid-template-columns:auto auto}
+.pop .L div{display:grid;grid-template-columns:15px minmax(0,1fr) auto auto;gap:0 9px;align-items:center;white-space:nowrap}.pop .L i{width:15px;height:15px}.pop .L i.a0{background:#33404c}.pop .L b{font-weight:800;text-align:right;min-width:42px}.pop .L em{font-style:normal;min-width:44px}
+.pop table{width:auto;border-spacing:0}.pop th,.pop td{height:auto;font-size:17px;line-height:1.3;padding:2px 0 2px 18px;text-align:right;font-weight:800;outline:0!important}.pop th:first-child,.pop td:first-child{padding-left:0;text-align:left}
+/* 펀드 화면 */
+.who p{font-size:21px;font-weight:700;line-height:1.5;margin:0 0 10px;word-break:keep-all}.who table{width:auto;margin-bottom:6px}.who th,.who td{font-size:20px;height:34px;padding:0 20px;background:#1b232c}.who th:first-child{text-align:left}.who thead th{background:none;height:28px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}.two h4{font-size:22px;font-weight:800;margin:2px 0 4px}.two .gt thead th{height:30px}
 .bar{position:relative;text-align:left!important;background:#1b232c}.bar i{position:absolute;left:0;top:0;bottom:0}.bar b{position:relative;padding-left:8px;font-weight:800;text-shadow:0 0 4px #0f1419,0 0 4px #0f1419}
-.chips{display:flex;flex-wrap:wrap;gap:4px}.chips a{font-size:17px;font-weight:800;line-height:1;padding:7px 9px;white-space:nowrap}.chips a:hover{color:#fff;outline:2px solid #FFCB05}
-.row{display:grid;grid-template-columns:200px 1fr;gap:4px 12px;align-items:center;padding:5px 0;border-bottom:1px solid #2a3540}.row:last-child{border:0}.row>a{font-size:20px;font-weight:800;line-height:1.25}
+.chips{display:flex;flex-wrap:wrap;gap:4px}.chips a,.chips span{font-size:17px;font-weight:800;line-height:1;padding:7px 9px;white-space:nowrap}.chips a:hover{color:#fff;outline:2px solid #FFCB05}.chips .a0{background:#1b232c}
+.row{display:grid;grid-template-columns:190px 1fr;gap:4px 12px;align-items:center;padding:5px 0;border-bottom:1px solid #2a3540}.row:last-child{border:0}.row>a{font-size:20px;font-weight:800;line-height:1.25}
+.who1 small{display:block;font-size:15px;font-weight:700}.who1 td{height:auto;padding:9px 0}.who1 td.ds{font-size:18px;font-weight:700;line-height:1.4;white-space:normal;word-break:keep-all;text-align:left;padding:9px 12px;background:#1b232c}
 .find{display:flex;gap:10px;margin-bottom:12px}.find input{flex:1;min-width:0;font:800 21px '42dot Sans',sans-serif;color:#fff;background:#1b232c;border:1px solid #2a3540;padding:9px 14px;border-radius:0;outline:0}.find input:focus{border-color:#FFCB05}.find input::placeholder{color:#fff;opacity:.8}
 .sg{display:flex;flex-wrap:wrap;gap:4px;margin:-4px 0 12px}.sg button{font-size:17px;border:0;background:#1b232c;padding:7px 11px}.sg button:hover{color:#FFCB05}
-@media(min-width:601px) and (max-width:1000px){.gt col.w{width:150px}.gt td{font-size:16px}.gt thead th{font-size:15px}.gt tbody th{font-size:16px}.gt td.s{font-size:12px}.two{gap:0 14px}.two h4{font-size:19px}.row{grid-template-columns:150px 1fr}.row>a{font-size:17px}.chips a{font-size:15px;padding:6px 7px}}
-@media(max-width:600px){.wide{display:none}
+@media(min-width:601px) and (max-width:1000px){.gt td{font-size:16px}.gt thead th{font-size:15px}.gt tbody th{font-size:16px}.nw{padding:0 9px;gap:5px}.nw b{font-size:20px}.tri tbody th{font-size:18px}.tri thead th{font-size:17px}.mid{display:none}.st td.f{font-size:17px}.st .nw b{font-size:18px}
+.qt col.w{width:132px}.qt tbody th{font-size:16px}.two{gap:0 14px}.two h4{font-size:19px}.row{grid-template-columns:150px 1fr}.row>a{font-size:17px}.chips a,.chips span{font-size:15px;padding:6px 7px}.pick button{font-size:16px;padding:6px 11px}}
+@media(max-width:600px){.wide,.mid{display:none}
 .grp h3 small{display:block;font-size:16px;margin:0}
-.gt col.w{width:108px}.gt thead th{font-size:13px}.gt tbody th{font-size:14px;letter-spacing:-.5px;padding-right:2px}.gt td{font-size:14.5px;height:30px}.gt td.s{font-size:11.5px}.gt td.l{padding-left:5px}
-.two{grid-template-columns:1fr}.two h4{font-size:16px;margin:6px 0 2px}.bar b{padding-left:5px}
-.more{font-size:14.5px;padding:5px 16px}.chips{gap:3px}.chips a{font-size:13px;padding:5px 6px}.row{grid-template-columns:104px 1fr;gap:4px 8px;padding:4px 0}.row>a{font-size:14.5px}
+.pick{gap:3px;margin-bottom:9px}.pick button{font-size:14px;padding:6px 9px}
+.gt thead th{font-size:13px;height:32px}.gt tbody th{font-size:14px;letter-spacing:-.5px;padding-right:2px}.gt td{font-size:14.5px;height:30px}.gt td.l{padding-left:5px}
+.nw{flex-direction:column;justify-content:center;gap:4px;padding:2px}.nw a,.nw span{text-align:center}.nw b{font-size:18px}
+.tri thead th{font-size:14px;height:24px}.tri tbody th{font-size:15.5px;height:56px;letter-spacing:-.5px}.tri td{height:56px}.st thead th{height:36px}.st td.f{font-size:15px}.st .nw b{font-size:16.5px}.st td.ten p{font-size:14.5px;margin:0 0 6px}
+.qt col.w{width:98px}.qt thead th{font-size:12.5px;height:42px}.qt tbody th{font-size:13.5px;letter-spacing:-.4px;padding-right:2px;height:30px}.qt td{font-size:12.5px}.qt td.z{font-size:11.5px}.qt tr.o th::before{width:11px;font-size:11px}.qt tr.x th{padding-left:11px;font-size:13px}.qt td.key{font-size:13px;padding:7px 0 4px 4px}.qt td.key span{margin-right:9px}.qt td.key i{width:12px;height:12px;margin-right:3px}
+.who p{font-size:16px;margin-bottom:8px}.who th,.who td{font-size:15px;height:28px;padding:0 13px}.who thead th{height:22px}
+.two{grid-template-columns:1fr}.two h4{font-size:16px;margin:6px 0 2px}.bar b{padding-left:5px}.two .gt thead th{height:24px}
+.more{font-size:14.5px;padding:5px 16px}.chips{gap:3px}.chips a,.chips span{font-size:13px;padding:5px 6px}.row{grid-template-columns:104px 1fr;gap:4px 8px;padding:4px 0}.row>a{font-size:14.5px}.who1 td.ds{font-size:13.5px;padding:6px 7px}
+.pop{font-size:14px;padding:8px 10px}.pop h4{font-size:15px}.pop th,.pop td{font-size:14px}
 .find input{font-size:16px;padding:8px 10px}.sg button{font-size:14px;padding:6px 8px}}
 </style></head><body><div class="wrap">
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Guru Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
-<script src="../common/samurai.js?v=1233"></script>
+<script src="../common/samurai.js?v=1234"></script>
 <script>
-const ACT=['','새로 삼','늘림','그대로','줄임','다 팜'],SEC='미국 증권거래위원회 13F-HR';
-let GD;const F={},VW={},LINE=[Y,B,O,G,V,P];
-const view=id=>VW[id]??=fetch(`v/${id}.json`,{cache:'no-cache'}).then(r=>r.json());
+HW=.856;const ACT=['','새로 삼','더 삼','그대로','줄임','다 팜','인수·상폐','아직 안 냄','새로 상장','합병·분사로 받음'],SEC='미국 증권거래위원회 13F-HR';
+let GD,ST,IN;const F={},VW={},LINE=[Y,B,O,G,V,P];
+const mid=()=>innerWidth>600&&innerWidth<=1000,by3=(a,b,c)=>phone()?a:mid()?b:c;
+const file=u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(u+' '+r.status);return r.json()});
+const view=id=>VW[id]??=file(`v/${id}.json`).catch(e=>{delete VW[id];throw e});
+const fail=p=>e=>{console.error(e);p.append($('<div class="card">자료를 불러오지 못했음. 잠시 뒤 다시 열어 볼 것</div>'))};
+/* 종목마다 누가 언제 몇 %. [코드, 이름, [[펀드 번호, 첫 분기, 비중들, 한 일들] …]] 를 필요할 때만 펴서 쓴다 */
+const stocks=()=>ST??=file('stock.json').then(d=>{const filed={};d.f.forEach((f,i)=>filed[f]=d.r[i]);
+ const all=d.s.map(([t,n,L])=>({t,n,L,f:d.f,z:d.q.length})),has=new Set(all.map(e=>e.t));GD.dg.forEach(r=>{if(!has.has(r.t)){has.add(r.t);all.push({t:r.t,n:r.ko,L:[],f:d.f,z:d.q.length})}});IN=has;
+ return{q:d.q,filed,all,last:d.q.indexOf(GD.q)}}).catch(e=>{ST=null;throw e});
+const open=s=>s.by??=(()=>{const M=new Map;s.L.forEach(([f,i,w,a])=>{const id=s.f[f],e=M.get(id)||M.set(id,{f:id,w:Array(s.z).fill(null),a:Array(s.z).fill(0)}).get(id);w.forEach((x,k)=>{e.w[i+k]=x;e.a[i+k]=+a[k]})});return[...M.values()]})();
+const seen=L=>[1,2,3,4,9,5,6,7,8].filter(k=>L.some(e=>e.a.includes(k)));
 const key=(ks=[1,2,3,4,5])=>`<div class="key">${ks.map(k=>`<span><i class="a${k}"></i>${ACT[k]}</span>`).join('')}</div>`;
+
 /* 이름: 칸에 안 들어가면 회사 이름 꼬리말을 떼고, 그래도 넘치면 두 줄로 쓴다. 글씨를 읽기 어려울 만큼 줄이지 않는다 */
 const TAIL=/(\s?(바이오파마슈티컬스|파마슈티컬스|파마슈티컬|바이오테라퓨틱스|테라퓨틱스|테라피틱스|세러퓨틱스|테라피스|바이오사이언스|바이오사이언시스|사이언시스|사이언스|메디신스|메디슨스|메디신|온콜로지|바이오로직스|바이오테크놀로지스|테크놀로지스|테크놀로지|테크|인터내셔널|홀딩스|홀딩|리소시스|솔루션스|커뮤니케이션스|파마))+$/;
-const two=t=>{const m=t.length/2,sp=[...t].map((c,i)=>c==' '?i:-1).filter(i=>i>0).sort((a,b)=>Math.abs(a-m)-Math.abs(b-m))[0];return sp?[t.slice(0,sp),t.slice(sp+1)]:[t.slice(0,Math.ceil(m)),t.slice(Math.ceil(m))]};
-const lab=(n,w,z)=>{let k=fit(n,w,z,1),t=n;if(k>=z*.86)return[n,k,''];const s=n.replace(TAIL,''),low=Math.max(z*.72,phone()?10.5:12);
+const two=t=>{const g=t.indexOf('(구 ');if(g>1)return[t.slice(0,g),t.slice(g)];const m=t.length/2,sp=[...t].map((c,i)=>c==' '?i:-1).filter(i=>i>0).sort((a,b)=>Math.abs(a-m)-Math.abs(b-m))[0];return sp?[t.slice(0,sp),t.slice(sp+1)]:[t.slice(0,Math.ceil(m)),t.slice(Math.ceil(m))]};
+const lab=(n,w,z)=>{let k=fit(n,w,z,1),t=n;if(k>=z*.86)return[n,k,''];const s=n.replace(/.*\(([A-Z]{3,5})\)$/,'$1').replace(TAIL,'').replace(/^유나이티드$/,n),low=Math.max(z*.72,phone()?10.5:12);
  if(s!=n&&s.length>1){const q=fit(s,w,z,1);if(q>=z*.8)return[s,q,''];t=s}
  if(k>=low)return[n,k,''];if((k=fit(t,w,z,1))>=low)return[t,k,''];const L=two(t);return[L.join('<br>'),Math.min(...L.map(e=>fit(e,w,z*.92,1))),' class="w2"']};
-const link=(h,n,w,z)=>{const[t,k,c]=lab(n,w,z);return `<a href="#${h}"${c} style="font-size:${k}px"${t.replace('<br>',' ')==n?'':` title="${n}"`}>${t}</a>`},nm=(n,t,w,z)=>link('stock/'+encodeURIComponent(t),n,w,z);
-const NW=()=>phone()?104:innerWidth<=1000?144:194,NZ=()=>phone()?14:innerWidth<=1000?16:19;
-const pc=w=>w==null?'':w>0&&w<.5?'<1':String(Math.round(w));
-const cell=(w,a)=>w==null?'<td class="k"></td>':a==5?'<td class="a5 s">다 팜</td>':w>0?`<td class="${a?'a'+a:'n'}">${pc(w)}</td>`:'<td class="k"></td>';
-/* 길면 앞부분만 보이고 단추로 이어 붙인다. 표는 하나로 둔다 */
-const grow=(c,body,rows,n,unit)=>{const draw=k=>body.innerHTML=rows.slice(0,k).join('');draw(n);if(rows.length>n+3){const b=$(`<button class="more">${rows.length-n}${unit} 더 보기</button>`);b.onclick=()=>{draw(1e9);b.remove()};c.append(b)}else draw(1e9)};
+const link=(h,n,w,z,d='')=>{const[t,k,c]=lab(n,w,z);return `<a href="#${h}"${c}${d} style="font-size:${k}px"${d||t.replace('<br>',' ')==n?'':` title="${n}"`}>${t}</a>`};
+const old=f=>f.r&&qk(f.q)<qk(GD.q);
+const nm=(n,t,w,z)=>{const h=link('stock/'+encodeURIComponent(t),n,w,z);return IN&&!IN.has(t)?h.replace(/^<a href="[^"]*"/,'<span').replace(/a>$/,'span>'):h},fn=(id,w,z)=>link(id,F[id].n,w,z,` data-f="${id}"`);
+const NW=()=>by3(94,128,154),NZ=()=>by3(13.5,16,18);
+
+/* 비중: 1%부터는 정수, 그 아래만 소수 한 자리. 0.05%도 안 되게 들고 있는 것은 0.0 */
+const pc=w=>w==null?'':w<.95?w.toFixed(1):String(Math.round(w)),pcp=w=>pc(w)+'%',pp=w=>w>0&&w<.05?'0.1% 미만':pc(w)+'%';
+const usdt=v=>v>=9950?Math.round(v/1e3).toLocaleString('en-US')+' bil USD':v>=950?(v/1e3).toFixed(1)+' bil USD':v>=9.5?Math.round(v)+' mil USD':v.toFixed(1)+' mil USD';
+const hold=m=>{if(m==null)return'';if(m<11.5)return m+'달';if(m>=120)return'10년 이상';const y=m<57?Math.round(m/6)/2:Math.round(m/12);return Number.isInteger(y)?y+'년':Math.floor(y)+'년 반'};
+const has=(L,k,n=1e9)=>L.some(l=>l.slice(0,n).some(e=>e[2]==k));
+/* 합병·분사로 받은 뒤 바로 더 사거나 판 것은 앞 분기 비중이 없다 */
+const did=(a,w0)=>(a==2||a==4)&&!(w0>0)?a==2?'받고 더 삼':'받은 뒤 줄임':ACT[a];
+const chg=e=>e[2]==1||e[2]>4?ACT[e[2]]:e[3]<-99?'거의 다 팜':'주식 수 '+(e[3]>=100?num(e[3]/100+1)+'배':(e[3]>0?'+':'')+num(e[3])+'%');
+
+/* 단추 줄 */
+const picks=(p,names,cb,on=0)=>{const d=$(`<div class="pick">${names.map((n,i)=>`<button aria-pressed="${i==on}"${i==on?' class="on"':''}>${n}</button>`).join('')}</div>`);
+ d.onclick=e=>{const b=e.target.closest('button');if(!b)return;[...d.children].forEach(x=>{x.classList.toggle('on',x==b);x.setAttribute('aria-pressed',x==b)});cb([...d.children].indexOf(b))};p.append(d);return d};
+const STY=['매크로','테크','가치','행동주의','바이오','기업·개인'],styles=()=>['전체',...STY.filter(g=>GD.funds.some(f=>f.g==g))],of=g=>GD.funds.filter(f=>g=='전체'||f.g==g);
+
+/* 말풍선: 마우스를 올린 곳의 자세한 내용. 펀드 이름(data-f)은 어디서든 소개가 뜬다. 표는 table.pop(칸)이 내용을 만든다 */
+const pop=$('<div class="pop"></div>');document.body.append(pop);let at=null;const hide=()=>{at=null;pop.style.display='none'};
+document.addEventListener('pointermove',e=>{if(e.pointerType=='touch')return;const T=e.target,a=T.closest&&T.closest('a[data-f]'),c=a||T.closest&&T.closest('td,th'),t=c&&!a&&c.closest('table');
+ if(c!=at){at=c;const h=a?about(F[a.dataset.f]):t&&t.pop?t.pop(c):'';pop.innerHTML=h||'';pop.style.display=h?'block':'none'}
+ if(!pop.innerHTML||!at)return;const w=pop.offsetWidth,h=pop.offsetHeight,x=e.clientX,y=e.clientY;
+ pop.style.left=Math.max(8,x+18+w>innerWidth-8?x-w-14:x+18)+'px';pop.style.top=(y+16+h<innerHeight-6?y+16:y-h-12>6?y-h-12:Math.max(6,innerHeight-h-6))+'px'});
+addEventListener('scroll',hide,{passive:true});addEventListener('hashchange',hide);document.addEventListener('pointerleave',hide);
+const full=f=>[f.o,f.w].filter((x,i,a)=>x!=a[0]||!i).join(' · ');
+const facts=f=>!f.r?[]:[['보유 기간',f.hp==null?'':'평균 '+hold(f.hp)],['종목 수',f.k+'개'],['총액',usdt(f.tot)],['3년 수익',f.r[1]==null?'':`연 ${f.r[1]}% (S&P 500 ${GD.spy[1]}%)`]].filter(e=>e[1]);
+const about=f=>`<h4>${full(f)}</h4>${f.d?`<p>${f.d}</p>`:''}${f.r?'':'<p>13F 없이 5% 공시만 냄</p>'}<table><tbody>${facts(f).map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</tbody></table>`;
+const plist=(t,L)=>`<h4>${t}</h4><div class="L">${L.map(([a,n,x])=>`<div><i class="a${a}"></i>${n}<b>${x}</b></div>`).join('')}</div>`;
+
+/* 길면 앞부분만 보이고 단추로 이어 붙인다. 표는 하나로 둔다. 다른 화면에 갔다가 돌아와도 펼친 그대로 둔다 */
+const OPEN=new Set,keyOf=c=>location.hash+'|'+(c.closest('.card')?.querySelector('h2')||c.querySelector('h2,h4'))?.textContent+'|'+(c.querySelector('h4')?.textContent||'');
+const more=(c,name,total,n,unit,draw,top)=>{const b=$('<button class="more"></button>');let id;const put=()=>{const on=OPEN.has(id);draw(on);b.textContent=on?'접기':`${total()-n}${unit} 더 보기`;b.style.display=total()>n+3?'':'none'};
+ b.onclick=()=>{const on=OPEN.has(id);on?OPEN.delete(id):OPEN.add(id);put();if(on)top().scrollIntoView({block:'nearest'})};c.append(b);id=keyOf(c)+name;put();return put};
+const grow=(c,body,rows,n,unit,name='')=>more(c,name,()=>rows.length,n,unit,all=>body.innerHTML=rows.slice(0,all||rows.length<=n+3?1e9:n).join(''),()=>body.closest('table')||body);
 const box=(p,t,u,src)=>{const c=$(`<div class="card"><h2>${t}${u?` <span>(단위: ${u})</span>`:''}</h2></div>`);p.append(c);c.end=()=>c.append($(`<div class="src" style="margin-top:8px">자료: ${src||SEC}</div>`));return c};
-const grid=(c,head,rows,n,unit='종목')=>{const t=$(`<table class="gt"><colgroup><col class="w">${head.map(()=>'<col>').join('')}</colgroup><thead><tr><th></th>${head.map(h=>`<th>${h}</th>`).join('')}</tr></thead><tbody></tbody></table>`);c.append(t);grow(c,t.tBodies[0],rows,n,unit)};
-const last=a=>phone()?a.slice(-6):a;
+
+/* 분기가 가로로 늘어선 표. 화면에 다 안 들어가면 기간을 나눠 본다.
+   o.rows() 는 [{id, h:이름, c:k=>[모양, 글씨], pop:k=>말풍선, sub:()=>펼친 줄들}], o.sort(k) 가 있으면 분기 이름을 눌러 그 분기 순으로. 기간을 바꾸면 그 기간 마지막 분기 순 */
+function qtable(c,o){const q=o.q,n=q.length,N=by3(12,20,n),W=[];for(let b=n;b>0;b-=N)W.push([Math.max(0,b-N),b]);let[a,b]=W[0],len=0;const on=new Set;
+ if(W.length>1)picks(c,W.map(([a,b])=>`${q[a]}~${q[b-1]}`),i=>{[a,b]=W[i];if(o.sort)o.sort(o.k=b-1);put()});
+ const t=$(`<table class="qt${o.sort?' go':''}"><colgroup></colgroup><thead></thead><tbody></tbody></table>`);c.append(t);let R=[];
+ const line=(r,cls)=>{const i=R.push(r)-1;let h=`<tr data-r="${i}" class="${cls}${r.sub?' o':''}${on.has(r.id)&&r.sub?' on':''}"><th>${r.h}</th>`;for(let k=a;k<b;k++){const e=r.c(k);h+=`<td data-k="${k}" class="${e?e[0]:''}${e&&String(e[1]).length>2?' z':''}"${e&&e[2]?` style="${e[2]}"`:''}>${e?e[1]:''}</td>`}return h+'</tr>'};
+ const draw=all=>{R=[];const L=o.rows(a);len=L.length;t.querySelector('colgroup').innerHTML='<col class="w">'+'<col>'.repeat(b-a);t.tHead.innerHTML=`<tr><th></th>${q.slice(a,b).map((x,i)=>`<th data-k="${a+i}"${o.sort&&a+i==o.k?' class="on"':''}><i>${x}</i></th>`).join('')}</tr>`;
+  t.tBodies[0].innerHTML=(o.top?line(o.top,'c'):'')+L.slice(0,all||len<=o.n+3?1e9:o.n).map(r=>{let h=line(r,'');if(on.has(r.id)&&r.sub){const X=r.sub(a);h+=`<tr><td class="key" colspan="${b-a+1}">${key(seen(X.map(e=>({a:e.a.slice(a,b)})))).replace(/<\/?div[^>]*>/g,'')}</td></tr>`+X.map(e=>line(e,'x')).join('')}return h}).join('')};
+ t.onclick=e=>{if(e.target.closest('a'))return;const h=e.target.closest('thead th[data-k]'),r=e.target.closest('tr[data-r]');if(h&&o.sort){o.sort(o.k=+h.dataset.k);put();return}const x=r&&R[r.dataset.r];if(!x||!x.sub)return;on.has(x.id)?on.delete(x.id):on.add(x.id);put()};
+ t.pop=d=>{const r=d.parentNode.dataset.r;return r!=null&&d.dataset.k!=null&&R[r].pop?R[r].pop(+d.dataset.k):''};
+ const put=more(c,'',()=>len,o.n,o.unit||'종목',draw,()=>t)}
+const wcell=(e,k)=>e.w[k]==null?null:['a'+e.a[k],e.w[k]>0||!(e.a[k]==5||e.a[k]==6)?pc(e.w[k]):''];
+/* 그 분기에 이 종목을 누가 몇 % 들고 있었나 */
+const whoPop=(S,s,k,ok)=>{const L=open(s).filter(e=>ok.has(e.f)),H=L.filter(e=>e.w[k]>0).sort((a,b)=>b.w[k]-a.w[k]),X=L.filter(e=>e.a[k]>4&&!(e.w[k]>0)).sort((a,b)=>b.w[k-1]-a.w[k-1]);if(!H.length&&!X.length)return'';
+ return `<h4>${s.n} <span>${S.q[k]}</span> ${H.length}곳 보유</h4><div class="L${H.length+X.length>12?' c2':''}">${H.map(e=>`<div><i class="a${e.a[k]}"></i>${F[e.f].n}<b>${pp(e.w[k])}</b><em>${did(e.a[k],e.w[k-1])}</em></div>`).join('')}${X.map(e=>`<div><i class="a${e.a[k]}"></i>${F[e.f].n}<b>${pp(e.w[k-1])}</b><em>${ACT[e.a[k]]}</em></div>`).join('')}</div>`};
+const onePop=(S,a,b,e,k)=>e.w[k]==null?'':`<h4>${a} <span>${S.q[k]}</span></h4><div class="L"><div><i class="a${e.a[k]}"></i>${b}<b>${e.a[k]>1&&e.w[k-1]!=null?pp(e.w[k-1])+' → ':''}${pp(e.w[k])}</b><em>${did(e.a[k],e.w[k-1])}</em></div></div>`;
+/* 펀드별 줄: 지금 비중 순, 다 판 곳은 가장 많이 들고 있던 때 순 */
+const fundRows=(S,s,ok,n=1e9)=>{const z=S.last,L=open(s).filter(e=>ok.has(e.f)&&e.w.some(x=>x>0)).sort((a,b)=>(b.w[z]||0)-(a.w[z]||0)||Math.max(...b.w)-Math.max(...a.w));
+ return L.slice(0,n).map(e=>({id:e.f,a:e.a,h:fn(e.f,NW()-16,NZ()-2),has:a=>e.w.slice(a,z+1).some(x=>x!=null),c:k=>wcell(e,k),pop:k=>onePop(S,F[e.f].n,s.n,e,k)}))};
+
+/* 분기마다 몇 곳이 들고 있었나 */
+function heat(p,groups){const c=box(p,'분기마다 들고 있는 펀드 수','곳'),d=$('<div></div>');stocks().then(S=>{if(!c.isConnected)return;
+ const put=g=>{d.innerHTML='';const ok=new Set(of(g).map(f=>f.id)),q=S.q.slice(0,S.last+1),n=q.length,A=[];
+  S.all.forEach(s=>{const v=Array(n).fill(0),z=Array(n).fill(0);let any=0;s.L.forEach(([f,i,w])=>{if(!ok.has(s.f[f]))return;any=1;w.forEach((x,k)=>{if(x>0&&i+k<n){v[i+k]++;z[i+k]+=x}})});if(any)A.push({s,v,z})});
+  const filed=q.map((_,k)=>[...ok].filter(f=>S.filed[f][k]=='1').length);let R=[];
+  const sort=k=>{const hi=Math.max(1,...A.map(e=>e.v[k]));R=A.filter(e=>e.v[k]>(hi>3?1:0)).sort((a,b)=>b.v[k]-a.v[k]||b.z[k]-a.z[k]).slice(0,60)};sort(n-1);
+  const top=A.reduce((m,e)=>Math.max(m,...e.v),1),shade=v=>{const x=v/top;return `background:rgba(255,203,5,${(.1+.85*x).toFixed(2)});color:${x>.5?'#0f1419':'#fff'}`};
+  qtable(d,{q,k:n-1,sort,n:20,top:{id:'',h:'공시한 펀드',c:k=>['',filed[k]||'']},rows:()=>R.map(e=>({id:e.s.t,h:nm(e.s.n,e.s.t,NW()-16,NZ()),c:k=>e.v[k]?['',e.v[k],shade(e.v[k])]:null,pop:k=>whoPop(S,e.s,k,ok),
+   sub:a=>fundRows(S,e.s,ok).filter(r=>r.has(a))}))})};
+ if(groups.length>1)picks(c,groups,i=>put(groups[i]));c.append(d);put(groups[0]);c.end()}).catch(fail(c))}
+
+/* 펀드마다 큰 것 세 개. 한 칸에 종목 하나, 숫자 하나. k 는 buy 산 것, sell 판 것, top 들고 있는 것 */
+const KIND={buy:[q=>q+'에 많이 산 종목',[1,2],'+','거의 산 것 없음'],sell:[q=>q+'에 많이 판 종목',[5,4],'−','거의 판 것 없음'],top:[q=>q+' 말 많이 들고 있는 종목',[],'','공시한 종목 없음']};
+function trio(p,k,L,n=12){const[t,ks,g,none]=KIND[k],three=f=>k=='top'?f[k]:f[k].filter(e=>e[4]>=.05),c=box(p,t(GD.q),'펀드 자산의 %'),d=$('<div></div>');if(ks.length)c.append($(key(k=='buy'&&has(L.map(f=>f.buy),8,3)?[...ks,8]:ks)));c.append(d);
+ const fw=by3(80,128,158),cw=(Math.min(innerWidth-by3(16,40,40),1020)-by3(18,42,42)-fw-by3(8,15,15))/3,z=by3(14,17,20),val=e=>g+pp(k=='top'?e[2]:e[4]);
+ const cell=(f,e)=>e?`<td class="${k=='top'?'y':'a'+e[2]}" data-g="${f.id}"><div class="nw">${nm(e[0],e[1],phone()?cw-6:cw-26-8-tw(val(e),by3(18,20,24)),z)}<b>${val(e)}</b></div></td>`:'<td></td>';
+ const t1=$(`<table class="tri"><colgroup><col style="width:${fw}px"></colgroup><thead><tr><th></th><th>1위</th><th>2위</th><th>3위</th></tr></thead><tbody></tbody></table>`);d.append(t1);
+ grow(d,t1.tBodies[0],L.map(f=>`<tr><th>${fn(f.id,fw-4,by3(15.5,18,22))}${old(f)&&k=='top'?`<small>${f.q}까지</small>`:''}</th>${old(f)&&k!='top'?`<td class="no" colspan="3">${GD.q} 미제출</td>`:f.x&&k!='top'?'<td class="no" colspan="3">앞 분기 공시 없음</td>':three(f).length?[0,1,2].map(i=>cell(f,three(f)[i])).join(''):`<td class="no" colspan="3">${none}</td>`}</tr>`),n,'곳');
+ t1.pop=x=>{const f=F[x.dataset.g];return f?plist(`${f.n} <span>${t(f.q)}</span>`,f[k].map(e=>[k=='top'?e[3]:e[2],e[0],val(e)])):''};c.end()}
 
 /* 요약 */
-function home(p){
- let s=sec(p,`${GD.q} 한눈에`),c=box(s,'펀드별 대표 종목');
- const w=phone()?66:innerWidth<=1000?96:138,z=phone()?13:innerWidth<=1000?15:18,a=(e,k)=>e?`<td class="${k?'a'+e[2]:'n'}">${nm(e[0],e[1],w,z)}</td>`:'<td class="k"></td>';
- c.append($(key([1,2,4,5])));
- const t=$(`<table class="gt" style="--n:1"><colgroup><col style="width:${phone()?74:innerWidth<=1000?100:134}px">${phone()?'':'<col style="width:9%">'}</colgroup><thead><tr><th></th><th class="wide">bil USD</th><th>1위</th><th>2위</th><th class="wide">3위</th><th>많이 산 것</th><th>많이 판 것</th></tr></thead><tbody>${GD.funds.map(f=>`<tr><th>${link(f.id,f.n,phone()?70:innerWidth<=1000?96:130,z+1)}</th><td class="n wide">${f.tot>=9950?Math.round(f.tot/1e3):(f.tot/1e3).toFixed(1)}</td>${a(f.top[0])}${a(f.top[1])}${f.top[2]?a(f.top[2]).replace('class="n"','class="n wide"'):'<td class="k wide"></td>'}${a(f.buy[0],1)}${a(f.sell[0],1)}</tr>`).join('')}</tbody></table>`);c.append(t);c.end();
- s=sec(p,'많이 담은 종목');many(s,'전체',`매크로·가치·테크 펀드 ${GD.funds.filter(f=>f.g!='바이오').length}곳`);many(s,'바이오',`바이오 펀드 ${GD.funds.filter(f=>f.g=='바이오').length}곳`);
- s=sec(p,'같이 사고판 종목');moves(s,'전체','매크로·가치·테크 펀드');moves(s,'바이오','바이오 펀드');
- s=sec(p,'5% 넘는 지분 공시');feed(s);
- notes(p,1)}
-/* 분기마다 몇 곳이 들고 있었나 */
-function many(p,k,t){const H=GD.hold[k],hi=Math.max(...H.flatMap(r=>r[2])),c=box(p,t,'들고 있는 펀드 수');
- const shade=v=>{const q=v/hi;return `background:rgba(255,203,5,${(.1+.85*q).toFixed(2)});color:${q>.5?'#0f1419':'#fff'}`};
- grid(c,last(GD.win),H.map(r=>`<tr><th>${nm(r[0],r[1],NW(),NZ())}</th>${last(r[2]).map(v=>v?`<td style="${shade(v)}">${v}</td>`:'<td class="k"></td>').join('')}</tr>`),15);c.end()}
+function home(p){trio(sec(p,'누가 뭘 샀나'),'buy',GD.funds);trio(sec(p,'누가 뭘 팔았나'),'sell',GD.funds);moves(sec(p,'여럿이 같이 사고판 종목'),['전체']);notes(p,1)}
+function held(p){trio(sec(p,'누가 뭘 들고 있나'),'top',GD.funds);heat(sec(p,'몇 곳이 들고 있나'),styles());notes(p,1)}
+function filed(p){feed(sec(p,'5% 넘는 지분 공시'));notes(p,1)}
+const tradePop=(x,q)=>`<h4>${x[0]} <span>${q}</span></h4><table><tbody>${[['비중',`${pp(x[6])} → ${pp(x[7])}`],['한 일',did(x[2],x[6])],['주식 수',x[3]==null?'':chg(x).replace('주식 수 ','')],['금액',usdt(x[5])]].filter(e=>e[1]).map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</tbody></table>`;
 /* 여러 곳이 같은 쪽으로 움직인 종목 */
-function moves(p,k,t){for(const[s,n]of[['buy','같이 산 종목'],['sell','같이 판 종목']]){const L=GD.moves[k][s];if(!L.length)continue;const c=box(p,`${t}가 ${n} <span>${GD.q}</span>`);c.append($(key([1,2,4,5])));
-  const d=$('<div></div>');c.append(d);grow(c,d,L.map(r=>`<div class="row">${nm(r[0],r[1],phone()?102:innerWidth<=1000?146:196,phone()?14.5:innerWidth<=1000?17:20)}<div class="chips">${r[2].map(([f,a])=>`<a class="a${a}" href="#${f}">${F[f].n}</a>`).join('')}</div></div>`),8,'종목');c.end()}}
-const shade=r=>r.b!=null?r.p>r.b+.05?'a2':r.p<r.b-.05?'a4':'a3':r.m?'n':'a1';
-function feed(p,only){const L=GD.dg.filter(r=>!only||r.f==only);if(!L.length)return;const c=box(p,only?'5% 넘는 지분 공시':'최근 공시','%','미국 증권거래위원회 13D·13G'),z=NZ(),W=phone()?[40,72,36,40,38]:innerWidth<=1000?[82,118,72,66,54]:[100,170,100,100,100],d=s=>phone()?+s.slice(5,7)+'/'+ +s.slice(8):s.slice(2).replace(/-/g,'.');
- c.append($(`<div class="key">${['처음 공시','늘어남','그대로','줄어듦'].map((t,i)=>`<span><i class="a${i+1}"></i>${t}</span>`).join('')}</div>`));
- const t=$(`<table class="gt"><colgroup><col style="width:${W[0]}px">${only?'':`<col style="width:${W[1]}px">`}<col><col style="width:${W[2]}px"><col style="width:${W[3]}px"><col style="width:${W[4]}px"></colgroup><thead><tr><th>날짜</th>${only?'':'<th>펀드</th>'}<th>종목</th><th>${phone()?'앞':'앞 공시'}</th><th>${phone()?'지분':'지분율'}</th><th>공시</th></tr></thead><tbody></tbody></table>`);c.append(t);
- const w=Math.min(innerWidth-(phone()?16:40),1020)-(phone()?18:42)-W.reduce((a,b)=>a+b)-(phone()?24:40)+(only?W[1]:0);
- grow(c,t.tBodies[0],L.map(r=>`<tr><td class="n" style="font-size:${z}px">${d(r.d)}</td>${only?'':`<td class="n">${link(r.f,F[r.f].n,W[1]-8,z)}</td>`}<td class="n l">${nm(r.ko,r.t,w,z)}</td><td class="n">${r.b==null?'':pc(r.b)}</td><td class="${shade(r)}">${pc(r.p)}</td><td class="n" style="font-size:${z}px">13${r.k}</td></tr>`),only?8:20,'건');c.end()}
+function moves(p,G){const d=$('<div></div>'),put=g=>{d.innerHTML='';const ok=new Set(of(g).map(f=>f.id)),A=GD.moves.map(([t,n,L])=>{const M=L.filter(e=>ok.has(e[0])),s=e=>e[1]<3?1:-1;return{t,n,M,net:M.reduce((a,e)=>a+s(e),0),z:M.reduce((a,e)=>a+s(e)*e[2],0)}});
+  for(const[k,n]of[[1,'같이 산 종목'],[-1,'같이 판 종목']]){const L=A.filter(e=>e.net*k>1).sort((a,b)=>k*(b.net-a.net)||k*(b.z-a.z)).slice(0,20);if(!L.length)continue;const c=box(d,`${GD.q}에 ${n}`,'그 펀드 자산의 %');c.append($(key([1,2,4,5])));const b=$('<div></div>');c.append(b);
+   grow(c,b,L.map(r=>`<div class="row">${nm(r.n,r.t,by3(102,146,186),by3(14.5,17,20))}<div class="chips">${r.M.sort((a,b)=>k*((a[1]<3?-1:1)-(b[1]<3?-1:1))||b[2]-a[2]).map(([f,a,x])=>`<a class="a${a}" href="#${f}" data-f="${f}">${F[f].n} ${a<3?'+':'−'}${pc(x)}</a>`).join('')}</div></div>`),8,'종목');c.end()}
+  if(!d.innerHTML)d.append($(`<div class="card">두 곳 넘게 같은 쪽으로 움직인 종목 없음</div>`))};
+ if(G.length>1)picks(p,G,i=>put(G[i]));p.append(d);put(G[0])}
+const shade=r=>r.b==null?r.h||r.m||r.p<4.95?'n':r.l?'a8':'a1':pc(r.p)==pc(r.b)?'a3':r.p>r.b?'a2':'a4',dgkey=L=>{const on=new Set(L.map(shade));return `<div class="key">${[['a1','새로 삼'],['a2','늘어남'],['a3','그대로'],['a4','줄어듦'],['a8','새로 상장']].filter(e=>on.has(e[0])).map(([a,t])=>`<span><i class="${a}"></i>${t}</span>`).join('')}</div>`};
+function feed(p,only){const L=GD.dg.filter(r=>!only||r.f==only);if(!L.length)return;const c=box(p,only?'5% 넘는 지분 공시':'최근 공시','%','미국 증권거래위원회 13D·13G'),z=NZ(),W=by3([40,72,36,40,38],[82,118,72,66,54],[100,170,100,100,100]),d=s=>phone()?+s.slice(5,7)+'/'+ +s.slice(8):s.slice(2).replace(/-/g,'.');
+ c.append($(dgkey(L)));
+ const t=$(`<table class="gt"><colgroup><col style="width:${W[0]}px">${only?'':`<col style="width:${W[1]}px">`}<col><col style="width:${W[2]}px"><col style="width:${W[3]}px"><col style="width:${W[4]}px"></colgroup><thead><tr><th>날짜</th>${only?'':'<th>펀드</th>'}<th>종목</th><th>앞${phone()?'<br>':' '}공시</th><th>지분율</th><th>공시</th></tr></thead><tbody></tbody></table>`);c.append(t);
+ const w=Math.min(innerWidth-by3(16,40,40),1020)-by3(18,42,42)-W.reduce((a,b)=>a+b)-by3(28,40,40)+(only?W[1]:0);
+ grow(c,t.tBodies[0],L.map(r=>`<tr><td class="n" style="font-size:${z}px">${d(r.d)}</td>${only?'':`<td class="n">${fn(r.f,W[1]-8,z)}</td>`}<td class="n l">${nm(r.ko,r.t,w,z)}</td><td class="n">${r.b==null?'':r.b?pc(r.b):0}</td><td class="${shade(r)}">${r.p?pc(r.p):0}</td><td class="n" style="font-size:${z}px">13${r.k}</td></tr>`),only?8:20,'건');c.end()}
 
-/* 묶음: 같은 종목을 누가 얼마나 */
-function group(p,g){const D=GD.grid[g],s=sec(p,'겹치는 종목',`${GD.q} 보유 비중`),c=box(s,`${g} 펀드 ${D.f.length}곳`,'%');c.append($(key()));
- const w=(phone()?innerWidth-150:Math.min(innerWidth,1060)-300)/D.f.length-(phone()?2:4);
- grid(c,D.f.map(f=>`${link(f,phone()&&fit(F[f].n,w,12.5,1)<11?F[f].n.split(' ')[0]:F[f].n,w,phone()?12.5:19)}`),D.rows.map(r=>`<tr><th>${nm(r[0],r[1],NW(),NZ())}</th>${r[2].map(e=>e?cell(...e):'<td class="k"></td>').join('')}</tr>`),20);c.end();
+/* 묶음: 어떤 펀드들인지, 지금 같은 종목을 누가 얼마나, 1Q18부터 추이 */
+function group(p,g){const L=of(g),all=[...L,...GD.only.filter(f=>f.g==g)],ok=new Set(L.map(f=>f.id));let s=sec(p,`${g} 펀드`),c=box(s,'어떤 곳인가');
+ c.append($(`<table class="gt who1"><colgroup><col style="width:${by3(82,150,176)}px"><col><col style="width:${by3(64,84,104)}px"><col class="wide" style="width:${by3(0,84,104)}px"></colgroup><thead><tr><th></th><th></th><th>보유 기간</th><th class="wide">3년 수익(연)</th></tr></thead><tbody>${all.map(f=>`<tr><th>${fn(f.id,by3(80,146,172),by3(14.5,18,21))}${old(f)?`<small>${f.q}까지</small>`:''}</th><td class="ds">${f.d}</td>${f.r?`<td class="n">${hold(f.hp)}</td><td class="n wide">${f.r[1]==null?'':f.r[1]+'%'}</td>`:'<td class="n">5% 공시만</td><td class="n wide"></td>'}</tr>`).join('')}</tbody></table>`));
+ s=sec(p,'누가 뭘 샀나');trio(s,'buy',L);s=sec(p,'누가 뭘 팔았나');trio(s,'sell',L);
+ s=sec(p,'누가 뭘 들고 있나');trio(s,'top',L);
+ s=sec(p,'겹치는 종목');c=box(s,`${GD.q} 보유 비중`,'그 펀드 자산의 %'),d=$('<div></div>');c.append(d);
+ stocks().then(S=>{if(!c.isConnected)return;const z=S.last,A=S.all.map(s=>({s,H:s.L.filter(([f,i,w])=>ok.has(s.f[f])&&w[z-i]>=.05).map(([f,i,w,a])=>[s.f[f],w[z-i],a[z-i]])})).filter(e=>e.H.length>1).sort((a,b)=>b.H.length-a.H.length||b.H.reduce((x,e)=>x+e[1],0)-a.H.reduce((x,e)=>x+e[1],0));
+  d.before($(key([1,2,3,4,9,7,8].filter(k=>A.slice(0,60).some(e=>e.H.some(h=>h[2]==k))))));grow(c,d,A.slice(0,60).map(e=>`<div class="row">${nm(e.s.n,e.s.t,by3(102,146,186),by3(14.5,17,20))}<div class="chips">${e.H.sort((a,b)=>b[1]-a[1]).map(([f,x,a])=>`<a class="a${a}" href="#${f}" data-f="${f}">${F[f].n} ${pc(x)}</a>`).join('')}</div></div>`),15,'종목');c.end()}).catch(fail(c));
+ heat(s,[g]);
  notes(p)}
 
 /* 펀드 하나 */
-function fund(p,f){const s=sec(p,f.n,f.w);view(f.id).then(v=>{if(!s.isConnected)return;
- let c=box(s,'보유 비중','%');c.append($(key()));grid(c,last(v.win),v.rows.map(r=>`<tr><th>${nm(r[0],r[1],NW(),NZ())}</th>${last(r[2].map((w,i)=>cell(w,+r[3][i]))).join('')}</tr>`),25);c.end();
- const q=v.win.at(-1);if(v.buy.length||v.sell.length){c=box(s,`${q} 매매`,'mil USD');c.append($(key([1,2,4,5])));const hi=Math.max(...[...v.buy,...v.sell].map(e=>Math.abs(e[4]))),nw=phone()?104:innerWidth<=1000?110:150;
-  const half=(t,L)=>{const d=$(`<div><h4>${t}</h4><table class="gt"><colgroup><col style="width:${nw+6}px"><col><col style="width:${phone()?64:innerWidth<=1000?66:86}px"></colgroup><thead><tr><th></th><th>금액</th><th>주식 수</th></tr></thead><tbody></tbody></table></div>`);
-   grow(d,d.querySelector('tbody'),L.map(e=>`<tr><th>${nm(e[0],e[1],nw,NZ()-1)}</th><td class="bar"><i class="a${e[2]}" style="width:${Math.max(1.5,Math.abs(e[4])/hi*100)}%"></i><b>${one(Math.abs(e[4])).replace(/\B(?=(\d{3})+$)/g,',')}</b></td><td class="n" style="font-size:${NZ()-1}px">${e[2]==1||e[2]==5?ACT[e[2]]:e[3]>=1e3?num(e[3]/100+1)+'배':(e[3]>0?'+':'')+num(e[3])+'%'}</td></tr>`),12,'종목');return d};
-  const t=$('<div class="two"></div>');t.append(half('산 종목',v.buy),half('판 종목',v.sell));c.append(t);c.end()}
+function fund(p,f){const s=sec(p,f.n,[f.o,f.w].filter((x,i,a)=>x!=f.n&&(!i||x!=a[0])).join(' · '));if(!f.r){s.append($(`<div class="card who"><p>${f.d}</p><p>남의 돈을 굴리지 않는 개인이라 13F는 없고, 한 회사 지분이 5%를 넘을 때 내는 공시만 있음</p></div>`));feed(s,f.id);return notes(p,1)}
+ Promise.all([view(f.id),stocks()]).then(([v,S])=>{if(!s.isConnected)return;const at=S.q.indexOf(v.q[0]),q=v.q,n=q.length;
+ let c=$(`<div class="card who">${f.d?`<p>${f.d}</p>`:''}<table><tbody>${facts({...f,k:v.k,tot:v.tot.at(-1)}).map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('')}</tbody></table></div>`);s.append(c);
+ const H=[];S.all.forEach(s=>{const e=s.L.some(([i])=>s.f[i]==f.id)&&open(s).find(e=>e.f==f.id);if(e)H.push({s,w:e.w.slice(at,at+n),a:e.a.slice(at,at+n)})});
+ const last=e=>e.w.findLastIndex(x=>x>0),sort=k=>H.sort((a,b)=>(b.w[k]||0)-(a.w[k]||0)||last(b)-last(a)||Math.max(...b.w)-Math.max(...a.w));sort(n-1);const T=H.slice(0,4).filter(e=>e.w[n-1]>0);
+ const D={};[...v.buy,...v.sell].forEach(e=>D[e[1]]=e);
+ c=box(s,'보유 비중','%');c.append($(key(seen(H))));qtable(c,{q,n:25,k:n-1,sort,rows:()=>H.map(e=>({id:e.s.t,h:nm(e.s.n,e.s.t,NW(),NZ()),c:k=>wcell(e,k),pop:k=>{const x=k==n-1&&D[e.s.t];return x&&e.w[k]!=null?tradePop(x,q[k]):onePop({q},e.s.n,'비중',e,k)}}))});c.end();
+ if(v.buy.length||v.sell.length){c=box(s,`${q.at(-1)} 매매`,'자산의 %');c.append($(key([1,2,...has([v.buy],8)?[8]:[],4,5,...has([v.sell],6)?[6]:[]])));const hi=Math.max(...[...v.buy,...v.sell].map(e=>e[4])),nw=by3(104,110,146);
+  const half=(t,L,g)=>{if(!L.length)return $(`<div><h4>${t}</h4><p class="none">${t.slice(0,1)} 것 없음</p></div>`);const d=$(`<div><h4>${t}</h4><table class="gt"><colgroup><col style="width:${nw+6}px"><col><col style="width:${by3(66,62,84)}px"><col class="mid" style="width:${by3(0,0,92)}px"></colgroup><thead><tr><th></th><th>자산의 %</th><th>주식 수<br>증감</th><th class="mid">mil USD</th></tr></thead><tbody></tbody></table></div>`);
+   grow(d,d.querySelector('tbody'),L.map(e=>`<tr><th>${nm(e[0],e[1],nw,NZ())}</th><td class="bar"><i class="a${e[2]}" style="width:${Math.max(1.5,e[4]/hi*100)}%"></i><b>${g}${pc(e[4])}</b></td><td class="n" style="font-size:${NZ()-1}px">${chg(e).replace('주식 수 ','')}</td><td class="n mid" style="font-size:${NZ()-1}px">${one(e[5]).replace(/\B(?=(\d{3})+$)/g,',')}</td></tr>`),12,'종목');return d};
+  const t=$('<div class="two"></div>');t.append(half('산 종목',v.buy,'+'),half('판 종목',v.sell,'−'));c.append(t);c.end()}
  feed(s,f.id);
- if(v.q.length>1){card(s,'상위 종목 비중','단위: %',SEC,{x:v.q,f:pct,h:440,hm:430,def:40,defm:13,zero:1,s:v.top.slice(0,4).map((t,i)=>({n:t[0],c:LINE[i],v:t[2].map(x=>x||null)}))});
-  const[u,k]=usd([v.tot]);card(s,'보유 주식 총액','단위: '+u,SEC,{x:v.q,bar:1,all:1,def:40,defm:14,h:330,hm:290,u:' '+u,wide:u=='mil USD'?1:0,s:[{n:'총액',c:B,v:v.tot.map(x=>x==null?null:x/k)}]});
-  for(const[k,n]of[['call','콜옵션'],['put','풋옵션']])if(v[k].some(x=>x>0)){const[u,d]=usd([v[k]]);card(s,n,'단위: '+u,SEC,{x:v.q,bar:1,all:1,def:40,defm:14,h:300,hm:270,u:' '+u,wide:u=='mil USD'?1:0,s:[{n,c:k=='call'?O:P,v:v[k].map(x=>x?x/d:null)}]})}}
- notes(p,0,f,v)})}
+ let z=n;while(z>1&&v.ret[z-1]==null)z--;let a=z;while(a>1&&v.ret[a-1]!=null)a--;if(z-a>=4){const u=[100],m=[100];for(let i=a;i<z;i++){u.push(u.at(-1)*(1+v.ret[i]/100));m.push(m.at(-1)*(1+v.spy[i]/100))}
+  const X=q.slice(a-1,z),ok=X.map((x,i)=>!phone()||X.length<=13||!i||i==X.length-1||x[0]=='4'),cut=L=>L.filter((_,i)=>ok[i]);
+  card(s,'공시한 종목을 그대로 들고 갔다면',`단위: ${q[a-1]} 말 = 100`,SEC,{x:cut(X),h:420,hm:400,def:40,defm:40,whole:1,f:int,s:[{n:f.n,c:Y,v:cut(u)},{n:'S&P 500',c:B,v:cut(m)}]})}
+ if(n>1){if(T.length)card(s,'상위 종목 비중','단위: %',SEC,{x:q,f:pcp,h:440,hm:430,def:40,defm:13,zero:1,s:T.map((e,i)=>({n:e.s.n,c:LINE[i],v:e.w.map(x=>x||null)}))});
+  const[u,k]=usd([v.tot]);card(s,'보유 주식 총액','단위: '+u,SEC,{x:q,bar:1,all:1,def:40,defm:14,h:330,hm:290,u:' '+u,wide:u=='mil USD'?1:0,s:[{n:'총액',c:B,v:v.tot.map(x=>x==null?null:x/k)}]});
+  for(const[k,m]of[['call','콜옵션'],['put','풋옵션']])if(v[k].slice(phone()?-14:-40).some(x=>x>0)){const[u,d]=usd([v[k]]);card(s,m,'단위: '+u,SEC,{x:q,bar:1,all:1,def:40,defm:14,h:300,hm:270,u:' '+u,wide:u=='mil USD'?1:0,s:[{n:m,c:k=='call'?O:P,v:v[k].map(x=>x?x/d:null)}]})}}
+ notes(p,0,f,v)}).catch(fail(s))}
 
-/* 종목 하나: 23곳의 보유표를 다 읽어 누가 들고 있는지 */
-let ALL;
-const every=()=>ALL??=Promise.all(GD.funds.map(f=>view(f.id).then(v=>[f,v]))).then(L=>{const M=new Map;for(const[f,v]of L)v.rows.forEach(r=>{const e=M.get(r[1])||M.set(r[1],{n:r[0],t:r[1],L:[]}).get(r[1]);const at=q=>v.win.indexOf(q);e.L.push({f,w:GD.win.concat(GD.win.includes(v.win.at(-1))?[]:[v.win.at(-1)]).map(q=>at(q)<0?null:r[2][at(q)]),a:GD.win.concat(GD.win.includes(v.win.at(-1))?[]:[v.win.at(-1)]).map(q=>at(q)<0?0:+r[3][at(q)])})});return M});
+/* 종목 하나: 누가 언제부터 얼마나 */
 function stock(p){const s=sec(p,'종목별 보유 펀드'),q0=decodeURIComponent(location.hash.slice(1)).split('/')[1];
  const f=$('<div class="find"><input type="search" placeholder="종목 이름이나 코드" autocomplete="off" spellcheck="false" aria-label="종목 찾기"></div>'),g=$('<div class="sg"></div>'),o=$('<div></div>'),i=f.firstChild;s.append(f,g,o);
- every().then(M=>{if(!s.isConnected)return;const hold=e=>e.L.filter(r=>r.w[GD.win.length-1]>0).length,A=[...M.values()].sort((a,b)=>hold(b)-hold(a)),low=t=>t.toLowerCase().replace(/\s/g,'');
-  const show=e=>{o.innerHTML='';const c=box(o,e.n+(/^[A-Z.]{1,6}$/.test(e.t)&&low(e.n)!=low(e.t)?` ${e.t}`:'')+' 펀드별 비중','%');c.append($(key()));
-   e.L.sort((a,b)=>(b.w[GD.win.length-1]||0)-(a.w[GD.win.length-1]||0));grid(c,last(GD.win),e.L.map(r=>`<tr><th>${link(r.f.id,r.f.n,NW(),NZ())}</th>${last(r.w.slice(0,GD.win.length).map((w,k)=>cell(w,r.a[k]))).join('')}</tr>`),30,'곳');c.end();
-   const D=GD.dg.filter(r=>r.t==e.t);if(D.length){const c=box(o,'5% 넘는 지분 공시','%','미국 증권거래위원회 13D·13G');const t=$(`<table class="gt"><thead><tr><th>날짜</th><th>펀드</th><th>지분율</th><th>공시</th></tr></thead><tbody>${D.map(r=>`<tr><td class="n">${r.d.slice(2).replace(/-/g,'.')}</td><td class="n"><a href="#${r.f}">${F[r.f].n}</a></td><td class="${shade(r)}">${pc(r.p)}</td><td class="n">13${r.k}</td></tr>`).join('')}</tbody></table>`);c.append(t);c.end()}};
+ stocks().then(S=>{if(!s.isConnected)return;const n=S.last+1,q=S.q.slice(0,n),all=new Set(GD.funds.map(f=>f.id)),cnt=k=>s=>s.L.filter(([,a,w])=>w[k-a]>0).length,now=cnt(n-1),A=S.all,low=t=>t.toLowerCase().replace(/\s/g,'');
+  const show=e=>{o.innerHTML='';for(const g in groups)delete groups[g];const nt=e.n+(/^[A-Z.]{1,6}$/.test(e.t)&&low(e.n)!=low(e.t)?` ${e.t}`:''),R=fundRows(S,e,all);
+   if(R.length){const c=box(o,nt+' 펀드별 비중','그 펀드 자산의 %');c.append($(key(seen(open(e).filter(x=>all.has(x.f))))));qtable(c,{q,n:30,unit:'곳',rows:(a=0)=>R.filter(r=>r.has(a)).map(r=>({...r,h:fn(r.id,NW(),NZ())}))});c.end()}
+   const T=open(e).filter(x=>x.w[n-1]>=.05).sort((a,b)=>b.w[n-1]-a.w[n-1]).slice(0,5);if(T.length)card(o,'비중 큰 펀드','단위: %',SEC,{x:q,f:pcp,h:440,hm:430,def:40,defm:13,zero:1,s:T.map((x,i)=>({n:F[x.f].n,c:LINE[i],v:x.w.slice(0,n).map(y=>y||null)}))});
+   if(R.length)card(o,'들고 있는 펀드','단위: 곳',SEC,{x:q,bar:1,all:1,def:40,defm:14,h:300,hm:270,f:int,u:'곳',s:[{n:'펀드',c:B,v:q.map((_,k)=>cnt(k)(e)||null)}]});
+   const D=GD.dg.filter(r=>r.t==e.t);if(D.length){const c=box(o,(R.length?'':nt+' ')+'5% 넘는 지분 공시','%','미국 증권거래위원회 13D·13G');c.append($(dgkey(D)));const t=$(`<table class="gt"><thead><tr><th>날짜</th><th>펀드</th><th>지분율</th><th>공시</th></tr></thead><tbody>${D.map(r=>`<tr><td class="n">${r.d.slice(2).replace(/-/g,'.')}</td><td class="n">${fn(r.f,by3(80,150,220),NZ())}</td><td class="${shade(r)}">${r.p?pc(r.p):0}</td><td class="n">13${r.k}</td></tr>`).join('')}</tbody></table>`);c.append(t);c.end()}};
   const sg=L=>{g.innerHTML='';L.slice(0,phone()?9:12).forEach(e=>{const b=$(`<button>${e.n}</button>`);b.onclick=()=>{history.replaceState(null,'','#stock/'+encodeURIComponent(e.t));i.value='';sg(A);show(e)};g.append(b)})};
-  i.oninput=()=>{const k=low(i.value);const L=k?A.filter(e=>low(e.n).includes(k)||low(e.t).startsWith(k)).sort((a,b)=>(low(b.t)==k)-(low(a.t)==k)||low(b.n).startsWith(k)-low(a.n).startsWith(k)||hold(b)-hold(a)):A;sg(L);if(k&&L.length==1)show(L[0])};
+  i.oninput=()=>{const k=low(i.value);const L=k?A.filter(e=>low(e.n).includes(k)||low(e.t).startsWith(k)).sort((a,b)=>(low(b.t)==k)-(low(a.t)==k)||low(b.n).startsWith(k)-low(a.n).startsWith(k)||now(b)-now(a)):A;sg(L);if(!L.length)g.append($('<p class="none">들고 있는 펀드 없음</p>'));if(k&&L.length==1)show(L[0])};
   i.onkeydown=e=>{if(e.key=='Enter'){const b=g.querySelector('button');b&&b.click()}};
-  sg(A);show(M.get(q0)||A[0])});
+  const e=q0?A.find(e=>e.t==q0):A[0];sg(A);e?show(e):o.append($(`<div class="card">${q0.replace(/[<&]/g,'')} 들고 있는 펀드 없음</div>`))}).catch(fail(s));
  notes(p)}
 
-const notes=(p,sum,f,v)=>foot(p,[...(v?[['제출',`${v.win.at(-1)} 보유분은 ${v.day.replace(/-/g,'.')} 제출`]]:[]),
+/* 발굴: 미국에 13F 를 내는 모든 곳에서 아직 안 담은 고수를 분기마다 다시 찾는다. 한글 이름과 소개는 who.json {CIK: [이름, 소개]}. 이름에 마우스를 올리면 소개, 줄을 누르면 상위 10종목 */
+function scout(p){const on=$('<div></div>');p.append(on);Promise.all([file('scout.json'),file('who.json').catch(()=>({})),stocks().catch(()=>0)]).then(([D,K])=>{if(!on.isConnected)return;on.remove();[...D.best,...D.new].forEach(e=>{const k=K[e.c];if(k)[e.ko,e.d]=k});
+ const sm=e=>hold(e.to?Math.round(300/Math.max(e.to,1)):null),yr=(e,i)=>e.r[i]==null?'':e.r[i]+'%',fw=by3(88,140,186),w1=by3(48,72,96),w2=by3(0,72,96),z=by3(13.5,16,19),cw=(Math.min(innerWidth-by3(16,40,40),1020)-by3(18,42,42)-fw-w1-w2-by3(10,18,18))/3;
+ const list=e=>[['보유 기간',sm(e)&&'평균 '+sm(e)],['종목 수',e.k+'개'],['총액',usdt(e.tot)],['첫 공시',D.new.includes(e)&&e.s],...[[0,'1년'],[1,'3년'],[2,'5년']].map(([i,t])=>[t+' 수익',yr(e,i)&&`${i?'연 ':''}${yr(e,i)} (S&P 500 ${D.spy[i]}%)`])].filter(x=>x[1]).map(([a,b])=>`<tr><th>${a}</th><td>${b}</td></tr>`).join('');
+ const table=(c,L,h1,f1,h2,f2,n)=>{const on=new Set,t=$(`<table class="tri st"><colgroup><col style="width:${fw}px"><col style="width:${w1}px"><col class="wide" style="width:${w2}px"></colgroup><thead><tr><th></th><th>${h1}</th><th class="wide">${h2}</th><th>1위</th><th>2위</th><th>3위</th></tr></thead><tbody></tbody></table>`);let all=0;c.append(t);
+  const who=e=>{const[t,k,c]=lab(e.ko||e.n,fw-4,by3(14.5,18,21));return `<th><span${c} style="font-size:${k}px">${t}</span></th>`},cell=x=>{if(!x)return'<td></td>';const b=pp(x[2]);return `<td class="y"><div class="nw">${nm(x[0],x[1],phone()?cw-6:cw-by3(0,18,26)-8-tw(b,by3(0,18,22)),z)}<b>${b}</b></div></td>`};
+  const draw=()=>t.tBodies[0].innerHTML=L.slice(0,all||L.length<=n+3?1e9:n).map((e,i)=>`<tr class="o" data-i="${i}">${who(e)}<td class="f">${f1(e)}</td><td class="f wide">${f2(e)}</td>${[0,1,2].map(i=>cell(e.top[i])).join('')}</tr>${on.has(i)?`<tr><td class="ten" colspan="${phone()?5:6}">${e.d?`<p>${e.d}</p>`:''}${phone()?`<table class="facts"><tbody>${list(e)}</tbody></table>`:''}<div class="chips">${e.top.map(x=>IN&&!IN.has(x[1])?`<span class="a0">${x[0]} ${pc(x[2])}</span>`:`<a class="a0" href="#stock/${encodeURIComponent(x[1])}">${x[0]} ${pc(x[2])}</a>`).join('')}<a class="a0" href="https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=${e.c}&type=13F" target="_blank" rel="noopener">SEC 원문</a></div></td></tr>`:''}`).join('');
+  t.pop=x=>{const r=x.closest('tr[data-i]'),e=r&&L[r.dataset.i];return e?`<h4>${e.ko||e.n}</h4>${e.ko?`<p>${e.n}</p>`:''}${e.d?`<p>${e.d}</p>`:''}<table><tbody>${list(e)}</tbody></table>`:''};
+  t.onclick=e=>{if(e.target.closest('a'))return;const r=e.target.closest('tr[data-i]');if(!r)return;const i=+r.dataset.i;on.has(i)?on.delete(i):on.add(i);hide();draw()};more(c,'',()=>L.length,n,'곳',x=>{all=x;draw()},()=>t)};
+ let s=sec(p,'아직 안 담은 고수',`${D.q}까지`),c=box(s,'최근 3년 수익 높은 곳','펀드 자산의 %');table(c,D.best,by3('3년<br>수익','3년 수익<br>(연)','3년 수익(연)'),e=>yr(e,1),'보유 기간',sm,15);c.end();
+ s=sec(p,'새로 나타난 곳');c=box(s,'최근 1년 안에 처음 공시한 큰 곳','펀드 자산의 %');table(c,D.new,'첫 공시',e=>e.s,'총액<br>(bil USD)',e=>one(e.tot/1e3),12);c.end();
+ foot(p,[['대상',`미국에 13F를 낸 ${num(D.n)}곳 전부`],['수익 높은 곳','3년 넘게 냈고 2억 달러가 넘는 곳. 분기마다 60% 넘게 갈아타는 곳, 종목이 150개를 넘는 곳, 한두 종목에 몰린 곳, 상장지수펀드를 담는 자산관리사는 뺌'],['새로 나타난 곳','5억 달러가 넘고 100종목 이하인 곳. 회사나 재단도 섞여 있음'],['수익','분기말에 공시한 종목을 다음 분기말까지 그대로 들고 갔다고 보고 셈. 배당, 공매도, 옵션, 분기 안 매매는 안 들어가서 펀드의 실제 성적과 다름'+`. 같은 기간 S&P 500은 1년 ${D.spy[0]}%, 3년 ${D.spy[1]}%, 5년 ${D.spy[2]}%`],['갱신',`${D.at}. 분기마다 SEC가 전체 자료를 올리면 다시 찾음`],['출처','<a href="https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets">미국 증권거래위원회 13F 전체 자료</a>']]);jump(p)}).catch(fail(p))}
+
+const notes=(p,sum,f,v)=>foot(p,[...(v?[['제출',`${v.q.at(-1)} 보유분은 ${v.day.replace(/-/g,'.')} 제출`]]:[]),
  ['13F','미국 상장주식을 1억 달러 넘게 굴리는 곳이 분기가 끝나고 45일 안에 내는 보유 명세. 공매도, 해외 상장 주식, 채권, 현금은 안 나옴'],
- ['비중','그 펀드가 13F에 적은 주식 총액에서 그 종목이 차지하는 몫. 옵션은 빼고 셈. 색 없는 칸은 앞 분기 공시가 없어 매매를 알 수 없는 곳'],
- ['매매','앞 분기와 주식 수를 견준 것이고, 주식 분할은 되돌려서 셈. 금액은 달라진 주식 수에 분기말 주가를 곱한 값, 다 판 종목은 앞 분기말 보유액'],
+ ['비중','그 펀드가 13F에 적은 주식 총액에서 그 종목이 차지하는 몫. 옵션과 자기 회사 주식은 빼고 셈. 색 없는 칸은 앞 분기 공시가 없어 매매를 알 수 없는 곳'],
+ ['매매','앞 분기와 주식 수를 견준 것이고, 주식 분할은 되돌려서 셈. 산 것은 이번 분기말 자산의 몇 %어치, 판 것은 앞 분기말 자산의 몇 %어치인지. 분기 안에 샀다 판 것은 안 보임'],
+ ['새로 상장','그 분기에 처음 상장한 종목. 상장 전부터 들고 있던 주식도 이때 처음 공시에 나와서 산 것과 가르지 않음'],
+ ['합병·분사로 받음','들고 있던 회사가 합쳐지거나 쪼개지면서 받은 주식. 산 것으로 세지 않음'],
+ ['보유 기간','최근 3년 동안 분기마다 자산의 몇 %를 갈아탔는지에서 거꾸로 셈. 분기에 25%씩 갈아타면 1년. 공시를 낸 기간보다 길게는 안 셈. 짧을수록 공시가 나올 때 이미 바뀌었을 수 있음'],
+ ['수익','분기말에 공시한 종목을 다음 분기말까지 그대로 들고 갔다고 보고 셈. 배당, 공매도, 옵션, 분기 안 매매는 안 들어가서 펀드의 실제 성적과 다름'],
  ...(v&&[...v.call,...v.put].some(x=>x>0)?[['옵션','계약이 걸린 주식 전체 금액이라 실제 넣은 돈보다 큼']]:[]),
- ...(sum?[['13D·13G','한 회사 지분이 5%를 넘으면 내는 공시. 13D는 경영에 관여할 수 있는 지분, 13G는 단순 보유']]:[]),
+ ...(sum?[['13D·13G','한 회사 지분이 5%를 넘으면 내는 공시. 13D는 경영에 관여할 수 있는 지분, 13G는 단순 보유. 색 없는 칸은 앞 공시를 찾지 못한 것']]:[]),
  ['갱신',`${GD.at}. 공시가 나오면 그날 반영`],
  ['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>']]);
 
-fetch('guru.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{GD=d;GD.funds.forEach(f=>F[f.id]=f);
- const id={매크로:'macro',가치:'value',테크:'tech',바이오:'bio'};
- return site([['요약',[['all','요약',home]]],['종목',[['stock','종목',stock]]],...Object.keys(GD.grid).map(g=>[g,[[id[g],'겹치는 종목',p=>group(p,g)],...GD.funds.filter(f=>f.g==g).map(f=>[f.id,f.n,p=>fund(p,f)])]])])
-}).catch(e=>{console.error(e);main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
+file('guru.json').then(d=>{GD=d;[...GD.funds,...GD.only].forEach(f=>F[f.id]=f);
+ const id={매크로:'macro',가치:'value',테크:'tech',바이오:'bio',행동주의:'active','기업·개인':'etc'};
+ return site([['요약',[['all','사고판 종목',home],['hold','보유 종목',held],['new','5% 공시',filed]]],['종목',[['stock','종목',stock]]],...styles().slice(1).map(g=>[g,[[id[g],'한눈에',p=>group(p,g)],...[...of(g),...GD.only.filter(f=>f.g==g)].map(f=>[f.id,f.n,p=>fund(p,f)])]]),['발굴',[['scout','발굴',scout]]]])
+}).catch(e=>{console.error(e);main.textContent='자료를 불러오지 못했음. 잠시 뒤 다시 열어 볼 것'});
 </script></body></html>
