@@ -4,6 +4,7 @@ imp     미국 의약품 수입: 종류별·나라별, 실제로 걷은 관세, 
 made    미국 제약 공장 출하액과 의약품 수입액 (제조업 조사 M3)
 fab     미국 화학·제약 공장 건설비 (건설 조사 C30)
 firms   미국 제약사가 가진 공장·설비의 장부값, 연구개발 전문회사의 현금과 버틸 수 있는 분기 (기업 재무 조사 QFR)
+dxlab   미국 진단 검사소 매출 (분기 서비스 조사 QSS)
 aiuse   AI 를 쓰는 회사 비중: 의료·제약·연구 업종 (기업 동향 조사 BTOS)
 hire    직종별 채용 공고: 연구직·의료직과 소프트웨어 개발 (인디드 채용연구소, CC BY 4.0)"""
 import collections, concurrent.futures, csv, datetime, io, json, os, re, struct, sys, time, urllib.error, urllib.parse, urllib.request, zipfile, zlib
@@ -261,6 +262,11 @@ def firms(d, raw):
     put(d, "usbio", t, 30, 400, D)
 
 
+def dxlab(d, raw):
+    """진단 검사소 매출(계절 조정 전). 피·조직 검사와 영상 촬영 센터이고 영리 업체만, 병원 안 검사실은 빠진다. 해마다 12월에 지난 몇 해가 고쳐진다"""
+    put(d, "dxlab", flat({"진단 검사소": econ("QSS", "6215T", "QREV")}), 10, 80, 190)
+
+
 # ---------- AI 를 쓰는 회사 ----------
 BT = "https://www.census.gov/hfp/btos/downloads/"
 
@@ -306,4 +312,4 @@ def hire(d, raw):
     x = span("2020-02", max(m for m, v in s["과학 연구직"].items() if len(v) >= 25)); put(d, "hire", {"x": x, "v": {n: [round(sum(s[n][m]) / len(s[n][m]), 1) for m in x] for n in JOBS_.values()}}, 20, 500, 50)
 
 
-JOBS = [imp, made, fab, firms, aiuse, hire]
+JOBS = [imp, made, fab, firms, dxlab, aiuse, hire]

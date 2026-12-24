@@ -370,9 +370,7 @@ def show(B, names, start="1Q18", half=False):
 
 
 PHARMA = ["일라이릴리", "존슨앤드존슨", "애브비", "머크", "화이자", "브리스톨", "암젠", "길리어드", "리제네론", "버텍스", "바이오젠", "모더나", "노보노디스크", "노바티스", "아스트라제네카", "사노피", "GSK"]
-SHOW = {"ph": PHARMA, "cro": ["아이큐비아", "아이콘", "메드페이스", "포트리아", "타이거메드"], "tool": ["써모피셔", "다나허", "애질런트", "워터스", "메틀러토레도", "일루미나", "아반토", "레비티", "바이오래드", "브루커", "아젠타"],
-        "make": ["우시앱텍", "아심켐", "웨스트", "레플리젠"], "soft": ["비바", "독시미티", "서타라", "슈뢰딩거", "템퍼스"], "lab": ["랩코프", "퀘스트", "라드넷", "GE헬스케어"],
-        "dx": ["나테라", "가던트", "템퍼스", "카리스", "진디엑스", "베라사이트", "케어디엑스", "미리어드", "네오지노믹스", "어댑티브", "캐슬", "그레일", "하트플로"], "cnq": ["비원메디슨", "헝루이제약", "CSPC", "자이랩", "타이거메드", "아심켐", "우시앱텍"], "kr": list(KR)}
+SHOW = {"ph": PHARMA, "dx": ["나테라", "가던트", "템퍼스", "카리스", "진디엑스", "베라사이트", "케어디엑스", "미리어드", "네오지노믹스", "어댑티브", "캐슬", "그레일", "하트플로"], "cnq": ["비원메디슨", "헝루이제약", "CSPC", "자이랩", "타이거메드", "아심켐", "우시앱텍"], "kr": list(KR)}
 
 
 def dollars(t, fx):
@@ -423,12 +421,8 @@ ttm = lambda e, q: (lambda w: sum(w) if None not in w else None)([e.get(k) for k
 
 
 def pharma(d, raw):
-    """대형 제약사 17곳을 한 산업으로: 매출 합, 연구개발비, AI 신약 회사와의 크기 차이"""
-    B, F = book(raw), fixed(raw); x = span("1Q18", upto(B, PHARMA, 1, 160)); r1 = lambda v, n=1: None if v is None else round(v, n)
-    G = {"일라이릴리·노보노디스크": ["일라이릴리", "노보노디스크"], "화이자·모더나": ["화이자", "모더나"]}; G["나머지 13곳"] = [n for n in PHARMA if not any(n in L for L in G.values())]
-    K = {n: link(B[n], x) for n in PHARMA}; miss = [(n, q) for n in PHARMA for q in x if q not in K[n]]
-    if miss: raise RuntimeError("제약사 매출이 빔 %s" % miss[:9])
-    d["phsum"] = {"x": x, "v": {g: [r1(sum(K[n][q] * F[B[n]["u"]] for n in L) / 1e3) for q in x] for g, L in G.items()}, "n": len(PHARMA)}
+    """미국 제약사 연구개발비와 매출 대비 비율, AI 신약 회사가 번 돈과 쓴 돈"""
+    B = book(raw); x = span("1Q18", upto(B, PHARMA, 1, 160)); r1 = lambda v, n=1: None if v is None else round(v, n)
     us = [n for n in PHARMA if B[n]["u"] == "USD" and B[n]["d"]]; ai = ["리커전", "슈뢰딩거", "앱셀레라", "앱사이"]; R = lambda n, q: (lambda a, b: 100 * a / b if a and b else None)(ttm(B[n]["d"], q), ttm(B[n]["r"], q))
     x4 = [q for q in x if qkey(q) >= qkey("4Q18")]; mid = {q: [v for v in (R(n, q) for n in us if n != "모더나") if v] for q in x4}
     d["rnd"] = {"x": x, "v": {"연구개발비 합": [r1(sum(B[n]["d"][q] for n in us) / 1e3) if all(q in B[n]["d"] for n in us) else None for q in x]}, "n": len(us),
@@ -454,45 +448,20 @@ def lean(d, raw):
     d["lean"] = {"x": x, "v": o, "drug": LEAN}
 
 
-def airev(d, raw):
-    """AI 신약 회사 매출(반기, 백만 달러): 미국 상장 네 곳과 중국 두 곳"""
-    B, h, fx = book(raw), raw["asia"]["h"], rates(raw); us, cn = ["리커전", "슈뢰딩거", "앱셀레라", "앱사이"], ["엑스탈파이", "인실리코"]
-    k = lambda q: (int(q[2:]), int(q[0])); end = min(max(map(k, h[n]["r"])) for n in cn); x = [q for q in ("%dH%02d" % (i, y) for y in range(20, TODAY.year % 100 + 1) for i in (1, 2)) if k(q) <= end]
-    two = lambda q: ["1Q" + q[2:], "2Q" + q[2:]] if q[0] == "1" else ["3Q" + q[2:], "4Q" + q[2:]]
-    v = {n: [round(sum(B[n]["r"][k] for k in two(q)), 1) if all(k in B[n]["r"] for k in two(q)) else None for q in x] for n in us}
-    v.update({n: [round(h[n]["r"][q] * statistics.mean(fx["CNY"][k] for k in two(q)), 1) if q in h[n]["r"] else None for q in x] for n in cn})
-    if any(v[n][-1] is None for n in v) or (TODAY - end_day(two(x[-1])[1])).days > 290: raise RuntimeError("AI 신약 매출 최근 반기가 비었거나 늦음 %s" % x[-1])          # 홍콩 회사: 상반기는 8월 말, 하반기는 3월 말까지 나온다
-    d["airev"] = {"x": x, "v": v, "us": us, "cn": cn}
+# 단계마다 2018년부터 실적이 이어지는 회사. 묶음은 화면의 회사 지도와 같다
+CHAIN = {"제약사": PHARMA, "임상 대행": ["아이큐비아", "아이콘", "메드페이스", "타이거메드"], "비임상 대행": ["찰스리버", "파마론", "자오옌"], "생산": ["우시앱텍", "삼성바이오로직스", "아심켐", "웨스트"],
+         "실험 도구": ["써모피셔", "다나허", "애질런트", "워터스", "메틀러토레도", "일루미나", "아반토", "레비티", "바이오래드", "브루커", "레플리젠", "바이오테크네", "아젠타", "10x지노믹스", "트위스트"],
+         "진단·환자 자료": ["나테라", "가던트", "베라사이트", "케어디엑스", "미리어드", "네오지노믹스", "어댑티브", "캐슬"]}
 
 
-CHAIN = {"제약사": PHARMA, "임상 대행": ["아이큐비아", "아이콘", "메드페이스", "포트리아", "타이거메드"], "비임상": ["찰스리버", "파마론", "자오옌"],
-         "장비·소모품": ["써모피셔", "다나허", "애질런트", "워터스", "메틀러토레도", "일루미나", "아반토", "레비티", "바이오래드", "브루커", "웨스트", "레플리젠", "바이오테크네", "아젠타", "10x지노믹스", "트위스트"],
-         "생산 대행": ["우시앱텍", "삼성바이오로직스", "아심켐"], "검사 대행": ["랩코프", "퀘스트"], "유전자 진단": ["나테라", "가던트", "템퍼스", "카리스", "진디엑스", "베라사이트", "케어디엑스", "미리어드", "네오지노믹스", "어댑티브", "캐슬", "그레일"],
-         "AI 신약": ["리커전", "슈뢰딩거", "앱셀레라"], "소프트웨어": ["비바", "독시미티", "서타라"]}
-
-
-def chain(d, raw):
-    """산업 지도: 단계마다 같은 회사끼리 최근 1년 매출을 1년 전과 견준다. 환율은 고정, 사업을 떼어낸 회사는 같은 기준 YoY 로 1년 전 값을 되짚는다"""
-    B, F = book(raw), fixed(raw); x = span("4Q18", upto(B, sum(CHAIN.values(), []))); W, M, S, N, X, P = {}, {}, {}, {}, {}, {}
+def idx(d, raw):
+    """단계마다 같은 회사끼리 더한 최근 1년 매출을 2018년 = 100 으로. 환율은 고정, 사업을 떼어낸 회사는 지금 사업 기준으로 이어 붙인다. 한 회사라도 아직 발표 전인 분기는 비운다"""
+    B, F = book(raw), fixed(raw); x = span("4Q18", upto(B, sum(CHAIN.values(), []))); v = {}
     for g, L in CHAIN.items():
-        L = [n for n in L if B[n]["u"] != "KRW" or any(B[n]["r"].get(q) is not None for q in x[-2:])]          # 국내 파일은 사람이 돌려야 갱신된다. 두 분기 넘게 늦으면 처음부터 빼고 세어 회사 구성이 도중에 바뀌지 않게 한다
-        W[g], M[g], P[g] = [], [], []
-        for q in x:
-            Q = span("1Q17", q)[-4:]; C = [[F[B[n]["u"]] * sum(B[n][k][p] for p in Q) for k in "ro"] for n in L if all(B[n][k].get(p) is not None for p in Q for k in "ro")]          # 최근 1년 매출과 영업이익
-            P[g].append(round(100 * sum(o for _, o in C) / sum(r for r, _ in C), 1) if len(C) >= max(2, .6 * len(L)) else None); C = []
-            for n in L:          # (최근 1년 매출, 1년 전)
-                e, Q = B[n], span("1Q17", q)[-4:]
-                if all(e["r"].get(k) is not None and e["y"].get(k) is not None and e["y"][k] > -99 for k in Q): C.append((F[e["u"]] * sum(e["r"][k] for k in Q), F[e["u"]] * sum(e["r"][k] / (1 + e["y"][k] / 100) for k in Q)))
-            ok = len(C) >= max(2, .6 * len(L)) or (g in ("유전자 진단", "소프트웨어") and len(C) >= 1 and qkey(q) < qkey("4Q24"))
-            W[g].append(round(100 * (sum(a for a, _ in C) / sum(b for _, b in C) - 1), 1) if ok else None); M[g].append(round(100 * (statistics.median(a / b for a, b in C) - 1), 1) if ok else None)
-        S[g], N[g] = round(sum(F[B[n]["u"]] * (ttm(B[n]["r"], x[-1]) or ttm(B[n]["r"], x[-2]) or 0) for n in L) / 1e3, 1), len(L)
-        # 2018년 = 100: 2018년부터 있던 회사만, 지금 사업 기준으로 이어 붙인 매출
-        K = [(F[B[n]["u"]], link(B[n], span("1Q18", x[-1]))) for n in L]; K = [(f, k) for f, k in K if all(q in k for q in span("1Q18", x[-1]))]
-        T = [sum(f * sum(k[p] for p in span("1Q18", q)[-4:]) for f, k in K) for q in x]; X[g] = [round(100 * t / T[0]) for t in T] if K else None
-        X[g + "#"] = len(K)
-        if W[g][-3:] == [None] * 3: raise RuntimeError("%s 최근 값이 빔" % g)          # 중국 회사가 많은 단계는 4분기가 봄에야 나온다
-    d["margin"] = {"x": x, "v": {g: v for g, v in P.items() if g != "AI 신약"}, "ai": P["AI 신약"], "n": N}          # AI 신약은 적자가 매출의 몇 배라 같은 축에 못 올린다
-    d["chain"] = {"x": x, "v": W, "m": M, "s": S, "n": N, "i": {g: v for g, v in X.items() if v and "#" not in g}, "in": {g: X[g + "#"] for g in CHAIN}}
+        K = [(F[B[n]["u"]], link(B[n], span("1Q18", x[-1]))) for n in L]; miss = [n for n, (_, k) in zip(L, K) if any(q not in k for q in span("1Q18", x[-3]))]
+        if miss: raise RuntimeError("%s 매출이 이어지지 않는 회사 %s" % (g, miss))
+        T = [sum(f * sum(k[p] for p in span("1Q18", q)[-4:]) for f, k in K) if all(p in k for _, k in K for p in span("1Q18", q)[-4:]) else None for q in x]; v[g] = [t and round(100 * t / T[0]) for t in T]
+    d["idx"] = {"x": x, "v": v}
 
 
 def back(d, raw):
@@ -504,4 +473,4 @@ def back(d, raw):
     if (TODAY - end_day(q)).days < 230: d["sbl"] = {"x": span("4Q19", q), "v": {"수주잔고": [round(O[k] / 1e12, 2) if k in O else None for k in span("4Q19", q)]}}
 
 
-JOBS = [sec, eu, asia, drug, firms, pharma, lean, airev, chain, back]
+JOBS = [sec, eu, asia, drug, firms, pharma, lean, idx, back]

@@ -3,7 +3,6 @@
 co    회사 매출·영업이익 (어닝사무라이 자료: 미국 공시, 중국·홍콩·한국 공시)
 comap 회사 지도: 단계 x 지역으로 나눈 회사 100여 곳의 최근 매출 YoY, 단계마다 한가운데 값과 1년에 버는 돈, 영업이익률 (어닝사무라이 자료)
 seg   사업부 매출 (미국 증권거래위원회 XBRL)
-rpo   수주잔고 (미국 증권거래위원회 XBRL)
 nhp   실험용 원숭이 미국 수입, 분기 (미국 인구조사국 통관 파일, HS 010611)
 fd    바이오 사모 투자금 (미국 증권거래위원회 Form D)
 ct    새로 등록된 제약사 신약 임상, 단계별·나라별 (미국 국립보건원 ClinicalTrials.gov)
@@ -198,17 +197,6 @@ def twist(day, o):
         if k not in ("NGS", "DNA 합성·단백질"): s[a, b][k] = v
     new = day >= "2025-12"
     return out + [["DNA 합성·단백질", a, b, sum(v.values())] for (a, b), v in s.items() if new or len(v) == 4 or b < "2020-10-01"]
-
-
-# ---------- 수주잔고 ----------
-def rpo(d, raw):
-    out = {}
-    for n, cik in {"아이큐비아": 1478242, "메드페이스": 1668397}.items():
-        b = {}
-        for e in sorted(I.concept(cik, "RevenueRemainingPerformanceObligation"), key=lambda e: e["filed"]):
-            if e["end"] >= "2018-03": b.setdefault(cal(e["end"]), round(e["val"] / 1e6))          # 처음 낸 값. 메드페이스 20년 연간보고서는 앞 해 값에 날짜를 한 해씩 밀려 적었다
-        out[n] = b
-    d["rpo"] = out
 
 
 # ---------- 실험용 원숭이 미국 수입 ----------
@@ -459,7 +447,7 @@ def ai(d, raw):
     d["ai"] = out
 
 
-JOBS = [co, comap, seg, rpo, nhp, fd, ct, fda, pipe, ai]
+JOBS = [co, comap, seg, nhp, fd, ct, fda, pipe, ai]
 PART = {"base": JOBS, **{m.__name__: m.JOBS for m in (firm, trial, trade, medai)}}          # 묶음마다 받아 둔 옛 분기를 raw/이름.json 에 따로 둔다
 size = lambda o: sum(map(size, o.values() if isinstance(o, dict) else o)) if isinstance(o, (dict, list)) else o not in (None, 0, "")
 

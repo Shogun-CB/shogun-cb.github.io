@@ -53,7 +53,7 @@
 <nav id="nav"></nav><main id="main"></main></div>
 <script src="../common/samurai.js?v=1225"></script>
 <script src="map.js?v=1226"></script>
-<script src="tabs.js?v=1226"></script>
+<script src="tabs.js?v=1227"></script>
 <script>
 let D,X,SITE;const US='미국 증권거래위원회 공시',CNs='중국 거래소 공시',HK='홍콩 거래소 공시',KRs='금융감독원 공시';
 const at=(o,x=X)=>x.map(q=>o?.[q]??null),rev=n=>at(D.co[n].r),gr=n=>at(D.co[n].y),opm=n=>X.map(q=>{const e=D.co[n],r=e.r[q],o=e.o[q];return r&&o!=null&&!(n=='일루미나'&&qk(q)<qk('4Q24'))?o/r*100:null});
@@ -82,6 +82,9 @@ function flowT(p){const s=sec(p,'돈이 흐르는 길'),ns=[...FLOW.mid,...FLOW.
 function atlasT(p){const s=sec(p,'회사 지도'),h=D.map.flatMap(r=>r.slice(1).flat()).filter(e=>e[1][1]=='H');
  atlas(s,D.map,`${X.at(-1)} 매출. ${h.map(e=>e[0]).join('·')}는 ${h[0]?.[1]||''}`);
  say(s,['순서','위에서 아래로 신약이 나오는 순서'],['색','빨강이 진할수록 매출이 빨리 늘고, 파랑이 진할수록 빨리 줄어듦'],...[['워터스','26년 2월 비디의 바이오·진단 사업을 합쳐 매출이 두 배로 뜀'],['에이비엘바이오','1년 전 매출이 아주 적어 계약금 한 번에 몇 배로 뜀']].filter(e=>D.map.some(r=>r.slice(1).flat().some(c=>c[0]==e[0]&&c[2]>80))));
+ if(D.idx){const G_=D.idx,Y_=G_.x.map((q,i)=>i).filter(i=>G_.x[i][0]=='4'||i==G_.x.length-1),z=Object.entries(G_.v).map(([n,v])=>[n,v.findLast(e=>e!=null)/100]).sort((a,b)=>b[1]-a[1]),w=e=>`${e[0]} ${one(e[1])}배`;
+  card(s,'단계별 매출','단위: 2018년 = 100','회사 공시',{x:Y_.map(i=>G_.x[i][0]=='4'?G_.x[i].slice(2)+'년':'최근 1년'),all:1,f:int,h:440,hm:430,s:z.map(([n])=>({n,c:STC[n],v:Y_.map(i=>G_.v[n][i])}))});
+  say(s,['숫자','2018년부터 있던 회사끼리 더한 최근 1년 매출'],['8년 동안',z.slice(0,2).map(w).join(', ')+'로 가장 많이 커짐',z.slice(2).map(w).join(', ')],['포함된 것','다른 회사를 사들여 늘어난 매출도 들어 있음'])}
  if(D.stage){const G_=D.stage;card(s,'단계별 매출 YoY','단위: %','회사 공시',{x:G_.x,def:20,defm:11,f:pct,h:440,hm:420,s:Object.keys(G_.v).map(n=>({n,c:STC[n],v:G_.v[n]}))});
   say(s,['숫자','단계마다 회사들의 매출 YoY를 줄 세웠을 때 한가운데 값'],['차트 뜻','어느 단계가 먼저 살아나고 어느 단계가 식는지','23년은 코로나 특수가 끝나고 투자금이 말라 식은 때'])}}
 function kindT(p){const s=sec(p,'약의 종류'),K_=D.kind?.v||{};kinds(s,Object.fromEntries(Object.keys(K_).map(n=>{const a=sum4(K_[n]),b=sum4(K_[n].slice(0,-4)),y=Math.round((a/b-1)*100);return[n,`최근 1년 ${a}건, YoY ${y>0?'+':''}${y}%`]})))}
@@ -155,6 +158,8 @@ function dx(p){const s=sec(p,'유전자 진단 회사'),t=D.seg['템퍼스'],c={
  if(D.blood){const q=sec(p,'피로 찾는 암 검사'),E_=D.blood,sh=n=>n.replace('가던트 실드','실드').replace('그레일 갤러리','갤러리').split(' (')[0],A_={x:E_.x,v:Object.fromEntries(Object.entries(E_.v).map(([n,v])=>[sh(n),v.map(e=>e==null?null:e/1e4)]))};
   pair(q,'피로 하는 암 검사 건수','만',US,'bl',A_,[['나테라',B],['가던트',G],['실드',T],['갤러리',Y]],{f:sm,min:3});
   say(q,['나테라','수술 뒤 피에 암 조각이 남았는지 계속 확인하는 검사'],['가던트','암 환자의 피에서 유전자를 읽어 맞는 약을 고르는 검사'],['실드','가던트의 대장암 검사. 건강한 사람이 내시경 대신 받음'],['갤러리','그레일의 검사. 피 한 번으로 여러 암을 한꺼번에 찾음'],['차트 뜻','피로 암을 찾는 검사가 연구실을 나와 병원에서 얼마나 쓰이는지'])}
+ if(D.dxlab){const q=sec(p,'미국 진단 검사소'),v=D.dxlab.v['진단 검사소'];duo(q,'미국 진단 검사소 매출','bil USD','미국 통계청','dl',v,yoy(v,4),{x:D.dxlab.x});
+  say(q,['진단 검사소','병원이 보낸 피와 조직을 검사하거나 사진을 찍어 병을 찾아 주는 곳'],['차트 뜻','유전자 검사와 AI 진단이 널리 쓰이면 여기 매출이 빨라짐'])}
  notes(p,['분기'])}
 
 function nhp(p){const N=D.nhp,s=sec(p,'실험용 원숭이 미국 수입'),src='미국 통계청 HS 010611',full=v=>N.part<0?v:v.slice(0,N.part),z=v=>{const a=full(v),k=a.findLastIndex(x=>x);return a.map((x,i)=>x||(i==k+1?0:null))},c={'모리셔스':B,'캄보디아':O,'베트남':G,'중국':P,'기타':'#c9d1d9'},n4=n=>n!='기타'?N.n[n]:N.x.map((_,i)=>['인도네시아','필리핀','기타'].reduce((o,k)=>o+(N.n[k][i]||0),0));
