@@ -55,14 +55,17 @@ const S = {
     prep: () => { for (let e = document.querySelector('.pl'); (e = e.previousElementSibling);) e.style.display = 'none'; },
     pc: {w: 900, k: 1.6, r: BIG, at: '.pt', pad: [6, 14]},
     m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.pt', pad: [4, 4]}},
+  hire: {url: H + 'hiring-samurai/', ready: '.c svg', cut: '.c',
+    pc: {w: 430, phone: 1, k: 2, r: SMALL, at: '.co', pad: [3, 9]},            // 맨 위 회사 하나를 크게
+    m: {w: 390, phone: 1, k: 1.9, r: 2, at: '.co', pad: [4, 8]}},                // 폰에서는 맨 끝 카드라 한 줄을 다 쓴다
   tw: {url: E + 'Taiwan-Samurai/', ready: '.cbox svg',
-    pc: {w: 1380, cut: '.cbox,.ghd', k: 1.75, r: BIG, at: '.ggrid', to: '#shot1', pad: [22, 14], prep: () => {
-      const c = document.querySelectorAll('.cbox'); c[2].id = 'shot1'; c[3].style.visibility = 'hidden';   // 앞의 세 장만
-      for (let e = document.querySelector('.ggrid'); (e = e.previousElementSibling);) e.style.visibility = 'hidden';
+    pc: {w: 1380, k: 2.2, r: SMALL, at: '.cbox', to: '#shot1', pad: [6, 8], prep: () => {
+      const c = document.querySelectorAll('.cbox'); c[1].id = 'shot1'; c[2].style.visibility = 'hidden';   // 앞의 두 장만
+      document.querySelectorAll('.cbiz').forEach(e => e.style.visibility = 'hidden');
     }},
     m: {w: 340, phone: 1, cut: '.cbiz', k: 2.1, r: PHONE, at: '.cbox', pad: [0, 0]}},
   trend: {url: 'https://trend-samurai-production.up.railway.app/', ready: 'table.mx .mxrow', cut: 'tr',
-    pc: {w: 1260, k: 2.1, r: BIG, at: 'table.mx', pad: [2, 8]},
+    pc: {w: 1260, k: 2.1, r: SMALL, at: 'table.mx', to: 'table.mx th:nth-child(6)', pad: [2, 8]},
     m: {w: 400, phone: 1, k: 2.3, r: PHONE, at: 'table.mx', to: 'table.mx th:nth-child(6)', pad: [3, 0]}},
 };
 

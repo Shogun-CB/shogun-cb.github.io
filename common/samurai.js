@@ -21,7 +21,8 @@ function pack(o,a,b,cap,ex=0){
  if(!nm)return null;
  const of=x.map(()=>[]);at.forEach((k,i)=>of[k].push(a+i));const bin=i=>i==null||i<0?i:i<a?-1:i>b?x.length:at[i-a],lone=k=>of[k].length==1;
  const use=of.map(l=>l.length>1?l.filter(i=>i!==o.part&&!(o.cut>l[0]&&o.cut<=l.at(-1)&&i<o.cut)):l); /* 기준이 바뀐 달 앞뒤도 섞지 않는다 */
- const val=(v,l)=>{const r=v.raw,ok=l.filter(i=>v[i]!=null);if(!ok.length)return null;if(r){const q=ok.filter(i=>r[i+v.d]!=null&&r[i+v.d-v.k]>0),t=d=>q.reduce((c,i)=>c+r[i+v.d-d],0);if(q.length)return (t(0)/t(v.k)-1)*100}return ok.reduce((c,i)=>c+v[i],0)/ok.length};
+ const val=(v,l)=>{const r=v.raw,ok=l.filter(i=>v[i]!=null);if(!ok.length)return null;if(o.end)return v[ok.at(-1)]; /* end: 평균 대신 묶은 기간의 마지막 값(사람 수처럼 시점의 값) */
+  if(r){const q=ok.filter(i=>r[i+v.d]!=null&&r[i+v.d-v.k]>0),t=d=>q.reduce((c,i)=>c+r[i+v.d-d],0);if(q.length)return (t(0)/t(v.k)-1)*100}return ok.reduce((c,i)=>c+v[i],0)/ok.length};
  const pb=bin(o.part);
  return{...o,nm,of,bin,x,s:o.s.map(s=>({...s,v:use.map(l=>val(s.v,l)),fc:s.fc==null?s.fc:bin(s.fc)})),fc:o.fc==null?o.fc:bin(o.fc),cut:o.cut==null?o.cut:bin(o.cut),part:pb>=0&&pb<x.length&&lone(pb)?pb:-1,ev:(o.ev||[]).map(([i,n])=>[bin(i),n])}}
 function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc??=s.v.fc;s.gd=1}}); /* gd: 회사 가이던스(guide.js) */let o=O;
@@ -34,7 +35,7 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
  el.innerHTML='<svg></svg><div class="tip"></div>';const svg=el.firstChild,tip=el.lastChild;let X,M;
  const on=()=>o.s.filter(s=>!off.has(s.n));
  /* 점을 묶어 평균을 그린 동안에만 출처 줄에 '월평균'이라고 덧붙인다. 괄호에는 단위만 둔다. 비율과 이미 평균인 자료는 그대로 */
- const srcOf=o=>{const p=/^\d\d\.\d\d\.\d\d$/.test(O.x[0])?'주':/월$/.test(O.x[0])?'월':'분기';return !o.nm||/%|평균/.test(card.querySelector('h2').textContent)?s0:`${s0}, ${p}평균`};
+ const srcOf=o=>{const p=/^\d\d\.\d\d\.\d\d$/.test(O.x[0])?'주':/월$/.test(O.x[0])?'월':'분기';return !o.nm||O.end||/%|평균/.test(card.querySelector('h2').textContent)?s0:`${s0}, ${p}평균`};
  /* 아래쪽에 선이 몰린 차트는 바닥에 숫자 놓을 자리를 조금 더 둬 보고, 더 잘 읽히는 쪽을 쓴다 */
  function draw(){me.pb=0;paint();if(O.bar||O.floor!=null||on().length<2||me.crowd<.06)return;let b=[me.cost,0];for(const k of me.pts>24?[.2]:[.09,.18,.25]){me.pb=k;paint();if(me.cost<b[0]*.93)b=[me.cost,k]}if(me.pb!=b[1]){me.pb=b[1];paint()}}
  function paint(){
