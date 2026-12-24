@@ -562,7 +562,8 @@ SCO = {"팔로알토": ("PANW", 1327567), "포티넷": ("FTNT", 1262039), "크�
 def csco(d, raw):
     s = {}
     for f in ("segments.json", "segments_sec.json", "segments_edgar.json"):      # 뒤에 읽은 정기보고서가 앞선다
-        t = es(f)["CSCO"]
+        t = es(f).get("CSCO") or {}
+        if "names" not in t: continue                                            # 새 양식으로 다시 받기 전에는 빈 칸으로 온다. 값이 줄면 keep 이 막는다
         i = t["names"].index("Security") + 1
         s.update({cal(p[0]): p[i] for p in t["pts"] if p[i] and p[0] >= "2018-02-01"})
     d["csco"] = keep(d.get("csco"), table({"시스코 보안": s}), "csco")
