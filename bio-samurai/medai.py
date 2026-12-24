@@ -1,17 +1,27 @@
-"""의료 AI 와 진단: AI 의료기기 허가, 병원이 AI 에 맡긴 분석, 피로 하는 암 검사, 실적 발표문 속 AI
+"""의료 AI 와 진단: AI 의료기기 허가, 병원이 AI 에 맡긴 분석, 피로 하는 암 검사, 수술 로봇, 실적 발표문과 논문 속 AI
 
 aidev  미국 FDA 가 허가한 AI 의료기기: 쓰임새, 회사 나라, AI 비중, 심사 기간 (openFDA)
 cases  병원이 AI 에 맡긴 분석 건수: 하트플로 심장 혈관, 소피아 제네틱스 유전자 (10-Q, 6-K, 20-F)
+hosp   수술 로봇 다빈치 설치와 수술 건수 (인튜이티브 8-K 실적 발표문, 10-Q)
 blood  피로 하는 암 검사 건수: 나테라, 가던트, 그레일 (8-K 실적 발표문)
 medco  AI 로 진단하는 회사 매출 (어닝사무라이 자료, 래드넷은 미국 증권거래위원회 XBRL)
-talk   실적 발표문에서 AI 를 사업으로 말한 헬스케어 회사 비율 (8-K 실적 발표문)"""
-import collections, concurrent.futures, datetime, json, re, statistics, time
+talk   실적 발표문에서 AI 를 사업으로 말한 헬스케어 회사 비율 (8-K 실적 발표문)
+repo   깃허브에 새로 올라온 바이오 프로그램 (깃허브 검색)
+write  AI 손을 거친 것으로 보이는 의학 논문 비율, 나라별 (펍메드 초록에 나온 낱말)"""
+import collections, concurrent.futures, datetime, json, re, statistics, time, urllib.parse
 
 from kit import *
 
 def check(n, v, lo, tail=4, need=None):
     """맨 끝 tail 개 분기가 비었거나 lo 보다 작으면 실패로 남긴다"""
     if len(v) < (need or tail) or any(e is None or e < lo for e in v[-tail:]): raise RuntimeError("%s 값이 비었거나 너무 작음: %s" % (n, v[-tail:]))
+
+
+def upto(a, S, late):
+    """묶음의 회사가 모두 숫자를 낸 분기까지. 끝난 지 late 일이 지난 분기가 아직도 없으면 실패로 남긴다"""
+    z = min((max(e, key=qkey) for e in S), key=qkey)
+    if qkey(z) < qkey(done(late)): raise RuntimeError("새 분기가 늦음: %s" % z)
+    return quarters(a, z)
 
 
 num = lambda s: int(s.replace(",", ""))
@@ -21,13 +31,21 @@ num = lambda s: int(s.replace(",", ""))
 # FDA 가 내는 AI 의료기기 목록은 이 기계에서 받을 수 없어, 제품 분류표에서 AI 전용 분류를 골라 센다
 #   설명에 인공지능·머신러닝이 있거나, AI 판독·선별·예측 소프트웨어만 담는 규정 번호이거나, 이름이 '컴퓨터 도움 발견·진단'인 분류. 새 분류가 생기면 저절로 들어온다
 #   CT·MRI·초음파 기계나 옛 영상 소프트웨어(LLZ)에 들어 있는 AI 는 안 잡힌다. FDA 목록의 절반쯤이다
-AIT = re.compile(r"artificial intelligence|machine learning", re.I)
+AIT = re.compile(r"artificial intelligence|machine learning|super[- ]?intelligence", re.I)      # 26년 9월 뒤로 FDA 가 AI 를 super intelligence 로 바꿔 적는다는 보도가 있어 같이 찾는다
 AIN = re.compile(r"computer[- ](aided|assisted) (detection|diagnos)", re.I)
 AIR = set("892.2060 892.2070 892.2080 892.2085 892.2090 876.1520 876.1540 864.3750 864.3755 886.1100 878.1830 878.1840 880.6316 874.4775 872.1770 892.1171 892.2052 892.8200 892.8500 870.2215".split())
 IMG = "892.2050"                                         # 의료 영상 처리 소프트웨어 규정
 EU = set("AT BE BG CH CY CZ DE DK EE ES FI FR GB GR HR HU IE IS IT LT LU LV MT NL NO PL PT RO SE SI SK".split())
 KIND = ["영상 분석·측정", "급한 환자 알림", "암·골절 찾기", "방사선 치료 계획", "영상 밖(심장 신호·내시경·눈 등)"]
 LAND = ["미국", "유럽", "이스라엘", "한국", "중국", "그 밖"]
+FIRM = re.compile(r"\(.*?\)|\b(?:dba|d/b/a|c/o)\b.*|\b(?:inc|corp|corporation|co|ltd|limited|llc|gmbh|ag|sa|s\.a|s\.a\.s|sas|bv|b\.v|ab|as|a/s|aps|oy|srl|spa|s\.p\.a|kk|pty|plc|company|the|medical|technologies|technology|healthcare|health|systems?|solutions|usa|us|america|international|group|holdings)\b\.?", re.I)
+BIG = set("ge siemens philips canon fujifilm stryker viz exo iterative".split())
+
+
+def firm(n):
+    """회사 이름에서 법인 꼬리말을 떼고 앞 두 낱말만. 같은 회사의 지사와 표기 차이를 한 이름으로 모은다"""
+    w = re.sub(r"[^a-z0-9 ]", " ", FIRM.sub(" ", n).lower()).split() or [n.lower()]
+    return w[0] if w[0] in BIG else " ".join(w[:2])
 
 
 def ofda(ep, s):
@@ -42,17 +60,20 @@ def aidev(d, raw):
     A = {k for k, c in C.items() if AIT.search(c["device_name"] + " " + (c.get("definition") or "")) or c.get("regulation_number") in AIR or AIN.search(c["device_name"])}
     old = {k for k, c in C.items() if c.get("regulation_number") == IMG and k not in A and k != "PGY"}          # AI 표시가 없는 영상 소프트웨어 (PGY 는 화면 장치)
     if len(A) < 40 or "QIH" not in A or "LLZ" not in old: raise RuntimeError("제품 분류표가 이상함")
-    pick = lambda S: ofda("510k", "product_code:(%s)+AND+decision_date:[2018-01-01+TO+2099-12-31]" % "+".join('"%s"' % c for c in sorted(S)))
+    pick = lambda S: ofda("510k", "product_code:(%s)+AND+decision_date:[2010-01-01+TO+2099-12-31]" % "+".join('"%s"' % c for c in sorted(S)))
+    fresh = [r for r in ofda("510k", 'device_name:("ai"+"artificial+intelligence")+AND+decision_date:[2018-01-01+TO+2099-12-31]') if r["product_code"] and r["product_code"] not in C]      # 처음 허가된 종류는 분류표에 늦게 올라온다. 이름에 AI 가 있으면 미리 센다
 
     def kind(c):
+        if c not in C or C[c].get("medical_specialty_description") != "Radiology": return KIND[4]
         r, n = C[c].get("regulation_number") or "", C[c]["device_name"].lower()
-        if C[c].get("medical_specialty_description") != "Radiology": return KIND[4]
         return KIND[1] if r == "892.2080" else KIND[3] if c == "QKB" else KIND[2] if r in ("892.2060", "892.2070", "892.2090") or "detection" in n else KIND[0]
-    R, x = pick(A), quarters("1Q18", done(20))
+    R, x = pick(A) + fresh, quarters("1Q18", done(20))
     K, L, T, S = [collections.defaultdict(collections.Counter) for _ in range(4)]; day = collections.defaultdict(list)
-    for r in R:
-        q, c, o = qof(r["decision_date"]), r["product_code"], r.get("country_code") or ""
-        T["ai"][q] += 1; K[kind(c)][q] += 1; S["ai"][q] += C[c].get("regulation_number") == IMG
+    seen, F = set(), {"처음 허가받은 회사의 기기": collections.Counter(), "전에도 받은 회사의 기기": collections.Counter()}
+    for r in sorted(R, key=lambda r: r["decision_date"]):
+        q, c, o = qof(r["decision_date"]), r["product_code"], r.get("country_code") or ""; f = firm(r["applicant"])
+        F["전에도 받은 회사의 기기" if f in seen else "처음 허가받은 회사의 기기"][q] += 1; seen.add(f)
+        T["ai"][q] += 1; K[kind(c)][q] += 1; S["ai"][q] += C.get(c, {}).get("regulation_number") == IMG
         L[{"US": "미국", "IL": "이스라엘", "KR": "한국", "CN": "중국"}.get(o, "유럽" if o in EU else "그 밖")][q] += 1
         if r["k_number"][0] == "K" and r.get("date_received"): day[q].append((datetime.date.fromisoformat(r["decision_date"]) - datetime.date.fromisoformat(r["date_received"])).days)
     for r in pick(old): S["old"][qof(r["decision_date"])] += 1
@@ -65,6 +86,7 @@ def aidev(d, raw):
     t = [T["ai"][q] for q in x]; check("AI 의료기기", t, 20); check("전체 의료기기", [N[q][0] for q in x], 500, len(x))
     d["aidev"] = {"x": x, "v": {"전체": t, **{k: [K[k][q] for q in x] for k in KIND}}}
     d["aictry"] = {"x": x, "v": {k: [L[k][q] for q in x] for k in LAND}}
+    d["ainew"] = {"x": x, "v": {k: [e[q] for q in x] for k, e in F.items()}}
     d["aishr"] = {"x": x, "v": {"새 영상 소프트웨어 가운데 AI": [round(100 * S["ai"][q] / (S["ai"][q] + S["old"][q]), 1) for q in x], "새 의료기기 전체 가운데 AI": [round(100 * T["ai"][q] / N[q][0], 1) for q in x]}}
     x = x[x.index("1Q20"):]                              # 그 전에는 AI 기기가 분기 10건이 안 돼 한가운데 값이 튄다
     d["aiday"] = {"x": x, "v": {"AI 의료기기": [statistics.median(day[q]) for q in x], "다른 의료기기": [N[q][1] for q in x]}}
@@ -126,10 +148,49 @@ def blood(d, raw):
         q = told(day)
         if "갤러리" in o: g[q] = o["갤러리"]
         elif "해" in o and q[0] == "4" and all(back(q, k) in g for k in (1, 2, 3)): g[q] = o["해"] - sum(g[back(q, k)] for k in (1, 2, 3))       # 4분기는 연간에서 앞 세 분기를 뺀다
-    x = quarters("1Q22", min((max(v, key=qkey) for v in s.values()), key=qkey)); v = {n: [s[n].get(q) for q in x] for n in ("나테라 (암 재발 감시)", "가던트 (암 유전자)", "가던트 실드 (대장암 선별)", "그레일 갤러리 (여러 암 선별)")}
+    x = upto("1Q22", s.values(), 70); v = {n: [s[n].get(q) for q in x] for n in ("나테라 (암 재발 감시)", "가던트 (암 유전자)", "가던트 실드 (대장암 선별)", "그레일 갤러리 (여러 암 선별)")}
     for n in v: check(n, v[n], 20000)
-    if qkey(x[-1]) < qkey(done(60)): raise RuntimeError("새 분기 발표문을 못 읽음: %s" % x[-1])
     d["blood"] = {"x": x, "v": v}
+
+
+def davinci(T):
+    t, o = " ".join(T), {}
+    m = re.search(r"grew its (?:da Vinci [Ss]urgical [Ss]ystem )?installed base to ([\d,]+) systems as of (\w+ \d+, 20\d\d)[^.]*? compared with ([\d,]+) as of", t)
+    if m: o["대"], o["전"] = num(m[1]), num(m[3])
+    m = re.search(r"(?:placed|shipped) ([\d,]+) da Vinci [Ss]urgical [Ss]ystems", t)
+    if m: o["새"] = num(m[1])
+    m = re.search(r"[Dd]a Vinci procedures (grew|increased|decreased|declined) (?:approximately |nearly |about )?(\d+)%", t)
+    if m: o["술"] = int(m[2]) * (-1 if m[1] in ("decreased", "declined") else 1)
+    return o
+
+
+def hosp(d, raw):
+    R = raw.setdefault("hosp", {}); s = collections.defaultdict(dict)
+    for day, o in news(1035267, R.setdefault("ISRG", {}), davinci):
+        q = told(day)
+        if "대" in o: s["대"][q] = o["대"]; s["대"].setdefault(back(q, 4), o["전"])
+        for k in ("새", "술"):
+            if k in o: s[k][q] = o[k]
+    x = quarters("1Q18", max(s["새"], key=qkey)); v = {n: [s[k].get(q) for q in x] for k, n in (("새", "새로 놓은 로봇"), ("대", "깔려 있는 로봇"), ("술", "로봇 수술 건수 YoY"))}
+    check("다빈치", v["새로 놓은 로봇"], 100, len(x)); check("다빈치 설치", v["깔려 있는 로봇"], 4000, len(x)); check("다빈치 수술", v["로봇 수술 건수 YoY"], -30, len(x))
+    P, a, y = raw.setdefault("robops", {}), {}, {}       # 수술 건수는 10-Q, 10-K 본문에 있다. 4분기는 연간에서 앞 세 분기를 뺀다
+    for t in I.sec_docs(1035267, ("10-Q", "10-K")):
+        if t[3] in P or t[1] < "2023-04": continue
+        t_ = I.flat(get("https://www.sec.gov/Archives/edgar/data/1035267/%s/%s" % (t[3].replace("-", ""), t[4]), timeout=240)); time.sleep(.12)
+        P[t[3]] = [t[1], [[n, k[0], w, z, num(b), num(c)] for b, n, k, w, z, c in re.findall(r"[Aa]pproximately ([\d,]+) (da Vinci|Ion) procedures were performed during the (three months|year) ended (\w+) \d+, 20(\d\d)[^.]*? compared (?:to|with) approximately ([\d,]+)", t_)]]
+    for day, L in sorted(P.values(), key=lambda e: e[0]):
+        for n, k, w, z, b, c in L:
+            for u, g in ((z, b), ("%02d" % (int(z) - 1), c)):
+                if k == "y": y[n, u] = g
+                elif w in ("March", "June", "September"): a[n, "%dQ%s" % (("March", "June", "September").index(w) + 1, u)] = g
+    for (n, u), g in y.items():
+        L = [a.get((n, "%dQ%s" % (i, u))) for i in (1, 2, 3)]
+        if all(L): a[n, "4Q" + u] = g - sum(L)
+    z = quarters("1Q22", max((q for n, q in a if n == "da Vinci"), key=qkey)); g = [a.get(("da Vinci", q)) for q in z]; check("로봇 수술", g, 400000, len(z))
+    d["robops"] = {"x": z, "v": {"다빈치 로봇 수술": g, "아이온 폐 조직검사": [a.get(("Ion", q)) for q in z]}}
+    for q in (x[-1], z[-1]):
+        if qkey(q) < qkey(done(70)): raise RuntimeError("새 분기 발표문을 못 읽음: %s" % q)
+    d["robot"] = {"x": x, "v": v}
 
 
 # ---------- 병원이 AI 에 맡긴 분석 건수 ----------
@@ -157,9 +218,8 @@ def cases(d, raw):
                 elif i < 2: Q["%dQ%s" % (("March", "June", "September").index(m.capitalize()) + 1, a[2:])] = e
                 elif m.capitalize() == "September": C[a[2:]] = e
     Q.update({"4Q" + a: v - C[a] for a, v in Y.items() if a in C})
-    x = quarters("1Q21", max(h, key=qkey)); v = {"하트플로 (심장 혈관)": [h.get(q) for q in x], "소피아 제네틱스 (유전자)": [Q.get(q) for q in x]}
+    x = upto("1Q21", (h, Q), 80); v = {"하트플로 (심장 혈관)": [h.get(q) for q in x], "소피아 제네틱스 (유전자)": [Q.get(q) for q in x]}
     check("하트플로", v["하트플로 (심장 혈관)"], 15000, 12); check("소피아", v["소피아 제네틱스 (유전자)"], 50000, len(x))
-    if qkey(x[-1]) < qkey(done(60)): raise RuntimeError("새 분기 보고서를 못 읽음")
     d["cases"] = {"x": x, "v": v}
 
 
@@ -170,8 +230,8 @@ AICO = {"IRTC": "아이리듬 (AI 심전도)", "HTFL": "하트플로 (AI 심장 
 def medco(d, raw):
     st, s = json.loads(get(ES + "financials.json", timeout=240))["stocks"], {}
     for t, n in AICO.items(): s[n] = {p["label"]: round(p["rev"] / 1e6, 1) for p in st[t]["points"] if re.fullmatch(r"\dQ\d\d", p["label"]) and qkey(p["label"]) >= qkey("1Q18") and p.get("rev") is not None}
-    s["래드넷 AI 부문 (영상 판독)"] = {q: round(v / 1e6, 1) for q, v in I.xseg(790526, {"AI": "digitalhealth"}, raw.setdefault("rdnt", {})).get("AI", {}).items() if qkey(q) >= qkey("1Q24")}      # 23년 분기는 회사 안에서 판 것까지 든 옛 기준뿐이다
-    x = quarters("1Q18", done(55)); v = {n: [e.get(q) for q in x] for n, e in s.items()}
+    s["래드넷 AI 부문 (밖에 판 영상 판독)"] = {q: round(v / 1e6, 1) for q, v in I.xseg(790526, {"AI": "digitalhealth"}, raw.setdefault("rdnt", {})).get("AI", {}).items() if qkey(q) >= qkey("1Q24")}      # 자기 검사 센터에 판 것(26년 3분기 1,170만 달러)을 뺀 값. 23년 분기는 그것까지 든 옛 기준뿐이다
+    x = upto("1Q18", s.values(), 75); v = {n: [e.get(q) for q in x] for n, e in s.items()}
     for n in v: check(n, v[n], 5)
     d["medco"] = {"x": x, "v": v}
 
@@ -216,9 +276,66 @@ def talk(d, raw):
     if qkey(x[-1]) < qkey(done(85)): raise RuntimeError("새 분기 발표문이 모자람")
     P = {g: {q: [B[t, q] for t in G[g] if (t, q) in B] for q in x} for g in G}
     if any(len(e) < 18 for g in P.values() for e in g.values()): raise RuntimeError("발표문을 못 읽은 회사가 많음")
-    pc = lambda L, f: round(100 * sum(map(f, L)) / len(L), 1); a = P["제약·바이오"]
+    pc = lambda L, f: round(100 * sum(map(f, L)) / len(L), 1)
     d["talk"] = {"x": x, "v": {g: [pc(P[g][q], lambda e: e[1] > 0) for q in x] for g in G}, "n": {g: [len(P[g][q]) for q in x] for g in G}}
-    d["talk2"] = {"x": x, "v": {"사업으로 말한 제약사": [sum(e[1] > 0 for e in a[q]) for q in x], "위험 문구에만 넣은 제약사": [sum(e[1] == 0 < e[2] for e in a[q]) for q in x], "말하지 않은 제약사": [sum(e[1] + e[2] == 0 for e in a[q]) for q in x]}}
 
 
-JOBS = [aidev, cases, blood, medco, talk]
+# ---------- 깃허브에 새로 올라온 프로그램 ----------
+TOPIC = {"유전자 자료 분석": "bioinformatics", "의료 영상": "medical-imaging", "신약 발굴": "drug-discovery"}
+
+
+def repo(d, raw):
+    """주제표를 단 공개 저장소를 만든 날로 센다. 끝난 분기는 raw 에 두고 마지막 분기만 다시 센다. 토큰 없이는 1분에 10번까지라 천천히 묻는다
+    50KB 가 안 되는 것은 뺀다. 26년부터 한 사람이 프로그램으로 빈 저장소를 하루에 수십, 수백 개씩 만드는 일이 있다(26년 11월 2,075개 가운데 1,169개가 50KB 미만)"""
+    R, x = raw.setdefault("git", {}), quarters("1Q18", done(3))
+    for n, t in TOPIC.items():
+        P = R.setdefault(n, {})
+        for q in x:
+            if q in P and q != x[-1]: continue
+            j = json.loads(get("https://api.github.com/search/repositories?per_page=1&q=" + urllib.parse.quote("topic:%s size:>=50 created:%s..%s" % (t, *ends(q))), timeout=60)); time.sleep(7)
+            if j.get("incomplete_results"): raise RuntimeError("깃허브가 덜 센 답을 줌")
+            P[q] = j["total_count"]
+    v = {n: [R[n][q] for q in x] for n in TOPIC}; check("깃허브", v["유전자 자료 분석"], 250); d["repo"] = {"x": x, "v": v}
+
+
+# ---------- 미국 국립보건원 자료 건수 ----------
+def ncbi(db, w, q, f):
+    """조건 w 에 맞고 날짜 f 가 분기 q 에 든 것의 수. 1초에 세 번을 넘기지 않는다"""
+    u = "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?" + urllib.parse.urlencode({"db": db, "retmode": "json", "rettype": "count", "term": '%s AND ("%s"[%s] : "%s"[%s])' % (w, ends(q)[0].strftime("%Y/%m/%d"), f, ends(q)[1].strftime("%Y/%m/%d"), f)})
+    for i in range(4):
+        j = json.loads(get(u, timeout=90)).get("esearchresult", {}); time.sleep(.4 + 3 * i)
+        if "count" in j: return int(j["count"])
+    raise RuntimeError("국립보건원 검색이 답하지 않음")
+
+
+# ---------- AI 손을 거친 의학 논문 (PubMed) ----------
+# 낱말 10개는 코바크 등의 연구(Science Advances 2025)가 고른 것. 내용과 상관없는 흔한 말인데 챗GPT 가 나온 뒤에만 갑자기 늘었다
+#   챗GPT 전(1Q18~3Q22) 추세를 곧게 늘여, 실제 비율이 그 위로 벗어난 만큼을 'AI 손을 거친 논문의 최소 비율'로 본다. 연구가 낸 2024년 값은 13.4%p
+#   세는 날은 PubMed 에 처음 올라온 날(crdt)이라 나중에 안 바뀐다
+MARK = "across additionally comprehensive crucial enhancing exhibited insights notably particularly within"
+# 출판사가 준 본보기 문장. AI 를 쓴 사람만 넣는다. 논문 본문까지 담은 PMC 에서 찾는다
+#   PMC 는 오래된 논문도 뒤늦게 싣는다(분기마다 4~16%). 분모가 부풀지 않게 낸 날이 1년 안쪽인 것만 센다
+OWN = '("reviewed and edited the content as needed" OR "reviewed and edited the output" OR "after using this tool")'
+FROM = {"전체": "", "한국": ' AND (Korea[ad] NOT "North Korea"[ad])', "중국": " AND China[ad]", "일본": " AND Japan[ad]", "미국": " AND (USA[ad] OR United States[ad])"}
+
+
+def write(d, raw):
+    R, x, B = raw.setdefault("write", {}), quarters("1Q18", done(5)), "hasabstract AND english[la]"; n0 = x.index("3Q22") + 1; T, G = {}, {}
+    for n, w in FROM.items():
+        P = R.setdefault(n, {})
+        for q in x:
+            if q not in P or q in x[-2:]: P[q] = [ncbi("pubmed", B + w, q, "crdt"), ncbi("pubmed", "(%s) AND %s%s" % (" OR ".join(e + "[tiab]" for e in MARK.split()), B, w), q, "crdt")]
+        T[n] = [100 * P[q][1] / P[q][0] for q in x]; m, k = statistics.mean(T[n][:n0]), (n0 - 1) / 2
+        b = sum((i - k) * (v - m) for i, v in enumerate(T[n][:n0])) / sum((i - k) ** 2 for i in range(n0)); G[n] = [m + b * (i - k) for i in range(len(x))]
+        if P[x[-1]][0] < 5000 or max(abs(a - e) for a, e in zip(T[n][:n0], G[n])) > 3: raise RuntimeError("논문 낱말 추세가 이상함: %s" % n)
+    i = x.index("1Q22"); gap = {n: [round(a - e, 1) for a, e in zip(T[n], G[n])][i:] for n in FROM}; x = x[i:]; d["writec"] = {"x": x, "v": gap}
+    for n, w in {"모든 논문": "all[filter]", "밝힌 논문": OWN}.items():
+        P = R.setdefault(n, {})
+        for q in x:
+            a, b = ends(q); new = ' AND ("%s"[pdat] : "%d/12/31"[pdat])' % (a.replace(year=a.year - 1).strftime("%Y/%m/%d"), b.year + 1)
+            if q not in P or q in x[-2:]: P[q] = ncbi("pmc", w + new, q, "pmcrdat")
+    own = [round(100 * R["밝힌 논문"][q] / R["모든 논문"][q], 2) for q in x]; check("AI 를 밝힌 논문", own, 1)
+    d["writec"]["own"] = own
+
+
+JOBS = [aidev, cases, hosp, blood, medco, talk, repo, write]

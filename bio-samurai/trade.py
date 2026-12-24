@@ -3,7 +3,7 @@
 imp     미국 의약품 수입: 종류별·나라별, 실제로 걷은 관세, 비만약 원료의 무게와 세관에 적은 값 (통관 파일)
 made    미국 제약 공장 출하액과 의약품 수입액 (제조업 조사 M3)
 fab     미국 화학·제약 공장 건설비 (건설 조사 C30)
-firms   미국 제약사가 가진 공장·설비의 장부값, 연구개발 전문회사의 현금과 버틸 수 있는 분기 (기업 재무 조사 QFR)
+firms   미국 제약사가 가진 공장·설비의 장부값, 제약사와 도매상이 쌓아 둔 의약품 (기업 재무 조사 QFR, 도매 조사 MWTS)
 dxlab   미국 진단 검사소 매출 (분기 서비스 조사 QSS)
 aiuse   AI 를 쓰는 회사 비중: 의료·제약·연구 업종 (기업 동향 조사 BTOS)
 hire    직종별 채용 공고: 연구직·의료직과 소프트웨어 개발 (인디드 채용연구소, CC BY 4.0)"""
@@ -253,13 +253,10 @@ def fab(d, raw):
 
 
 def firms(d, raw):
-    """미국 법인만(해외 자회사 뺌), 계절 조정 전. 제약 제조사와 연구개발이 본업인 회사(자산 5천만 달러 이상, 적자 바이오텍이 많다)"""
+    """미국 법인만(해외 자회사 뺌), 계절 조정 전. 제약 제조사의 공장·설비와 쌓아 둔 의약품"""
     q = lambda c, k: econ("QFR", c, k); D = 190
     put(d, "uspp", flat({"공장·설비": q("385", "219")}), 80, 500, D)
     stock = econ("MWTS", "4242", "IM", "1"); t = flat({"제약사": q("385", "214")}); t["v"]["도매상"] = [round(stock[MS(k)[2]] / 1e3, 1) for k in t["x"]]; put(d, "inv", t, 50, 400, D)      # 도매는 분기 끝 달, 계절 조정
-    cash, op = q("547", "TCASH2"), q("547", "104"); t = flat({"현금·증권": cash, "분기 영업적자": {k: -v for k, v in op.items()}}); back = lambda k, i: quarters("1Q17", k)[-1 - i]
-    t["run"] = [round(cash[k] / (sum(-op[back(k, i)] for i in range(4)) / 4), 1) for k in t["x"]]                       # 최근 네 분기 평균 적자로 몇 분기를 버티나. 해마다 1분기에 조사 회사를 새로 뽑아서 금액보다 이 비율이 덜 흔들린다
-    put(d, "usbio", t, 30, 400, D)
 
 
 def dxlab(d, raw):
@@ -300,7 +297,7 @@ def aiuse(d, raw):
 
 
 # ---------- 채용 공고 ----------
-JOBS_ = {"Scientific Research & Development": "과학 연구직", "Software Development": "소프트웨어 개발", "Pharmacy": "약사·약국", "Medical Technician": "의료기사", "Physicians & Surgeons": "의사", "Production & Manufacturing": "생산직"}
+JOBS_ = {"Scientific Research & Development": "과학 연구직", "Software Development": "소프트웨어 개발", "Pharmacy": "약사·약국", "Medical Technician": "의료기사", "Physicians & Surgeons": "의사", "Medical Information": "의료 사무", "Production & Manufacturing": "생산직"}
 
 
 def hire(d, raw):

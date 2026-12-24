@@ -13,14 +13,16 @@ ai    AI 신약 논문(PubMed)과 단백질 AI 모델 다운로드(PyPI, ClickHo
 firm.py   제약사·진단·국내·중국 회사 실적, 약별 매출, 연구개발비, 수주잔고
 trial.py  약 종류·병별 새 임상, 임상 기간과 중단
 trade.py  미국 의약품 수입과 관세, 제약 공장, AI 를 쓰는 회사 비중, 채용 공고
-medai.py  AI 의료기기 허가, AI 진단 회사, 혈액 암 검사
+medai.py  AI 의료기기 허가, AI 진단 회사, 혈액 암 검사, 수술 로봇, 깃허브에 새로 올라온 바이오 프로그램, AI 손을 거친 논문
+paper.py  논문에서 AI 를 말한 비율(단계·나라·제약사·검사), 연구실이 쓰는 AI 도구, 유전자 해독 자료
+money.py  새 기술 약 매출, 제약사가 돈을 쓴 곳, 신약 하나에 든 돈, 상장·증자, 인수, 남은 현금
 사용: python3 update.py [co comap ... firm trial ...]   (없으면 전부. 자료 이름이나 묶음 이름). 한 곳이 실패하거나 숫자가 크게 줄어들면 그 자료만 전 값을 두고 실패로 남긴다
 받아 둔 옛 분기는 raw/묶음이름.json
 """
 import collections, concurrent.futures, csv, datetime, io, json, os, re, statistics, sys, time, urllib.error, urllib.parse, zipfile
 
 from kit import *
-import firm, medai, trade, trial
+import firm, medai, money, paper, trade, trial
 
 
 # ---------- 회사 실적 ----------
@@ -448,7 +450,7 @@ def ai(d, raw):
 
 
 JOBS = [co, comap, seg, nhp, fd, ct, fda, pipe, ai]
-PART = {"base": JOBS, **{m.__name__: m.JOBS for m in (firm, trial, trade, medai)}}          # 묶음마다 받아 둔 옛 분기를 raw/이름.json 에 따로 둔다
+PART = {"base": JOBS, **{m.__name__: m.JOBS for m in (firm, trial, trade, medai, paper, money)}}          # 묶음마다 받아 둔 옛 분기를 raw/이름.json 에 따로 둔다
 size = lambda o: sum(map(size, o.values() if isinstance(o, dict) else o)) if isinstance(o, (dict, list)) else o not in (None, 0, "")
 
 
