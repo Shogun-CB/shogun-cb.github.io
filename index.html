@@ -4,180 +4,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHOGUN · 사무라이 모음</title><link rel="icon" href="shogun-icon.png"><link rel="apple-touch-icon" href="shogun-icon-512.png">
-<meta name="description" content="쇼군 — 어닝·스크리닝·수출·테크·뷰티·트렌드 사무라이 대시보드 모음 by CB">
+<meta name="description" content="쇼군 — 어닝·스크리닝·테크·수출·뷰티·대만·트렌드 사무라이 모음 by CB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://raw.githubusercontent.com">
 <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f1419;--card:#161d25;--box:#1b232c;--line:#2a3540;--yel:#FFCB05;--blue:#5B9BD5;--org:#ED7D31;--txt:#fff;--mut:#9aa7b4;--sub:#c5ced7}
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--txt);font-family:'42dot Sans',sans-serif;font-size:18px;line-height:1.6}
-a{color:inherit;text-decoration:none}
-main{max-width:1280px;margin:0 auto;padding:56px 32px 40px}
-header h1{display:flex;align-items:center}header h1 .mark{width:84px;height:84px;flex:none;object-fit:contain;margin:-6px 16px -6px -4px}
-header h1{font-size:56px;font-weight:800;letter-spacing:.02em;line-height:1.1}
-header h1 span{color:var(--yel)}
-header .sub{color:var(--mut);font-size:18px;margin-top:8px}
-header .rule{height:3px;width:72px;background:var(--yel);margin:22px 0 26px}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
-.chips button{font:inherit;font-size:16px;font-weight:700;color:var(--sub);background:var(--card);border:1px solid var(--line);padding:6px 14px;cursor:pointer;border-radius:0}
-.chips button b{color:var(--mut);font-weight:600;margin-left:4px;font-size:14px}
-.chips button.on{background:var(--yel);color:#0f1419;border-color:var(--yel)}
-.chips button.on b{color:#0f1419}
-section{margin-top:34px}
-.sh{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:16px}
-.sh h2{font-size:26px;font-weight:800}
-.sh .d{color:var(--mut);font-size:16px}
-.sh .n{margin-left:auto;color:var(--mut);font-size:15px}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.card{display:flex;flex-direction:column;min-width:0;background:var(--card);border:1px solid var(--line);padding:20px 20px 16px;min-height:220px;transition:border-color .15s,transform .15s}
-a.card:hover{border-color:var(--yel);transform:translateY(-2px)}
-.card.soon{opacity:.55;cursor:default}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.ic{width:46px;height:46px;flex:none}.ict{display:flex;width:100%;height:100%;align-items:center;justify-content:center;border-radius:12px;background:color-mix(in srgb,var(--ac) 14%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ac) 28%,transparent)}
-.badge{font-size:13px;font-weight:800;padding:2px 10px;border:1px solid var(--yel);color:var(--yel)}
-.badge.soon{border-color:var(--line);color:var(--mut)}
-.card h3{font-size:22px;font-weight:800;line-height:1.3}
-.card h3 small{font-size:15px;color:var(--mut);font-weight:600;margin-left:6px}
-.card p{color:var(--sub);font-size:16px;line-height:1.6;margin-top:6px;flex:1}
-.foot{display:flex;gap:10px;align-items:center;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px;color:var(--mut);white-space:nowrap;overflow:hidden}
-.foot .u{color:var(--blue);overflow:hidden;text-overflow:ellipsis;min-width:0}
-.foot .t{margin-left:auto;color:#fff;font-weight:700}
-.tree{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center}
-.kids{position:relative;padding-left:44px;display:flex;flex-direction:column;gap:10px}
-.kids::before{content:'';position:absolute;left:0;top:50%;width:22px;border-top:2px solid #3d4a57}
-.kid{position:relative;flex-direction:row;align-items:center;gap:16px;min-height:0;padding:16px 18px}
-.kid::before{content:'';position:absolute;left:-22px;top:50%;width:22px;border-top:2px solid #3d4a57}
-.kid::after{content:'';position:absolute;left:-22px;top:-6px;bottom:-6px;border-left:2px solid #3d4a57}
-.kid:first-child::after{top:50%}.kid:last-child::after{bottom:50%}.kid:only-child::after{display:none}
-.kid .ic{flex:none}.kid .kb{flex:1;min-width:0}.kid p{margin-top:2px;flex:none}
-.kid .kr{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font-size:14px;color:var(--mut);white-space:nowrap}
-.kid .kr .t{color:#fff;font-weight:700}
-.row{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:14px;margin-top:34px}
-.row .col{grid-column:span var(--k);margin-top:0;display:flex;flex-direction:column;min-width:0}
-.row .col .sh{margin-bottom:4px;border-bottom:0;padding-bottom:0}
-.row .col .sh h2{font-size:24px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row .col .cd{color:var(--mut);font-size:15px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:14px}
-.row .col .grid{grid-template-columns:repeat(var(--k),minmax(0,1fr));flex:1}
-.row.solo{grid-template-columns:repeat(3,minmax(0,1fr))}
-footer{margin-top:48px;color:var(--mut);font-size:14px;text-align:right}
-@media (max-width:1000px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:1000px){.row .col .sh h2{font-size:20px}}
-@media (max-width:600px){
- .row{gap:6px;margin-top:24px}.row .col .sh,.row .col .cd{display:none}
- .row .col .grid{gap:6px}.row .card p{display:none}.row .card .foot .u{display:none}.row .card h3{font-size:14px}.row .card h3 small{font-size:11px}
- .row .card{padding:10px 8px}.row .card .top{margin-bottom:8px}.row .card .badge{font-size:10px;padding:0 4px}
- .tree{grid-template-columns:minmax(0,1fr)}.kids{padding-left:26px;margin-top:10px}.kids::before{display:none}
- .kid{padding:12px;gap:10px}.kid::before{left:-16px;width:16px}.kid::after{left:-16px}.kid:first-child::after{top:-10px}.kid:only-child::after{display:block;bottom:50%}
- .kid .kr{font-size:11px}
- main{padding:32px 14px}
- header h1{font-size:40px}header h1 .mark{width:60px;height:60px;margin-right:10px}
- .sh h2{font-size:22px}.sh .d{display:none}
- .grid{grid-template-columns:repeat(2,1fr);gap:8px}
- .card{padding:14px 12px 12px;min-height:0}
- .ic{width:36px;height:36px}.ic svg{width:20px;height:20px}.ict{border-radius:10px}
- .badge{font-size:11px;padding:1px 6px}
- .card h3{font-size:17px}.card h3 small{display:block;margin:0;font-size:12px}
- .card p{font-size:13px;line-height:1.5}
- .foot{flex-direction:column;align-items:flex-start;gap:2px;font-size:12px;white-space:normal}.foot .u{max-width:100%}
- .foot .t{margin-left:0}
- .chips button{font-size:14px;padding:5px 10px}
+body{background:#0f1419;color:#fff;font-family:'42dot Sans',sans-serif;font-size:18px;line-height:1.5;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+main{max-width:1736px;margin:0 auto;padding:34px 28px 56px}
+header{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+header img{width:76px;height:76px;object-fit:contain}
+h1{font-size:52px;font-weight:800;letter-spacing:-.01em;line-height:1}
+#cards{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.c{grid-column:span 2;min-width:0;background:#161d25;color:#fff;text-decoration:none;display:block}
+.big{grid-column:span 3}
+.p{background:#0f1419;border:1px solid #2a3540;border-bottom:0;padding:12px 12px 0}
+.p img{display:block;width:100%;aspect-ratio:2.2;object-fit:cover;object-position:left top}   /* 비율은 tools/shots.mjs 의 SMALL·BIG·PHONE 과 같게 */
+.big img{aspect-ratio:2.5}
+.n{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 20px 0}
+h2{font-size:clamp(19px,2vw,27px);font-weight:800;letter-spacing:-.025em}
+em{font-style:normal;color:#FFB020}
+time{font-size:18px;font-weight:600;color:#c5ced7}
+.s{padding:2px 20px 18px;font-size:18px;font-weight:600;color:#c5ced7;word-break:keep-all}
+.c:hover,.c:focus-visible{outline:2px solid #FFB020;outline-offset:-2px}
+@media(max-width:1100px){.n{padding:12px 14px 0}.s{padding:2px 14px 14px;font-size:16px}time{font-size:16px}}
+@media(max-width:700px){
+ main{padding:18px 14px 32px}
+ header{gap:11px;margin-bottom:16px}header img{width:46px;height:46px}h1{font-size:32px}
+ #cards{grid-template-columns:1fr 1fr;gap:10px}
+ .c{grid-column:auto}.c:first-child{grid-column:1/-1}
+ .p{padding:7px 7px 0}.p img{aspect-ratio:1.28}.c:first-child img{aspect-ratio:2}
+ .n{padding:10px 12px 0;align-items:flex-end}h2{font-size:21px;line-height:1.2}.s{padding:5px 12px 13px;line-height:1.4}
+ .c:not(:first-child) h2{flex:1;width:0;white-space:nowrap}.c:not(:first-child) em{display:block}
 }
+@media(max-width:380px){.s{font-size:14.5px}}
 </style>
 </head>
 <body>
 <main>
-<header>
- <h1><img class="mark" src="shogun-icon.png" alt="">SHOGUN<span>.</span></h1>
- <div class="sub">사무라이 모음 · by CB</div>
- <div class="rule"></div>
- <nav class="chips" id="chips"></nav>
-</header>
-<div id="secs"></div>
-<footer>카드를 누르면 각 사이트로 이동 · 갱신일은 깃허브 마지막 업데이트 기준</footer>
+<header><img src="shogun-icon.png" alt=""><h1>SHOGUN</h1></header>
+<div id="cards"></div>
 </main>
 <script>
-const IP={
- cal:['#FFCB05','<rect x="3" y="4.5" width="18" height="16.5" rx="2.5"/><path d="M8 2.5v4M16 2.5v4M3 10h18"/><path d="m9 15.5 2 2 4-4"/>'],
- globe:['#5B9BD5','<circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h19"/><path d="M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5s1.3-6.8 3.9-9.5z"/>'],
- ship:['#5B9BD5','<path d="M2 20.5c1.3 0 1.3-1 2.7-1s1.3 1 2.6 1 1.3-1 2.7-1 1.3 1 2.6 1 1.4-1 2.7-1 1.3 1 2.7 1 1.3-1 2.6-1 1.4 1 2.4 1"/><path d="M4.2 17 3 12.5h18l-2.2 4.5"/><path d="M6 12.5V8h7l3 4.5"/><path d="M8.5 8V4.5h3V8"/>'],
- spark:['#F28CB1','<path d="M11 3.5 12.9 9l5.6 1.9-5.6 2L11 18.5 9.1 13l-5.6-2.1L9.1 9z"/><path d="m18.5 3 .8 2 2 .8-2 .8-.8 2-.8-2-2-.8 2-.8z"/>'],
- cart:['#F28CB1','<circle cx="9" cy="20" r="1.3"/><circle cx="18" cy="20" r="1.3"/><path d="M2.5 3h2.8l2.4 11.2a1.8 1.8 0 0 0 1.8 1.4h8.3a1.8 1.8 0 0 0 1.8-1.4L21.5 7H6.1"/>'],
- trend:['#7BC47F','<path d="m3 17 6-6 4 4 8-8"/><path d="M15 7h6v6"/>'],
- radar:['#4FD1C5','<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><path d="M12 2.5v4M12 17.5v4M2.5 12h4M17.5 12h4"/><circle cx="12" cy="12" r="1.3" fill="#4FD1C5"/>'],
- server:['#8FA8FF','<rect x="3" y="3.5" width="18" height="7" rx="2"/><rect x="3" y="13.5" width="18" height="7" rx="2"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/>'],
- chip:['#C792EA','<rect x="5" y="5" width="14" height="14" rx="2.5"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V5M15 2.5V5M9 19v2.5M15 19v2.5M2.5 9H5M2.5 15H5M19 9h2.5M19 15h2.5"/>']
-};
-const ICON=new Proxy({},{get:(_,k)=>{const [c,d]=IP[k];return `<span class="ict" style="--ac:${c}"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${d}</svg></span>`}});
-/* 섹션·카드: 새 사무라이는 여기에 한 줄 추가 */
+/* 카드 한 장 = 한 줄: 그림 이름(tools/shots.mjs 와 같게), 이름, 설명, 주소, 갱신일을 볼 저장소, 크게 */
 const S=[
- {row:'a',id:'earn',name:'Earning Samurai',d:'글로벌 실적발표',cards:[
-  {t:'Earning Samurai',s:'실적 캘린더',i:'cal',u:'https://earning-samurai.github.io/',r:'CBturbomax/Earning-Samurai-Calendar',
-   p:'미국·일본·홍콩 상장사 실적 일정과 숫자를 주 단위로. 실적 뜨면 몇 초 안에 사이트·텔레그램.',f:'실시간'}]},
- {row:'a',id:'trend',name:'Trend Samurai',d:'레딧·검색 관심도',cards:[
-  {t:'Trend Samurai',s:'키워드 트래커',i:'trend',u:'https://trend-samurai-production.up.railway.app',r:'CBturbomax/Trend-Samurai',
-   p:'키워드를 넣으면 2019년부터 레딧 반응·검색 관심도를 월별 차트로.',f:'수시'}]},
- {row:'a',id:'screen',name:'Screening Samurai',d:'여섯 가지 승리 패턴 스크리닝',cards:[
-  {t:'Screening Samurai',s:'패턴 스크리너',i:'radar',u:'https://cbturbomax.github.io/Screening-Samurai/',r:'CBturbomax/Screening-Samurai',
-   p:'미국·일본·홍콩 주식을 독·과점·브랜드·구조적 개선·병목 해소·단기 폭발·재평가 여섯 패턴으로 거르고, 주가 자리와 함께.',f:'평일 2회'}]},
- {id:'exp',name:'Export Samurai',d:'회사별 관세청 수출 월별 추적',cards:[
-  {t:'Export Samurai',s:'회사 목록',i:'globe',u:'https://cbturbomax.github.io/Export-Samurai/',r:'CBturbomax/Export-Samurai',
-   p:'회사별 관세청 수출 월별 · 국가별 · 실제 수출 매출 비교 모음.',f:'매월 15일 전후',kids:[
-  {t:'인바디',s:'041830',i:'ship',u:'https://cbturbomax.github.io/Export-Samurai/inbody/',r:'CBturbomax/Export-Samurai',
-   p:'체성분분석기 HS 901819 월별 수출, 국가별, 수출데이터 vs 실제 수출 매출.',f:'매월 15일 전후'},
-  {t:'삼양식품',s:'003230',i:'ship',u:'https://cbturbomax.github.io/Export-Samurai/samyang/',r:'CBturbomax/Export-Samurai',
-   p:'불닭 라면 HS 190230 밀양·원주·익산 월별 수출, 국가별, 수출데이터 vs 실제 수출 매출.',f:'매월 15일 전후'},
-  {t:'파마리서치',s:'214450',i:'ship',u:'https://cbturbomax.github.io/Export-Samurai/pharma/',r:'CBturbomax/Export-Samurai',
-   p:'리쥬란 월별 지표(본인 엑셀) + 강릉 HS 330499·300490 월별 수출, 권역·국가별, 수출데이터 vs 실제 수출 매출.',f:'매월 15일 전후'}]}]},
- {id:'tech',name:'Tech Samurai',d:'AI 서버 부품·투자·반도체',cards:[
-  {t:'Tech Samurai',s:'테크 산업 트래커',i:'server',u:'tech-samurai/',r:'Shogun-CB/shogun-cb.github.io',
-   p:'AI 서버 부품 리드타임, 빅테크 설비투자, 반도체 수출, 칩 회사 실적을 한곳에.',f:'매일 확인',kids:[
-  {t:'리드타임',s:'매주',i:'cal',u:'tech-samurai/#lead',p:'CPU, GPU, DRAM, eSSD, HDD, ABF, MLCC를 주문하고 받기까지 걸리는 기간.',f:'매주 월요일'},
-  {t:'AI 투자',s:'분기·월',i:'trend',u:'tech-samurai/#capex',p:'빅테크 5사 설비투자와 미국 데이터센터 건설 지출.',f:'실적 발표 즉시·매월 초'},
-  {t:'반도체 수출',s:'월별',i:'ship',u:'tech-samurai/#export',p:'한국 메모리·프로세서·모듈·SSD 월별 수출과 YoY.',f:'매월 15일 전후'},
-  {t:'반도체 회사 실적',s:'분기',i:'chip',u:'tech-samurai/#chip',p:'엔비디아·브로드컴·마이크론 등 매출과 영업이익률, 장비 3사.',f:'실적 발표 즉시'},
-  {t:'보안',s:'월·분기',i:'trend',u:'tech-samurai/#sec',p:'랜섬웨어·취약점·유출 건수와 보안 회사 수주잔고·매출.',f:'매일'}]}]},
- {row:'b',id:'beauty',name:'Beauty Samurai',d:'K뷰티 수출입·ODM·아마존',cards:[
-  {t:'Beauty Samurai',s:'화장품 산업 트래커',i:'spark',u:'https://cbturbomax.github.io/Beauty-Samurai/',r:'CBturbomax/Beauty-Samurai',
-   p:'화장품 HS3304 수출입·지역 비중, ODM 별도 손익, 글로벌 컨콜 속 K뷰티 언급.',f:'매월'},
-  {t:'아마존 트래커',s:'K뷰티 Top100',i:'cart',u:'https://cbturbomax.github.io/Amazon-Tracker/',r:'CBturbomax/Amazon-Tracker',
-   p:'K뷰티 아마존 5개국 Top100 순위 + 미국 카테고리 스캔.',f:'매일'}]},
- {row:'b',id:'tw',name:'Taiwan Samurai',d:'대만 IT 월매출',cards:[
-  {t:'Taiwan Samurai',s:'대만 IT 월매출',i:'chip',u:'https://cbturbomax.github.io/Taiwan-Samurai/',r:'CBturbomax/Taiwan-Samurai',
-   p:'대만 상장 전자·IT 기업 월별 매출을 한 화면에.',f:'매월 10일'}]}
+ ['earn','Earning','실적 캘린더 · 실적 비교 · 일본 월매출','https://earning-samurai.github.io/','CBturbomax/Earning-Samurai-Calendar',1],
+ ['screen','Screening','여섯 가지 패턴 스크리닝','https://cbturbomax.github.io/Screening-Samurai/','CBturbomax/Screening-Samurai',1],
+ ['tech','Tech','AI 서버 부품 · 투자 · 반도체 · 보안','tech-samurai/','Shogun-CB/shogun-cb.github.io'],
+ ['exp','Export','회사별 관세청 수출','https://cbturbomax.github.io/Export-Samurai/','CBturbomax/Export-Samurai'],
+ ['beauty','Beauty','화장품 수출입 · ODM · 아마존 · 의료관광','https://cbturbomax.github.io/Beauty-Samurai/','CBturbomax/Beauty-Samurai'],
+ ['tw','Taiwan','대만 IT 월매출','https://cbturbomax.github.io/Taiwan-Samurai/','CBturbomax/Taiwan-Samurai',1],
+ ['trend','Trend','레딧 · 검색 관심도','https://trend-samurai-production.up.railway.app','CBturbomax/Trend-Samurai',1]
 ];
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const host=u=>u.startsWith('http')?u.replace(/^https?:\/\//,'').replace(/\/$/,''):location.host+'/'+u.replace(/\/$/,'');
-function cardHTML(c){
- const tag=c.soon?'div':'a',attr=c.soon?'':` href="${c.u}"`;
- return `<${tag} class="card${c.soon?' soon':''}"${attr}>
-  <div class="top"><div class="ic">${ICON[c.i]}</div><span class="badge${c.soon?' soon':''}">${c.soon?'준비 중':'● LIVE'}</span></div>
-  <h3>${esc(c.t)}<small>${esc(c.s||'')}</small></h3><p>${esc(c.p)}</p>
-  <div class="foot">${c.u?`<span class="u">${esc(host(c.u))}</span>`:''}<span class="t" data-r="${c.r||''}"></span><span>${esc(c.f)}</span></div></${tag}>`}
-function kidHTML(c){
- const tag=c.soon?'div':'a',attr=c.soon?'':` href="${c.u}"`;
- return `<${tag} class="card kid${c.soon?' soon':''}"${attr}><div class="ic">${ICON[c.i]}</div>
-  <div class="kb"><h3>${esc(c.t)}<small>${esc(c.s||'')}</small></h3><p>${esc(c.p)}</p></div>
-  <div class="kr"><span class="badge${c.soon?' soon':''}">${c.soon?'준비 중':'● LIVE'}</span><span class="t" data-r="${c.r||''}"></span><span>${esc(c.f)}</span></div></${tag}>`}
-const cnt=s=>s.cards.reduce((a,c)=>a+1+(c.kids?c.kids.length:0),0);
-const body=s=>s.cards.some(c=>c.kids)
- ? s.cards.map(c=>c.kids?`<div class="tree">${cardHTML(c)}<div class="kids">${c.kids.map(kidHTML).join('')}</div></div>`:`<div class="grid">${cardHTML(c)}</div>`).join('')
- : `<div class="grid">${s.cards.map(cardHTML).join('')}</div>`;
-const secHTML=s=>`<section data-id="${s.id}"><div class="sh"><h2>${s.name}</h2><span class="d">${s.d}</span></div>${body(s)}</section>`;
-/* 같은 row 끼리는 한 줄에 나란히(카드 수만큼 칸) */
-const blocks=[];S.forEach(s=>{const b=blocks[blocks.length-1];if(s.row&&b&&b.row===s.row)b.list.push(s);else blocks.push({row:s.row,list:[s]})});
-document.getElementById('secs').innerHTML=blocks.map(b=>!b.row?secHTML(b.list[0]):
- `<div class="row" style="--n:${b.list.reduce((a,s)=>a+s.cards.length,0)}">${b.list.map(s=>`<section class="col" data-id="${s.id}" style="--k:${s.cards.length}"><div class="sh"><h2>${s.name}</h2></div><div class="cd">${s.d}</div><div class="grid">${s.cards.map(cardHTML).join('')}</div></section>`).join('')}</div>`).join('');
-const chips=document.getElementById('chips'),total=S.reduce((a,s)=>a+cnt(s),0);
-chips.innerHTML=`<button class="on" data-id="all">전체</button>`+S.map(s=>`<button data-id="${s.id}">${s.name}</button>`).join('');
-chips.onclick=e=>{const b=e.target.closest('button');if(!b)return;chips.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
- document.querySelectorAll('section').forEach(sec=>sec.style.display=(b.dataset.id==='all'||sec.dataset.id===b.dataset.id)?'':'none');
- document.querySelectorAll('.row').forEach(r=>{const one=b.dataset.id!=='all';r.classList.toggle('solo',one);r.style.display=[...r.children].some(c=>c.style.display!=='none')?'':'none'})};
-/* 갱신일: 깃허브 마지막 업데이트 */
-const repos=[...new Set(S.flatMap(s=>s.cards.flatMap(c=>[c.r,...(c.kids||[]).map(k=>k.r)])).filter(Boolean))];
-repos.forEach(r=>fetch('https://api.github.com/repos/'+r).then(x=>x.ok?x.json():null).then(j=>{if(!j||!j.pushed_at)return;
- const d=new Date(j.pushed_at),t=`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} 갱신`;
- document.querySelectorAll(`[data-r="${r}"]`).forEach(el=>el.textContent=t)}).catch(()=>{}));
+document.getElementById('cards').innerHTML=S.map(([k,n,d,u,r,big])=>`<a class="c${big?' big':''}" href="${u}"><div class="p"><img data-k="${k}" alt=""></div><div class="n"><h2>${n} <em>Samurai</em></h2><time data-r="${r}"></time></div><p class="s">${d}</p></a>`).join('');
+/* 그림: 매일 새로 찍는 shots 가지에서 읽고, 못 읽으면 이 저장소에 넣어 둔 것 */
+const phone=matchMedia('(max-width:700px)');
+const pics=()=>document.querySelectorAll('[data-k]').forEach(e=>{const f=e.dataset.k+(phone.matches?'-m':'')+'.jpg';
+ e.onerror=()=>{e.onerror=null;e.src='shots/'+f};e.src='https://raw.githubusercontent.com/Shogun-CB/shogun-cb.github.io/shots/'+f});
+pics();phone.onchange=pics;
+/* 갱신일: 깃허브 마지막 업데이트. 깃허브는 한 시간에 60번까지만 답하므로 10분 안에 받은 날짜는 다시 묻지 않는다 */
+const put=(e,t)=>{const d=new Date(t);e.dateTime=t;e.textContent=`${d.getMonth()+1}/${d.getDate()}`};
+let seen={};try{seen=JSON.parse(localStorage.shogun||'{}')}catch(e){}
+document.querySelectorAll('[data-r]').forEach(e=>{const r=e.dataset.r,o=seen[r];if(o)put(e,o[0]);if(o&&Date.now()-o[1]<6e5)return;
+ fetch('https://api.github.com/repos/'+r).then(x=>x.ok?x.json():null).then(j=>{if(!j||!j.pushed_at)return;put(e,j.pushed_at);
+  seen[r]=[j.pushed_at,Date.now()];try{localStorage.shogun=JSON.stringify(seen)}catch(e){}}).catch(()=>{})});
 </script>
 </body>
 </html>

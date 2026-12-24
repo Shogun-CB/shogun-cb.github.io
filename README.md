@@ -2,7 +2,10 @@
 
 사무라이 대시보드 모음 by CB — https://shogun-cb.github.io
 
-- `index.html` 메인화면 (카드 목록은 파일 안 `const S=[...]`에 한 줄씩 추가)
+- `index.html` 첫 화면. 카드 일곱 장에 각 사이트의 실제 화면 그림이 붙습니다. 카드 목록은 파일 안 `const S=[...]`에 한 줄씩 적습니다
+  - 그림은 `.github/workflows/shots.yml`이 매일 05:37에 `tools/shots.mjs`로 새로 찍어 `shots` 가지에 올립니다. 그 가지는 커밋 하나를 계속 덮어써서 저장소가 안 불어납니다. 한 사이트를 못 찍으면 그 그림만 예전 것을 두고 작업이 실패로 남습니다
+  - `shots/` 폴더는 그 가지를 못 읽을 때 쓰는 예비 그림입니다
+  - 사이트 모양이 바뀌어 엉뚱한 곳이 찍히면 `tools/shots.mjs`에서 그 사이트의 찍는 자리(`at`)와 화면 너비(`w`)를 고칩니다. 하나만 찍어 보기: `node tools/shots.mjs /tmp/s earn`
 - 각 사무라이는 별도 레포 (수출사무라이: CBturbomax/Export-Samurai)
 - `tech-samurai/` 테크사무라이. 이 레포 안에 있고 `.github/workflows/tech-samurai.yml`이 `update.py`로 `data.json`을 갱신
   - 실적은 `.github/workflows/tech-live.yml`이 `live.py`로 1분마다 새 보도자료를 확인해 바로 반영하고, 정식 분기보고서가 나오면 `update.py`가 그 값으로 교체
