@@ -1554,10 +1554,16 @@ def main():
             old = json.dumps(d)
             try:
                 globals()[name](d, raw)
+                raw.setdefault("_ok", {})[name] = NOW.strftime("%Y-%m-%d")
                 print(name, "확인 완료 %.0f초" % (time.time() - t), flush=True)
             except Exception as e:
-                d = json.loads(old); bad.append(name)
-                print("::%s::%s 갱신 실패 (기존 값 유지): %r" % ("warning" if turn == 1 else "error", name, e), flush=True)
+                d = json.loads(old)
+                # 저쪽 서버가 잠깐 안 열린 것은 이틀까지 경고로만 남기고 다음 날 다시 받는다. 그보다 길거나 다른 까닭이면 실패다
+                net = re.search(r"timed out|urlopen|Connection|RemoteDisconnected|HTTP Error 5\d\d", repr(e))
+                last = raw.get("_ok", {}).get(name, "")
+                soft = turn == 2 and net and last >= (NOW - datetime.timedelta(days=2)).strftime("%Y-%m-%d")
+                if not soft: bad.append(name)
+                print("::%s::%s 갱신 실패 (기존 값 유지): %r" % ("error" if turn == 2 and not soft else "warning", name, e), flush=True)
         if not bad or turn == 2: break
         time.sleep(120); todo = bad
     d["at"] = NOW.strftime("%Y-%m-%d %H:%M")
