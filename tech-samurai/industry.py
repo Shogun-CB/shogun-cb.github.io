@@ -1901,7 +1901,7 @@ def util(d, raw):
     seen = []
     for name, sid, title, pat in (
             ("SMIC", 7249, r"RESULTS FOR THE THREE MONTHS ENDED (MARCH|JUNE|SEPTEMBER|DECEMBER) \d+, (20\d\d)", r"Utilization rate ?(?:\(\d\))? ([\d.]+) ?% (?:- )?([\d.]+) ?% (?:- )?([\d.]+) ?%"),
-            ("화홍반도체", 112822, r"REPORTS (20\d\d) (FIRST|SECOND|THIRD|FOURTH) QUARTER RESULTS", r"Capacity ?\d* and Capacity Utilization.{0,900}?(?:Overall capacity|Capacity) utilization ([\d.]+) ?% ([\d.]+) ?% ([\d.]+) ?%")):
+            ("화홍반도체", 112822, r"REPORTS (20\d\d) (FIRST|SECOND|THIRD|FOURTH) QUARTER RESULTS", r"Capacity\d*andCapacityUtilization.{0,700}?(?:Overallcapacity|Capacity)utilization(\d{2,3}\.\d)%(\d{2,3}\.\d)%(\d{2,3}\.\d)%")):
         r = json.loads(json.loads(hk("/search/titleSearchServlet.do", {"sortDir": 0, "sortByOptions": "DateTime", "category": 0, "market": "SEHK", "stockId": sid, "documentType": -1, "fromDate": "20180415", "toDate": datetime.date.today().strftime("%Y%m%d"),
                                                                             "title": "", "searchType": 1, "t1code": -2, "t2Gcode": -2, "t2code": -2, "rowRange": 3000, "lang": "EN"}))["result"])
         L = [(m, z["FILE_LINK"]) for z in r for m in [re.search(title, re.sub(r"\s+", " ", z["TITLE"]).upper())] if m]
@@ -1911,7 +1911,7 @@ def util(d, raw):
             import pypdf
             a, b = m.groups(); y, n = (int(a), N[b]) if a.isdigit() else (int(b), N[a])
             t = re.sub(r"\s+", " ", " ".join(p.extract_text() for p in pypdf.PdfReader(io.BytesIO(hk(f))).pages))
-            g = re.search(pat.replace("(?:Overall capacity|Capacity)", "Overall capacity"), t) or re.search(pat, t)
+            g = re.search(pat, t if name == "SMIC" else t.replace(" ", ""))      # 화홍 PDF 는 낱말과 숫자 사이가 멋대로 벌어진다
             if not g: raise RuntimeError("%s %dQ%d 공시에서 가동률을 못 읽음 %s" % (name, n, y, [t[max(0, z.start() - 150):z.end() + 150] for z in re.finditer("tilization", t)][:6]))
             v = [float(z) for z in g.groups()]
             A[f] = [name, "%dQ%02d" % (n, y % 100)] + (v if name == "SMIC" else [v[0], v[2], v[1]])      # 이번, 앞 분기, 1년 전
