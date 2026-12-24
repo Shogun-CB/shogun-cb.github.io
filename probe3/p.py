@@ -146,17 +146,13 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import re, sys
-    sys.path.insert(0,"tech-samurai")
-    from industry import sec_docs, flat
-    from live import filing
-    for n,c in (("세일즈포스",1108524),("서비스나우",1373715),("어도비",796343),("스노우플레이크",1640147),("팔란티어",1321655),("데이터독",1561550),("클라우드플레어",1477333)):
-        L=sorted(sec_docs(c,("10-Q","10-K")),key=lambda a:a[1])
-        for form, day, rep, acc, doc, _ in L[-1:]+L[-5:-4]+[a for a in L if a[2][:7] in("2022-06","2022-07","2022-05","2020-09","2020-10")]:
-            t=flat(filing(c,acc)); print("@@",n,form,day,rep); k=0
-            for m in re.finditer(r"[Rr]emaining (?:performance obligations?|deal value)|RPO",t):
-                s=t[m.start():m.end()+230]
-                if re.search(r"\$ ?[\d.,]+ ?(million|billion)|\$ [\d,.]{4,}",s): 
-                    print("   ",t[max(0,m.start()-60):m.end()+230]); k+=1
-                    if k>2: break
+    from playwright.sync_api import sync_playwright
+    with sync_playwright() as p:
+        b=p.chromium.launch(); g=b.new_page()
+        r=g.goto("https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf",timeout=90000); print("@@",r.status,g.url,g.title())
+        g.wait_for_timeout(8000)
+        print(g.locator("body").inner_text()[:900]); print("TABS",[ (t.inner_text()) for t in g.get_by_role("tab").all()][:6])
+        print("IMG",g.eval_on_selector_all("img","a=>a.map(x=>x.alt+'|'+x.src.slice(-50)+'|'+x.offsetWidth)")[:20])
+        print("CSV",g.locator('img[alt="CSV"]').count())
+        b.close()
 globals()[sys.argv[1]]()
