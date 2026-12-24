@@ -15,7 +15,7 @@ NAME = re.compile(r"(?:[ⅠI1]\.)?(?:매출액?|영업수익|수익)(?:\((?:매�
 
 
 def read(path):
-    """파일 하나 → {종목코드: [업종, 이름, {"c" 연결 | "s" 별도: {"r" 매출, "o" 영업이익: [석 달, 올해 누적, 작년 석 달, 작년 누적] 또는 연간 [올해, 작년]}}]}"""
+    """파일 하나 → {종목코드: [업종, 이름, {"c" 연결 | "s" 별도: {"r" 매출, "o" 영업이익: [석 달, 올해 누적, 작년 석 달, 작년 누적] 또는 사업보고서 [올해, 작년]}}]}"""
     O, z = {}, zipfile.ZipFile(path)
     for i in z.infolist():
         n = i.filename
@@ -23,13 +23,13 @@ def read(path):
         except UnicodeError: pass
         if not re.search(r"_0[23]_(?:포괄)?손익계산서_(?:연결_)?\d{8}\.txt$", n): continue
         L = z.read(i).decode("cp949", "replace").split("\n"); H = [h.strip() for h in L[0].split("\t")]; k = "c" if "_연결_" in n else "s"
-        A = next(j for j, h in enumerate(H) if h.startswith("당기")); w = 2 if H[A] == "당기" else 4          # 사업보고서는 당기, 전기, 전전기
+        A = [H.index(h) for h in ("당기", "전기")] if "당기" in H else [next(j for j, h in enumerate(H) if re.match(a + r" .*" + b, h)) for a in ("당기", "전기") for b in ("3개월", "누적")]
         for l in L[1:]:
             c = [a.strip() for a in l.split("\t")]
-            if len(c) < A + w or not re.fullmatch(r"\[\w{6}\]", c[1]): continue
+            if len(c) <= A[-1] or not re.fullmatch(r"\[\w{6}\]", c[1]): continue
             code, tag, t = c[1][1:-1], c[10], c[11].replace(" ", ""); f = "o" if tag == "dart_OperatingIncomeLoss" else "r" if tag in ("ifrs-full_Revenue", "ifrs_Revenue") or tag.startswith("entity") and NAME.match(t) else None
             if not f: continue
-            S = O.setdefault(code, [c[4], c[2], {}])[2].setdefault(k, {}); v = [round(int(a.replace(",", "")) / 1e6, 1) if a else None for a in c[A:A + w]]
+            S = O.setdefault(code, [c[4], c[2], {}])[2].setdefault(k, {}); v = [round(int(a.replace(",", "")) / 1e6, 1) if a else None for a in (c[j] for j in A)]
             if c[9] == "KRW" and any(a is not None for a in v) and (f not in S or tag in ("ifrs-full_Revenue", "ifrs_Revenue")): S[f] = v
     if len(O) < 1500: raise RuntimeError("회사가 너무 적음 %s %d" % (path, len(O)))
     return O

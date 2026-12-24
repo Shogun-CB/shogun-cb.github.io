@@ -11,12 +11,22 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12"}
       - run: npm i --silent --no-save --prefix /tmp/pw playwright@1.63.0
-      - name: 새로 받을 것이 없는지
-        run: |
-          s=$(date +%s); o=$(node bio-samurai/dart.mjs /tmp/none 2>&1 | tail -2 | tr '\n' ' '); echo "::notice title=auto::$o $(( $(date +%s) - s ))초"
       - name: 옛 분기 받기
         run: |
-          o=$(node bio-samurai/dart.mjs /tmp/dart 4Q25 3Q24 2Q24 1Q24 4Q23 3Q22 2Q22 1Q22 4Q21 2>&1 | tail -12 | tr '\n' ' '); echo "::notice title=files::$o"
+          Q=$(python3 -c "print(*[f'{q}Q{y}' for y in range(18,27) for q in (1,2,3,4) if (y,q)<(26,4)])")
+          o=$(node bio-samurai/dart.mjs /tmp/dart $Q 2>&1 | tail -3 | tr '\n' ' '); echo "::notice title=files::$o $(ls /tmp/dart/*.zip | wc -l)"
+      - name: 머리글
+        run: |
+          python3 - <<'P'
+          import zipfile
+          for q in ("4Q25", "4Q18", "1Q18", "2Q19"):
+              z = zipfile.ZipFile("/tmp/dart/%s.zip" % q); o = []
+              for i in z.infolist():
+                  try: n = i.filename.encode("cp437").decode("cp949")
+                  except Exception: n = i.filename
+                  if "03_" in n and "연결" in n and not any(k in n for k in ("금융", "은행", "보험", "증권")): o += [n, z.read(i)[:3000].decode("cp949", "replace").split("\n")[0].split("\t")[9:]]
+              print("::notice title=head %s::%s" % (q, o))
+          P
       - name: 정리
         run: |
           python3 -u bio-samurai/update.py krx > o.txt 2>&1 || true
