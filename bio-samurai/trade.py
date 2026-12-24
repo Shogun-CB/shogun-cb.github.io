@@ -173,7 +173,7 @@ def imp(d, raw):
     k = lambda i, j=0: {m: R[m]["k"].get(i, [0, 0, 0])[j] / 1e3 for m in X}               # bil USD
     c = lambda n, j, s=1e3: {m: R[m]["c"].get(n, [0] * 7)[j] / s for m in X}
     allc = {m: sum(R[m]["k"][i][0] for i in "bdhr") / 1e3 for m in X}
-    t = byq({"전체": allc, **{n: k(i) for i, n in KIND.items()}}); put(d, "imp", t, 20, 200)
+    put(d, "imp", bym({"전체": allc, **{n: k(i) for i, n in KIND.items()}}, nd=2), 5, 80, 100)                                        # 금액은 달마다
     big = ["아일랜드", "독일", "스위스", "이탈리아", "벨기에", "영국", "네덜란드", "프랑스", "덴마크", "인도", "싱가포르", "일본", "한국", "중국", "캐나다"]
     t = byq({n: c(n, 0) for n in big}, nd=2); rest = byq({"전체": allc}, nd=2)["v"]["전체"]
     t["v"]["기타"] = [round(a - sum(v[i] for v in t["v"].values()), 2) for i, a in enumerate(rest)]; put(d, "impc", t, 1, 80)
@@ -227,9 +227,8 @@ bil = lambda s: {k: v / 1e3 for k, v in s.items()}
 
 def made(d, raw):
     """공장 출하액(제약, 북미산업분류 3254)과 수입액. 최근 두세 달은 잠정치라 매달 다시 받는다"""
-    t = byq({"미국 공장 출하": bil(econ("M3", "25B", "VS"))}); M = imported(d, raw)
-    i = byq({"수입": {m: sum(e["k"][k][0] for k in "bdhr") / 1e3 for m, e in M.items()}}); I_ = dict(zip(i["x"], i["v"]["수입"])); x = [q for q in t["x"] if q in I_]
-    put(d, "made", {"x": x, "v": {"미국 공장 출하": t["v"]["미국 공장 출하"][:len(x)], "수입": [I_[q] for q in x]}}, 30, 200)
+    M = imported(d, raw); S = {"미국 공장 출하": bil(econ("M3", "25B", "VS")), "수입": {m: sum(e["k"][k][0] for k in "bdhr") / 1e3 for m, e in M.items()}}
+    put(d, "made", bym(S, nd=2), 10, 80, 100)
 
 
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
@@ -258,7 +257,7 @@ def fab(d, raw):
         g = re.match(r"([A-Z][a-z]{2})-(\d\d)[pr]?$", str(r[0]).strip())
         if g and int(g[2]) < 80:
             for n, k in (("화학·제약 공장", "Chemical"), ("병원", "Hospital"), ("의원·진료 건물", "Medicalbuilding")): S[n]["20%s-%02d" % (g[2], MON.index(g[1]) + 1)] = float(r[col.index(k)]) / 1e3
-    put(d, "fab", byq(S, nd=2), 3, 40)
+    put(d, "fab", bym(S, nd=2), 1, 15, 100)
 
 
 def firms(d, raw):

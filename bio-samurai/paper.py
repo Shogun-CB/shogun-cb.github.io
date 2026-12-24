@@ -219,12 +219,12 @@ def pdata(d, raw):
 
 # ---------- 미국 정부가 새로 연구비를 준 과제 ----------
 def nih(d, raw):
-    """미국 국립보건원이 새로 고른 연구 과제와, 그 가운데 제목이나 요약에 AI 가 나온 과제. 연구비를 준다고 알린 날로 센다. 큰 과제에 딸린 작은 과제는 뺀다.
+    """미국 국립보건원이 새로 고른 연구 과제와, 그 가운데 제목이나 요약에 AI 가 나온 과제. 연구비를 준다고 알린 날로 센다. 큰 과제에 딸린 작은 과제와, 같은 곳에 올라오는 식품의약국·질병통제예방센터·보훈부 과제는 뺀다.
     1초에 한 번만 물을 수 있어서 가장 오래된 것부터 한 번만 세어 raw 에 두고, 지난 네 분기만 이레에 한 번 다시 센다(뒤늦게 올라오거나 날짜가 고쳐지는 과제가 있다)"""
     R, x = raw.setdefault("nih", {}), quarters("1Q17", done(20))
     for q in x:
         if q in R and (q not in x[-4:] or (TODAY - datetime.date.fromisoformat(R[q][2])).days < 7): continue
-        a, b = [e.isoformat() for e in ends(q)]; c, n = {"award_notice_date": {"from_date": a, "to_date": b}, "award_types": ["1"], "exclude_subprojects": True}, []
+        a, b = [e.isoformat() for e in ends(q)]; c, n = {"award_notice_date": {"from_date": a, "to_date": b}, "award_types": ["1"], "exclude_subprojects": True, "agencies": ["NIH"]}, []
         for w in (c, {**c, "advanced_text_search": {"operator": "or", "search_field": "projecttitle,abstracttext", "search_text": '"machine learning" "deep learning" "artificial intelligence"'}}):
             j = get("https://api.reporter.nih.gov/v2/projects/search", json.dumps({"criteria": w, "limit": 1, "offset": 0, "include_fields": ["ProjectNum"]}).encode(), {"Content-Type": "application/json"}, timeout=90); n.append(json.loads(j)["meta"]["total"]); time.sleep(1.1)
         R[q] = [*n, TODAY.isoformat()]; keep(raw)

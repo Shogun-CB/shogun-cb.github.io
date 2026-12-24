@@ -309,7 +309,7 @@ def tenk(d, raw):
         if q not in R: R[q] = [len(filed(q, w)) for w in SAID.values()]; save("raw/medai.json", raw)
     T = [[sum(R[q][k] for q in x[i - 3:i + 1]) for i in range(3, len(x))] for k in range(3)]
     if T[0][-1] < 300 or not T[0][-1] >= T[1][-1] >= T[2][-1] > 0 or T[1][-1] < .5 * T[1][-2]: raise RuntimeError("연간 보고서 수가 이상함: %s" % [t[-2:] for t in T])
-    d["tenk"] = {"x": x[3:], "v": {n: [round(100 * b / a, 1) for a, b in zip(T[0], T[k])] for k, n in enumerate(SAID) if k}, "n": T[0]}
+    d["tenk"] = {"x": x[3:], "v": {n: [round(100 * b / a, 3) for a, b in zip(T[0], T[k])] for k, n in enumerate(SAID) if k}, "n": T[0]}          # 화면에서 반올림한다. 여기서 먼저 반올림하면 68.48 이 69 로 보인다
 
 
 # ---------- 깃허브에 새로 올라온 프로그램 ----------
