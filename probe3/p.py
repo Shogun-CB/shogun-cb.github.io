@@ -150,13 +150,18 @@ def jp():
     sys.path.insert(0, 'tech-samurai')
     import industry as I
     from live import filing
-    E = [l for l in I.sec_docs(1046179, ("6-K",)) if l[1] >= "2018-01-01" and l[1][5:7] in ("01", "04", "07", "10") and "11" <= l[1][8:10] <= "22"]
-    for f, d, r, a, doc, _ in E:
-        if d[:4] not in ("2019", "2022", "2024", "2026"): continue
-        x = filing(1046179, a); time.sleep(.12)
-        docs = re.findall(r"<TYPE>([^\n<]+)[\s\S]{0,300}?<FILENAME>([^\n<]+)", x)
-        if len(x) < 100000: continue
-        t = I.flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", x))
-        print("E", d, a, len(t), [z[1] for z in docs][:14])
-        for m in list(re.finditer(r"HPC|by [Pp]latform|3-nanometer|3nm", t))[:3]: print("    |", t[max(0, m.start() - 150):m.start() + 450])
+    for n, c in (("FTNT", 1262039), ("PANW", 1327567), ("ZS", 1713683), ("CHKP", 1015922), ("TENB", 1660280), ("QLYS", 1107843), ("OKTA", 1660134), ("CRWD", 1535527), ("NTSK", 2063196)):
+        try: L = I.sec_docs(c, ("8-K", "6-K"))
+        except Exception as e: print("!!", n, repr(e)[:200]); continue
+        L = [l for l in L if (l[0] == "6-K" or "2.02" in l[5]) and l[1] >= "2018-01-01"]
+        pick = [l for l in L if l[1][:4] in ("2018", "2021")][:2] + [l for l in L if l[1] >= "2024-01-01"][::4] + L[-2:]
+        print("##", n, len(L), L[-1][:2] if L else "")
+        for f, d, r, a, doc, it in pick:
+            t = I.flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(c, a))); time.sleep(.12)
+            M = [m.start() for m in re.finditer(r"[Bb]illings", t)]
+            print("@", n, d, r, len(M), "|", t[max(0, M[0] - 80):M[0] + 200] if M else "")
+            if M and d > "2026-07":
+                last = -999
+                for p in M[1:]:
+                    if p - last > 300: print("      ", t[max(0, p - 100):p + 320]); last = p
 globals()[sys.argv[1]]()
