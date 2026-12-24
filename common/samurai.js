@@ -15,7 +15,7 @@ const groups={};
 /* 차트 높이 한도. PC 는 제목부터 날짜까지 600px 안팎이라 노트북 한 화면에 들어온다. 숫자가 몰려도 이보다 길게 늘리지 않는다. 길어지면 오히려 읽기 어렵다(회원님 12/24) */
 const TALL=440;
 /* 점이 많아지면 숫자가 선에서 떨어져 쌓인다. 보이는 점이 cap 을 넘으면 주 → 달 → 분기까지만 묶어 평균을 찍고, 좁히면 원래 점으로 돌아온다. 분기 자료는 묶지 않는다. 반기·연 평균은 의미가 없다(회원님 12/24).
-   YoY 는 묶은 달끼리 다시 나눈다(yoy 가 남긴 raw). 진행 중인 달(part)은 다른 달과 섞지 않는다 */
+   YoY 는 묶은 달끼리 다시 나눈다(yoy 가 남긴 raw). 진행 중인 달(part)은 다른 달과 섞지 않는다. lastq: 달을 분기로 묶었을 때 석 달이 다 안 나온 마지막 분기를 집계 중으로 흐리게 그린다 */
 const BIN=[['월',s=>/^\d\d\.\d\d\.\d\d$/.test(s)&&`${s.slice(0,2)}년 ${+s.slice(3,5)}월`],['분기',s=>{const m=s.match(/^(\d\d)년 (\d+)월$/);return m&&Math.ceil(m[2]/3)+'Q'+m[1]}]];
 /* half: 폰에서 자릿수가 많은 차트만 반기까지 묶는다. 기간의 마지막 값(end)을 찍을 때만 쓴다 */
 const HALF=['반기',s=>{const m=s.match(/^(\d)Q(\d\d)$/);return m&&(m[1]<3?1:2)+'H'+m[2]}];
@@ -28,7 +28,7 @@ function pack(o,a,b,cap,ex=0){
  const val=(v,l)=>{const r=v.raw,ok=l.filter(i=>v[i]!=null);if(!ok.length)return null;if(o.end)return v[ok.at(-1)]; /* end: 평균 대신 묶은 기간의 마지막 값(사람 수처럼 시점의 값) */
   if(r){const q=ok.filter(i=>r[i+v.d]!=null&&r[i+v.d-v.k]>0),t=d=>q.reduce((c,i)=>c+r[i+v.d-d],0);if(q.length)return (t(0)/t(v.k)-1)*100}return ok.reduce((c,i)=>c+v[i],0)/ok.length};
  const pb=bin(o.part);
- return{...o,nm,of,bin,x,s:o.s.map(s=>({...s,v:use.map(l=>val(s.v,l)),fc:s.fc==null?s.fc:bin(s.fc)})),fc:o.fc==null?o.fc:bin(o.fc),cut:o.cut==null?o.cut:bin(o.cut),part:pb>=0&&pb<x.length&&lone(pb)?pb:-1,ev:(o.ev||[]).map(([i,n])=>[bin(i),n])}}
+ return{...o,nm,of,bin,x,s:o.s.map(s=>({...s,v:use.map(l=>val(s.v,l)),fc:s.fc==null?s.fc:bin(s.fc)})),fc:o.fc==null?o.fc:bin(o.fc),cut:o.cut==null?o.cut:bin(o.cut),part:pb>=0&&pb<x.length&&lone(pb)?pb:o.lastq&&nm=='분기별'&&b==o.x.length-1&&of.at(-1).length<3?x.length-1:-1,ev:(o.ev||[]).map(([i,n])=>[bin(i),n])}}
 /* slim: 두 줄로 나란히 놓는 작은 차트. 글자와 숫자를 폰 크기로 그리고, 높이는 그 값에 묶어 옆 차트와 맞춘다 */
 function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.slim&&!phone()?O.slim:TALL;if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc??=s.v.fc;s.gd=1}}); /* gd: 회사 가이던스(guide.js) */let o=O;
  const n=o.x.length,grp=groups[o.grp||Symbol()]??={a:0,b:0,init:0,list:[]};if(o.grp)groups[o.grp]=grp;

@@ -49,7 +49,7 @@ def put(d, k, t, lo=None, hi=None, days=150):
     fresh(t["x"][-1], days, k); a = next(iter(t["v"].values()))[-1]
     if a is None or lo is not None and not lo <= a <= hi: raise RuntimeError("%s 마지막 값이 이상함: %s" % (k, a))
     if any(len(v) != len(t["x"]) for v in t["v"].values()): raise RuntimeError("%s 길이가 안 맞음" % k)
-    d[k] = I.keep(d.get(k), t, k)
+    d[k] = t if "force" in sys.argv else I.keep(d.get(k), t, k)
 
 
 # ---------- 미국 통관 파일 ----------
@@ -343,8 +343,10 @@ def price(d, raw):
 
 
 def output(d, raw):
-    """미국 공장이 만든 의약품의 양(2017년 = 100, 계절 조정). 약값이 오르내린 것은 뺀 숫자"""
-    put(d, "out", bym({"의약품 생산량": fred("IPG3254S")["IPG3254S"]}), 60, 250, 110)
+    """미국 공장이 만든 의약품의 양(2022년 = 100, 계절 조정). 약값이 오르내린 것은 뺀 숫자. 연방준비제도가 몇 해마다 100 으로 두는 해를 바꾸므로 확인한다"""
+    s = fred("IPG3254S")["IPG3254S"]; m = sum(s.get("2022-%02d" % k, 0) for k in range(1, 13)) / 12
+    if abs(m - 100) > .5: raise RuntimeError("생산량을 100 으로 두는 해가 2022년에서 바뀜. 차트 단위(tabs.js)도 고칠 것: 2022년 평균 %.1f" % m)
+    put(d, "out", bym({"의약품 생산량": s}), 60, 250, 110)
 
 
 JOBS = [imp, made, fab, firms, dxlab, aiuse, hire, work, price, output]

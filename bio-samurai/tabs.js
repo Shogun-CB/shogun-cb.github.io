@@ -113,10 +113,10 @@ function drugT(p){const A=D.drug,x=A.x,src='회사 분기 보고서',b=v=>v.map(
 
 /* 미국 의약품 수입과 관세 */
 function impT(p){const A=D.imp,I_=D.impc,src='미국 통계청 통관 자료',o={def:16,defm:10,u:' bil USD',h:440,hm:420},cs=(V,c)=>Object.keys(c).map(n=>({n,c:c[n],v:V[n]})),big$=int,ph=q=>q?D.imph.p[D.imph.x.indexOf(q)]:D.imph.p.findLast(v=>v);let s=sec(p,'미국 의약품 수입');
- const e1=[[A.x.indexOf('2026-07'),'100% 관세 시작']];duo(s,'미국 의약품 수입','bil USD',src,'im',A.v['전체'],yoy(A.v['전체'],12),{x:mth(A.x),def:36,defm:20,cap:36,ev:e1,y:{def:36,defm:20,cap:36,ceil:100,floor:-60}});
+ const e1=[[A.x.indexOf('2026-07'),'100% 관세 시작']];duo(s,'미국 의약품 수입','bil USD',src,'im',A.v['전체'],yoy(A.v['전체'],12),{x:mth(A.x),def:36,defm:20,cap:36,lastq:1,ev:e1,y:{def:36,defm:20,cap:36,lastq:1,ceil:100,floor:-60}});
  say(s,['미국','세계에서 약을 가장 많이 사는 나라. 약값도 가장 비쌈'],['크게 튄 달','25년 3월은 관세가 붙기 전에 미리 들여온 약','25년 9월은 아일랜드에서 한꺼번에 들어온 비만약 원료'],['차트 뜻','제약사가 약을 미국 밖에서 만드는지 안에서 만드는지']);
  const c={'항체·백신 등 바이오의약품':[B,'바이오의약품'],'알약·주사제':[O,'알약·주사제'],'비만약 등 호르몬 원료':[G,'비만약 등 호르몬 원료'],'그 밖의 원료':[V,'그 밖의 원료']};
- card(s,'종류별 의약품 수입','단위: bil USD',src,{...o,x:mth(A.x),def:24,defm:14,cap:36,s:Object.keys(c).map(n=>({n:c[n][1],c:c[n][0],v:A.v[n]}))});
+ card(s,'종류별 의약품 수입','단위: bil USD',src,{...o,x:mth(A.x),def:24,defm:14,cap:36,lastq:1,s:Object.keys(c).map(n=>({n:c[n][1],c:c[n][0],v:A.v[n]}))});
  say(s,['바이오의약품','항체와 백신처럼 살아 있는 세포로 만든 약'],['호르몬 원료','비만약의 재료. 아일랜드에 있는 일라이릴리 공장에서 가장 많이 옴',...(ph()<ph('1Q25')*.5?[`회사가 세관에 적는 값이 1Q25 1g에 ${big$(ph('1Q25'))}달러에서 지금 ${big$(ph())}달러로 낮아져 금액이 급감함`]:[]),'들어온 양은 아래 무게로 봐야 함']);
  card(s,'비만약 등 호르몬 원료 수입 무게','단위: 톤',src,{...o,u:'톤',x:D.imph.x,s:cs(D.imph.v,{'아일랜드':B,'중국':O})});
  s=sec(p,'나라별 의약품 수입');pair(s,'아시아에서 들여온 의약품','bil USD',src,'ia',I_,[['한국',Y],['인도',O],['중국',P],['일본',V],['싱가포르',G]],{f:one,all:{h:440,hm:420}});
@@ -137,11 +137,11 @@ function fabT(p){const src='미국 통계청',W=D.uspp,F=D.fab,M=D.made;let s=se
   say(s,['공장과 설비','미국 제약사들이 미국 안에 가진 공장·장비의 장부값'],['차트 뜻','관세를 피하려고 미국에 공장을 정말 짓는지'])}
  if(D.cap){const R=roll(D.cap),N=Object.entries(R.v).sort((a,b)=>b[1].at(-1)-a[1].at(-1)).slice(0,6);card(s,'제약사별 공장·설비 투자, 최근 1년','단위: bil USD','미국 증권거래위원회 공시',{x:R.x,def:16,defm:10,u:' bil USD',f:sm,h:460,hm:440,s:N.map(([n,v],i)=>({n,c:LC[i],v}))});
   say(s,['공장·설비 투자','공장을 짓고 기계를 사는 데 쓴 돈. 미국 밖에 짓는 공장도 들어 있음'],...(N[0][0]=='일라이릴리'?[['일라이릴리','모자란 비만약을 더 만들려고 공장을 가장 많이 짓는 중']]:[]))}
- if(F){const v=F.v['화학·제약 공장'];duo(s,'화학·제약 공장 건설비','bil USD',src,'fb',v,yoy(v,12),{x:mth(F.x),def:36,defm:18,cap:36,y:{def:36,defm:18,cap:36}});
+ if(F){const v=F.v['화학·제약 공장'];duo(s,'화학·제약 공장 건설비','bil USD',src,'fb',v,yoy(v,12),{x:mth(F.x),def:36,defm:18,cap:36,lastq:1,y:{def:36,defm:18,cap:36,lastq:1}});
   say(s,['건설비','미국에서 공장을 짓는 데 쓴 돈','정부 통계가 화학 공장과 제약 공장을 나눠 주지 않음'])}
- if(M){s=sec(p,'미국 안 생산과 수입');card(s,'미국 공장 출하와 수입','단위: bil USD',src,{def:30,defm:16,cap:36,x:mth(M.x),u:' bil USD',h:TALL,hm:420,s:[{n:'미국 공장 출하',c:B,v:M.v['미국 공장 출하']},{n:'수입',c:O,v:M.x.map((q,i)=>{const h=D.imp?.v['비만약 등 호르몬 원료'][D.imp.x.indexOf(q)];return M.v['수입'][i]==null||h==null?null:M.v['수입'][i]-h})}]});
+ if(M){s=sec(p,'미국 안 생산과 수입');card(s,'미국 공장 출하와 수입','단위: bil USD',src,{def:30,defm:16,cap:36,lastq:1,x:mth(M.x),u:' bil USD',h:TALL,hm:420,s:[{n:'미국 공장 출하',c:B,v:M.v['미국 공장 출하']},{n:'수입',c:O,v:M.x.map((q,i)=>{const h=D.imp?.v['비만약 등 호르몬 원료'][D.imp.x.indexOf(q)];return M.v['수입'][i]==null||h==null?null:M.v['수입'][i]-h})}]});
   say(s,['공장 출하','미국 안에 있는 제약 공장이 만들어 내보낸 약'],['수입','비만약 원료는 뺌. 세관에 적는 값이 갑자기 낮아져 실제보다 크게 줄어 보임'],['차트 뜻','공장 출하가 늘고 수입이 줄면 생산이 미국으로 돌아온다는 뜻',...(D.inv&&D.inv.v['제약사'].at(-1)>=.985*Math.max(...D.inv.v['제약사'])?['25년에 미리 들여와 쌓아 둔 약이 아직 많아 단정하기는 이름']:[])])}
- if(D.out){const v=D.out.v['의약품 생산량'],x=D.out.x,w=now3(x,v),r=(w.v/at3(x,v)-1)*100;if(!M)s=sec(p,'미국 안 생산과 수입');duo(s,'미국 공장이 만든 의약품의 양','17년=100','미국 연방준비제도, 세인트루이스 연방준비은행(FRED)','ot',v,yoy(v,12),{x:mth(x),...MO(x),u:'',f:int,y:{...MO(x),f:pct}});
+ if(D.out){const v=D.out.v['의약품 생산량'],x=D.out.x,w=now3(x,v),r=(w.v/at3(x,v)-1)*100;if(!M)s=sec(p,'미국 안 생산과 수입');duo(s,'미국 공장이 만든 의약품의 양','22년=100','미국 연방준비제도, 세인트루이스 연방준비은행(FRED)','ot',v,yoy(v,12),{x:mth(x),...MO(x),u:'',f:int,y:{...MO(x),f:pct}});
   say(s,['의약품의 양','약값이 오르내린 것은 빼고 만든 양만 견준 지수'],['차트 뜻','미국 공장이 정말 약을 더 만드는지',`${w.t}은 ${Z0}보다 ${Math.round(Math.abs(r))}% ${r>=0?'더':'덜'} 만들었고, 1년 전보다는 ${Math.abs(w.y)<.5?'제자리':`${Math.round(Math.abs(w.y))}% ${w.y>0?'늘어남':'줄어듦'}`}`])}
  notes(p,[])}
 
@@ -207,7 +207,7 @@ function makeX(p,src){if(!D.make)return;const s=sec(p,'항체 약 공장이 사�
 /* 달 자료. 차트에는 달마다 넣고(넓게 보면 차트가 분기 평균으로 묶는다), 글과 표에는 석 달이 다 찬 분기 평균(qavg)이나 가장 새 달들의 평균(now3)을 쓴다 */
 const qavg=(x,v)=>{const q=[...new Set(x.map(qm))].filter(q=>x.filter(m=>qm(m)==q).length==3);return{x:q,v:q.map(k=>{const w=v.filter((e,i)=>e!=null&&qm(x[i])==k);return w.length?w.reduce((a,b)=>a+b,0)/w.length:null})}};
 const now3=(x,v)=>{const I_=x.map((_,i)=>i).filter(i=>qm(x[i])==qm(x.at(-1))&&v[i]!=null),n=I_.length,s=k=>I_.reduce((a,i)=>a+v[i-k],0),m=i=>+x[i].slice(5);return{t:n==3?qm(x.at(-1)):`${x.at(-1).slice(2,4)}년 ${n>1?m(I_[0])+'~':''}${m(I_.at(-1))}월`,v:s(0)/n,y:(s(0)/s(12)-1)*100}};
-const at3=(x,v,q=Z0)=>{const A=qavg(x,v);return A.v[A.x.indexOf(q)]},MO=(x,y=6,m=3)=>{const k=(+x.at(-1).slice(5)-1)%3+1;return{def:12*y-3+k,defm:12*m-3+k,cap:36}};
+const at3=(x,v,q=Z0)=>{const A=qavg(x,v);return A.v[A.x.indexOf(q)]},MO=(x,y=6,m=3)=>{const k=(+x.at(-1).slice(5)-1)%3+1;return{def:12*y-3+k,defm:12*m-3+k,cap:36,lastq:1}};
 /* 바이오가 AI 를 실제로 얼마나 쓰나: 단계별 논문, 회사, 실적 발표, 채용 */
 const qm=m=>`${Math.ceil(m.slice(5)/3)}Q${m.slice(2,4)}`,mth=x=>x.map(q=>`${q.slice(2,4)}년 ${+q.slice(5)}월`),pick=(A,c)=>Object.keys(c).filter(n=>A.v[n]).map(n=>({n,c:c[n],v:A.v[n]})),PM='미국 국립보건원 펍메드',GY='#c9d1d9';
 function useT(p){let s;
@@ -220,7 +220,7 @@ function useT(p){let s;
   say(s,['연구 과제','미국 국립보건원(NIH)이 대학과 병원에 새로 연구비를 준 과제'],['AI를 쓰는 과제','제목이나 요약에 AI가 나온 과제',`최근 1년 ${int(N.n.at(-1))}건`],['차트 뜻','새 약은 대학 연구에서 시작되는 일이 많음','그 연구가 AI를 얼마나 쓰는지',`${Z0} ${one(v[N.x.indexOf(Z0)])}%에서 ${N.x.at(-1)} ${one(v.at(-1))}%로 ${ud(v[N.x.indexOf(Z0)],v.at(-1))}`])}
  if(D.aitr){s=sec(p,'AI를 쓰는 임상시험');pair(s,'새로 등록된 AI 임상시험','건','미국 국립보건원 ClinicalTrials.gov','ar',D.aitr,[['해 보는 시험',B],['지켜보는 연구',O]],{min:20});
   say(s,['해 보는 시험','환자에게 AI 진단이나 AI 치료 안내를 실제로 써 보고 결과를 견줌'],['지켜보는 연구','환자 기록과 사진으로 AI가 맞게 읽는지만 확인함'],['시험 내용','AI 진단, 챗봇 상담, 재활 운동이 많고 대부분 병원과 대학이 함',...(D.aitr.llm?[`챗GPT 같은 대화형 AI를 쓰는 시험은 ${Z0} ${D.aitr.llm[D.aitr.x.indexOf(Z0)]}건에서 ${D.aitr.x.at(-1)} ${D.aitr.llm.at(-1)}건으로 ${ud(D.aitr.llm[D.aitr.x.indexOf(Z0)],D.aitr.llm.at(-1))}`]:[])],...(D.aitr.drug&&D.ct?[['신약 임상',`최근 1년 제약사가 새로 낸 ${sum4(D.ct.v['전체'])}건 가운데 AI를 쓴다고 적은 것은 ${sum4(D.aitr.drug)}건뿐`]]:[]))}
- if(D.aiuse){s=sec(p,'AI를 쓰는 회사');const A=D.aiuse;card(s,'지난 2주 동안 AI를 쓴 회사 비율','단위: %','미국 통계청 기업 조사',{x:mth(A.x),def:A.x.length-A.cut,defm:A.x.length-A.cut,all:1,cut:A.cut,...PC,h:460,hm:440,s:pick(A,{'연구·전문 서비스':B,'제약·화학 제조':Y,'의료':P,'전체 기업':GY}).map(e=>e.n=='제약·화학 제조'?{...e,n:'화학 제조(제약 포함)'}:e)});
+ if(D.aiuse){s=sec(p,'AI를 쓰는 회사');const A=D.aiuse;card(s,'지난 2주 동안 AI를 쓴 회사 비율','단위: %','미국 통계청 기업 조사',{x:mth(A.x),def:A.x.length-A.cut,defm:A.x.length-A.cut,all:1,cut:A.cut,lastq:1,...PC,h:460,hm:440,s:pick(A,{'연구·전문 서비스':B,'제약·화학 제조':Y,'의료':P,'전체 기업':GY}).map(e=>e.n=='제약·화학 제조'?{...e,n:'화학 제조(제약 포함)'}:e)});
   say(s,['자료','미국 통계청이 2주마다 전국 회사에 묻는 조사'],['연구·전문 서비스','회계, 법률, 컨설팅, IT 회사까지 든 업종. 연구소와 임상 대행은 그 일부'],['의료','병원, 의원, 진단 검사소'],...(()=>{const v=A.v['제약·화학 제조'],i=v.findIndex((e,k)=>k>=A.cut&&e!=null),b=v.at(-1);return i>=0&&b!=null&&i<v.length-3?[['화학 제조','제약, 페인트, 비료 회사가 모두 든 업종. 답한 회사가 적어 석 달 평균',`${mth([A.x[i]])[0]} ${Math.round(v[i])}%에서 ${mth([A.x.at(-1)])[0]} ${Math.round(b)}%로 ${b>v[i]*1.15?'늘어남':b<v[i]*.87?'줄어듦':'비슷함'}`]]:[]})(),['질문이 바뀐 때','25년 11월: 물건과 서비스 생산에서 모든 업무로 넓어져 그 앞과 이어 볼 수 없음','26년 10월: 질문 문구가 바뀌었지만 쓴다는 답은 거의 그대로'])}
  if(D.talk){s=sec(p,'회사가 말한 AI');card(s,'실적 발표문에서 AI를 사업으로 말한 회사','단위: %','미국 증권거래위원회 공시',{x:D.talk.x,def:20,defm:11,...PC,h:440,hm:420,s:pick(D.talk,{'의료기기·진단·장비':P,'병원·보험·서비스':T,'제약·바이오':Y})});
   say(s,['비율',`분야마다 큰 회사 25곳쯤 가운데 AI 제품이나 효과를 실적 발표문에 적은 회사`],['차트 뜻','AI가 실제 매출 이야기로 나오는지',`${D.talk.x.at(-1)}에 의료기기 회사는 ${Math.round(D.talk.v['의료기기·진단·장비'].at(-1))}%, 병원·보험은 ${Math.round(D.talk.v['병원·보험·서비스'].at(-1))}%, 제약·바이오는 ${Math.round(D.talk.v['제약·바이오'].at(-1))}%가 말함`])}
@@ -229,9 +229,9 @@ function useT(p){let s;
  if(D.hire){s=sec(p,'미국 채용과 일자리');const H=D.hire;
   card(s,'미국 직종별 채용 공고','단위: 20년 2월=100','인디드 채용연구소',{x:mth(H.x),...MO(H.x,5),f:int,h:460,hm:440,ev:[[H.x.indexOf('2022-11'),'챗GPT 공개']],s:pick(H,{'의사':G,'의료기사':V,'과학 연구직':O,'소프트웨어 개발':B,'의료 사무':P})});
   say(s,['과학 연구직','신약 연구원, 실험실 연구원'],...(H.v['의료 사무']?[['의료 사무','진료 기록 정리, 보험 청구, 접수']]:[]),['차트 뜻','AI가 사람 일을 대신하면 과학 연구직과 의료 사무 공고가 먼저 줄어야 함','둘 다 챗GPT가 나오기 전인 22년 초부터 줄기 시작해 AI 때문이라고 단정하기 어려움',...(()=>{const v=H.v['과학 연구직'],i=H.x.indexOf('2022-11'),w=v.slice(i),k=i+w.indexOf(Math.min(...w));return v.at(-1)>v[k]*1.1?[`과학 연구직 공고는 ${mth([H.x[k]])[0]}에 가장 적었다가 다시 늘어남`]:[]})()])}
- if(D.work){const W=D.work,t=W.x.map((_,i)=>Object.values(W.v).reduce((a,v)=>a+v[i],0)),Q=qavg(W.x,t),y=yoy(Q.v,4),z=now3(W.x,t),m=Math.max(...y.slice(-20)),k=e=>`${Math.floor(Math.round(e)/10)}만 ${Math.round(e)%10?Math.round(e)%10+'천 ':''}명`,w=(n,e)=>{const a=at3(W.x,W.v[n]),b=now3(W.x,W.v[n]);return`${e} ${Z0} ${k(a)}에서 ${b.t} ${k(b.v)}으로 ${b.v>a*1.01?'늘어남':b.v<a*.99?'줄어듦':'거의 그대로'}`};if(!D.hire)s=sec(p,'미국 채용과 일자리');
-  duo(s,'미국 6개 주 연구개발 회사 일자리','만 명','미국 노동통계국, 세인트루이스 연방준비은행(FRED)','wk',t.map(e=>e/10),yoy(t,12),{x:mth(W.x),...MO(W.x),f:v=>v.toFixed(1),y:{...MO(W.x),f:one}});
-  say(s,['연구개발 회사','신약 벤처, 연구소, 임상 대행 회사','바이오가 아닌 연구소도 들어 있음'],['6개 주','바이오 회사가 많은 캘리포니아, 매사추세츠, 펜실베이니아, 뉴저지, 뉴욕, 메릴랜드'],['차트 뜻','AI가 연구원 일을 대신하면 줄어야 하는 숫자',`한 해 ${Math.round(m)}%까지 늘던 일자리가 ${Q.x[y.findIndex((e,i)=>e!=null&&e<0&&i>Q.x.indexOf(Z0))]??''}부터 줄어들었고, ${z.t}은 1년 전${Math.abs(z.y)<.5?'과 거의 같음':`보다 ${one(Math.abs(z.y))}% ${z.y>0?'많음':'적음'}`}`,'줄기 시작한 때가 바이오 투자금이 크게 준 때와 겹침'],['주마다 다름',w('매사추세츠','보스턴이 있는 매사추세츠는'),w('캘리포니아','캘리포니아는')])}
+ if(D.work){const W=D.work,t=W.x.map((_,i)=>Object.values(W.v).reduce((a,v)=>a==null||v[i]==null?null:a+v[i],0)),Q=qavg(W.x,t),y=yoy(Q.v,4),z=now3(W.x,t),dn=y.findIndex((e,i)=>e!=null&&e<0&&i>Q.x.indexOf(Z0)),m=Math.max(...y.slice(0,dn)),k=e=>`${Math.floor(Math.round(e)/10)}만 ${Math.round(e)%10?Math.round(e)%10+'천 ':''}명`,w=(n,e)=>{const a=at3(W.x,W.v[n]),b=now3(W.x,W.v[n]);return`${e} ${Z0} ${k(a)}에서 ${b.t} ${k(b.v)}으로 ${b.v>a*1.01?'늘어남':b.v<a*.99?'줄어듦':'거의 그대로'}`};if(!D.hire)s=sec(p,'미국 채용과 일자리');
+  duo(s,'미국 6개 주 연구개발 회사 일자리','만 명','미국 노동통계국, 세인트루이스 연방준비은행(FRED)','wk',t.map(e=>e==null?null:e/10),yoy(t,12),{x:mth(W.x),...MO(W.x),f:v=>v.toFixed(1),y:{...MO(W.x),f:one}});
+  say(s,['연구개발 회사','신약 벤처, 연구소, 임상 대행 회사','바이오가 아닌 연구소도 들어 있음'],['6개 주','바이오 회사가 많은 캘리포니아, 매사추세츠, 펜실베이니아, 뉴저지, 뉴욕, 메릴랜드'],['차트 뜻','AI가 연구원 일을 대신하면 줄어야 하는 숫자',`한 해 ${Math.round(m)}%까지 늘던 일자리가 ${Q.x[dn]??''}부터 줄어들었고, ${z.t}은 1년 전${Math.abs(z.y)<.5?'과 거의 같음':`보다 ${one(Math.abs(z.y))}% ${z.y>0?'많음':'적음'}`}`,'줄기 시작한 때가 바이오 투자금이 크게 준 때와 겹침'],['주마다 다름',w('매사추세츠','보스턴이 있는 매사추세츠는'),w('캘리포니아','캘리포니아는')])}
  notes(p,[])}
 
 /* 연구실이 쓰는 AI: 도구, 논문 도우미, AI 손을 거친 논문, 새로 올라온 프로그램, 제약사 */

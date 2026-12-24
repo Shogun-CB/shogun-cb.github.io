@@ -10,7 +10,7 @@
 .u2{background:#A8202A}.u1{background:#E04A50}.u0{background:#33404c}.d1{background:#3f86c4}.d2{background:#1c4f7c}
 .grp:first-child{margin-top:12px}.grp h3 small{font-size:24px;font-weight:700;margin-left:8px}
 .ht thead th{font-size:19px}.ht tbody th{font-size:18px}.ht tbody th a{color:inherit;text-decoration:none}.ht tbody th a:hover{color:#FFCB05}.ht td{font-size:19px;height:33px}.ht .k{background:#1b232c}.ht tr.st>*{border-top:9px solid transparent;background-clip:padding-box}.ht tr.st td{height:42px}
-.ht thead th:nth-child(-n+2){text-align:left}.ht+.src{word-break:keep-all}.card h2{word-break:keep-all}.ht col.g{width:84px}.ht col.i{width:212px}
+.ht thead th:nth-child(-n+2){text-align:left}.src{word-break:keep-all}.card h2{word-break:keep-all}.ht col.g{width:84px}.ht col.i{width:212px}
 @media(min-width:601px) and (max-width:1000px){.ht thead th{font-size:14.5px}.ht tbody th{font-size:14.5px}.ht td{font-size:15px}.ht col.g{width:64px}.ht col.i{width:156px}}
 @media(max-width:600px){.grp h3 small{display:block;font-size:16px;margin:0}.ht thead th{font-size:12px}.ht tbody th{font-size:12.5px;letter-spacing:-.6px}.ht td{font-size:14px;height:29px}.ht tr.st td{height:38px}.ht col.g{width:46px}.ht col.i{width:109px}}
 @media(max-width:374px){.ht thead th{font-size:11px}}
@@ -51,9 +51,9 @@
 </style></head><body><div class="wrap">
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Bio Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
-<script src="../common/samurai.js?v=1235"></script>
+<script src="../common/samurai.js?v=1239"></script>
 <script src="map.js?v=1235"></script>
-<script src="tabs.js?v=1238"></script>
+<script src="tabs.js?v=1239"></script>
 <script>
 HW=.856;let D,X,SITE;const US='미국 증권거래위원회 공시',CNs='중국 거래소 공시',HK='홍콩 거래소 공시',KRs='금융감독원 공시';
 const at=(o,x=X)=>x.map(q=>o?.[q]??null),rev=n=>at(D.co[n].r),gr=n=>at(D.co[n].y),opm=n=>X.map(q=>{const e=D.co[n],r=e.r[q],o=e.o[q];return r&&o!=null&&!(n=='일루미나'&&qk(q)<qk('4Q24'))?o/r*100:null});
@@ -210,7 +210,7 @@ const AIX=()=>{const R=[],add=(ok,...r)=>ok&&R.push(r);
  add(D.ai?.pm,'연구','AI 신약 논문',B,D.ai?.pm?.x,D.ai?.pm?.v['AI 신약'],'편','ai','AI 신약 논문',1);
  add(D.nih,'연구','미국 정부 연구 과제에서 AI 비율',B,D.nih?.x,D.nih?.v['AI를 쓰는 과제'],'%','use',0,1);
  add(D.repo,'연구','새로 올라온 유전자 분석 프로그램',B,D.repo?.x,D.repo?.v['유전자 자료 분석'],'개','labai',0,1);
- const W_=D.work&&qavg(D.work.x,D.work.x.map((_,i)=>Object.values(D.work.v).reduce((a,v)=>a+v[i],0)/10));add(W_,'연구','미국 6개 주 연구개발 회사 일자리',B,W_?.x,W_?.v,'만 명','use',0,0,v=>v.toFixed(1));
+ const W_=D.work&&qavg(D.work.x,D.work.x.map((_,i)=>Object.values(D.work.v).reduce((a,v)=>a==null||v[i]==null?null:a+v[i]/10,0)));add(W_,'연구','미국 6개 주 연구개발 회사 일자리',B,W_?.x,W_?.v,'만 명','use',0,0,v=>v.toFixed(1));
  add(D.pstep,'설계','약 설계 논문에서 AI 비율',T,D.pstep?.x,D.pstep?.v['약 설계'],'%','use',0,1);
  add(D.ai?.dl,'설계','단백질 AI 모델 다운로드',T,D.ai?.dl?.x,D.ai?.dl?.v['전체'].map(v=>v>=1e4?v/1e4:null),'만','ai',0,1);
  add(1,'실험','트위스트 한 곳의 DNA 합성 매출',O,X,at(D.seg['트위스트']['DNA 합성·단백질']),' mil USD','dna',0,0);
