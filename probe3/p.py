@@ -146,20 +146,28 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import sys,re,time,json,subprocess,os,zipfile,io
+    import sys,re,time,json,urllib.request,urllib.parse
     sys.path.insert(0,'tech-samurai')
-    from industry import get
-    subprocess.run("pip install -q pypdf",shell=True)
-    import pypdf
-    s=open("probe3/dart.mjs").read().replace("_PL_","_CF_").replace("const had = read(new URL('raw/korea.json', import.meta.url).pathname).krx?.file || {};","const had = {};")
-    open("probe3/cf.mjs","w").write(s)
-    p=subprocess.Popen("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --silent --no-save --prefix /tmp/pw playwright@1.63.0; NODE_PATH=/tmp/pw/node_modules timeout 540 node probe3/cf.mjs /tmp/dartcf 3Q26 4Q25 3Q25 2Q25 1Q25 4Q23 3Q23 2Q23 1Q23 4Q21 3Q21 2Q21 1Q21 4Q19 3Q19 2Q19 1Q19 2Q26 1Q26",shell=True); p.wait()
-    for f in sorted(os.listdir("/tmp/dartcf")):
-        if not f.endswith("zip"): continue
-        z=zipfile.ZipFile("/tmp/dartcf/"+f)
-        for i in z.namelist():
-            n=i if "연결" in i else i.encode("cp437","replace").decode("cp949","replace")
-            if "연결" not in n: continue
-            for l in z.read(i).decode("cp949","replace").split("\n"):
-                if ("[005930]" in l or "[000660]" in l) and re.search(r"\t\s*유형자산의\s*(?:취득|증가)",l): c=l.split("\t"); print("CF",f[:4],c[1],c[7],[x.strip() for x in c[11:]])
+    from industry import flat, get
+    UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"
+    R={}
+    for a,b in (("20180401","20220401"),("20220401","20261224")):
+        q=dict(currentPage=1,maxResults=100,maxLinks=10,sort="date",series="desc",textCrpCik="00164779",textCrpNm="SK하이닉스",startDate=a,endDate=b,publicType=["A001","A002","A003"],finalReport="recent")
+        try:
+            x=urllib.request.urlopen(urllib.request.Request("https://dart.fss.or.kr/dsab007/detailSearch.ax",urllib.parse.urlencode(q,True).encode(),{"User-Agent":UA,"Referer":"https://dart.fss.or.kr/dsab007/main.do","X-Requested-With":"XMLHttpRequest"}),timeout=40).read().decode("utf8","replace")
+        except Exception as e: print("ERR",e); continue
+        L=re.findall(r'rcpNo=(\d{14})"[^>]*>(.*?)</a>',x,re.S); print(a,len(x),len(L))
+        for r,n in L: R[r]=re.sub(r"\s+"," ",re.sub("<[^>]+>"," ",n)).strip()
+    print(R)
+    for r,n in list(R.items())[:2]:
+        t0=time.time()
+        x=urllib.request.urlopen(urllib.request.Request("https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+r,headers={"User-Agent":UA}),timeout=40).read().decode("utf8","replace")
+        N=re.findall(r"node\d\['text'\] = \"(.*?)\";.*?node\d\['dcmNo'\] = \"(\d+)\";.*?node\d\['eleId'\] = \"(\d+)\";.*?node\d\['offset'\] = \"(\d+)\";.*?node\d\['length'\] = \"(\d+)\";.*?node\d\['dtd'\] = \"(.*?)\";",x,re.S)
+        for z in N:
+            if "재무제표" in z[0]: print(n,z)
+        z=next((z for z in N if re.sub(r"\s","",z[0]).endswith("연결재무제표")),None)
+        if z:
+            u="https://dart.fss.or.kr/report/viewer.do?rcpNo=%s&dcmNo=%s&eleId=%s&offset=%s&length=%s&dtd=%s"%(r,*z[1:])
+            y=flat(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA}),timeout=60).read())
+            print(len(y),[y[max(0,m.start()-60):m.start()+160] for m in re.finditer("유형자산의 ?취득",y)][:3],round(time.time()-t0))
 globals()[sys.argv[1]]()
