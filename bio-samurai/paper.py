@@ -182,7 +182,7 @@ def pmoda(d, raw):
 # ---------- 본문에 나온 AI 와 코드 ----------
 bd = lambda *w: any_("Body - All Words", *w)
 ack = lambda *w: any_("ACK", *w)                         # 감사의 글. 학술지들이 글쓰기에 AI 를 썼으면 여기에 이름과 판을 적으라고 한다
-HELP = {"챗GPT": ack("ChatGPT", "GPT-4", "GPT-4o", "GPT-5", "OpenAI"), "클로드": ack("Anthropic", "Claude Opus", "Claude Sonnet", "Claude AI", "Claude Code"), "제미나이": "(Gemini[ACK] AND Google[ACK])", "딥시크": ack("DeepSeek"), "코파일럿": ack("Copilot"), "퍼플렉시티": ack("Perplexity")}
+HELP = {"챗GPT": ack("ChatGPT", "GPT-4", "GPT-4o", "GPT-5", "OpenAI"), "클로드": ack("Anthropic", "Claude Opus", "Claude Sonnet", "Claude AI", "Claude Code"), "제미나이": ack("Gemini"), "딥시크": ack("DeepSeek"), "코파일럿": ack("Copilot"), "퍼플렉시티": ack("Perplexity")}
 TEXT = {"알파폴드": bd("AlphaFold*")}
 TOOL = {"엔엔유넷": bd("nnU-Net", "nnUNet"), "셀포즈": bd("Cellpose"), "딥랩컷": bd("DeepLabCut"), "볼츠·차이": bd("Boltz-1", "Boltz-2", "Boltz1", "Boltz2", "Chai-1"), "알에프디퓨전·프로틴MPNN": bd("RFdiffusion", "ProteinMPNN"), "토털세그멘테이터": bd("TotalSegmentator")}
 

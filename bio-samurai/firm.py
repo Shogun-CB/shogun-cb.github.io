@@ -251,6 +251,7 @@ def novo(raw):
                 k = re.search(r"Total (?:adjusted )?sales \| ([\d,]+)", t[m.end():m.end() + 4300]) if m else None
                 if v and k: A[q] = [sum(v.values()), num(k[1])]          # [세마글루타이드, 회사 전체]
                 print("노보", q, v, k and k[1], flush=True)
+    for q, v in (("2Q21", 8465), ("3Q21", 10752), ("4Q21", 13321)): A[q][0] = v          # 그때 표는 위고비를 삭센다와 한 줄에 묶어 적었다. 이듬해 보고서의 전년 칸 값
     return A
 
 
@@ -324,8 +325,8 @@ def asia(d, raw):
     H, A = json.loads(get(ES + "financials_hk_em.json", timeout=240))["stocks"], json.loads(get(ES + "financials_cn_a.json", timeout=240))["stocks"]
     q, h = {n: cumul((A if a else H)[c]["cum"], False) for n, (c, a) in CNQ.items()}, {n: cumul(H[c]["cum"], True) for n, c in CNH.items()}
     l = last(DUECN); l = l if l[0] in "24" else span("1Q18", l)[-2]
-    late = [n for n, e in q.items() if last(DUECN) not in e["r"]] + [n for n, e in h.items() if ("1H" if l[0] == "2" else "2H") + l[2:] not in e["r"]]
-    if late: raise RuntimeError("중국 회사 분기가 늦음 %s" % late)
+    late = [n for n, e in q.items() if last(DUECN if CNQ[n][1] else {**DUECN, 1: 65, 3: 65}) not in e["r"]] + [n for n, e in h.items() if ("1H" if l[0] == "2" else "2H") + l[2:] not in e["r"]]
+    if late: raise RuntimeError("중국 회사 분기가 늦음 %s" % late)          # 홍콩에만 상장한 CSPC 는 1·3분기를 45~61일 뒤에 낸다
     K, k = kr_stocks(), {}
     for n, c in KR.items():
         P = {p["label"]: p for p in K["kr:" + c]["points"] if re.fullmatch(r"\dQ\d\d", p["label"]) and qkey(p["label"]) >= qkey("1Q17")}; r, o = ({q: round(p[t] / 1e8, 1) for q, p in P.items() if p.get(t) is not None} for t in ("rev", "opi"))
@@ -428,12 +429,13 @@ def pharma(d, raw):
     x4 = [q for q in x if qkey(q) >= qkey("4Q18")]; mid = {q: [v for v in (R(n, q) for n in us if n != "모더나") if v] for q in x4}
     d["rnd"] = {"x": x, "v": {"연구개발비 합": [r1(sum(B[n]["d"][q] for n in us) / 1e3) if all(q in B[n]["d"] for n in us) else None for q in x]}, "n": len(us),
                 "s": {"매출 대비 (가운데 회사)": [r1(statistics.median(mid[q])) if len(mid.get(q, [])) > 8 else None for q in x]}}
-    xa = [q for q in x if qkey(q) >= qkey("4Q20")]; T = lambda k, L, q: (lambda v: sum(v) if None not in v else None)([ttm(B[n][k], q) for n in L])
+    n6 = ai + ["제너레이트", "아이앰빅"]; end = max((q for q in x if all(q in B[n][k] for n in ai for k in "rdo") and all(q in B[n]["d"] for n in n6)), key=qkey)          # AI 신약 회사는 제약사보다 늦게 발표한다. 여섯 곳이 다 낸 분기까지만. 뒤의 둘은 2026년 상장이고, 첫 보고서에 1년 전 분기도 같이 있어 YoY 가 된다
+    xa = [q for q in x if qkey("4Q20") <= qkey(q) <= qkey(end)]; T = lambda k, L, q: (lambda v: sum(v) if None not in v else None)([ttm(B[n][k], q) for n in L])
     d["aibio"] = {"x": xa, "v": {"매출": [r1(T("r", ai, q), 0) for q in xa], "연구개발비": [r1(T("d", ai, q), 0) for q in xa], "영업손실": [r1(-T("o", ai, q), 0) for q in xa]},
                   "s": {"제약사 연구개발비 대비": [r1(100 * T("d", ai, q) / T("d", us, q), 2) for q in xa]}, "who": ai}
-    n6 = ai + ["제너레이트", "아이앰빅"]; xr = [q for q in x if qkey(q) >= qkey("1Q20")]          # 뒤의 둘은 2026년 상장. 첫 보고서에 1년 전 분기도 같이 있어 YoY 가 된다
+    xr = [q for q in x if qkey("1Q20") <= qkey(q) <= qkey(end)]
     d["aird"] = {"x": xr, "v": {n: [B[n]["d"].get(q) for q in xr] for n in n6}, "y": {g: [(lambda a, b: r1(100 * (sum(a) / sum(b) - 1)) if None not in a + b else None)([B[n]["d"].get(q) for n in L], [B[n]["d"].get(ago(q)) for n in L]) for q in xr] for g, L in (("먼저 상장한 네 곳", ai), ("새로 상장한 두 곳", n6[4:]), ("여섯 곳", n6))}}
-    if d["rnd"]["v"]["연구개발비 합"][-1] is None or None in d["aibio"]["v"]["매출"][-4:]: raise RuntimeError("연구개발비 최근 분기가 빔")
+    if d["rnd"]["v"]["연구개발비 합"][-1] is None or qkey(end) < qkey(last(100)): raise RuntimeError("연구개발비 최근 분기가 빔")
 
 
 LEAN = {"머크": ["키트루다"], "일라이릴리": ["마운자로·젭바운드"], "노보노디스크": ["오젬픽·위고비"], "애브비 (휴미라)": ["휴미라"], "애브비 (스카이리치·린버크)": ["스카이리치", "린버크"], "길리어드": ["빅타비"], "버텍스": ["트리카프타"], "브리스톨": ["엘리퀴스"], "사노피": ["듀피젠트"]}
@@ -451,7 +453,7 @@ def lean(d, raw):
 
 # 단계마다 2018년부터 실적이 이어지는 회사. 묶음은 화면의 회사 지도와 같다
 CHAIN = {"제약사": PHARMA, "임상 대행": ["아이큐비아", "아이콘", "메드페이스", "타이거메드"], "비임상 대행": ["찰스리버", "파마론", "자오옌"], "생산": ["우시앱텍", "삼성바이오로직스", "아심켐", "웨스트"],
-         "실험 도구": ["써모피셔", "다나허", "애질런트", "워터스", "메틀러토레도", "일루미나", "아반토", "레비티", "바이오래드", "브루커", "레플리젠", "바이오테크네", "아젠타", "10x지노믹스", "트위스트"],
+         "실험 도구": ["써모피셔", "다나허", "애질런트", "워터스", "메틀러토레도", "일루미나", "아반토", "레비티", "바이오래드", "브루커", "레플리젠", "아젠타", "10x지노믹스", "트위스트"],
          "진단·환자 자료": ["나테라", "가던트", "베라사이트", "케어디엑스", "미리어드", "네오지노믹스", "어댑티브", "캐슬"]}
 
 

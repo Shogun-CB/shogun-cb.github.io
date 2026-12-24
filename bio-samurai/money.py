@@ -230,7 +230,7 @@ def show(d, k, v, start, nd=0, scale=1.0, late=80, low=0.0, jump=0.0, need=None)
 def pill(d, raw):
     Q = {w: quarter(s) for w, s in xb(raw).items() if any(w in o for o in DRUG.values())}
     Q.update(novo(raw)); Q["듀피젠트"], Q["엔허투"], Q["파운다요"] = dupi(raw), enh(raw), foun(raw)
-    def add(*n, base=None): return {q: sum(Q[w].get(q, 0) for w in n) for q in (Q[base] if base else set().union(*(Q[w] for w in n)))}
+    def add(*n): return {q: sum(Q[w].get(q, 0) for w in n) for q in set().union(*(Q[w] for w in n)) if all(q in Q[w] or qkey(q) < qkey(min(Q[w], key=qkey)) for w in n)}          # 팔기 시작한 약 가운데 하나라도 아직 발표 전인 분기는 뺀다
     pick = lambda *n: {w: Q[w] for w in n}
     show(d, "glp", pick("마운자로", "젭바운드", "오젬픽", "위고비"), "1Q18", 2, 1e3, jump=2.5)
     show(d, "oral", pick("리벨서스", "위고비 알약", "파운다요"), "1Q20", jump=4)
@@ -443,7 +443,7 @@ def lump(S): return {q: v for q, v in quarter(S or {}, 0).items() if v}
 
 def tidy(V, n):
     """회사가 스스로 쓴 연구비. 연구비 줄에 섞인 '밖에서 산 신약 후보 값' 과 실패한 신약의 장부 손실을 뺀다"""
-    r = quarter(V[n + " 연구비"]); out = lump(V.get(n + " 계약금"))
+    r = {**quarter(V[n + " 연구비"]), **load("raw/firm.json", {}).get("sec", {}).get(n, {}).get("d", {})}; out = lump(V.get(n + " 계약금"))          # 사업을 떼어내 작년 분기를 고쳐 낸 회사는 연간 − 세 분기가 어긋난다. 같은 날 낸 서류끼리 셈한 firm.py 값을 먼저 쓴다
     if n in ("머크", "존슨앤드존슨"): out = dict(collections.Counter(out) + collections.Counter(lump(V.get(n + " 산 약"))))          # 두 회사만 연구비 줄 안에 적는다
     for q, v in out.items():
         if q in r: r[q] -= v
@@ -475,7 +475,7 @@ def spend(d, raw):
     d["use"] = {"x": x[3:], "v": {w: [round(sum(four(S[n], q) for n in BIG) / 1e3, 1) for q in x[3:]] for w, S in U.items()}}
     if any(v < 5 for s in d["use"]["v"].values() for v in s[-4:]) or sum(d["buy"]["v"][n][-i] for n in BIG for i in (1, 2, 3, 4)) < 1: raise RuntimeError("제약사가 돈을 쓴 곳이 이상함 %s" % {w: s[-4:] for w, s in d["use"]["v"].items()})
     # 미국 상장 제약·바이오 전체. 큰 곳은 위의 값, 나머지는 프레임에서
-    R, B = raw.setdefault("rest", {}), bios(raw); last = min(late(), x[-1], key=qkey); skip = {str(CO[n]) for n in BIG} | {"1800"}          # 애보트는 의료기기·식품 회사
+    R, B = raw.setdefault("rest", {}), bios(raw); last = min(late(), x[-1], key=qkey); skip = {str(CO[n]) for n in BIG} | {"1800"}; A = {c: I.both_q(c, RND) for c in AI}          # 애보트는 의료기기·식품 회사. AI 신약 회사는 회사마다 따로 읽는다(갓 상장한 회사는 앞 세 분기가 없어 4분기 = 연간 − 아홉 달)
     for q in quarters("1Q18", last):
         if q in R and qkey(q) < qkey(back(last, 4)): continue          # 한 해 뒤 보고서의 작년 칸까지 채워지면 더 안 바뀐다
         F, N = flow(RND, q), [flow(RND, back(q, i)) for i in (1, -1, 4)]; L = []
@@ -484,7 +484,7 @@ def spend(d, raw):
             w = max(p.get(c, 0) for p in N)              # 회사를 사며 한꺼번에 적은 연구비(인사이트 3Q26 12억 달러)와 천 배로 잘못 적은 값(다이아딕 1Q21)은 앞뒤 분기와 지난해 같은 분기 가운데 큰 값으로 바꾼다
             if w > 0 and v - w > 4e8 and v > 1.9 * w: print("튄 연구비", q, c, round(v / 1e6), "→", round(w / 1e6), flush=True); v = w
             L.append(v)
-        ai = lambda by: round(sum(F.get(str(c), 0) for c, f in AI.items() if qkey(f) <= qkey(by)) / 1e6, 1)
+        ai = lambda by: round(sum(A[c].get(q, 0) for c, f in AI.items() if qkey(f) <= qkey(by)) / 1e6, 1)
         R[q] = [round(sum(L) / 1e6), len(L), ai(q), ai("3Q21")]
         if len(L) < 300: raise RuntimeError("연구비를 적은 회사가 너무 적음 %s" % q)
     y = quarters("1Q18", last); a, b, c = [sum(T[n][q] for n in BIG) for q in y], [R[q][0] for q in y], [R[q][2] for q in y]
@@ -613,7 +613,7 @@ def aistk(d, raw):
                 if k in R[q] and abs(R[q][k] / p - 1) > .02: raise RuntimeError("두 펀드의 주가가 다름 %s %s %s %s" % (q, k, R[q][k], p))
                 R[q][k] = p
             S[path] = q
-    x = quarters("4Q21", max((q for q in R if len(R[q]) > 2), key=qkey)); V = {}
+    x = quarters("4Q21", max((q for q in R if list(S.values()).count(q) > 1), key=qkey)); V = {}          # 두 펀드가 다 보고한 분기까지만
     if qkey(x[-1]) < qkey(done(75)): raise RuntimeError("펀드 보고서가 늦음 %s" % x[-1])
     for k in AIPX:
         w = [R[q].get(k) for q in x]

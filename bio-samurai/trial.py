@@ -215,11 +215,12 @@ def cand(d, raw):
         for e, C in new:
             if e[2] == 1: M[qof(e[0]), e[4]].append(any(b[2] > 1 and e[0] < b[0] <= late(e[0], 3) for c in C for b in way[c]))
         rate = lambda q, w: (lambda V: round(100 * sum(V) / len(V), 1) if len(V) >= 30 else None)([v for i in range(12, 16) for k in w for v in M[back(q, i), k]])
-        R = raw["cand"] = {"rule": RULE, "x": x[-1], "day": str(TODAY), "v": {
+        R = {"rule": RULE, "x": x[-1], "day": str(TODAY), "v": {
             "cand": {"x": x, "v": side(lambda q, w: sum(N[q, k] for k in w))}, "p3": {"x": x, "v": side(lambda q, w: sum(len(G[q, k]) for k in w))},
             "go3": {"x": x, "v": side(lambda q, w: round(statistics.median(last4(q, w)), 1) if "중국" not in w or qkey(q) >= qkey("1Q21") else None), "n": side(lambda q, w: len(last4(q, w)))},
             "move": {"x": x, "v": {"전체": [rate(q, ("중국", "한국", "그 밖")) for q in x], **side(rate)}}}}
         if min(sum(v[-1] for v in R["v"][k]["v"].values()) for k in ("cand", "p3")) < 20: raise RuntimeError("새 후보나 3상에 들어간 약이 너무 적음")
+        raw["cand"] = R                                  # 확인을 통과한 것만 남긴다. 먼저 남기면 다음 실행이 확인 없이 쓴다
     d.update(R["v"])
 
 

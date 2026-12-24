@@ -46,12 +46,13 @@ jobs:
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # 이번에 바뀐 파일만 옮긴다. 그 사이 남이 올린 다른 파일을 옛것으로 덮지 않는다
+          rm -rf /tmp/bio && mkdir /tmp/bio && cp --parents $(git diff --cached --name-only --diff-filter=d) /tmp/bio/
           for i in 1 2 3 4; do
-            rm -rf /tmp/bio && mkdir /tmp/bio && cp -r $F /tmp/bio/
             git commit -qm "바이오사무라이: 자료 갱신"
             git push -q origin HEAD:$GITHUB_REF_NAME && exit 0
             git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
-            cp -r /tmp/bio/* bio-samurai/
+            cp -r /tmp/bio/bio-samurai .
             git add $F
           done
           exit 1

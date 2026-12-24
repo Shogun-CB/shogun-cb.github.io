@@ -39,7 +39,7 @@ OLD = {"다나허", "레비티"}                           # 바뀌기 전 숫�
 # 앞 해 숫자를 고쳐 낸 회사는 어닝사무라이 4분기가 '고친 연간 - 고치기 전 9개월'로 계산돼 틀린다. 같은 기준끼리 뺀 값. 매출, 영업이익(천 USD)
 FIX = {"ICLR": {"4Q23": (2040603, 243533), "4Q24": (2061867, 330399), "4Q25": (2112517, 207847)}, "RGEN": {"4Q23": (166621, 9873)}, "A": {"3Q18": (1294000, 244000)}}
 # 사업을 판 뒤 앞 해 분기를 고쳐 낸 회사(서타라 26년 5월 규제 문서, 깅코 26년 4월 생물보안). 화면에는 그때 발표한 숫자를 두고, 고친 숫자는 이듬해 YoY 를 셀 때만 쓴다
-ORIG = {"CERT": {"2Q25": (104570, 9552), "3Q25": (104616, 3005), "4Q25": (103648, 836)}, "DNA": {"1Q25": (48318, -88968), "2Q25": (49604, -65541), "3Q25": (38837, -90017), "4Q25": (33396, -70752)}}
+ORIG = {"CERT": {"2Q25": (104570, 9552), "3Q25": (104616, 3005), "4Q25": (103648, 836), "1Q26": (106915, -4303)}, "DNA": {"1Q25": (48318, -88968), "2Q25": (49604, -65541), "3Q25": (38837, -90017), "4Q25": (33396, -70752)}}
 
 
 def co(d, raw):
@@ -146,6 +146,7 @@ def comap(d, raw):
     d["stage"] = {"x": x, "v": {g: [round(statistics.median(e[q]), 1) if len(e.get(q, [])) >= max(3, .6 * top[g]) else None for q in x] for g, e in G.items() if g not in ("유통", "AI 신약")}, "n": top}
     # 단계별 영업이익률: 회사들의 최근 1년 영업이익 합 ÷ 매출 합. 반기에 한 번 내는 회사는 다음 발표까지 앞의 값을 쓴다
     def marg(L, q):
+        if sum(q in e for e in L) < .6 * sum(back(q, 4) in e for e in L): return None          # 1년 전 이 분기에 있던 회사의 60% 이상이 발표해야 점을 찍는다
         z = [v for v in (next((e[k] for k in (q, back(q), back(q, 2)) if k in e), None) for e in L) if v]
         return round(100 * sum(o for _, o in z) / sum(r for r, _ in z), 1) if len(z) >= max(3, min(12, .6 * len(L))) else None
     d["marg"] = {"x": x, "v": {g: [marg(L, q) for q in x] for g, L in K.items() if g not in ("AI 신약", "진단·환자 자료")}}          # 두 단계는 새로 상장한 회사가 낄 때마다 크게 튄다
@@ -244,7 +245,8 @@ def nhp(d, raw):
 # ---------- 바이오 사모 투자금 ----------
 # 신고서의 '판 금액'에 현금이 아닌 것(합병 대가로 준 주식, 대출을 바꾼 주식)이 든 큰 신고서. 접수번호: 그중 현금
 CASH = {"0001739614-18-000001": 0, "0001070081-18-000069": 0, "0001770121-20-000003": 660e6, "0001851657-21-000002": 0, "0001578563-24-000186": 115.6e6, "0002028496-25-000001": 50e6,
-        "0001829802-26-000001": 200e6, "0002105633-26-000001": 0, "0000950172-26-000183": 0}
+        "0001829802-26-000001": 200e6, "0002105633-26-000001": 0, "0000950172-26-000183": 0,
+        "0001567619-23-000019": 474356988, "0001231919-23-000044": 210000248, "0001193125-25-291332": 285000000}          # 뒤의 셋은 합병에 딸렸지만 모두 현금
 
 
 def fd(d, raw):
@@ -261,6 +263,7 @@ def fd(d, raw):
             if r["INDUSTRYGROUPTYPE"] != "Biotechnology" or r["ISAMENDMENT"].lower() == "true": continue
             try: v = CASH.get(r["ACCESSIONNUMBER"], float(r["TOTALAMOUNTSOLD"] or 0))
             except ValueError: continue
+            if v >= 2e8 and r["ISBUSINESSCOMBINATIONTRANS"].lower() == "true" and r["ACCESSIONNUMBER"] not in CASH: raise RuntimeError("현금 투자가 아닐 수 있는 신고 %s %s %.0f백만 달러. 신고서를 읽고 CASH 에 현금만 적는다" % (k, r["ACCESSIONNUMBER"], v / 1e6))          # 합병에 딸린 큰 신고서는 절반쯤이 주식 교환이었다. 진짜 현금이면 전액을 적는다
             if v > 0: s += v; c += 1; big += v >= 1e8
         R[k] = [round(s / 1e6), c, big]; print("Form D", k, R[k], flush=True)
     x = quarters("1Q18", max(R, key=qkey))
@@ -453,7 +456,7 @@ def ai(d, raw):
 
 
 JOBS = [co, comap, seg, nhp, fd, ct, fda, pipe, ai]
-PART = {"korea": korea.JOBS, "base": JOBS, **{m.__name__: m.JOBS for m in (firm, trial, trade, medai, paper, money)}}          # 묶음마다 받아 둔 옛 분기를 raw/이름.json 에 따로 둔다
+PART = {"base": JOBS, **{m.__name__: m.JOBS for m in (firm, trial, trade, medai, paper, money)}}          # 묶음마다 받아 둔 옛 분기를 raw/이름.json 에 따로 둔다
 size = lambda o: sum(map(size, o.values() if isinstance(o, dict) else o)) if isinstance(o, (dict, list)) else o not in (None, 0, "")
 
 

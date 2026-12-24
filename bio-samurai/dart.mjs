@@ -1,6 +1,6 @@
 // 전자공시(OpenDART) '재무정보 일괄다운로드' 화면에서 상장사 전부의 손익계산서 파일을 받는다. 브라우저로 열어야 받아지는 화면이라 러너에 있는 크롬을 쓴다
 //   node bio-samurai/dart.mjs <저장할 폴더> [3Q26 2Q26 ...]
-// 분기를 안 적으면 raw/korea.json 을 보고 새로 올라온 분기만 받는다. 가장 최근 분기는 늦게 내거나 고쳐 낸 회사가 있어 파일이 바뀌면 일주일에 한 번 다시 받는다
+// 분기를 안 적으면 raw/korea.json 을 보고 새로 올라온 분기와 최근 1년에서 빠진 분기만 받는다. 가장 최근 분기는 늦게 내거나 고쳐 낸 회사가 있어 파일이 바뀌면 일주일에 한 번 다시 받는다
 import {createRequire} from 'module';
 import fs from 'fs';
 const {chromium} = createRequire(import.meta.url)('playwright');
@@ -22,7 +22,7 @@ for (const n of await p0.$$eval('[onclick*="_PL_"]', L => L.map(e => (e.getAttri
 await p0.close();
 const all = Object.keys(list).sort((x, y) => num(x) - num(y)), last = all.at(-1), newest = Object.keys(had).sort((x, y) => num(x) - num(y)).at(-1);
 const old = q => (Date.now() - Date.parse(had[q][1])) / 864e5 >= 7;
-const want = only.length ? only.filter(q => list[q]) : all.filter(q => newest && num(q) > num(newest) || q == last && had[q] && had[q][0] != list[q] && old(q));
+const want = only.length ? only.filter(q => list[q]) : all.filter(q => newest && !had[q] && num(q) > num(newest) - 4 || q == last && had[q] && had[q][0] != list[q] && old(q));
 console.log('올라온 분기', all[0], '~', last, '받을 분기', want.join(' ') || '없음');
 
 const bad = [], rest = ms => new Promise(f => setTimeout(f, ms));

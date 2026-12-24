@@ -171,7 +171,7 @@ def hosp(d, raw):
         if "대" in o: s["대"][q] = o["대"]; s["대"].setdefault(back(q, 4), o["전"])
         for k in ("새", "술"):
             if k in o: s[k][q] = o[k]
-    x = quarters("1Q18", max(s["새"], key=qkey)); v = {n: [s[k].get(q) for q in x] for k, n in (("새", "새로 놓은 로봇"), ("대", "깔려 있는 로봇"), ("술", "로봇 수술 건수 YoY"))}
+    x = quarters("1Q18", max(s["대"], key=qkey)); v = {n: [s[k].get(q) for q in x] for k, n in (("새", "새로 놓은 로봇"), ("대", "깔려 있는 로봇"), ("술", "로봇 수술 건수 YoY"))}
     check("다빈치", v["새로 놓은 로봇"], 100, len(x)); check("다빈치 설치", v["깔려 있는 로봇"], 4000, len(x)); check("다빈치 수술", v["로봇 수술 건수 YoY"], -30, len(x))
     P, a, y = raw.setdefault("robops", {}), {}, {}       # 수술 건수는 10-Q, 10-K 본문에 있다. 4분기는 연간에서 앞 세 분기를 뺀다
     for t in I.sec_docs(1035267, ("10-Q", "10-K")):

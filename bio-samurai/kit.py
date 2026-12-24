@@ -63,8 +63,10 @@ def kr_stocks():
     V, E, O = load("raw/korea.json", {}).get("krx", {}).get("v", {}), json.loads(get(ES + "financials_kr.json", timeout=240))["stocks"], {}
     if not V: return E
     for c in {k[:6] for k in V}:
-        k = "s" if c == "207940" or c + "c" not in V else "c"; T = {q: [None if a is None else a * 1e6 for a in v[:2]] for q, v in V[c + k].items()}; z = max(T, key=qkey); e = E.get("kr:" + c, {})
-        if e.get("basis") == {"c": "CFS", "s": "OFS"}[k]: T.update({p["label"]: [p["rev"], p.get("opi")] for p in e["points"] if p.get("rev") is not None and p["label"][1] == "Q" and qkey(p["label"]) > qkey(z)})
+        C = {} if c == "207940" else V.get(c + "c", {}); T = {q: [None if a is None else a * 1e6 for a in v[:2]] for q, v in {**V.get(c + "s", {}), **C}.items()}          # 연결을 내기 전 분기는 별도
+        if not T: continue
+        z = max(T, key=qkey); e = E.get("kr:" + c, {})
+        if e.get("basis") == ("CFS" if z in C else "OFS"): T.update({p["label"]: [p["rev"], p.get("opi")] for p in e["points"] if p.get("rev") is not None and p["label"][1] == "Q" and qkey(p["label"]) > qkey(z)})
         O["kr:" + c] = {"cur": "KRW", "points": [{"label": q, "end": ends(q)[1].isoformat(), "rev": T[q][0], "opi": T[q][1]} for q in sorted(T, key=qkey)]}
     return O
 
