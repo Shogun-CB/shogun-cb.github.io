@@ -146,42 +146,26 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import sys,re,time,json,subprocess,os,zipfile
+    import sys,re,time,json,subprocess,os,zipfile,io
     sys.path.insert(0,'tech-samurai')
     from industry import sec_docs, flat, get
-    import update as U
     from live import filing
-    js=r'''
-const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({channel:'chrome'}),c=await b.newContext({acceptDownloads:true,locale:'ko-KR'});
-const open=async()=>{const p=await c.newPage();await p.goto('https://opendart.fss.or.kr/disclosureinfo/fnltt/dwld/main.do',{timeout:60000});await p.waitForSelector('[onclick*="_CF_"]',{state:'attached',timeout:60000});return p};
-let p=await open();const L=await p.$$eval('[onclick*="_CF_"]',L=>L.map(e=>(e.getAttribute('onclick').match(/20\d\d_\dQ_CF_\d+\.zip/)||[])[0]).filter(Boolean));await p.close();
-for(const n of L.filter(n=>/^20(19|21|23|25|26)_/.test(n))){for(let i=0;i<2;i++){try{p=await open();const w=p.waitForEvent('download',{timeout:90000});w.catch(()=>{});await p.evaluate(n=>download_ext002('','','',n),n);await(await w).saveAs('/tmp/dartcf/'+n);await p.close();console.log(n);break}catch(e){console.log('ERR',n,e.message.split('\n')[0]);await p.close().catch(()=>{})}}await new Promise(f=>setTimeout(f,3000))}
-await b.close()})()'''
-    os.makedirs("/tmp/dartcf",exist_ok=True); open("/tmp/d.js","w").write(js)
-    r=subprocess.run("cd /tmp && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --silent --no-save --prefix /tmp/pw playwright@1.63.0 && NODE_PATH=/tmp/pw/node_modules timeout 600 node d.js",shell=True,capture_output=True,text=True); print(r.stdout[-3000:],r.stderr[-600:])
-    for f in sorted(os.listdir("/tmp/dartcf")):
-        z=zipfile.ZipFile("/tmp/dartcf/"+f)
-        for i in z.namelist():
-            n=i if "연결" in i else i.encode("cp437","replace").decode("cp949","replace")
-            if "연결" not in n: continue
-            for l in z.read(i).decode("cp949","replace").split("\n"):
-                if ("[005930]" in l or "[000660]" in l) and re.search(r"\t\s*유형자산의\s*취득",l): c=l.split("\t"); print("CF",f[:7],c[1],c[7],c[10],[x.strip() for x in c[11:]])
-    for n,c in (("마이크론",723125),("인텔",50863)):
-        print(n,U.quarters(c,["PaymentsToAcquirePropertyPlantAndEquipment","PaymentsToAcquireProductiveAssets"]))
-        for form,day,rep,acc,doc,it in sec_docs(c,("10-Q","10-K"))[-2:]:
-            t=flat(get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s"%(c,acc.replace("-",""),doc)))
-            for x in list(re.finditer(r"(?i)(?:expenditures for|additions to) property, plant,? and equipment",t))[:3]: print("  ",form,rep,t[max(0,x.start()-80):x.start()+300])
+    subprocess.run("pip install -q pypdf",shell=True)
+    import pypdf
+    for y in range(2018,2027):
+        for q in (1,2,3,4):
+            if (y,q)>(2026,3): continue
+            u="https://images.samsung.com/is/content/samsung/assets/global/ir/docs/%d_%dQ_conference_eng.pdf"%(y,q)
+            try:
+                b=get(u,timeout=25,tries=1); t=" ".join(p.extract_text() for p in pypdf.PdfReader(io.BytesIO(b)).pages); t=re.sub(r"\s+"," ",t)
+                print("S",y,q,len(b),[t[x.start()-0:x.start()+90] for x in re.finditer(r"Purchase of PP",t)][:2],[t[max(0,x.start()-60):x.start()+120] for x in re.finditer(r"Cash flows from operating activities",t)][:1])
+            except Exception as e: print("S",y,q,"ERR",str(e)[-90:])
     def F(cik,acc): return flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(cik,acc)))
-    for z in sec_docs(1046179,("6-K",)):
-        if not re.match(r"\d{4}-(01|04|07|10)-(0[89]|1\d|2[0-3])",z[1]) or z[1]<"2018-01": continue
-        t=F(1046179,z[3])
-        m=re.search(r"Capital expenditures ?((?:\([\d.,]+\) ?){2,4})",t)
-        if not m: continue
-        print("T",z[1],m[1],"|",re.findall(r"(?i)net revenue ?\(US\$ ?billions?\)[^A-Za-z]{0,60}",t)[:2],"|",re.findall(r"Net Revenue [\d.,]+ ?[\d.,]+[^A-Za-z]{0,50}",t)[:2],"|",[t[x.start()-10:x.start()+110] for x in re.finditer(r"(?i)exchange rate",t)][:3])
-    for i in ("DEXTAUS","DEXKOUS"):
-        r=[l.split(",") for l in get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=2017-01-01"%i).decode().splitlines()[1:]]
-        Q={}
-        for a,b in r:
-            if b not in("","."): Q.setdefault("%dQ%s"%((int(a[5:7])+2)//3,a[2:4]),[]).append(float(b))
-        print(i,r[-1],{q:round(sum(v)/len(v),2) for q,v in Q.items()})
+    for form,day,rep,acc,doc,_ in sec_docs(1046179,("6-K",)):
+        md=day[5:]
+        if not "2019-05-01"<day<"2023-03-15" or not ("02-10"<=md<="03-15" or "05-08"<=md<="05-25" or "08-08"<=md<="08-25" or "11-08"<=md<="11-25"): continue
+        t=F(1046179,acc)
+        if len(t)<100000: continue
+        for x in list(re.finditer(r"(?:Acquisitions?|Payments?|Purchases?) (?:of|for)[: ]{1,3}.{0,400}?Property, plant and equipment \(? ?[\d,]+[^A-Za-z]{0,80}",t))[:2]: print("T",day,len(t),x[0][-140:])
+        m=re.search(r"CASH FLOWS.{0,300}",t); print("    ",m and m[0][:200])
 globals()[sys.argv[1]]()
