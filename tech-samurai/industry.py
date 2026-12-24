@@ -29,6 +29,7 @@ fcf     미국 증권거래위원회: 보안 6사 현금흐름과 직원 주식 
 book    미국 증권거래위원회 8-K: 액센츄어·코그니전트 신규 수주
 tsm     미국 증권거래위원회 6-K: TSMC 분기 연결 보고서의 용도별·공정별 매출
 amat    미국 증권거래위원회 8-K: 어플라이드 장비 매출의 파운드리·로직, 디램, 낸드 구분
+gast    미국 증권거래위원회 10-Q·10-K·8-K: GE버노바 가스터빈 수주·출하·신규 계약, 수주잔고와 슬롯 예약(GW)
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
 metad   미국 증권거래위원회 8-K·10-Q: 메타 광고 매출, 광고 노출 수·평균 단가 증감률
 gads    미국 증권거래위원회 10-Q: 구글 검색 광고 클릭 수·클릭당 단가 증감률, 검색 매출
@@ -939,6 +940,60 @@ def metad(d, raw):
     d["metad"] = keep(d.get("metad"), table({"광고 매출": g, "노출 수": c, "평균 단가": p}, 1), "metad")
 
 
+def gast(d, raw):
+    """GE버노바 가스터빈(GW). 수주·출하는 분기 보고서 표(4Q는 연간에서 1~9월을 뺀다), 신규 계약·수주잔고·슬롯 예약은 실적 보도자료 문장(1Q25부터).
+    수주에는 예전에 맺은 슬롯 예약이 정식 주문으로 바뀐 것도 들어 있어, 새 수요는 신규 계약(슬롯 예약 포함)으로 본다"""
+    from live import filing
+    A = raw.setdefault("gast", {})
+    for form, day, rep, acc, doc, items in sec_docs(1996810, ("10-Q", "10-K", "8-K")):
+        if acc in A: continue
+        if form == "8-K":
+            if day < "2025-04-01" or not ("2.02" in items or "2.01" in items): continue      # 2Q25 보도자료는 2.01 로 접수됐다
+            t = flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(1996810, acc)))
+            G = r"(?: ?GW| gigawatts)?"
+            both = re.search(r"Gas Power equipment backlog and slot reservation agreements (?:grew|increased|declined|decreased|fell|remained)[^.]{0,30}? (?:to|at) (\d+) GW", t)
+            m = re.search(r"backlog (?:growth|decline|decrease|increase|reduction|remaining|growing|declining)[^.]{0,30}?(?:from \d+" + G + r" to|at) (\d+) GW[^.]{0,60}? slot reservation agreements (?:from \d+" + G + r" to|(?:remaining )?at) (\d+) GW", t)
+            m = m or re.search(r"(\d+) gigawatts of Gas Power equipment in backlog, with (\d+) gigawatts of slot reservation", t)      # 1Q25 만 문장이 다르다
+            n = re.search(r"Signed (?:just over |over |nearly |approximately |about )?(\d+) gigawatts (?:\(GW\) )?of new gas equipment contracts", t)
+            if not m or not (both or day < "2025-06-01") or not (n or day < "2025-06-01"):
+                if "2.02" in items: raise RuntimeError("GE버노바 %s 보도자료에서 가스터빈 잔고 문장을 못 읽음" % day)
+                A[acc] = None; continue
+            b, s = int(m[1]), int(m[2])
+            if both and abs(b + s - int(both[1])) > 1: raise RuntimeError("GE버노바 %s 잔고 합계가 안 맞음 %s %s %s" % (day, b, s, both[1]))
+            y, mo = int(day[:4]), (int(day[5:7]) - 1) // 3
+            A[acc] = {"q": "%dQ%02d" % (mo or 4, (y if mo else y - 1) % 100), "b": b, "s": s, "n": n and int(n[1])}
+        else:
+            t = flat(get("https://www.sec.gov/Archives/edgar/data/1996810/%s/%s" % (acc.replace("-", ""), doc)))
+            y, n = int(rep[:4]), int(rep[5:7]) // 3 if form == "10-Q" else 0
+            yr = {0: [y, y - 1, y - 2], 1: [y, y - 1]}.get(n, [y, y - 1] * 2)
+            A[acc] = {"y": y, "k": n}
+            for k, lab in (("o", "Orders"), ("r", "Sales")):
+                m = re.search(r"(?<!Wind )" + lab + r" in units ((?:20\d\d ){2,4})Gas Turbines .{0,220}?Gas Turbine Gigawatts ((?:[\d.]+ ){2,4})", t, re.I)
+                if not m and k == "o" and rep == "2024-03-31": continue                       # 첫 보고서에는 출하만 있다
+                if not m or [int(z) for z in m[1].split()] != yr or len(m[2].split()) != len(yr): raise RuntimeError("GE버노바 %s 보고서에서 가스터빈 GW를 못 읽음" % rep)
+                A[acc][k] = [float(z) for z in m[2].split()]
+        print("가스터빈", form, day, A[acc], flush=True)
+        time.sleep(.12)
+    B, O = {"수주잔고": {}, "슬롯 예약": {}, "합계": {}}, {"신규 계약": {}, "수주": {}, "출하": {}}
+    for a in sorted(filter(None, A.values()), key=lambda a: qkey(a["q"]) if "q" in a else a["y"] % 100 * 4 + (a["k"] or 4) - 1):
+        if "q" in a:
+            B["수주잔고"][a["q"]], B["슬롯 예약"][a["q"]], B["합계"][a["q"]] = a["b"], a["s"], a["b"] + a["s"]
+            if a["n"]: O["신규 계약"][a["q"]] = a["n"]
+    for k, n in (("o", "수주"), ("r", "출하")):
+        X, N = O[n], {}
+        for a in sorted((a for a in A.values() if a and k in a), key=lambda a: (a["y"], a["k"] or 4)):
+            for i in range(len(a[k]) if not a["k"] else 2):
+                yy = a["y"] - i
+                if a["k"]:
+                    X["%dQ%02d" % (a["k"], yy % 100)] = a[k][i]
+                    if a["k"] == 2: X.setdefault("1Q%02d" % (yy % 100), a[k][2 + i] - a[k][i])
+                    if a["k"] == 3: N[yy] = a[k][2 + i]
+                elif yy in N: X["4Q%02d" % (yy % 100)] = a[k][i] - N[yy]
+        if any(v <= 0 for v in X.values()): raise RuntimeError("GE버노바 가스터빈 %s 값이 이상함 %s" % (n, X))
+    d["gasb"] = keep(d.get("gasb"), table(B, 1, "1Q25"), "gasb")
+    d["gaso"] = keep(d.get("gaso"), table(O, 1, "1Q23", nd=1), "gaso")
+
+
 def fbil(d, raw):
     """포티넷 청구액(매출 + 이연수익 증가분)과 매출, 다음 분기 청구액 가이던스. 실적 보도자료의 청구액 계산표에서 읽는다"""
     from live import filing
@@ -1600,7 +1655,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
 def stale(d):
@@ -1614,7 +1669,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
