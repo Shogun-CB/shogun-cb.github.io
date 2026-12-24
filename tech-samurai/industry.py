@@ -1101,11 +1101,11 @@ def fabc(d, raw):
             if a[:2] == "FY" and all(f) and abs(sum(f) / v - 1) > .01: raise RuntimeError("삼성전자 %s 연간 설비투자가 안 맞음 %s %s" % (a, f, v))
     # SK하이닉스: 전자공시의 분기·반기·사업보고서 목록에서 새 보고서를 찾아 연결 현금흐름표를 읽는다
     def web(u, q=None):
-        for i in range(6):                                                                        # 자주 끊긴다
-            try: return urllib.request.urlopen(urllib.request.Request("https://dart.fss.or.kr/" + u, q and urllib.parse.urlencode(q).encode(), {"User-Agent": U.UA, "Referer": "https://dart.fss.or.kr/dsab007/main.do"}), timeout=30).read().decode("utf-8", "replace")
+        for i in range(15):                                                                       # 자주 끊긴다
+            try: return urllib.request.urlopen(urllib.request.Request("https://dart.fss.or.kr/" + u, q and urllib.parse.urlencode(q).encode(), {"User-Agent": U.UA, "Referer": "https://dart.fss.or.kr/dsab007/main.do"}), timeout=10).read().decode("utf-8", "replace")
             except OSError:
-                if i == 5: raise
-                time.sleep(3)
+                if i == 14: raise
+                time.sleep(1.5)
     B = [("20180401", "20220401"), ("20220401", datetime.date.today().strftime("%Y%m%d"))]
     for a, b in B if len(hx) < 30 else B[1:]:
         s = web("dsab007/detailSearch.ax", [("currentPage", 1), ("maxResults", 100), ("maxLinks", 10), ("sort", "date"), ("series", "desc"), ("textCrpCik", "00164779"), ("textCrpNm", "SK하이닉스"),

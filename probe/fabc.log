@@ -1,2 +1,0 @@
-::warning::fabc 갱신 실패 (기존 값 유지): URLError(TimeoutError('timed out'))
-::error::fabc 갱신 실패 (기존 값 유지): URLError(TimeoutError('timed out'))
