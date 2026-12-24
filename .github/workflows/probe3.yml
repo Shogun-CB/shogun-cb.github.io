@@ -14,4 +14,4 @@ jobs:
       matrix: {j: [jp]}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q openpyxl playwright pypdf cryptography; [ "${{ matrix.j }}" != "sc health" ] || playwright install --with-deps chromium >/dev/null; python3 -u probe3/p.py ${{ matrix.j }}
+      - run: pip install -q pillow openpyxl playwright pypdf cryptography; [ "${{ matrix.j }}" != "sc health" ] || playwright install --with-deps chromium >/dev/null; python3 -u probe3/p.py ${{ matrix.j }}

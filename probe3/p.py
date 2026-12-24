@@ -146,16 +146,36 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import sys,re,time
-    sys.path.insert(0,"tech-samurai")
-    import industry as I
-    from live import filing
-    for n,cik,lo,hi,F in (("SNDK",2023554,"2024-11-01","2026-02-28",("8-K",)),("SNDK-Q",2023554,"2024-11-01","2025-12-28",("10-Q","10-K","10-12B","10-12B/A")),("MRVL",1835632,"2021-04-01","2022-06-30",("8-K",)),("MRVL0",1058057,"2020-01-01","2021-06-30",("8-K",))):
-        for form,day,rep,acc,doc,items in I.sec_docs(cik,F):
-            if not lo<=day<=hi or (form=="8-K" and "2.02" not in items and "7.01" not in items): continue
-            t=I.flat(filing(cik,acc))
-            print("@@",n,form,day,rep,items,len(t))
-            pat=r"(?:Cloud|Datacenter) \$? ?[\d,]+ " if "SNDK" in n else r"Data [Cc]enter \$? ?[\d.,]+"
-            for m in list(re.finditer(pat,t))[:3]: print("   >",t[max(0,m.start()-330):m.end()+200])
-            time.sleep(.2)
+    import base64,time
+    from PIL import Image
+    B="https://blog.checkpoint.com/?p="
+    L=[]
+    for k in ("","2","3"):
+        try: L+=re.findall(r"<loc>(https://blog\.checkpoint\.com/[^<]+)</loc>",get("https://blog.checkpoint.com/post-sitemap%s.xml"%k).decode())
+        except Exception as e: print("!!map",k,e)
+    print("@@MAP",len(L))
+    for u in L:
+        if re.search(r"(cyber-?attack|attacks?-|weekly).*(increase|rise|surge|average|weekly|percent|peak|week)|q[1-4]-20|quarter|snapshot",u) and not re.search("2026",u): print("  U",u[28:200])
+    P=[27293,27616,243203,243448,244606,245094,245549,245975,246328,246720]
+    X=[u for u in L if re.search("38-increase-in-2022|global-cyberattacks-continue-to-rise|july-snapshot|q2-snapshot|threats-september-2025|in-october-2025|in-november-2025|in-december-2025",u)]
+    seen=set()
+    for u in [B+str(p) for p in P]+X:
+        try: b=get(u).decode("utf-8","replace")
+        except Exception as e: print("!!",u,e); continue
+        t=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<script.*?</script>","",b))))
+        print("@@",u,re.findall(r"<title>([^<]*)",b)[:1],len(b))
+        for m in list(re.finditer(r"(?i)[^.]*\b(?:\d[,.]?\d{3}|\d\.\dK|8\d\d|9\d\d)\b[^.]*(?:week|organi)[^.]*\.?[^.]*\.",t))[:6]: print("   >",m[0][:420])
+        n=0
+        for im in dict.fromkeys(re.findall(r'https://blog\.checkpoint\.com/wp-content/uploads/[^"\s\\ ]+?\.(?:png|jpg|jpeg)',b)):
+            im0=re.sub(r"-\d+x\d+(?=\.\w+$)","",im)
+            if im0 in seen: continue
+            seen.add(im0); print("   IMG",im0)
+            if n>=2 or not re.search(r"2021-\d|sum\d|q\d-\d|[Aa]ttack|[Gg]lobal|graph|chart|week",im0): continue
+            try:
+                g=Image.open(io.BytesIO(get(im0))).convert("RGB"); g.thumbnail((900,900)); o=io.BytesIO(); g.save(o,"JPEG",quality=55); s=base64.b64encode(o.getvalue()).decode()
+                n+=1; print("<<B64 %s"%im0.split("/")[-1])
+                for i in range(0,len(s),4000): print(s[i:i+4000])
+                print("B64>>")
+            except Exception as e: print("   !img",e)
+        time.sleep(4)
 globals()[sys.argv[1]]()
