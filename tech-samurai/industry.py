@@ -1170,6 +1170,8 @@ def pltr(d, raw):
                 a["u"] = [mil(m[1], m[2]) if m[1] else None, int(m[0])]
                 if not mo and len(L) > 1 and [z for z in L if z[1]][1:]: a["y"] = mil(*[z for z in L if z[1]][1][1:])        # 4분기 보도자료에는 한 해 금액도 있다
             elif day > "2021-04": raise RuntimeError("팔란티어 %s 보도자료에서 미국 민간 매출을 못 읽음" % day)
+            m = re.search(r"U\.?S\.? government revenue grew (\d+)% (?:year-over-year|y/y)", t)
+            if m: a["v"] = [None, int(m[1])]
             T, g = r"(?:total contract value \(“TCV”\)|TCV)", r"(?:, (up|down) (\d+)% year-over-year)?"
             for k, w in (("c", r"U\.?S\.? commercial "), ("t", r"(?<!commercial )")):
                 m = re.search(r"\$([\d.,]+) (million|billion) of " + w + T + g, t) or re.search(w + T + r" of \$([\d.,]+) (million|billion)" + g, t)
@@ -1210,7 +1212,13 @@ def pltr(d, raw):
     if any(v <= 0 for s in S.values() for v in s.values()): raise RuntimeError("팔란티어 부문별 매출이 이상함 %s" % S)
     d["pltr"] = keep(d.get("pltr"), table(S, 1, "1Q20", nd=1), "pltr")
     if any(None in v for v in d["pltr"]["v"].values()): raise RuntimeError("팔란티어 부문별 매출에 빈 분기가 있음")
-    d["pltc"] = keep(d.get("pltc"), table({"전체": back("t"), "미국 민간": back("c")}, 1e3, "4Q23", nd=2), "pltc")
+    T = {"전체": back("t"), "미국 민간": back("c")}
+    d["pltc"] = keep(d.get("pltc"), table(T, 1, "4Q23"), "pltc")
+    # YoY 는 회사가 밝힌 값이 있으면 그것을 쓴다(금액이 백만 달러로 반올림돼 다시 세면 1%p 어긋난다)
+    said = lambda k: {a["q"]: a[k][1] for a in P if a.get(k) and a[k][1] is not None}
+    grow = lambda s: {q: (v / s[ago(q)] - 1) * 100 for q, v in s.items() if ago(q) in s}
+    d["pltry"] = keep(d.get("pltry"), table({n: {**grow(s), **{q: v for q, v in said({"미국 민간": "u", "미국 정부": "v"}.get(n, "-")).items() if q in s and ago(q) in s}} for n, s in S.items()}, 1, "1Q20"), "pltry")
+    d["pltcy"] = keep(d.get("pltcy"), table({n: {**grow(s), **said("tc"[n != "전체"])} for n, s in T.items()}, 1, "4Q23"), "pltcy")
 
 
 def fbil(d, raw):
@@ -1874,7 +1882,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
 def stale(d):
