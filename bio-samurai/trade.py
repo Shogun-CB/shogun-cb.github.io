@@ -1,4 +1,4 @@
-"""미국 의약품 수입과 관세, 제약 공장, AI 를 쓰는 회사 비중과 채용 공고. 모두 미국 통계청 자료이고 채용 공고만 인디드
+"""미국 의약품 수입과 관세, 제약 공장, 약값, 연구개발 일자리, AI 를 쓰는 회사 비중. 채용 공고는 인디드, 약값·일자리·생산량은 세인트루이스 연방준비은행(FRED), 나머지는 미국 통계청 자료
 
 imp     미국 의약품 수입: 종류별·나라별, 실제로 걷은 관세, 비만약 원료의 무게와 세관에 적은 값 (통관 파일)
 made    미국 제약 공장 출하액과 의약품 수입액 (제조업 조사 M3)
@@ -6,7 +6,10 @@ fab     미국 화학·제약 공장 건설비 (건설 조사 C30)
 firms   미국 제약사가 가진 공장·설비의 장부값, 제약사와 도매상이 쌓아 둔 의약품 (기업 재무 조사 QFR, 도매 조사 MWTS)
 dxlab   미국 진단 검사소 매출 (분기 서비스 조사 QSS)
 aiuse   AI 를 쓰는 회사 비중: 의료·제약·연구 업종 (기업 동향 조사 BTOS)
-hire    직종별 채용 공고: 연구직·의료직과 소프트웨어 개발 (인디드 채용연구소, CC BY 4.0)"""
+hire    직종별 채용 공고: 연구직·의료직과 소프트웨어 개발 (인디드 채용연구소, CC BY 4.0)
+work    연구개발 회사 일자리: 바이오 회사가 많은 여섯 주, 달마다 (노동통계국)
+price   처방약 출고가와 전체 물가 지수, 달마다 (노동통계국)
+output  미국 공장이 만든 의약품의 양, 달마다 (연방준비제도 산업생산지수)"""
 import collections, concurrent.futures, csv, datetime, io, json, os, re, struct, sys, time, urllib.error, urllib.parse, urllib.request, zipfile, zlib
 import xml.etree.ElementTree as ET
 
@@ -27,6 +30,12 @@ def byq(S, start="1Q18", nd=1, f=sum):
     last = max((q for q in {Q(m) for m in next(iter(S.values()))} if all(m in s for s in S.values() for m in MS(q))), key=qkey)
     x = quarters(start, last)
     return {"x": x, "v": {n: [round(f([s[m] for m in MS(q)]), nd) if all(m in s for m in MS(q)) else None for q in x] for n, s in S.items()}}
+
+
+def bym(S, start="2018-01", nd=1):
+    """{줄 이름: {달: 값}} → 달. 모든 줄이 나온 마지막 달까지. 화면이 넓은 기간은 알아서 분기 평균으로 묶는다"""
+    x = span(start, min(max(s) for s in S.values()))
+    return {"x": x, "v": {n: [round(s[m], nd) if m in s else None for m in x] for n, s in S.items()}}
 
 
 def fresh(last, days, name):
@@ -309,4 +318,34 @@ def hire(d, raw):
     x = span("2020-02", max(m for m, v in s["과학 연구직"].items() if len(v) >= 25)); put(d, "hire", {"x": x, "v": {n: [round(sum(s[n][m]) / len(s[n][m]), 1) for m in x] for n in JOBS_.values()}}, 20, 500, 50)
 
 
-JOBS = [imp, made, fab, firms, dxlab, aiuse, hire]
+# ---------- 세인트루이스 연방준비은행(FRED)이 모아 둔 미국 정부 통계 ----------
+# 바이오 회사가 많은 여섯 주. 연구개발 서비스업(NAICS 5417) 일자리는 전국 합계가 올라와 있지 않다
+STATE = {"캘리포니아": "06", "매사추세츠": "25", "펜실베이니아": "42", "뉴저지": "34", "뉴욕": "36", "메릴랜드": "24"}
+
+
+def fred(*ids):
+    """{번호: {달: 값}}. 여러 줄을 한 번에 받는다. 조사를 못 해 빈 달은 없다"""
+    R = list(csv.DictReader(io.StringIO(get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=" + ",".join(ids), timeout=120).decode("utf-8-sig"))))
+    S = {i: {r["observation_date"][:7]: float(r[i]) for r in R if r["observation_date"] >= "2016" and r[i] not in ("", ".")} for i in ids}
+    if any(len(s) < 120 for s in S.values()): raise RuntimeError("FRED 자료가 모자람: %s" % {i: len(s) for i, s in S.items()})
+    return S
+
+
+def work(d, raw):
+    """연구개발 서비스 회사(신약 벤처, 연구소, 임상 대행) 일자리, 천 명, 계절 조정. 바이오가 아닌 연구소도 들어 있다"""
+    N = {n: "SMU%s000006054170001SA" % c for n, c in STATE.items()}; S = fred(*N.values())
+    put(d, "work", bym({n: S[i] for n, i in N.items()}), 100, 300, 110)
+
+
+def price(d, raw):
+    """처방약 출고가와 전체 물가 지수. 한 해 전과 견주는 셈은 화면이 한다. 25년 10월 전체 물가는 정부가 멈춰 조사하지 못해서 비어 있다"""
+    N = {"처방약 출고가": "WPUSI07003", "전체 물가": "CPIAUCSL"}; S = fred(*N.values())
+    put(d, "price", bym({n: S[i] for n, i in N.items()}, "2017-01"), 300, 1500, 110)
+
+
+def output(d, raw):
+    """미국 공장이 만든 의약품의 양(2017년 = 100, 계절 조정). 약값이 오르내린 것은 뺀 숫자"""
+    put(d, "out", bym({"의약품 생산량": fred("IPG3254S")["IPG3254S"]}), 60, 250, 110)
+
+
+JOBS = [imp, made, fab, firms, dxlab, aiuse, hire, work, price, output]

@@ -10,6 +10,7 @@ pdx     검사 종류별, 논문에서 AI 를 말한 비율 (펍메드)
 pmoda   약 종류별 논문, 동물 모델과 그것을 대신할 방법을 다룬 논문, 쥐를 쓴 논문 비율 (펍메드)
 ptext   본문에 알파폴드와 AI 도구가 나온 논문, 감사의 글에 밝힌 AI 도우미 (펍메드 센트럴 본문 검색)
 pdata   단일세포 연구(GEO), 유전자 해독 자료와 장비 비중(SRA), 실험으로 밝힌 단백질 구조(NCBI Structure)
+nih     미국 국립보건원이 새로 연구비를 준 과제와 그 가운데 AI 를 쓰는 과제 (NIH RePORTER)
 
 날짜는 모두 나중에 바뀌지 않는 날로 센다: 펍메드는 등재일(crdt), 본문은 공개일, 유전자 자료와 구조도 공개일. 그래서 최근 분기가 덜 모여 적게 나오는 일이 없다"""
 import concurrent.futures, json, threading, time, urllib.parse, zlib
@@ -216,4 +217,20 @@ def pdata(d, raw):
     p = tally(raw, "pdb", PDB, x, "structure"); sane("단백질 구조", p["전체"], 2500); d["ppdb"] = {"x": x, "v": {n: p[n] for n in ("엑스선", "초저온 전자현미경")}}
 
 
-JOBS = [pstep, pwork, pgen, pnat, pland, pfirm, pdx, pmoda, ptext, pdata]
+# ---------- 미국 정부가 새로 연구비를 준 과제 ----------
+def nih(d, raw):
+    """미국 국립보건원이 새로 고른 연구 과제와, 그 가운데 제목이나 요약에 AI 가 나온 과제. 연구비를 준다고 알린 날로 센다. 큰 과제에 딸린 작은 과제는 뺀다.
+    1초에 한 번만 물을 수 있어서 가장 오래된 것부터 한 번만 세어 raw 에 두고, 지난 네 분기만 이레에 한 번 다시 센다(뒤늦게 올라오거나 날짜가 고쳐지는 과제가 있다)"""
+    R, x = raw.setdefault("nih", {}), quarters("1Q17", done(20))
+    for q in x:
+        if q in R and (q not in x[-4:] or (TODAY - datetime.date.fromisoformat(R[q][2])).days < 7): continue
+        a, b = [e.isoformat() for e in ends(q)]; c, n = {"award_notice_date": {"from_date": a, "to_date": b}, "award_types": ["1"], "exclude_subprojects": True}, []
+        for w in (c, {**c, "advanced_text_search": {"operator": "or", "search_field": "projecttitle,abstracttext", "search_text": '"machine learning" "deep learning" "artificial intelligence"'}}):
+            j = get("https://api.reporter.nih.gov/v2/projects/search", json.dumps({"criteria": w, "limit": 1, "offset": 0, "include_fields": ["ProjectNum"]}).encode(), {"Content-Type": "application/json"}, timeout=90); n.append(json.loads(j)["meta"]["total"]); time.sleep(1.1)
+        R[q] = [*n, TODAY.isoformat()]; keep(raw)
+    a, b = [[sum(R[q][k] for q in x[i - 3:i + 1]) for i in range(3, len(x))] for k in (0, 1)]          # 정부 회계연도가 끝나는 3분기에 몰려서 최근 1년을 더해 본다
+    if a[-1] < 5000 or not .03 < b[-1] / a[-1] < .5: raise RuntimeError("국립보건원 과제 수가 이상함: %s %s" % (a[-1], b[-1]))
+    d["nih"] = {"x": x[3:], "v": {"새 연구 과제": a, "AI를 쓰는 과제": [round(100 * f / e, 1) for e, f in zip(a, b)]}, "n": b}
+
+
+JOBS = [pstep, pwork, pgen, pnat, pland, pfirm, pdx, pmoda, ptext, pdata, nih]

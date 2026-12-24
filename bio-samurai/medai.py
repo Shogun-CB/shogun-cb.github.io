@@ -6,6 +6,7 @@ hosp   수술 로봇 다빈치 설치와 수술 건수 (인튜이티브 8-K 실�
 blood  피로 하는 암 검사 건수: 나테라, 가던트, 그레일 (8-K 실적 발표문)
 medco  AI 로 진단하는 회사 매출 (어닝사무라이 자료, 래드넷은 미국 증권거래위원회 XBRL)
 talk   실적 발표문에서 AI 를 사업으로 말한 헬스케어 회사 비율 (8-K 실적 발표문)
+tenk   연간 보고서에 AI 를 적은 제약·바이오 회사 비율 (미국 증권거래위원회 본문 검색)
 repo   깃허브에 새로 올라온 바이오 프로그램 (깃허브 검색)
 write  AI 손을 거친 것으로 보이는 의학 논문 비율, 나라별 (펍메드 초록에 나온 낱말)"""
 import collections, concurrent.futures, datetime, json, re, statistics, time, urllib.parse
@@ -280,6 +281,37 @@ def talk(d, raw):
     d["talk"] = {"x": x, "v": {g: [pc(P[g][q], lambda e: e[1] > 0) for q in x] for g in G}, "n": {g: [len(P[g][q]) for q in x] for g in G}}
 
 
+# ---------- 연간 보고서에 적은 AI ----------
+DRUG = ["2834", "2836", "2835", "8731"]                  # 제약, 바이오의약품, 진단 시약, 연구개발 서비스
+SAID = {"모든 회사": '"indicate by check mark whether the registrant"', "AI를 적은 회사": '"artificial intelligence" OR "machine learning"', "우리 AI라고 적은 회사": '"our AI" OR "our artificial intelligence" OR "our machine learning"'}          # 첫 줄은 모든 연간 보고서 첫 장에 있는 문장
+
+
+def filed(q, w):
+    """한 분기에 낸 연간 보고서(10-K) 본문에 w 를 적은 회사들. 한 번에 100건씩 넘겨 받는다.
+    앞단 서버가 업종이 다른 옛 답을 돌려줄 때가 있어서 돌아온 답에 적힌 조건을 맞춰 본다. 처음 묻는 말은 500 오류가 몇 번 나고 나서 열린다"""
+    a, b = [e.isoformat() for e in ends(q)]; C, f = set(), 0
+    while True:
+        u = "https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode({"q": w, "dateRange": "custom", "startdt": a, "enddt": b, "forms": "10-K", "sics": ",".join(DRUG), "from": f})
+        for k in range(8):
+            try: j = json.loads(get(u, timeout=90, tries=1)); e = json.dumps(j["query"])
+            except (RuntimeError, ValueError, KeyError): e = ""
+            if e and j["query"].get("from", 0) == f and all('"%s"' % s in e for s in [*DRUG, a, b]): break
+            time.sleep(3 * (k + 1))
+        else: raise RuntimeError("보고서 본문 검색이 답하지 않음: %s %s" % (q, w))
+        H = j["hits"]["hits"]; C |= {h["_source"]["ciks"][0] for h in H if h["_source"]["file_type"] == "10-K"}; f += len(H); time.sleep(.2)
+        if not H or f >= j["hits"]["total"]["value"]: return C
+
+
+def tenk(d, raw):
+    """제약·바이오 회사 가운데 연간 보고서에 AI 를 적은 회사 비율, 최근 1년. 연간 보고서는 해마다 한 번 내므로 네 분기를 더하면 회사마다 한 번씩 센 것이 된다. 분기가 끝나고 닷새 뒤에 한 번만 센다"""
+    R, x = raw.setdefault("tenk", {}), quarters("1Q17", done(5))
+    for q in x:
+        if q not in R: R[q] = [len(filed(q, w)) for w in SAID.values()]; save("raw/medai.json", raw)
+    T = [[sum(R[q][k] for q in x[i - 3:i + 1]) for i in range(3, len(x))] for k in range(3)]
+    if T[0][-1] < 300 or not T[0][-1] >= T[1][-1] >= T[2][-1] > 0 or T[1][-1] < .5 * T[1][-2]: raise RuntimeError("연간 보고서 수가 이상함: %s" % [t[-2:] for t in T])
+    d["tenk"] = {"x": x[3:], "v": {n: [round(100 * b / a, 1) for a, b in zip(T[0], T[k])] for k, n in enumerate(SAID) if k}, "n": T[0]}
+
+
 # ---------- 깃허브에 새로 올라온 프로그램 ----------
 TOPIC = {"유전자 자료 분석": "bioinformatics", "의료 영상": "medical-imaging", "신약 발굴": "drug-discovery"}
 
@@ -342,4 +374,4 @@ def write(d, raw):
     d["writec"]["own"] = own
 
 
-JOBS = [aidev, cases, hosp, blood, medco, talk, repo, write]
+JOBS = [aidev, cases, hosp, blood, medco, talk, tenk, repo, write]
