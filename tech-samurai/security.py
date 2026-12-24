@@ -5,6 +5,7 @@ ai      AI 해킹 인시던트: AI를 쓴 해킹을 달별로 센다
 stocks  어닝사무라이가 모아 둔 미국 보안주 분기 매출·영업이익·수주잔고, 포티넷 장비 매출
 kev     미국 사이버보안청(CISA)이 실제 공격에 쓰였다고 확인한 취약점을 목록에 오른 달별로 센다
 cve     미국 국립표준기술연구소(NIST) 취약점 데이터베이스에 새로 공개된 취약점 수
+npm     깃허브가 막은 npm 악성 패키지 (아워월드인데이터)
 leak    해브아이빈폰드(HIBP)에 새로 등록된 개인정보 유출 사건 수와 계정 수
 taiwan  대만 보안장비 제조사 란너·에이윈 월매출. 거래소 공개 자료에서 새 달을 붙인다
 health  미국 보건복지부에 신고된 의료정보 유출(500명 이상). 신고한 달별 건수와 피해자 수. 사이트가 화면으로만 자료를 줘서 플레이라이트로 받는다
@@ -21,7 +22,7 @@ arr_*   실적 보도자료 전문에서 연간 반복 매출을 읽는다 (팔�
         KR·COV·DDOS·ARR·NNEW 상수는 자동으로 바꾸기 전까지의 값. 새 분기는 security.json 에 바로 붙으니 손댈 일이 없다
 사용: python3 security.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다
 """
-import collections, datetime, json, os, sys, time
+import collections, csv, datetime, io, json, os, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from update import get
@@ -146,6 +147,20 @@ def cve(d):
     if min(v[:-1]) < 500:
         raise RuntimeError("너무 적은 달이 있음: %s" % v)
     d["cve"] = {"x": x, "v": v}
+
+
+def npm(d):
+    """깃허브가 악성으로 판정해 npm 에서 막은 패키지. 원자료(OpenSSF)를 아워월드인데이터가 매달 세어 올린다"""
+    r = list(csv.DictReader(io.StringIO(get("https://ourworldindata.org/grapher/malicious-npm-packages.csv?csvType=full&useColumnShortNames=true").decode())))
+    c = {a["month"]: int(float(a["malicious_packages_reported"])) for a in r if a["month"] < NOW.strftime("%Y-%m")}
+    x = [k for k in months(2023) if min(c) <= k <= max(c)]
+    old = d.get("npm", {}).get("x", [])
+    if len(x) < max(40, len(old)):
+        raise RuntimeError("달 수가 줄어듦: %d" % len(x))
+    y, m = map(int, x[-1].split("-"))
+    if (NOW.year - y) * 12 + NOW.month - m > 3:
+        raise RuntimeError("석 달 넘게 새 숫자가 없음: %s" % x[-1])
+    d["npm"] = {"x": x, "v": [c.get(k, 0) for k in x]}
 
 
 def leak(d):
@@ -616,7 +631,7 @@ def arr_s(d): arr(d, "센티넬원")
 def main():
     raw = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else "{}"
     bad = []
-    for name in sys.argv[1:] or ["ransom", "ai", "stocks", "kev", "cve", "leak", "taiwan", "health", "fund", "phish", "cyins", "coin", "kevco",
+    for name in sys.argv[1:] or ["ransom", "ai", "stocks", "kev", "cve", "npm", "leak", "taiwan", "health", "fund", "phish", "cyins", "coin", "kevco",
                                  "kr", "cov", "ddos", "cpa", "arr_panw", "arr_crwd", "arr_zs", "arr_s"]:
         d = json.loads(raw)
         try:
