@@ -148,24 +148,21 @@ def ord():
 def jp():
     import sys,re,time,json,subprocess,os,zipfile,io
     sys.path.insert(0,'tech-samurai')
-    from industry import sec_docs, flat, get
-    from live import filing
+    from industry import get
     subprocess.run("pip install -q pypdf",shell=True)
     import pypdf
-    for y in range(2018,2027):
-        for q in (1,2,3,4):
-            if (y,q)>(2026,3): continue
-            u="https://images.samsung.com/is/content/samsung/assets/global/ir/docs/%d_%dQ_conference_eng.pdf"%(y,q)
-            try:
-                b=get(u,timeout=25,tries=1); t=" ".join(p.extract_text() for p in pypdf.PdfReader(io.BytesIO(b)).pages); t=re.sub(r"\s+"," ",t)
-                print("S",y,q,len(b),[t[x.start()-0:x.start()+90] for x in re.finditer(r"Purchase of PP",t)][:2],[t[max(0,x.start()-60):x.start()+120] for x in re.finditer(r"Cash flows from operating activities",t)][:1])
-            except Exception as e: print("S",y,q,"ERR",str(e)[-90:])
-    def F(cik,acc): return flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(cik,acc)))
-    for form,day,rep,acc,doc,_ in sec_docs(1046179,("6-K",)):
-        md=day[5:]
-        if not "2019-05-01"<day<"2023-03-15" or not ("02-10"<=md<="03-15" or "05-08"<=md<="05-25" or "08-08"<=md<="08-25" or "11-08"<=md<="11-25"): continue
-        t=F(1046179,acc)
-        if len(t)<100000: continue
-        for x in list(re.finditer(r"(?:Acquisitions?|Payments?|Purchases?) (?:of|for)[: ]{1,3}.{0,400}?Property, plant and equipment \(? ?[\d,]+[^A-Za-z]{0,80}",t))[:2]: print("T",day,len(t),x[0][-140:])
-        m=re.search(r"CASH FLOWS.{0,300}",t); print("    ",m and m[0][:200])
+    for y,q in ((2018,1),(2020,4),(2022,3),(2023,1),(2023,4)):
+        b=get("https://images.samsung.com/is/content/samsung/assets/global/ir/docs/%d_%dQ_conference_eng.pdf"%(y,q),timeout=40,tries=2); t=" ".join(p.extract_text() for p in pypdf.PdfReader(io.BytesIO(b)).pages); t=re.sub(r"\s+"," ",t)
+        for x in list(re.finditer(r"(?i)cash flows? from investing",t))[:2]: print("S",y,q,t[max(0,x.start()-160):x.start()+300])
+    s=open("bio-samurai/dart.mjs").read().replace("_PL_","_CF_").replace("const had = read(new URL('raw/korea.json', import.meta.url).pathname).krx?.file || {};","const had = {};")
+    open("bio-samurai/cf.mjs","w").write(s)
+    p=subprocess.Popen("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --silent --no-save --prefix /tmp/pw playwright@1.63.0; NODE_PATH=/tmp/pw/node_modules timeout 540 node bio-samurai/cf.mjs /tmp/dartcf 3Q26 4Q25 3Q25 2Q25 1Q25 4Q23 3Q23 2Q23 1Q23 4Q21 3Q21 2Q21 1Q21 4Q19 3Q19 2Q19 1Q19 2Q26 1Q26",shell=True); p.wait()
+    for f in sorted(os.listdir("/tmp/dartcf")):
+        if not f.endswith("zip"): continue
+        z=zipfile.ZipFile("/tmp/dartcf/"+f)
+        for i in z.namelist():
+            n=i if "연결" in i else i.encode("cp437","replace").decode("cp949","replace")
+            if "연결" not in n: continue
+            for l in z.read(i).decode("cp949","replace").split("\n"):
+                if ("[005930]" in l or "[000660]" in l) and re.search(r"\t\s*유형자산의\s*(?:취득|증가)",l): c=l.split("\t"); print("CF",f[:4],c[1],c[7],[x.strip() for x in c[11:]])
 globals()[sys.argv[1]]()
