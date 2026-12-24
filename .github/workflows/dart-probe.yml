@@ -1,5 +1,5 @@
 name: 전자공시 받기 시험
-on: {push: {branches: [claude/bio-dart-probe], paths: [.github/workflows/dart-probe.yml]}}
+on: {push: {branches: [claude/bio-dart-probe]}}
 permissions: {contents: write}
 jobs:
   probe:
@@ -22,4 +22,4 @@ jobs:
           python3 -u bio-samurai/update.py krx > o.txt 2>&1 || true
           echo "::notice title=krx::$(tail -3 o.txt | tr '\n' ' ' | cut -c1-900)"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bio-samurai/raw/korea.json bio-samurai/data.json && git commit -qm "국내 손익계산서 옛 분기" && git push -q origin HEAD:claude/bio-dart-probe
+          git add bio-samurai/raw/korea.json bio-samurai/data.json && git commit -qm "국내 손익계산서 옛 분기" && git push -q origin HEAD:refs/heads/claude/bio-dart-probe
