@@ -149,21 +149,25 @@ def jp():
     sys.path.insert(0,"tech-samurai");import industry as I
     def ter():
         D=I.sec_docs(97210,("10-Q","10-K"))
-        for form,day,rep,acc,doc,it in [d for d in D if d[1] in("2018-05-11","2019-03-01","2019-08-09","2022-08-05","2024-02-22","2026-02-19","2026-10-30")]:
+        for form,day,rep,acc,doc,it in [d for d in D if d[1] in("2018-05-11","2018-11-09","2019-03-01","2019-08-09","2022-08-05","2024-02-22","2026-02-19","2026-10-30")]:
             t=I.flat(get("https://www.sec.gov/Archives/edgar/data/97210/%s/%s"%(acc.replace("-",""),doc)))
-            g=[t[max(0,m.start()-330):m.end()+230] for m in re.finditer(r"(?:[Ss]ystem[- ]on[- ]a[- ]?[Cc]hip|S[Oo]C|Memory|MEMORY)[^.]{0,25}?\d[\d,.]{2,}",t)]
-            print("@@",form,day,rep,len(t),len(g));[print("   >>",z) for z in g[:4]]
+            g=[t[max(0,m.start()-100):m.end()+650] for m in re.finditer(r"Memory(?! products| test)[^A-Za-z]{0,30}\d",t)]+[t[max(0,m.start()-200):m.end()+300] for m in re.finditer(r"System[- ]on[- ]a",t)][:2]
+            print("@@",form,day,rep,len(t),len(g));[print("   >>",z) for z in g[:3]]
     T(ter)
     def adv():
         b=get("https://www.advantest.com/en/investors/ir-library/result/",t=40).decode("utf-8","replace")
-        L=[(u,re.sub(r"<[^>]+>|\s+"," ",x).strip()[:70]) for u,x in re.findall(r'<a[^>]+href="([^"]+\.(?:pdf|xlsx?))[^"]*"[^>]*>(.*?)</a>',b,re.S)]
-        print("@@ADV",len(L));[print("  ",z) for z in L[:14]];print("   ...",*L[-6:])
+        L=[u for u in re.findall(r'href="([^"]+\.pdf)',b) if re.search(r"BIZ_\d{6}_slide|BIZ_\d{6}\.pdf|BIZ_",u) and not re.search("QA|note",u)]
         import pypdf
-        P=[u for u,x in L if re.search("present|brief|slide|explan|setsumei|material",u+x,re.I)] or [u for u,x in L]
-        print(len(P),P[:3])
-        for u in [P[0],P[len(P)//2],P[-1]]:
-            u=urllib.parse.urljoin("https://www.advantest.com",u)
-            t=[re.sub(r"\s+"," ",p.extract_text()) for p in pypdf.PdfReader(io.BytesIO(get(u,t=60))).pages]
-            print("@@PDF",u,len(t));[print("   p%d"%i,x[:900]) for i,x in enumerate(t) if re.search(r"SoC",x) and re.search("Memory",x)]
+        print("@@LIST",[u.split("/")[-1] for u in L])
+        for u in L[:36]:
+            m=re.search(r"_(\d{6})",u)
+            if m and m[1]<"180101": continue
+            u=urllib.parse.quote(urllib.parse.urljoin("https://www.advantest.com",u),safe=":/")
+            try: P=pypdf.PdfReader(io.BytesIO(get(u,t=60))).pages
+            except Exception as e: print("!!",u,repr(e)[:80]);continue
+            for i in range(3,9):
+                if i>=len(P): break
+                x=re.sub(r"\s+"," ",P[i].extract_text())
+                if re.search(r"Sales by|by Segment",x) and not re.search("Orders",x): print("@@PDF",u.split("/")[-1],i,x[:1150])
     T(adv)
 globals()[sys.argv[1]]()
