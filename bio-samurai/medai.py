@@ -231,7 +231,7 @@ def medco(d, raw):
     st, s = json.loads(get(ES + "financials.json", timeout=240))["stocks"], {}
     for t, n in AICO.items(): s[n] = {p["label"]: round(p["rev"] / 1e6, 1) for p in st[t]["points"] if re.fullmatch(r"\dQ\d\d", p["label"]) and qkey(p["label"]) >= qkey("1Q18") and p.get("rev") is not None}
     s["래드넷 AI 부문 (밖에 판 영상 판독)"] = {q: round(v / 1e6, 1) for q, v in I.xseg(790526, {"AI": "digitalhealth"}, raw.setdefault("rdnt", {})).get("AI", {}).items() if qkey(q) >= qkey("1Q24")}      # 자기 검사 센터에 판 것(26년 3분기 1,170만 달러)을 뺀 값. 23년 분기는 그것까지 든 옛 기준뿐이다
-    x = upto("1Q18", s.values(), 75); v = {n: [e.get(q) for q in x] for n, e in s.items()}
+    x = upto("1Q18", s.values(), 85); v = {n: [e.get(q) for q in x] for n, e in s.items()}
     for n in v: check(n, v[n], 5)
     d["medco"] = {"x": x, "v": v}
 
@@ -246,7 +246,7 @@ TALK = {"제약·바이오": "LLY=59478 PFE=78003 MRK=310158 JNJ=200406 ABBV=155
                       "MOH=1179929 MEDP=1668397 ACHC=1520697 CHE=19584 ENSG=1125376"}
 AIW = re.compile(r"\bartificial intelligence\b|\bmachine[- ]learning\b|\bdeep[- ]learning\b|\blarge language models?\b|\bsuper ?intelligence\b|\bA\.I\.|\bGenAI\b|\bAI\b", re.I)
 # 법으로 붙이는 위험 문구(쉼표·세미콜론으로 이어진 목록)에 나온 AI 는 사업 이야기가 아니다
-BOIL = re.compile(r"risk|uncertaint|exacerbat|forward[- ]looking|cyber|adversarial|could cause|differ materially|malfeasance|breach|inability|infring|ability to|\bfail|\(\d{1,2}\)|\([ivx]{1,4}\)|privacy|introduced by competitors", re.I)
+BOIL = re.compile(r"risk|uncertaint|exacerbat|forward[- ]looking|cyber|adversarial|could cause|differ materially|malfeasance|breach|inability|infring|ability to|\bfail|\(\d{1,2}\)|\([ivx]{1,4}\)|privacy|introduced by competitors|non-marketable|minority ownership", re.I)
 NOTAI = re.compile(r"avian influenza|aromatase|insemination", re.I)
 FIN = 4                                                  # 재무 낱말이 이보다 많아야 실적 발표문으로 본다 (예고 발표는 0~3, 실적 발표문은 6 이상)
 
@@ -309,13 +309,16 @@ def ncbi(db, w, q, f):
 
 
 # ---------- AI 손을 거친 의학 논문 (PubMed) ----------
-# 낱말 10개는 코바크 등의 연구(Science Advances 2025)가 고른 것. 내용과 상관없는 흔한 말인데 챗GPT 가 나온 뒤에만 갑자기 늘었다
+# 낱말은 코바크 등의 연구(Science Advances 2025)가 고른 10개에서 within 을 뺀 것(PubMed 는 within 을 찾지 않는다). 내용과 상관없는 흔한 말인데 챗GPT 가 나온 뒤에만 갑자기 늘었다
 #   챗GPT 전(1Q18~3Q22) 추세를 곧게 늘여, 실제 비율이 그 위로 벗어난 만큼을 'AI 손을 거친 논문의 최소 비율'로 본다. 연구가 낸 2024년 값은 13.4%p
 #   세는 날은 PubMed 에 처음 올라온 날(crdt)이라 나중에 안 바뀐다
-MARK = "across additionally comprehensive crucial enhancing exhibited insights notably particularly within"
-# 출판사가 준 본보기 문장. AI 를 쓴 사람만 넣는다. 논문 본문까지 담은 PMC 에서 찾는다
+MARK = "across additionally comprehensive crucial enhancing exhibited insights notably particularly"
+# AI 도움을 스스로 밝힌 논문: 감사의 글에 AI 이름이 있거나, 출판사가 준 본보기 문장과 AI 이름이 함께 있는 것. 논문 본문까지 담은 PMC 에서 찾는다
+#   본보기 문장만 찾으면 MDPI 논문이 AI 를 안 쓰고도 남겨 둔 문장이 섞이고(25년 3분기 다섯에 하나), 감사의 글에 적은 논문을 놓친다. 120편씩 읽어 보니 100편에 95편쯤이 맞다
 #   PMC 는 오래된 논문도 뒤늦게 싣는다(분기마다 4~16%). 분모가 부풀지 않게 낸 날이 1년 안쪽인 것만 센다
-OWN = '("reviewed and edited the content as needed" OR "reviewed and edited the output" OR "after using this tool")'
+OWN = ('((ChatGPT[ACK] OR "GPT-4"[ACK] OR "GPT-4o"[ACK] OR "GPT-5"[ACK] OR OpenAI[ACK] OR Anthropic[ACK] OR "Claude AI"[ACK] OR "Claude Opus"[ACK] OR "Claude Sonnet"[ACK] OR (Gemini[ACK] AND Google[ACK]) OR DeepSeek[ACK] OR Copilot[ACK] OR Perplexity[ACK]) '
+       'OR (("reviewed and edited the content as needed" OR "reviewed and edited the output" OR "after using this tool" OR "take full responsibility for the content" OR "takes full responsibility for the content" OR "during the preparation of this work the author") '
+       'AND (ChatGPT OR GPT OR OpenAI OR Claude OR Gemini OR Copilot OR DeepSeek OR Perplexity OR Grammarly OR NotebookLM OR DeepL OR QuillBot OR Paperpal OR Doubao OR Kimi OR Qwen OR Grok OR "generative AI" OR "language model" OR "language models" OR "AI tool" OR "AI tools" OR "AI-assisted" OR "artificial intelligence")))')
 FROM = {"전체": "", "한국": ' AND (Korea[ad] NOT "North Korea"[ad])', "중국": " AND China[ad]", "일본": " AND Japan[ad]", "미국": " AND (USA[ad] OR United States[ad])"}
 
 
@@ -329,12 +332,13 @@ def write(d, raw):
         b = sum((i - k) * (v - m) for i, v in enumerate(T[n][:n0])) / sum((i - k) ** 2 for i in range(n0)); G[n] = [m + b * (i - k) for i in range(len(x))]
         if P[x[-1]][0] < 5000 or max(abs(a - e) for a, e in zip(T[n][:n0], G[n])) > 3: raise RuntimeError("논문 낱말 추세가 이상함: %s" % n)
     i = x.index("1Q22"); gap = {n: [round(a - e, 1) for a, e in zip(T[n], G[n])][i:] for n in FROM}; x = x[i:]; d["writec"] = {"x": x, "v": gap}
-    for n, w in {"모든 논문": "all[filter]", "밝힌 논문": OWN}.items():
+    R.pop("밝힌 논문", None)                              # 옛 검색 말로 센 것
+    for n, w in {"모든 논문": "all[filter]", "AI 도움을 밝힌 논문": OWN}.items():
         P = R.setdefault(n, {})
         for q in x:
             a, b = ends(q); new = ' AND ("%s"[pdat] : "%d/12/31"[pdat])' % (a.replace(year=a.year - 1).strftime("%Y/%m/%d"), b.year + 1)
             if q not in P or q in x[-2:]: P[q] = ncbi("pmc", w + new, q, "pmcrdat")
-    own = [round(100 * R["밝힌 논문"][q] / R["모든 논문"][q], 2) for q in x]; check("AI 를 밝힌 논문", own, 1)
+    own = [round(100 * R["AI 도움을 밝힌 논문"][q] / R["모든 논문"][q], 2) for q in x]; check("AI 를 밝힌 논문", own, 1)
     d["writec"]["own"] = own
 
 

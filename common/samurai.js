@@ -47,15 +47,16 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.slim&&!phone()?O
   const z=m?(N>26?10.5:12):N>30?14:N>16?15.5:18,names=!bar&&o.names!==false,r=names?Math.max(...on().map(s=>tw(s.n,m?13:19)))+(m?16:26):m?6:12;
   const gf=Math.min(...on().filter(s=>s.gd&&s.v.slice(s.fc,b+1).some(v=>v!=null)).map(s=>s.fc)),fs=o.fc!=null?o.fc:gf,fn=o.fc!=null?'전망':'가이던스';
   let vals=on().flatMap(s=>s.v.slice(a,b+1)).filter(v=>v!=null);if(o.base)vals.push(o.base[0]);if(!vals.length)vals=[0,1];
-  /* floor: 이 값 아래는 맨 밑 얇은 띠에 눌러 흐리게 두고, 숫자는 실제 값을 단다 */
+  /* floor: 이 값 아래는 맨 밑 얇은 띠에 눌러 흐리게 두고, 숫자는 실제 값을 단다. ceil: 이 값 위는 맨 위 띠에 */
   const vm=Math.min(...vals),fl=o.floor!=null&&vm<o.floor?o.floor:null,bd=fl==null?0:m?16:24;if(fl!=null)vals=vals.map(v=>Math.max(v,fl));
-  let lo=Math.min(...vals),hi=Math.max(...vals);if(lo===hi){lo=Math.min(0,lo);hi=Math.max(0,hi)}if(bar||o.zero)lo=Math.min(0,lo);const pad=(hi-lo||1)*(bar?(o.all?(o.wide>1?.24:.1):.02):.09);hi+=pad+(o.fc==null&&gf<=b?(hi-lo)*.09:0);if(fl==null&&(lo!==0||!(bar||o.zero)))lo-=pad;if(o.pb)lo-=(hi-lo)*o.pb;if(me.pb)lo-=(hi-lo)*me.pb;
+  const vx=Math.max(...vals),ce=o.ceil!=null&&vx>o.ceil?o.ceil:null,bu=ce==null?0:m?20:30;if(ce!=null)vals=vals.map(v=>Math.min(v,ce));
+  let lo=Math.min(...vals),hi=Math.max(...vals);if(lo===hi){lo=Math.min(0,lo);hi=Math.max(0,hi)}if(bar||o.zero)lo=Math.min(0,lo);const pad=(hi-lo||1)*(bar?(o.all?(o.wide>1?.24:.1):.02):.09);hi+=ce!=null?0:pad+(o.fc==null&&gf<=b?(hi-lo)*.09:0);if(fl==null&&(lo!==0||!(bar||o.zero)))lo-=pad;if(o.pb)lo-=(hi-lo)*o.pb;if(me.pb)lo-=(hi-lo)*me.pb;
   const raw=(hi-lo)/4,p10=10**Math.floor(Math.log10(raw)),tk=[1,2,2.5,5,10].map(k=>k*p10).find(k=>k>=raw);
   /* 왼쪽 여백: 기본값보다 눈금 숫자가 넓으면 그만큼 */
   const ticks=[],tl=v=>''+(o.tick?o.tick(v):+v.toFixed(2)),ts=m?12:16;for(let v=Math.ceil(lo/tk)*tk;v<=hi;v+=tk){v=+v.toFixed(6);ticks.push(v)}
   const l=Math.max(m?(o.wide>1?45:o.wide?37:30):o.wide>1?54:44,big>=1e3?tw('0'.repeat(String(Math.round(big*1.25)).length),ts)+10:0,...ticks.map(v=>tw(tl(v),ts)+9));
   const step=(w-l-r)/N,xw=Math.max(...o.x.slice(a,b+1).map(s=>tw(s,m?12:15))),flat=xw<step-3,bt=flat?(m?26:32):xw+16,pw=H-t-bt;
-  const y=v=>fl!=null&&v<fl?t+pw-bd+bd*(.28+.5*(fl-v)/(fl-vm)):t+(pw-bd)*(1-(v-lo)/(hi-lo));X=i=>l+step*(i-a+.5);M={w,l,step,a,b};let h='',top='';const box=[];
+  const y=v=>fl!=null&&v<fl?t+pw-bd+bd*(.28+.5*(fl-v)/(fl-vm)):ce!=null&&v>ce?t+bu-bu*(.3+.7*(v-ce)/(vx-ce)):t+bu+(pw-bd-bu)*(1-(v-lo)/(hi-lo));X=i=>l+step*(i-a+.5);M={w,l,step,a,b};let h='',top='';const box=[];
   for(const v of ticks){h+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#53616e':'#2a3540'}"/><text x="${l-7}" y="${y(v)+5}" text-anchor="end" font-size="${ts}" font-weight="700">${tl(v)}</text>`;const W=tw(tl(v),ts);box.push([l-7-W,y(v)-(m?5:7),l-7,y(v)+(m?5:6)])}
   if(o.base)h+=`<line x1="${l}" x2="${w-r}" y1="${y(o.base[0])}" y2="${y(o.base[0])}" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${l+6}" y="${y(o.base[0])-7}" font-size="${m?13:18}" font-weight="800">${o.base[1]}</text>`,box.push([l+6,y(o.base[0])-(m?17:22),l+6+tw(o.base[1],m?13:18),y(o.base[0])-4]);
   if(fs<=b){const fx=l+step*(Math.max(fs,a)-a);h+=`<rect x="${fx}" y="${t-10}" width="${w-r-fx}" height="${H-bt-t+10}" fill="#fff" opacity=".06"/><text x="${w-r-6}" y="${t+(m?4:6)}" text-anchor="end" font-size="${m?13:18}" font-weight="800">${fn}</text>`;const W=tw(fn,m?13:18);box.push([w-r-6-W,t-(m?8:11),w-r-6,t+(m?6:9)])}
@@ -74,6 +75,7 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.slim&&!phone()?O
    if(d2)h+=`<path d="${d2}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-dasharray="${m?'4 3':'7 5'}"/>`;
    if(last!=null)ends.push([y(s.v[last]),s,last])});
   if(fl!=null)top+=`<rect x="${l}" y="${y(fl)+1}" width="${w-r-l+4}" height="${bd+4}" fill="#161d25" opacity=".72"/>`;
+  if(ce!=null)top+=`<rect x="${l}" y="${t-6}" width="${w-r-l+4}" height="${y(ce)-t+5}" fill="#161d25" opacity=".72"/>`;
   /* 선이 중간에 끊긴 것은 오른쪽 끝이 아니라 끊긴 자리 옆에 이름을 단다 */
   const cutName=names?ends.filter(e=>e[2]<b-1):[];
   /* 숫자: 최신부터, 다른 숫자·선과 안 겹치는 자리를 찾는다. 자리가 없으면 그 점만 비운다 */

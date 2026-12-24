@@ -196,7 +196,7 @@ def ptext(d, raw):
 
 
 # ---------- 연구 자료: 단일세포, 유전자 해독, 단백질 구조 ----------
-GSE = '"gse"[Entry Type] NOT encode[Project] AND '          # 미국 정부 사업 ENCODE 는 실험 하나를 연구 하나로 올려 한 분기에 1,400건씩 몰리므로 뺀다
+GSE = '"gse"[Entry Type] NOT encode[Project] NOT "encode dcc"[All Fields] AND '          # 미국 정부 사업 ENCODE 는 실험 하나를 연구 하나로 올려 한 분기에 1,400건씩 몰리므로 뺀다. 쥐 실험(Mouse ENCODE)은 사업 이름이 달라서 올린 사람 이름(encode dcc)으로도 뺀다
 GEO = {"단일세포": GSE + '("single cell"[All Fields] OR "single nucleus"[All Fields] OR "single nuclei"[All Fields] OR scRNA*[All Fields] OR snRNA*[All Fields])', "공간전사체": GSE + '(spatial transcriptom*[All Fields] OR visium[All Fields] OR xenium[All Fields] OR cosmx[All Fields] OR geomx[All Fields] OR merfish[All Fields] OR "stereo-seq"[All Fields])',
        "마이크로어레이": GSE + '"expression profiling by array"[DataSet Type]', "전체": GSE + "all[filter]"}
 # 장비 비중은 실험 수가 아니라 연구 수로 센다. 실험 수로 세면 연구 하나가 한꺼번에 올린 수십만 건에 비중이 휘둘린다

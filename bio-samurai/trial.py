@@ -246,25 +246,29 @@ def long(d, raw):
     x = quarters("1Q18", done(60)); T = {}
     def one(q):
         out = []
-        for s in studies("AREA[PrimaryCompletionDate]RANGE[%s,%s] AND %s" % (*ends(q), NEW), "OverallStatus|WhyStopped|StartDate|PrimaryCompletionDate|PrimaryCompletionDateType|EnrollmentCount|EnrollmentType|HealthyVolunteers|Condition|Phase"):
+        for s in studies("AREA[PrimaryCompletionDate]RANGE[%s,%s] AND %s" % (*ends(q), NEW), "OverallStatus|StartDate|PrimaryCompletionDate|PrimaryCompletionDateType|EnrollmentCount|EnrollmentType|HealthyVolunteers|Condition|Phase"):
             p = s["protocolSection"]; t = p["statusModule"]; g = p.get("designModule", {}); a, b, n = t.get("startDateStruct", {}).get("date"), t["primaryCompletionDateStruct"], g.get("enrollmentInfo", {})
             if b.get("type") != "ACTUAL" or t["overallStatus"] == "WITHDRAWN" or not a: continue
             m = (datetime.date(*map(int, (b["date"] + "-15")[:10].split("-"))) - datetime.date(*map(int, (a + "-15")[:10].split("-")))).days / 30.4375
             if m < 0: continue
             n = n.get("count") if n.get("type") == "ACTUAL" else None
-            out.append({"ph": phase(p), "ok": t["overallStatus"] != "TERMINATED", "why": t.get("whyStopped", ""), "m": m, "n": n, "pace": None if n is None else n / max(m, .5),
+            out.append({"ph": phase(p), "ok": t["overallStatus"] != "TERMINATED", "m": m, "n": n, "pace": None if n is None else n / max(m, .5),
                         "hv": p.get("eligibilityModule", {}).get("healthyVolunteers", False), "onc": bool(ILLS["암"].search(" | ".join(p.get("conditionsModule", {}).get("conditions", []))))})
         return q, out
-    with concurrent.futures.ThreadPoolExecutor(2) as ex: T = dict(ex.map(one, quarters(back(x[0], 3), x[-1])))
-    Y = [[t for i in range(4) for t in T[back(q, i)]] for q in x]
-    if min(map(len, Y)) < 1500: raise RuntimeError("끝난 시험이 너무 적음: %s" % list(map(len, Y))[-4:])
+    def shut(q):
+        """그 분기에 완전히 끝난 시험. 1차 완료일로 세면 아직 지켜보는 중인 시험이 '안 멈춘 것'으로 잡혔다가 나중에 멈춤으로 바뀌어 최근 비율이 낮게 나온다"""
+        return q, [(phase(s["protocolSection"]), s["protocolSection"]["statusModule"]["overallStatus"] == "TERMINATED", s["protocolSection"]["statusModule"].get("whyStopped", "")) for s in
+                   studies("AREA[CompletionDate]RANGE[%s,%s] AND (AREA[OverallStatus]COMPLETED OR AREA[OverallStatus]TERMINATED) AND %s" % (*ends(q), NEW), "OverallStatus|WhyStopped|CompletionDate|CompletionDateType|Phase") if s["protocolSection"]["statusModule"]["completionDateStruct"].get("type") == "ACTUAL"]
+    with concurrent.futures.ThreadPoolExecutor(2) as ex: T, E = dict(ex.map(one, quarters(back(x[0], 3), x[-1]))), dict(ex.map(shut, quarters(back(x[0], 3), x[-1])))
+    Y, Z = ([[t for i in range(4) for t in A[back(q, i)]] for q in x] for A in (T, E))
+    if min(map(len, Y)) < 1500 or min(map(len, Z)) < 1500: raise RuntimeError("끝난 시험이 너무 적음: %s %s" % (list(map(len, Y))[-4:], list(map(len, Z))[-4:]))
     med = lambda f, k: [round(statistics.median([t[k] for t in L if t["ok"] and t[k] is not None and f(t)]), 1) for L in Y]
     d["dur"] = {"x": x, "v": {"1상(건강한 사람)": med(lambda t: t["ph"] == 1 and t["hv"], "m"), "1상(환자)": med(lambda t: t["ph"] == 1 and not t["hv"], "m"), "2상": med(lambda t: t["ph"] == 2, "m"), "3상": med(lambda t: t["ph"] == 3, "m")}}
     d["durc"] = {"x": x, "v": {"%d상 %s" % (p, "암" if c else "그 밖의 병"): med(lambda t: t["ph"] == p and t["onc"] == c, "m") for p in (2, 3) for c in (True, False)}}
     d["size"] = {"x": x, "v": {"2상": med(lambda t: t["ph"] == 2, "n"), "3상": med(lambda t: t["ph"] == 3, "n")}}
     d["pace"] = {"x": x, "v": {"2상": med(lambda t: t["ph"] == 2, "pace"), "3상": med(lambda t: t["ph"] == 3, "pace")}}          # 한 달에 참여한 사람 = 참가자 수 / 걸린 달수
-    d["stop"] = {"x": x, "v": {"%d상" % p: [round(100 * sum(not t["ok"] for t in L if t["ph"] == p) / sum(t["ph"] == p for t in L), 1) for L in Y] for p in (1, 2, 3)}}
-    W = [collections.Counter(why(t["why"]) for t in L if not t["ok"] and t["why"].strip()) for L in Y]
+    d["stop"] = {"x": x, "v": {"%d상" % p: [round(100 * sum(t[1] for t in L if t[0] == p) / sum(t[0] == p for t in L), 1) for L in Z] for p in (1, 2, 3)}}
+    W = [collections.Counter(why(t[2]) for t in L if t[1] and t[2].strip()) for L in Z]
     d["why"] = {"x": x, "v": {k: [round(100 * c[k] / sum(c.values()), 1) for c in W] for k in ("회사 사정", "효과 부족", "환자 모집", "안전성", "그 밖")}, "n": [sum(c.values()) for c in W]}
     if not 15 < d["dur"]["v"]["3상"][-1] < 40 or not 5 < d["stop"]["v"]["2상"][-1] < 45: raise RuntimeError("임상 기간이나 멈춘 비율이 이상함")
 
@@ -414,8 +418,10 @@ def crl(d, raw):
 
 
 # ---------- AI 를 쓰는 임상시험 ----------
-ASK = 'EXPANSION[None]("artificial intelligence" OR "machine learning" OR "deep learning" OR "large language model" OR "large language models" OR "language model" OR "neural network" OR "neural networks" OR "generative AI" OR "ChatGPT" OR "AI")'
-AIW = re.compile(r"(?i:artificial[- ]intelligen|machine[- ]learning|deep[- ]learning|(?:large |small )?language models?\b|\bLLMs?\b|chat-?gpt|\bgpt-?[45]|generative ai|neural networks?|reinforcement learning|computer vision|\bchatbot)|"
+# EXPANSION[None] 은 대문자와 소문자를 가려서 'Artificial Intelligence' 로만 적은 시험을 놓친다. Term 은 안 가린다
+ASK = 'EXPANSION[Term]("artificial intelligence" OR "artificially intelligent" OR "machine learning" OR "deep learning" OR "language model" OR "neural network" OR "computer vision" OR "generative AI" OR "ChatGPT" OR "AI")'
+# 뇌의 신경망(neural network), 눈 피로(computer vision syndrome), AI 라고 밝히지 않은 챗봇은 뺀다
+AIW = re.compile(r"(?i:artificial(?:ly)?[- ]intelligen|machine[- ]learning|deep[- ]learning|(?:large |small )?language models?\b|\bLLMs?\b|chat-?gpt|\bgpt-?[45]|generative ai|(?:artificial|deep|convolutional|recurrent|graph) neural net|neural network (?:model|algorithm|classifier)|computer vision(?! syndrome))|"
                  r"\bA\.?I\.?(?i:[- ](?:based|powered|assisted|driven|enabled|guided|generated|supported|aided|augmented|enhanced|derived|integrated|algorithm|model|system|tool|software|platform|chatbot|assistant|agent|technolog|analysis|diagnos|application|app\b|support|interpret|prediction|read|detect|coach|companion|intervention))")
 LLM = re.compile(r"(?i:language models?\b|\bLLMs?\b|chat-?gpt|\bgpt-?[45]|generative (?:ai|artificial)|\bgemini\b|deepseek|copilot|chatbot)|\bClaude\b")
 
@@ -424,6 +430,7 @@ def aitr(d, raw):
     """제목·요약·열쇠말·시술 설명에 AI 가 나오는 시험(모든 의뢰자). 병원이나 대학이 한 시험이 대부분이다. 등록한 날로 센다.
     회사가 아닌 곳은 공개가 늦어 75일을 기다린다. 제약사 신약 임상은 본문과 측정 항목까지 다 뒤진다"""
     x = quarters("1Q18", done(75)); R = raw.setdefault("aitr", {})
+    if R.get("rule") != ASK + AIW.pattern: R.clear(); R["rule"] = ASK + AIW.pattern          # 찾는 말을 고치면 지난 분기도 처음부터 다시 센다
     def one(q):
         w = "AREA[StudyFirstSubmitDate]RANGE[%s,%s]" % ends(q); n = json.loads(get(CT + urllib.parse.urlencode({"filter.advanced": w, "countTotal": "true", "pageSize": 1, "fields": "NCTId"}), timeout=120))["totalCount"]
         c = collections.Counter({"전체": n})

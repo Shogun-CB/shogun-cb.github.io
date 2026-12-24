@@ -9,7 +9,7 @@ on:
         description: "받을 자료 이름 (비우면 전부)"
         default: ""
   push:
-    paths: ["bio-samurai/*.py", ".github/workflows/bio-samurai.yml"]
+    paths: ["bio-samurai/*.py", "bio-samurai/dart.mjs", ".github/workflows/bio-samurai.yml"]
 permissions:
   contents: write
 concurrency:
@@ -24,6 +24,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      # 전자공시 묶음 파일은 브라우저로 열어야 받아진다. 새 분기가 올라왔거나 고쳐졌을 때만 받고, 못 받으면 받아 둔 분기를 쓴다
+      - name: 전자공시 파일 받기
+        continue-on-error: true
+        timeout-minutes: 15
+        env: {PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1", NODE_PATH: /tmp/pw/node_modules}
+        run: |
+          npm i --silent --no-save --prefix /tmp/pw playwright@1.63.0
+          node bio-samurai/dart.mjs /tmp/dart
       - name: 자료 받기
         id: up
         env:

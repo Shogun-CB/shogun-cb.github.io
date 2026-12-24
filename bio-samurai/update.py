@@ -10,6 +10,7 @@ pipe  AI 로 찾은 약의 임상 일정과 승인 (ClinicalTrials.gov, openFDA)
 fda   FDA 신약 승인, 합성의약품과 바이오의약품 (openFDA)
 ai    AI 신약 논문(PubMed)과 단백질 AI 모델 다운로드(PyPI, ClickHouse 공개 창고)
 나머지 자료는 묶음별 파일에 있다. 공용 부품은 kit.py
+korea.py  국내 상장 제약사 전체, 국내 AI 의료·신약 회사 (전자공시 묶음 파일. 파일은 dart.mjs 가 받는다)
 firm.py   제약사·진단·국내·중국 회사 실적, 약별 매출, 연구개발비, 수주잔고
 trial.py  약 종류·병별 새 임상, 임상 기간과 중단
 trade.py  미국 의약품 수입과 관세, 제약 공장, AI 를 쓰는 회사 비중, 채용 공고
@@ -22,7 +23,7 @@ money.py  새 기술 약 매출, 제약사가 돈을 쓴 곳, 신약 하나에 �
 import collections, concurrent.futures, csv, datetime, io, json, os, re, statistics, sys, time, urllib.error, urllib.parse, zipfile
 
 from kit import *
-import firm, medai, money, paper, trade, trial
+import firm, korea, medai, money, paper, trade, trial
 
 
 # ---------- 회사 실적 ----------
@@ -59,8 +60,7 @@ def co(d, raw):
         if t == "hk:02269":                              # 이 회사는 누적으로만 와서 반기로 되돌린다
             P = halves(em[t]["cum"])
         out[n] = {"r": {lab(p["end"]): p["rev"] / 1e6 for p in P if p.get("rev") is not None}, "o": {lab(p["end"]): p["opi"] / 1e6 for p in P if p.get("opi") is not None}}
-    kr = json.loads(get(ES + "financials_kr.json", timeout=120)); kr = kr.get("stocks", kr)
-    P = [p for p in kr["kr:207940"]["points"] if qkey(p["label"]) >= qkey("1Q18")]
+    P = [p for p in kr_stocks()["kr:207940"]["points"] if qkey(p["label"]) >= qkey("1Q18")]
     out["삼성바이오로직스"] = {"r": {p["label"]: p["rev"] / 1e8 for p in P if p.get("rev") is not None}, "o": {p["label"]: p["opi"] / 1e8 for p in P if p.get("opi") is not None}}
     for n, e in out.items():
         era = lambda q: sum(qkey(q) >= qkey(c) for c in CUT.get(n, [])) if n in CUT else 0
@@ -74,24 +74,27 @@ def co(d, raw):
 
 
 # 회사 지도(comap): [단계, 미국·유럽, 한국, 중국·일본]. 회사는 '어닝사무라이 코드=화면 이름'. 더하려면 여기에 넣으면 된다
-MAP = [("AI 신약", "us:RXRX=리커전|us:SDGR=슈뢰딩거|us:ABCL=앱셀레라|us:CERT=서타라", "", "hk:02228=엑스탈파이|hk:03696=인실리코|jp:4587=펩티드림"),
+MAP = [("AI 신약", "us:RXRX=리커전|us:SDGR=슈뢰딩거|us:ABCL=앱셀레라|us:CERT=서타라", "", "hk:02228=엑스탈파이|hk:03696=인실리코"),
        ("실험 도구", "us:TMO=써모피셔|us:DHR=다나허|us:A=애질런트|us:MTD=메틀러토레도|us:WAT=워터스|us:ILMN=일루미나|us:AVTR=아반토|us:RVTY=레비티|us:BRKR=브루커|us:TECH=바이오테크네|us:RGEN=레플리젠|us:TWST=트위스트|"
         "us:TXG=10x지노믹스|us:DNA=깅코|eu:SRT3=사토리우스|eu:MRK=머크 KGaA|us:QGEN=퀴아젠", "kr:038290=마크로젠|kr:092040=아미코젠", "hk:01548=젠스크립트"),
        ("비임상 대행", "us:CRL=찰스리버", "", "hk:03759=파마론|hk:06127=자오옌|jp:2395=신닛폰과학"),
        ("임상 대행", "us:IQV=아이큐비아|us:ICLR=아이콘|us:MEDP=메드페이스|us:FTRE=포트리아", "", "hk:03347=타이거메드"),
        ("생산", "eu:LONN=론자|eu:BANB=바켐|us:WST=웨스트|us:STVN=스테바나토", "kr:207940=삼성바이오로직스|kr:237690=에스티팜", "hk:02359=우시앱텍|hk:02269=우시바이오|hk:02268=우시XDC|hk:06821=아심켐"),
        ("제약사", "us:LLY=일라이릴리|us:JNJ=존슨앤드존슨|eu:ROP=로슈|us:ABBV=애브비|us:MRK=머크|us:PFE=화이자|us:AZN=아스트라제네카|us:NVS=노바티스|us:SNY=사노피|us:BMY=브리스톨|us:NVO=노보노디스크|us:GSK=GSK|us:AMGN=암젠|us:GILD=길리어드|"
-        "us:REGN=리제네론|us:VRTX=버텍스|us:BIIB=바이오젠|us:MRNA=모더나|us:ALNY=알닐람|us:TEVA=테바",
+        "us:REGN=리제네론|us:VRTX=버텍스|us:BIIB=바이오젠|us:MRNA=모더나|us:ALNY=앨나일람|us:TEVA=테바",
         "kr:068270=셀트리온|kr:000100=유한양행|kr:128940=한미약품|kr:069620=대웅제약|kr:326030=SK바이오팜|kr:302440=SK바이오사이언스|kr:196170=알테오젠|kr:141080=리가켐바이오|kr:298380=에이비엘바이오",
-        "hk:01276=헝루이제약|us:ONC=비원메디슨|hk:01093=CSPC|hk:01801=이노벤트|hk:03692=한소제약|hk:01177=시노바이오팜|hk:09926=아케소|jp:4502=다케다|jp:4568=다이이치산쿄|jp:4519=주가이|jp:4503=아스텔라스|jp:4578=오쓰카|jp:4523=에자이"),
+        "hk:01276=헝루이제약|us:ONC=비원메디슨|hk:01093=CSPC|hk:01801=이노벤트|hk:03692=한소제약|hk:01177=시노바이오팜|hk:09926=아케소|jp:4502=다케다|jp:4568=다이이치산쿄|jp:4519=주가이|jp:4503=아스텔라스|jp:4578=오쓰카|jp:4523=에자이|jp:4587=펩티드림"),
        ("유통", "us:MCK=맥케슨|us:COR=센코라|us:CAH=카디널헬스|us:CVS=CVS", "", ""),
        ("진단·환자 자료", "us:TEM=템퍼스|us:NTRA=나테라|us:GH=가던트|us:GRAL=그레일|us:CDNA=케어디엑스|us:MYGN=미리어드|us:VCYT=베라사이트|us:ADPT=어댑티브", "kr:137310=에스디바이오센서|kr:099190=아이센스", "")]
+
+
+korea.MORE |= set(re.findall(r"kr:(\w{6})=", str(MAP)))
 
 
 def comap(d, raw):
     """단계와 지역으로 나눈 회사 지도. 회사마다 가장 최근 분기(반기에 한 번 내는 회사는 반기) 매출 YoY"""
     S = lambda n: (lambda j: j.get("stocks", j))(json.loads(get(ES + n, timeout=240)))
-    F = {"us": S("financials.json"), "intl": S("financials_intl.json"), "kr": S("financials_kr.json"), "eu": S("financials_eu.json"), "hk": S("financials_hk_em.json")}
+    F = {"us": S("financials.json"), "intl": S("financials_intl.json"), "kr": kr_stocks(), "eu": S("financials_eu.json"), "hk": S("financials_hk_em.json")}
     FX = json.loads(get(ES + "fx_q.json", timeout=240))["rates"]          # 달러당 그 나라 돈, 분기 평균
     own = load("raw/firm.json", {}); H, B = own.get("asia", {}).get("h", {}), firm.book(own) if own.get("sec") else {}
 
@@ -124,7 +127,7 @@ def comap(d, raw):
                 q = cal(z["end"]); q = ("1H" if q[0] in "12" else "2H") + q[2:] if half else q
                 y = z.get("y") if "y" in z else D.get(n, {}).get("y", {}).get(q) if not half else None          # 사업을 떼어낸 회사는 기준을 맞춘 값으로
                 if y is None: y = 100 * (z["rev"] / old["rev"] - 1) if old and old["rev"] > 0 else None
-                if y is not None: cell.append([n, q, round(y, 1)])
+                if y is not None: cell.append([n, q, round(y, 2)])
                 w = W.setdefault(g, [0, 0, 0, 0]); T = P[-2 if half else -4:]; r = sum(usd(p["rev"], p["end"], c) for p in T); w[0] += 1; w[1] += r / 1e9          # 최근 1년 매출, 영업이익 (십억 달러)
                 if all(p.get("opi") is not None for p in T): w[2] += r / 1e9; w[3] += sum(usd(p["opi"], p["end"], c) for p in T) / 1e9
                 n4 = 2 if half else 4; J = [(cal(P[i]["end"]), P[i - n4 + 1:i + 1]) for i in range(n4 - 1, len(P))]          # 분기마다 '그때까지 1년' 매출과 영업이익
@@ -450,7 +453,7 @@ def ai(d, raw):
 
 
 JOBS = [co, comap, seg, nhp, fd, ct, fda, pipe, ai]
-PART = {"base": JOBS, **{m.__name__: m.JOBS for m in (firm, trial, trade, medai, paper, money)}}          # 묶음마다 받아 둔 옛 분기를 raw/이름.json 에 따로 둔다
+PART = {"korea": korea.JOBS, "base": JOBS, **{m.__name__: m.JOBS for m in (firm, trial, trade, medai, paper, money)}}          # 묶음마다 받아 둔 옛 분기를 raw/이름.json 에 따로 둔다
 size = lambda o: sum(map(size, o.values() if isinstance(o, dict) else o)) if isinstance(o, (dict, list)) else o not in (None, 0, "")
 
 

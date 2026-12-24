@@ -9,6 +9,9 @@ cash   바이오의 현금: runm 버틸 수 있는 달, runs 1년치가 안 남�
 cro    임상 대행사 새 일감 ÷ 매출 (실적 발표문)
 make   바이오의약품 공장이 사는 소모품과 장비 (다나허 보고서)
 etf    바이오 펀드: fund 2019년 6월 말에 100을 넣었을 때, flow 새로 들어온 돈에서 나간 돈을 뺀 값 (펀드 보유 내역 보고서)
+aistk  aistk AI 신약 회사 주가 (펀드 보유 내역의 금액 ÷ 주식 수)
+lay    lay 구조조정을 알린 바이오 회사 수 (공시 목록)
+lly    lly 일라이릴리 매출을 움직인 판매량과 약값 (실적 발표문)
 
 끝난 분기는 raw/money.json 에 남겨 두고 다시 받지 않는다"""
 import collections, concurrent.futures as cf, csv, datetime, functools, gzip, io, json, re, statistics, time, urllib.error, urllib.request, zipfile, xml.etree.ElementTree as E
@@ -81,6 +84,7 @@ BUY = {"일라이릴리": [W, "AcquiredInProcessResearchAndDevelopmentAndDevelop
 ROW = {"투자": ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets", "PaymentsToAcquireOtherPropertyPlantAndEquipment"],
        "인수": ["PaymentsToAcquireBusinessesNetOfCashAcquired", "OtherPaymentsToAcquireBusinesses"], "배당": ["PaymentsOfDividends", "PaymentsOfDividendsCommonStock", "PaymentsOfOrdinaryDividends"], "자사주": ["PaymentsForRepurchaseOfCommonStock"],
        "손상": ["ImpairmentOfIntangibleAssetsIndefinitelivedExcludingGoodwill", "ImpairmentOfIntangibleAssetsExcludingGoodwill"]}          # 현금흐름표의 줄과 신약 후보의 장부 손실
+BIZ = "PaymentsToAcquireBusiness"
 X, DM = "{http://www.xbrl.org/2003/instance}", "{http://xbrl.org/2006/xbrldi}"
 
 
@@ -95,7 +99,7 @@ def facts(cik, acc, want):
         if a: C[k.get("id")] = (a.strip(), b.strip(), frozenset(re.sub(r"member$|segment(member)?$", "", (e.text or "").split(":")[-1].strip().lower()) for e in k.iter(DM + "explicitMember")))
     for e in t:
         c, g = C.get(e.get("contextRef")), e.tag.split("}")[-1]
-        if c and (g in want or g.startswith(W)) and re.fullmatch(r"-?[\d.]+(E\d+)?", (e.text or "").strip()): out.setdefault((g, *c), float(e.text))
+        if c and (g in want or g.startswith((W, BIZ))) and re.fullmatch(r"-?[\d.]+(E\d+)?", (e.text or "").strip()): out.setdefault((g, *c), float(e.text))
     return [(*k, v) for k, v in out.items()]
 
 
@@ -127,7 +131,8 @@ def xb(raw):
                 r = next((S[g, k] for g in RND if (g, k) in S), None)
                 b = next((sum(v for (g, j), v in S.items() if j == k and g.startswith(t)) for t in BUY.get(n, []) if any(j == k and g.startswith(t) for g, j in S)), None)
                 if n == "존슨앤드존슨" and k[0] == "4" and all((g, k) in S for g in RND): b = S[RND[1], k]          # 연간 보고서에서는 산 연구비만 따로 이 항목에 적는다
-                for w, v in [("매출", S.get(("매출", k))), ("연구비", r), ("산 약", b)] + [(w, max((S[g, k] for g in t if (g, k) in S), default=None)) for w, t in ROW.items()]:
+                many = [v for (g, j), v in S.items() if j == k and g.startswith(BIZ)] if n == "머크" else []          # 머크는 산 회사마다 줄을 따로 적는다 (…BusinessTwo…, …BusinessThree…)
+                for w, v in [("매출", S.get(("매출", k))), ("연구비", r), ("산 약", b)] + [(w, max((S[g, k] for g in t if (g, k) in S), default=None)) for w, t in ROW.items()] + ([("인수", sum(many))] if many else []):
                     if v is not None: V.setdefault("%s %s" % (n, w), {})[k] = round(v / 1e6, 1)
             R["seen"].append(acc)
     return V
@@ -283,12 +288,12 @@ def total(y):
 
 
 def ipos(q):
-    """새로 상장한 바이오 [(접수일, 번호, 이름, 백만 달러, 설명서 앞 4만 자에서 AI 를 말한 횟수)]. 거래소 등록 신청(8-A12B) 무렵에 최종 투자설명서(424B4, 드물게 424B1·424B3)를 처음 낸 바이오 회사"""
+    """새로 상장한 바이오 [(접수일, 번호, 이름, 백만 달러, 설명서 앞 4만 자에서 AI 를 말한 횟수)]. 거래소 등록 신청(8-A12B) 무렵에 최종 투자설명서(424B4, 드물게 424B1·424B3·424B5)를 처음 낸 바이오 회사"""
     L, A, P = index(back(q, 1)) + index(q), collections.defaultdict(list), {}
     for f, n, c, day, p in L:
         if f == "8-A12B": A[c].append(DAY(day))
     for f, n, c, day, p in sorted(L, key=lambda e: e[3]):
-        if f in ("424B1", "424B3", "424B4") and any(-7 <= (DAY(day) - a).days <= 25 for a in A[c]): P.setdefault(c, (day, c, n, p, f))
+        if f in ("424B1", "424B3", "424B4", "424B5") and any(-7 <= (DAY(day) - a).days <= 25 for a in A[c]): P.setdefault(c, (day, c, n, p, f))
     def one(e):
         h = head(e[3], 4000).decode("latin1"); m = re.search(r"CLASSIFICATION:[^\[\n]*\[(\d+)\]", h)
         if not m or m[1] not in BIO: return
@@ -304,8 +309,8 @@ def ipos(q):
     return sorted(filter(None, each(one, [e for e in P.values() if qof(e[0]) == q])))
 
 
-def adds(q, B):
-    """이미 상장한 바이오의 공모 증자 (건수, 백만 달러). 값이 정해진 최종 설명서만 읽는다(424B5, 상장한 지 1년이 안 된 회사는 424B4). 시장에서 조금씩 파는 것, 채권, 기존 주주가 파는 것은 뺀다"""
+def adds(q, B, D=()):
+    """이미 상장한 바이오의 공모 증자 (건수, 백만 달러). 값이 정해진 최종 설명서만 읽는다(424B5, 상장한 지 1년이 안 된 회사는 424B4). 시장에서 조금씩 파는 것, 채권, 기존 주주가 파는 것, 새 상장(D)은 뺀다"""
     def one(e):
         y = cover(head(e[4], 150000)); z = y[:14000]
         if re.search(r"s ?ubject to completion|preliminary prospectus supplement is not complete", z, re.I) or re.search(r"[Nn]otes [Dd]ue|NOTES DUE", z[:3000]): return
@@ -318,7 +323,7 @@ def adds(q, B):
             m = re.search(r"[Ww]e are (?:offering|selling) (?:an aggregate of |up to )?(\d{1,3}(?:,\d{3})+) (?:of our |shares|ordinary|common|American|ADS|Class)[\s\S]{0,400}?(?:at an? (?:combined |public )*(?:offering |purchase )?price of|purchase price (?:of|per share of)) \$ ?" + AM, y)
             t = num(m[1]) * num(m[2]) / 1e6 if m and num(m[2]) < 3000 else 0
         return (e[2], round(t, 2)) if t >= 1 else None
-    V = {v for v in each(one, [e for e in index(q) if e[0] in ("424B4", "424B5") and str(e[2]) in B]) if v}          # 같은 증자를 두 번 접수한 것은 한 번만
+    V = {v for v in each(one, [e for e in index(q) if e[0] in ("424B4", "424B5") and str(e[2]) in B and (e[3], e[2]) not in D]) if v}          # 같은 증자를 두 번 접수한 것은 한 번만
     return len(V), round(sum(v[1] for v in V))
 
 
@@ -326,7 +331,7 @@ def stk(d, raw):
     R, B = raw.setdefault("stk", {}), bios(raw)
     for q in quarters("1Q18", done(8)):
         if q in R: continue
-        L = ipos(q); n, s = adds(q, set(B) | {str(e[1]) for r in R.values() for e in r["ipo"]} | {str(e[1]) for e in L})
+        L = ipos(q); n, s = adds(q, set(B) | {str(e[1]) for r in R.values() for e in r["ipo"]} | {str(e[1]) for e in L}, {(e[0], e[1]) for e in L})
         R[q] = {"ipo": L, "n": n, "s": s}
     x = quarters("1Q18", done(8)); big = lambda q: [e for e in R[q]["ipo"] if (e[3] or 0) >= 50]; ai = lambda q: [e for e in big(q) if e[4] >= 3]          # 5천만 달러 넘는 상장만. 아주 작은 상장이 건수를 흐린다
     d["ipon"] = {"x": x, "v": {"AI를 앞세운 곳": [len(ai(q)) for q in x], "나머지": [len(big(q)) - len(ai(q)) for q in x]}}
@@ -449,11 +454,13 @@ def tidy(V, n):
 
 
 def deals(V, n):
-    """회사와 신약 후보를 사는 데 쓴 돈. 네 회사는 '회사 인수' 와 '신약 후보 값' 을 따로 적고, 나머지는 신약 후보 값이 인수 대금에도 들어 있어 큰 쪽을 쓴다"""
+    """회사와 신약 후보를 사는 데 쓴 돈. 네 회사는 '회사 인수' 와 '신약 후보 값' 을 따로 적고, 나머지는 신약 후보 값이 인수 대금에도 들어 있어 큰 쪽을 쓴다.
+    브리스톨과 길리어드는 인수 대금 줄에 신약 후보 값까지 다 적는다. 비용으로 적은 분기와 돈을 낸 분기가 달라 큰 쪽을 쓰면 두 번 세므로 낸 돈만 쓴다"""
     S = V.get(n + " 인수") or {}; a, b = lump(S), collections.Counter(lump(V.get(n + " 산 약"))) + collections.Counter(lump(V.get(n + " 계약금")))
     if n in ("일라이릴리", "존슨앤드존슨", "애브비", "화이자"): return {q: a.get(q, 0) + b.get(q, 0) for q in a.keys() | b.keys()}
     for q in a:                                          # 인수 대금을 연간 보고서에만 적은 해: 앞 분기에 이미 센 신약 후보 값을 4분기에서 뺀다
         if q[0] == "4" and not any("%d|%dQ%s" % (k, k, q[2:]) in S for k in (1, 2, 3)): a[q] = max(0, a[q] - sum(b.get(back(q, i), 0) for i in (1, 2, 3)))
+    if n in ("브리스톨", "길리어드"): b = {q: v for q, v in b.items() if q[2:] == "19"}          # 2019년 길리어드는 인수 대금을 연간 보고서에만 적었다
     return {q: max(a.get(q, 0), b.get(q, 0)) for q in a.keys() | b.keys()}
 
 
@@ -471,12 +478,19 @@ def spend(d, raw):
     R, B = raw.setdefault("rest", {}), bios(raw); last = min(late(), x[-1], key=qkey); skip = {str(CO[n]) for n in BIG} | {"1800"}          # 애보트는 의료기기·식품 회사
     for q in quarters("1Q18", last):
         if q in R and qkey(q) < qkey(back(last, 4)): continue          # 한 해 뒤 보고서의 작년 칸까지 채워지면 더 안 바뀐다
-        F = flow(RND, q); L = [v for c, v in F.items() if B.get(c) and c not in skip and 0 < v < 3e9]
-        R[q] = [round(sum(L) / 1e6), len(L), round(sum(F.get(str(c), 0) for c, f in AI.items() if qkey(f) <= qkey(q)) / 1e6, 1)]
+        F, N = flow(RND, q), [flow(RND, back(q, i)) for i in (1, -1, 4)]; L = []
+        for c, v in F.items():
+            if not B.get(c) or c in skip or not 0 < v < 3e9: continue
+            w = max(p.get(c, 0) for p in N)              # 회사를 사며 한꺼번에 적은 연구비(인사이트 3Q26 12억 달러)와 천 배로 잘못 적은 값(다이아딕 1Q21)은 앞뒤 분기와 지난해 같은 분기 가운데 큰 값으로 바꾼다
+            if w > 0 and v - w > 4e8 and v > 1.9 * w: print("튄 연구비", q, c, round(v / 1e6), "→", round(w / 1e6), flush=True); v = w
+            L.append(v)
+        ai = lambda by: round(sum(F.get(str(c), 0) for c, f in AI.items() if qkey(f) <= qkey(by)) / 1e6, 1)
+        R[q] = [round(sum(L) / 1e6), len(L), ai(q), ai("3Q21")]
         if len(L) < 300: raise RuntimeError("연구비를 적은 회사가 너무 적음 %s" % q)
     y = quarters("1Q18", last); a, b, c = [sum(T[n][q] for n in BIG) for q in y], [R[q][0] for q in y], [R[q][2] for q in y]
     d["rdall"] = {"x": y, "v": {"큰 제약사 10곳": [round(e / 1e3, 1) for e in a], "나머지 상장사": [round(e / 1e3, 1) for e in b]}}
-    w = y[y.index("1Q20"):]; d["aish"] = {"x": w, "v": {"AI 신약회사 몫": [round(100 * k / (i + j), 2) for i, j, k in list(zip(a, b, c))[-len(w):]]}}
+    w = y[y.index("1Q20"):]; d["aish"] = {"x": w, "v": {"AI 신약회사 몫": [round(100 * k / (i + j), 2) for i, j, k in list(zip(a, b, c))[-len(w):]],
+                                       "21년까지 상장한 네 곳만": [round(100 * R[q][3] / (i + j), 2) if qkey(q) >= qkey("3Q21") else None for q, i, j in list(zip(y, a, b))[-len(w):]]}}          # 몫이 느는 까닭이 새로 상장한 회사 때문인지, 있던 회사가 더 써서인지 가른다
     # 신약 하나에 들어간 연구비: 최근 네 분기 연구비 ÷ 최근 네 분기 FDA 신약 승인 수 (승인 수는 update.py 가 만든 fda)
     F = d["fda"]; G = dict(zip(F["x"], next(iter(F["v"].values())))); t = {q: i + j for q, i, j in zip(y, a, b)}
     w = [q for q in y[3:] if q in G]; d["per"] = {"x": w, "v": {"신약 1개당 연구비": [round(four(t, q) / four(G, q) / 1e3, 2) for q in w]}}
@@ -575,4 +589,90 @@ def etf(d, raw):
     d["flow"] = {"x": q, "v": {"새로 들어온 돈": [round(sum(sum(R[n][t][4]) for n in list(ETF)[:2])) for t in q]}}
 
 
-JOBS = [pill, spend, stk, ma, cash, cro, make, etf]
+def reports(series):
+    """펀드가 낸 보유 내역 보고서 [(접수일, 서류 자리)] 오래된 것부터"""
+    a = get("https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=%s&type=NPORT-P&dateb=&owner=include&count=100&output=atom" % series).decode("utf-8", "replace")
+    return sorted(re.findall(r"<filing-date>([^<]+)</filing-date>[\s\S]*?<filing-href>[^<]*?/Archives/([^<]+)/[^/<]+</filing-href>", a))
+
+
+# 21년 말에 이미 상장해 있던 AI 신약 회사. 미국 회사는 작은 회사까지 다 담는 뱅가드 펀드(VTI)에, 캐나다 회사 앱셀레라는 바이오 펀드(IBB)에 들어 있다
+AIPX = {"리커전": r"Recursion Pharma", "슈뢰딩거": r"Schr[oö]dinger", "앱사이": r"^Absci\b", "릴레이": r"^Relay Thera", "앱셀레라": r"AbCellera"}
+
+
+def aistk(d, raw):
+    """분기 말 주가 = 펀드가 가진 주식의 금액 ÷ 주식 수. 21년 말에 다섯 곳을 같은 돈씩 사서 그대로 들고 있었다고 보고 평균을 낸다. 상장 폐지되면 마지막 값에 멈춘다"""
+    R, S = raw.setdefault("px", {}), raw.setdefault("pxf", {})          # 분기 → 회사별 주가, 읽은 서류 → 분기
+    for s in ("S000002848", ETF["큰 바이오"][0]):
+        for day_, path in reports(s):
+            if day_ < "2022-01-15" or path in S: continue
+            t = get(SEC + path + "/primary_doc.xml", timeout=240).decode("utf-8", "replace"); q = cal(re.search(r"<repPdDate>([^<]+)", t)[1]); R.setdefault(q, {})
+            for e in re.findall(r"<invstOrSec>(.*?)</invstOrSec>", t, re.S):
+                n = re.search(r"<name>([^<]*)", e)[1]; k = next((k for k, w in AIPX.items() if re.search(w, n, re.I)), None)
+                if not k or "<assetCat>EC<" not in e: continue
+                b, v = (float(re.search(r"<%s>([^<]*)" % g, e)[1]) for g in ("balance", "valUSD")); p = round(v / b, 3)
+                if k in R[q] and abs(R[q][k] / p - 1) > .02: raise RuntimeError("두 펀드의 주가가 다름 %s %s %s %s" % (q, k, R[q][k], p))
+                R[q][k] = p
+            S[path] = q
+    x = quarters("4Q21", max((q for q in R if len(R[q]) > 2), key=qkey)); V = {}
+    if qkey(x[-1]) < qkey(done(75)): raise RuntimeError("펀드 보고서가 늦음 %s" % x[-1])
+    for k in AIPX:
+        w = [R[q].get(k) for q in x]
+        if any(e is None for e in w[:-1]) and any(e is not None and None in w[:i] for i, e in enumerate(w)): raise RuntimeError("주가가 중간에 빔 %s %s" % (k, w))
+        for i in range(1, len(w)):
+            if w[i] is None: w[i] = w[i - 1]
+            if not .2 < w[i] / w[i - 1] < 5: raise RuntimeError("주식을 나누거나 합친 듯함 %s %s %s → %s" % (k, x[i], w[i - 1], w[i]))
+        V[k] = [round(100 * e / w[0], 1) for e in w]
+    F = dict(zip(d["fund"]["x"], d["fund"]["v"]["중소 바이오"])); G = dict(zip(d["fund"]["x"], d["fund"]["v"]["큰 바이오"]))
+    d["aistk"] = {"x": x, "v": {"AI 신약 회사": [round(statistics.mean(v[i] for v in V.values()), 1) for i in range(len(x))], **{n: [round(100 * f[q] / f[x[0]], 1) if q in f else None for q in x] for n, f in (("중소 바이오", F), ("큰 바이오", G))}}, "c": {k: v[-1] for k, v in V.items()}}
+
+
+def lay(d, raw):
+    """미국에 상장했거나 했던 제약·바이오 회사가 낸 수시 공시(8-K) 가운데 2.05(구조조정 비용)를 분기마다 회사 수로 센다. 회사마다 목록을 한 장씩 읽으므로(1200곳, 2~3분) 새 분기가 끝났을 때만 돈다"""
+    R, last = raw.setdefault("lay", {}), done(6)
+    need = [q for q in quarters("1Q18", last) if q not in R]
+    if need:
+        a = ends(need[0])[0].isoformat(); B = [int(c) for c, k in bios(raw).items() if k]
+
+        def one(c):
+            j = json.loads(get("https://data.sec.gov/submissions/CIK%010d.json" % c)); P = [j["filings"]["recent"]] + [json.loads(get("https://data.sec.gov/submissions/" + f["name"])) for f in j["filings"]["files"] if f["filingTo"] >= a]
+            return {qof(r["filingDate"][i]) for r in P for i in range(len(r["form"])) if r["form"][i] == "8-K" and "2.05" in (r["items"][i] or "") and r["filingDate"][i] >= a}
+        L = each(one, B)
+        for q in need: R[q] = [sum(q in s for s in L), len(B)]
+        print("구조조정", {q: R[q][0] for q in need}, "회사", len(B), flush=True)
+    x = quarters("1Q18", last); d["lay"] = {"x": x, "v": {"구조조정을 알린 회사": [R[q][0] for q in x]}}
+
+
+def move(t):
+    """'매출이 39% 늘었고, 판매량 53% 증가, 값 15% 하락 …' 문장 → (전체, 판매량, 값). 세 몫(판매량, 값, 환율)을 더해 전체와 맞는지 본다"""
+    t = re.sub(r"\. The (?:revenue )?(?:increase|decrease)(?: in revenue)? was ", ", ", t); t = re.sub(r",? and an? (?:increase|decrease) of \d+% when excluding [^.,]*", "", t)          # 옛 발표문은 까닭을 다음 문장에 적었다
+    m = re.search(r"worldwide revenue was \$[\d.]+ billion ?, an? (increase|decrease) of (\d+)%(.{0,700}?)(?:\. (?:\d+ )?[A-Z(]|\.? \|)", t)
+    if not m: return None
+    all_, P, sign = int(m[2]) * (1 if m[1] == "increase" else -1), {}, 1
+    L = re.split(r"(\d+)%", re.sub(r"\bQ\d 20\d\d|\b20\d\d", " ", m[3]))
+    for i in range(1, len(L), 2):
+        before, after = L[i - 1], re.split(r",|\band an?\b|\band$", L[i + 1])[0]          # 숫자 바로 앞 낱말(increases of)이나 뒤 낱말(decrease due to)에 방향이 있다
+        w = re.findall(r"increase|decrease|higher|lower|unfavorable|favorable", after); b = re.findall(r"increases? of|decreases? of|increases?|decreases?", before)
+        if b and b[-1].endswith("of"): sign = 1 if b[-1].startswith("in") else -1
+        g = (1 if w[0] in ("increase", "higher", "favorable") else -1) if w else sign
+        k = "양" if "volume" in after else "값" if "price" in after else "환율" if "exchange" in after else None
+        if k is None: return None
+        P[k] = g * int(L[i])
+    return (all_, P.get("양", 0), P.get("값", 0), P.get("환율", 0)) if "양" in P and abs(sum(P.values()) - all_) <= max(3, .08 * abs(all_)) else None
+
+
+def lly(d, raw):
+    """일라이릴리는 분기마다 매출이 왜 변했는지를 판매량, 실제로 받은 값, 환율로 나눠 적는다"""
+    R, c = raw.setdefault("lly", {}), CO["일라이릴리"]; j = json.loads(get("https://data.sec.gov/submissions/CIK%010d.json" % c)); P = [j["filings"]["recent"]]
+    if any(q not in R for q in quarters("1Q18", "4Q21")): P += [json.loads(get("https://data.sec.gov/submissions/" + f["name"])) for f in j["filings"]["files"] if f["filingTo"] >= "2018-04-01"]
+    for r in P:
+        for i in range(len(r["form"])):
+            f, q = r["filingDate"][i], back(qof(r["filingDate"][i]), 1)
+            if r["form"][i] != "8-K" or "2.02" not in (r["items"][i] or "") or f < "2018-04-01" or q in R: continue
+            v = move(full(c, r["accessionNumber"][i]).replace(" percent", "%"))
+            if v: R[q] = list(v)
+    x = quarters("1Q18", max(R, key=qkey)); miss = [q for q in x if q not in R]
+    if miss or qkey(x[-1]) < qkey(done(50)): raise RuntimeError("일라이릴리 발표문을 못 읽음 %s %s" % (miss, x[-1]))
+    d["lly"] = {"x": x, "v": {"판매량": [R[q][1] for q in x], "약값": [R[q][2] for q in x]}}
+
+
+JOBS = [pill, spend, stk, ma, cash, cro, make, etf, aistk, lay, lly]
