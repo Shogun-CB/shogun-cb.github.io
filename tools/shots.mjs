@@ -4,7 +4,7 @@ import {createRequire} from 'module';
 import fs from 'fs';
 const {chromium} = createRequire(import.meta.url)('playwright');
 const [dir = 'shots', ...only] = process.argv.slice(2);
-const E = 'https://cbturbomax.github.io/';
+const E = 'https://cbturbomax.github.io/', H = process.env.HUB || 'https://shogun-cb.github.io/';   // 올리기 전 화면은 HUB 에 그 주소를 넣어 찍는다
 const BIG = 2.5, SMALL = 2.2, PHONE = 1.28;       // 그림의 가로:세로. index.html 의 aspect-ratio 와 같게 둔다
 
 /* w 화면 너비(phone 이면 폰 화면)  k 배율  r 가로:세로  at 왼쪽 위로 삼을 곳  to 오른쪽 끝으로 삼을 곳(없으면 at)
@@ -48,6 +48,13 @@ const S = {
   beauty: {url: E + 'Beauty-Samurai/', ready: '.card svg path', cut: '.card svg text',
     pc: {w: 820, k: 1.5, r: SMALL, at: '.card h2', pad: [10, 18], prep: () => [...document.querySelectorAll('label,button')].find(e => e.textContent.trim() === '1년')?.click()},
     m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.card h2', pad: [8, 8]}},
+  guru: {url: H + 'guru-samurai/', ready: '.gt td a', cut: 'tr',              // 펀드별 대표 종목
+    pc: {w: 900, k: 1.6, r: BIG, at: '.gt', pad: [6, 14]},
+    m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.gt', pad: [4, 4]}},
+  bio: {url: H + 'bio-samurai/#aipipe', ready: '.pt .tk i', cut: 'tr',        // AI 신약 임상 일정. 위의 차트는 접는다
+    prep: () => { for (let e = document.querySelector('.pl'); (e = e.previousElementSibling);) e.style.display = 'none'; },
+    pc: {w: 900, k: 1.6, r: BIG, at: '.pt', pad: [6, 14]},
+    m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.pt', pad: [4, 4]}},
   tw: {url: E + 'Taiwan-Samurai/', ready: '.cbox svg',
     pc: {w: 1380, cut: '.cbox,.ghd', k: 1.75, r: BIG, at: '.ggrid', to: '#shot1', pad: [22, 14], prep: () => {
       const c = document.querySelectorAll('.cbox'); c[2].id = 'shot1'; c[3].style.visibility = 'hidden';   // 앞의 세 장만

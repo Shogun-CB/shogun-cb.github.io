@@ -2,10 +2,10 @@
 
 사무라이 대시보드 모음 by CB — https://shogun-cb.github.io
 
-- `index.html` 첫 화면. 카드 일곱 장에 각 사이트의 실제 화면 그림이 붙습니다. 카드 목록은 파일 안 `const S=[...]`에 한 줄씩 적습니다
+- `index.html` 첫 화면. 카드 아홉 장에 각 사이트의 실제 화면 그림이 붙습니다. 카드 목록은 파일 안 `const S=[...]`에 한 줄씩 적습니다
   - 그림은 `.github/workflows/shots.yml`이 매일 05:37에 `tools/shots.mjs`로 새로 찍어 `shots` 가지에 올립니다. 그 가지는 커밋 하나를 계속 덮어써서 저장소가 안 불어납니다. 한 사이트를 못 찍으면 그 그림만 예전 것을 두고 작업이 실패로 남습니다
   - `shots/` 폴더는 그 가지를 못 읽을 때 쓰는 예비 그림입니다
-  - 사이트 모양이 바뀌어 엉뚱한 곳이 찍히면 `tools/shots.mjs`에서 그 사이트의 찍는 자리(`at`)와 화면 너비(`w`)를 고칩니다. 하나만 찍어 보기: `node tools/shots.mjs /tmp/s earn`
+  - 사이트 모양이 바뀌어 엉뚱한 곳이 찍히면 `tools/shots.mjs`에서 그 사이트의 찍는 자리(`at`)와 화면 너비(`w`)를 고칩니다. 하나만 찍어 보기: `node tools/shots.mjs /tmp/s earn`. 이 저장소 안의 구루·바이오사무라이를 올리기 전에 찍기: `HUB=http://127.0.0.1:8000/ node tools/shots.mjs /tmp/s guru bio`
 - 각 사무라이는 별도 레포 (수출사무라이: CBturbomax/Export-Samurai)
 - `common/` 구루사무라이와 바이오사무라이가 같이 쓰는 꾸밈(`samurai.css`)과 차트·탭(`samurai.js`). 테크사무라이 것을 옮겨 왔습니다. 고치면 두 `index.html`의 `?v=` 숫자를 올려야 브라우저가 새로 받습니다
 - `guru-samurai/` 구루사무라이. 유명 투자자 23곳의 분기 보유 종목(13F)과 5% 넘는 지분 공시(13D·13G). `.github/workflows/guru-samurai.yml`이 하루 다섯 번, 13F 마감 무렵에는 매시간 `update.py`로 미국 증권거래위원회 원본을 받습니다
