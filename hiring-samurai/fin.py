@@ -373,7 +373,7 @@ def pair(rows):
 
 def take(files):
     F, D, K = read(FIN, {}), read(DATA, {"co": []}), read(KNOWN, {})
-    texts, bad, off, ann = {}, [], [], {}
+    texts, bad, off, ann, scr = {}, [], [], {}, {}
     kr = {str(c["c"]) for c in D["co"] if c.get("c")}
     t = datetime.date.today()
     now = t.year % 100 * 4 + (t.month - 1) // 3     # 끝난 마지막 분기
@@ -381,6 +381,9 @@ def take(files):
         if "columns" in j:                # kr_earnings_screen
             ix = {k: i for i, k in enumerate(j["columns"])}
             for r in j["rows"]:
+                v = {c: r[i] for c, i in ix.items()}
+                if v["quarter"] >= scr.get(v["code"], v)["quarter"]:
+                    scr[v["code"]] = v
                 q = F.get(r[ix["code"]], {}).get("q")
                 if not q or q.get("s") or r[ix["code"]] not in kr:
                     continue
@@ -443,6 +446,37 @@ def take(files):
         print("손익계산서를 못 읽은 것(max_chars 를 22000 으로 다시 받거나, 의견거절이면 그대로 둔다):", "; ".join(bad))
     if off:
         print("연결·별도가 달라 넣지 않은 것:", ", ".join(sorted(set(off))))
+    odd = check(F, scr, ann)
+    if odd:
+        print("눈으로 볼 것(단위·회사가 틀렸는지. 회사가 나중에 고쳐 낸 값이면 그대로 둔다):")
+        print("\n".join("  " + o for o in odd))
+
+
+def check(F, scr, ann):
+    """상장사 숫자를 다른 표와 맞춰 본다: 마지막 분기와 최근 네 분기 영업이익은 kr_earnings_screen, 네 분기 합은 사업보고서"""
+    far = lambda a, b, p, m: a is not None and b is not None and abs(a - b) > max(m, abs(b) * p)
+    out = []
+    for c, f in F.items():
+        q = f.get("q")
+        if not q:
+            continue
+        a, s, k = qk(q["a"]), scr.get(c), qk(q["k"]) if q.get("k") else 0
+        if s and qk(f"{s['quarter'][5]}Q{s['quarter'][2:4]}") == a + len(q["r"]) - 1:
+            o = q["o"][-4:]
+            if s["basis"] == q["b"] and (far(q["r"][-1], s["rev"] and s["rev"] * 100, .01, 60) or far(q["o"][-1], s["op"] and s["op"] * 100, .01, 60)):
+                out.append(f"{s['name']} {c} {s['quarter']} 매출 {q['r'][-1]}, 영업이익 {q['o'][-1]} / 표 {s['rev']}억, {s['op']}억")
+            elif len(o) == 4 and None not in o and far(sum(o), s.get("op_ttm") and s["op_ttm"] * 100, .03, 200):
+                out.append(f"{s['name']} {c} 최근 네 분기 영업이익 {sum(o)} / 표 {s['op_ttm']}억")
+        for y, (R, O, _) in ann.get(c, ({},))[0].items():
+            i = y % 100 * 4 + 1 - a
+            w = q["r"][i:i + 4] if i >= 0 else []
+            if len(w) == 4 and None not in w and not w_mid(y, k) and far(sum(w), R, .03, 100) and far(sum(w), ann[c][1].get(y, R), .03, 100):
+                out.append(f"{c} {y}년 분기 매출 합 {sum(w)} / 사업보고서 {R}")
+        for i, v in enumerate(q["r"]):
+            w = sorted(x for x in q["r"][max(0, i - 4):i] + q["r"][i + 1:i + 5] if x and x > 0)
+            if v is not None and i >= len(q["r"]) - 2 and w and (v <= 0 or v > w[len(w) // 2] * 8 or v < w[len(w) // 2] / 8):
+                out.append(f"{c} {qn(a + i)} 매출 {v} / 둘레 가운데값 {w[len(w) // 2]}")
+    return out
 
 
 if __name__ == "__main__":

@@ -29,7 +29,7 @@ jobs:
       - name: 새 달 받기
         id: up
         run: python3 -u hiring-samurai/nps.py update
-      # 못 받아도 가입자 자료는 올린다. 어닝사무라이에 없는 회사의 실적은 Claude 세션에서 fin.py want·take 로 넣는다
+      # 못 받아도 가입자 자료는 올린다. 어닝사무라이에 없는 회사의 실적은 4·5·8·11월 20일 Claude 예약 작업이 넣는다
       - name: 어닝사무라이 실적 받기
         continue-on-error: true
         run: python3 -u hiring-samurai/fin.py earn
