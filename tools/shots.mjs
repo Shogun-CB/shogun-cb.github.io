@@ -56,8 +56,8 @@ const S = {
     pc: {w: 900, k: 1.6, r: BIG, at: '.pt', pad: [6, 14]},
     m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.pt', pad: [4, 4]}},
   hire: {url: H + 'hiring-samurai/', ready: '.c svg', cut: '.c',
-    pc: {w: 380, phone: 1, k: 2.25, r: SMALL, at: '.co', pad: [4, 8]},         // 맨 위 회사 둘을 크게
-    m: {w: 346, phone: 1, k: 2.15, r: 2, at: '.co', pad: [4, 8]}},                // 폰에서는 맨 끝 카드라 한 줄을 다 쓴다
+    pc: {w: 450, phone: 1, k: 1.9, r: SMALL, at: '.co', pad: [4, 8]},         // 맨 위 회사 둘을 크게
+    m: {w: 440, phone: 1, k: 1.7, r: 2, at: '.co', pad: [4, 8]}},                // 폰에서는 맨 끝 카드라 한 줄을 다 쓴다
   tw: {url: E + 'Taiwan-Samurai/', ready: '.cbox svg',
     pc: {w: 1380, k: 2.2, r: SMALL, at: '.cbox', to: '#shot1', pad: [6, 8], prep: () => {
       const c = document.querySelectorAll('.cbox'); c[1].id = 'shot1'; c[2].style.visibility = 'hidden';   // 앞의 두 장만
