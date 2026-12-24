@@ -25,17 +25,16 @@ const old = q => (Date.now() - Date.parse(had[q][1])) / 864e5 >= 7;
 const want = only.length ? only.filter(q => list[q]) : all.filter(q => newest && num(q) > num(newest) || q == last && had[q] && had[q][0] != list[q] && old(q));
 console.log('올라온 분기', all[0], '~', last, '받을 분기', want.join(' ') || '없음');
 
-const jobs = want.sort((x, y) => num(y) - num(x)), bad = [];
-await Promise.all([0, 1].map(async () => {
-  for (let q; q = jobs.shift();) {
-    const t = Date.now();
-    try {
-      const p = await open(), w = p.waitForEvent('download', {timeout: 120000});
-      await p.evaluate(n => download_ext002('', '', '', n), list[q]);                 // 화면의 내려받기 단추가 부르는 함수
-      await (await w).saveAs(`${dir}/${q}.zip`); await p.close();
-      fs.writeFileSync(`${dir}/${q}.txt`, list[q]); console.log(q, fs.statSync(`${dir}/${q}.zip`).size, Math.round((Date.now() - t) / 1000) + '초');
-    } catch (e) { bad.push(q); console.log(q, '실패', e.message.split('\n')[0]); }
-  }
-}));
+const bad = [], rest = ms => new Promise(f => setTimeout(f, ms));
+for (const q of want.sort((x, y) => num(y) - num(x))) {                               // 최근 분기부터 하나씩. 받을 때마다 쉰다
+  const t = Date.now(); let p;
+  try {
+    p = await open(); const w = p.waitForEvent('download', {timeout: 120000}); w.catch(() => {});
+    await p.evaluate(n => download_ext002('', '', '', n), list[q]);                   // 화면의 내려받기 단추가 부르는 함수
+    await (await w).saveAs(`${dir}/${q}.zip`);
+    fs.writeFileSync(`${dir}/${q}.txt`, list[q]); console.log(q, fs.statSync(`${dir}/${q}.zip`).size, Math.round((Date.now() - t) / 1000) + '초');
+  } catch (e) { bad.push(q); console.log(q, '실패', Math.round((Date.now() - t) / 1000) + '초', e.message.split('\n')[0]); if (bad.length > 2) { console.log('세 번 실패해 멈춤'); break; } }
+  await p?.close().catch(() => {}); await rest(4000);
+}
 await b.close();
 if (bad.length) { console.log('::warning title=전자공시 파일을 못 받음::' + bad.join(' ')); process.exit(1); }

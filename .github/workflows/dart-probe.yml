@@ -1,11 +1,12 @@
 name: 전자공시 받기 시험
 on: {push: {branches: [claude/bio-dart-probe]}}
 permissions: {contents: write}
+concurrency: {group: dart-probe}
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 55
-    env: {NODE_PATH: /tmp/pw/node_modules, DART_DIR: /tmp/dart, PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"}
+    timeout-minutes: 50
+    env: {NODE_PATH: /tmp/pw/node_modules, PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD: "1"}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -13,23 +14,24 @@ jobs:
       - run: npm i --silent --no-save --prefix /tmp/pw playwright@1.63.0
       - name: 옛 분기 받기
         run: |
-          Q=$(python3 -c "print(*[f'{q}Q{y}' for y in range(18,27) for q in (1,2,3,4) if (y,q)<(26,4)])")
-          o=$(node bio-samurai/dart.mjs /tmp/dart $Q 2>&1 | tail -3 | tr '\n' ' '); echo "::notice title=files::$o $(ls /tmp/dart/*.zip | wc -l)"
-      - name: 머리글
-        run: |
-          python3 - <<'P'
-          import zipfile
-          for q in ("4Q25", "4Q18", "1Q18", "2Q19"):
-              z = zipfile.ZipFile("/tmp/dart/%s.zip" % q); o = []
-              for i in z.infolist():
-                  try: n = i.filename.encode("cp437").decode("cp949")
-                  except Exception: n = i.filename
-                  if "03_" in n and "연결" in n and not any(k in n for k in ("금융", "은행", "보험", "증권")): o += [n, z.read(i)[:3000].decode("cp949", "replace").split("\n")[0].split("\t")[9:]]
-              print("::notice title=head %s::%s" % (q, o))
-          P
-      - name: 정리
-        run: |
-          python3 -u bio-samurai/update.py krx > o.txt 2>&1 || true
-          echo "::notice title=krx::$(tail -3 o.txt | tr '\n' ' ' | cut -c1-900)"
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bio-samurai/raw/korea.json bio-samurai/data.json && git commit -qm "국내 손익계산서 옛 분기" && git push -q origin HEAD:refs/heads/claude/bio-dart-probe
+          stop=
+          for y in 19 21 23 25 26; do
+            export DART_DIR=/tmp/dart$y; : > /tmp/get.txt; mkdir -p $DART_DIR
+            for q in 1Q$y 2Q$y 3Q$y 4Q$y; do
+              [ $q = 4Q26 ] && continue
+              python3 -c "import json,os,sys; p='bio-samurai/raw/korea.json'; sys.exit(not(os.path.exists(p) and '$q' in json.load(open(p)).get('krx',{}).get('file',{})))" && { echo "$q 이미 있음" >> /tmp/get.txt; continue; }
+              timeout 420 node bio-samurai/dart.mjs $DART_DIR $q 2>&1 | grep "^$q\|Error" >> /tmp/get.txt || true
+              if [ ! -f $DART_DIR/$q.txt ]; then sleep 120; timeout 420 node bio-samurai/dart.mjs $DART_DIR $q 2>&1 | grep "^$q\|Error" >> /tmp/get.txt || true; fi
+              if [ ! -f $DART_DIR/$q.txt ]; then stop=1; break; fi
+              sleep 15
+            done
+            echo "::notice title=받기 $y::$(tr '\n' ' ' < /tmp/get.txt | cut -c1-900)"
+            if ls $DART_DIR/*.txt > /dev/null 2>&1; then
+              python3 -u bio-samurai/update.py krx > /tmp/krx.txt 2>&1 || true
+              echo "::notice title=정리 $y::$(tail -4 /tmp/krx.txt | tr '\n' ' ' | cut -c1-900)"
+              git add bio-samurai/raw/korea.json; git commit -qm "국내 손익계산서 $y년" && git push -q origin HEAD:refs/heads/claude/bio-dart-probe || true
+            fi
+            [ -n "$stop" ] && { echo "::warning title=멈춤::$y"; break; }
+            sleep 20
+          done

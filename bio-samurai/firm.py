@@ -216,7 +216,7 @@ def eu(d, raw):
 # ---------- 약 하나하나의 매출 ----------
 # 회사: {화면 이름: [서류에 적힌 이름표(정규식)]}. 이름표가 바뀐 약은 한 정규식에 묶고, 두 제품을 더할 때는 따로 적는다
 DRUG = {"일라이릴리": {"마운자로·젭바운드": ["mounjaro", "zepbound"]}, "머크": {"키트루다": ["keytruda", "keytrudaqlex"]}, "애브비": {"휴미라": ["humira"], "스카이리치": ["skyrizi"], "린버크": ["rinvoq"]},
-        "존슨앤드존슨": {"다잘렉스": ["darzalex"], "스텔라라": ["stelara"], "트렘피어": ["tremfya"]}, "브리스톨": {"엘리퀴스": ["eliquis"], "옵디보": ["opdivo"]}, "화이자": {"코로나 백신": ["comirnaty(?:directsalesandalliancerevenues)?|bnt162b2"]},
+        "존슨앤드존슨": {"다잘렉스": ["darzalex"], "스텔라라": ["stelara"], "트렘피어": ["tremfya"]}, "브리스톨": {"엘리퀴스": ["eliquis"], "옵디보": ["opdivo", "opdivo(?:o|q)vantig"], "레블리미드": ["revlimid"]}, "암젠": {"프롤리아": ["prolia"]}, "화이자": {"코로나 백신": ["comirnaty(?:directsalesandalliancerevenues)?|bnt162b2"]},
         "길리어드": {"빅타비": ["(?:hivproducts)?biktarvy"]}, "버텍스": {"트리카프타": ["trikafta(?:kaftrio)?"]}}
 
 
@@ -276,6 +276,7 @@ def drug(d, raw):
     x = span("1Q18", last(DUE)); fx = rates(raw)
     V["오젬픽·위고비"] = {q: v[0] * fx["DKK"][q] for q, v in novo(raw).items() if q in fx["DKK"]}
     V["듀피젠트"] = {q: v * fx["EUR"][q] for q, v in raw.get("dupi", {}).items() if q in fx["EUR"]}
+    V["레블리미드"].pop("4Q19", None)          # 세엘진을 산 19년 11월 20일부터 판 몫만 적혀 있다
     late = [k for k, e in V.items() if x[-1] not in e]
     if late: raise RuntimeError("약 매출이 늦음 %s" % late)
     d["drug"] = {"x": x, "v": {k: [round(e[q]) if e.get(q) else None for q in x] for k, e in V.items()}}
@@ -296,7 +297,7 @@ def rates(raw):
 # ---------- 중국·국내 회사 (어닝사무라이 공개 파일) ----------
 # 상하이·선전에도 상장한 회사는 본토 공시(분기), 홍콩에만 상장한 회사는 반기. 백만 위안. 화면 이름: (코드, 본토 공시인가)
 CNQ = {"헝루이제약": ("hk:01276", 1), "CSPC": ("hk:01093", 0), "타이거메드": ("hk:03347", 1), "아심켐": ("hk:06821", 1), "우시앱텍": ("hk:02359", 1), "파마론": ("hk:03759", 1), "자오옌": ("hk:06127", 1)}
-CNH = {"이노벤트": "hk:01801", "아케소": "hk:09926", "한소제약": "hk:03692", "시노바이오팜": "hk:01177", "켈룬바이오": "hk:06990", "젠스크립트": "hk:01548", "우시XDC": "hk:02268", "인실리코": "hk:03696", "엑스탈파이": "hk:02228"}
+CNH = {"이노벤트": "hk:01801", "아케소": "hk:09926", "한소제약": "hk:03692", "시노바이오팜": "hk:01177", "켈룬바이오": "hk:06990", "젠스크립트": "hk:01548", "우시XDC": "hk:02268", "인실리코": "hk:03696", "엑스탈파이": "hk:02228", "우시바이오": "hk:02269"}
 KR = {"셀트리온": "068270", "삼성바이오로직스": "207940", "유한양행": "000100", "한미약품": "128940", "대웅제약": "069620", "SK바이오팜": "326030", "SK바이오사이언스": "302440", "알테오젠": "196170", "에스티팜": "237690", "리가켐바이오": "141080", "에이비엘바이오": "298380",
       "휴젤": "145020", "파마리서치": "214450", "씨젠": "096530", "에스디바이오센서": "137310", "마크로젠": "038290"}
 
@@ -319,13 +320,13 @@ def cumul(C, half):
 
 
 def asia(d, raw):
-    """중국·국내 회사를 raw 에 담는다. 국내 파일은 자동으로 갱신되지 않아 늦으면 그 회사만 뺀다"""
+    """중국·국내 회사를 raw 에 담는다. """
     H, A = json.loads(get(ES + "financials_hk_em.json", timeout=240))["stocks"], json.loads(get(ES + "financials_cn_a.json", timeout=240))["stocks"]
     q, h = {n: cumul((A if a else H)[c]["cum"], False) for n, (c, a) in CNQ.items()}, {n: cumul(H[c]["cum"], True) for n, c in CNH.items()}
     l = last(DUECN); l = l if l[0] in "24" else span("1Q18", l)[-2]
     late = [n for n, e in q.items() if last(DUECN) not in e["r"]] + [n for n, e in h.items() if ("1H" if l[0] == "2" else "2H") + l[2:] not in e["r"]]
     if late: raise RuntimeError("중국 회사 분기가 늦음 %s" % late)
-    K, k = json.loads(get(ES + "financials_kr.json", timeout=240))["stocks"], {}
+    K, k = kr_stocks(), {}
     for n, c in KR.items():
         P = {p["label"]: p for p in K["kr:" + c]["points"] if re.fullmatch(r"\dQ\d\d", p["label"]) and qkey(p["label"]) >= qkey("1Q17")}; r, o = ({q: round(p[t] / 1e8, 1) for q, p in P.items() if p.get(t) is not None} for t in ("rev", "opi"))
         k[n] = {"r": r, "o": o, "y": {q: round(100 * (v / r[ago(q)] - 1), 2) for q, v in r.items() if r.get(ago(q), 0) > 5}, "cut": {}, "u": "KRW"}
@@ -370,7 +371,7 @@ def show(B, names, start="1Q18", half=False):
 
 
 PHARMA = ["일라이릴리", "존슨앤드존슨", "애브비", "머크", "화이자", "브리스톨", "암젠", "길리어드", "리제네론", "버텍스", "바이오젠", "모더나", "노보노디스크", "노바티스", "아스트라제네카", "사노피", "GSK"]
-SHOW = {"ph": PHARMA, "dx": ["나테라", "가던트", "템퍼스", "카리스", "진디엑스", "베라사이트", "케어디엑스", "미리어드", "네오지노믹스", "어댑티브", "캐슬", "그레일", "하트플로"], "cnq": ["비원메디슨", "헝루이제약", "CSPC", "자이랩", "타이거메드", "아심켐", "우시앱텍"], "kr": list(KR)}
+SHOW = {"ph": PHARMA, "dx": ["나테라", "가던트", "템퍼스", "카리스", "진디엑스", "베라사이트", "케어디엑스", "미리어드", "네오지노믹스", "어댑티브", "캐슬", "그레일", "하트플로"], "cnq": ["비원메디슨", "헝루이제약", "CSPC", "자이랩", "타이거메드", "아심켐", "우시앱텍", "파마론", "자오옌"], "kr": list(KR)}
 
 
 def dollars(t, fx):
