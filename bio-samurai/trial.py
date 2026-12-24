@@ -1,24 +1,17 @@
-"""바이오사무라이에 더할 임상·승인 자료. bio-samurai/update.py 에 그대로 옮겨 붙일 수 있게 같은 모양으로 썼다
+"""바이오사무라이 임상·승인 자료
 
 tr    새로 등록된 제약사 신약 임상을 약 종류, 병, 회사 국적으로 나눈 것 (미국 국립보건원 ClinicalTrials.gov)
-long  임상 한 건에 걸린 달수, 참가자 수, 중간에 멈춘 비율과 까닭 (ClinicalTrials.gov)
+cand  개발 코드로 따라간 신약 후보: 사람에게 처음 시험한 수, 3상에 처음 들어간 수, 거기까지 걸린 햇수, 3년 안에 2상으로 넘어간 비율 (ClinicalTrials.gov)
+long  임상 한 건에 걸린 달수, 참가자 수, 한 달에 모은 사람, 중간에 멈춘 비율과 까닭 (ClinicalTrials.gov)
 fih   사람에게 처음 시험한 날부터 FDA 승인까지 걸린 햇수 (openFDA + ClinicalTrials.gov)
-aitr  AI 를 쓰는 임상시험 수와 비중 (ClinicalTrials.gov)
-fda2  바이오시밀러 승인, 희귀질환·우선심사 비중, 새 쓰임새 승인, 복제약 승인 (openFDA)
-crl   FDA 가 승인을 미룬 편지와 까닭 (openFDA)"""
+fda2  신약 가운데 희귀질환·우선심사 비중, 바이오시밀러 승인 (openFDA)
+anda  복제약 승인 (openFDA)
+crl   FDA 가 승인을 미룬 편지와 까닭 (openFDA)
+aitr  AI 를 쓰는 임상시험 수와 비중 (ClinicalTrials.gov)"""
 import collections, concurrent.futures, datetime, functools, json, re, statistics, time, urllib.parse
 
 from kit import *
 
-# ---------- kit.py 와 똑같은 도우미 (옮길 때는 빼고 from kit import * 로 바꾸면 된다) ----------
-
-
-def qof(day):
-    """2026-09 이나 2026-09-30 → 3Q26"""
-    return "%dQ%s" % ((int(day[5:7]) + 2) // 3, day[2:4])
-
-
-# ---------- 여기부터 새것 ----------
 NEW = ("AREA[StudyType]INTERVENTIONAL AND AREA[LeadSponsorClass]INDUSTRY AND (AREA[InterventionType]DRUG OR AREA[InterventionType]BIOLOGICAL) "
        "AND (AREA[Phase]EARLY_PHASE1 OR AREA[Phase]PHASE1 OR AREA[Phase]PHASE2 OR AREA[Phase]PHASE3)")          # update.py 의 trials() 와 같은 조건
 
@@ -39,7 +32,7 @@ def stale(R, x, key, n):
 
 
 # ---------- 새 임상을 약 종류·병·회사 국적으로 ----------
-RULE = 2                                                 # 아래 말 찾기 규칙을 고치면 1 올린다. 그러면 처음부터 다시 받는다
+RULE = 4                                                 # 아래 말 찾기 규칙을 고치면 1 올린다. 그러면 처음부터 다시 받는다
 PAY = r"(?:vedotin|deruxtecan|emtansine|mafodotin|ozogamicin|\w*tesirine|\w*duocarmazine|\w*tansine|\w*dotin|(?!irino|topo|exa|belo|lurto|gima)\w*tecan|\w*sunirine)\b"
 RAY = "|".join(r"(?<![A-Za-z0-9])\[?%s\]?\s?-?\s?%s\b|\b%s\s?-?\s?[\[(]?%s\b" % (n, a, a, n) for n, a in (e.split() for e in "177 Lu,225 Ac,131 I,90 Y,212 Pb,211 At,223 Ra,161 Tb,67 Cu,188 Re,186 Re,227 Th,153 Sm".split(",")))
 # 종류: (종류를 가리키는 말, 약 이름, 어디서 찾나). n 약 이름, t 제목, d 약 설명, k 열쇠말, s 요약
@@ -82,7 +75,16 @@ CODE = re.compile(r"(?<![A-Za-z0-9-])(?!(?:COVID|SARS|HER|PD|PDL|CD|IL|CYP|KRAS|
 JOIN = re.compile(r"\+|&|;|\band\b|\bwith\b|combin|\bplus\b|±|\bor\b|\bvs\b|versus|, |[；，、]", re.I)          # 여러 약을 한 칸에 적은 것
 codes = lambda s: {re.sub(r"[- ]", "", c.upper()) for c in CODE.findall(s)}
 PLACE = re.compile(r"shanghai|beijing|jiangsu|suzhou|hangzhou|guangdong|guangzhou|shenzhen|chengdu|sichuan|chongqing|zhejiang|nanjing|hainan|shandong|qilu|hebei|hubei|wuhan|hunan|changsha|henan|zhengzhou|tianjin|xi'?an\b|shaanxi|jilin|changchun|liaoning|shenyang|dalian|anhui|hefei|fujian|xiamen|jiangxi|\bcspc\b|heng ?rui|china|sino(?:vac|pharm|cell|mab)|guizhou|guangxi|yunnan|shanxi|lianyungang|wuxi|changzhou|zhuhai|taizhou|ningbo|qingdao|hansoh|innovent|junshi|akeso|beigene|beone|zai lab|hutch", re.I)
+KOREA = re.compile(r"\bkorea|seoul|samsung|celltrion|\blg chem|\bsk[- ]?(?:bio|life|chem|plasma)|hanmi|yuhan|daewoong|chong ?kun ?dang|green ?cross|\bgc (?:bio|cell)|genexine|helixmith|\babl bio|bridge biother|aptabio|oscotec|geneone life|legochem|ligachem|alteogen|abxis|\babion\b|curacle|tiumbio|pharmabcine|medy-?tox|hugel|kolon|sillajen|immunemed|gi innovation|aston sci|hk inno|boryung|ildong|dong-?a |voronoi|qurient|\bolix|olipass|prestige bio|vivozon|canariabio|onconic|cellivery|artiva|\bnibec|naibec|rznomics", re.I)
 firm = lambda s: re.sub(r"[^a-z0-9]", "", re.sub(r"\b(?:co|ltd|inc|llc|corp|corporation|limited|company|group|holdings?|plc|the)\b", "", s.lower()))
+
+
+def land(R):
+    """회사 이름 → 국적. 병원이 적힌 시험의 절반 이상을 자기 나라에서만 하는 회사(sort_out 이 찾아 둔 것)이거나, 이름에 지역·회사 이름이 든 것"""
+    C, K = set(R["cn"]), set(R["kr"]); return lambda sp: "중국" if firm(sp) in C or PLACE.search(sp) else "한국" if firm(sp) in K or KOREA.search(sp) else "그 밖"
+
+
+where_at = lambda p: {l.get("country") for l in p.get("contactsLocationsModule", {}).get("locations", [])} - {None, "Hong Kong", "Taiwan", "Macau"}          # 시험하는 병원이 있는 나라
 
 
 def pull(q):
@@ -92,7 +94,7 @@ def pull(q):
         p = s["protocolSection"]; i, c = p["identificationModule"], p.get("conditionsModule", {}); iv = [(e.get("name", ""), e.get("otherNames", []), e.get("description", "")) for e in p.get("armsInterventionsModule", {}).get("interventions", [])]
         out.append({"id": i["nctId"], "n": " | ".join(x for n, o, _ in iv for x in [n, *o]), "t": i.get("briefTitle", "") + " | " + i.get("officialTitle", ""), "d": " | ".join(e[2] for e in iv), "k": " | ".join(c.get("keywords", [])), "s": p.get("descriptionModule", {}).get("briefSummary", ""),
                     "c": " | ".join(c.get("conditions", []) + [m["term"] for m in s.get("derivedSection", {}).get("conditionBrowseModule", {}).get("meshes", [])]), "iv": iv, "ph": phase(p), "sp": p["sponsorCollaboratorsModule"]["leadSponsor"]["name"],
-                    "co": {l.get("country") for l in p.get("contactsLocationsModule", {}).get("locations", [])} - {None, "Hong Kong", "Taiwan", "Macau"}})
+                    "co": where_at(p)})
     return q, out
 
 
@@ -110,8 +112,14 @@ def says(t, term, name):
     return out
 
 
+def mostly(sp, home):
+    """이 회사가 이제까지 낸 시험의 절반 이상을 자기 나라에서만 했나"""
+    L = [where_at(s["protocolSection"]) for s in studies("AREA[LeadSponsorClass]INDUSTRY", "LeadSponsorName|LocationCountry", **{"query.lead": '"%s"' % sp.replace('"', " ")}) if firm(s["protocolSection"]["sponsorCollaboratorsModule"]["leadSponsor"]["name"]) == firm(sp)]
+    L = [e for e in L if e]; return sum(e == {home} for e in L) >= max(.5 * len(L), 1)
+
+
 def sort_out(T, R):
-    """시험마다 종류·병(has)과 중국 회사인지(cn)를 단다. 배운 약 코드와 중국 회사 이름은 R 에 쌓는다"""
+    """시험마다 종류·병(has)과 회사 국적(home)을 단다. 배운 약 코드와 중국·한국 회사 이름은 R 에 쌓는다"""
     A = [t for L in T.values() for t in L]
     for t in A:
         t["h"] = {k for k, (a, b, w) in KIND.items() if any(a.search(t[c]) or b.search(t[c]) for c in w)}; t["code"] = codes(t["n"] + " | " + t["t"])
@@ -122,30 +130,35 @@ def sort_out(T, R):
     for k, least in LEARN.items():
         ev = collections.Counter(c for t in A for c in says(t, *KIND[k][:2])); hit = collections.Counter(c for t in A if k in t["h"] for c in t["code"])
         R["code"][k] = sorted(set(R["code"].get(k, [])) | {c for c, v in ev.items() if n[c] and hit[c] >= least * n[c]})
-    S = collections.defaultdict(lambda: [0, 0])          # 회사: 병원이 적힌 시험, 그중 중국에서만
+    for k, home in (("cn", "China"), ("kr", "South Korea")):
+        S = collections.defaultdict(lambda: [0, 0, ""])          # 회사: 병원이 적힌 시험, 그중 자기 나라에서만, 이름
+        for t in A:
+            if t["co"]: e = S[firm(t["sp"])]; e[0] += 1; e[1] += t["co"] == {home}; e[2] = t["sp"]
+        new = {f: e[2] for f, e in S.items() if e[1] >= .5 * e[0] and f not in R[k]}; no = R["no"][k]
+        if R[k]:                                         # 매일은 최근 분기만 보므로, 거기서 새로 걸린 회사는 이제까지 낸 시험을 다 받아 확인한다
+            for f in sorted(set(new) - set(no)):
+                if not mostly(new[f], home): no.append(f)
+        R[k] = sorted({*R[k], *new} - set(no))
+    where, K = land(R), {k: set(v) for k, v in R["code"].items()}
     for t in A:
-        if t["co"]: e = S[firm(t["sp"])]; e[0] += 1; e[1] += t["co"] == {"China"}
-    old = set(R["cn"]); R["cn"] = sorted({f for f in old if S.get(f, [0, 0])[0] < 3 or S[f][1] >= .4 * S[f][0]} | {f for f, (a, b) in S.items() if b >= .5 * a})
-    C, K = set(R["cn"]), {k: set(v) for k, v in R["code"].items()}
-    for t in A:
-        t["cn"] = firm(t["sp"]) in C or bool(PLACE.search(t["sp"])); has = {k for k in KIND if k in t["h"] or t["code"] & K.get(k, set())}
+        t["home"] = where(t["sp"]); has = {k for k in KIND if k in t["h"] or t["code"] & K.get(k, set())}
         if "CAR-T" in has: has.discard("유전자치료")
         ill = NOTILL.sub(" ", t["c"]); t["has"] = has | {k for k, w in ILLS.items() if w.search(ill if k in ("비만·당뇨", "심장·혈관") else t["c"])}
 
 
 def tr(d, raw):
     """등록한 날로 센다(update.py 의 ct 와 같은 조건, 같은 기다림). 한 시험이 두 종류에 들 수 있다(이중항체 ADC).
-    중국 회사: 병원이 적힌 시험의 절반 이상을 중국에서만 하는 회사. 병원은 등록 뒤에 더해지기도 하지만 회사 국적은 안 바뀌어서 최근 분기도 바로 셀 수 있다"""
+    회사 국적: 병원이 적힌 시험의 절반 이상을 한 나라에서만 하면 그 나라 회사. 병원은 등록 뒤에 더해지기도 하지만 회사 국적은 안 바뀌어서 최근 분기도 바로 셀 수 있다"""
     x = quarters("1Q18", done(45)); R = raw.get("tr", {})
-    if R.get("rule") != RULE: R = raw["tr"] = {"rule": RULE, "code": {}, "cn": [], "q": {}}
+    if R.get("rule") != RULE: R = raw["tr"] = {"rule": RULE, "code": {}, "cn": [], "kr": [], "no": {"cn": [], "kr": []}, "q": {}}
     Q = R["q"]; want = sorted(set(stale(Q, x, "day", 3)), key=qkey)
     with concurrent.futures.ThreadPoolExecutor(2) as ex: T = dict(ex.map(pull, want))
     sort_out(T, R)
     for q, L in T.items():
         N = collections.Counter({"전체": len(L)})
         for t in L:
-            for k in t["has"] | {"%d상" % t["ph"]}: N[k] += 1; N["중국 " + k] += t["cn"]
-            N["중국"] += t["cn"]
+            N[t["home"]] += 1
+            for k in t["has"] | {"%d상" % t["ph"]}: N[k] += 1; N["중국 " + k] += t["home"] == "중국"
         Q[q] = {"day": str(TODAY), **N}
     at = lambda k: [Q[q].get(k, 0) for q in x]
     if min(at("전체")) < 400 or min(at("전체")[-4:]) < 700: raise RuntimeError("임상 건수가 너무 적음")
@@ -153,8 +166,61 @@ def tr(d, raw):
     pc = lambda a, b: round(100 * a / b, 1) if b >= 20 else None; s4 = lambda v: [sum(v[i - 3:i + 1]) if i > 2 else None for i in range(len(v))]
     d["kind"] = {"x": x, "v": {k: at(k) for k in KIND}}
     d["ill"] = {"x": x, "v": {k: at(k) for k in ILLS}}
-    d["cn"] = {"x": x, "v": {"전체": [pc(a, b) for a, b in zip(at("중국"), at("전체"))], **{"%d상" % p: [pc(a, b) for a, b in zip(at("중국 %d상" % p), at("%d상" % p))] for p in (1, 2, 3)}}, "n": at("중국")}
+    d["from"] = {"x": x, "v": {"%s 회사" % k: at(k) for k in ("중국", "한국", "그 밖")}}; d["from"]["v"]["그 밖의 회사"] = d["from"]["v"].pop("그 밖 회사")
+    d["cn"] = {"x": x, "v": {"전체": [pc(a, b) for a, b in zip(at("중국"), at("전체"))], **{"%d상" % p: [pc(a, b) for a, b in zip(at("중국 %d상" % p), at("%d상" % p))] for p in (1, 2, 3)}}}
     d["cnk"] = {"x": x[3:], "v": {k: [pc(a, b) for a, b in list(zip(s4(at("중국 " + k)), s4(at(k))))[3:]] for k in ("ADC", "이중항체", "CAR-T", "GLP-1", "siRNA·ASO")}}          # 건수가 적어 네 분기를 묶는다
+
+
+# ---------- 신약 후보 하나하나를 개발 코드로 따라가기 ----------
+SAME = re.compile(r"bio-?equivalen|bio-?availab|bio-?similar|fixed[- ]dose|generic|comparative|compar\w* (?:the )?(?:pk|pharmacokinetic)|pharmacokinetic\w* (?:similarity|comparison|comparability|equivalence)|(?:formulation|tablet|capsule|auto-?injector|pre-?filled)s? (?:vs|versus|and|compar)|drug interaction|co-?administ|relative|food[- ]effect|effect of food|(?:renal|hepatic) impair|japanese|mass balance|\bqt", re.I)          # 이미 있는 약을 견주거나 확인하는 시험
+FIRST = re.compile(r"first[- ](?:in[- ]human|time)|ascending|escalat", re.I)
+
+
+def each(iv):
+    """시술 한 칸이 약 하나다. 약마다 코드 묶음(한 약에 코드가 둘일 수 있다). 여러 약을 한 칸에 적었으면 나눈다"""
+    out = []
+    for n, o in iv:
+        L = [n, *o]; out += [codes(e) for w in L for e in JOIN.split(w)] if any(JOIN.search(e) and len(codes(e)) > 1 for e in L) else [codes(" | ".join(L))]
+    return [g for g in out if g]
+
+
+def cand(d, raw):
+    """등록부 전체(1999년부터 8만여 건)에서 약의 개발 코드(LY3437943)가 처음 나온 시험을 그 약의 시작으로 본다. 7일에 한 번 새로 센다(40초).
+    새 후보: 1상(1·2상 포함)에 처음 나온 약. 코드 없이 이름만 적은 약은 못 세지만(다섯에 하나쯤), 그 비중은 해마다 비슷하다
+    3상에 처음 들어간 약: 앞선 1·2상 기록이 있는 것만. 첫 등록부터 3상 등록까지의 햇수도 잰다. 3상에 들어간 때로 묶어야 최근 것이 짧아 보이지 않는다.
+    중국 회사는 2015년쯤부터 등록하기 시작해서 그 앞은 빨리 간 약만 보인다. 그래서 햇수는 2021년부터만 낸다
+    3년 안에 2상으로 넘어간 비율: 3년을 꼬박 지켜본 후보만. 그래서 끝 분기의 값은 3년 전에 시작한 후보들 것이다"""
+    x = quarters("1Q18", done(45)); R = raw.get("cand", {})
+    if R.get("rule") != RULE or R.get("x") != x[-1] or (TODAY - datetime.date.fromisoformat(R["day"])).days >= 7:
+        spans = ["1999-01-01,2002-12-31", "2003-01-01,2004-12-31"] + ["%d-%s" % (y, e % y) for y in range(2005, TODAY.year + 1) for e in ("01-01,%d-06-30", "07-01,%d-12-31")]
+        one = lambda s: studies("AREA[StudyFirstSubmitDate]RANGE[%s] AND %s" % (s, NEW), "StudyFirstSubmitDate|Phase|LeadSponsorName|InterventionName|InterventionOtherName|BriefTitle|OfficialTitle"); L = []; where = land(raw["tr"])
+        with concurrent.futures.ThreadPoolExecutor(2) as ex:
+            for s in (e["protocolSection"] for L1 in ex.map(one, spans) for e in L1):
+                i = s["identificationModule"]; t = i.get("briefTitle", "") + " | " + i.get("officialTitle", "")
+                L.append((s["statusModule"]["studyFirstSubmitDate"], i.get("nctId") or t, phase(s), "PHASE1" in "".join(s["designModule"]["phases"]), where(s["sponsorCollaboratorsModule"]["leadSponsor"]["name"]), not SAME.search(t) or bool(FIRST.search(t)), each([(v.get("name", ""), v.get("otherNames", [])) for v in s.get("armsInterventionsModule", {}).get("interventions", [])]) or [codes(i.get("briefTitle", ""))]))
+        if len(L) < 80000: raise RuntimeError("등록부에서 받은 임상이 너무 적음: %d" % len(L))
+        L.sort(key=lambda e: e[:2]); seen, way, new = set(), collections.defaultdict(list), []          # way: 코드 → 그 약의 시험들(이른 것부터)
+        for e in L:
+            G = [g for g in e[6] if g]; fresh1 = [c for g in G if not g & seen for c in g]
+            for c in set().union(*G): way[c].append(e); seen.add(c)
+            if fresh1 and e[3] and e[5]: new.append((e, fresh1))
+        side = lambda f: {k: [f(q, w) for q in x] for k, w in (("중국 회사", {"중국"}), ("중국 밖 회사", {"한국", "그 밖"}))}; N = collections.Counter((qof(e[0]), e[4]) for e, _ in new)
+        go = {}                                          # 3상에 처음 들어간 약
+        for c, W in way.items():
+            b = next((e for e in W if e[2] == 3), None)
+            if b and W[0][0] < b[0] and W[0][2] < 3: go.setdefault((W[0][1], b[1]), (b, (datetime.date.fromisoformat(b[0]) - datetime.date.fromisoformat(W[0][0])).days / 365.25))
+        G = collections.defaultdict(list); [G[qof(b[0]), b[4]].append(y) for b, y in go.values()]
+        last4 = lambda q, w: [y for i in range(4) for k in w for y in G[back(q, i), k]]
+        late = lambda a, n: "%d%s" % (int(a[:4]) + n, a[4:]); M = collections.defaultdict(list)
+        for e, C in new:
+            if e[2] == 1: M[qof(e[0]), e[4]].append(any(b[2] > 1 and e[0] < b[0] <= late(e[0], 3) for c in C for b in way[c]))
+        rate = lambda q, w: (lambda V: round(100 * sum(V) / len(V), 1) if len(V) >= 30 else None)([v for i in range(12, 16) for k in w for v in M[back(q, i), k]])
+        R = raw["cand"] = {"rule": RULE, "x": x[-1], "day": str(TODAY), "v": {
+            "cand": {"x": x, "v": side(lambda q, w: sum(N[q, k] for k in w))}, "p3": {"x": x, "v": side(lambda q, w: sum(len(G[q, k]) for k in w))},
+            "go3": {"x": x, "v": side(lambda q, w: round(statistics.median(last4(q, w)), 1) if "중국" not in w or qkey(q) >= qkey("1Q21") else None), "n": side(lambda q, w: len(last4(q, w)))},
+            "move": {"x": x, "v": {"전체": [rate(q, ("중국", "한국", "그 밖")) for q in x], **side(rate)}}}}
+        if min(sum(v[-1] for v in R["v"][k]["v"].values()) for k in ("cand", "p3")) < 20: raise RuntimeError("새 후보나 3상에 들어간 약이 너무 적음")
+    d.update(R["v"])
 
 
 # ---------- 임상 한 건에 걸리는 시간, 중간에 멈추는 비율 ----------
@@ -185,7 +251,8 @@ def long(d, raw):
             if b.get("type") != "ACTUAL" or t["overallStatus"] == "WITHDRAWN" or not a: continue
             m = (datetime.date(*map(int, (b["date"] + "-15")[:10].split("-"))) - datetime.date(*map(int, (a + "-15")[:10].split("-")))).days / 30.4375
             if m < 0: continue
-            out.append({"ph": phase(p), "ok": t["overallStatus"] != "TERMINATED", "why": t.get("whyStopped", ""), "m": m, "n": n.get("count") if n.get("type") == "ACTUAL" else None,
+            n = n.get("count") if n.get("type") == "ACTUAL" else None
+            out.append({"ph": phase(p), "ok": t["overallStatus"] != "TERMINATED", "why": t.get("whyStopped", ""), "m": m, "n": n, "pace": None if n is None else n / max(m, .5),
                         "hv": p.get("eligibilityModule", {}).get("healthyVolunteers", False), "onc": bool(ILLS["암"].search(" | ".join(p.get("conditionsModule", {}).get("conditions", []))))})
         return q, out
     with concurrent.futures.ThreadPoolExecutor(2) as ex: T = dict(ex.map(one, quarters(back(x[0], 3), x[-1])))
@@ -195,6 +262,7 @@ def long(d, raw):
     d["dur"] = {"x": x, "v": {"1상(건강한 사람)": med(lambda t: t["ph"] == 1 and t["hv"], "m"), "1상(환자)": med(lambda t: t["ph"] == 1 and not t["hv"], "m"), "2상": med(lambda t: t["ph"] == 2, "m"), "3상": med(lambda t: t["ph"] == 3, "m")}}
     d["durc"] = {"x": x, "v": {"%d상 %s" % (p, "암" if c else "그 밖의 병"): med(lambda t: t["ph"] == p and t["onc"] == c, "m") for p in (2, 3) for c in (True, False)}}
     d["size"] = {"x": x, "v": {"2상": med(lambda t: t["ph"] == 2, "n"), "3상": med(lambda t: t["ph"] == 3, "n")}}
+    d["pace"] = {"x": x, "v": {"2상": med(lambda t: t["ph"] == 2, "pace"), "3상": med(lambda t: t["ph"] == 3, "pace")}}          # 한 달에 참여한 사람 = 참가자 수 / 걸린 달수
     d["stop"] = {"x": x, "v": {"%d상" % p: [round(100 * sum(not t["ok"] for t in L if t["ph"] == p) / sum(t["ph"] == p for t in L), 1) for L in Y] for p in (1, 2, 3)}}
     W = [collections.Counter(why(t["why"]) for t in L if not t["ok"] and t["why"].strip()) for L in Y]
     d["why"] = {"x": x, "v": {k: [round(100 * c[k] / sum(c.values()), 1) for c in W] for k in ("회사 사정", "효과 부족", "환자 모집", "안전성", "그 밖")}, "n": [sum(c.values()) for c in W]}
@@ -370,4 +438,4 @@ def aitr(d, raw):
     d["aitr"] = {"x": x, "v": {k: at(k) for k in ("해 보는 시험", "지켜보는 연구")}, "part": [round(100 * p / n, 2) for p, n in zip(a, at("전체"))], "llm": at("대화형"), "co": at("회사"), "drug": at("신약")}
 
 
-JOBS = [tr, long, fih, fda2, anda, crl, aitr]
+JOBS = [tr, cand, long, fih, fda2, anda, crl, aitr]
