@@ -11,7 +11,7 @@ const iFlash=(p,I)=>{if(!I?.flash)return;const a=I.flash['반도체'],c=I.flash[
  card(p,'매달 1~20일 수출 YoY','단위: %',s,{...w,f:pct,h:460,hm:420,s:[{n:'반도체',c:B,v:yoy(cut(a['20']),12)},{n:'컴퓨터 주변기기',c:O,v:yoy(cut(c['20']),12)}]});
  note(p,'그 달 1일부터 20일까지 나간 반도체와 컴퓨터 주변기기(SSD 등) 수출액','관세청이 매달 21일쯤 발표하는 잠정치','그 달이 끝나기 열흘 전에 삼성전자·SK하이닉스 업황을 볼 수 있음. 명절처럼 일하는 날이 줄어든 달은 낮게 나옴')};
 const iNo=p=>p.append($('<div class="card">자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.</div>'));
-const nf=v=>Math.round(v).toLocaleString('en-US');
+const nf=v=>String(Math.round(v));
 function iMs(p,I){const m=I?.ms;if(!m)return;iB(p,'마이크로소프트 패치 취약점','건','마이크로소프트',kM(m.x),m.v['취약점'],'ms',{f:nf,wide:2});
  note(p,'윈도우·오피스 같은 마이크로소프트 제품에서 그 달에 패치한 취약점의 수','마이크로소프트 보안 업데이트 안내. 매달 둘째 화요일에 나옴','취약점이 쏟아지면 기업 보안 담당자의 일이 늘어남. 마이크로소프트는 AI로 취약점을 더 빨리 찾게 된 것도 늘어난 이유 중 하나라고 밝힘');
  iB(p,'크롬 패치 취약점','건','마이크로소프트',kM(m.x),m.v['크롬'],'mc',{f:nf,wide:2});
@@ -25,7 +25,7 @@ sek(p,I){const s='미국 증권거래위원회 공시',co={'팔로알토':O,'포
  if(I.sek)iL(p,'중형 보안 회사 매출','mil USD',s,I.sek.x,iS(I.sek.v,{'클라우드플레어':O,'루브릭':B,'세일포인트':G,'테너블':P,'넷스코프':T,'래피드7':V,'바로니스':Y,'퀄리스':'#c9d1d9'}),'sk',{k:4,f:int,def:12,wide:1,h:560,hm:560,off:['래피드7','퀄리스','바로니스'],hy:{floor:-20}});
  if(I.csco)iB(p,'시스코 보안 매출','mil USD',s,I.csco.x,I.csco.v['시스코 보안'],'cs',{k:4,def:20,f:nf,wide:1});
  if(I.nrr){card(p,'보안 회사 순매출유지율','단위: %',s,{def:14,all:1,x:I.nrr.x,f:pct,grp:'nr',wide:1,h:460,hm:460,s:iS(I.nrr.v,{'클라우드플레어':O,'넷스코프':T,'세일포인트':G,'옥타':V,'테너블':P,'퀄리스':'#c9d1d9'})});
- note(p,NR,NS,'새 고객을 뺀 숫자라 기존 고객의 보안 예산이 느는지 바로 보임. 매출 증가율보다 먼저 움직임')}
+ note(p,NR,NS,'새 고객을 뺀 숫자라 기존 고객의 보안 예산이 느는지 줄어드는지 보임')}
  const cs=I.cust;if(cs){iL(p,'연 10만 달러 이상 쓰는 고객 수','개',"각 회사 실적 발표",cs.x,iS(cs.v,{'루브릭':B,'센티넬원':T}),'cu',{k:4,f:nf,def:16,wide:1,h:420,hm:400});
  note(p,'보안 제품에 1년에 10만 달러 넘게 쓰는 고객의 수','각 회사 실적 보도자료','대기업 고객이 느는 속도. 매출보다 먼저 꺾이거나 살아남')}
  if(I.fcf){const w={def:12,all:1,x:I.fcf.x,f:pct,h:520,hm:500};card(p,'보안 회사 FCF 마진','단위: %',s,{...w,grp:'fc',floor:-20,s:iS(I.fcf.v,co)});
