@@ -1,7 +1,7 @@
 """Bio Samurai 자료 갱신. GitHub Actions(.github/workflows/bio-samurai.yml)가 돌린다.
 
 co    회사 매출·영업이익 (어닝사무라이 자료: 미국 공시, 중국·홍콩·한국 공시)
-comap 회사 지도: 단계 x 지역으로 나눈 회사 90여 곳의 최근 매출 YoY, 단계마다 한가운데 값 (어닝사무라이 자료)
+comap 회사 지도: 단계 x 지역으로 나눈 회사 100여 곳의 최근 매출 YoY, 단계마다 한가운데 값과 1년에 버는 돈 (어닝사무라이 자료)
 seg   사업부 매출 (미국 증권거래위원회 XBRL)
 rpo   수주잔고 (미국 증권거래위원회 XBRL)
 nhp   실험용 원숭이 미국 수입, 분기 (미국 인구조사국 통관 파일, HS 010611)
@@ -112,21 +112,27 @@ def comap(d, raw):
     """단계와 지역으로 나눈 회사 지도. 회사마다 가장 최근 분기(반기에 한 번 내는 회사는 반기) 매출 YoY"""
     S = lambda n: (lambda j: j.get("stocks", j))(json.loads(get(ES + n, timeout=240)))
     F = {"us": S("financials.json"), "intl": S("financials_intl.json"), "kr": S("financials_kr.json"), "eu": S("financials_eu.json"), "hk": S("financials_hk_em.json")}
+    FX = json.loads(get(ES + "fx_q.json", timeout=240))["rates"]          # 달러당 그 나라 돈, 분기 평균
+    for t, e in FIX.items():
+        for p in F["us"][t]["points"]:
+            if p["label"] in e: p.update(zip(("rev", "opi"), (v * 1e3 for v in e[p["label"]])))
 
     def points(code):
-        """여러 자료 가운데 가장 최근까지, 가장 길게 있는 것"""
+        """여러 자료 가운데 가장 최근까지, 가장 길게 있는 것 → (분기들, 통화). 홍콩 공시는 위안"""
         m, t = code.split(":"); L = [F["us"].get(t)] if m == "us" else [F.get(m, {}).get(code)]; out = []
         for e in filter(None, L + [F["intl"].get(code)]):
-            if e.get("freq") != "A": out.append(sorted((p for p in e.get("points", []) if p.get("rev") is not None and p.get("end")), key=lambda p: p["end"]))
-            out.append([p for p in halves(e.get("cum") or {}) if p.get("rev") is not None])
-        return max(filter(None, out), key=lambda P: (P[-1]["end"], len(P)), default=[])
-    D, out, gone, day, G = d.get("co", {}), [], [], datetime.date.fromisoformat, {}
+            c = e.get("cur") or "CNY"
+            if e.get("freq") != "A": out.append((sorted((p for p in e.get("points", []) if p.get("rev") is not None and p.get("end")), key=lambda p: p["end"]), c))
+            out.append(([p for p in halves(e.get("cum") or {}) if p.get("rev") is not None], c))
+        return max((o for o in out if o[0]), key=lambda o: (o[0][-1]["end"], len(o[0])), default=([], ""))
+    usd = lambda v, end, c: v / (1 if c == "USD" else FX[c].get(end[:4] + "-%02d" % ((int(end[5:7]) + 2) // 3 * 3)) or list(FX[c].values())[-1])
+    D, out, gone, day, G, W = d.get("co", {}), [], [], datetime.date.fromisoformat, {}, {}
     for g, *R in MAP:
         row = []
         for s in R:
             cell = []
             for code, n in (w.split("=") for w in s.split("|") if w):
-                P = points(code); z = P[-1] if P else None
+                P, c = points(code); z = P[-1] if P else None
                 if not z or (TODAY - day(z["end"])).days > 280: gone.append(n); continue
                 near = lambda k: next((p for p in P if abs((day(z["end"]) - day(p["end"])).days - k) <= 12), None)
                 E = [day(p["end"]) for p in P[-5:]]; old, half = near(365), all((b - a).days > 150 for a, b in zip(E, E[1:]))          # 반기에 한 번 내는 회사
@@ -134,6 +140,8 @@ def comap(d, raw):
                 y = D.get(n, {}).get("y", {}).get(q) if not half else None          # 사업을 떼어낸 회사는 기준을 맞춘 값으로
                 if y is None: y = 100 * (z["rev"] / old["rev"] - 1) if old and old["rev"] > 0 else None
                 if y is not None: cell.append([n, q, round(y, 1)])
+                w = W.setdefault(g, [0, 0, 0, 0]); T = P[-2 if half else -4:]; r = sum(usd(p["rev"], p["end"], c) for p in T); w[0] += 1; w[1] += r / 1e9          # 최근 1년 매출, 영업이익 (십억 달러)
+                if all(p.get("opi") is not None for p in T): w[2] += r / 1e9; w[3] += sum(usd(p["opi"], p["end"], c) for p in T) / 1e9
                 if not half:                             # 분기마다 내는 회사는 단계별 YoY 에도 넣는다
                     A = {cal(p["end"]): p["rev"] for p in P}; Y = D.get(n, {}).get("y") or {k: 100 * (v / A[a] - 1) for k, v in A.items() for a in [k[:2] + "%02d" % (int(k[2:]) - 1)] if A.get(a, 0) > 0}
                     for k, v in Y.items(): G.setdefault(g, {}).setdefault(k, []).append(v)
@@ -142,6 +150,7 @@ def comap(d, raw):
     if gone: print("회사 지도에서 빠진 곳", gone, flush=True)
     if sum(len(c) for r in out for c in r[1:]) < 80: raise RuntimeError("회사 지도에 회사가 너무 적음: %s" % gone)
     d["map"] = out
+    d["pool"] = [[g, n, round(r, 2), round(100 * o / m, 1) if m > r / 3 else None] for g, (n, r, m, o) in W.items()]          # [단계, 회사 수, 최근 1년 매출, 영업이익률]. 이익률은 영업이익을 밝힌 회사끼리
     # 단계별 매출 YoY: 회사들의 YoY 를 줄 세운 한가운데 값. 큰 합병 한 번에 흔들리지 않는다. 회사 셋 이상, 가장 많을 때의 60% 이상이 발표한 분기만
     x = quarters("1Q19", max((q for q in G["제약사"] if len(G["제약사"][q]) > 9), key=qkey)); top = {g: max(map(len, e.values())) for g, e in G.items()}
     d["stage"] = {"x": x, "v": {g: [round(statistics.median(e[q]), 1) if len(e.get(q, [])) >= max(3, .6 * top[g]) else None for q in x] for g, e in G.items() if g not in ("유통", "AI 신약")}, "n": top}
@@ -395,11 +404,12 @@ AICO = {"Recursion Pharmaceuticals": "리커전", "Exscientia": "리커전", "In
         "Healx Limited": "힐엑스", "Enveda": "엔베다", "Biolojic Design": "바이오로직", "Aulos Bioscience": "올로스", "MindRank": "마인드랭크", "METiS Pharmaceuticals": "메티스", "Helixon Biotechnology": "헬릭손",
         "Superluminal Medicines": "슈퍼루미널", "Oncocross": "온코크로스", "Accutar Biotechnology": "어큐타", "CHARM Therapeutics": "참 테라퓨틱스", "BioXcel Therapeutics": "바이오엑셀", "AbCellera": "앱셀레라", "Gain Therapeutics": "게인",
         "Isomorphic Labs": "아이소모픽", "Xaira Therapeutics": "자이라", "Nabla Bio": "나블라", "Chai Discovery": "차이", "Terray Therapeutics": "테레이", "insitro": "인시트로", "Deep Genomics": "딥지노믹스", "Cellarity": "셀래리티",
-        "Genesis Molecular": "제네시스", "Latent Labs": "레이턴트", "XtalPi": "엑스탈파이", "Standigm": "스탠다임", "Syntekabio": "신테카바이오", "Aqemia": "아케미아"}
+        "Genesis Molecular": "제네시스", "Latent Labs": "레이턴트", "XtalPi": "엑스탈파이", "Standigm": "스탠다임", "Syntekabio": "신테카바이오", "Aqemia": "아케미아",
+        "Juvena Therapeutics": "주베나", "StoneWise": "스톤와이즈", "Athos Therapeutics": "아토스", "Rubedo Life Sciences": "루베도", "ProteinQure": "프로틴큐어", "Totus Medicines": "토터스", "Ensem Therapeutics": "엔셈", "NImmune": "님뮨"}
 # 다른 회사가 이어받은 약. 약 이름: (지금 회사, 찾은 회사)
 MOVED = {"zasocitinib": ("다케다", "님버스·슈뢰딩거"), "TAK-279": ("다케다", "님버스·슈뢰딩거"), "NDI-034858": ("다케다", "님버스·슈뢰딩거"), "lirafugratinib": ("HLB 엘레바", "릴레이"), "RLY-4008": ("HLB 엘레바", "릴레이"),
          "MEN2312": ("메나리니", "인실리코"), "XL309": ("엑셀릭시스", "인실리코"), "PHI-101": ("파로스 아이바이오", ""),
-         "MEN2501": ("메나리니", "인실리코"), "ISM4808": ("타이젠", "인실리코"), "RLY-1971": ("로슈", "릴레이"), "SIGX1094R": ("시그넷", "엑스탈파이"),
+         "MEN2501": ("메나리니", "인실리코"), "ISM4808": ("타이젠", "인실리코"), "RLY-1971": ("로슈", "릴레이"), "SIGX1094R": ("시그넷", "엑스탈파이"), "NX-13": ("애브비", "란도스"),
          "GB-5267": ("제너레이트", ""), "MTS105": ("메티스", ""), "MTS109": ("메티스", ""), "EVAX-01": ("이백시온", "")}          # 뒤의 넷은 병원이 대신 하는 시험
 # 등록부 회사 이름으로는 알 수 없는 것. 약: (지금 회사, 찾은 회사)
 OWN = {"AU-007": ("올로스", "바이오로직")}
@@ -409,7 +419,7 @@ KNOWN = {"REC-994", "REC-2282", "REC-4881", "LP-300", "LP-184", "LP-284", "BXCL7
 BEGAN = {"NCT07274137": "2026-02", "NCT07415304": "2026-03"}
 # 이름이 여럿인 약은 하나로. 승인 여부는 뒤의 영문 이름으로 FDA 승인 목록에서 찾는다
 NAME = {"ZASOCITINIB": "자소시티닙", "TAK279": "자소시티닙", "NDI034858": "자소시티닙", "LIRAFUGRATINIB": "리라푸그라티닙", "RLY4008": "리라푸그라티닙", "ZOVEGALISIB": "조베갈리십", "RLY2608": "조베갈리십", "INS018": "렌토서팁", "RENTOSERTIB": "렌토서팁",
-        "GTAEXS617": "REC-617", "EXS73565": "REC-3565", "EXS74539": "REC-4539", "DEXMEDETOMIDINE": "이갈미", "BXCL501": "이갈미", "TALABOSTAT": "BXCL701", "API 31510": "BPM31510", "BP31510": "BPM31510", "EVAX01": "EVX-01"}
+        "GTAEXS617": "REC-617", "EXS73565": "REC-3565", "EXS74539": "REC-4539", "DEXMEDETOMIDINE": "이갈미", "BXCL501": "이갈미", "TALABOSTAT": "BXCL701", "API 31510": "BPM31510", "BP31510": "BPM31510", "EVAX01": "EVX-01", "BT11": "오밀란코르"}
 OKED = {"자소시티닙": "ZASOCITINIB", "리라푸그라티닙": "LIRAFUGRATINIB", "조베갈리십": "ZOVEGALISIB", "렌토서팁": "RENTOSERTIB", "이갈미": "IGALMI"}
 CODE = re.compile(r"\b(?!(?:IL|CD|COVID|HER|PD|CYP|SARS|DAY|WEEK|PART|DOSE|COHORT|HCRN)[- ]?\d)([A-Z]{2,6})[- ]?(\d{2,6})")
 # 병 이름. 위에서부터 먼저 맞는 것
@@ -417,12 +427,12 @@ CANCER = [("lung", "폐암"), ("breast", "유방암"), ("urothelial|bladder", "�
           ("lymphoma|b-cell|chronic lymphocytic", "림프종"), ("leukemia|hematological", "혈액암"), ("cholangio|fgfr2", "담관암"), ("mesothelioma", "중피종")]
 ILL = [("pulmonary fibrosis", "폐섬유증"), ("colitis|crohn|inflammatory bowel", "장 염증"), ("psoria", "건선"), ("obes|overweight", "비만"), ("asthma", "천식"), ("copd|pulmonary disease", "폐질환"), ("atopic|dermatitis", "아토피"), ("alopecia", "탈모"),
        ("cavernous", "뇌혈관 기형"), ("neurofibromatosis", "신경섬유종"), ("polyposis", "대장 용종증"), ("fragile x", "취약X증후군"), ("amyotrophic", "루게릭병"), ("parkinson", "파킨슨병"), ("retinopathy", "당뇨 망막증"), ("lupus", "루푸스"),
-       ("overgrowth", "과성장증후군"), ("cov-?2|covid", "코로나"), ("clostridi", "장 감염"), ("agitation|schizo|bipolar", "조현병 초조"), ("vasomotor|menopause", "갱년기"), ("cachexia", "암 악액질"), ("diabetes", "당뇨병"), ("myocardial|heart", "심장병"),
+       ("overgrowth", "과성장증후군"), ("cov-?2|covid", "코로나"), ("clostridi", "장 감염"), ("keratosis", "광선각화증"), ("agitation|schizo|bipolar", "조현병 초조"), ("vasomotor|menopause", "갱년기"), ("cachexia", "암 악액질"), ("diabetes", "당뇨병"), ("myocardial|heart", "심장병"),
        ("solid|tumou?r|cancer|carcinoma|neoplasm|malignan|oncology", "고형암")]
 
 
 ILLX = {"BEN8744": "장 염증", "ABCL575": "아토피", "리라푸그라티닙": "담관암", "MTS105": "간암", "ISM4808": "빈혈", "EVX-01": "흑색종", "BHB810": "위암",
-        "ISM8207": "고형암·림프종", "REC-1245": "고형암·림프종"}          # 건강한 사람만 시험했거나 등록부 글로는 병을 못 가리는 약
+        "ISM8207": "고형암·림프종", "REC-1245": "고형암·림프종", "JUV-161": "근긴장성 이영양증"}          # 건강한 사람만 시험했거나 등록부 글로는 병을 못 가리는 약
 
 
 def illness(t):
@@ -521,7 +531,7 @@ def main():
     want = sys.argv[1:]; d, raw, bad = load("data.json", {}), load("raw.json", {}), []
     for j in JOBS:
         if set(want) - {"force"} and j.__name__ not in want: continue
-        t = time.time(); k = j.__name__; old = json.loads(json.dumps({n: d[n] for n in ({"comap": ["map", "stage"]}.get(k, [k])) if n in d}))
+        t = time.time(); k = j.__name__; old = json.loads(json.dumps({n: d[n] for n in ({"comap": ["map", "stage", "pool"]}.get(k, [k])) if n in d}))
         try:
             j(d, raw); less = [m for n, v in old.items() for m in (v if isinstance(v, dict) else range(len(v))) if m in d[n] or isinstance(m, int) if size(d[n][m]) < .9 * size(v[m])]
             if less and "force" not in want: raise RuntimeError("전보다 숫자가 줄어듦 %s" % less)          # 자료를 준 곳이 빈 답을 보낸 것. 일부러 줄인 것이면 force 를 붙여 돌린다

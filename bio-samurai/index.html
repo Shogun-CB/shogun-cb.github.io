@@ -23,6 +23,9 @@
 .stg dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 12px;font-size:17px;font-weight:700;line-height:1.4;margin:0}.stg dt{font-weight:800;color:#FFCB05}.stg dt.ai{color:#4FC1C9}.stg dd{margin:0}.stg a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1px}.stg a:hover{color:#FFCB05}
 .arr{display:flex;align-items:center;justify-content:center;gap:12px;font-size:19px;font-weight:800;padding:6px 0;word-break:keep-all}.arr svg{width:26px;height:30px;flex:none}
 .fig svg{display:block;width:100%;height:auto}.road+.fig{margin-top:30px}
+/* 단계마다 버는 돈 */
+.po{display:grid;grid-template-columns:150px 1fr 120px;gap:9px 14px;align-items:center;font-size:19px;font-weight:800;word-break:keep-all}.po>b:nth-child(-n+3){font-size:18px}.po span{font-size:16px;font-weight:700}.po div{display:flex;align-items:center;gap:10px;padding-right:74px;height:32px}.po i{height:100%;min-width:3px;flex:none}.po em{font-style:normal;font-size:20px}.po strong{text-align:center;font-size:21px;color:#ff8f8f}.po>b:nth-child(3){text-align:center}.po .dn{color:#8cc3f0}
+@media(max-width:600px){.po{grid-template-columns:82px 1fr 64px;gap:6px 8px;font-size:14px}.po>b:nth-child(-n+3){font-size:13px}.po span{font-size:12px}.po div{height:23px;gap:6px;padding-right:44px}.po em{font-size:14.5px}.po strong{font-size:15px}}
 /* 회사 지도 */
 .ag{display:grid;grid-template-columns:150px 1.55fr 1fr 1fr;gap:6px}.ah{font-size:20px;font-weight:800;padding:2px 4px}.an{border-left:6px solid var(--c);padding:4px 6px 6px 10px;display:flex;flex-direction:column;justify-content:center;word-break:keep-all}.an a,.an b{font-size:21px;font-weight:800;line-height:1.25;color:var(--c);text-decoration:none}.an a:hover{color:#FFCB05}.an small{font-size:15px;font-weight:700;line-height:1.35;margin-top:3px}
 .ac{display:flex;flex-wrap:wrap;gap:4px;align-content:flex-start;background:#121920;padding:6px}.ac em{display:none}.ac span{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:0 8px;height:31px;flex:1 1 128px;max-width:200px;font-size:16px;white-space:nowrap}.ac b{font-weight:700}.ac i{font-style:normal;font-weight:800}
@@ -49,7 +52,7 @@
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Bio Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
 <script src="../common/samurai.js?v=1225"></script>
-<script src="map.js?v=1224"></script>
+<script src="map.js?v=1225"></script>
 <script>
 let D,X,SITE;const US='미국 증권거래위원회 공시',CNs='중국 거래소 공시',HK='홍콩 거래소 공시',KRs='금융감독원 공시';
 const at=(o,x=X)=>x.map(q=>o?.[q]??null),rev=n=>at(D.co[n].r),gr=n=>at(D.co[n].y),opm=n=>X.map(q=>{const e=D.co[n],r=e.r[q],o=e.o[q];return r&&o!=null&&!(n=='일루미나'&&qk(q)<qk('4Q24'))?o/r*100:null});
@@ -71,7 +74,9 @@ function mapT(p){const s=sec(p,'신약이 나오는 길');road(s);fate(s)}
 const last=n=>{const y=D.co[n]?.y;if(!y)return null;const q=Object.keys(y).sort((a,b)=>qk(a)-qk(b)).at(-1);return q?[q,y[q]]:null},TABSOK=k=>!!k&&SITE.some(t=>t[1].some(e=>e[0]==k)),sum4=v=>v.slice(-4).reduce((a,b)=>a+(b||0),0);
 function flowT(p){const s=sec(p,'돈이 흐르는 길'),ns=[...FLOW.mid,...FLOW.low].flatMap(e=>e[3]),M_=Object.fromEntries((D.map||[]).flatMap(r=>r.slice(1).flat()).map(e=>[e[0],[e[1],e[2]]])),L_=Object.fromEntries(ns.map(n=>[n,last(n)||M_[n]]).filter(e=>e[1])),q=X.at(-1),half=ns.filter(n=>D.co[n]?.hf),b=v=>one(v/1e3)+' bil USD';
  flow(s,Object.fromEntries(Object.entries(L_).map(([n,v])=>[n,v[1]])),[null,b(sum4(D.fd.v)),null],`회사 옆 숫자: ${q} 매출 YoY. ${half.join('·')}는 ${half.map(n=>last(n)[0].replace(/^2Q/,'1H').replace(/^4Q/,'2H'))[0]}`);
- say(s,['화살표','돈이 가는 쪽. 노란 화살표는 약 후보, 분홍 화살표는 기술이 가는 쪽'],['제약사','특허가 끝날 약의 자리를 채우려고 벤처에서 약 후보를 사 옴'],['신약 벤처','버는 돈이 거의 없어 투자금으로 시험을 맡김','투자금이 마르면 아래 다섯 분야 일감이 같이 줄어듦'],['대행 회사','약이 성공하든 실패하든 시험과 생산을 맡은 만큼 돈을 받음'])}
+ say(s,['화살표','돈이 가는 쪽. 노란 화살표는 약 후보, 분홍 화살표는 기술이 가는 쪽'],['제약사','특허가 끝날 약의 자리를 채우려고 벤처에서 약 후보를 사 옴'],['신약 벤처','버는 돈이 거의 없어 투자금으로 시험을 맡김','투자금이 마르면 아래 다섯 분야 일감이 같이 줄어듦'],['대행 회사','약이 성공하든 실패하든 시험과 생산을 맡은 만큼 돈을 받음']);
+ if(D.pool){const M=Object.fromEntries(D.pool.map(r=>[r[0],r[3]])),w=n=>`100원어치 팔아 ${Math.round(M[n])}원 남김`;pool(s,D.pool,`자료: 회사 공시. 회사 지도에 있는 ${D.pool.reduce((a,r)=>a+r[1],0)}곳의 최근 1년`);
+  say(s,['유통','약을 병원과 약국에 나르는 회사. 매출은 크지만 '+w('유통')],['제약사','특허가 있는 동안 혼자 팔아서 '+w('제약사')],['AI 신약','아직 버는 돈보다 쓰는 돈이 훨씬 많음'],['포함된 것','존슨앤드존슨의 의료기기, CVS의 보험, 머크 KGaA의 반도체 소재 매출도 들어 있음'])}}
 function atlasT(p){const s=sec(p,'회사 지도'),h=D.map.flatMap(r=>r.slice(1).flat()).filter(e=>e[1][1]=='H');
  atlas(s,D.map,`${X.at(-1)} 매출. ${h.map(e=>e[0]).join('·')}는 ${h[0]?.[1]||''}`);
  say(s,['순서','위에서 아래로 신약이 나오는 순서'],['색','빨강이 진할수록 매출이 빨리 늘고, 파랑이 진할수록 빨리 줄어듦'],['워터스','26년 2월 비디의 바이오·진단 사업을 합쳐 매출이 두 배로 뜀']);
@@ -171,7 +176,7 @@ function chg(p){const R=AIX(),s=sec(p,'AI로 달라진 곳'),x=quarters('1Q20',X
  s.append($(`<div class="card"><h2>챗GPT가 나오기 직전과 지금</h2><table class="ch"><colgroup><col class="c1"><col class="c2">${m?'':'<col class="c3">'}<col><col><col class="c4"></colgroup><thead><tr><th></th><th></th>${m?'':'<th>1Q19부터</th>'}<th>${Z0}</th><th>${X.at(-1)}</th><th>변화</th></tr></thead><tbody>${R.map(row).join('')}</tbody></table></div>`));
  const T_=r=>r[4].filter(e=>e!=null).at(-1)/r[4][r[3].indexOf(Z0)],nm=f=>R.filter(r=>r[0]!='승인'&&f(T_(r))).map(r=>r[1]).join(', '),up=nm(q=>q>=1.5),no=nm(q=>q<1.25);
  say(s,...(up?[['많이 늘어난 곳',up,'약 후보를 찾는 앞 단계에 몰려 있음']]:[]),...(no?[['거의 그대로인 곳',no,'약이 듣는지 사람 몸에서 지켜보는 시간은 AI로 줄이지 못함']]:[]),['FDA 승인','지금 승인되는 약은 대부분 10년쯤 전에 찾은 약이라 AI 효과로 보기 어려움'],['다음에 볼 것',`<a href="#aipipe">AI로 찾은 약의 3상 결과</a>`,'3상에서도 효과가 나와야 AI가 신약 성공률까지 바꿨다고 볼 수 있음']);
- const e=sec(p,'AI 신약 성공률');aiRate(e);say(e,['1상','안전한지 보는 시험. AI가 해롭지 않은 물질을 잘 고른다는 뜻'],['2상','병에 정말 듣는지 보는 시험. 여기서는 아직 보통 신약보다 낫지 않음'],['세는 법','26년 3월까지 사람 시험에 들어간 AI 신약 129개','2상을 마친 약이 24개뿐이라 숫자가 더 바뀔 수 있음']);notes(p,['분기'])}
+ const e=sec(p,'AI 신약 성공률');aiRate(e);say(e,['1상','안전한지 보는 시험. AI가 해롭지 않은 물질을 잘 고른다는 뜻'],['2상','병에 정말 듣는지 보는 시험. 여기서는 아직 보통 신약보다 낫지 않음'],['세는 법','26년 3월까지 사람 시험에 들어간 AI 신약 129개','절반 넘게 암 약이라 원래 성공률이 낮은 편','2상을 마친 약이 24개뿐이라 숫자가 더 바뀔 수 있음']);notes(p,['분기'])}
 
 /* AI 로 찾은 약: 약마다 시험 일정을 막대로 */
 const PH={1:B,2:O,3:G},YR=[2018,2032],qof=v=>`${Math.floor(v%1*4+1e-6)+1}Q${String(Math.floor(v)).slice(2)}`;

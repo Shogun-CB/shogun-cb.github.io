@@ -93,6 +93,9 @@ const yc=w=>{const v=Math.round(w);return v>=20?'u2':v>=5?'u1':v>-5?'u0':v>-20?'
 const atlas=(p,M,q)=>{const R=['미국·유럽','한국','중국·일본'],chip=([n,l,v])=>`<span class="${yc(v)}"><b>${n}</b><i>${v<0?'':'+'}${Math.round(v)}%</i></span>`;
  p.append($(`<div class="card am"><h2>매출 YoY <span>(단위: %)</span></h2><div class="key">${[['u2','20 이상'],['u1','5~20'],['u0','-5~5'],['d1','-20~-5'],['d2','-20 이하']].map(([a,t])=>`<span><i class="${a}"></i>${t}</span>`).join('')}</div><div class="ag"><div class="ah"></div>${R.map(r=>`<div class="ah">${r}</div>`).join('')}${M.map(([g,...c])=>`<div class="an" style="--c:${STC[g]}">${TABSOK(STH[g])?`<a href="#${STH[g]}">${g}</a>`:`<b>${g}</b>`}<small>${STT[g]}</small></div>${c.map((e,i)=>`<div class="ac${e.length?'':' no'}" style="--c:${STC[g]}"><em>${R[i]}</em>${e.map(chip).join('')}</div>`).join('')}`).join('')}</div><div class="src" style="margin-top:8px">${q}</div></div>`))};
 
+/* 단계마다 최근 1년 매출과 영업이익률. R: [[단계, 회사 수, 매출 십억 달러, 이익률] …] */
+const pool=(p,R,src)=>{const M=Math.max(...R.map(r=>r[2]));p.append($(`<div class="card"><h2>단계마다 1년에 버는 돈과 남기는 돈</h2><div class="po"><b></b><b>매출 <span>(단위: bil USD)</span></b><b>영업이익률</b>${R.map(([g,n,r,o])=>`<b style="color:${STC[g]}">${g}</b><div><i style="width:${(r/M*100).toFixed(2)}%;background:${STC[g]}"></i><em>${one(r)}</em></div><strong${o<0?' class="dn"':''}>${o==null?'':pct(o)}</strong>`).join('')}</div><div class="src" style="margin-top:8px">${src}</div></div>`))};
+
 /* ---- 약의 종류. [이름, 그림, 뜻, 만드는 법, 대표 약, 새 임상 자료 이름] ---- */
 const can=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${P}"/><circle cx="${x+r*.15}" cy="${y+r*.1}" r="${r*.45}" fill="#b4506a"/>`,imm=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#dbe4ec"/><circle cx="${x-r*.1}" cy="${y+r*.1}" r="${r*.55}" fill="#9fb2c3"/>`;
 const KPIC={
