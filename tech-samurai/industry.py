@@ -26,6 +26,7 @@ eci     에포크 AI(CC BY 4.0): AI 모델 벤치마크 종합 점수, 그달까
 hub     허깅페이스 모델 목록: 공개 모델을 고쳐 올린 사람 수, 바탕이 된 모델별
 csco    어닝사무라이가 모은 시스코 보안 매출
 fcf     미국 증권거래위원회: 보안 6사 현금흐름과 직원 주식 보상이 매출에서 차지하는 비중
+book    미국 증권거래위원회 8-K: 액센츄어·코그니전트 신규 수주
 nrr     미국 증권거래위원회 분기·연간 보고서: 보안·소프트웨어 회사의 순매출유지율(NRR)
 cust    미국 증권거래위원회 공시 문장: 1년에 10만 달러 넘게 내는 고객 수(루브릭·센티넬원)
 lease   미국 증권거래위원회 공시 문장: 빅테크가 맺어 놓고 아직 시작하지 않은 리스 약정
@@ -676,6 +677,50 @@ def nrr(d, raw):
     d["nrr"], d["nrrs"] = keep(d.get("nrr"), out["보안"], "nrr"), keep(d.get("nrrs"), out["소프트웨어"], "nrrs")
 
 
+def book(d, raw):
+    """IT서비스 회사 신규 수주. 실적 보도자료(8-K 2.02) 문장에서 읽는다.
+    액센츄어는 분기 금액(전체·컨설팅·매니지드 서비스), 코그니전트는 최근 네 분기 합계만 밝힌다. 그래서 둘을 견줄 때는 액센츄어도 네 분기를 더한다"""
+    from live import filing
+    A, N = raw.setdefault("book", {}), r"\$ ?([\d.]+) billion"
+    pick = lambda t, ps: next((float(m[1]) for p in ps for m in [re.search(p, t)] if m), None)
+    for n, c, since in (("액센츄어", 1467373, "2016-12-01"), ("코그니전트", 1058290, "2022-01-20")):
+        o = A.setdefault(n, {})
+        for form, day, rep, acc, doc, items in sec_docs(c, ("8-K",)):
+            if "2.02" not in items or day < since or acc in o: continue
+            y, m = int(day[:4]), int(day[5:7])
+            # 액센츄어 분기는 2·5·8·11월에 끝난다(9~11월 = 4Q). 코그니전트는 달력 분기
+            while True:
+                m -= 1
+                if not m: y, m = y - 1, 12
+                if (m % 3 == 2) if n == "액센츄어" else (m % 3 == 0): break
+            q, t = "%dQ%02d" % ((m + 2) // 3, y % 100), flat(filing(c, acc))
+            if n == "액센츄어":
+                each = pick(t, [r"consulting and outsourcing, at " + N + " each"])
+                v = [pick(t, [r"New bookings for the (?:[a-z]+ )?quarter(?: of fiscal \d{4})? were (?:a record )?" + N, r"[Nn]ew bookings (?:are|were|of) (?:a record )?" + N]),
+                     pick(t, [r"onsulting new bookings were (?:a record )?" + N, r"onsulting bookings of (?:a record )?" + N]) or each,
+                     pick(t, [r"(?:utsourcing|anaged [Ss]ervices) new bookings were (?:a record )?" + N, r"(?:utsourcing|anaged services) bookings of (?:a record )?" + N]) or each]
+                if None in v or abs(v[0] - v[1] - v[2]) > .16: raise RuntimeError("액센츄어 %s 신규 수주를 못 읽음 %s" % (day, v))
+            else:
+                v = [pick(t, [r"railing.(?:12|twelve).month bookings (?:of|were) " + N, r"ull-year,? bookings (?:of|grew \d+% to) " + N])]
+                if None in v:
+                    if "Results of Operations" in t and "bookings" in t: print("::warning::코그니전트", day, "최근 네 분기 수주를 못 읽음")
+                    continue                                            # 잠정치만 알리는 공시도 같은 항목으로 온다. 분기가 통째로 비면 아래에서 멈춘다
+            if any(not 1 < z < 100 for z in v): raise RuntimeError("%s %s 신규 수주가 이상함 %s" % (n, day, v))
+            o[acc] = [q, v]
+            print("신규 수주", n, day, q, v, flush=True)
+            time.sleep(.15)
+    a = dict(A["액센츄어"].values()); c = {q: v[0] for q, v in A["코그니전트"].values()}
+    inv = lambda k: "%dQ%02d" % ((k - 1) % 4 + 1, (k - 1) // 4)
+    for n, s in (("액센츄어", a), ("코그니전트", c)):
+        gap = [inv(k) for k in range(min(map(qkey, s)), max(map(qkey, s)) + 1) if inv(k) not in s]
+        if gap: raise RuntimeError("%s 신규 수주에 빈 분기 %s" % (n, gap))
+    late = lambda s: (NOW.year % 100 * 4 + (NOW.month + 2) // 3) - max(map(qkey, s))
+    if late(c) > 2: raise RuntimeError("코그니전트 새 분기 수주가 안 들어옴")
+    d["book"] = keep(d.get("book"), table({k: {q: v[i] for q, v in a.items() if qkey(q) >= qkey("1Q18")} for i, k in enumerate(("전체", "컨설팅", "매니지드 서비스"))}, 1e-3), "book")
+    ttm = {q: sum(a[inv(qkey(q) - i)][0] for i in range(4)) for q in a if qkey(q) >= qkey("1Q18") and all(inv(qkey(q) - i) in a for i in range(4))}
+    d["bookt"] = keep(d.get("bookt"), table({"액센츄어": ttm, "코그니전트": c}, 1e-3), "bookt")
+
+
 # ---------- 공시 문장 속 약정 ----------
 _M = r"\$ ?([\d.,]+) (billion|million)"
 _NC = r"(?:have|had|has) not yet commenced ?,?(?: with| of| as of)\b[^$]{0,160}?" + _M + "(?: and " + _M + ")?"
@@ -1310,7 +1355,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
 def stale(d):
@@ -1324,7 +1369,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
