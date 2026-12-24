@@ -28,6 +28,7 @@ csco    어닝사무라이가 모은 시스코 보안 매출
 fcf     미국 증권거래위원회: 보안 6사 현금흐름과 직원 주식 보상이 매출에서 차지하는 비중
 book    미국 증권거래위원회 8-K: 액센츄어·코그니전트 신규 수주
 tsm     미국 증권거래위원회 6-K: TSMC 분기 연결 보고서의 용도별·공정별 매출
+gads    미국 증권거래위원회 10-Q: 구글 검색 광고 클릭 수·클릭당 단가 증감률, 검색 매출
 fbil    미국 증권거래위원회 8-K: 포티넷 청구액과 다음 분기 청구액 가이던스
 nrr     미국 증권거래위원회 분기·연간 보고서: 보안·소프트웨어 회사의 순매출유지율(NRR)
 cust    미국 증권거래위원회 공시 문장: 1년에 10만 달러 넘게 내는 고객 수(루브릭·센티넬원)
@@ -777,6 +778,7 @@ def tsm(d, raw):
         for k, v in o.items():
             for i in (0, 1):
                 if n: put("%dQ%02d" % (n, (y - i) % 100), k, v[i], acc)
+                if n == 2 and "1Q%02d" % ((y - i) % 100) not in R[k]: put("1Q%02d" % ((y - i) % 100), k, v[2 + i] - v[i], acc)   # 1Q 보고서를 못 찾은 해는 상반기에서 2Q를 뺀다
                 if n == 3: nine[k, y - i, y] = v[2 + i]
                 if not n and (k, y - i, y) in nine: put("4Q%02d" % ((y - i) % 100), k, v[i] - nine[k, y - i, y], acc)
     use = {k: R[k] for k, _ in TSM_USE}
@@ -784,6 +786,41 @@ def tsm(d, raw):
     w = {q: sum(R["p" + k][q] for k, _ in TSM_NODE) for q in R["p2나노"]}
     d["tsmn"] = keep(d.get("tsmn"), table({k: {q: v / w[q] * 100 for q, v in R["p" + k].items() if v or k in ("7나노", "10~20나노", "28나노 이상")} for k, _ in TSM_NODE}, 1, nd=1), "tsmn")
     if any(None in v for v in d["tsm"]["v"].values()): raise RuntimeError("TSMC 용도별 매출에 빈 분기가 있음")
+
+
+def gads(d, raw):
+    """구글 검색 광고의 클릭 수·클릭당 단가 증감률과 검색 매출 YoY. 알파벳 분기 보고서(10-Q)의 석 달 값만 쓴다.
+    클릭 수와 단가의 4분기는 연간 값만 공개돼 비워 둔다. 20년까지는 유튜브 클릭이 섞인 다른 기준이라 1Q21부터 쓴다"""
+    A = raw.setdefault("gads", {})
+    for form, day, rep, acc, doc, _ in sec_docs(1652044, ("10-Q", "10-K")):
+        if acc in A or rep < "2020-12-31": continue
+        t = flat(get("https://www.sec.gov/Archives/edgar/data/1652044/%s/%s" % (acc.replace("-", ""), doc)))
+        n, y = int(rep[5:7]) // 3 if form == "10-Q" else 0, int(rep[:4])
+        k = {1: 1, 0: 1}.get(n, 2)                       # 2·3분기 표는 석 달, 누계 순서로 값이 둘이다
+        num = lambda s: 0 if s in "-—–" else int(s)
+        pct = r"\s*(\(?)(\d+|[-—–])\)?\s*%"
+        o = {}
+        for name, lab in (("클릭 수", "Paid clicks change"), ("클릭당 단가", "Cost-per-click change")):
+            m = re.search(lab + pct * k + r"(?!\s*\(?\d+\)?\s*%)", t)
+            if not m and n: raise RuntimeError("알파벳 %s 보고서에서 %s 증감률을 못 읽음" % (rep, name))
+            if n: o[name] = num(m[2]) * (-1 if m[1] else 1)
+        m = re.search((r"Three Months Ended" if n else r"Year Ended December 31,") + r"[^$]{0,120}?((?:20\d\d ){2,4})Google Search & other" + r" \$ ([\d,]+)" * (2 * k), t)
+        yr = [str(y - 1), str(y)] * k
+        if not m or m[1].split() != yr: raise RuntimeError("알파벳 %s 보고서에서 검색 매출을 못 읽음" % rep)
+        v = [int(z.replace(",", "")) for z in m.groups()[1:]]
+        A[acc] = [n, y, o, v]
+        print("구글 검색", rep, A[acc], flush=True)
+        time.sleep(.12)
+    c, p, r, nine = {}, {}, {}, {}
+    for n, y, o, v in sorted(A.values(), key=lambda z: (z[1], z[0] or 4)):
+        for i in (0, 1):
+            q = "%dQ%02d" % (n or 4, (y - 1 + i) % 100)
+            if n: r[q] = v[i]
+            elif y - 1 + i in nine: r[q] = v[i] - nine[y - 1 + i]
+            if n == 3: nine[y - 1 + i] = v[2 + i]
+        if n and y > 2020: c["%dQ%02d" % (n, y % 100)], p["%dQ%02d" % (n, y % 100)] = o["클릭 수"], o["클릭당 단가"]
+    g = {q: (v / r[b] - 1) * 100 for q, v in r.items() for b in ["%s%02d" % (q[:2], int(q[2:]) - 1)] if b in r}
+    d["gads"] = keep(d.get("gads"), table({"검색 매출": g, "클릭 수": c, "클릭당 단가": p}, 1, "1Q21"), "gads")
 
 
 def fbil(d, raw):
@@ -1447,7 +1484,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
 def stale(d):
@@ -1461,7 +1498,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
