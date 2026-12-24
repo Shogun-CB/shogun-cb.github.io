@@ -475,6 +475,7 @@ def chain(d, raw):
     """산업 지도: 단계마다 같은 회사끼리 최근 1년 매출을 1년 전과 견준다. 환율은 고정, 사업을 떼어낸 회사는 같은 기준 YoY 로 1년 전 값을 되짚는다"""
     B, F = book(raw), fixed(raw); x = span("4Q18", upto(B, sum(CHAIN.values(), []))); W, M, S, N, X, P = {}, {}, {}, {}, {}, {}
     for g, L in CHAIN.items():
+        L = [n for n in L if B[n]["u"] != "KRW" or any(B[n]["r"].get(q) is not None for q in x[-2:])]          # 국내 파일은 사람이 돌려야 갱신된다. 두 분기 넘게 늦으면 처음부터 빼고 세어 회사 구성이 도중에 바뀌지 않게 한다
         W[g], M[g], P[g] = [], [], []
         for q in x:
             Q = span("1Q17", q)[-4:]; C = [[F[B[n]["u"]] * sum(B[n][k][p] for p in Q) for k in "ro"] for n in L if all(B[n][k].get(p) is not None for p in Q for k in "ro")]          # 최근 1년 매출과 영업이익

@@ -28,14 +28,12 @@ import firm, medai, trade, trial
 US = {"TWST": "트위스트", "CRL": "찰스리버", "MEDP": "메드페이스", "IQV": "아이큐비아", "ICLR": "아이콘", "ILMN": "일루미나", "TXG": "10x지노믹스",
       "TMO": "써모피셔", "DHR": "다나허", "A": "애질런트", "RVTY": "레비티", "BRKR": "브루커", "RGEN": "레플리젠", "TECH": "바이오테크네",
       "RXRX": "리커전", "SDGR": "슈뢰딩거", "ABCL": "앱셀레라", "TEM": "템퍼스", "CERT": "서타라", "DNA": "깅코", "NTRA": "나테라", "GH": "가던트"}
-CN = {"hk:02359": "우시앱텍", "hk:03759": "파마론", "hk:06127": "자오옌"}                    # 분기, 위안
+CN = {"hk:03759": "파마론", "hk:06127": "자오옌"}                    # 분기, 위안
 HF = {"hk:02269": "우시바이오", "hk:02228": "엑스탈파이"}          # 반기, 위안
 # 사업을 떼어낸 뒤 앞 해 숫자를 고쳐 낸 회사. 고친 연간에서 안 고친 9개월을 빼면 4분기가 엉뚱해지고, 기준이 다른 분기끼리는 YoY 가 안 맞는다
 #   다나허: 2023년 9월 물·품질 사업(베랄토), 레비티: 2023년 3월 식품·응용 사업. 22년부터 같은 기준
-#   우시앱텍: 24년에 미국 세포치료제·의료기기 시험, 25년에 중국 임상 사업을 팔았다
-CUT = {"다나허": ["1Q22"], "레비티": ["1Q22"], "우시앱텍": ["1Q24", "1Q25"]}      # 기준이 바뀐 첫 분기
-OLD = {"다나허", "레비티"}                                                   # 바뀌기 전 숫자는 아예 뺀다
-BAD = {"우시앱텍": ["4Q23", "4Q24"]}                                        # 두 기준이 섞여 계산된 분기
+CUT = {"다나허": ["1Q22"], "레비티": ["1Q22"]}      # 기준이 바뀐 첫 분기
+OLD = {"다나허", "레비티"}                           # 바뀌기 전 숫자는 아예 뺀다
 # 앞 해 숫자를 고쳐 낸 회사는 어닝사무라이 4분기가 '고친 연간 - 고치기 전 9개월'로 계산돼 틀린다. 같은 기준끼리 뺀 값. 매출, 영업이익(천 USD)
 FIX = {"ICLR": {"4Q23": (2040603, 243533), "4Q24": (2061867, 330399), "4Q25": (2112517, 207847)}, "RGEN": {"4Q23": (166621, 9873)}, "A": {"3Q18": (1294000, 244000)}}
 # 사업을 판 뒤 앞 해 분기를 고쳐 낸 회사(서타라 26년 5월 규제 문서, 깅코 26년 4월 생물보안). 화면에는 그때 발표한 숫자를 두고, 고친 숫자는 이듬해 YoY 를 셀 때만 쓴다
@@ -65,12 +63,12 @@ def co(d, raw):
     out["삼성바이오로직스"] = {"r": {p["label"]: p["rev"] / 1e8 for p in P if p.get("rev") is not None}, "o": {p["label"]: p["opi"] / 1e8 for p in P if p.get("opi") is not None}}
     for n, e in out.items():
         era = lambda q: sum(qkey(q) >= qkey(c) for c in CUT.get(n, [])) if n in CUT else 0
-        for k in ("r", "o"): e[k] = {q: v for q, v in e[k].items() if q not in BAD.get(n, []) and not (n in OLD and not era(q))}
+        for k in ("r", "o"): e[k] = {q: v for q, v in e[k].items() if not (n in OLD and not era(q))}
         ago = lambda q: "%s%02d" % (q[:2], int(q[2:]) - 1)
         b = {**e["r"], **e.pop("b", {})}
         e["y"] = {q: round(100 * (v / b[ago(q)] - 1), 3) for q, v in e["r"].items() if b.get(ago(q), 0) > 0 and era(q) == era(ago(q))}       # 화면에서 정수로 반올림하니 여기서는 소수 셋째 자리까지 둔다
         for k in ("r", "o"): e[k] = {q: round(v, 1 if n in US.values() else None) for q, v in e[k].items()}
-    if len(out["트위스트"]["r"]) < 30 or len(out["우시앱텍"]["r"]) < 30: raise RuntimeError("분기 수가 모자람")
+    if len(out["트위스트"]["r"]) < 30 or len(out["파마론"]["r"]) < 30: raise RuntimeError("분기 수가 모자람")
     d["co"] = out
 
 
@@ -78,9 +76,9 @@ def co(d, raw):
 MAP = [("AI 신약", "us:RXRX=리커전|us:SDGR=슈뢰딩거|us:ABCL=앱셀레라|us:CERT=서타라", "", "hk:02228=엑스탈파이|hk:03696=인실리코|jp:4587=펩티드림"),
        ("실험 도구", "us:TMO=써모피셔|us:DHR=다나허|us:A=애질런트|us:MTD=메틀러토레도|us:WAT=워터스|us:ILMN=일루미나|us:AVTR=아반토|us:RVTY=레비티|us:BRKR=브루커|us:TECH=바이오테크네|us:RGEN=레플리젠|us:TWST=트위스트|"
         "us:TXG=10x지노믹스|us:DNA=깅코|eu:SRT3=사토리우스|eu:MRK=머크 KGaA|us:QGEN=퀴아젠", "kr:038290=마크로젠|kr:092040=아미코젠", "hk:01548=젠스크립트"),
-       ("비임상 대행", "us:CRL=찰스리버", "", "hk:02359=우시앱텍|hk:03759=파마론|hk:06127=자오옌|jp:2395=신닛폰과학"),
+       ("비임상 대행", "us:CRL=찰스리버", "", "hk:03759=파마론|hk:06127=자오옌|jp:2395=신닛폰과학"),
        ("임상 대행", "us:IQV=아이큐비아|us:ICLR=아이콘|us:MEDP=메드페이스|us:FTRE=포트리아", "", "hk:03347=타이거메드"),
-       ("생산", "eu:LONN=론자|eu:BANB=바켐|us:WST=웨스트|us:STVN=스테바나토", "kr:207940=삼성바이오로직스|kr:237690=에스티팜", "hk:02269=우시바이오|hk:02268=우시XDC"),
+       ("생산", "eu:LONN=론자|eu:BANB=바켐|us:WST=웨스트|us:STVN=스테바나토", "kr:207940=삼성바이오로직스|kr:237690=에스티팜", "hk:02359=우시앱텍|hk:02269=우시바이오|hk:02268=우시XDC|hk:06821=아심켐"),
        ("제약사", "us:LLY=일라이릴리|us:JNJ=존슨앤드존슨|eu:ROP=로슈|us:ABBV=애브비|us:MRK=머크|us:PFE=화이자|us:AZN=아스트라제네카|us:NVS=노바티스|us:SNY=사노피|us:BMY=브리스톨|us:NVO=노보노디스크|us:GSK=GSK|us:AMGN=암젠|us:GILD=길리어드|"
         "us:REGN=리제네론|us:VRTX=버텍스|us:BIIB=바이오젠|us:MRNA=모더나|us:ALNY=알닐람|us:TEVA=테바",
         "kr:068270=셀트리온|kr:000100=유한양행|kr:128940=한미약품|kr:069620=대웅제약|kr:326030=SK바이오팜|kr:302440=SK바이오사이언스|kr:196170=알테오젠|kr:141080=리가켐바이오|kr:298380=에이비엘바이오",
@@ -94,9 +92,14 @@ def comap(d, raw):
     S = lambda n: (lambda j: j.get("stocks", j))(json.loads(get(ES + n, timeout=240)))
     F = {"us": S("financials.json"), "intl": S("financials_intl.json"), "kr": S("financials_kr.json"), "eu": S("financials_eu.json"), "hk": S("financials_hk_em.json")}
     FX = json.loads(get(ES + "fx_q.json", timeout=240))["rates"]          # 달러당 그 나라 돈, 분기 평균
-    for t, e in FIX.items():
-        for p in F["us"][t]["points"]:
-            if p["label"] in e: p.update(zip(("rev", "opi"), (v * 1e3 for v in e[p["label"]])))
+    own = load("raw/firm.json", {}); H, B = own.get("asia", {}).get("h", {}), firm.book(own) if own.get("sec") else {}
+
+    def mine(n):
+        """firm.py 가 공시에서 직접 센 값이 있으면 그것을 쓴다. 사업을 떼어낸 분기가 바로잡혀 있고, 중국 회사 이익은 투자로 번 돈을 뺀 본업 이익이다"""
+        e = H.get(n) or B.get(n)
+        if not e: return None
+        k = 1e8 if e["u"] == "KRW" else 1e6; day = (lambda q: "20" + q[2:] + ("-06-30" if q[0] == "1" else "-12-31")) if n in H else lambda q: ends(q)[1].isoformat()
+        return [{"end": day(q), "rev": v * k, "opi": None if e["o"].get(q) is None else e["o"][q] * k, "y": e["y"].get(q)} for q, v in sorted(e["r"].items(), key=lambda a: day(a[0])) if v is not None], e["u"]
 
     def points(code):
         """여러 자료 가운데 가장 최근까지, 가장 길게 있는 것 → (분기들, 통화). 홍콩 공시는 위안"""
@@ -113,12 +116,12 @@ def comap(d, raw):
         for s in R:
             cell = []
             for code, n in (w.split("=") for w in s.split("|") if w):
-                P, c = points(code); z = P[-1] if P else None
+                P, c = mine(n) or points(code); z = P[-1] if P else None
                 if not z or (TODAY - day(z["end"])).days > 280: gone.append(n); continue
                 near = lambda k: next((p for p in P if abs((day(z["end"]) - day(p["end"])).days - k) <= 12), None)
                 E = [day(p["end"]) for p in P[-5:]]; old, half = near(365), all((b - a).days > 150 for a, b in zip(E, E[1:]))          # 반기에 한 번 내는 회사
                 q = cal(z["end"]); q = ("1H" if q[0] in "12" else "2H") + q[2:] if half else q
-                y = D.get(n, {}).get("y", {}).get(q) if not half else None          # 사업을 떼어낸 회사는 기준을 맞춘 값으로
+                y = z.get("y") if "y" in z else D.get(n, {}).get("y", {}).get(q) if not half else None          # 사업을 떼어낸 회사는 기준을 맞춘 값으로
                 if y is None: y = 100 * (z["rev"] / old["rev"] - 1) if old and old["rev"] > 0 else None
                 if y is not None: cell.append([n, q, round(y, 1)])
                 w = W.setdefault(g, [0, 0, 0, 0]); T = P[-2 if half else -4:]; r = sum(usd(p["rev"], p["end"], c) for p in T); w[0] += 1; w[1] += r / 1e9          # 최근 1년 매출, 영업이익 (십억 달러)
@@ -126,7 +129,7 @@ def comap(d, raw):
                 n4 = 2 if half else 4; J = [(cal(P[i]["end"]), P[i - n4 + 1:i + 1]) for i in range(n4 - 1, len(P))]          # 분기마다 '그때까지 1년' 매출과 영업이익
                 K.setdefault(g, []).append({k: (sum(usd(p["rev"], p["end"], c) for p in L), sum(usd(p["opi"], p["end"], c) for p in L)) for k, L in J if all(p.get("opi") is not None for p in L)})
                 if not half:                             # 분기마다 내는 회사는 단계별 YoY 에도 넣는다
-                    A = {cal(p["end"]): p["rev"] for p in P}; Y = D.get(n, {}).get("y") or {k: 100 * (v / A[a] - 1) for k, v in A.items() for a in [k[:2] + "%02d" % (int(k[2:]) - 1)] if A.get(a, 0) > 0}
+                    A = {cal(p["end"]): p["rev"] for p in P}; Y = {cal(p["end"]): p["y"] for p in P if p.get("y") is not None} or D.get(n, {}).get("y") or {k: 100 * (v / A[a] - 1) for k, v in A.items() for a in [k[:2] + "%02d" % (int(k[2:]) - 1)] if A.get(a, 0) > 0}
                     for k, v in Y.items(): G.setdefault(g, {}).setdefault(k, []).append(v)
             row.append(cell)
         out.append([g, *row])
