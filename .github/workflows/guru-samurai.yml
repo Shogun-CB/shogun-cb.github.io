@@ -1,5 +1,5 @@
 name: 구루사무라이
-# 유명 투자자 23곳의 분기 보유 종목(13F)과 5% 넘는 지분 공시(13D·13G)를 미국 증권거래위원회에서 받는다
+# 유명 투자자들의 분기 보유 종목(13F)과 5% 넘는 지분 공시(13D·13G)를 미국 증권거래위원회에서 받는다
 on:
   schedule:
     - cron: "37 3,11,15,19,23 * * 1-6"        # 08:37, 12:37, 20:37, 00:37, 04:37 KST
@@ -28,7 +28,7 @@ jobs:
       - name: 올리기
         if: always() && steps.up.outcome != 'skipped'
         run: |
-          F="guru-samurai/f guru-samurai/v guru-samurai/guru.json guru-samurai/cusip.json guru-samurai/split.json"
+          F="guru-samurai/f guru-samurai/v guru-samurai/guru.json guru-samurai/stock.json guru-samurai/dg.json guru-samurai/cusip.json guru-samurai/split.json guru-samurai/corp.json"
           git add $F
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
