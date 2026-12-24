@@ -330,7 +330,7 @@ def asia(d, raw):
     K, k = kr_stocks(), {}
     for n, c in KR.items():
         P = {p["label"]: p for p in K["kr:" + c]["points"] if re.fullmatch(r"\dQ\d\d", p["label"]) and qkey(p["label"]) >= qkey("1Q17")}; r, o = ({q: round(p[t] / 1e8, 1) for q, p in P.items() if p.get(t) is not None} for t in ("rev", "opi"))
-        k[n] = {"r": r, "o": o, "y": {q: round(100 * (v / r[ago(q)] - 1), 2) for q, v in r.items() if r.get(ago(q), 0) > 5}, "cut": {}, "u": "KRW"}
+        k[n] = {"r": r, "o": o, "y": {q: round(P[q]["y"] if P[q].get("y") is not None else 100 * (v / r[ago(q)] - 1), 2) for q, v in r.items() if r.get(ago(q), 0) > 5}, "cut": {}, "u": "KRW"}
     raw["asia"] = {"q": q, "h": h, "k": k}
 
 

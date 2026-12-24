@@ -16,6 +16,7 @@ PHARM = {"211", "212"}                                   # 업종 번호: 기초
 # 전체 합계에서 빼는 곳. 지주회사(대웅, 종근당홀딩스, 일동홀딩스, 휴온스글로벌)와 모회사 연결 실적에 이미 들어간 자회사(셀트리온제약, 한올바이오파마, 동국생명과학, 옵투스제약, 에이프로젠바이오로직스)는 두 번 세게 되고, 차바이오텍은 매출의 60%가 병원이다
 SKIP = {"003090", "001630", "000230", "084110", "068760", "009420", "303810", "131030", "003060", "085660"}
 NAME = re.compile(r"(?:[ⅠI1]\.)?(?:매출액?|영업수익|수익)(?:\((?:매출액?|영업수익|수익)\))?$")
+OPER = re.compile(r"(?:[ⅠⅡⅢⅣⅤIV\d]+\.)?영업(?:이익|손익)(?:\(손실\))?$")          # 표준 이름표(dart_OperatingIncomeLoss)를 안 붙인 영업이익. '영업손실'은 부호를 알 수 없어 안 읽는다
 
 
 def read(path):
@@ -31,11 +32,15 @@ def read(path):
         for l in L[1:]:
             c = [a.strip() for a in l.split("\t")]
             if len(c) <= A[-1] or not re.fullmatch(r"\[\w{6}\]", c[1]) or c[6] != "12": continue          # 12월에 한 해를 닫는 회사만. 다른 회사는 분기가 달력과 어긋난다
-            code, tag, t = c[1][1:-1], c[10], c[11].replace(" ", ""); f = "o" if tag == "dart_OperatingIncomeLoss" else "r" if tag in ("ifrs-full_Revenue", "ifrs_Revenue") or tag.startswith("entity") and NAME.match(t) else None
+            code, tag, t = c[1][1:-1], c[10], c[11].replace(" ", ""); f = "o" if tag == "dart_OperatingIncomeLoss" else "r" if tag in ("ifrs-full_Revenue", "ifrs_Revenue") or tag.startswith("entity") and NAME.match(t) else "p" if OPER.match(t) else None
             if not f: continue
             S = O.setdefault(code, [c[4], c[2], {}])[2].setdefault(k, {}); v = [round(int(a.replace(",", "")) / 1e6, 1) if a else None for a in (c[j] for j in A)]
             if c[9] == "KRW" and any(a is not None for a in v) and (f not in S or tag in ("ifrs-full_Revenue", "ifrs_Revenue")): S[f] = v
     if len(O) < 1500: raise RuntimeError("회사가 너무 적음 %s %d" % (path, len(O)))
+    for e in O.values():
+        for S in e[2].values():
+            p = S.pop("p", None)
+            if p: S.setdefault("o", p)
     return O
 
 

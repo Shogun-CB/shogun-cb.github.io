@@ -59,15 +59,16 @@ grow = lambda v: [round(100 * (x / v[i - 4] - 1), 1) if i > 3 and x is not None 
 
 
 def kr_stocks():
-    """국내 회사 실적 {'kr:종목코드': {cur, points: [{label, end, rev, opi}]}}. 전자공시 연결 실적(korea.py)이고, 거기 아직 없는 최근 분기만 어닝사무라이 자료(사람이 돌려야 갱신됨)에서 잇는다. 삼성바이오로직스는 약을 파는 자회사를 뺀 별도 실적"""
+    """국내 회사 실적 {'kr:종목코드': {cur, points: [{label, end, rev, opi, y}]}}. 전자공시 연결 실적(korea.py)이고, 거기 아직 없는 최근 분기만 어닝사무라이 자료(사람이 돌려야 갱신됨)에서 잇는다. 삼성바이오로직스는 약을 파는 자회사를 뺀 별도 실적"""
     V, E, O = load("raw/korea.json", {}).get("krx", {}).get("v", {}), json.loads(get(ES + "financials_kr.json", timeout=240))["stocks"], {}
     if not V: return E
     for c in {k[:6] for k in V}:
-        C = {} if c == "207940" else V.get(c + "c", {}); T = {q: [None if a is None else a * 1e6 for a in v[:2]] for q, v in {**V.get(c + "s", {}), **C}.items()}          # 연결을 내기 전 분기는 별도
+        C = {} if c == "207940" else V.get(c + "c", {}); T = {q: [None if a is None else a * 1e6 for a in (v + [None])[:3]] for q, v in {**V.get(c + "s", {}), **C}.items()}          # 연결을 내기 전 분기는 별도. [매출, 영업이익, 이듬해 고쳐 낸 1년 전 매출]
         if not T: continue
         z = max(T, key=qkey); e = E.get("kr:" + c, {})
-        if e.get("basis") == ("CFS" if z in C else "OFS"): T.update({p["label"]: [p["rev"], p.get("opi")] for p in e["points"] if p.get("rev") is not None and p["label"][1] == "Q" and qkey(p["label"]) > qkey(z)})
-        O["kr:" + c] = {"cur": "KRW", "points": [{"label": q, "end": ends(q)[1].isoformat(), "rev": T[q][0], "opi": T[q][1]} for q in sorted(T, key=qkey)]}
+        if e.get("basis") == ("CFS" if z in C else "OFS"): T.update({p["label"]: [p["rev"], p.get("opi"), None] for p in e["points"] if p.get("rev") is not None and p["label"][1] == "Q" and qkey(p["label"]) > qkey(z)})
+        y = lambda q, b: round(100 * (T[q][0] / b - 1), 3) if T[q][0] is not None and (b or 0) > 0 else None
+        O["kr:" + c] = {"cur": "KRW", "points": [{"label": q, "end": ends(q)[1].isoformat(), "rev": T[q][0], "opi": T[q][1], "y": y(q, T[q][2] or (T.get(back(q, 4)) or [None])[0])} for q in sorted(T, key=qkey)]}
     return O
 
 
