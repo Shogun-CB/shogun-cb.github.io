@@ -51,9 +51,9 @@
 </style></head><body><div class="wrap">
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Bio Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
-<script src="../common/samurai.js?v=1232"></script>
-<script src="map.js?v=1231"></script>
-<script src="tabs.js?v=1231"></script>
+<script src="../common/samurai.js?v=1233"></script>
+<script src="map.js?v=1233"></script>
+<script src="tabs.js?v=1233"></script>
 <script>
 let D,X,SITE;const US='미국 증권거래위원회 공시',CNs='중국 거래소 공시',HK='홍콩 거래소 공시',KRs='금융감독원 공시';
 const at=(o,x=X)=>x.map(q=>o?.[q]??null),rev=n=>at(D.co[n].r),gr=n=>at(D.co[n].y),opm=n=>X.map(q=>{const e=D.co[n],r=e.r[q],o=e.o[q];return r&&o!=null&&!(n=='일루미나'&&qk(q)<qk('4Q24'))?o/r*100:null});
@@ -99,7 +99,7 @@ function home(p){const n=innerWidth<=780?6:12,x=X.slice(-n),c=(t,v=t==null?null:
  if(D.ct)add('임상','새 임상시험','ct',ser(D.ct.x,D.ct.y));if(D.cand)add('임상','새 약 후보 1년','cand',ser(D.cand.x,yoy(yr4(D.cand.x.map((_,i)=>Object.values(D.cand.v).reduce((a,v)=>a+v[i],0))),4)));co('임상','cl',['아이큐비아','아이콘','메드페이스']);
  if(D.fda){const v=D.fda.v['전체'],y=v.map((_,i)=>i<3?null:v[i]+v[i-1]+v[i-2]+v[i-3]);add('승인','FDA 신약 승인 1년','fda',ser(D.fda.x,yoy(y,4)))}co('생산','cdmo',['삼성바이오로직스','우시바이오']);fm('생산','cdmo',D.f_cnq,['우시앱텍']);if(D.imp)add('생산','미국 의약품 수입','imp',ser(D.imp.x,yoy(D.imp.v['전체'],4)));
  fm('제약사','pharma',D.f_ph,['일라이릴리','노보노디스크','존슨앤드존슨','머크','애브비','화이자','아스트라제네카','노바티스']);fm('국내','kr',D.f_kr,['셀트리온','유한양행','한미약품','SK바이오팜']);fm('중국','cn',D.f_cnq,['비원메디슨','헝루이제약']);
- co('진단','dx',['템퍼스','나테라','가던트']);if(D.dxlab)add('진단','미국 진단 검사소','dx',ser(D.dxlab.x,yoy(D.dxlab.v['진단 검사소'],4)));if(D.aidev)add('진단','AI 의료기기 1년','med',ser(D.aidev.x,yoy(yr4(D.aidev.v['전체']),4)));if(D.robot)add('진단','다빈치 로봇 수술','med',ser(D.robot.x,D.robot.v['로봇 수술 건수 YoY']));add('투자금','바이오 사모 투자금','fd',ser(D.fd.x,yoy(D.fd.v,4)));if(D.ipov)add('투자금','상장·증자 1년','ipo',ser(D.ipov.x,yoy(yr4(D.ipov.x.map((_,i)=>Object.values(D.ipov.v).reduce((a,v)=>a+v[i],0))),4)));if(D.mav)add('투자금','바이오 인수 1년','ma',ser(D.mav.x,yoy(yr4(D.mav.v['인수 금액']),4)));
+ co('진단','dx',['템퍼스','나테라','가던트']);if(D.dxlab)add('진단','미국 진단 검사소','dx',ser(D.dxlab.x,yoy(D.dxlab.v['진단 검사소'],4)));if(D.aidev)add('진단','AI 의료기기 1년','med',ser(D.aidev.x,yoy(yr4(D.aidev.v['전체']),4)));if(D.robot)add('진단','다빈치 로봇 수술','med',ser(D.robot.x,D.robot.v['로봇 수술 건수 YoY']));if(D.fund)add('투자금','중소 바이오 주가','stock',ser(D.fund.x,yoy(D.fund.v['중소 바이오'],4)));add('투자금','바이오 사모 투자금','fd',ser(D.fd.x,yoy(D.fd.v,4)));if(D.ipov)add('투자금','상장·증자 1년','ipo',ser(D.ipov.x,yoy(yr4(D.ipov.x.map((_,i)=>Object.values(D.ipov.v).reduce((a,v)=>a+v[i],0))),4)));if(D.mav)add('투자금','바이오 인수 1년','ma',ser(D.mav.x,yoy(yr4(D.mav.v['인수 금액']),4)));
  const e=sec(p,'바이오 한눈에'),wg=phone()?56:innerWidth<=1000?84:108,wi=phone()?86:innerWidth<=1000?124:162,z=phone()?12.5:innerWidth<=1000?14.5:18;
  const k=$(`<div class="card"><h2>매출과 지표 YoY <span>(단위: %)</span></h2><div class="key">${[['u2','20 이상'],['u1','5~20'],['u0','-5~5'],['d1','-20~-5'],['d2','-20 이하']].map(([a,t])=>`<span><i class="${a}"></i>${t}</span>`).join('')}</div><table class="ht"><colgroup><col class="g"><col class="i">${x.map(()=>'<col>').join('')}</colgroup><thead><tr><th></th><th></th>${x.map(q=>`<th>${q}</th>`).join('')}</tr></thead><tbody>${R.map(([g,i,h,v],j)=>`<tr${j&&R[j-1][0]!=g?' class="st"':''}><th style="font-size:${fit(g,wg,z,8)}px">${g}</th><th><a href="#${h}" style="font-size:${fit(i,wi,z,8.5)}px">${i}</a></th>${v.map(a=>{const[s,t]=c(a);return `<td class="${s}">${t}</td>`}).join('')}</tr>`).join('')}</tbody></table><div class="src" style="margin-top:8px">자료: 회사 공시, 미국 통계청, 미국 임상 등록부, 미국 식품의약국, 펍메드, 파이썬 패키지 저장소</div></div>`);e.append(k);
  notes(p,['분기','서타라','바이오테크네','반기',...(D.fda?['승인']:[])])}
@@ -269,6 +269,6 @@ fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;const k=s=>
   ['임상',[['cl','임상 대행',cl],...(D.ct?[['ct','새 임상시험',ctp]]:[]),...(D.cand?[['cand','새 약 후보',candT]]:[]),...(D.kind?[['type','약 종류·병',typeT]]:[]),...(D.dur?[['long','기간·중단',longT]]:[])]],
   [D.fda?'승인·생산':'생산',[...(D.fda?[['fda','FDA 승인',fdap]]:[]),['cdmo','생산 대행',cdmo],...(D.imp?[['imp','수입·관세',impT]]:[]),...(D.fab?[['fab','미국 공장',fabT]]:[])]],
   ...(D.f_ph?[['제약사',[['pharma','회사 실적',pharmaT],...(D.drug?[['drug','잘 팔리는 약',drugT]]:[]),...(D.rnd?[['rnd',D.use?'번 돈 쓰는 곳':'연구개발비',rndT]]:[]),...(D.f_kr?[['kr','국내',krT]]:[]),...(D.f_cnq?[['cn','중국',cnT]]:[])]]]:[]),
-  ['진단',[['dx','유전자 진단',dx],...(D.aidev?[['med',D.robops?'의료기기':'AI 의료기기',medT]]:[])]],['투자금',[['fd','사모 투자금',money],...(D.ipov?[['ipo','상장·증자',ipoT]]:[]),...(D.mav?[['ma','인수',maT]]:[]),...(D.runm?[['run','남은 현금',runT]]:[])]]])
+  ['진단',[['dx','유전자 진단',dx],...(D.aidev?[['med',D.robops?'의료기기':'AI 의료기기',medT]]:[])]],['투자금',[...(D.fund?[['stock','주가·펀드',stockT]]:[]),['fd','사모 투자금',money],...(D.ipov?[['ipo','상장·증자',ipoT]]:[]),...(D.mav?[['ma','인수',maT]]:[]),...(D.runm?[['run','남은 현금',runT]]:[])]]])
 }).catch(e=>{console.error(e);main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
 </script></body></html>

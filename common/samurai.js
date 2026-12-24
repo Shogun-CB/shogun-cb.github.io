@@ -85,6 +85,8 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.slim&&!phone()?O
   const sz=([i,v,s])=>{const big=s.gd?i<s.fc&&!s.v.slice(i+1,s.fc).some(q=>q!=null):bar?i>o.x.length-3&&ends.some(e=>e[1]==s&&e[2]==i):i==o.x.length-1||ends.some(e=>e[1]==s&&e[2]==i),z0=big?z*1.18:z,tx=(!s.gd&&s.fc!=null&&i>=s.fc&&ends.some(e=>e[1]==s&&e[2]==i)?'추정 ':'')+(slim?f(v).replace('%',''):f(v)),w0=tw(tx,z0),zz=bar&&w0>step*1.9?Math.max(z0*.8,z0*step*1.9/w0):z0;return{big,tx,zz,W:tw(tx,zz),hh:zz*.76}};
   /* 막대 숫자: 겹치면 겹친 숫자 바로 위까지만 올린다. 놓는 순서를 몇 가지 해 보고 가장 덜 뜨는 순서를 쓴다 */
   const lift=(i,v,W,hh,bx)=>{let by=y(v)-5;for(let k=0;k<30;k++){const c=bx.filter(e=>X(i)-W/2-.5<e[2]&&X(i)+W/2+.5>e[0]&&by-hh-1<e[3]&&by+1>e[1]);if(!c.length)break;by=Math.min(...c.map(e=>e[1]))-1.5}return by-y(v)};
+  /* 0보다 작은 막대의 숫자는 겹치면 아래로 내린다 */
+  const sink=(i,v,W,hh,bx)=>{let by=y(v)+hh+4;for(let k=0;k<30;k++){const c=bx.filter(e=>X(i)-W/2-.5<e[2]&&X(i)+W/2+.5>e[0]&&by-hh-1<e[3]&&by+1>e[1]);if(!c.length)break;by=Math.max(...c.map(e=>e[3]))+hh+1.5}return by-y(v)};
   let list=[...todo].sort((p,q)=>q[0]-p[0]||q[1]-p[1]);
   if(bar&&o.all){const par=k=>[...list].sort((p,q)=>(p[0]+k)%2-(q[0]+k)%2),cost=l=>{const bx=[...box];return l.reduce((c,q)=>{const{W,hh}=sz(q),d=lift(q[0],q[1],W,hh,bx),by=y(q[1])+d;bx.push([X(q[0])-W/2-.5,by-hh-1,X(q[0])+W/2+.5,by+1]);return c+(d+5)**2+(by-hh<0?1e4:0)},0)};
    list=[list,par(0),par(1),[...list].sort((p,q)=>p[1]-q[1]),[...list].reverse()].map(l=>[cost(l),l]).sort((p,q)=>p[0]-q[0])[0][1]}
@@ -92,7 +94,7 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.slim&&!phone()?O
   const rk={};if(!bar)todo.forEach(([i,v])=>(rk[i]??=[]).push(v));
   const side=(i,v)=>{const r=rk[i];return r.length<2?0:v>=Math.max(...r)?1:v<=Math.min(...r)?-1:0};
   const place=list=>{const n0=box.length;let out='',cost=0,far=0;list.forEach(([i,v,s])=>{const{big,tx,zz,W,hh}=sz([i,v,s]),g=m?5:8,sd=bar?0:side(i,v);let best,bs=99;
-    const cand=bar?[[0,v<0?hh+4:-5],...(o.all&&v>=0?[[0,lift(i,v,W,hh,box)]]:[])]:[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1],...(o.all?[[W*.5,-g-hh*1.1],[-W*.5,-g-hh*1.1],[W*.5,g+hh*2.1],[-W*.5,g+hh*2.1],[0,-g-hh*2.3],[0,g+hh*3.3],[0,-g-hh*3.5],[0,g+hh*4.5]]:[])];
+    const cand=bar?[[0,v<0?hh+4:-5],...(o.all?[[0,(v<0?sink:lift)(i,v,W,hh,box)]]:[])]:[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1],...(o.all?[[W*.5,-g-hh*1.1],[-W*.5,-g-hh*1.1],[W*.5,g+hh*2.1],[-W*.5,g+hh*2.1],[0,-g-hh*2.3],[0,g+hh*3.3],[0,-g-hh*3.5],[0,g+hh*4.5]]:[])];
     cand.forEach(([dx,dy],k)=>{const cx=Math.min(X(i)+dx,w-r+W/2,w-W/2-1),by=y(v)+dy,q=[cx-W/2-(bar?.5:1.5),by-hh-1,cx+W/2+(bar?.5:1.5),by+1];if(q[1]<0||q[3]>H-bt+3||hit(q)||(o.all&&names&&q[2]>w-r+(m?11:17)))return;const sc=k*.35+(bar?0:cross(q)*1.5+(k>5?2:0)+(k>9?9:0)+(sd&&(sd>0)!=(dy<0)?.8:0));if(sc<bs){bs=sc;best=[cx,by,q,k]}});if(!bar&&(!best||best[3]>5))far++;cost+=best?bs:12;
     if(!best)return;box.push(best[2]);out+=`<text x="${best[0]}" y="${best[1]}" text-anchor="middle" font-size="${zz}" font-weight="800" fill="${bar?(big?Y:'#fff'):s.c}" stroke="#161d25" stroke-width="3.5" paint-order="stroke">${tx}</text>`});box.length=n0;return{out,cost,far}};
   /* 선 숫자 자리: 점마다 위·아래·옆 후보를 두고, 선이나 남의 점을 덮는 만큼 벌점을 준다. 모든 숫자를 놓고 겹치는 것부터 옮겨 가며 벌점 합이 가장 작은 배치를 고른다 */

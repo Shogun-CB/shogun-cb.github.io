@@ -8,6 +8,7 @@ ma     상장 바이오 인수: man 건수, mav 금액 (공개매수 답변서�
 cash   바이오의 현금: runm 버틸 수 있는 달, runs 1년치가 안 남은 회사 비율, runt 중소 바이오가 쥔 돈, runn 보고서를 낸 회사 수 (전 회사 XBRL)
 cro    임상 대행사 새 일감 ÷ 매출 (실적 발표문)
 make   바이오의약품 공장이 사는 소모품과 장비 (다나허 보고서)
+etf    바이오 펀드: fund 2019년 6월 말에 100을 넣었을 때, flow 새로 들어온 돈에서 나간 돈을 뺀 값 (펀드 보유 내역 보고서)
 
 끝난 분기는 raw/money.json 에 남겨 두고 다시 받지 않는다"""
 import collections, concurrent.futures as cf, csv, datetime, functools, gzip, io, json, re, statistics, time, urllib.error, urllib.request, zipfile, xml.etree.ElementTree as E
@@ -534,4 +535,44 @@ def make(d, raw):
     show(d, "make", {w: quarter(s) for w, s in R["v"].items()}, "1Q22", jump=4)
 
 
-JOBS = [pill, spend, stk, ma, cash, cro, make]
+# ---------- 바이오 펀드 ----------
+# 이름: (펀드 번호, 주식 종류 번호). XBI 는 모든 회사를 같은 비중으로 담아 중소형이 많고, IBB 는 덩치대로 담아 큰 회사가 많다. IHE 미국 제약사, IVV 미국 500대 기업
+ETF = {"중소 바이오": ("S000010018", "C000027706"), "큰 바이오": ("S000004350", "C000012080"), "제약사": ("S000009417", "C000025771"), "미국 500대 기업": ("S000004310", "C000012040")}
+
+
+def nport(path, cls):
+    """보유 내역 보고서의 앞부분 → (기준일, 순자산, 달마다 수익률 셋, 달마다 새로 들어온 돈 − 나간 돈 셋). 돈은 백만 달러"""
+    h = next(b for b in (head(path, n) for n in (120000, 1000000, 9000000)) if b"<invstOrSecs>" in b).split(b"<invstOrSecs>")[0].decode("utf-8", "replace")
+    a = lambda t, k: float((re.search(r'\b%s="([^"]*)"' % k, t) or [0, "x"])[1])
+    m = re.search(r'<monthlyTotReturn\b[^>]*"%s"[^>]*>' % cls, h)[0]; F = [re.search(r"<mon%dFlow\b[^>]*>" % i, h)[0] for i in (1, 2, 3)]
+    return re.search(r"<repPdDate>([^<]+)", h)[1], float(re.search(r"<netAssets>([^<]+)", h)[1]) / 1e6, [a(m, "rtn%d" % i) for i in (1, 2, 3)], [round((a(t, "sales") + a(t, "reinvestment") - a(t, "redemption")) / 1e6, 1) for t in F]
+
+
+def etf(d, raw):
+    """펀드는 분기가 끝나고 두 달 안에 석 달치 수익률과 들고난 돈을 낸다. 고쳐 낸 보고서가 있으면 나중 것을 쓴다"""
+    R = raw.setdefault("etf", {})
+    for n, (s, c) in ETF.items():
+        a, G = get("https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=%s&type=NPORT-P&dateb=&owner=include&count=100&output=atom" % s).decode("utf-8", "replace"), R.setdefault(n, {})
+        for day, path in sorted(re.findall(r"<filing-date>([^<]+)</filing-date>[\s\S]*?<filing-href>[^<]*?/Archives/([^<]+)/[^/<]+</filing-href>", a)):
+            if any(path in e for e in G.values()): continue
+            e, w, r, f = nport(path + "/primary_doc.xml", c); q = cal(e)
+            if q in G and G[q][0] > day: continue
+            G[q] = [day, path, round(w, 1), r, f]
+    q = quarters("3Q19", min((max(G, key=qkey) for G in R.values()), key=qkey))
+    if qkey(q[-1]) < qkey(done(75)) or any(t not in G for G in R.values() for t in q): raise RuntimeError("펀드 보고서가 늦거나 빠짐 %s" % q[-1])
+    for n in list(ETF)[:2]:          # 앞 분기 자산에 수익률과 들고난 돈을 더하면 이번 분기 자산이 되어야 한다
+        for t in q[1:]:
+            v = R[n][back(t)][2]
+            for a, b in zip(R[n][t][3], R[n][t][4]): v = v * (1 + a / 100) + b
+            if abs(v / R[n][t][2] - 1) > .03: raise RuntimeError("펀드 자산이 안 맞음 %s %s" % (n, t))
+    def grew(G):
+        v, o = 100., [100]
+        for t in q:
+            for a in G[t][3]: v *= 1 + a / 100
+            o.append(round(v, 1))
+        return o
+    d["fund"] = {"x": ["2Q19"] + q, "v": {n: grew(R[n]) for n in ETF}}
+    d["flow"] = {"x": q, "v": {"새로 들어온 돈": [round(sum(sum(R[n][t][4]) for n in list(ETF)[:2])) for t in q]}}
+
+
+JOBS = [pill, spend, stk, ma, cash, cro, make, etf]
