@@ -146,29 +146,21 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import re, json, time, sys
-    from concurrent.futures import ThreadPoolExecutor
-    sys.path.insert(0, 'tech-samurai')
-    import industry as I
+    import sys,re,time
+    sys.path.insert(0,'tech-samurai')
+    from industry import sec_docs, flat
     from live import filing
-    cl = lambda c, a: I.flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(c, a)))
-    def am(z):
-        f, d, r, a, doc, it = z
-        t = cl(6951, a)
-        o = ["== AMAT %s %s %d" % (d, r, len(t))]
-        for m in list(re.finditer(r"Foundry, logic|Foundry and logic|Foundry", t))[:3]: o.append("   F " + t[max(0, m.start() - 330):m.start() + 330])
-        return "\n".join(o)
-    def lm(z):
-        f, d, r, a, doc, it = z
-        t = I.flat(I.get("https://www.sec.gov/Archives/edgar/data/707549/%s/%s" % (a.replace("-", ""), doc)))
-        o = ["== LAM %s %s %d" % (d, r, len(t))]
-        for m in list(re.finditer(r"Foundry", t))[:2]: o.append("   L " + t[max(0, m.start() - 300):m.start() + 260])
-        return "\n".join(o)
-    A = [l for l in I.sec_docs(6951, ("8-K",)) if "2.02" in l[5] and l[1] >= "2018-02-01"]
-    L = [l for l in I.sec_docs(707549, ("10-Q", "10-K")) if l[1] >= "2018-02-01"]
-    with ThreadPoolExecutor(3) as e:
-        for s in e.map(am, A): print(s)
-        for s in e.map(lm, L): print(s)
-
-
+    def T(c,acc): return flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(c,acc)))
+    for n,c,ps in (("GOOG",1652044,[r"Operating income \(loss\):.{0,420}", r"Google Cloud revenues? .{0,120}", r"[^.]{0,200}\b[Rr]ecast[^.]{0,250}\."]),
+                   ("META",1326801,[r"[^•.]{0,40}[Aa]d impressions? .{0,260}", r"Advertising \$ ?[\d,]+ \$ ?[\d,]+[ \d,$%().]{0,60}"]),
+                   ("AMZN",1018724,[r"AWS(?: Segment)? Net sales .{0,330}", r"[^.]{0,160}useful li(?:fe|ves)[^.]{0,260}\."])):
+        for f,day,rep,acc,doc,items in sec_docs(c,("8-K",)):
+            if day<"2018-04-01": continue
+            if "2.02" not in items and not (n=="GOOG" and "2023-01-01"<day<"2023-07-01"): continue
+            t=T(c,acc); print("=====",n,day,items,len(t))
+            for p in ps:
+                m=list(re.finditer(p,t))
+                for x in m[:3 if n!="AMZN" else 2]: print("  >",x[0][:430])
+                if not m: print("  -- none",p[:25])
+            time.sleep(.1)
 globals()[sys.argv[1]]()
