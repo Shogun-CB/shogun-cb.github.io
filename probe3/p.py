@@ -146,23 +146,22 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import sys,re,time
+    import sys,re,time,json
     sys.path.insert(0,'tech-samurai')
     from industry import sec_docs, flat, get
     from live import filing
+    j=json.loads(get("https://www.sec.gov/files/company_tickers.json"))
+    for v in j.values():
+        if re.search(r"(?i)hynix|samsung",v["title"]): print(v)
     def F(cik,acc): return flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(cik,acc)))
-    for nm,cik,since in (("onsemi",1097864,"2025-02"),("ADI",6281,"2025-08"),("TI",97476,"2026-01"),("Vicor",751978,"2026-07")):
-        q=[z for z in sec_docs(cik,("8-K","10-Q","10-K")) if z[1]>since and (z[0]!="8-K" or "2.02" in z[5])]
-        for z in q:
-            t=F(cik,z[3]); print("==",nm,z[0],z[1],z[2])
-            seen=set()
-            for x in re.finditer(r"(?i)(?:AI )?data ?center[*\d() ]{0,6}\$? ?[\d,.]+ [^A-Za-z]{0,90}|(?i:data center)[^.]{0,120}(?:revenue|sales)[^.]{0,80}\d+ ?%",t):
-                s=x[0][:230]
-                if s in seen: continue
-                seen.add(s)
-                if len(seen)<4: print("  ",t[max(0,x.start()-260):x.start()],"##",s)
-            if not seen:
-                m=re.search(r"(?i)(?:end[- ]markets?|by end market)[^a-z]{0,40}(?:industrial|automotive) \$? ?[\d,.]+[\s\S]{0,300}",t)
-                if m: print("  M",m[0][:380])
-            time.sleep(.1)
+    q=[z for z in sec_docs(1046179,("6-K",)) if re.match(r"\d{4}-(01|04|07|10)-(0[89]|1\d|2[0-3])",z[1])]
+    print(len(q))
+    for z in q:
+        if z[1]<"2018" : continue
+        try: t=F(1046179,z[3])
+        except Exception as e: print("ERR",z[1],e); continue
+        m=list(re.finditer(r"(?i)capital expenditures?",t))
+        s=[t[max(0,x.start()-60):x.start()+200] for x in m if re.search(r"US\$|billion",t[max(0,x.start()-60):x.start()+260])]
+        if s: print("==",z[1],len(t),z[3]); print("   ",s[0]); print("   ",s[-1]) if len(s)>1 else None
+        time.sleep(.05)
 globals()[sys.argv[1]]()
