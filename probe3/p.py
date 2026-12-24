@@ -148,19 +148,22 @@ def ord():
 def jp():
     import sys,re,time
     sys.path.insert(0,'tech-samurai')
-    from industry import sec_docs, flat
+    from industry import sec_docs, flat, get
     from live import filing
-    def T(c,acc): return flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(c,acc)))
-    for n,c,ps in (("GOOG",1652044,[r"Operating income \(loss\):.{0,420}", r"Google Cloud revenues? .{0,120}", r"[^.]{0,200}\b[Rr]ecast[^.]{0,250}\."]),
-                   ("META",1326801,[r"[^•.]{0,40}[Aa]d impressions? .{0,260}", r"Advertising \$ ?[\d,]+ \$ ?[\d,]+[ \d,$%().]{0,60}"]),
-                   ("AMZN",1018724,[r"AWS(?: Segment)? Net sales .{0,330}", r"[^.]{0,160}useful li(?:fe|ves)[^.]{0,260}\."])):
-        for f,day,rep,acc,doc,items in sec_docs(c,("8-K",)):
-            if day<"2018-04-01": continue
-            if "2.02" not in items and not (n=="GOOG" and "2023-01-01"<day<"2023-07-01"): continue
-            t=T(c,acc); print("=====",n,day,items,len(t))
-            for p in ps:
-                m=list(re.finditer(p,t))
-                for x in m[:3 if n!="AMZN" else 2]: print("  >",x[0][:430])
-                if not m: print("  -- none",p[:25])
-            time.sleep(.1)
+    for f,day,rep,acc,doc,items in sec_docs(1326801,("10-Q","10-K")):
+        if rep<"2017-12-31": continue
+        t=flat(get("https://www.sec.gov/Archives/edgar/data/1326801/%s/%s"%(acc.replace("-",""),doc)))
+        print("=====",f,day,rep,len(t))
+        for x in list(re.finditer(r"[^.]{0,260}(?:ad impressions|price per ad)[^.]{0,60}(?:increased|decreased)[^.]{0,260}\.",t))[:3]: print("  >",x[0][:620])
+        time.sleep(.1)
+    for a in ("2024-02-01","2020-01-30","2022-02-03"):
+        for f,day,rep,acc,doc,items in sec_docs(1018724,("8-K",)):
+            if day==a and "2.02" in items:
+                t=flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1018724,acc)))
+                for x in list(re.finditer(r".{0,250}useful li(?:fe|ves).{0,120}",t))[:1]: print("AMZN",a,x[0])
+    for f,day,rep,acc,doc,items in sec_docs(1652044,("8-K",)):
+        if day in("2023-04-20","2021-02-02","2023-04-25"):
+            t=flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1652044,acc)))
+            for x in list(re.finditer(r"Google Cloud \(?[\d$ ]",t))[:6]: print("GOOG",day,t[max(0,x.start()-500):x.start()+170]);print()
+            for x in list(re.finditer(r"[^.]{0,300}(?:cost allocation|items \(iii\))[^.]{0,500}\.",t))[:2]: print("GOOGx",day,x[0])
 globals()[sys.argv[1]]()
