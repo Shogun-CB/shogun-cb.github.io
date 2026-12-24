@@ -146,28 +146,22 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import sys,re,time,json,urllib.request,urllib.parse
+    import sys,re,time
     sys.path.insert(0,'tech-samurai')
-    from industry import flat, get
-    UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"
-    R={}
-    for a,b in (("20180401","20220401"),("20220401","20261224")):
-        q=dict(currentPage=1,maxResults=100,maxLinks=10,sort="date",series="desc",textCrpCik="00164779",textCrpNm="SK하이닉스",startDate=a,endDate=b,publicType=["A001","A002","A003"],finalReport="recent")
-        try:
-            x=urllib.request.urlopen(urllib.request.Request("https://dart.fss.or.kr/dsab007/detailSearch.ax",urllib.parse.urlencode(q,True).encode(),{"User-Agent":UA,"Referer":"https://dart.fss.or.kr/dsab007/main.do","X-Requested-With":"XMLHttpRequest"}),timeout=40).read().decode("utf8","replace")
-        except Exception as e: print("ERR",e); continue
-        L=re.findall(r'rcpNo=(\d{14})"[^>]*>(.*?)</a>',x,re.S); print(a,len(x),len(L))
-        for r,n in L: R[r]=re.sub(r"\s+"," ",re.sub("<[^>]+>"," ",n)).strip()
-    print(R)
-    for r,n in list(R.items())[:2]:
-        t0=time.time()
-        x=urllib.request.urlopen(urllib.request.Request("https://dart.fss.or.kr/dsaf001/main.do?rcpNo="+r,headers={"User-Agent":UA}),timeout=40).read().decode("utf8","replace")
-        N=re.findall(r"node\d\['text'\] = \"(.*?)\";.*?node\d\['dcmNo'\] = \"(\d+)\";.*?node\d\['eleId'\] = \"(\d+)\";.*?node\d\['offset'\] = \"(\d+)\";.*?node\d\['length'\] = \"(\d+)\";.*?node\d\['dtd'\] = \"(.*?)\";",x,re.S)
-        for z in N:
-            if "재무제표" in z[0]: print(n,z)
-        z=next((z for z in N if re.sub(r"\s","",z[0]).endswith("연결재무제표")),None)
-        if z:
-            u="https://dart.fss.or.kr/report/viewer.do?rcpNo=%s&dcmNo=%s&eleId=%s&offset=%s&length=%s&dtd=%s"%(r,*z[1:])
-            y=flat(urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":UA}),timeout=60).read())
-            print(len(y),[y[max(0,m.start()-60):m.start()+160] for m in re.finditer("유형자산의 ?취득",y)][:3],round(time.time()-t0))
+    from industry import sec_docs, flat, get
+    from live import filing
+    for f,day,rep,acc,doc,items in sec_docs(1321655,("8-K","10-Q","10-K")):
+        if f=="8-K" and "2.02" not in items: continue
+        if f=="8-K":
+            t=flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1321655,acc)))
+            print("==8K",day,len(t)); seen=set()
+            for x in re.finditer(r"(?i)[^•.]{0,60}(?:U\.S\. (?:commercial|government)|total contract value|TCV|total commercial|commercial revenue|government revenue)[^•]{0,190}",t):
+                s=x[0][:260]
+                if re.search(r"\d",s) and len(seen)<11: seen.add(s); print("  ",s)
+        else:
+            t=flat(get("https://www.sec.gov/Archives/edgar/data/1321655/%s/%s"%(acc.replace("-",""),doc)))
+            print("==",f,rep,len(t))
+            for p in (r"Government \$ ?[\d,]+[^A-Za-z]{0,60}[^A-Za-z]{0,40}Commercial [\d,]+.{0,200}",r"United States \$ ?[\d,]+.{0,260}",r"(?i)U\.?S\.? (?:government|commercial)[^.]{0,30} \$? ?[\d,]{5,}.{0,120}"):
+                m=re.search(p,t); print("  ",m and m[0][:330])
+        time.sleep(.1)
 globals()[sys.argv[1]]()
