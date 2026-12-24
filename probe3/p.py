@@ -146,13 +146,17 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    from playwright.sync_api import sync_playwright
-    with sync_playwright() as p:
-        b=p.chromium.launch(); g=b.new_page()
-        r=g.goto("https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf",timeout=90000); print("@@",r.status,g.url,g.title())
-        g.wait_for_timeout(8000)
-        print(g.locator("body").inner_text()[:1200]); print("TABS",[ (t.inner_text()) for t in g.get_by_role("tab").all()][:6])
-        print("IMG",g.eval_on_selector_all("img","a=>a.map(x=>x.alt+'|'+x.src.slice(-50)+'|'+x.offsetWidth)")[:20])
-        print("CSV",g.locator('img[alt="CSV"]').count())
-        b.close()
+    import re, sys, collections
+    sys.path.insert(0,"tech-samurai")
+    from industry import sec_docs, flat
+    from live import filing
+    for n,c in (("ACN",1467373),("CTSH",1058290),("KD",1867072),("DXC",1688568)):
+        L=[a for a in sec_docs(c,("8-K",)) if "2.02" in (a[5] or "") and a[1]>="2018-01-01"]
+        print("@@",n,len(L))
+        for form, day, rep, acc, doc, it in L:
+            try: t=flat(filing(c,acc))
+            except Exception as e: print(day,repr(e)); continue
+            S=[t[max(0,m.start()-70):m.end()+150] for m in re.finditer(r"[Bb]ookings|[Ss]ignings",t)]
+            S=[s for s in S if re.search(r"\$ ?[\d.]+ ?billion",s)]
+            print(day,rep,"|| ".join(S[:2])[:430])
 globals()[sys.argv[1]]()
