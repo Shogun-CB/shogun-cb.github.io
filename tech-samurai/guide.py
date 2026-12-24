@@ -7,7 +7,7 @@
 
 읽은 것은 r 에 회사·발표 분기별로 쌓고, 화면이 쓰는 값 g[항목][회사][분기]는 매번 최신 실적으로 다시 계산한다.
   범위로 말한 전망은 가운데 값
-  연간만 말한 회사(설비투자, GE버노바·콴타서비스 매출, 델 AI 서버)는 이미 나온 분기를 빼고 남은 분기에 나눈다(spread)
+  연간만 말한 회사(설비투자, GE버노바·콴타서비스 매출, 델 AI 서버)는 이미 나온 분기를 빼고, 남은 분기가 하나일 때만 쓴다(spread)
   설비투자 기준이 우리 차트(현금흐름표의 유형자산 취득)와 다른 회사(마이크로소프트·메타·아마존)는 가장 최근 비율로 맞춘다
   구독 매출만 말하는 회사(스노우플레이크·서비스나우)는 가장 최근 분기의 전체 매출 비율로 맞춘다
 실적이 나온 분기는 화면이 실제 값을 쓰고 가이던스는 저절로 빠진다.
@@ -317,19 +317,10 @@ def actual():
 mid = lambda v: sum(v[-2:]) / 2
 
 
-def spread(A, left, total, season):
-    """남은 금액을 남은 분기에. 계절을 타는 매출(season)은 1년 전 같은 분기에서 똑같은 비율로 는다고 보고,
-    설비투자와 AI 서버는 지난 분기부터 일정한 비율로 느는 것으로 나눈다(줄어드는 경우에는 똑같이 나눈다)"""
-    if not left or total <= 0: return {}
-    w, last = [A.get(shift(q, -4)) for q in left], A.get(shift(left[0], -1))
-    if season and all(w): return {q: total * a / sum(w) for q, a in zip(left, w)}
-    n, lo, hi = len(left), 1.0, 4.0
-    if season or not last or total <= last * n: return {q: total / n for q in left}
-    for _ in range(50):
-        r = (lo + hi) / 2
-        if last * sum(r ** (i + 1) for i in range(n)) < total: lo = r
-        else: hi = r
-    return {q: last * lo ** (i + 1) for i, q in enumerate(left)}
+def spread(left, total):
+    """연간 전망에서 이미 나온 분기를 뺀 금액. 남은 분기가 하나일 때만 그 분기 값이 된다.
+    둘 이상 남으면 회사가 분기 숫자를 밝힌 것이 아니므로 임의로 나누지 않는다(회원님 12/24)"""
+    return {left[0]: total} if len(left) == 1 and total > 0 else {}
 
 
 def calc(d, A, asof=None):
@@ -368,7 +359,7 @@ def calc(d, A, asof=None):
         else:
             if any(p not in a for p in done): print("::warning::%s %s 실적이 아직 없어 연간 전망을 나누지 못함" % (n, done)); continue
             t = mid(y) - sum(a[p] for p in done)
-        put(k, None, spread(a, left, t, k == "rev"))
+        put(k, None, spread(left, t))
     # 지난 분기와 너무 다르면 잘못 읽은 것이다
     bad = []
     for k in ("rev", "capex", "dell", "arr", "rpo"):

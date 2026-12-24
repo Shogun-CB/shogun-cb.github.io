@@ -1188,6 +1188,45 @@ def xseg(cik, want, R):
     return {k: {q: e for q, e in v.items() if qkey(q) >= qkey("1Q18")} for k, v in out.items()}
 
 
+# 데이터센터 매출의 옛 분기. XBRL 에 없거나 이름표가 틀린 분기를 회사가 같은 기준으로 낸 표에서 읽는다(한 번 받으면 raw 에 남는다)
+# (회사, CIK, 양식, 제출일, 줄 이름, 줄에 적힌 순서대로의 분기). "2Q22+1Q22" 는 반기 합계 칸이라 앞 분기를 빼서 쓴다
+DCOLD = [("AMD", 2488, "8-K", "2022-08-02", r"Data Center Net revenue", ["2Q22", "2Q21", "2Q22+1Q22", "2Q21+1Q21"]),
+         ("AMD", 2488, "8-K", "2022-11-01", r"Data Center Net revenue", ["3Q22", "3Q21"]),
+         ("AMD", 2488, "8-K", "2023-01-31", r"Data Center Net revenue", ["4Q22", "4Q21"]),
+         ("AMD", 2488, "8-K", "2023-08-01", r"Data Center Net revenue", ["2Q23", "1Q23"]),
+         ("AMD", 2488, "8-K", "2024-01-30", r"Data Center Net revenue", ["4Q23", "3Q23"]),
+         ("AMD", 2488, "8-K", "2024-04-30", r"Data Center Net revenue", ["1Q24", "4Q23"]),
+         ("마벨", 1835632, "8-K", "2021-08-26", r"August 3, 2019 Data Center", ["2Q21", "1Q21", "4Q20", "3Q20", "2Q20", "1Q20", "4Q19", "3Q19", "2Q19"]),
+         ("마이크론", 723125, "8-K", "2025-09-23", r"Cloud Memory Business Unit Revenue|Core Data Center Business Unit Revenue", ["3Q25", "2Q25", "3Q24"]),
+         ("샌디스크", 2023554, "10-12B", "2024-11-25", r"Three months ended September 27, 2024 September 29, 2023 \(in millions\) Revenue by end market Cloud", ["3Q24", "3Q23"]),
+         ("샌디스크", 2023554, "10-Q", "2025-03-07", r"Revenue by end market Cloud", ["4Q24", "4Q23"]),
+         ("샌디스크", 2023554, "10-Q", "2025-05-12", r"Revenue by end market: Cloud", ["1Q25", "1Q24"]),
+         ("샌디스크", 2023554, "8-K", "2025-08-14", r"Revenue \(\$M\) Q4 2025 Q3 2025 Q/Q Q4 2024 Y/Y 2025 2024 Y/Y Cloud", ["2Q25", "1Q25", "2Q24"])]
+
+
+def dcold(raw):
+    from live import filing
+    A = raw.setdefault("dcold", {})
+    for n, cik, form, day, pat, qs in DCOLD:
+        k = "%s %s" % (n, day)
+        if k in A: continue
+        t, got = flat(filing(cik, next(z[3] for z in sec_docs(cik, (form,)) if z[1] == day))), {}
+        for one in pat.split("|"):
+            m = re.search(one + r"((?: \$ ?[\d,]+| (?:up|down) \d+ ?%)+)", t)
+            v = [float(z.replace(",", "")) for z in re.findall(r"\$ ?([\d,]+)", m[1])][:len(qs)] if m else []
+            if len(v) != len(qs): raise RuntimeError("%s 옛 데이터센터 매출 줄을 못 찾음 %s" % (k, v))
+            for q, x in zip(qs, v): got[q] = got.get(q, 0) + x * 1e6
+        for q in [q for q in got if "+" in q]:
+            a, b = q.split("+"); got[b] = got.pop(q) - got[a]
+        print("옛 데이터센터 매출", k, got, flush=True)
+        A[k] = got
+    out = {}
+    for n, *_, day, _, _ in DCOLD:
+        for q, x in A["%s %s" % (n, day)].items():
+            if out.setdefault(n, {}).setdefault(q, x) != x: raise RuntimeError("%s %s 숫자가 서로 다름" % (n, q))
+    return out
+
+
 def seg(d, raw):
     A, C = raw.setdefault("xb", {}), {}
     for n, (cik, want) in XB.items():
@@ -1198,10 +1237,14 @@ def seg(d, raw):
         if set(want) - set(C[n]): raise RuntimeError("%s 공시에서 %s 줄을 못 찾음" % (n, set(want) - set(C[n])))
     add = lambda *v: {q: sum(a[q] for a in v) for q in v[0] if all(q in a for a in v)}
     dc = {n: C[n]["dc"] for n in ("엔비디아", "AMD", "인텔", "마벨", "샌디스크")}
-    # AMD 는 23년 공시의 이름표가 뒤바뀌어(데이터센터 자리에 게임 매출) 24년부터만 쓴다
-    # 인텔은 부문을 다시 나눠 고쳐 낸 숫자가 있는 23년부터
-    for k, a in (("AMD", "1Q24"), ("인텔", "1Q23")): dc[k] = {q: v for q, v in dc[k].items() if qkey(q) >= qkey(a)}
+    # AMD 는 23년 공시의 이름표가 뒤바뀌어(데이터센터 자리에 게임 매출) 24년부터만 쓰고, 그 앞은 보도자료 표(dcold)에서 읽는다
+    # 인텔은 25년에 네트워크 부문 대부분을 데이터센터에 합쳤고 24년까지만 고쳐 냈다. 23년(2.9~3.5)은 합치기 전 숫자라 잇지 않는다
+    for k, a in (("AMD", "1Q24"), ("인텔", "1Q24")): dc[k] = {q: v for q, v in dc[k].items() if qkey(q) >= qkey(a)}
     dc["마이크론"] = add(C["마이크론"]["cmbu"], C["마이크론"]["cdbu"])
+    for n, v in dcold(raw).items():
+        diff = {q: (v[q], dc[n][q]) for q in v if q in dc[n] and abs(v[q] - dc[n][q]) > 1.1e6}
+        if diff: raise RuntimeError("%s 데이터센터 옛 숫자가 지금 공시와 다름 %s" % (n, diff))
+        dc[n] = {**v, **dc[n]}
     dl = {"AI 서버": C["델"]["ai"], "일반 서버": C["델"]["std"], "전체": {**C["델"]["all"], **add(C["델"]["ai"], C["델"]["std"])}}
     for k, t in (("dc", table(dc)), ("mu", table({n: {q: v for q, v in C["마이크론"][k].items() if qkey(q) >= qkey("4Q18")} for n, k in (("디램", "dram"), ("낸드", "nand"))})), ("dell", table(dl)),
                  ("cnsh", table({n: {q: 100 * v / C[n]["all"][q] for q, v in C[n]["cn"].items() if C[n]["all"].get(q)} for n in ("어플라이드", "램리서치", "KLA")}, 1)),
