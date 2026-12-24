@@ -453,7 +453,7 @@ def ai(d, raw):
 
 
 JOBS = [co, comap, seg, nhp, fd, ct, fda, pipe, ai]
-PART = {"korea": korea.JOBS, "base": JOBS, **{m.__name__: m.JOBS for m in (firm, trial, trade, medai, paper, money)}}          # 묶음마다 받아 둔 옛 분기를 raw/이름.json 에 따로 둔다
+PART = {"base": JOBS, **{m.__name__: m.JOBS for m in (firm, trial, trade, medai, paper, money)}}          # 묶음마다 받아 둔 옛 분기를 raw/이름.json 에 따로 둔다
 size = lambda o: sum(map(size, o.values() if isinstance(o, dict) else o)) if isinstance(o, (dict, list)) else o not in (None, 0, "")
 
 
