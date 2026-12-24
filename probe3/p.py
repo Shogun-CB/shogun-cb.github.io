@@ -148,35 +148,15 @@ def ord():
 def jp():
     import base64,time
     from PIL import Image
-    B="https://blog.checkpoint.com/?p="
-    L=[]
-    for k in ("","2","3"):
-        try: L+=re.findall(r"<loc>(https://blog\.checkpoint\.com/[^<]+)</loc>",get("https://blog.checkpoint.com/post-sitemap%s.xml"%k).decode())
-        except Exception as e: print("!!map",k,e)
-    print("@@MAP",len(L))
-    for u in []:
-        if re.search(r"(cyber-?attack|attacks?-|weekly).*(increase|rise|surge|average|weekly|percent|peak|week)|q[1-4]-20|quarter|snapshot",u) and not re.search("2026",u): print("  U",u[28:200])
-    P=[]
-    X=[u for u in L if re.search("security/check-point-research-cyber-attacks-increased-50|weekly-cyber-attacks-increased-by-32|third-quarter-of-2022|38-increase-in-2022|average-weekly-global|continuing-cyber-storm|shifting-attack|30-increase-in-q2-2024|closer-look-at-q3|july-snapshot|threats-september-2025",u)]
-    seen=set()
-    for u in [B+str(p) for p in P]+X:
-        try: b=get(u).decode("utf-8","replace")
-        except Exception as e: print("!!",u,e); continue
-        if not b: print("!!빈",u); time.sleep(40); b=get(u).decode("utf-8","replace")
-        t=re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<script.*?</script>","",b))))
-        print("@@",u,re.findall(r"<title>([^<]*)",b)[:1],len(b))
-        for m in list(re.finditer(r"(?i)[^.]*\b(?:\d[,.]?\d{3}|\d\.\dK|8\d\d|9\d\d)\b[^.]*(?:week|organi)[^.]*\.?[^.]*\.",t))[:6]: print("   >",m[0][:420])
-        n=0; time.sleep(3)
-        for im in dict.fromkeys(re.findall(r'https://blog\.checkpoint\.com/wp-content/uploads/[^"\s\\ ]+?\.(?:png|jpg|jpeg)',b)):
-            im0=re.sub(r"-\d+x\d+(?=\.\w+$)","",im)
-            if im0 in seen: continue
-            seen.add(im0); print("   IMG",im0)
-            if n>=2 or not re.search(r"2021-\d|sum\d|q\d-\d|[Aa]ttack|[Gg]lobal|graph|chart|week",im0): continue
-            try:
-                g=Image.open(io.BytesIO(get(im0))).convert("RGB"); g.thumbnail((900,900)); o=io.BytesIO(); g.save(o,"JPEG",quality=55); s=base64.b64encode(o.getvalue()).decode()
-                n+=1; print("<<B64 %s"%im0.split("/")[-1])
-                for i in range(0,len(s),4000): print(s[i:i+4000])
-                print("B64>>")
-            except Exception as e: print("   !img",e)
-        time.sleep(20)
+    B="https://blog.checkpoint.com/wp-content/uploads/"
+    for im0 in ("2022/10/Picture1-2.png","2023/01/sum1.jpg","2023/07/Overall-Global-Attacks.jpg","2023/10/Picture1-1.png","2024/04/sts1.png","2024/07/q1-1.png","2024/10/global-attacks-Q3-2024-fixed.png","2025/04/q1-stats-pic-1.png","2025/07/q2-attack-pic-1.png","2025/08/monthly-attack-july-1.png"):
+        time.sleep(4)
+        try:
+            d=get(B+im0)
+            if not d: print("!!빈",im0); time.sleep(20); d=get(B+im0)
+            g=Image.open(io.BytesIO(d)).convert("RGB"); g.thumbnail((900,900)); o=io.BytesIO(); g.save(o,"JPEG",quality=60); s=base64.b64encode(o.getvalue()).decode()
+            print("<<B64 %s"%im0.replace("/","_"))
+            for i in range(0,len(s),4000): print(s[i:i+4000])
+            print("B64>>")
+        except Exception as e: print("!img",im0,repr(e)[:200])
 globals()[sys.argv[1]]()
