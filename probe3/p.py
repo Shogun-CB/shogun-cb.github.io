@@ -151,7 +151,7 @@ def jp():
         b=p.chromium.launch(); g=b.new_page()
         r=g.goto("https://ocrportal.hhs.gov/ocr/breach/breach_report_hip.jsf",timeout=90000); print("@@",r.status,g.url,g.title())
         g.wait_for_timeout(8000)
-        print(g.locator("body").inner_text()[:900]); print("TABS",[ (t.inner_text()) for t in g.get_by_role("tab").all()][:6])
+        print(g.locator("body").inner_text()[:1200]); print("TABS",[ (t.inner_text()) for t in g.get_by_role("tab").all()][:6])
         print("IMG",g.eval_on_selector_all("img","a=>a.map(x=>x.alt+'|'+x.src.slice(-50)+'|'+x.offsetWidth)")[:20])
         print("CSV",g.locator('img[alt="CSV"]').count())
         b.close()
