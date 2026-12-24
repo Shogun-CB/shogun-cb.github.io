@@ -6,7 +6,7 @@ nl      유로스타트: 네덜란드(ASML) 반도체 장비 수출, 받는 나�
 us      미국 통계청 수입 통계 원자료: 서버(HS 847150·847180)와 대형 변압기(850423), 보낸 나라별
 tw      대만 거래소 월매출: 티에스엠시와 AI 공급망 묶음별 합계
 cloud   어닝사무라이가 모은 아마존·구글 클라우드 매출, 마이크로소프트 보도자료의 애저 성장률
-rpo     미국 증권거래위원회: 클라우드·메모리·전력장비 회사 수주잔고. 아마존은 분기보고서 문장에서 읽는다
+rpo     미국 증권거래위원회: 클라우드·메모리·전력장비·반도체 설계 소프트웨어 회사 수주잔고. 아마존은 분기보고서 문장에서 읽는다
 cash    미국 증권거래위원회: 빅테크 5사 영업현금·설비투자·감가상각비, 칩 회사 재고일수
 peers   어닝사무라이가 모은 광통신·저장장치·전력장비 회사 분기 매출
 fred    세인트루이스 연준: 변압기·배전반 생산자물가, 전기장비 신규 수주·수주잔고, 반도체·서버 값, 미국 반도체·컴퓨터 생산, 천연가스·우라늄 값
@@ -510,6 +510,10 @@ def rpo(d, raw):
     w["세일즈포스"].pop("1Q18", None)      # 회사가 200억 달러를 2천만 달러로 잘못 신고했다
     if any(v < 1e8 for a in w.values() for v in a.values()): raise RuntimeError("소프트웨어 수주잔고: 자릿수가 이상한 값")
     d["rpos"] = keep(d.get("rpos"), table(w, 1e6), "rpos")
+    # 반도체 설계 소프트웨어(EDA). 두 회사 모두 backlog 라고 부르는 숫자가 곧 RPO 다(보고서 문장으로 확인)
+    e = {n: {q: v for q, v in inst(c, T).items() if qkey(q) >= qkey("1Q18")} for n, c in (("케이던스", 813672), ("시놉시스", 883241))}
+    if any(not 2e9 < v < 1e11 for a in e.values() for v in a.values()): raise RuntimeError("EDA 수주잔고: 자릿수가 이상한 값")
+    d["rpoe"] = keep(d.get("rpoe"), table(e, 1e9, nd=1), "rpoe")
 
 
 # 현금흐름표의 감가상각비 줄. 마이크로소프트는 분기 값이 4Q24부터만 있다
@@ -1353,7 +1357,7 @@ def seg(d, raw):
 
 
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
-       "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
+       "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
