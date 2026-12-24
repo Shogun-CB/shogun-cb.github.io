@@ -343,10 +343,9 @@ def price(d, raw):
 
 
 def output(d, raw):
-    """미국 공장이 만든 의약품의 양(2022년 = 100, 계절 조정). 약값이 오르내린 것은 뺀 숫자. 연방준비제도가 몇 해마다 100 으로 두는 해를 바꾸므로 확인한다"""
-    s = fred("IPG3254S")["IPG3254S"]; m = sum(s.get("2022-%02d" % k, 0) for k in range(1, 13)) / 12
-    if abs(m - 100) > .5: raise RuntimeError("생산량을 100 으로 두는 해가 2022년에서 바뀜. 차트 단위(tabs.js)도 고칠 것: 2022년 평균 %.1f" % m)
-    put(d, "out", bym({"의약품 생산량": s}), 60, 250, 110)
+    """미국 공장이 만든 의약품의 양(2022년 = 100, 계절 조정). 약값이 오르내린 것은 뺀 숫자. 연방준비제도가 몇 해마다 100 으로 두는 해를 바꾸므로, 차트 단위가 늘 맞게 2022년 평균으로 나눈다"""
+    s = fred("IPG3254S")["IPG3254S"]; m = sum(s["2022-%02d" % k] for k in range(1, 13)) / 1200
+    put(d, "out", bym({"의약품 생산량": {k: v / m for k, v in s.items()}}), 60, 250, 110)
 
 
 JOBS = [imp, made, fab, firms, dxlab, aiuse, hire, work, price, output]

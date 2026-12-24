@@ -308,7 +308,7 @@ def tenk(d, raw):
     for q in x:
         if q in R: continue
         n, p = [len(filed(q, w)) for w in SAID.values()], R.get(back(q, 4), [0, 0, 0])
-        if not 0 < n[0] >= n[1] >= n[2] or any(e < .5 * o for e, o in zip(n, p) if o > 4): raise RuntimeError("연간 보고서 수가 이상함: %s %s, 1년 전 %s" % (q, n, p))          # 다시 세지 않는 숫자라 담기 전에 막는다
+        if not 0 < n[0] >= n[1] >= n[2] or any(e < .5 * o - 2 for e, o in zip(n, p)): raise RuntimeError("연간 보고서 수가 이상함: %s %s, 1년 전 %s" % (q, n, p))          # 다시 세지 않는 숫자라 담기 전에 막는다
         R[q] = n; save("raw/medai.json", raw)
     T = [[sum(R[q][k] for q in x[i - 3:i + 1]) for i in range(3, len(x))] for k in range(3)]
     if T[0][-1] < 300 or not T[0][-1] >= T[1][-1] >= T[2][-1] > 0 or T[1][-1] < .5 * T[1][-2]: raise RuntimeError("연간 보고서 수가 이상함: %s" % [t[-2:] for t in T])

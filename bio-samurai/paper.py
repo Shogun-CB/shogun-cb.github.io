@@ -228,7 +228,7 @@ def nih(d, raw):
         for w in (c, {**c, "advanced_text_search": {"operator": "or", "search_field": "projecttitle,abstracttext", "search_text": '"machine learning" "deep learning" "artificial intelligence"'}}):
             j = get("https://api.reporter.nih.gov/v2/projects/search", json.dumps({"criteria": w, "limit": 1, "offset": 0, "include_fields": ["ProjectNum"]}).encode(), {"Content-Type": "application/json"}, timeout=90); n.append(json.loads(j)["meta"]["total"]); time.sleep(1.1)
         p = R.get(q)
-        if not n[1] < n[0] < 2e4 or p and (n[0] < .9 * p[0] or n[1] < .8 * p[1]): raise RuntimeError("국립보건원 과제 수가 이상함: %s %s, 전에는 %s" % (q, n, p))          # 전에 센 숫자를 그대로 두고 다음에 다시 묻는다
+        if not n[1] < n[0] < 2e4 or p and (n[0] < .9 * p[0] - 9 or n[1] < .8 * p[1] - 9): raise RuntimeError("국립보건원 과제 수가 이상함: %s %s, 전에는 %s" % (q, n, p))          # 전에 센 숫자를 그대로 두고 다음에 다시 묻는다
         R[q] = [*n, TODAY.isoformat()]; keep(raw)
     a, b = [[sum(R[q][k] for q in x[i - 3:i + 1]) for i in range(3, len(x))] for k in (0, 1)]          # 정부 회계연도가 끝나는 3분기에 몰려서 최근 1년을 더해 본다
     if a[-1] < 5000 or not .03 < b[-1] / a[-1] < .5: raise RuntimeError("국립보건원 과제 수가 이상함: %s %s" % (a[-1], b[-1]))

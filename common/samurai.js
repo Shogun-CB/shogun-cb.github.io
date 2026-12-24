@@ -9,6 +9,8 @@ const phone=()=>innerWidth<=600;
 const mctx=document.createElement('canvas').getContext('2d');
 /* 한글 글꼴은 글자 묶음마다 따로 와서, 아직 안 온 글자를 재면 폭이 틀리고 이름이 괜히 작아진다. 42dot Sans 는 한글 한 자 폭이 모두 같으니(글씨 크기의 0.856배), 화면에서 HW=.856 으로 켜면 한글은 곱해서 센다 */
 let HW=0;
+/* NEAR 를 켜면 선 숫자를 제 점보다 옆 점에 가까운 자리에 두지 않는다. 자리가 모자라면 차트가 조금 높아진다 */
+let NEAR=0;
 const tw=(t,z)=>{t=String(t);const r=HW?t.replace(/[가-힣]/g,''):t;mctx.font=`800 ${z}px '42dot Sans',sans-serif`;return(t.length-r.length)*HW*z+mctx.measureText(r).width};
 /* 어닝사무라이 방식: 날짜 줄을 왼→오로 끌면 확대, 오→왼은 바로 전 기간, 두 번 누르면 전체. 같은 grp 끼리는 기간과 마우스 위치를 같이 쓴다 */
 const groups={};
@@ -20,6 +22,8 @@ const BIN=[['월',s=>/^\d\d\.\d\d\.\d\d$/.test(s)&&`${s.slice(0,2)}년 ${+s.slic
 /* half: 폰에서 자릿수가 많은 차트만 반기까지 묶는다. 기간의 마지막 값(end)을 찍을 때만 쓴다 */
 const HALF=['반기',s=>{const m=s.match(/^(\d)Q(\d\d)$/);return m&&(m[1]<3?1:2)+'H'+m[2]}];
 function pack(o,a,b,cap,ex=0){
+ /* 달을 분기로 묶을 때 첫 분기도 석 달을 다 채운다. 한두 달 평균이 그 분기 값처럼 보이지 않게 */
+ if((b-a+1>cap||ex)&&!o.join&&/월$/.test(o.x[a]))while(a&&!/ (1|4|7|10)월$/.test(o.x[a]))a--;
  let x=o.x.slice(a,b+1),at=x.map((_,i)=>i),nm='';
  while((x.length>cap||ex-->0)&&!o.join){const k=BIN.find(([,g])=>g(x[0]))||(o.half&&HALF[1](x[0])&&HALF);if(!k)break;const nx=[],to=x.map(q=>{const t=k[1](q);if(nx.at(-1)!=t)nx.push(t);return nx.length-1});at=at.map(i=>to[i]);x=nx;nm=k[0]+'별'}
  if(!nm)return null;
@@ -107,7 +111,7 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.slim&&!phone()?O
     const add=(cx,by,c,gap)=>{cx=Math.max(W/2+1,Math.min(cx,lim-W/2));const q=[cx-W/2-1,by-hh-1,cx+W/2+1,by+1];if(q[1]<0||q[3]>H-bt+3)return;
      if(hit(q))c+=5;let own=0;
      sg.forEach(([x1,y1,x2,y2,o])=>{if(x2<=q[0]||x1>=q[2])return;const at=x=>y1+(y2-y1)*(x-x1)/(x2-x1),A=at(Math.max(q[0],x1)),B=at(Math.min(q[2],x2)),n=Math.min(q[3]-2,Math.max(A,B))-Math.max(q[1]+2,Math.min(A,B));if(Math.max(A,B)>q[1]+2&&Math.min(A,B)<q[3]-2)o==s?own=Math.max(own,Math.abs(A-(q[1]+q[3])/2)<hh*.35&&Math.abs(B-(q[1]+q[3])/2)<hh*.35?1.6:1):c+=1+Math.max(0,n)/hh*.8});c+=own*3.6;
-     dt.forEach(([x,Y,o])=>{if(o==s){if(x!=px&&x>q[0]-3&&x<q[2]+3&&Y>q[1]-3&&Y<q[3]+3)c+=2;return}if(x>q[0]-2&&x<q[2]+2&&Y>q[1]-2&&Y<q[3]+2)c+=2.6;else if(x==px&&gap>1&&(Y-py)*(by-hh/2-Y)>0)c+=.7;if(k.big&&x==px&&Math.abs(by-hh/2-Y)<Math.abs(by-hh/2-py)-2)c+=1.6});
+     dt.forEach(([x,Y,o])=>{if(o==s){if(x!=px){if(x>q[0]-3&&x<q[2]+3&&Y>q[1]-3&&Y<q[3]+3)c+=2;if(NEAR&&Math.hypot(cx-x,by-hh/2-Y)<Math.hypot(cx-px,by-hh/2-py))c+=3}return}if(x>q[0]-2&&x<q[2]+2&&Y>q[1]-2&&Y<q[3]+2)c+=2.6;else if(x==px&&gap>1&&(Y-py)*(by-hh/2-Y)>0)c+=.7;if(k.big&&x==px&&Math.abs(by-hh/2-Y)<Math.abs(by-hh/2-py)-2)c+=1.6});
      C.push({cx,by,q,c,gap})};
     for(let n=0;n<(wd?18:13);n++){const e=n*hh*.5,c=n*.62+(n>2?(n-2)*(wd?.2:.5):0);(wd&&n>4?[[0,0],[-.4,.3],[.4,.3]]:[[0,0],[-.32,.25],[.32,.25],[-.58,.5],[.58,.5]]).forEach(([d,h])=>{add(px+d*W,py-g-e,c+h+(sd<0?.8:0),e);add(px+d*W,py+g+hh+e,c+h+(sd>0?.8:.12),e)})}
     [-1,1].forEach(d=>add(px+d*(W/2+g+1),py+hh/2,.7,0));
@@ -137,11 +141,11 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.slim&&!phone()?O
  const show=i0=>{clr();const i=o.nm?o.bin(i0):i0;if(i<0||i>=o.x.length)return;const hv=on().filter(s=>s.v[i]!=null);if(!hv.length)return;const c=svg.querySelector('.cur');c.setAttribute('x',X(i)-M.step/2);c.setAttribute('opacity',.1);
   svg.querySelectorAll(`.p[data-i="${i}"]`).forEach(c=>{c.dataset.f=c.getAttribute('fill');c.setAttribute('fill',Y)});
   tip.innerHTML=o.x[i]+(o.fc!=null&&i>=o.fc?' 전망':i===o.part?' 집계 중':'')+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.c}">${s.n} ${s.fc!=null&&i>=s.fc?s.gd?'가이던스 ':'추정 ':''}${(f.tip||f)(s.v[i])}${/\d$/.test(f(s.v[i]))?o.u||'':''}</span>`).join('');tip.style.display='block';
-  const R=svg.getBoundingClientRect(),px=X(i)/M.w*R.width;tip.style.top='6px';tip.style.left=(px>R.width/2?px-tip.offsetWidth-14:px+14)+'px'};
+  const R=svg.getBoundingClientRect(),px=X(i)/M.w*R.width,W=tip.offsetWidth;tip.style.top='6px';tip.style.left=Math.max(0,Math.min(R.width-W,px>R.width/2?px-W-14:px+14))+'px'};
  svg.addEventListener('pointermove',e=>{const i=idx(e),k=o.nm?o.of[i][0]:i;grp.list.forEach(c=>c.show(k))});svg.addEventListener('pointerleave',()=>grp.list.forEach(c=>c.clr()));
  /* 숫자가 선에서 멀어지는 비율(crowd)이 크면: 처음 화면은 기간을 줄이고, 넓게 볼 때는 한 단계 더 크게 묶는다(분기까지만) */
  const bad=(k=.12)=>grp.list.some(c=>c.crowd>k),all=()=>grp.list.forEach(c=>c.draw());
- const fit=()=>{for(grp.ex=0;;grp.ex++){all();if(grp.ex>1||!BIN.some(([,g])=>g(o.x[0]))||(o.nm?o.x.length:grp.b-grp.a+1)<20||!bad(.3))break}};
+ const fit=()=>{grp.list.forEach(c=>c.clr());for(grp.ex=0;;grp.ex++){all();if(grp.ex>1||!BIN.some(([,g])=>g(o.x[0]))||(o.nm?o.x.length:grp.b-grp.a+1)<20||!bad(.3))break}};
  const me={draw,show,clr,key,crowd:0,cost:0,pb:0,tall:1};grp.list.push(me);draw();
  /* 숫자가 몰리면 한도(TALL)까지만 키우고, 그래도 몰리면 처음 보이는 기간을 줄인다 */
  if(!O.bar)while(me.crowd>.06&&(tiny()?O.hm:O.h)*me.tall<TOP()){me.tall+=.1;draw()}
