@@ -463,6 +463,9 @@ def pick(to, P, L, known, talk=False):
                 d["c"] = e["code"]
                 if C.get(e["code"]):
                     d["m"] = C[e["code"]]
+            else:                         # 실적(fin.json)을 찾는 DART 고유번호. 아직 못 정한 회사는 정식 이름
+                q = known.get("dart", {}).get(key)
+                d.update({} if q == "-" else {"d": q} if q else {"l": e["name"]})
             w = known.get("what", {}).get(key)   # 하는 일 한 줄. 아직 적지 않은 회사는 신고한 업종을 그대로
             if not w:
                 w = r["Products"].strip(" -") if r else (e.get("upn") or "").split("/")[-1].strip()

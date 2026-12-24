@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["hiring-samurai/nps.py", "hiring-samurai/known.json", ".github/workflows/hiring-samurai.yml"]
+    paths: ["hiring-samurai/nps.py", "hiring-samurai/fin.py", "hiring-samurai/known.json", ".github/workflows/hiring-samurai.yml"]
 permissions:
   contents: write
 concurrency:
@@ -29,6 +29,10 @@ jobs:
       - name: 새 달 받기
         id: up
         run: python3 -u hiring-samurai/nps.py update
+      # 못 받아도 가입자 자료는 올린다. 어닝사무라이에 없는 회사의 실적은 달마다 Claude 예약 작업이 넣는다
+      - name: 어닝사무라이 실적 받기
+        continue-on-error: true
+        run: python3 -u hiring-samurai/fin.py earn
       # nps 가지는 이 작업만 쓴다. 커밋 하나로 덮어써서 지난 표가 쌓이지 않는다
       - name: 올리기
         if: always() && steps.up.outcome != 'skipped'
@@ -40,15 +44,17 @@ jobs:
             c=$(git commit-tree "$(printf '100644 blob %s\tpanel.tsv.gz\n' "$b" | git mktree)" -m "국민연금 회사별 가입자 표 $(TZ=Asia/Seoul date '+%Y-%m-%d')")
             git push -q --force origin "$c:refs/heads/nps"
           fi
-          F=hiring-samurai/data.json
+          cd hiring-samurai
+          F="data.json fin.json"
           git add $F
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           for i in 1 2 3 4; do
-            cp $F /tmp/data.json
+            cp data.json /tmp/data.json
             git commit -qm "하이어링사무라이: 자료 갱신"
             git push -q origin HEAD:$GITHUB_REF_NAME && exit 0
             git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
-            cp /tmp/data.json $F
+            cp /tmp/data.json data.json
+            python3 fin.py earn || true      # 그새 다른 곳에서 넣은 실적을 덮어쓰지 않게 새로 받은 파일에 다시 더한다
             git add $F
           done
           exit 1
