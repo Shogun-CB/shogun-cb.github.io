@@ -954,7 +954,7 @@ def gast(d, raw):
             both = re.search(r"Gas Power equipment backlog and slot reservation agreements (?:grew|increased|declined|decreased|fell|remained)[^.]{0,30}? (?:to|at) (\d+) GW", t)
             m = re.search(r"backlog (?:growth|decline|decrease|increase|reduction|remaining|growing|declining)[^.]{0,30}?(?:from \d+" + G + r" to|at) (\d+) GW[^.]{0,60}? slot reservation agreements (?:from \d+" + G + r" to|(?:remaining )?at) (\d+) GW", t)
             m = m or re.search(r"(\d+) gigawatts of Gas Power equipment in backlog, with (\d+) gigawatts of slot reservation", t)      # 1Q25 만 문장이 다르다
-            n = re.search(r"Signed (?:just over |over |nearly |approximately |about )?(\d+) gigawatts (?:\(GW\) )?of new gas equipment contracts", t)
+            n = re.search(r"(?i)s ?igned (?:just over |over |nearly |approximately |about )?(\d+) gigawatts (?:\(GW\) )?of new gas equipment contracts", t)
             if not m or not (both or day < "2025-06-01") or not (n or day < "2025-06-01"):
                 if "2.02" in items: raise RuntimeError("GE버노바 %s 보도자료에서 가스터빈 잔고 문장을 못 읽음" % day)
                 A[acc] = None; continue
