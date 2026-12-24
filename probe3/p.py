@@ -150,12 +150,12 @@ def jp():
     sys.path.insert(0,"tech-samurai")
     import industry as I
     from live import filing
-    for form,day,rep,acc,doc,items in I.sec_docs(1297996,("8-K",)):
-        if "2.02" not in items or day<"2021-06-01": continue
-        raw=filing(1297996,acc)
-        for a,b,c in re.findall(r"<TYPE>([^\n<]+)\s*<SEQUENCE>\d+\s*<FILENAME>([^\n<]+)(.*?)</DOCUMENT>",raw,re.S):
-            if a.strip()!="EX-99.2": continue
-            t=I.flat(c);print("@@",day)
-            for m in re.finditer(r"(?i)historical bookings|full share|partner share|TOTAL BOOKINGS \$",t): print("   >",t[max(0,m.start()-300):m.end()+300])
-        time.sleep(.2)
+    for n,cik,lo,hi in (("AMD",2488,"2022-04-01","2024-12-31"),("MU",723125,"2025-04-01","2026-01-31"),("INTC",50863,"2024-03-01","2025-12-31")):
+        for form,day,rep,acc,doc,items in I.sec_docs(cik,("8-K",)):
+            if not lo<=day<=hi: continue
+            t=I.flat(filing(cik,acc))
+            print("@@",n,day,items,len(t))
+            pat={"AMD":r"Data Center (?:\( ?1 ?\) )?(?:Net revenue )?\$ ?[\d,]+|recast","MU":r"(?i)cloud memory business unit.{0,20}revenue|CMBU.{0,30}\d|Core Data Center","INTC":r"Data Center and AI(?: \(DCAI\))? \$? ?[\d.,]+|recast"}[n]
+            for m in list(re.finditer(pat,t))[:7]: print("   >",t[max(0,m.start()-160):m.end()+260])
+            time.sleep(.2)
 globals()[sys.argv[1]]()
