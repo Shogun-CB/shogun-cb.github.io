@@ -30,6 +30,7 @@ book    미국 증권거래위원회 8-K: 액센츄어·코그니전트 신규 �
 tsm     미국 증권거래위원회 6-K: TSMC 분기 연결 보고서의 용도별·공정별 매출
 amat    미국 증권거래위원회 8-K: 어플라이드 장비 매출의 파운드리·로직, 디램, 낸드 구분
 gast    미국 증권거래위원회 10-Q·10-K·8-K: GE버노바 가스터빈 수주·출하·신규 계약, 수주잔고와 슬롯 예약(GW)
+mpsv    미국 증권거래위원회 8-K: 모놀리식파워 용도별 매출(데이터센터, PC·스토리지, 자동차, 통신, 산업, 소비자 가전)
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
 metad   미국 증권거래위원회 8-K·10-Q: 메타 광고 매출, 광고 노출 수·평균 단가 증감률
 gads    미국 증권거래위원회 10-Q: 구글 검색 광고 클릭 수·클릭당 단가 증감률, 검색 매출
@@ -994,6 +995,43 @@ def gast(d, raw):
     d["gaso"] = keep(d.get("gaso"), table(O, 1, "1Q23", nd=1), "gaso")
 
 
+def mpsv(d, raw):
+    """모놀리식파워 용도별 매출(mil USD). 실적 보도자료의 End Market 표. 1Q22에 데이터센터(Enterprise Data)를 따로 떼면서 21년 분기도 고쳐 냈다"""
+    from live import filing
+    A = raw.setdefault("mpsv", {})
+    N = {"데이터센터": "Enterprise Data", "PC·스토리지": "Storage (?:and|&) Computing", "자동차": "Automotive", "통신": "Communications", "산업": "Industrial", "소비자 가전": "Consumer", "합계": "Total"}
+    for form, day, rep, acc, doc, items in sec_docs(1280452, ("8-K",)):
+        if "2.02" not in items or acc in A or day < "2022-04-01": continue
+        t = flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(1280452, acc)))
+        y, mo = int(day[:4]), (int(day[5:7]) - 1) // 3
+        n, y = mo or 4, y if mo else y - 1
+        s = r" ?\$? ?([\d,.]+)"
+        m = re.search(r"revenue by end market(?: for the periods indicated)? \(in thousands\): Three Months Ended \w+ \d+ ?, .{0,60}?End Market (20\d\d) (20\d\d) (.{0,900}?Total" + s * 2 + ")", t)
+        if m:                                                                                   # 천 달러 표: 이번 분기, 1년 전
+            ok, u, c, k = [int(m[1]), int(m[2])] == [y, y - 1], 1e3, (1, 2), 2
+        else:                                                                                   # 1Q26부터 백만 달러 표: 이번 분기, 앞 분기, 1년 전
+            m = re.search(r"Revenue by End Market .{0,60}?End Market \(\$M\) Q(\d)['’](\d\d) Q\d['’]\d\d Q(\d)['’](\d\d) (.{0,900}?Total" + s * 3 + ")", t)
+            ok, u, c, k = m and [int(z) for z in m.groups()[:4]] == [n, y % 100, n, y % 100 - 1], 1, (1, 3), 3
+        if not ok: raise RuntimeError("모놀리식파워 %s 보도자료에서 용도별 매출 표를 못 읽음" % day)
+        b, v = m[3] if k == 2 else m[5], []
+        for lab in N.values():
+            r = re.search(r"(?<!\w)" + lab + s * k, b)
+            if not r: raise RuntimeError("모놀리식파워 %s 표에 %s 가 없음" % (day, lab))
+            v.append([float(r[i].replace(",", "")) / u for i in c])
+        for i in (0, 1):
+            if abs(sum(z[i] for z in v[:-1]) - v[-1][i]) > .5: raise RuntimeError("모놀리식파워 %s 용도별 합이 합계와 안 맞음 %s" % (day, v))
+        A[acc] = {"q": "%dQ%02d" % (n, y % 100), "v": {a: [round(x, 3) for x in z] for a, z in zip(N, v)}}
+        print("모놀리식파워", day, A[acc], flush=True)
+        time.sleep(.12)
+    X = {a: {} for a in N if a != "합계"}
+    for a in sorted(A.values(), key=lambda a: qkey(a["q"])):
+        q = a["q"]; b = q[:2] + "%02d" % (int(q[2:]) - 1)
+        for k in X:
+            X[k][q], z = a["v"][k]
+            if b not in X[k] or abs(X[k][b] / z - 1) > .03: X[k][b] = z                       # 분류를 바꿔 고쳐 냈으면 새 값을 쓴다
+    d["mpsv"] = keep(d.get("mpsv"), table(X, 1, "1Q21", nd=3), "mpsv")
+
+
 def fbil(d, raw):
     """포티넷 청구액(매출 + 이연수익 증가분)과 매출, 다음 분기 청구액 가이던스. 실적 보도자료의 청구액 계산표에서 읽는다"""
     from live import filing
@@ -1655,7 +1693,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
 def stale(d):
@@ -1669,7 +1707,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
