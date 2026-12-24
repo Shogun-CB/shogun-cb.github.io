@@ -7,7 +7,7 @@
 panel.tsv.gz: 회사마다 한 줄, 달마다 가입자. 크기가 있어 저장소의 nps 가지에 커밋 하나로 덮어쓴다.
 known.json: 사람이 확인한 것. sector 회사별 업종, old 이름을 바꾸는 중인 회사, name 화면 이름, legal 목록과 이름이 다른 상장사의 정식 이름, skip 뺄 회사, what 하는 일 한 줄, before 회사를 나누기 전의 최고 인원(이보다 많아야 신고가)
 """
-import csv, datetime, gzip, io, json, multiprocessing, os, re, subprocess, sys, tempfile, time, unicodedata
+import csv, datetime, gzip, io, json, math, multiprocessing, os, re, subprocess, sys, tempfile, time, unicodedata
 from collections import defaultdict
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -213,13 +213,17 @@ def fresh(c, pad=0):
 
 
 # ---------- 받기 ----------
+class Down(RuntimeError):
+    """사이트가 안 열림"""
+
+
 def curl(*a, out=None, tries=5, sec=900):
     for i in range(tries):
         p = subprocess.run(["curl", "-sSfL", "--connect-timeout", "30", "-m", str(sec), "-A", UA, "-e", PAGE, *(["-o", out] if out else []), *a], capture_output=True)
         if not p.returncode:
             return p.stdout.decode("utf-8", "replace")
         time.sleep(6 * (i + 1))
-    raise RuntimeError(f"못 받음 {a[-1][:90]}: {p.stderr.decode('utf-8', 'replace')[-200:]}")
+    raise Down(f"못 받음 {a[-1][:90]}: {p.stderr.decode('utf-8', 'replace')[-200:]}")
 
 
 def files():
@@ -378,12 +382,14 @@ def names(L, known, P=()):
 
 
 # ---------- 업종 ----------
-RULE = [("반도체·IT", "반도체|디스플레이|OLED|PCB|인쇄회로|웨이퍼|세미콘|세미텍"), ("2차전지·전력기기", "2차전지|이차전지|축전지|배터리|변압기|배전|전동기|발전기|태양광|연료전지|양극재|음극재|전선|에너지 ?저장|일렉트릭"),
+RULE = [("AI·반도체", "반도체|웨이퍼|세미콘|세미텍"), ("전자·부품", "디스플레이|OLED|PCB|인쇄회로"), ("전력기기·2차전지", "2차전지|이차전지|축전지|배터리|변압기|배전|전동기|발전기|태양광|연료전지|양극재|음극재|전선|에너지 ?저장|일렉트릭"),
         ("바이오·의료", "의약|의료|제약|바이오|치과|진단|의학|임상|병원|메디|헬스"), ("자동차·부품", "자동차용|자동차 부품|자동차부품|자동차 신품|자동차 및 트레일러|차체|타이어|모빌리티|오토모티브"),
-        ("조선·방산·기계", "조선|선박|항공기|방산|무기|로봇|기계|엔진|중공업|철도|펌프|밸브|공작"), ("소비재·유통·식품", "식품|사료|음료|화장품|가죽|잡화|코스메틱|의복|의류|패션|소매|백화점|편의점|음식|주류|담배|신발|가구|가전|안경|커피|제과|도축|생활용품|리테일|프랜차이즈|숙박|호텔|면세|푸드|섬유제품"),
-        ("인터넷·SW·게임", "소프트웨어|게임|포털|플랫폼|프로그래밍|정보 ?서비스|시스템 통합|정보통신|온라인|방송|영화|오디오|콘텐츠|광고|엔터|데이터|클라우드|테크놀로지서비스|컴퓨터 및 주변"), ("금융", "은행|증권|보험|손해사정|카드|캐피탈|저축|자산운용|대부|신용|금융판매"),
-        ("반도체·IT", "전자 ?부품|전자부품|통신 및 방송 장비|통신장비|컴퓨터|영상 및 음향|측정|광학|센서|전자코일"), ("건설", "건설|건축|토목|공사업|엔지니어링|종합건설"), ("화학·소재·철강", "화학|철강|금속|플라스틱|합성|고무|유리|시멘트|콘크리트|종이|펄프|섬유|석유|도료|비철|제철|제강|주물|소재|케미|접착제|머티리얼|머터리얼"),
-        ("물류·운송·항공", "물류|로지스|창고|화물|운송|여객|택배|풀필먼트|항공"), ("인력·시설관리", "고용 ?알선|인력|용역|청소|부동산 관리|시설 ?관리|시설 유지|경비|경호|콜센터|텔레마케팅|맨파워|에이치알")]
+        ("로봇·자율주행", "로봇|로보|자율주행|라이다"), ("조선·방산·기계", "조선|선박|항공기|방산|무기|기계|엔진|중공업|철도|펌프|밸브|공작"), ("여행·레저", "숙박|호텔|카지노|여행|리조트|골프|오락|스포츠 ?시설|항공 ?여객"),
+        ("소비재·유통·식품", "식품|사료|음료|화장품|가죽|잡화|코스메틱|의복|의류|패션|소매|백화점|편의점|음식|주류|담배|신발|가구|가전|안경|커피|제과|도축|생활용품|리테일|프랜차이즈|면세|푸드|섬유제품"),
+        ("플랫폼·게임·엔터", "게임|방송 ?프로그램|방송업|영화|엔터|음악|음반|연예|웹툰|포털"), ("AI·소프트웨어", "인공지능|소프트웨어|플랫폼|프로그래밍|정보 ?서비스|시스템 통합|정보통신|온라인|방송|오디오|콘텐츠|광고|데이터|클라우드|테크놀로지서비스|컴퓨터 및 주변"),
+        ("금융", "은행|증권|보험|손해사정|카드|캐피탈|저축|자산운용|대부|신용|금융판매"), ("전자·부품", "전자 ?부품|전자부품|통신 및 방송 장비|통신장비|컴퓨터|영상 및 음향|측정|광학|센서|전자코일"), ("건설", "건설|건축|토목|공사업|엔지니어링|종합건설"),
+        ("화학·소재·철강", "화학|철강|금속|플라스틱|합성|고무|유리|시멘트|콘크리트|종이|펄프|섬유|석유|도료|비철|제철|제강|주물|소재|케미|접착제|머티리얼|머터리얼"),
+        ("물류·운송", "물류|로지스|창고|화물|운송|여객|택배|풀필먼트|항공"), ("인력·시설관리", "고용 ?알선|인력|용역|청소|부동산 관리|시설 ?관리|시설 유지|경비|경호|콜센터|텔레마케팅|맨파워|에이치알")]
 
 
 def sector(e, r, known):
@@ -398,6 +404,29 @@ def sector(e, r, known):
 
 
 # ---------- 고르기 ----------
+def caps():
+    """시가총액 {종목코드: 억 원}. 못 받으면 빈칸"""
+    for k in range(12):
+        try:
+            t = curl(LIST.replace("/desc/", "/krx/") % (datetime.date.today() - datetime.timedelta(k)), tries=1, sec=60)
+        except RuntimeError:
+            continue
+        C = {r["Code"]: round(int(r["Marcap"]) / 1e8) for r in csv.DictReader(io.StringIO(t.lstrip("\ufeff"))) if (r.get("Marcap") or "").isdigit()}
+        if len(C) > 2000:
+            return C
+    return {}
+
+
+def weigh(v, cap, star, known):
+    """먼저 보여 줄 회사일수록 큰 값. 인원 규모, 1년 증가율, 3년 증가율, 시가총액(상장사), 이름난 정도(known.json 의 star 0~3)를 더한다"""
+    lg = lambda x: math.log10(max(x, 1))
+    up = lambda a, b, k: min(max((a / b) ** (1 / k) - 1, 0), 1) ** .5 if a and b else 0
+    s = lg(v[0] / 100) + 1.5 * up(v[0], v[12], 1) + (.6 * up(v[0], v[36], 3) if len(v) > 36 else 0)
+    if cap:                               # 1천억 0, 1조 1, 10조 2
+        s += min(max(lg(cap / 1000), 0), 2.5) * .9
+    return s + .75 * star - (0 if known else .6)   # 하는 일을 아직 모르는 회사는 뒤로
+
+
 def record(v, listed):
     """신고가인가. v 는 최신 달부터. 작은 회사는 더 빨리 늘 때만 넣는다. 한 달 새 JUMP 넘게 뛴 회사는 합병·계열사 이동으로 보고 뺀다"""
     small, big = (50, 100) if listed else (100, 300)
@@ -414,7 +443,10 @@ def show(name):
 
 
 def pick(to, P, L, known, talk=False):
-    R, out, jump, new = {r["Code"]: r for r in L}, [], [], []
+    R, out, jump, new, C = {r["Code"]: r for r in L}, [], [], [], caps()
+    if os.path.exists(DATA):              # 시가총액은 새 달이 올 때만 바꾼다. 날마다 순서가 바뀌어 커밋이 쌓이지 않게
+        o = json.load(open(DATA, encoding="utf-8"))
+        C.update({d["c"]: d["m"] for d in o["co"] if d.get("m")} if o["to"] == to else {})
     n = max(len(e["v"]) for e in P)
     for e in P:
         r = R.get(e["code"])
@@ -429,6 +461,8 @@ def pick(to, P, L, known, talk=False):
             d = {"g": "상장" if r else "비상장", "s": kind, "n": known.get("name", {}).get(key) or (r["Name"] if r else show(e["name"]))}
             if r:
                 d["c"] = e["code"]
+                if C.get(e["code"]):
+                    d["m"] = C[e["code"]]
             w = known.get("what", {}).get(key)   # 하는 일 한 줄. 아직 적지 않은 회사는 신고한 업종을 그대로
             if not w:
                 w = r["Products"].strip(" -") if r else (e.get("upn") or "").split("/")[-1].strip()
@@ -437,11 +471,12 @@ def pick(to, P, L, known, talk=False):
                 new.append((key, d["n"], w))
             if w:
                 d["w"] = w
+            d["q"] = round(weigh(e["v"], d.get("m"), known.get("star", {}).get(key, 0), key in known.get("what", {}) or r) * 100)
             d["v"] = e["v"][::-1]
             while d["v"][0] is None:
                 d["v"].pop(0)
             out.append(d)
-    out.sort(key=lambda d: (d["g"] != "상장", -d["v"][-1]))
+    out.sort(key=lambda d: (d["g"] != "상장", -d["v"][-1], d["n"]))
     seen = defaultdict(int)
     for d in out:                         # 이름이 같은 두 회사
         seen[d["n"]] += 1
@@ -470,14 +505,22 @@ def code(P, now, L, known):
 
 
 def update():
-    """새 달이 있으면 표에 붙이고, 있든 없든 data.json 은 다시 고른다"""
+    """새 달이 있으면 표에 붙이고, 있든 없든 data.json 은 다시 고른다. 공공데이터포털이 안 열리면 쌓아 둔 표로 고르고 다음 날 다시 본다"""
     to, P = load()
-    known, L, F = knows(), listing(), [(ymof(n), pk) for pk, n in files()]
-    if not F[0][0]:
+    known, L, F, was = knows(), listing(), [], to
+    try:
+        F = [(ymof(n), pk) for pk, n in files()]
+    except Down as e:
+        print("공공데이터포털이 안 열림:", e)
+    if F and not F[0][0]:
         raise RuntimeError("새 파일의 이름 모양이 바뀌어 어느 달인지 모름")
     new = sorted((m, pk) for m, pk in F if m and m > to)
     for m, pk in new:
-        ym, R = slim(pk)
+        try:
+            ym, R = slim(pk)
+        except Down as e:
+            print("새 파일을 못 받음:", e)
+            break
         if ym != before(to, -1):
             raise RuntimeError(f"달이 이어지지 않음: {to} 다음에 {ym}")
         a = sum(e["v"][0] or 0 for e in P)
@@ -492,13 +535,13 @@ def update():
         to = ym
         print("못 찾은 상장사", len(miss), ", ".join(r["Name"] for r in miss))
     pick(to, P, L, known)
-    if new:
+    if to != was:
         save(to, P)
         return
     today = datetime.date.today().isoformat()
     print("새 달 없음")
     if today[8:] == "28" and to < before(today[:7]):   # 보통 26일 전에 올라온다. 하루만 알린다
-        return f"공공데이터포털에 {before(today[:7])} 자료가 아직 안 올라옴"
+        return f"공공데이터포털에 {before(today[:7])} 자료를 아직 못 받음"
 
 
 def read(f):

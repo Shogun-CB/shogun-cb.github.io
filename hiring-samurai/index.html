@@ -34,23 +34,25 @@ nav{margin-bottom:12px}.foot p{word-break:keep-all}.bar input::-webkit-search-ca
 <script src="../common/samurai.js?v=1225h"></script>
 <script>
 const SRC='국민연금공단 가입 사업장 내역',pop=document.getElementById('pop'),box=pop.firstChild;
-let D,X,XM;                                            // X 달 목록('2019-07'), XM 화면에 쓰는 달('19년 7월')
+let D,X,XM,M0;                                         // X 달 목록('2019-07'), XM 화면에 쓰는 달('19년 7월'), M0 작은 차트가 시작하는 달
+const MINI='2018-01';
 const last=c=>c.v.at(-1),ago=c=>c.v.at(-13),grow=c=>ago(c)?(last(c)/ago(c)-1)*100:null;
-/* 업종 순서 */
-const ORDER=['반도체·IT','2차전지·전력기기','조선·방산·기계','자동차·부품','바이오·의료','소비재·유통·식품','인터넷·SW·게임','화학·소재·철강','건설','금융','물류·운송·항공','인력·시설관리','서비스·기타'];
-const SORT=[['증가율',grow],['증가 인원',c=>last(c)-ago(c)],['인원',last]];
+/* 업종 순서: 소비재·B2C, AI, 나머지 */
+const ORDER=['소비재·유통·식품','플랫폼·게임·엔터','여행·레저','AI·반도체','AI·소프트웨어','로봇·자율주행','금융','바이오·의료','전력기기·2차전지','조선·방산·기계','자동차·부품','전자·부품','건설','화학·소재·철강','물류·운송','서비스·기타','인력·시설관리'];
+/* 주요: 규모·증가율·시가총액·이름난 정도를 더한 점수(nps.py 의 weigh) */
+const SORT=[['주요',c=>c.q],['증가율',grow],['증가 인원',c=>last(c)-ago(c)],['인원',last]];
 let sort=0,word='';
 
 /* 회사 카드의 작은 차트: 선은 매달, 숫자는 해를 건너 같은 달. 가로축은 모든 회사가 같은 기간이라 서로 견줄 수 있다 */
 const MH=()=>phone()?104:122;
 function mini(c,w,wide=0){
- const m=phone(),H=MH(),z=m?12:13.5,t=m?18:20,bt=m?19:21,l=m?9:12,r=m?16:18,N=X.length,v=c.v;
+ const m=phone(),H=MH(),z=m?12:13.5,t=m?18:20,bt=m?19:21,l=m?9:12,r=m?16:18,v=c.v.slice(M0),xm=XM.slice(M0),N=v.length;
  const ok=v.filter(x=>x!=null),lo=Math.min(...ok),hi=Math.max(...ok),x=i=>l+(w-l-r)*i/(N-1),y=q=>t+(H-t-bt-10)*(1-(q-lo)/(hi-lo||1));
  let d='',pen='M';v.forEach((q,i)=>{if(q==null){pen='M';return}d+=pen+x(i).toFixed(1)+','+y(q).toFixed(1);pen='L'});
  /* 옆 숫자와 겹치지 않을 만큼 띄운다. 세 자리면 두 해마다, 다섯 자리면 세 해마다 */
  const lw=Math.max(...ok.map(q=>tw(num(q),z))),st=[24,36,48].find(k=>k>wide&&lw<(x(k)-x(0))*.98)||60,at=[];for(let i=N-1;i>=0;i-=st)at.unshift(i);
- const gap=x(st)-x(0),fz=m?10.5:11.5,dw=Math.max(...at.map(i=>tw(XM[i],fz))),every=Math.ceil((dw+7+Math.max(0,x(N-1)-(w-1-dw/2)))/gap);
- let h=at.map((i,k)=>`<line x1="${x(i)}" x2="${x(i)}" y1="${t-8}" y2="${H-bt+2}" stroke="#2a3540"/>`+((at.length-1-k)%every?'':`<text x="${Math.min(x(i),w-1-tw(XM[i],fz)/2)}" y="${H-6}" text-anchor="middle" font-size="${fz}" font-weight="700" fill="#fff">${XM[i]}</text>`)).join('');
+ const gap=x(st)-x(0),fz=m?10.5:11.5,dw=Math.max(...at.map(i=>tw(xm[i],fz))),every=Math.ceil((dw+7+Math.max(0,x(N-1)-(w-1-dw/2)))/gap);
+ let h=at.map((i,k)=>`<line x1="${x(i)}" x2="${x(i)}" y1="${t-8}" y2="${H-bt+2}" stroke="#2a3540"/>`+((at.length-1-k)%every?'':`<text x="${Math.min(x(i),w-1-tw(xm[i],fz)/2)}" y="${H-6}" text-anchor="middle" font-size="${fz}" font-weight="700" fill="#fff">${xm[i]}</text>`)).join('');
  h+=`<path d="${d}" fill="none" stroke="${B}" stroke-width="${m?1.9:2.2}" stroke-linejoin="round"/>`;
  let bad=0;const put=[],path=[];for(let j=1;j<N;j++)if(v[j]!=null&&v[j-1]!=null)for(let e=0;e<1;e+=.2)path.push([x(j-1+e),y(v[j-1]+(v[j]-v[j-1])*e)]);let lab='';
  [...at].reverse().forEach(i=>{if(v[i]==null)return;const end=i==N-1,s=num(v[i]),fs=end?z*1.15:z,W=tw(s,fs),hh=fs*.76;let best,bs=1e9;
@@ -67,8 +69,8 @@ const cell=c=>{const e=$(`<div class="c" tabindex="0" role="button"><div class="
  e.onclick=()=>open(c);e.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();open(c)}};
  e.draw=()=>{const nm=e.querySelector('b');nm.style.fontSize='';for(let z=parseFloat(getComputedStyle(nm).fontSize);nm.scrollWidth>nm.clientWidth&&z>12.5;)nm.style.fontSize=(z-=.5)+'px';   /* 긴 이름은 글자를 조금 줄인다 */
   const w=g.clientWidth,[h,x,y,H]=mini(c,w);g.innerHTML=h;const hv=g.querySelector('.hv'),tip=g.lastChild;
-  g.onpointermove=p=>{if(p.pointerType=='touch')return;const a=p.clientX-g.getBoundingClientRect().left;let i=Math.round((a-x(0))/(x(1)-x(0)));i=Math.max(0,Math.min(X.length-1,i));if(c.v[i]==null)return g.onpointerleave();
-   hv.setAttribute('cx',x(i));hv.setAttribute('cy',y(c.v[i]));hv.setAttribute('opacity',1);const b=c.v[i-12];tip.innerHTML=`${XM[i]}<br>${num(c.v[i])}명${b?` ${Math.round((c.v[i]/b-1)*100)}%`:''}`;tip.style.display='block';tip.style.bottom=(y(c.v[i])<H/2?6:H-y(c.v[i])+12)+'px';
+  g.onpointermove=p=>{if(p.pointerType=='touch')return;const a=p.clientX-g.getBoundingClientRect().left;let i=Math.round((a-x(0))/(x(1)-x(0)));i=Math.max(0,Math.min(X.length-M0-1,i));const q=c.v[i+M0],b=c.v[i+M0-12];if(q==null)return g.onpointerleave();
+   hv.setAttribute('cx',x(i));hv.setAttribute('cy',y(q));hv.setAttribute('opacity',1);tip.innerHTML=`${XM[i+M0]}<br>${num(q)}명${b?` ${Math.round((q/b-1)*100)}%`:''}`;tip.style.display='block';tip.style.bottom=(y(q)<H/2?6:H-y(q)+12)+'px';
    tip.style.left=(x(i)>w/2?x(i)-tip.offsetWidth-6:x(i)+22)+'px'};
   g.onpointerleave=()=>{hv.setAttribute('opacity',0);tip.style.display='none'}};
  return e};
@@ -89,7 +91,7 @@ function list(p,g){
  i.oninput=()=>{word=i.value;show()};
  [...bar.lastChild.children].forEach((b,n)=>b.onclick=()=>{sort=n;[...bar.lastChild.children].forEach((e,q)=>{e.className=q==n?'on':'';e.setAttribute('aria-pressed',q==n)});show()});
  show();
- foot(p,[['신고가',`${XM.at(-1)} 가입자가 ${XM[0]} 이후 가장 많은 회사. 1년 새 10% 이상(300명 넘게 늘었으면 5% 이상) 늘어야 하고, 작은 회사(상장 50~99명, 비상장 100~299명)는 30% 이상`],
+ foot(p,[['순서','인원 규모, 1년과 3년 증가율, 시가총액(상장사)을 더한 점수. 잘 알려진 브랜드와 유망 스타트업은 직접 골라 가점을 줌'],['신고가',`${XM.at(-1)} 가입자가 ${XM[0]} 이후 가장 많은 회사. 1년 새 10% 이상(300명 넘게 늘었으면 5% 이상) 늘어야 하고, 작은 회사(상장 50~99명, 비상장 100~299명)는 30% 이상`],
   ['가입자','국내 사업장에서 국민연금을 내는 직원 수. 계약직을 포함하고 60세 이상과 해외 직원은 빠짐. 본사와 지점을 더한 값'],
   ['뺀 회사','한 달 새 25% 넘게 뛴 회사. 채용보다 합병이나 계열사 이동일 때가 많음. 300명이 안 되는 용역·파견 회사도 뺌'],
   ['출처',`<a href="https://www.data.go.kr/data/15083277/fileData.do">국민연금공단 가입 사업장 내역</a>, ${XM.at(-1)}까지`]])}
@@ -107,7 +109,7 @@ addEventListener('popstate',()=>{const n=new URL(location).searchParams.get('c')
 addEventListener('keydown',e=>{if(e.key=='Escape'&&now)history.back()});
 let rz,rw=innerWidth;addEventListener('resize',()=>{if(innerWidth==rw)return;clearTimeout(rz);rz=setTimeout(()=>{rw=innerWidth;cards.forEach(e=>e.isConnected&&e.querySelector('svg')&&e.draw());if(now)draw()},150)});
 
-fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;X=[];let[y,m]=d.from.split('-').map(Number);for(;;){const s=y+'-'+String(m).padStart(2,'0');X.push(s);if(s==d.to)break;if(++m>12)m=1,y++}XM=X.map(mon);D.co.forEach(c=>c.v=Array(X.length-c.v.length).fill(null).concat(c.v));
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;X=[];let[y,m]=d.from.split('-').map(Number);for(;;){const s=y+'-'+String(m).padStart(2,'0');X.push(s);if(s==d.to)break;if(++m>12)m=1,y++}XM=X.map(mon);M0=Math.max(0,X.indexOf(MINI));D.co.forEach(c=>c.v=Array(X.length-c.v.length).fill(null).concat(c.v));
  return site([['상장','l'],['비상장','u']].map(([g,k])=>[g,[[k,g,p=>list(p,g)]]]),()=>{
   addEventListener('hashchange',()=>{word=''});const n=new URL(location).searchParams.get('c'),c=n&&D.co.find(e=>e.n==n);if(c){const u=new URL(location);u.searchParams.delete('c');history.replaceState(null,'',u);open(c)}})
 }).catch(e=>{console.error(e);main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
