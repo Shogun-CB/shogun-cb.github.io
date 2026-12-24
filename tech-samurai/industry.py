@@ -35,6 +35,7 @@ fabc    미국 증권거래위원회 6-K·10-Q, 삼성전자 IR 발표 자료, �
 pltr    미국 증권거래위원회 10-Q·10-K·8-K: 팔란티어 부문별 매출(미국·해외, 민간·정부)과 신규 계약액
 util    미국 증권거래위원회 6-K, 홍콩거래소 분기 실적 공시: 파운드리 공장 가동률(UMC·SMIC·화홍반도체)
 tst     어드반테스트 분기 발표 자료, 미국 증권거래위원회 공시 원자료(XBRL): 어드반테스트·테라다인 테스트 장비 매출(SoC용·메모리용)
+hdd     미국 증권거래위원회 10-Q·10-K: 시게이트 하드디스크 출하 용량(엑사바이트)
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
 metad   미국 증권거래위원회 8-K·10-Q: 메타 광고 매출, 광고 노출 수·평균 단가 증감률
 gads    미국 증권거래위원회 10-Q: 구글 검색 광고 클릭 수·클릭당 단가 증감률, 검색 매출
@@ -1993,10 +1994,41 @@ def tst(d, raw):
     d["tery"] = keep(d.get("tery"), table(x, 1e6, nd=1), "tery")
 
 
+def hdd(d, raw):
+    """시게이트 하드디스크 출하 용량. 분기 보고서 표의 세 숫자(이번·앞·1년 전 분기)를 서로 맞춰 본다. 6월에 끝나는 분기는 연간 합계에서 앞 세 분기를 뺀다"""
+    A = raw.setdefault("hdd", {})
+    prev = lambda q, n: "%dQ%02d" % ((qkey(q) - 1 - n) % 4 + 1, (qkey(q) - 1 - n) // 4)
+    for form, day, rep, acc, doc, _ in sec_docs(1137789, ("10-Q", "10-K")):
+        if day < "2018-01-20" or acc in A: continue
+        t = flat(get("https://www.sec.gov/Archives/edgar/data/1137789/%s/%s" % (acc.replace("-", ""), doc)))
+        m = re.search(r"we shipp ?ed (\d+) exabytes", t)
+        g = re.search(r"Exabytes Shipped(?: by Market)? ((?:[\d.]+ )+)", t) or re.search(r"Exabytes Shipped(?: by Market)? \D[^$%]{0,160}? Total ((?:[\d.]+ )+)", t)
+        v = [int(float(z) + .5) for z in g[1].split()] if g else []
+        if not m or len(v) < (3 if form == "10-Q" else 2) or v[0] != int(m[1]): raise RuntimeError("시게이트 %s %s: 출하 용량을 못 읽음 %s %s" % (form, day, m and m[0], v))
+        A[acc] = [form, cal(rep), *v[:3]]
+        print("시게이트", day, A[acc], flush=True)
+        time.sleep(.2)
+    R = {}
+    for form, q, *v in A.values():
+        if form == "10-K": continue
+        for a, z in zip((q, prev(q, 1), prev(q, 4)), v):
+            if abs(R.setdefault(a, z) - z) > 1: raise RuntimeError("시게이트 %s: 서류마다 출하 용량이 다름 %d·%d" % (a, R[a], z))
+    for form, q, *v in A.values():
+        if form == "10-Q": continue
+        s = [R.get(prev(q, i)) for i in (1, 2, 3)]
+        if None in s: continue
+        z = v[0] - sum(s)
+        if abs(R.setdefault(q, z) - z) > 2: raise RuntimeError("시게이트 %s: 연간 합계와 안 맞음 %d·%d" % (q, R[q], z))
+    n = {q: z for q, z in R.items() if qkey(q) >= qkey("1Q18")}
+    h = table({"시게이트": n}, 1)
+    if None in h["v"]["시게이트"]: raise RuntimeError("시게이트: 빈 분기 %s" % h)
+    d["hdd"] = keep(d.get("hdd"), h, "hdd")
+
+
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
+       "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
 def stale(d):
@@ -2010,7 +2042,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
