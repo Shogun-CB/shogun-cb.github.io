@@ -1215,7 +1215,7 @@ def dcold(raw):
             m = re.search(one + r"((?: \$ ?[\d,]+| (?:up|down) \d+ ?%)+)", t)
             v = [float(z.replace(",", "")) for z in re.findall(r"\$ ?([\d,]+)", m[1])][:len(qs)] if m else []
             if len(v) != len(qs): raise RuntimeError("%s 옛 데이터센터 매출 줄을 못 찾음 %s" % (k, v))
-            for q, x in zip(qs, v): got[q] = got.get(q, 0) + x
+            for q, x in zip(qs, v): got[q] = got.get(q, 0) + x * 1e6
         for q in [q for q in got if "+" in q]:
             a, b = q.split("+"); got[b] = got.pop(q) - got[a]
         print("옛 데이터센터 매출", k, got, flush=True)
@@ -1242,7 +1242,7 @@ def seg(d, raw):
     for k, a in (("AMD", "1Q24"), ("인텔", "1Q24")): dc[k] = {q: v for q, v in dc[k].items() if qkey(q) >= qkey(a)}
     dc["마이크론"] = add(C["마이크론"]["cmbu"], C["마이크론"]["cdbu"])
     for n, v in dcold(raw).items():
-        diff = {q: (v[q], dc[n][q]) for q in v if q in dc[n] and abs(v[q] - dc[n][q]) > 1.1}
+        diff = {q: (v[q], dc[n][q]) for q in v if q in dc[n] and abs(v[q] - dc[n][q]) > 1.1e6}
         if diff: raise RuntimeError("%s 데이터센터 옛 숫자가 지금 공시와 다름 %s" % (n, diff))
         dc[n] = {**v, **dc[n]}
     dl = {"AI 서버": C["델"]["ai"], "일반 서버": C["델"]["std"], "전체": {**C["델"]["all"], **add(C["델"]["ai"], C["델"]["std"])}}
