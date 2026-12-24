@@ -147,27 +147,12 @@ def ord():
         except Exception as e: print("@@ERR",n,e)
 def jp():
     sys.path.insert(0,"tech-samurai");import industry as I
-    def ter():
-        D=I.sec_docs(97210,("10-Q","10-K"))
-        for form,day,rep,acc,doc,it in [d for d in D if d[1] in("2018-05-11","2018-11-09","2019-03-01","2019-08-09","2022-08-05","2024-02-22","2026-02-19","2026-10-30")]:
-            t=I.flat(get("https://www.sec.gov/Archives/edgar/data/97210/%s/%s"%(acc.replace("-",""),doc)))
-            g=[t[max(0,m.start()-100):m.end()+650] for m in re.finditer(r"Memory(?! products| test)[^A-Za-z]{0,30}\d",t)]+[t[max(0,m.start()-200):m.end()+300] for m in re.finditer(r"System[- ]on[- ]a",t)][:2]
-            print("@@",form,day,rep,len(t),len(g));[print("   >>",z) for z in g[:3]]
-    T(ter)
-    def adv():
-        b=get("https://www.advantest.com/en/investors/ir-library/result/",t=40).decode("utf-8","replace")
-        L=[u for u in re.findall(r'href="([^"]+\.pdf)',b) if re.search(r"BIZ_\d{6}_slide|BIZ_\d{6}\.pdf|BIZ_",u) and not re.search("QA|note",u)]
-        import pypdf
-        print("@@LIST",[u.split("/")[-1] for u in L])
-        for u in L[:36]:
-            m=re.search(r"_(\d{6})",u)
-            if m and m[1]<"180101": continue
-            u=urllib.parse.quote(urllib.parse.urljoin("https://www.advantest.com",u),safe=":/")
-            try: P=pypdf.PdfReader(io.BytesIO(get(u,t=60))).pages
-            except Exception as e: print("!!",u,repr(e)[:80]);continue
-            for i in range(3,9):
-                if i>=len(P): break
-                x=re.sub(r"\s+"," ",P[i].extract_text())
-                if re.search(r"Sales by|by Segment",x) and not re.search("Orders",x): print("@@PDF",u.split("/")[-1],i,x[:1150])
-    T(adv)
+    from live import filing
+    def f(cik,name,forms):
+        for form,day,rep,acc,doc,it in I.sec_docs(cik,forms):
+            if day<"2018-01-20" or (form=="8-K" and "2.02" not in it): continue
+            t=I.flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(cik,acc))) if form=="8-K" else I.flat(get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s"%(cik,acc.replace("-",""),doc)))
+            g=[t[max(0,m.start()-60):m.end()+110] for m in re.finditer(r"[Ee]xabytes?(?: [Ss]hipped)?|\bEB\b",t)]
+            print("@@",name,form,day,rep,len(g),g[:3]);time.sleep(.1)
+    for a in ((1137789,"STX",("10-Q","10-K")),(1137789,"STX8",("8-K",)),(106040,"WDC8",("8-K",)),(106040,"WDC",("10-Q","10-K"))): T(f,*a)
 globals()[sys.argv[1]]()
