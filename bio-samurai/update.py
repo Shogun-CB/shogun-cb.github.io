@@ -1,6 +1,7 @@
 """Bio Samurai 자료 갱신. GitHub Actions(.github/workflows/bio-samurai.yml)가 돌린다.
 
 co    회사 매출·영업이익 (어닝사무라이 자료: 미국 공시, 중국·홍콩·한국 공시)
+comap 회사 지도: 단계 x 지역으로 나눈 회사 90여 곳의 최근 매출 YoY, 단계마다 한가운데 값 (어닝사무라이 자료)
 seg   사업부 매출 (미국 증권거래위원회 XBRL)
 rpo   수주잔고 (미국 증권거래위원회 XBRL)
 nhp   실험용 원숭이 미국 수입, 분기 (미국 인구조사국 통관 파일, HS 010611)
@@ -9,9 +10,9 @@ ct    새로 등록된 제약사 신약 임상, 단계별·나라별 (미국 국
 pipe  AI 로 찾은 약의 임상 일정과 승인 (ClinicalTrials.gov, openFDA)
 fda   FDA 신약 승인, 합성의약품과 바이오의약품 (openFDA)
 ai    AI 신약 논문(PubMed)과 단백질 AI 모델 내려받기(PyPI, ClickHouse 공개 창고)
-사용: python3 update.py [co seg rpo nhp fd ct fda pipe ai]   (없으면 전부). 한 곳이 실패하면 그 자료만 전 값을 두고 실패로 남긴다
+사용: python3 update.py [co comap seg rpo nhp fd ct fda pipe ai]   (없으면 전부). 한 곳이 실패하면 그 자료만 전 값을 두고 실패로 남긴다
 """
-import collections, concurrent.futures, csv, datetime, io, json, os, re, sys, time, urllib.error, urllib.parse, zipfile, zlib
+import collections, concurrent.futures, csv, datetime, io, json, os, re, statistics, sys, time, urllib.error, urllib.parse, zipfile, zlib
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "..", "tech-samurai"))
@@ -79,6 +80,60 @@ def co(d, raw):
         e["y"] = {q: round(100 * (v / e["r"][ago(q)] - 1), 1) for q, v in e["r"].items() if e["r"].get(ago(q), 0) > 0 and era(q) == era(ago(q))}
     if len(out["트위스트"]["r"]) < 30 or len(out["우시앱텍"]["r"]) < 30: raise RuntimeError("분기 수가 모자람")
     d["co"] = out
+
+
+# 회사 지도(comap): [단계, 미국·유럽, 한국, 중국·일본]. 회사는 '어닝사무라이 코드=화면 이름'. 더하려면 여기에 넣으면 된다
+MAP = [("AI 신약", "us:RXRX=리커전|us:SDGR=슈뢰딩거|us:ABCL=앱셀레라|us:CERT=서타라", "", "hk:02228=엑스탈파이|hk:03696=인실리코|jp:4587=펩티드림"),
+       ("실험 도구", "us:TMO=써모피셔|us:DHR=다나허|us:A=애질런트|us:MTD=메틀러토레도|us:WAT=워터스|us:ILMN=일루미나|us:AVTR=아반토|us:RVTY=레비티|us:BRKR=브루커|us:TECH=바이오테크네|us:RGEN=레플리젠|us:TWST=트위스트|"
+        "us:TXG=10x지노믹스|us:DNA=깅코|eu:SRT3=사토리우스|eu:MRK=머크 KGaA|us:QGEN=퀴아젠", "kr:038290=마크로젠|kr:092040=아미코젠", "hk:01548=젠스크립트"),
+       ("비임상 대행", "us:CRL=찰스리버", "", "hk:02359=우시앱텍|hk:03759=파마론|hk:06127=자오옌|jp:2395=신닛폰과학"),
+       ("임상 대행", "us:IQV=아이큐비아|us:ICLR=아이콘|us:MEDP=메드페이스|us:FTRE=포트리아", "", "hk:03347=타이거메드"),
+       ("생산", "eu:LONN=론자|eu:BANB=바켐|us:WST=웨스트|us:STVN=스테바나토", "kr:207940=삼성바이오로직스|kr:237690=에스티팜", "hk:02269=우시바이오|hk:02268=우시XDC"),
+       ("제약사", "us:LLY=일라이릴리|us:JNJ=존슨앤드존슨|eu:ROP=로슈|us:ABBV=애브비|us:MRK=머크|us:PFE=화이자|us:AZN=아스트라제네카|us:NVS=노바티스|us:SNY=사노피|us:BMY=브리스톨|us:NVO=노보노디스크|us:GSK=GSK|us:AMGN=암젠|us:GILD=길리어드|"
+        "us:REGN=리제네론|us:VRTX=버텍스|us:BIIB=바이오젠|us:MRNA=모더나|us:ALNY=알닐람|us:TEVA=테바",
+        "kr:068270=셀트리온|kr:000100=유한양행|kr:128940=한미약품|kr:069620=대웅제약|kr:326030=SK바이오팜|kr:302440=SK바이오사이언스|kr:196170=알테오젠|kr:141080=리가켐바이오|kr:298380=에이비엘바이오",
+        "hk:01276=헝루이제약|us:ONC=비원메디슨|hk:01093=CSPC|hk:01801=이노벤트|hk:03692=한소제약|hk:01177=시노바이오팜|hk:09926=아케소|jp:4502=다케다|jp:4568=다이이치산쿄|jp:4519=주가이|jp:4503=아스텔라스|jp:4578=오쓰카|jp:4523=에자이"),
+       ("유통", "us:MCK=맥케슨|us:COR=센코라|us:CAH=카디널헬스|us:CVS=CVS", "", ""),
+       ("진단·환자 자료", "us:TEM=템퍼스|us:NTRA=나테라|us:GH=가던트|us:GRAL=그레일|us:CDNA=케어디엑스|us:MYGN=미리어드|us:VCYT=베라사이트|us:ADPT=어댑티브", "kr:137310=에스디바이오센서|kr:099190=아이센스", "")]
+
+
+def comap(d, raw):
+    """단계와 지역으로 나눈 회사 지도. 회사마다 가장 최근 분기(반기에 한 번 내는 회사는 반기) 매출 YoY"""
+    S = lambda n: (lambda j: j.get("stocks", j))(json.loads(get(ES + n, timeout=240)))
+    F = {"us": S("financials.json"), "intl": S("financials_intl.json"), "kr": S("financials_kr.json"), "eu": S("financials_eu.json"), "hk": S("financials_hk_em.json")}
+
+    def points(code):
+        """여러 자료 가운데 가장 최근까지, 가장 길게 있는 것"""
+        m, t = code.split(":"); L = [F["us"].get(t)] if m == "us" else [F.get(m, {}).get(code)]; out = []
+        for e in filter(None, L + [F["intl"].get(code)]):
+            if e.get("freq") != "A": out.append(sorted((p for p in e.get("points", []) if p.get("rev") is not None and p.get("end")), key=lambda p: p["end"]))
+            out.append([p for p in halves(e.get("cum") or {}) if p.get("rev") is not None])
+        return max(filter(None, out), key=lambda P: (P[-1]["end"], len(P)), default=[])
+    D, out, gone, day, G = d.get("co", {}), [], [], datetime.date.fromisoformat, {}
+    for g, *R in MAP:
+        row = []
+        for s in R:
+            cell = []
+            for code, n in (w.split("=") for w in s.split("|") if w):
+                P = points(code); z = P[-1] if P else None
+                if not z or (TODAY - day(z["end"])).days > 280: gone.append(n); continue
+                near = lambda k: next((p for p in P if abs((day(z["end"]) - day(p["end"])).days - k) <= 12), None)
+                E = [day(p["end"]) for p in P[-5:]]; old, half = near(365), all((b - a).days > 150 for a, b in zip(E, E[1:]))          # 반기에 한 번 내는 회사
+                q = cal(z["end"]); q = ("1H" if q[0] in "12" else "2H") + q[2:] if half else q
+                y = D.get(n, {}).get("y", {}).get(q) if not half else None          # 사업을 떼어낸 회사는 기준을 맞춘 값으로
+                if y is None: y = 100 * (z["rev"] / old["rev"] - 1) if old and old["rev"] > 0 else None
+                if y is not None: cell.append([n, q, round(y, 1)])
+                if not half:                             # 분기마다 내는 회사는 단계별 YoY 에도 넣는다
+                    A = {cal(p["end"]): p["rev"] for p in P}; Y = D.get(n, {}).get("y") or {k: 100 * (v / A[a] - 1) for k, v in A.items() for a in [k[:2] + "%02d" % (int(k[2:]) - 1)] if A.get(a, 0) > 0}
+                    for k, v in Y.items(): G.setdefault(g, {}).setdefault(k, []).append(v)
+            row.append(cell)
+        out.append([g, *row])
+    if gone: print("회사 지도에서 빠진 곳", gone, flush=True)
+    if sum(len(c) for r in out for c in r[1:]) < 80: raise RuntimeError("회사 지도에 회사가 너무 적음: %s" % gone)
+    d["map"] = out
+    # 단계별 매출 YoY: 회사들의 YoY 를 줄 세운 한가운데 값. 큰 합병 한 번에 흔들리지 않는다. 회사 셋 이상, 가장 많을 때의 60% 이상이 발표한 분기만
+    x = quarters("1Q19", max((q for q in G["제약사"] if len(G["제약사"][q]) > 9), key=qkey)); top = {g: max(map(len, e.values())) for g, e in G.items()}
+    d["stage"] = {"x": x, "v": {g: [round(statistics.median(e[q]), 1) if len(e.get(q, [])) >= max(3, .6 * top[g]) else None for q in x] for g, e in G.items() if g not in ("유통", "AI 신약")}, "n": top}
 
 
 def halves(C):
@@ -411,7 +466,7 @@ def ai(d, raw):
     d["ai"] = out
 
 
-JOBS = [co, seg, rpo, nhp, fd, ct, fda, pipe, ai]
+JOBS = [co, comap, seg, rpo, nhp, fd, ct, fda, pipe, ai]
 
 
 def main():
