@@ -52,8 +52,8 @@
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Bio Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
 <script src="../common/samurai.js?v=1235"></script>
-<script src="map.js?v=1234"></script>
-<script src="tabs.js?v=1234"></script>
+<script src="map.js?v=1235"></script>
+<script src="tabs.js?v=1235"></script>
 <script>
 let D,X,SITE;const US='미국 증권거래위원회 공시',CNs='중국 거래소 공시',HK='홍콩 거래소 공시',KRs='금융감독원 공시';
 const at=(o,x=X)=>x.map(q=>o?.[q]??null),rev=n=>at(D.co[n].r),gr=n=>at(D.co[n].y),opm=n=>X.map(q=>{const e=D.co[n],r=e.r[q],o=e.o[q];return r&&o!=null&&!(n=='일루미나'&&qk(q)<qk('4Q24'))?o/r*100:null});
@@ -74,7 +74,7 @@ const comp=(p,t,ns,g,u,src,o={})=>{const k=u=='bil USD'?1e3:1,W=Math.max(...ns.f
 
 function mapT(p){const s=sec(p,'신약이 나오는 길');road(s);fate(s)}
 /* 회사마다 가장 최근 매출 YoY 와 그 분기 */
-const last=n=>{const y=D.co[n]?.y;if(!y)return null;const q=Object.keys(y).sort((a,b)=>qk(a)-qk(b)).at(-1);return q?[q,y[q]]:null},TABSOK=k=>!!k&&SITE.some(t=>t[1].some(e=>e[0]==k)),sum4=v=>v.slice(-4).reduce((a,b)=>a+(b||0),0);
+const last=n=>{const y=D.co[n]?.y;if(!y)return null;const q=Object.keys(y).sort((a,b)=>qk(a)-qk(b)).at(-1);return q?[q,y[q]]:null},TABSOK=k=>!!k&&SITE.some(t=>t[1].some(e=>e[0]==k)),ud=(a,b)=>b>a*1.05?'늘어남':b<a*.95?'줄어듦':'비슷함',sum4=v=>v.slice(-4).reduce((a,b)=>a+(b||0),0);
 function flowT(p){const s=sec(p,'돈이 흐르는 길'),ns=[...FLOW.mid,...FLOW.low].flatMap(e=>e[3]),M_=Object.fromEntries((D.map||[]).flatMap(r=>r.slice(1).flat()).map(e=>[e[0],[e[1],e[2]]])),L_=Object.fromEntries(ns.map(n=>[n,last(n)||M_[n]]).filter(e=>e[1])),half=(phone()?[...FLOW.mid.flatMap(e=>e[3].filter(n=>L_[n]).slice(0,2)),...FLOW.low.flatMap(e=>e[3])]:ns).filter(n=>D.co[n]?.hf),fd=sum4(D.fd.v)/1e3,ip=D.ipov?Object.values(D.ipov.v).reduce((a,v)=>a+sum4(v),0):0;
  flow(s,Object.fromEntries(Object.entries(L_).map(([n,v])=>[n,v[1]])),[null,one(fd+ip)+' bil USD',null],`회사 옆 숫자: 가장 최근에 발표한 분기 매출 YoY. ${half.join('·')}는 반기`);
  say(s,['화살표','돈이 가는 쪽. 노란 화살표는 약 후보, 분홍 화살표는 기술이 가는 쪽'],['제약사','특허가 끝날 약의 자리를 채우려고 벤처에서 약 후보를 사 옴'],...(ip?[['투자금',`최근 1년 <a href="#fd">상장 전 투자</a> ${one(fd)}, <a href="#ipo">상장과 증자</a> ${one(ip)} bil USD`]]:[]),['신약 벤처','버는 돈이 거의 없어 투자금으로 시험을 맡김','투자금이 반으로 준 22~23년에는 실험 도구 매출부터 줄고, 1년쯤 뒤 비임상 대행과 생산 매출도 줄었음'],['대행 회사','약이 성공하든 실패하든 시험과 생산을 맡은 만큼 돈을 받음'],['진단 회사','매출 대부분은 보험사가 내는 검사비. 제약사에는 환자 자료를 팖']);
@@ -215,7 +215,7 @@ function chg(p){const R=AIX(),s=sec(p,'AI로 달라진 곳'),x=quarters('1Q20',X
   ['그대로인 곳',...(same.length==H_.length?['사람 시험과 승인에 걸리는 시간']:same.length?[nm(same)]:[]),...(cost?['제약사가 매출에서 연구개발에 쓰는 비율']:[]),...(few?['중국을 뺀 나라에서 사람에게 처음 시험하는 새 약 수']:[])],
   ...(D.aish&&D.aishr?[['아직 작음',...(pi&&D.cand?[`최근 1년 사람에게 처음 시험한 새 약 ${sum4(D.cand.v['중국 회사'])+sum4(D.cand.v['중국 밖 회사'])}개 가운데 AI 신약은 ${new1(pi).at(-1)}개`]:[]),`AI 신약 회사가 쓰는 연구개발비는 업계 전체의 ${one(D.aish.v['AI 신약회사 몫'].at(-1))}%`,`새로 허가된 의료기기 가운데 AI는 ${one(D.aishr.v['새 의료기기 전체 가운데 AI'].at(-1))}%`]]:[]),
   ...(e=>e?[['연구비 효율',`연구개발비 100억 달러로 처음 시험한 새 약은 ${Z0} ${Math.round(e[4][e[3].indexOf(Z0)])}개, 지금 ${Math.round(e[4][L_(e)])}개`,T_(e)>1.1?'같은 돈으로 새 약이 더 많이 나오기 시작함':'AI로 연구가 싸졌다면 늘어나야 하는 숫자']]:[])(R.find(r=>/100억 달러/.test(r[1]))),
-  ...(P_&&P_[1]!=null?[['챗GPT 앞뒤',Math.abs(P_[2]-P_[1])<4?`AI 신약 논문은 챗GPT가 나오기 전에도 뒤에도 한 해 ${Math.round(P_[2])}%씩 늘어 속도가 같음`:`AI 신약 논문은 챗GPT가 나오기 전 한 해 ${Math.round(P_[1])}%, 나온 뒤 ${Math.round(P_[2])}%씩 늘어남`,...(Q_.length?[`나온 뒤 눈에 띄게 빨라진 것은 ${Q_.join(', ')}`]:[])]]:[]));
+  ...(P_&&P_[1]!=null?[['챗GPT 앞뒤',Math.abs(P_[2]-P_[1])<4&&P_[2]>0?`AI 신약 논문은 챗GPT가 나오기 전에도 뒤에도 한 해 ${Math.round(P_[2])}%씩 늘어 속도가 같음`:`AI 신약 논문의 한 해 증가율은 챗GPT가 나오기 전 ${Math.round(P_[1])}%, 나온 뒤 ${Math.round(P_[2])}%`,...(Q_.length?[`나온 뒤 눈에 띄게 빨라진 것은 ${Q_.join(', ')}`]:[])]]:[]));
  aiTime(s);say(s,['인실리코','약 후보를 AI로 설계하는 홍콩 상장사. 후보 하나를 정하는 데 평균 12~15개월 걸렸다고 밝힘'],['세는 법','단계마다 걸린 평균 시간을 더한 값. 시험과 시험 사이에 준비하는 시간도 들어 있음','약 후보 찾기 말고는 두 줄 모두 업계 평균']);
  card(s,'챗GPT 뒤에 얼마나 늘었나','단위: 3Q22=100','미국 국립보건원, 증권거래위원회, 식품의약국',{x,def:X.length-X.indexOf(Z0),defm:12,join:!m,f:int,wide:0,h:440,hm:440,ev:[[x.indexOf('4Q22'),'챗GPT 공개']],s:R.filter(r=>r[7]).map(r=>({n:r[7],c:r[2],v:V(r)}))});
  const spark=(r,w=170,h=34)=>{const i0=Math.max(0,r[3].indexOf('1Q19')),v=r[4].slice(i0).map(e=>e??null),k=v.findIndex(e=>e!=null),u=v.slice(k),a=Math.min(...u,0),b=Math.max(...u),X_=i=>4+(w-8)*i/(u.length-1),Y_=e=>h-4-(h-8)*(e-a)/(b-a||1),z=r[3].slice(i0).indexOf(Z0)-k;return `<svg viewBox="0 0 ${w} ${h}" width="${w}" height="${h}"><path d="M${u.map((e,i)=>X_(i).toFixed(1)+','+Y_(e??0).toFixed(1)).join('L')}" fill="none" stroke="${r[2]}" stroke-width="2.6" stroke-linejoin="round"/><path d="M${X_(z).toFixed(1)},2V${h-2}" stroke="#fff" stroke-width="1.2" stroke-dasharray="3 4" opacity=".6"/><circle cx="${X_(u.length-1)}" cy="${Y_(u.at(-1)??0).toFixed(1)}" r="3.6" fill="${r[2]}"/></svg>`};
