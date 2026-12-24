@@ -1,0 +1,2 @@
+::warning::tst 갱신 실패 (기존 값 유지): DependencyError('cryptography>=3.1 is required for AES algorithm')
+::error::tst 갱신 실패 (기존 값 유지): DependencyError('cryptography>=3.1 is required for AES algorithm')
