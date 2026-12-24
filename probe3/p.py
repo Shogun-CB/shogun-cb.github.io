@@ -147,19 +147,28 @@ def ord():
         except Exception as e: print("@@ERR",n,e)
 def jp():
     import re, json, time, sys
+    from concurrent.futures import ThreadPoolExecutor
     sys.path.insert(0, 'tech-samurai')
     import industry as I
     from live import filing
-    for f, d, r, a, doc, it in [l for l in I.sec_docs(1652044, ("10-Q", "10-K")) if l[1] >= "2018-01-01"]:
-        x = I.get("https://www.sec.gov/Archives/edgar/data/1652044/%s/%s" % (a.replace("-", ""), doc)).decode("utf-8", "replace")
-        t = I.flat(x); time.sleep(.15)
-        M = [m.start() for m in re.finditer(r"[Pp]aid clicks change|Cost-per-click change", t)]
-        S = [m.start() for m in re.finditer(r"Google (?:Search & other|properties|Search)(?: revenues)? \$", t)]
-        print("==", f, d, r, len(t), len(M))
-        for p in M[:4]: print("   C", t[max(0, p - 170):p + 90])
-        for p in S[:2]: print("   S", t[max(0, p - 140):p + 90])
-        m = re.search(r"[Pp]aid clicks represent[^.]*\.[^.]*\.", t)
-        print("   D", m and m[0][:500])
+    cl = lambda c, a: I.flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(c, a)))
+    def am(z):
+        f, d, r, a, doc, it = z
+        t = cl(6951, a)
+        o = ["== AMAT %s %s %d" % (d, r, len(t))]
+        for m in list(re.finditer(r"Foundry, logic|Foundry and logic|Foundry", t))[:3]: o.append("   F " + t[max(0, m.start() - 330):m.start() + 330])
+        return "\n".join(o)
+    def lm(z):
+        f, d, r, a, doc, it = z
+        t = I.flat(I.get("https://www.sec.gov/Archives/edgar/data/707549/%s/%s" % (a.replace("-", ""), doc)))
+        o = ["== LAM %s %s %d" % (d, r, len(t))]
+        for m in list(re.finditer(r"Foundry", t))[:2]: o.append("   L " + t[max(0, m.start() - 300):m.start() + 260])
+        return "\n".join(o)
+    A = [l for l in I.sec_docs(6951, ("8-K",)) if "2.02" in l[5] and l[1] >= "2018-02-01"]
+    L = [l for l in I.sec_docs(707549, ("10-Q", "10-K")) if l[1] >= "2018-02-01"]
+    with ThreadPoolExecutor(3) as e:
+        for s in e.map(am, A): print(s)
+        for s in e.map(lm, L): print(s)
 
 
 globals()[sys.argv[1]]()
