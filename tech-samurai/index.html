@@ -230,8 +230,9 @@ chip:(p,D)=>{const q=D.rev,o=D.op,c={'엔비디아':G,'브로드컴':O,'마이�
  card(p,'반도체 회사 매출','단위: bil USD',src,{grp:'c',def:13,x:q.x,h:540,hm:500,off:['인텔','퀄컴'],s:S(A,k=>bil(q.s[k]))});
  card(p,'반도체 회사 매출 YoY','단위: %',src,{grp:'c',def:13,x:q.x,f:pct,h:540,hm:500,off:['인텔','퀄컴'],s:S(A,k=>yoy(q.s[k],4))});
  card(p,'반도체 회사 영업이익률','단위: %',src,{grp:'c',def:13,x:q.x,f:pct,h:540,hm:500,off:['인텔','퀄컴'],s:S(A,mg)});
- card(p,'반도체 장비 회사 매출','단위: bil USD',src,{grp:'e',def:20,x:q.x,h:400,hm:360,s:S(E,k=>bil(q.s[k]))});
- card(p,'반도체 장비 회사 매출 YoY','단위: %',src,{grp:'e',def:20,x:q.x,f:pct,h:400,hm:360,s:S(E,k=>yoy(q.s[k],4))});
+ const em=Math.max(...E.map(k=>gLast(q.s[k])))+1,ex=q.x.slice(0,em),ec=v=>gKeep(v.slice(0,em),v); /* 다른 회사 가이던스 때문에 늘어난 빈 분기는 뺀다 */
+ card(p,'반도체 장비 회사 매출','단위: bil USD',src,{grp:'e',def:20,x:ex,h:400,hm:360,s:S(E,k=>ec(bil(q.s[k])))});
+ card(p,'반도체 장비 회사 매출 YoY','단위: %',src,{grp:'e',def:20,x:ex,f:pct,h:400,hm:360,s:S(E,k=>ec(yoy(q.s[k],4)))});
  foot(p,[['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 엔비디아 8~10월 분기는 3Q입니다.'],['영업이익률','일회성 비용까지 들어간 회계 기준입니다. KLA는 영업이익을 따로 공시하지 않아 뺐습니다.',['영업이익률']],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>']])},
 dram:(p,_,D)=>{const M=v=>v.map(x=>x==null?null:x/10),dd=(t,n)=>{const[y,m,d]=t.split('-').map(Number);return `${y}년 ${m}월`+(n?'':` ${d}일`)},q=D.q,fc=q.indexOf(D.fc),yf=D.yr.indexOf(D.yfc),hf=D.hx.indexOf(D.yfc),ks=Object.keys(D.co),c={'삼성전자':B,'SK하이닉스':O,'마이크론':Y,'창신메모리':G},pal=[B,O,Y,G,P,V,T,K,'#9FB4C7','#C98F8F','#8FA86B'];
  const u='단위: 만 장/월',src='트렌드포스, 국내 증권사 보고서',S=(o,f)=>Object.keys(o).map(k=>({n:k,c:c[k],v:f(o[k])})),sum=(o,n)=>o[ks[0]].map((_,i)=>n.some(k=>o[k][i]==null)?null:n.reduce((a,k)=>a+o[k][i],0)),b3=sum(D.co,ks.slice(0,3)),y4=sum(D.year,ks),ev=[[q.indexOf('2Q23'),'2023년 감산']];
