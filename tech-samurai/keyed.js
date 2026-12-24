@@ -3,7 +3,7 @@ let DK=null;
 const kS=(v,c,f=a=>a,ns=Object.keys(c).filter(n=>v[n]))=>ns.filter(n=>v[n]).map(n=>({n:c[n].n||n,c:c[n].c||c[n],v:f(v[n])}));
 const kTok=v=>v>=9.95?String(Math.round(v)):v>=.0995?v.toFixed(1):v.toFixed(2);
 const kPlot={
-aiu(p){const o=DK.openrouter,r=DK.radar,ps=[B,O,G,V,P,T,K,Y,'#9FB4C7'];
+aiu(p){const o=DK.openrouter,ps=[B,O,G,V,P,T,K,Y,'#9FB4C7'];
  if(o){const s='오픈라우터',x=o.x.map(mon),n=x.length-1,ld=new Date(+o.x[n].slice(0,4),+o.x[n].slice(5),0).getDate(),part=+o.part.slice(8)<ld?n:-1,w={grp:'or',def:24,x,all:1},c={'앤트로픽':O,'오픈AI':B,'구글':G,'딥시크':P,'xAI':V,'알리바바':'#D8B4FE','문샷':K,'지푸':Y,'메타':T,'텐센트':'#7F9BFF','엔비디아':'#B7D36B','미니맥스':'#9FB4C7','샤오미':'#C98F8F'},sh=v=>v.map((a,i)=>a==null?null:a/o.tot[i]*100),
   top=Object.keys(o.v).filter(k=>c[k]).sort((a,b)=>(o.v[b].at(-1)||0)-(o.v[a].at(-1)||0)).slice(0,8),cc=Object.fromEntries(top.map(k=>[k,c[k]]));
   card(p,'AI 모델 일평균 토큰 사용량','단위: 조 개',s,{...w,bar:1,part,u:'조 개',f:kTok,h:380,hm:320,s:[{n:'토큰 사용량',c:B,v:o.tot}]});
@@ -16,17 +16,8 @@ aiu(p){const o=DK.openrouter,r=DK.radar,ps=[B,O,G,V,P,T,K,Y,'#9FB4C7'];
   const wk=o.wx.map(t=>{const d=new Date(t+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+6);return String(d.getUTCFullYear()).slice(2)+'.'+String(d.getUTCMonth()+1).padStart(2,'0')+'.'+String(d.getUTCDate()).padStart(2,'0')}),m=Object.keys(o.model);
   card(p,'상위 AI 모델 일평균 토큰 사용량','단위: 조 개',s,{x:wk,all:1,def:12,defm:9,u:'조 개',f:kTok,h:640,hm:640,off:m.slice(4),s:m.map((n,i)=>({n,c:ps[i],v:o.model[n]}))});
   note(p,'최근 네 주 동안 많이 쓴 모델 여덟 개의 토큰 사용량','오픈라우터 공식 자료. 날짜는 그 주의 마지막 날','새 모델이 나온 뒤 개발자가 얼마나 빨리 갈아타는지')}
- if(r){const s='클라우드플레어 레이더',X=g=>({x:g.x.map(mon),all:1,def:24});
-  card(p,'AI 봇 트래픽','단위: 지수, '+mon(r.bots.x[0])+' = 100',s,{...X(r.bots),bar:1,f:int,wide:Math.max(...r.bots.v)>=1e3,h:360,hm:310,s:[{n:'AI 봇 접속량',c:B,v:r.bots.v}]});
-  const who=Object.entries(r.who.v).sort((a,b)=>b[1].at(-1)-a[1].at(-1)).filter(([n])=>n!='그 밖').slice(0,7);
-  card(p,'AI 봇 트래픽 점유율: 회사별','단위: %',s,{...X(r.who),def:13,f:pct,h:560,hm:560,s:who.map(([n,v],i)=>({n,c:ps[i],v}))});
-  card(p,'AI 봇 트래픽: 목적별','단위: %',s,{...X(r.why),def:13,f:pct,h:460,hm:440,s:Object.entries(r.why.v).map(([n,v],i)=>({n,c:ps[i],v}))});
-  note(p,'AI 회사가 글을 모으거나 답을 찾으려고 보낸 자동 접속의 양과 구성','세계 웹사이트 상당수가 거쳐 가는 클라우드플레어의 집계','학습용이 줄고 검색·이용자 요청이 늘면 AI를 만드는 단계에서 쓰는 단계로 넘어간다는 뜻');
-  const rk=Object.entries(r.rank.v).filter(([,v])=>v.at(-1)!=null).sort((a,b)=>a[1].at(-1)-b[1].at(-1)).slice(0,8);
-  card(p,'생성형 AI 서비스 접속 순위','단위: 위',s,{...X(r.rank),def:13,f:v=>Math.round(-v)+'위',tick:v=>v<0&&v%1==0?-v:'',h:560,hm:560,s:rk.map(([n,v],i)=>({n,c:ps[i],v:v.map(a=>a==null?null:-a)}))});
-  note(p,'챗GPT 같은 AI 서비스에 사람들이 접속한 순서','클라우드플레어의 주소 조회 기록으로 매긴 순위. 접속자 수는 공개하지 않음','누가 치고 올라오는지')}
- foot(p,[...(o?[['오픈라우터','25년 1월부터 공개합니다. 회사마다 토큰을 세는 방법이 조금씩 달라 회사끼리 비교는 어림입니다. 회사 이름을 밝히지 않은 시험용 모델은 회사별 차트에 안 나옵니다. 마지막 날짜 '+secDay(o.part)+'.']]:[]),...(r?[['클라우드플레어','실제 접속 수는 공개하지 않아 첫 달을 100으로 놓은 지수로 보여 줍니다.']]:[]),['갱신','매일 아침 확인합니다. 맨 오른쪽 달은 지금까지 모인 날의 평균입니다.'],
-  ['출처',[o&&'<a href="https://openrouter.ai/rankings">오픈라우터</a>(CC BY 4.0)',r&&'<a href="https://radar.cloudflare.com/">클라우드플레어 레이더</a>(CC BY-NC 4.0)'].filter(Boolean).join(' · ')]])},
+ foot(p,[['오픈라우터','25년 1월부터 공개합니다. 회사마다 토큰을 세는 방법이 조금씩 달라 회사끼리 비교는 어림입니다. 회사 이름을 밝히지 않은 시험용 모델은 회사별 차트에 안 나옵니다. 마지막 날짜 '+secDay(o.part)+'.'],['갱신','매일 아침 확인합니다. 맨 오른쪽 달은 지금까지 모인 날의 평균입니다.'],
+  ['출처','<a href="https://openrouter.ai/rankings">오픈라우터</a>(CC BY 4.0)']])},
 /* 나라별 반도체 생산(world.py). 미국은 industry.json 의 ip 를 같이 쓴다 */
 prod(p){const W=DK.world,U=DI?.ip,ends=[...Object.values(W).map(g=>g.x),...(U?[U.x]:[])],z=ends.map(x=>x.at(-1)).sort().at(-1),X=[];
  for(let y=2018,m=1;;){const t=y+'-'+String(m).padStart(2,'0');X.push(t);if(t>=z)break;m<12?m++:(y++,m=1)}
@@ -58,7 +49,3 @@ prod(p){const W=DK.world,U=DI?.ip,ends=[...Object.values(W).map(g=>g.x),...(U?[U
   ['출처','<a href="https://www.stats.gov.cn/sj/zxfb/">중국 국가통계국</a>(www.stats.gov.cn) · <a href="https://data.gov.tw/dataset/6607">대만 경제부</a> · <a href="https://www.e-stat.go.jp/stat-search/files?toukei=00550300">일본 정부통계 창구</a> · <a href="https://data.gov.sg/datasets/d_52926e784b63ebccae2a9819568b2f0e/view">싱가포르 통계청</a> · <a href="https://ec.europa.eu/eurostat/databrowser/view/sts_inpr_m/default/table">유로스타트</a> · <a href="https://open.dosm.gov.my/data-catalogue/ipi_3d">말레이시아 통계청</a>']])}};
 /* 어느 탭에 놓을지는 index.html 의 MENU 가 정한다. 자료가 없으면 그 차트만 빠진다 */
 function kInit(k){DK=k}
-/* 보안 칸의 분기 디도스 차트 바로 아래 */
-function kDdos(p){const r=DK?.radar;if(!r?.l7)return;const s='클라우드플레어 레이더',x=r.l7.x.map(mon);
- card(p,'월별 디도스 공격량','단위: 지수, '+mon(r.l7.x[0])+' = 100',s,{x,all:1,def:24,f:int,h:420,hm:380,s:[{n:'웹사이트 공격',c:B,v:r.l7.v},{n:'통신망 공격',c:O,v:r.l3.v}]});
- note(p,'분기 보고서보다 먼저 볼 수 있는 디도스 공격의 양','클라우드플레어 레이더 매일 집계. 실제 건수는 공개하지 않아 첫 달을 100으로 놓음','분기 숫자가 나오기 전에 공격이 느는지 주는지')}

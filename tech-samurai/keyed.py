@@ -2,13 +2,12 @@
 
 openrouter  오픈라우터 공식 자료(CC BY 4.0): AI 모델·회사별 토큰 사용량. 열쇠 이름 OPENROUTER_KEY
 world       나라별 반도체 생산·출하·재고. 열쇠가 필요 없는 정부 공식 자료(world.py)
-radar       클라우드플레어 레이더(CC BY-NC 4.0): AI 봇 접속량, 생성형 AI 접속 순위, 디도스. 열쇠 이름 CLOUDFLARE_TOKEN
 
 열쇠는 저장소 Secrets 에만 둔다. 열쇠가 없는 자료는 조용히 건너뛰고(실패가 아님) 화면에도 그 칸이 안 나온다.
 열쇠가 주소에 들어가는 곳이 있어, 실패해도 주소와 응답 머리글을 기록에 남기지 않는다(hide).
-사용: python3 keyed.py [이름 ...]      python3 keyed.py check  → 열쇠 없이 두 곳에 닿는지만 본다
+사용: python3 keyed.py [이름 ...]      python3 keyed.py check  → 열쇠 없이 닿는지만 본다
 """
-import collections, datetime, json, os, re, statistics, sys, time, urllib.error, urllib.parse, urllib.request
+import collections, datetime, json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "keyed.json")
@@ -16,7 +15,7 @@ UTC = datetime.timezone.utc
 NOW = datetime.datetime.now(UTC)
 TODAY = NOW.date()
 KST = NOW.astimezone(datetime.timezone(datetime.timedelta(hours=9)))
-KEYS = {"openrouter": "OPENROUTER_KEY", "radar": "CLOUDFLARE_TOKEN"}
+KEYS = {"openrouter": "OPENROUTER_KEY"}
 key = lambda n: os.environ.get(KEYS[n], "").strip()
 
 
@@ -143,68 +142,9 @@ def openrouter(d):
     d["openrouter"] = new_
 
 
-# ---------- 클라우드플레어 레이더 ----------
-def cf(path, **p):
-    H = {"Authorization": "Bearer " + key("radar")}
-    end = NOW.replace(hour=0, minute=0, second=0, microsecond=0)
-    err = None
-    for start in ("2024-01-01", "2024-07-01", "2025-01-01", None):   # 얼마나 오래된 것까지 주는지 적혀 있지 않아 긴 것부터 묻는다
-        q = {"dateStart": start + "T00:00:00Z", "dateEnd": end.strftime("%Y-%m-%dT%H:%M:%SZ")} if start else {"dateRange": "52w"}
-        try:
-            j = ask("https://api.cloudflare.com/client/v4/radar/" + path, {**q, "format": "json", **p}, H)
-            s = next(v for k, v in j["result"].items() if k != "meta" and isinstance(v, dict) and v.get("timestamps"))
-            return s, j["result"]["meta"]
-        except RuntimeError as e:
-            err = e
-            if "HTTP 400" not in str(e): raise
-    raise err
-
-
-def bym(ts, vs, f=statistics.mean):
-    g = collections.defaultdict(list)
-    for t, v in zip(ts, vs):
-        if v not in (None, ""): g[t[:7]].append(float(v))
-    x = months(min(g), max(g))
-    return x, [sig(f(g[m])) if g.get(m) else None for m in x]
-
-
-BOT = {"gptbot": "오픈AI 학습(GPTBot)", "oai-searchbot": "오픈AI 검색", "chatgpt-user": "챗GPT 이용자 요청", "claudebot": "앤트로픽(ClaudeBot)", "googlebot": "구글(Googlebot)", "bingbot": "마이크로소프트(Bingbot)", "meta-externalagent": "메타",
-       "amazonbot": "아마존", "bytespider": "바이트댄스", "perplexitybot": "퍼플렉시티", "applebot": "애플", "ccbot": "커먼크롤", "other": "그 밖"}
-WHY = {"training": "AI 학습", "search": "AI 검색", "user action": "이용자가 시킨 일", "mixed purpose": "검색과 학습 겸용", "undeclared": "밝히지 않음"}
-SVC = {"chatgpt": "챗GPT", "openai": "챗GPT", "claude": "클로드", "claude / anthropic": "클로드", "anthropic": "클로드", "google gemini": "제미나이", "gemini": "제미나이", "deepseek": "딥시크", "perplexity": "퍼플렉시티", "grok": "그록", "grok / xai": "그록",
-       "character.ai": "캐릭터AI", "character.ai ": "캐릭터AI", "github copilot": "깃허브 코파일럿", "windows copilot": "마이크로소프트 코파일럿", "microsoft copilot": "마이크로소프트 코파일럿", "quillbot": "퀼봇", "suno ai": "수노", "suno": "수노", "doubao": "더우바오", "windsurf": "윈드서프", "codeium": "윈드서프", "wordtune": "워드튠"}
-
-
-def radar(d):
-    out = {}
-    s, m = cf("ai/bots/timeseries", aggInterval="1w")
-    x, v = bym(s["timestamps"], s["values"])
-    b0 = next(a for a in v if a)
-    out["bots"] = {"x": x, "v": [None if a is None else sig(a / b0 * 100) for a in v]}
-    for n, path, names, kw in (("who", "ai/bots/timeseries_groups/USER_AGENT", BOT, {"limitPerGroup": 9}), ("why", "ai/bots/timeseries_groups/CRAWL_PURPOSE", WHY, {})):
-        s, _ = cf(path, aggInterval="1w", **kw)
-        ts = s["timestamps"]; g = {names.get(k.lower(), k): bym(ts, z) for k, z in s.items() if k != "timestamps"}
-        out[n] = {"x": next(iter(g.values()))[0], "v": {k: z[1] for k, z in g.items()}}
-    s, _ = cf("ranking/internet_services/timeseries_groups", serviceCategory="Generative AI", limit=10)
-    ts = s["timestamps"]
-    g = {}
-    for k, z in s.items():
-        if k == "timestamps": continue
-        q = bym(ts, [a if str(a).replace(".", "").isdigit() else None for a in z], statistics.median)
-        g[SVC.get(k.lower(), k)] = dict(zip(*q))
-    x = months(min(min(q) for q in g.values()), max(max(q) for q in g.values()))
-    out["rank"] = {"x": x, "v": {k: [q.get(m) for m in x] for k, q in g.items()}}
-    for n, path, kw in (("l7", "attacks/layer7/timeseries", {}), ("l3", "attacks/layer3/timeseries", {"metric": "bytes"})):
-        s, _ = cf(path, aggInterval="1w", **kw)
-        x, v = bym(s["timestamps"], s["values"]); b0 = next(a for a in v if a)
-        out[n] = {"x": x, "v": [None if a is None else sig(a / b0 * 100) for a in v]}
-    if out["bots"]["x"][-1] < months("2024-01", TODAY.isoformat()[:7])[-2]: raise RuntimeError("레이더 자료가 멈춤")
-    d["radar"] = out
-
-
 def check():
-    """열쇠 없이도 답(열쇠가 없다는 오류)은 와야 한다. 깃허브 서버에서 두 곳에 닿는지 보는 용도"""
-    for u in ("https://openrouter.ai/api/v1/datasets/rankings-daily", "https://api.cloudflare.com/client/v4/radar/ai/bots/timeseries?dateRange=7d"):
+    """열쇠 없이도 답(열쇠가 없다는 오류)은 와야 한다. 깃허브 서버에서 닿는지 보는 용도"""
+    for u in ("https://openrouter.ai/api/v1/datasets/rankings-daily",):
         t = time.time()
         try:
             r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0 (compatible; tech-samurai-bot/1.0)"}), timeout=60); s = "%d %s" % (r.status, r.read(200))
