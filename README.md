@@ -4,6 +4,18 @@
 
 - `index.html` 메인화면 (카드 목록은 파일 안 `const S=[...]`에 한 줄씩 추가)
 - 각 사무라이는 별도 레포 (수출사무라이: CBturbomax/Export-Samurai)
+- `common/` 구루사무라이와 바이오사무라이가 같이 쓰는 꾸밈(`samurai.css`)과 차트·탭(`samurai.js`). 테크사무라이 것을 옮겨 왔습니다. 고치면 두 `index.html`의 `?v=` 숫자를 올려야 브라우저가 새로 받습니다
+- `guru-samurai/` 구루사무라이. 유명 투자자 23곳의 분기 보유 종목(13F)과 5% 넘는 지분 공시(13D·13G). `.github/workflows/guru-samurai.yml`이 하루 다섯 번, 13F 마감 무렵에는 매시간 `update.py`로 미국 증권거래위원회 원본을 받습니다
+  - 펀드 더하기: `update.py`의 `FUNDS`에 한 줄(주소, 이름, 사람, 묶음, CIK)만 넣으면 됩니다. 지난 분기까지 알아서 받습니다
+  - 한글 이름은 어닝사무라이 이름표에서 가져오고, 거기 없는 종목만 `ko.json`에 손으로 더합니다
+  - `f/` 펀드별 원본, `v/` 펀드 화면, `guru.json` 요약·겹치는 종목·지분 공시, `cusip.json` CUSIP별 종목 코드, `split.json` 주식 분할 판정
+  - 산 주식 수는 앞 분기와 견준 값입니다. 주식 분할은 회사가 공시 표지에 적은 발행주식 수와 펀드들의 주식 수를 함께 보고 되돌립니다(`split`)
+- `bio-samurai/` 바이오사무라이. AI로 달라지는 바이오를 신약이 나오는 순서로 봅니다. `.github/workflows/bio-samurai.yml`이 하루 두 번 `update.py`로 `data.json`을 갱신합니다
+  - 큰 탭은 신약이 나오는 순서입니다: AI 신약 → 실험 → 비임상 → 임상 → 생산 → 진단 → 투자금. 새 차트도 자료를 준 곳이 아니라 이 순서로 자리를 고릅니다. `한눈에` 표의 줄 순서도 같습니다
+  - 회사 매출·영업이익은 어닝사무라이 자료(`co`), 사업별 매출(`seg`)과 수주잔고(`rpo`)는 미국 공시 원자료입니다. 회사 더하기는 `update.py`의 `US`·`CN`·`HF` 표와 `index.html`의 회사 묶음에 이름을 넣으면 됩니다
+  - 사업을 떼어낸 뒤 앞 해 숫자를 고쳐 낸 회사(다나허·레비티·우시앱텍)는 기준이 다른 분기끼리 YoY를 비웁니다(`CUT`·`OLD`·`BAD`)
+  - 실험용 원숭이 수입(`nhp`)은 미국 통계청 월별 통관 파일(HS 010611)입니다. 오래된 달의 파일은 열렸다 안 열렸다 해서, 못 받은 달은 통계청 조회값으로 채워 두었습니다(`raw.json`의 `"~"`). 파일이 열리면 저절로 바뀝니다
+  - 바이오 사모 투자금(`fd`)은 미국 증권거래위원회가 분기마다 묶어 내는 Form D 자료에서 업종이 Biotechnology인 신고서를 더한 값입니다
 - `tech-samurai/` 테크사무라이. 이 레포 안에 있고 `.github/workflows/tech-samurai.yml`이 `update.py`로 `data.json`을 갱신
   - 실적은 `.github/workflows/tech-live.yml`이 `live.py`로 1분마다 새 보도자료를 확인해 바로 반영하고, 정식 분기보고서가 나오면 `update.py`가 그 값으로 교체
   - `디램 캐파` 탭은 `dram.json`(천 장/월)을 그립니다. `.github/workflows/tech-dram.yml`이 매일 09:12에 `dram.py`로 새 보고서를 확인합니다

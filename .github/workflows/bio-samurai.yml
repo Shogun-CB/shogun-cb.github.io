@@ -1,0 +1,49 @@
+name: 바이오사무라이
+# 바이오 회사 실적, 실험용 원숭이 수입, 바이오 투자금을 하루 두 번 받는다
+on:
+  schedule:
+    - cron: "41 0,13 * * *"      # 매일 09:41, 22:41 KST
+  workflow_dispatch:
+    inputs:
+      jobs:
+        description: "받을 자료 이름 (비우면 전부)"
+        default: ""
+  push:
+    paths: ["bio-samurai/update.py", ".github/workflows/bio-samurai.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: bio-samurai-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  bio:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: 자료 받기
+        id: up
+        env:
+          JOBS: ${{ inputs.jobs }}
+        run: python3 -u bio-samurai/update.py $JOBS
+      # 한 곳이 실패해도 나머지에서 받은 것은 올린다
+      - name: 올리기
+        if: always() && steps.up.outcome != 'skipped'
+        run: |
+          F="bio-samurai/data.json bio-samurai/raw.json"
+          git add $F
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            rm -rf /tmp/bio && mkdir /tmp/bio && cp $F /tmp/bio/
+            git commit -qm "바이오사무라이: 자료 갱신"
+            git push -q origin HEAD:$GITHUB_REF_NAME && exit 0
+            git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
+            cp /tmp/bio/* bio-samurai/
+            git add $F
+          done
+          exit 1

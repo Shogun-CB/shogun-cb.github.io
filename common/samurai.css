@@ -1,0 +1,48 @@
+/* 사무라이 페이지 공용 모양. 테크사무라이 index.html 의 style 을 그대로 옮긴 것(2026-12-24) */
+*{box-sizing:border-box}
+body{margin:0;background:#0f1419;color:#fff;font:500 18px/1.6 '42dot Sans',sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:1060px;margin:0 auto;padding:14px 20px 40px}
+.brand{display:flex;align-items:center;gap:14px}.brand img{width:50px;height:50px}
+h1{font-size:36px;font-weight:800;line-height:1.1;margin:0}h1 b{color:#FFCB05}
+.home{margin-left:auto;color:#fff;text-decoration:none;font-weight:800;border:1px solid #2a3540;background:#161d25;padding:6px 14px}.home:hover{border-color:#FFCB05}
+nav{display:flex;flex-wrap:wrap;gap:0;margin:8px 0 12px;border-bottom:1px solid #2a3540}
+nav a{font-size:20px;font-weight:800;color:#fff;text-decoration:none;padding:8px 13px 10px;border-bottom:4px solid transparent;margin-bottom:-1px;white-space:nowrap}
+nav a.on{border-color:#FFCB05;color:#FFCB05}
+.card{background:#161d25;border:1px solid #2a3540;padding:20px 20px 14px;margin-bottom:18px}
+/* 큰 탭은 글씨와 밑줄, 작은 탭은 한 덩어리 띠에 노란 칠, 주제 줄은 글씨만. 층마다 모양을 달리한다. 버튼 글씨는 늘 한 줄 */
+.sub+.card{margin-top:14px}.sub{display:flex;flex-wrap:wrap;background:#1b232c;padding:5px;margin:0}.sub a{white-space:nowrap;font-size:20px;font-weight:800;color:#fff;text-decoration:none;padding:7px 24px}.sub a.on{background:#FFCB05;color:#0f1419}
+.jump{display:flex;flex-wrap:wrap;gap:2px 26px;padding:8px 6px 0}.jump button{border:0;background:none;padding:2px 0;font-size:18px;white-space:nowrap}.jump button:hover{color:#FFCB05}
+/* 주제 묶음: 굵은 선과 큰 제목으로 나누고, 묶음 안의 차트는 바짝 붙인다 */
+.grp{border-top:6px solid #FFCB05;margin-top:84px;padding-top:14px}.sub+.grp,.jump+.grp{margin-top:12px;padding-top:10px}.grp h3{font-size:38px;font-weight:800;line-height:1.2;margin:0 0 10px}
+.grp .card{margin-bottom:6px}.grp .lg{margin-bottom:12px}.grp .note{margin:12px 4px 26px}.grp .lg+.note{margin-top:0}.grp>:last-child{margin-bottom:0}.grp+.foot{margin-top:60px}
+h2{font-size:31px;font-weight:800;line-height:1.25;margin:0 0 8px}h2 span{font-size:20px;font-weight:700;white-space:nowrap}
+button{font:800 22px '42dot Sans',sans-serif;color:#fff;cursor:pointer}
+a:focus-visible,button:focus-visible{outline:2px solid #FFCB05;outline-offset:2px}
+.key,.lg{display:flex;flex-wrap:wrap;gap:4px 20px;margin-bottom:10px;font-size:20px;font-weight:800}
+.key i{display:inline-block;width:20px;height:20px;margin-right:7px;vertical-align:-3px}
+.lg button{border:0;background:none;padding:2px 0;display:flex;align-items:center;gap:8px}
+.lg{justify-content:center;margin:0 0 30px}.card.hl{margin-bottom:8px}.lg i{width:24px;height:5px;display:block}.lg .off{opacity:.3}
+table{width:100%;border-collapse:separate;border-spacing:3px;table-layout:fixed}
+th,td{padding:0;text-align:center;font-weight:800;height:33px;font-size:24px;line-height:1;white-space:nowrap}
+th{font-size:23px}tbody th,tfoot th{font-size:21px;text-align:left}col.d{width:112px}
+td{position:relative}td small{position:absolute;right:4px;top:2px;font-size:12px}
+.vt{background:#A8202A}.t{background:#E04A50}.tg{background:#D9822B}.b{background:#2F8560}.e{background:#2C6FA6}.n,tfoot td{background:#1b232c}
+.last th{color:#FFCB05}.last td,tbody td:hover{outline:3px solid #FFCB05;outline-offset:-3px}
+tfoot td{font-size:22px}
+.chart{position:relative}.chart svg{display:block;width:100%;height:auto;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.tip{position:absolute;pointer-events:none;background:#0f1419;border:1px solid #FFCB05;padding:7px 12px;font-size:18px;font-weight:800;line-height:1.45;white-space:nowrap;display:none;z-index:3}
+.src{text-align:right;font-size:16px;font-weight:700}
+.note{font-size:19px;font-weight:700;line-height:1.55;margin:-6px 4px 34px;word-break:keep-all}.note div{padding-left:2.5em;text-indent:-2.5em}.lg+.note{margin-top:-18px}.note b{font-weight:800;color:#FFCB05;display:inline-block;width:2.5em;text-indent:0}
+.foot{font-size:17px;line-height:1.65}.foot p{margin:0 0 7px}.foot b{font-weight:800;color:#FFCB05}.foot a{color:#8fc0ee}
+@media(min-width:601px) and (max-width:1000px){th,td{font-size:22px}th{font-size:21px}tbody th,tfoot th{font-size:19px}col.d{width:88px}tfoot td{font-size:20px}h2{font-size:27px}}
+@media(min-width:601px) and (max-width:780px){td{font-size:18px}th{font-size:18px}tbody th,tfoot th{font-size:17px}col.d{width:66px}tfoot td{font-size:17px}nav{flex-wrap:wrap}nav a{font-size:17px;padding:7px 9px 9px}}
+@media(min-width:781px) and (max-width:1040px){nav a{font-size:17px;padding:8px 8px 10px}}
+@media(max-width:600px){
+.wrap{padding:14px 8px 30px}.brand{gap:9px}.brand img{width:44px;height:44px}h1{font-size:28px}.home{font-size:14px;padding:4px 10px}
+nav{margin:12px 0;flex-wrap:wrap}nav a{flex:1 1 31%;text-align:center;font-size:15.5px;padding:7px 0 8px;border-width:3px}nav.n4 a{flex-basis:23%}
+.card{padding:12px 8px 9px;margin-bottom:11px}.sub{padding:3px}.sub a{flex:1 1 auto;text-align:center;font-size:15.5px;padding:6px 3px}.jump{gap:0 16px;padding:8px 4px 0}.jump button{font-size:14.5px}.grp{border-top-width:4px;margin-top:52px;padding-top:9px}.sub+.grp,.jump+.grp{margin-top:12px}.grp h3{font-size:28px;margin-bottom:9px}.grp .card{margin-bottom:4px}.grp .lg{margin-bottom:9px}.grp .note{margin:8px 4px 18px}.grp+.foot{margin-top:36px}h2{font-size:21px;margin-bottom:5px}h2 span{font-size:14.5px}
+.key{font-size:13.5px;gap:4px 11px}.key i{width:13px;height:13px;margin-right:4px;vertical-align:-1px}
+.card.hl{margin-bottom:4px}.lg{gap:1px 14px;margin-bottom:20px}.lg button{font-size:16px;padding:3px 0}.lg i{width:16px;height:4px}
+table{border-spacing:2px}th,td{height:33px;font-size:14px;letter-spacing:-.4px}th,tbody th,tfoot th{font-size:13px}col.d{width:41px}
+td small{font-size:7px;top:1px;right:1px}td.r{font-size:12.3px;letter-spacing:-.6px}tfoot td{font-size:13px}
+.tip{font-size:14px;padding:6px 9px}.src{font-size:12px}.foot{font-size:14px}.note{font-size:14.5px;margin:-3px 4px 22px}.lg+.note{margin-top:-12px}}
