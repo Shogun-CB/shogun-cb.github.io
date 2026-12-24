@@ -7,7 +7,9 @@ const one=v=>v&&Math.abs(v)<.05&&Math.abs(v)>=.005?v.toFixed(2):Math.abs(v)>=9.9
  sm=Object.assign(v=>one(v),{tip:v=>v&&Math.abs(v)<1?v.toFixed(2):one(v)});
 const phone=()=>innerWidth<=600;
 const mctx=document.createElement('canvas').getContext('2d');
-const tw=(t,z)=>{mctx.font=`800 ${z}px '42dot Sans',sans-serif`;return mctx.measureText(t).width};
+/* 한글 글꼴은 글자 묶음마다 따로 와서, 아직 안 온 글자를 재면 폭이 틀리고 이름이 괜히 작아진다. 42dot Sans 는 한글 한 자 폭이 모두 같으니(글씨 크기의 0.856배), 화면에서 HW=.856 으로 켜면 한글은 곱해서 센다 */
+let HW=0;
+const tw=(t,z)=>{t=String(t);const r=HW?t.replace(/[가-힣]/g,''):t;mctx.font=`800 ${z}px '42dot Sans',sans-serif`;return(t.length-r.length)*HW*z+mctx.measureText(r).width};
 /* 어닝사무라이 방식: 날짜 줄을 왼→오로 끌면 확대, 오→왼은 바로 전 기간, 두 번 누르면 전체. 같은 grp 끼리는 기간과 마우스 위치를 같이 쓴다 */
 const groups={};
 /* 차트 높이 한도. PC 는 제목부터 날짜까지 600px 안팎이라 노트북 한 화면에 들어온다. 숫자가 몰려도 이보다 길게 늘리지 않는다. 길어지면 오히려 읽기 어렵다(회원님 12/24) */
@@ -143,7 +145,7 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.slim&&!phone()?O
  const me={draw,show,clr,key,crowd:0,cost:0,pb:0,tall:1};grp.list.push(me);draw();
  /* 숫자가 몰리면 한도(TALL)까지만 키우고, 그래도 몰리면 처음 보이는 기간을 줄인다 */
  if(!O.bar)while(me.crowd>.06&&(tiny()?O.hm:O.h)*me.tall<TOP()){me.tall+=.1;draw()}
- if(!o.nm&&!O.join){const lo=tiny()?10:O.fc!=null?16:13;while(bad()&&grp.b-grp.a+1>lo){grp.a++;all()}}else if(o.nm&&bad(.3))fit()}
+ if(!o.nm&&!O.join&&!O.whole){const lo=tiny()?10:O.fc!=null?16:13;while(bad()&&grp.b-grp.a+1>lo){grp.a++;all()}}else if(o.nm&&bad(.3))fit()}
 
 /* ---- 여기부터는 두 페이지가 같이 쓰는 작은 도구 ---- */
 const nav=document.getElementById('nav'),main=document.getElementById('main');
@@ -169,4 +171,9 @@ function site(TABS,ready){
  const at=()=>{const h=decodeURIComponent(location.hash.slice(1)).split('/')[0];for(const t of TABS)for(const s of t[1])if(s[0]==h)return[t,s];return[TABS[0],TABS[0][1][0]]};
  const go=()=>{const[t,s]=at();nav.className=TABS.length%3==1||TABS.length==8?'n4':'';nav.innerHTML=TABS.map(e=>`<a href="#${e[1][0][0]}"${e==t?' class="on" aria-current="page"':''}>${e[0]}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';
   if(t[1].length>1)main.append($(`<div class="sub">${t[1].map(e=>`<a href="#${e[0]}"${e==s?' class="on" aria-current="true"':''}>${e[1]}</a>`).join('')}</div>`));s[2](main);jump(main)};
- return document.fonts.load("800 16px '42dot Sans'").catch(()=>{}).then(()=>{go();addEventListener('hashchange',()=>{go();scrollTo(0,0)});let f=phone();addEventListener('resize',()=>{if(phone()!=f){f=phone();go()}});ready&&ready(go)})}
+ /* 다른 화면에 갔다가 뒤로 오면 보던 자리로 돌아간다. 자리는 방문 기록에 적어 두고, 표가 늦게 그려지면 잠깐 기다린다 */
+ let t0,back=0;history.scrollRestoration='manual';const keep=()=>{clearTimeout(t0);t0=0;try{history.replaceState({...history.state,y:Math.round(scrollY)},'')}catch(e){}};
+ addEventListener('scroll',()=>{if(!back&&!t0)t0=setTimeout(keep,200)},{passive:true});addEventListener('click',e=>{if(e.target.closest&&e.target.closest('a[href]'))keep()},true);
+ for(const k of['wheel','touchstart','keydown','pointerdown'])addEventListener(k,()=>back=0,{passive:true});
+ const place=()=>{clearTimeout(t0);t0=0;const y=history.state&&history.state.y||0,n=back=y?Date.now()+3000:0;scrollTo(0,y);if(!y)return;const f=()=>{if(back!=n)return;if(Math.abs(scrollY-y)>2)scrollTo(0,y);if(Date.now()<n&&(Math.abs(scrollY-y)>2||Date.now()<n-2400))requestAnimationFrame(f);else back=0};f()};
+ return document.fonts.load("800 16px '42dot Sans'").catch(()=>[]).then(L=>{if(!L.length)HW=0;go();place();addEventListener('hashchange',()=>{go();place()});let f=phone();addEventListener('resize',()=>{if(phone()!=f){f=phone();go()}});ready&&ready(go)})}

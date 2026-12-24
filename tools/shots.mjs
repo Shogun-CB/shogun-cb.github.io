@@ -48,9 +48,9 @@ const S = {
   beauty: {url: E + 'Beauty-Samurai/', ready: '.card svg path', cut: '.card svg text',
     pc: {w: 820, k: 1.5, r: SMALL, at: '.card h2', pad: [10, 18], prep: () => [...document.querySelectorAll('label,button')].find(e => e.textContent.trim() === '1년')?.click()},
     m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.card h2', pad: [8, 8]}},
-  guru: {url: H + 'guru-samurai/', ready: '.gt td a', cut: 'tr',              // 펀드별 대표 종목
-    pc: {w: 900, k: 1.6, r: BIG, at: '.gt', pad: [6, 14]},
-    m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.gt', pad: [4, 4]}},
+  guru: {url: H + 'guru-samurai/', ready: '.tri td a', cut: 'tr',             // 이번 분기에 누가 뭘 샀나
+    pc: {w: 900, k: 1.6, r: BIG, at: '.tri', pad: [2, 14]},
+    m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.tri', pad: [4, 4]}},
   bio: {url: H + 'bio-samurai/#aipipe', ready: '.pt .tk i', cut: 'tr',        // AI 신약 임상 일정. 위의 차트는 접는다
     prep: () => { for (let e = document.querySelector('.pl'); (e = e.previousElementSibling);) e.style.display = 'none'; },
     pc: {w: 900, k: 1.6, r: BIG, at: '.pt', pad: [6, 14]},
