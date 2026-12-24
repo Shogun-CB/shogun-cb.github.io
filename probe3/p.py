@@ -149,10 +149,14 @@ def jp():
     import sys,re,time
     sys.path.insert(0,'tech-samurai')
     from industry import sec_docs, flat, get
-    for f,day,rep,acc,doc,items in sec_docs(1326801,("10-Q",)):
-        if not "2018-01-01"<rep<"2022-05-01": continue
-        t=flat(get("https://www.sec.gov/Archives/edgar/data/1326801/%s/%s"%(acc.replace("-",""),doc)))
+    from live import filing
+    for f,day,rep,acc,doc,items in sec_docs(1996810,("8-K","10-Q","10-K")):
+        if f=="8-K" and "2.02" not in items: continue
+        t=flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1996810,acc))) if f=="8-K" else flat(get("https://www.sec.gov/Archives/edgar/data/1996810/%s/%s"%(acc.replace("-",""),doc)))
         print("=====",f,day,rep,len(t))
-        for x in list(re.finditer(r"(?:ads|impressions) delivered",t)): print("  >",t[max(0,x.start()-260):x.start()+260])
+        seen=-999;n=0
+        for x in re.finditer(r"\bGW\b|gigawatt|[Ss]lot reservation",t):
+            if x.start()-seen<350 or n>9: continue
+            seen=x.start();n+=1;print("  >",t[max(0,x.start()-260):x.start()+330])
         time.sleep(.1)
 globals()[sys.argv[1]]()
