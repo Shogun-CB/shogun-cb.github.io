@@ -151,12 +151,9 @@ def jp():
     from industry import get
     subprocess.run("pip install -q pypdf",shell=True)
     import pypdf
-    for y,q in ((2018,1),(2020,4),(2022,3),(2023,1),(2023,4)):
-        b=get("https://images.samsung.com/is/content/samsung/assets/global/ir/docs/%d_%dQ_conference_eng.pdf"%(y,q),timeout=40,tries=2); t=" ".join(p.extract_text() for p in pypdf.PdfReader(io.BytesIO(b)).pages); t=re.sub(r"\s+"," ",t)
-        for x in list(re.finditer(r"(?i)cash flows? from investing",t))[:2]: print("S",y,q,t[max(0,x.start()-160):x.start()+300])
-    s=open("bio-samurai/dart.mjs").read().replace("_PL_","_CF_").replace("const had = read(new URL('raw/korea.json', import.meta.url).pathname).krx?.file || {};","const had = {};")
-    open("bio-samurai/cf.mjs","w").write(s)
-    p=subprocess.Popen("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --silent --no-save --prefix /tmp/pw playwright@1.63.0; NODE_PATH=/tmp/pw/node_modules timeout 540 node bio-samurai/cf.mjs /tmp/dartcf 3Q26 4Q25 3Q25 2Q25 1Q25 4Q23 3Q23 2Q23 1Q23 4Q21 3Q21 2Q21 1Q21 4Q19 3Q19 2Q19 1Q19 2Q26 1Q26",shell=True); p.wait()
+    s=open("probe3/dart.mjs").read().replace("_PL_","_CF_").replace("const had = read(new URL('raw/korea.json', import.meta.url).pathname).krx?.file || {};","const had = {};")
+    open("probe3/cf.mjs","w").write(s)
+    p=subprocess.Popen("PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --silent --no-save --prefix /tmp/pw playwright@1.63.0; NODE_PATH=/tmp/pw/node_modules timeout 540 node probe3/cf.mjs /tmp/dartcf 3Q26 4Q25 3Q25 2Q25 1Q25 4Q23 3Q23 2Q23 1Q23 4Q21 3Q21 2Q21 1Q21 4Q19 3Q19 2Q19 1Q19 2Q26 1Q26",shell=True); p.wait()
     for f in sorted(os.listdir("/tmp/dartcf")):
         if not f.endswith("zip"): continue
         z=zipfile.ZipFile("/tmp/dartcf/"+f)
