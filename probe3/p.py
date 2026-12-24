@@ -146,22 +146,35 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import sys,re,time,json
+    import sys,re,time,json,subprocess
     sys.path.insert(0,'tech-samurai')
     from industry import sec_docs, flat, get
     from live import filing
-    j=json.loads(get("https://www.sec.gov/files/company_tickers.json"))
-    for v in j.values():
-        if re.search(r"(?i)hynix|samsung",v["title"]): print(v)
-    def F(cik,acc): return flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(cik,acc)))
-    q=[z for z in sec_docs(1046179,("6-K",)) if re.match(r"\d{4}-(01|04|07|10)-(0[89]|1\d|2[0-3])",z[1])]
-    print(len(q))
-    for z in q:
-        if z[1]<"2018" : continue
-        try: t=F(1046179,z[3])
-        except Exception as e: print("ERR",z[1],e); continue
-        m=list(re.finditer(r"(?i)capital expenditures?",t))
-        s=[t[max(0,x.start()-60):x.start()+200] for x in m if re.search(r"US\$|billion",t[max(0,x.start()-60):x.start()+260])]
-        if s: print("==",z[1],len(t),z[3]); print("   ",s[0]); print("   ",s[-1]) if len(s)>1 else None
-        time.sleep(.05)
+    j=json.loads(get("https://data.sec.gov/submissions/CIK0002120882.json"))["filings"]["recent"]
+    for i in range(len(j["form"])): print(j["form"][i],j["filingDate"][i],j["reportDate"][i],j["accessionNumber"][i],j["primaryDocument"][i],j["size"][i])
+    try:
+        f=json.loads(get("https://data.sec.gov/api/xbrl/companyfacts/CIK0002120882.json"))["facts"]
+        for ns in f:
+            for k in f[ns]:
+                if re.search("(?i)PropertyPlant.*(Invest|Purch|Pay)|Purchase.*Property",k): print(ns,k,[ (u,[(z.get("start"),z["end"],z["val"],z["form"]) for z in v[-8:]]) for u,v in f[ns][k]["units"].items()])
+    except Exception as e: print("facts",e)
+    print(subprocess.run("which pdftotext google-chrome",shell=True,capture_output=True,text=True).stdout)
+    for u in ("https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results","https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2025-results","https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2019-results",
+              "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_conference_eng.pdf","https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_3Q_conference_eng.pdf","https://www.samsung.com/global/ir/financial-information/earnings-release/",
+              "https://investor.tsmc.com/english/quarterly-results/2026/q3","https://www.skhynix.com/ir/UI-FR-IR06"):
+        try:
+            b=get(u,timeout=30,tries=1) if True else 0
+            print("OK",u,len(b),b[:8])
+            if b[:4]!=b"%PDF":
+                t=flat(b)
+                for x in list(re.finditer(r"(?i)capital expenditure|capex",t))[:4]: print("   ",t[max(0,x.start()-200):x.start()+350])
+                print("   links",re.findall(r'https?://[^"\']+?\.pdf',b.decode("utf8","replace"))[:12])
+            else: open("/tmp/"+u.split("/")[-1],"wb").write(b)
+        except Exception as e: print("ERR",u,str(e)[:160])
+    subprocess.run("which pdftotext || (sudo apt-get update -qq; sudo apt-get install -y -qq poppler-utils) >/dev/null 2>&1",shell=True)
+    import glob
+    for p in glob.glob("/tmp/*conference*.pdf"):
+        t=subprocess.run(["pdftotext","-layout",p,"-"],capture_output=True,text=True).stdout
+        print("##",p,len(t))
+        for x in list(re.finditer(r"(?i)capex|purchase of pp|capital expend|facilit",t))[:8]: print(">>",t[max(0,x.start()-300):x.start()+400])
 globals()[sys.argv[1]]()
