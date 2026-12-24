@@ -146,22 +146,15 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import sys,re,time
+    import re, sys
     sys.path.insert(0,"tech-samurai")
-    import industry as I
+    from industry import sec_docs, flat
     from live import filing
-    m={v["ticker"]:v["cik_str"] for v in json.loads(I.get("https://www.sec.gov/files/company_tickers.json")).values()}
-    for n in ("OKTA","NET","SNOW","ZS","S","RBRK","TENB","NTSK","SAIL","GTLB","MDB","ESTC","DDOG","VRNS","CRWD","QLYS","RPD","DT"):
-        if n not in m: print("@@",n,"없음"); continue
-        print("@@",n,m[n])
-        for form,day,rep,acc,doc,items in I.sec_docs(m[n],("10-Q","10-K")):
-            if day<"2018-06-01": continue
-            try: t=I.flat(filing(m[n],acc))
-            except Exception as e: print("  !!",day,str(e)[:60]); continue
-            g=[]
-            for k in re.finditer(r"(?i)(?:net (?:dollar |revenue |subscription |recurring )?(?:revenue )?(?:retention|expansion) rate|net retention|net expansion rate|recurring revenue retention|NRR)",t):
-                w=t[max(0,k.start()-60):k.end()+230]
-                if re.search(r"\b1\d\d(?:\.\d)? ?%",w): g.append(re.sub(r"\s+"," ",t[max(0,k.start()-40):k.end()+170]))
-            print("  ",form,day,rep,"|"," || ".join(g[:2])[:430])
-            time.sleep(.12)
+    for n,c,days,p in (("깃랩",1653482,("2023-09-06","2024-09-04"),r"Net Retention R ?ate"),("테너블",1660280,("2022-08-03","2023-08-02","2022-05-05","2021-11-03"),r"[Dd]ollar-based net expansion rate"),("클라우드플레어",1477333,("2020-03-04",),r"net retention rate")):
+        for form, day, rep, acc, doc, _ in sec_docs(c, ("10-Q","10-K")):
+            if day in days:
+                t=flat(filing(c,acc)); print("@@",n,form,day,rep)
+                for m in re.finditer(p,t):
+                    s=t[m.start():m.end()+190]
+                    if re.search(r"\d{3}(\.\d)? ?%",s): print("   ",t[max(0,m.start()-120):m.end()+190])
 globals()[sys.argv[1]]()
