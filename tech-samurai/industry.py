@@ -31,6 +31,7 @@ tsm     미국 증권거래위원회 6-K: TSMC 분기 연결 보고서의 용도
 amat    미국 증권거래위원회 8-K: 어플라이드 장비 매출의 파운드리·로직, 디램, 낸드 구분
 gast    미국 증권거래위원회 10-Q·10-K·8-K: GE버노바 가스터빈 수주·출하·신규 계약, 수주잔고와 슬롯 예약(GW)
 mpsv    미국 증권거래위원회 8-K: 모놀리식파워 용도별 매출(데이터센터, PC·스토리지, 자동차, 통신, 산업, 소비자 가전)
+fabc    미국 증권거래위원회 6-K·10-Q, 삼성전자 IR 발표 자료, 전자공시: 삼성전자·TSMC·SK하이닉스·마이크론·인텔 분기 설비투자
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
 metad   미국 증권거래위원회 8-K·10-Q: 메타 광고 매출, 광고 노출 수·평균 단가 증감률
 gads    미국 증권거래위원회 10-Q: 구글 검색 광고 클릭 수·클릭당 단가 증감률, 검색 매출
@@ -1029,7 +1030,123 @@ def mpsv(d, raw):
         for k in X:
             X[k][q], z = a["v"][k]
             if b not in X[k] or abs(X[k][b] / z - 1) > .03: X[k][b] = z                       # 분류를 바꿔 고쳐 냈으면 새 값을 쓴다
-    d["mpsv"] = keep(d.get("mpsv"), table(X, 1, "1Q21", nd=1), "mpsv")
+    d["mpsv"] = keep(d.get("mpsv"), table(X, 1, "1Q21", nd=3), "mpsv")
+
+
+def fabc(d, raw):
+    """반도체 제조사 설비투자(현금흐름표의 유형자산 취득, bil USD). 다섯 회사 모두 현금이 나간 때 기준이고 정부 보조금을 빼기 전이다.
+    TSMC 는 실적 발표 자료(6-K)의 분기 현금흐름, 거기에 숫자가 그림으로만 있는 3Q19~4Q21 은 재무제표 누계의 차. 삼성전자는 IR 발표 자료 PDF 의 분기 현금흐름(반도체 말고 회사 전체).
+    SK하이닉스는 전자공시 보고서의 연결 현금흐름표 누계의 차.
+    대만 달러와 원화는 그 분기 평균 환율로 바꾸고, YoY 는 회사가 쓰는 돈으로 센다"""
+    from live import filing
+    A = raw.setdefault("fabc", {})
+    ts, tc, ss, hx = (A.setdefault(k, {}) for k in ("ts", "tc", "ss", "hx"))
+    num = lambda z: float(z.replace(",", ""))
+    text = lambda c, a: flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(c, a)))
+    shift = lambda q, n: "%dQ%02d" % ((qkey(q) - 1 - n) % 4 + 1, (qkey(q) - 1 - n) // 4)
+    # TSMC
+    for form, day, rep, acc, doc, _ in sec_docs(1046179, ("6-K",)):
+        md, y = day[5:], int(day[:4])
+        if re.match(r"(01|04|07|10)-(0[89]|1\d|2[0-3])", md) and day > "2018-04" and acc not in ts:
+            t = text(1046179, acc)
+            m = re.search(r"Capital expenditures ?\(([\d.,]+)\) ?\(([\d.,]+)\) ?\(([\d.,]+)\)", t)
+            n = (int(day[5:7]) - 1) // 3
+            ts[acc] = m and ["%dQ%02d" % (n or 4, (y if n else y - 1) % 100)] + [num(z) for z in m.groups()]
+        elif "2019-05-01" < day < "2023-03-15" and ("02-10" <= md <= "03-15" or "05-08" <= md <= "05-25" or "08-08" <= md <= "08-25" or "11-08" <= md <= "11-25") and acc not in tc:
+            t = text(1046179, acc)
+            m = re.search(r"Acquisitions of:.{0,400}?Property, plant and equipment \( ?([\d,]+) ?\) \( ?([\d,]+) ?\)", t) if len(t) > 1e5 else None
+            n = (int(day[5:7]) - 2) // 3
+            tc[acc] = m and [n or 4, y if n else y - 1, num(m[1]) / 1e6, num(m[2]) / 1e6]
+        else: continue
+        time.sleep(.12)
+    T, C = {}, {}
+    for n, y, a, b in sorted(filter(None, tc.values()), key=lambda z: (z[1], z[0])): C[y, n], C[y - 1, n] = a, b
+    for (y, n), v in C.items():
+        if n == 1 or (y, n - 1) in C: T["%dQ%02d" % (n, y % 100)] = v - (C[y, n - 1] if n > 1 else 0)
+    def put(S, who, q, v):
+        if q in S and abs(v / S[q] - 1) > .02: print("::warning::%s 설비투자 %s 값이 바뀜 %s → %s" % (who, q, S[q], v))
+        S[q] = v
+    for q, a, b, c in sorted(filter(None, ts.values()), key=lambda z: qkey(z[0])):
+        for k, v in ((shift(q, 4), c), (shift(q, 1), b), (q, a)): put(T, "TSMC", k, v)
+    # 삼성전자
+    q, S = "1Q18", {}
+    while True:
+        y, n = 2000 + int(q[2:]), int(q[0])
+        end = datetime.date(y + n // 4, n * 3 % 12 + 1, 1)
+        late = (datetime.date.today() - end).days
+        if late < 20: break
+        if q not in ss:
+            import pypdf
+            try: b = get("https://images.samsung.com/is/content/samsung/assets/global/ir/docs/%d_%dQ_conference_eng.pdf" % (y, n), timeout=60, tries=2)
+            except Exception:
+                if late > 45: raise
+                break
+            t = re.sub(r"\s+", " ", " ".join(p.extract_text() for p in pypdf.PdfReader(io.BytesIO(b)).pages))
+            m = re.search(r"(.{160})Cash flows from operating activities.{0,420}?Pur\w+ of PP&E " + r" ".join([r"[△(] ?([\d.]+)\)?"] * 3), t)
+            if not m:
+                if q != "4Q23": raise RuntimeError("삼성전자 %s 발표 자료에서 현금흐름 표를 못 읽음" % q)      # 이 분기만 표 모양이 다르다. 다음 분기 자료에 앞 분기 값이 있다
+                ss[q] = None
+            else:
+                h = [(a or b_) + "Q" + (c or e) if (a or b_) else "FY" + (f or g[2:]) for a, c, b_, e, f, g in re.findall(r"(\d)Q ?['’‘]?(\d\d)\b|Q(\d) ?['’‘]?(\d\d)\b|FY ?['’‘]?(\d\d)\b|(?<![\d.])(20\d\d)(?![\d.])", m[1])][-3:]
+                if q not in h or len(set(h)) != 3: raise RuntimeError("삼성전자 %s 현금흐름 표의 머리글이 이상함 %s" % (q, h))
+                ss[q] = dict(zip(h, [float(z) for z in m.groups()[1:]]))
+            time.sleep(.5)
+        q = shift(q, -1)
+    for k in ss:
+        for a, v in (ss[k] or {}).items():
+            if a[:2] != "FY": put(S, "삼성전자", a, v)
+    for k in ss:                                                                                  # 네 분기를 더하면 회사가 밝힌 연간과 같아야 한다
+        for a, v in (ss[k] or {}).items():
+            f = [S.get("%dQ%s" % (i, a[2:])) for i in (1, 2, 3, 4)]
+            if a[:2] == "FY" and all(f) and abs(sum(f) / v - 1) > .01: raise RuntimeError("삼성전자 %s 연간 설비투자가 안 맞음 %s %s" % (a, f, v))
+    # SK하이닉스: 전자공시의 분기·반기·사업보고서 목록에서 새 보고서를 찾아 연결 현금흐름표를 읽는다
+    def web(u, q=None):
+        for i in range(6):                                                                        # 자주 끊긴다
+            try: return urllib.request.urlopen(urllib.request.Request("https://dart.fss.or.kr/" + u, q and urllib.parse.urlencode(q).encode(), {"User-Agent": U.UA, "Referer": "https://dart.fss.or.kr/dsab007/main.do"}), timeout=30).read().decode("utf-8", "replace")
+            except OSError:
+                if i == 5: raise
+                time.sleep(3)
+    B = [("20180401", "20220401"), ("20220401", datetime.date.today().strftime("%Y%m%d"))]
+    for a, b in B if len(hx) < 30 else B[1:]:
+        s = web("dsab007/detailSearch.ax", [("currentPage", 1), ("maxResults", 100), ("maxLinks", 10), ("sort", "date"), ("series", "desc"), ("textCrpCik", "00164779"), ("textCrpNm", "SK하이닉스"),
+                                            ("startDate", a), ("endDate", b), ("finalReport", "recent"), ("publicType", "A001"), ("publicType", "A002"), ("publicType", "A003")])
+        L = [(r, re.search(r"보고서\s*\((20\d\d)\.(03|06|09|12)\)", re.sub(r"<[^>]+>", " ", n))) for r, n in re.findall(r'rcpNo=(\d{14})"[^>]*>(.*?)</a>', s, re.S)]
+        if not L: raise RuntimeError("전자공시에서 SK하이닉스 보고서 목록을 못 받음")
+        for r, m in L:
+            if r in hx or not m or m[1] < "2018": continue
+            s = web("dsaf001/main.do?rcpNo=" + r)
+            N = re.findall(r"node\d\['text'\] = \"(.*?)\";.*?node\d\['dcmNo'\] = \"(\d+)\";.*?node\d\['eleId'\] = \"(\d+)\";.*?node\d\['offset'\] = \"(\d+)\";.*?node\d\['length'\] = \"(\d+)\";.*?node\d\['dtd'\] = \"(.*?)\";", s, re.S)
+            z = next((z for z in N if re.sub(r"\s", "", z[0]).endswith("연결재무제표")), None)
+            x = flat(web("report/viewer.do?rcpNo=%s&dcmNo=%s&eleId=%s&offset=%s&length=%s&dtd=%s" % (r, *z[1:]))) if z else ""
+            v = re.search(r"연결 ?현금 ?흐름표.*?단위 ?: ?백만 ?원.*?유형자산의 ?취득 \(([\d,]+)\) \(([\d,]+)\)", x)
+            if not v: raise RuntimeError("SK하이닉스 %s.%s 보고서에서 유형자산 취득을 못 읽음" % (m[1], m[2]))
+            hx[r] = [int(m[2]) // 3, int(m[1]), num(v[1]) / 1e3, num(v[2]) / 1e3]
+            print("SK하이닉스", hx[r], flush=True)
+            time.sleep(1)
+    C, H = {}, {}
+    for n, y, a, b in sorted(hx.values(), key=lambda z: (z[1], z[0])):
+        if (y - 1, n) in C and abs(C[y - 1, n] / b - 1) > .05: raise RuntimeError("SK하이닉스 %dQ%d 1년 전 누계가 안 맞음 %s %s" % (n, y, C[y - 1, n], b))
+        C[y, n], C[y - 1, n] = a, b
+    for (y, n), v in C.items():
+        if n == 1 or (y, n - 1) in C: H["%dQ%02d" % (n, y % 100)] = v - (C[y, n - 1] if n > 1 else 0)
+    # 환율
+    def fx(i):
+        r, o = [ln.split(",") for ln in get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=%s&cosd=2017-01-01" % i).decode().splitlines()[1:]], {}
+        for a, b in r:
+            if b not in ("", "."): o.setdefault("%dQ%s" % ((int(a[5:7]) + 2) // 3, a[2:4]), []).append(float(b))
+        return {q: sum(v) / len(v) for q, v in o.items()}
+    tw, kr = fx("DEXTAUS"), fx("DEXKOUS")
+    usd = lambda c: {q: v / 1e9 for q, v in U.quarters(c, ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"]).items()}
+    L = {"삼성전자": (S, {q: v / 1e3 for q, v in kr.items()}), "TSMC": (T, tw), "SK하이닉스": (H, kr), "마이크론": (usd(723125), None), "인텔": (usd(50863), None)}
+    cut = lambda s: {q: v for q, v in s.items() if qkey(q) >= qkey("1Q18")}
+    V = {n: cut({q: v / (r[q] if r else 1) for q, v in s.items() if not r or q in r}) for n, (s, r) in L.items()}
+    for n, s in V.items():
+        k = sorted(s, key=qkey)
+        if len(k) != qkey(k[-1]) - qkey("1Q18") + 1: raise RuntimeError("%s 설비투자에 빈 분기가 있음 %s" % (n, k))
+        if min(s.values()) < .3: raise RuntimeError("%s 설비투자 값이 이상함 %s" % (n, s))
+    d["fabc"] = keep(d.get("fabc"), table(V, 1, nd=2), "fabc")
+    Y = {n: {q: (s[q] / s[shift(q, 4)] - 1) * 100 for q in V[n] if qkey(q) >= qkey("1Q19")} for n, (s, r) in L.items()}
+    d["fabcy"] = keep(d.get("fabcy"), table(Y, 1, nd=1), "fabcy")
 
 
 def fbil(d, raw):
@@ -1693,7 +1810,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
 def stale(d):
@@ -1707,7 +1824,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
