@@ -15,9 +15,11 @@ const TALL=440;
 /* 점이 많아지면 숫자가 선에서 떨어져 쌓인다. 보이는 점이 cap 을 넘으면 주 → 달 → 분기까지만 묶어 평균을 찍고, 좁히면 원래 점으로 돌아온다. 분기 자료는 묶지 않는다. 반기·연 평균은 의미가 없다(회원님 12/24).
    YoY 는 묶은 달끼리 다시 나눈다(yoy 가 남긴 raw). 진행 중인 달(part)은 다른 달과 섞지 않는다 */
 const BIN=[['월',s=>/^\d\d\.\d\d\.\d\d$/.test(s)&&`${s.slice(0,2)}년 ${+s.slice(3,5)}월`],['분기',s=>{const m=s.match(/^(\d\d)년 (\d+)월$/);return m&&Math.ceil(m[2]/3)+'Q'+m[1]}]];
+/* half: 폰에서 자릿수가 많은 차트만 반기까지 묶는다. 기간의 마지막 값(end)을 찍을 때만 쓴다 */
+const HALF=['반기',s=>{const m=s.match(/^(\d)Q(\d\d)$/);return m&&(m[1]<3?1:2)+'H'+m[2]}];
 function pack(o,a,b,cap,ex=0){
  let x=o.x.slice(a,b+1),at=x.map((_,i)=>i),nm='';
- while((x.length>cap||ex-->0)&&!o.join){const k=BIN.find(([,g])=>g(x[0]));if(!k)break;const nx=[],to=x.map(q=>{const t=k[1](q);if(nx.at(-1)!=t)nx.push(t);return nx.length-1});at=at.map(i=>to[i]);x=nx;nm=k[0]+'별'}
+ while((x.length>cap||ex-->0)&&!o.join){const k=BIN.find(([,g])=>g(x[0]))||(o.half&&HALF[1](x[0])&&HALF);if(!k)break;const nx=[],to=x.map(q=>{const t=k[1](q);if(nx.at(-1)!=t)nx.push(t);return nx.length-1});at=at.map(i=>to[i]);x=nx;nm=k[0]+'별'}
  if(!nm)return null;
  const of=x.map(()=>[]);at.forEach((k,i)=>of[k].push(a+i));const bin=i=>i==null||i<0?i:i<a?-1:i>b?x.length:at[i-a],lone=k=>of[k].length==1;
  const use=of.map(l=>l.length>1?l.filter(i=>i!==o.part&&!(o.cut>l[0]&&o.cut<=l.at(-1)&&i<o.cut)):l); /* 기준이 바뀐 달 앞뒤도 섞지 않는다 */

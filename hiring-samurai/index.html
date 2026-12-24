@@ -6,63 +6,69 @@
 <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../common/samurai.css?v=1224">
 <style>
-nav{margin-bottom:10px}.foot p{word-break:keep-all}.bar input::-webkit-search-cancel-button{filter:grayscale(1) brightness(4)}.sub{margin-bottom:12px}.sub a{padding:7px 17px}
+nav{margin-bottom:12px}.foot p{word-break:keep-all}.bar input::-webkit-search-cancel-button{filter:grayscale(1) brightness(4)}
 .bar{display:flex;gap:10px;margin-bottom:12px}
 .bar input{flex:1;min-width:0;font:800 20px '42dot Sans',sans-serif;color:#fff;background:#1b232c;border:1px solid #2a3540;padding:8px 14px;border-radius:0;outline:0}.bar input:focus{border-color:#FFCB05}.bar input::placeholder{color:#fff;opacity:.8}
 .sort{display:flex;border:1px solid #2a3540}.sort button{border:0;background:#1b232c;font-size:18px;padding:8px 16px;white-space:nowrap}.sort button+button{border-left:1px solid #2a3540}.sort .on{background:#33404c;box-shadow:inset 0 -3px #FFCB05}
-.ttl{margin:0 0 10px}
-.co{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
-.c{background:#161d25;border:1px solid #2a3540;padding:13px 14px 8px;cursor:pointer;min-width:0;position:relative}.c:hover,.c:focus-visible{border-color:#FFCB05;outline:0}
-.c .h{display:flex;align-items:baseline;gap:8px;font-weight:800;line-height:1.3;white-space:nowrap}.c .h b{font-size:23px;font-weight:800;overflow:hidden;text-overflow:ellipsis}.c .h small{font-size:15px;font-weight:700}
-.c .h span{margin-left:auto;font-size:23px;color:#FFCB05}
-.c .h i{font-style:normal;font-size:.68em;font-weight:700;color:#fff}
-.c svg{display:block;width:100%;touch-action:pan-y}.none{font-size:20px;font-weight:800;padding:26px 4px}
+.ttl{margin:0}
+.sec{font-size:24px;font-weight:800;line-height:1.2;margin:26px 0 9px;padding-top:9px;border-top:3px solid #FFCB05}.sec span{font-size:17px;font-weight:700;margin-left:4px}.ttl+div>.sec:first-child{margin-top:10px}
+.co{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.c{background:#161d25;border:1px solid #2a3540;padding:9px 10px 5px;cursor:pointer;min-width:0;position:relative}.c:hover,.c:focus-visible{border-color:#FFCB05;outline:0}
+.c .h{display:flex;align-items:baseline;gap:6px;font-weight:800;line-height:1.3;white-space:nowrap}.c .h b{font-size:18px;font-weight:800;overflow:hidden;text-overflow:ellipsis}
+.c .h span{margin-left:auto;font-size:18px;color:#FFCB05}.c .h i{font-style:normal;font-size:.62em;font-weight:700;color:#fff}
+.c .w{display:none;position:absolute;left:-1px;right:-1px;bottom:calc(100% + 3px);z-index:5;background:#33404c;border:1px solid #FFCB05;padding:6px 10px;font-size:16px;font-weight:700;line-height:1.35;color:#fff;word-break:keep-all;pointer-events:none}.c:focus-visible .w{display:block}@media(hover:hover){.c:hover .w{display:block}}
+.c svg{display:block;width:100%;touch-action:pan-y}.c .tip{font-size:14px;padding:5px 8px}.none{font-size:20px;font-weight:800;padding:26px 4px}.foot{margin-top:30px}
 #pop{position:fixed;inset:0;z-index:9;background:#0f1419;overflow-y:auto;display:none}#pop.on{display:block}
-#pop .top{display:flex;align-items:baseline;gap:12px;margin:6px 0 14px}#pop .top b{font-size:36px;font-weight:800;line-height:1.2}#pop .top small{font-size:19px;font-weight:700}
+#pop .top{display:flex;align-items:baseline;gap:12px;margin:6px 0 14px}#pop .top b{font-size:36px;font-weight:800;line-height:1.2}#pop .top small{font-size:19px;font-weight:700}#pop .do{font-size:20px;font-weight:700;margin:-8px 0 14px}
 #pop .x{margin-left:auto;align-self:center;border:1px solid #2a3540;background:#161d25;font-size:18px;padding:6px 16px;white-space:nowrap}#pop .x:hover{border-color:#FFCB05}
-@media(min-width:601px) and (max-width:1000px){.c .h b,.c .h span{font-size:19px}.c .h small{font-size:13px}.sub a{font-size:18px;padding:7px 13px}}
-@media(max-width:600px){.sub{margin-bottom:9px}.sub a{flex:0 1 auto;padding:6px 9px;font-size:15px}nav a{flex:1 1 40%}
+@media(min-width:601px) and (max-width:1000px){.co{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){nav a{flex:1 1 40%}
 .bar{gap:6px;margin-bottom:9px}.bar input{font-size:16px;padding:7px 9px}.sort button{font-size:14px;padding:7px 8px}
-.co{grid-template-columns:1fr;gap:8px;margin-bottom:14px}.c{padding:10px 9px 5px}.c .h b,.c .h span{font-size:19px}.c .h small{font-size:13px}
-#pop .top{gap:8px;margin:2px 2px 9px}#pop .top b{font-size:24px}#pop .top small{font-size:14px}#pop .x{font-size:14px;padding:5px 12px}}
+.sec{font-size:19px;margin:18px 0 7px;padding-top:7px}.sec span{font-size:14px}
+.co{grid-template-columns:1fr 1fr;gap:6px}.c{padding:7px 7px 3px}.c .h{flex-wrap:wrap;gap:0}.c .h b{flex:0 0 100%;font-size:15.5px}.c .h span{margin:0;font-size:15.5px}
+#pop .top{gap:8px;margin:2px 2px 9px}#pop .top b{font-size:24px}#pop .top small{font-size:14px}#pop .do{font-size:15.5px;margin:-5px 2px 9px}#pop .x{font-size:14px;padding:5px 12px}}
 </style></head><body><div class="wrap">
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Hiring Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
 <div id="pop" role="dialog" aria-modal="true"><div class="wrap"></div></div>
-<script src="../common/samurai.js?v=1225"></script>
+<script src="../common/samurai.js?v=1225h"></script>
 <script>
 const SRC='국민연금공단 가입 사업장 내역',pop=document.getElementById('pop'),box=pop.firstChild;
 let D,X,XM;                                            // X 달 목록('2019-07'), XM 화면에 쓰는 달('19년 7월')
 const last=c=>c.v.at(-1),ago=c=>c.v.at(-13),grow=c=>ago(c)?(last(c)/ago(c)-1)*100:null;
-/* 업종 순서. 회사가 하나뿐인 업종은 서비스·기타에 묶는다 */
-const ORDER=['반도체·IT','2차전지·전력기기','조선·방산·기계','자동차·부품','바이오·의료','소비재·유통·식품','인터넷·SW·게임','화학·소재·철강','건설','금융','서비스·기타'],ID=['semi','power','machine','auto','bio','consumer','software','material','build','finance','etc'];
+/* 업종 순서 */
+const ORDER=['반도체·IT','2차전지·전력기기','조선·방산·기계','자동차·부품','바이오·의료','소비재·유통·식품','인터넷·SW·게임','화학·소재·철강','건설','금융','물류·운송·항공','인력·시설관리','서비스·기타'];
 const SORT=[['증가율',grow],['증가 인원',c=>last(c)-ago(c)],['인원',last]];
 let sort=0,word='';
 
-/* 회사 카드의 작은 차트: 선은 매달, 숫자는 해마다 같은 달. 가로축은 모든 회사가 같은 기간이라 서로 견줄 수 있다 */
-function mini(c,w){
- const m=phone(),H=m?150:176,z=m?13:15,t=m?22:26,bt=m?22:26,l=m?18:22,r=m?22:28,N=X.length,v=c.v;
+/* 회사 카드의 작은 차트: 선은 매달, 숫자는 해를 건너 같은 달. 가로축은 모든 회사가 같은 기간이라 서로 견줄 수 있다 */
+const MH=()=>phone()?104:122;
+function mini(c,w,wide=0){
+ const m=phone(),H=MH(),z=m?12:13.5,t=m?18:20,bt=m?19:21,l=m?9:12,r=m?16:18,N=X.length,v=c.v;
  const ok=v.filter(x=>x!=null),lo=Math.min(...ok),hi=Math.max(...ok),x=i=>l+(w-l-r)*i/(N-1),y=q=>t+(H-t-bt-10)*(1-(q-lo)/(hi-lo||1));
  let d='',pen='M';v.forEach((q,i)=>{if(q==null){pen='M';return}d+=pen+x(i).toFixed(1)+','+y(q).toFixed(1);pen='L'});
- const at=[];for(let i=N-1;i>=0;i-=12)at.unshift(i);
- const gap=x(12)-x(0),fz=m?11.5:13,every=Math.ceil((Math.max(...at.map(i=>tw(XM[i],fz)))+5)/gap);
+ /* 옆 숫자와 겹치지 않을 만큼 띄운다. 세 자리면 두 해마다, 다섯 자리면 세 해마다 */
+ const lw=Math.max(...ok.map(q=>tw(num(q),z))),st=[24,36,48].find(k=>k>wide&&lw<(x(k)-x(0))*.98)||60,at=[];for(let i=N-1;i>=0;i-=st)at.unshift(i);
+ const gap=x(st)-x(0),fz=m?10.5:11.5,dw=Math.max(...at.map(i=>tw(XM[i],fz))),every=Math.ceil((dw+7+Math.max(0,x(N-1)-(w-1-dw/2)))/gap);
  let h=at.map((i,k)=>`<line x1="${x(i)}" x2="${x(i)}" y1="${t-8}" y2="${H-bt+2}" stroke="#2a3540"/>`+((at.length-1-k)%every?'':`<text x="${Math.min(x(i),w-1-tw(XM[i],fz)/2)}" y="${H-6}" text-anchor="middle" font-size="${fz}" font-weight="700" fill="#fff">${XM[i]}</text>`)).join('');
- h+=`<path d="${d}" fill="none" stroke="${B}" stroke-width="${m?2.3:2.8}" stroke-linejoin="round"/>`;
- const put=[],path=[];for(let j=1;j<N;j++)if(v[j]!=null&&v[j-1]!=null)for(let e=0;e<1;e+=.2)path.push([x(j-1+e),y(v[j-1]+(v[j]-v[j-1])*e)]);let lab='';
- [...at].reverse().forEach(i=>{if(v[i]==null)return;const end=i==N-1,s=num(v[i]),fs=end?z*1.18:z,W=tw(s,fs),hh=fs*.76;let best,bs=1e9;
+ h+=`<path d="${d}" fill="none" stroke="${B}" stroke-width="${m?1.9:2.2}" stroke-linejoin="round"/>`;
+ let bad=0;const put=[],path=[];for(let j=1;j<N;j++)if(v[j]!=null&&v[j-1]!=null)for(let e=0;e<1;e+=.2)path.push([x(j-1+e),y(v[j-1]+(v[j]-v[j-1])*e)]);let lab='';
+ [...at].reverse().forEach(i=>{if(v[i]==null)return;const end=i==N-1,s=num(v[i]),fs=end?z*1.15:z,W=tw(s,fs),hh=fs*.76;let best,bs=1e9;
   for(const[dx,dy,p]of[[0,-8,0],[0,hh+9,.6],[-W*.4,-8,.5],[W*.4,-8,.5],[-W*.6,-6,.7],[W*.6,-6,.7],[W*.6,hh+7,1],[-W*.4,hh+9,.9],[W*.4,hh+9,.9],[0,-9-hh,1.4],[0,hh*2+11,1.8]]){
    const cx=Math.max(W/2+1,Math.min(x(i)+dx,w-W/2-1)),by=y(v[i])+dy,q=[cx-W/2,by-hh,cx+W/2,by];if(q[1]<1||q[3]>H-bt+1)continue;
    let k=p;for(const[a,b]of path)if(a>q[0]-3&&a<q[2]+3&&b>q[1]-3&&b<q[3]+2)k+=.12;
    for(const o of put)if(q[0]<o[2]+3&&q[2]>o[0]-3&&q[1]<o[3]+2&&q[3]>o[1]-2)k+=6;
-   if(k<bs){bs=k;best=[cx,by,q]}}
+   if(k<bs){bs=k;best=[cx,by,q]}}if(bs>=6)bad=1;
   if(!best){const by=Math.max(hh+1,y(v[i])-8),cx=Math.min(x(i),w-W/2-1);best=[cx,by,[cx-W/2,by-hh,cx+W/2,by]]}
-  put.push(best[2]);lab+=`<circle cx="${x(i)}" cy="${y(v[i])}" r="${end?4.6:3.4}" fill="${end?Y:B}" stroke="#161d25" stroke-width="1.3"/><text x="${best[0]}" y="${best[1]}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${end?Y:'#fff'}" stroke="#161d25" stroke-width="3.5" paint-order="stroke">${s}</text>`});
- return[`<svg viewBox="0 0 ${w} ${H}" height="${H}">${h}${lab}<circle class="hv" r="5" fill="${Y}" opacity="0"/></svg><div class="tip"></div>`,x,y,H]}
-const cell=(c,tag)=>{const e=$(`<div class="c" tabindex="0" role="button"><div class="h"><b>${c.n}</b>${tag?`<small>${tag}</small>`:''}<span><i>YoY</i> +${Math.round(grow(c))}%</span></div><div class="g"></div></div>`),g=e.lastChild;
+  put.push(best[2]);lab+=`<circle cx="${x(i)}" cy="${y(v[i])}" r="${end?4:2.8}" fill="${end?Y:B}" stroke="#161d25" stroke-width="1.3"/><text x="${best[0]}" y="${best[1]}" text-anchor="middle" font-size="${fs}" font-weight="800" fill="${end?Y:'#fff'}" stroke="#161d25" stroke-width="3" paint-order="stroke">${s}</text>`});
+ if(bad&&st<48)return mini(c,w,st);   /* 그래도 겹치면 한 칸 더 띄운다 */
+ return[`<svg viewBox="0 0 ${w} ${H}" height="${H}">${h}${lab}<circle class="hv" r="4" fill="${Y}" opacity="0"/></svg><div class="tip"></div>`,x,y,H]}
+const cell=c=>{const e=$(`<div class="c" tabindex="0" role="button"><div class="h"><b>${c.n}</b><span><i>YoY</i> +${Math.round(grow(c))}%</span></div>${c.w?`<div class="w">${c.w}</div>`:''}<div class="g"></div></div>`),g=e.lastChild;
  e.onclick=()=>open(c);e.onkeydown=k=>{if(k.key=='Enter'||k.key==' '){k.preventDefault();open(c)}};
- e.draw=()=>{const w=g.clientWidth,[h,x,y,H]=mini(c,w);g.innerHTML=h;const hv=g.querySelector('.hv'),tip=g.lastChild;
+ e.draw=()=>{const nm=e.querySelector('b');nm.style.fontSize='';for(let z=parseFloat(getComputedStyle(nm).fontSize);nm.scrollWidth>nm.clientWidth&&z>12.5;)nm.style.fontSize=(z-=.5)+'px';   /* 긴 이름은 글자를 조금 줄인다 */
+  const w=g.clientWidth,[h,x,y,H]=mini(c,w);g.innerHTML=h;const hv=g.querySelector('.hv'),tip=g.lastChild;
   g.onpointermove=p=>{if(p.pointerType=='touch')return;const a=p.clientX-g.getBoundingClientRect().left;let i=Math.round((a-x(0))/(x(1)-x(0)));i=Math.max(0,Math.min(X.length-1,i));if(c.v[i]==null)return g.onpointerleave();
-   hv.setAttribute('cx',x(i));hv.setAttribute('cy',y(c.v[i]));hv.setAttribute('opacity',1);const b=c.v[i-12];tip.innerHTML=`${XM[i]}<br>${num(c.v[i])}명${b?` ${Math.round((c.v[i]/b-1)*100)}%`:''}`;tip.style.display='block';tip.style.bottom=(H-y(c.v[i])>H/2?6:H-24)+'px';
+   hv.setAttribute('cx',x(i));hv.setAttribute('cy',y(c.v[i]));hv.setAttribute('opacity',1);const b=c.v[i-12];tip.innerHTML=`${XM[i]}<br>${num(c.v[i])}명${b?` ${Math.round((c.v[i]/b-1)*100)}%`:''}`;tip.style.display='block';tip.style.bottom=(y(c.v[i])<H/2?6:H-y(c.v[i])+12)+'px';
    tip.style.left=(x(i)>w/2?x(i)-tip.offsetWidth-6:x(i)+22)+'px'};
   g.onpointerleave=()=>{hv.setAttribute('opacity',0);tip.style.display='none'}};
  return e};
@@ -70,37 +76,39 @@ const cell=(c,tag)=>{const e=$(`<div class="c" tabindex="0" role="button"><div c
 let cards=[];
 /* 그릴 칸이 보일 때 그린다. 회사가 백 곳이 넘는 탭도 바로 열린다 */
 const eye=new IntersectionObserver(L=>L.forEach(e=>{if(e.isIntersecting){eye.unobserve(e.target);e.target.draw()}}),{rootMargin:'900px'});
-const paint=(p,L,tag)=>{p.innerHTML='';eye.disconnect();cards=L.map(c=>cell(c,tag&&tag(c)));if(!L.length){p.append($('<div class="none">찾는 회사가 없습니다</div>'));return}
- const g=$('<div class="co"></div>');g.append(...cards);p.append(g);cards.forEach(e=>{e.lastChild.style.minHeight=(phone()?150:176)+'px';eye.observe(e)})};
-function list(p,g,s,in_){
- const bar=$(`<div class="bar"><input type="search" placeholder="회사 찾기" autocomplete="off" spellcheck="false" aria-label="회사 찾기"><div class="sort">${SORT.map(([n],i)=>`<button${i==sort?' class="on"':''} aria-pressed="${i==sort}">${n}</button>`).join('')}</div></div>`),h=$('<h2 class="ttl"></h2>'),o=$('<div></div>'),i=bar.firstChild;
+const paint=(p,G)=>{p.innerHTML='';eye.disconnect();cards=[];
+ for(const[n,L]of G){const g=$('<div class="co"></div>'),q=L.map(cell);g.append(...q);p.append($(`<h3 class="sec">${n} <span>${L.length}곳</span></h3>`),g);cards.push(...q)}
+ if(!cards.length)p.append($('<div class="none">찾는 회사가 없습니다</div>'));
+ cards.forEach(e=>{e.lastChild.style.minHeight=MH()+'px';eye.observe(e)})};
+/* 업종별로 묶어 한 화면에 이어서 보여 준다. 업종을 고르는 단추는 두지 않는다*/
+function list(p,g){
+ const bar=$(`<div class="bar"><input type="search" placeholder="회사 찾기" autocomplete="off" spellcheck="false" aria-label="회사 찾기"><div class="sort">${SORT.map(([n],i)=>`<button${i==sort?' class="on"':''} aria-pressed="${i==sort}">${n}</button>`).join('')}</div></div>`),h=$('<h2 class="ttl">국민연금 가입자 신고가 <span>(단위: 명)</span></h2>'),o=$('<div></div>'),i=bar.firstChild;
  p.append(bar,h,o);i.value=word;
- const show=()=>{const k=low(word),L=(k?D.co.filter(c=>low(c.n).includes(k)):D.co.filter(c=>c.g==g&&(!s||in_(c)==s))).sort((a,b)=>SORT[sort][1](b)-SORT[sort][1](a));
-  h.innerHTML=k?`찾은 회사 <span>${L.length}곳</span>`:`국민연금 가입자 신고가 <span>(단위: 명)</span>`;paint(o,L,k?c=>c.g+' · '+c.s:s?0:c=>c.s)};
+ const show=()=>{const k=low(word),by=L=>[...L].sort((a,b)=>SORT[sort][1](b)-SORT[sort][1](a)),of=(K,f)=>K.map(n=>[n,by(D.co.filter(c=>f(c)==n&&(k?low(c.n+' '+(c.w||'')+' '+c.s).includes(k):c.g==g)))]).filter(e=>e[1].length);
+  paint(o,k?of(['상장','비상장'],c=>c.g):of([...new Set([...ORDER,...D.co.map(c=>c.s)])],c=>c.s))};
  i.oninput=()=>{word=i.value;show()};
  [...bar.lastChild.children].forEach((b,n)=>b.onclick=()=>{sort=n;[...bar.lastChild.children].forEach((e,q)=>{e.className=q==n?'on':'';e.setAttribute('aria-pressed',q==n)});show()});
  show();
- foot(p,[['신고가',`${XM.at(-1)} 가입자가 ${XM[0]} 이후 가장 많고, 1년 새 10% 이상(300명 넘게 늘었으면 5% 이상) 는 회사. 상장사는 100명, 비상장사는 300명 이상`],
+ foot(p,[['신고가',`${XM.at(-1)} 가입자가 ${XM[0]} 이후 가장 많은 회사. 1년 새 10% 이상(300명 넘게 늘었으면 5% 이상) 늘어야 하고, 작은 회사(상장 50~99명, 비상장 100~299명)는 30% 이상`],
   ['가입자','국내 사업장에서 국민연금을 내는 직원 수. 계약직을 포함하고 60세 이상과 해외 직원은 빠짐. 본사와 지점을 더한 값'],
-  ['주의','한 달 새 크게 뛴 곳은 채용이 아니라 합병이나 계열사 이동일 수 있음'],
+  ['뺀 회사','한 달 새 25% 넘게 뛴 회사. 채용보다 합병이나 계열사 이동일 때가 많음. 300명이 안 되는 용역·파견 회사도 뺌'],
   ['출처',`<a href="https://www.data.go.kr/data/15083277/fileData.do">국민연금공단 가입 사업장 내역</a>, ${XM.at(-1)}까지`]])}
 const low=t=>t.toLowerCase().replace(/[\s()]/g,'');
 
 /* 회사 하나: 큰 차트 둘. 날짜 줄을 끌면 둘이 같이 확대된다 */
 let now=null;
-function draw(){const c=now;delete groups.co;box.innerHTML='';const t=$(`<div class="top"><b>${c.n}</b><small>${c.g} · ${c.s}</small><button class="x">닫기</button></div>`);t.lastChild.onclick=()=>history.back();box.append(t);
- const a=Math.max(0,c.v.findIndex(q=>q!=null)),v=c.v.slice(a),x=XM.slice(a),y=yoy(v,12);
- card(box,'국민연금 가입자','단위: 명',SRC,{grp:'co',end:1,all:1,x,u:'명',f:num,tick:num,h:400,hm:330,names:false,s:[{n:'가입자',c:B,v}]});
- if(y.some(q=>q!=null))card(box,'국민연금 가입자 YoY','단위: %',SRC,{grp:'co',end:1,all:1,x,f:pct,h:330,hm:290,names:false,wide:last(c)>=1e3?1:0,s:[{n:'YoY',c:B,v:y}]})}
+function draw(){const c=now;delete groups.co;box.innerHTML='';const t=$(`<div class="top"><b>${c.n}</b><small>${c.g} · ${c.s}</small><button class="x">닫기</button></div>`);t.lastChild.onclick=()=>history.back();box.append(t);if(c.w)box.append($(`<p class="do">${c.w}</p>`));
+ const a=Math.max(0,c.v.findIndex(q=>q!=null)),v=c.v.slice(a),half=phone()&&(last(c)>=1e3||v.length>72),x=XM.slice(a),y=yoy(v,12);
+ card(box,'국민연금 가입자','단위: 명',SRC,{grp:'co',end:1,half,all:1,x,u:'명',f:num,tick:num,h:400,hm:330,names:false,s:[{n:'가입자',c:B,v}]});
+ if(y.some(q=>q!=null))card(box,'국민연금 가입자 YoY','단위: %',SRC,{grp:'co',end:1,half,all:1,x,f:pct,h:330,hm:290,names:false,wide:last(c)>=1e3?1:0,s:[{n:'YoY',c:B,v:y}]})}
 function open(c){now=c;pop.className='on';document.documentElement.style.overflow='hidden';pop.scrollTop=0;draw();const u=new URL(location);u.searchParams.set('c',c.n);history.pushState({co:1},'',u);box.querySelector('.x').focus({preventScroll:true})}
 function shut(){if(!now)return;now=null;pop.className='';box.innerHTML='';document.documentElement.style.overflow=''}
 addEventListener('popstate',()=>{const n=new URL(location).searchParams.get('c'),c=n&&D.co.find(e=>e.n==n);if(c){now=c;pop.className='on';document.documentElement.style.overflow='hidden';draw()}else shut()});
 addEventListener('keydown',e=>{if(e.key=='Escape'&&now)history.back()});
 let rz,rw=innerWidth;addEventListener('resize',()=>{if(innerWidth==rw)return;clearTimeout(rz);rz=setTimeout(()=>{rw=innerWidth;cards.forEach(e=>e.isConnected&&e.querySelector('svg')&&e.draw());if(now)draw()},150)});
 
-fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;X=[];let[y,m]=d.from.split('-').map(Number);for(;;){const s=y+'-'+String(m).padStart(2,'0');X.push(s);if(s==d.to)break;if(++m>12)m=1,y++}XM=X.map(mon);
- return site([['상장','l'],['비상장','u']].map(([g,k])=>{const C=D.co.filter(c=>c.g==g),n=s=>C.filter(c=>c.s==s).length,in_=c=>n(c.s)>1?c.s:'서비스·기타',S=ORDER.filter(s=>C.some(c=>in_(c)==s));
-  return[g,[[k+'-all','전체',p=>list(p,g)],...S.map(s=>[k+'-'+ID[ORDER.indexOf(s)],s,p=>list(p,g,s,in_)])]]}),()=>{
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;X=[];let[y,m]=d.from.split('-').map(Number);for(;;){const s=y+'-'+String(m).padStart(2,'0');X.push(s);if(s==d.to)break;if(++m>12)m=1,y++}XM=X.map(mon);D.co.forEach(c=>c.v=Array(X.length-c.v.length).fill(null).concat(c.v));
+ return site([['상장','l'],['비상장','u']].map(([g,k])=>[g,[[k,g,p=>list(p,g)]]]),()=>{
   addEventListener('hashchange',()=>{word=''});const n=new URL(location).searchParams.get('c'),c=n&&D.co.find(e=>e.n==n);if(c){const u=new URL(location);u.searchParams.delete('c');history.replaceState(null,'',u);open(c)}})
 }).catch(e=>{console.error(e);main.textContent='자료를 불러오지 못했습니다. 잠시 뒤 새로고침해 주세요.'});
 </script></body></html>
