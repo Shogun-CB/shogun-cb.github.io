@@ -53,7 +53,7 @@
 <nav id="nav"></nav><main id="main"></main></div>
 <script src="../common/samurai.js?v=1235"></script>
 <script src="map.js?v=1235"></script>
-<script src="tabs.js?v=1235"></script>
+<script src="tabs.js?v=1236"></script>
 <script>
 let D,X,SITE;const US='미국 증권거래위원회 공시',CNs='중국 거래소 공시',HK='홍콩 거래소 공시',KRs='금융감독원 공시';
 const at=(o,x=X)=>x.map(q=>o?.[q]??null),rev=n=>at(D.co[n].r),gr=n=>at(D.co[n].y),opm=n=>X.map(q=>{const e=D.co[n],r=e.r[q],o=e.o[q];return r&&o!=null&&!(n=='일루미나'&&qk(q)<qk('4Q24'))?o/r*100:null});
@@ -65,7 +65,7 @@ const PC={f:int,u:'%'};
 const say=(p,...r)=>p.append($(`<div class="say">${r.map(([b,...t])=>`<b>${b}</b><div>${t.join('<br>')}</div>`).join('')}</div>`));
 /* 막대로 금액, 바로 아래 같은 기간 YoY */
 const duo=(p,t,u,src,g,v,y,o={})=>{const f=o.f||one;card(p,t,'단위: '+u,src,{grp:g,def:40,defm:14,all:1,bar:1,u:' '+u,h:360,hm:300,wide:Math.max(...v)>=1e4?2:Math.max(...v)>=1e3?1:0,s:[{n:t,c:o.c||B,v}],...o});
- card(p,t+' YoY','단위: %',src,{grp:g,def:40,defm:14,all:1,f:pct,h:300,hm:260,names:false,wide:Math.max(...v)>=1e4?2:Math.max(...v)>=1e3?1:0,...o.y,part:o.part,x:o.x||X,s:[{n:'YoY',c:o.c||B,v:y}]})};
+ card(p,t+' YoY','단위: %',src,{grp:g,def:40,defm:14,all:1,f:pct,h:300,hm:260,names:false,wide:Math.max(...v)>=1e4?2:Math.max(...v)>=1e3?1:0,...o.y,part:o.part,x:o.x||X,s:[{n:o.n||'YoY',c:o.c||B,v:y},...(o.s2||[])]})};
 /* 여러 회사를 한 차트에: 매출, YoY, 영업이익률 */
 const comp=(p,t,ns,g,u,src,o={})=>{const k=u=='bil USD'?1e3:1,W=Math.max(...ns.flatMap(rev))/k;const b={grp:g,def:o.def||16,defm:10,x:X,h:o.h||460,hm:o.hm||420};
  card(p,t+' 매출','단위: '+u,src,{...b,u:' '+u,wide:W>=1e4?2:W>=1e3?1:0,s:L(ns,n=>rev(n).map(v=>v==null?null:v/k))});

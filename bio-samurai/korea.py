@@ -1,6 +1,6 @@
 """국내 상장사 손익계산서. 금융감독원 전자공시(OpenDART)가 분기마다 묶어 내는 파일 하나에 상장사 전부의 이번 값과 1년 전 값이 같이 들어 있다
 
-krx    kall 상장 제약·바이오 회사 전체의 매출과 영업이익률, kmed AI 의료 회사 매출, kdrug AI 신약 회사 매출
+krx    kall 상장 제약·바이오 회사 전체의 매출, 매출 YoY(합계와 한가운데 회사), 영업이익률, kmed AI 의료 회사 매출, kdrug AI 신약 회사 매출
 
 파일은 dart.mjs 가 브라우저로 받아 둔 폴더(DART_DIR)에서 읽고, 읽은 분기는 raw/korea.json 에 남긴다. 폴더가 비어 있으면 남긴 것으로만 만든다"""
 import re, statistics, tempfile, zipfile
@@ -93,6 +93,10 @@ def krx(d, raw):
     A = {q: [e for e in (val(c, q) for c in P) if e[0] is not None] for q in x}; few = {q: len(e) for q, e in A.items() if len(e) < 90}
     if few: raise RuntimeError("비어 있는 분기가 있음 %s" % few)
     d["kall"] = {"x": x, "n": len(A[x[-1]]), "v": {"매출": [round(sum(e[0] for e in A[q]) / 1e6, 2) for q in x], "매출 YoY": [yoy(P, q) for q in x], "영업이익률": [round(100 * sum(e[1] for e in A[q] if e[1] is not None) / sum(e[0] for e in A[q] if e[1] is not None), 1) for q in x]}}
+    # 합계는 큰 회사 둘이 끌고 가므로 회사들의 YoY 를 줄 세운 한가운데 값(1년 전 분기 매출 10억 원 넘는 곳만)과, 최근 1년 늘어난 매출에서 두 회사 몫을 같이 둔다
+    gap = {q: [(c, a, b) for c in P for a, _, b in [val(c, q)] if a is not None and b is not None] for q in x}
+    d["kall"]["v"]["한가운데 회사"] = [round(statistics.median(100 * (a / b - 1) for _, a, b in gap[q] if b > 1000), 1) for q in x]
+    d["kall"]["more"] = [round(sum(a - b for q in x[-4:] for c, a, b in gap[q] if c in L) / 1e6, 1) for L in (P, ("068270", "207940"))]          # [모든 회사, 셀트리온과 삼성바이오로직스] 조 원
     t = d["kall"]["v"]["매출"]; odd = [q for q, a, b in zip(x[1:], t, t[1:]) if not .75 < b / a < 1.35]
     if odd: raise RuntimeError("국내 합계가 갑자기 튐 %s" % odd)
     x = x[x.index("1Q21"):]
