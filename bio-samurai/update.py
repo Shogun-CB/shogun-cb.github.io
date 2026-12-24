@@ -1,7 +1,7 @@
 """Bio Samurai 자료 갱신. GitHub Actions(.github/workflows/bio-samurai.yml)가 돌린다.
 
 co    회사 매출·영업이익 (어닝사무라이 자료: 미국 공시, 중국·홍콩·한국 공시)
-comap 회사 지도: 단계 x 지역으로 나눈 회사 100여 곳의 최근 매출 YoY, 단계마다 한가운데 값과 1년에 버는 돈 (어닝사무라이 자료)
+comap 회사 지도: 단계 x 지역으로 나눈 회사 100여 곳의 최근 매출 YoY, 단계마다 한가운데 값과 1년에 버는 돈, 영업이익률 (어닝사무라이 자료)
 seg   사업부 매출 (미국 증권거래위원회 XBRL)
 rpo   수주잔고 (미국 증권거래위원회 XBRL)
 nhp   실험용 원숭이 미국 수입, 분기 (미국 인구조사국 통관 파일, HS 010611)
@@ -10,40 +10,21 @@ ct    새로 등록된 제약사 신약 임상, 단계별·나라별 (미국 국
 pipe  AI 로 찾은 약의 임상 일정과 승인 (ClinicalTrials.gov, openFDA)
 fda   FDA 신약 승인, 합성의약품과 바이오의약품 (openFDA)
 ai    AI 신약 논문(PubMed)과 단백질 AI 모델 다운로드(PyPI, ClickHouse 공개 창고)
-사용: python3 update.py [co comap seg rpo nhp fd ct fda pipe ai]   (없으면 전부). 한 곳이 실패하거나 숫자가 크게 줄어들면 그 자료만 전 값을 두고 실패로 남긴다
+나머지 자료는 묶음별 파일에 있다. 공용 부품은 kit.py
+firm.py   제약사·진단·국내·중국 회사 실적, 약별 매출, 연구개발비, 수주잔고
+trial.py  약 종류·병별 새 임상, 임상 기간과 중단
+trade.py  미국 의약품 수입과 관세, 제약 공장, AI 를 쓰는 회사 비중, 채용 공고
+medai.py  AI 의료기기 허가, AI 진단 회사, 혈액 암 검사
+사용: python3 update.py [co comap ... firm trial ...]   (없으면 전부. 자료 이름이나 묶음 이름). 한 곳이 실패하거나 숫자가 크게 줄어들면 그 자료만 전 값을 두고 실패로 남긴다
+받아 둔 옛 분기는 raw/묶음이름.json
 """
 import collections, concurrent.futures, csv, datetime, io, json, os, re, statistics, sys, time, urllib.error, urllib.parse, zipfile, zlib
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, "..", "tech-samurai"))
-import industry as I                                     # 공시·통관 파일 읽는 법은 테크사무라이 것을 같이 쓴다
-
-KST = datetime.timezone(datetime.timedelta(hours=9))
-TODAY = datetime.datetime.now(KST).date()
-get, cal, qkey = I.get, I.cal, I.qkey
-
-
-def load(n, d):
-    p = os.path.join(HERE, n)
-    return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else d
-
-
-def save(n, d):
-    p = os.path.join(HERE, n)
-    json.dump(d, open(p + ".t", "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":")); os.replace(p + ".t", p)
-
-
-def quarters(a, b):
-    out, (y, q) = [], (int(a[2:]), int(a[0]))
-    while True:
-        out.append("%dQ%02d" % (q, y))
-        if out[-1] == b: return out
-        q += 1
-        if q > 4: q, y = 1, y + 1
+from kit import *
+import firm, medai, trade, trial
 
 
 # ---------- 회사 실적 ----------
-ES = "https://raw.githubusercontent.com/CBturbomax/Earning-Samurai-Calendar/main/data/"
 US = {"TWST": "트위스트", "CRL": "찰스리버", "MEDP": "메드페이스", "IQV": "아이큐비아", "ICLR": "아이콘", "ILMN": "일루미나", "TXG": "10x지노믹스",
       "TMO": "써모피셔", "DHR": "다나허", "A": "애질런트", "RVTY": "레비티", "BRKR": "브루커", "RGEN": "레플리젠", "TECH": "바이오테크네",
       "RXRX": "리커전", "SDGR": "슈뢰딩거", "ABCL": "앱셀레라", "TEM": "템퍼스", "CERT": "서타라", "DNA": "깅코", "NTRA": "나테라", "GH": "가던트"}
@@ -126,7 +107,7 @@ def comap(d, raw):
             out.append(([p for p in halves(e.get("cum") or {}) if p.get("rev") is not None], c))
         return max((o for o in out if o[0]), key=lambda o: (o[0][-1]["end"], len(o[0])), default=([], ""))
     usd = lambda v, end, c: v / (1 if c == "USD" else FX[c].get(end[:4] + "-%02d" % ((int(end[5:7]) + 2) // 3 * 3)) or list(FX[c].values())[-1])
-    D, out, gone, day, G, W = d.get("co", {}), [], [], datetime.date.fromisoformat, {}, {}
+    D, out, gone, day, G, W, K = d.get("co", {}), [], [], datetime.date.fromisoformat, {}, {}, {}
     for g, *R in MAP:
         row = []
         for s in R:
@@ -142,6 +123,8 @@ def comap(d, raw):
                 if y is not None: cell.append([n, q, round(y, 1)])
                 w = W.setdefault(g, [0, 0, 0, 0]); T = P[-2 if half else -4:]; r = sum(usd(p["rev"], p["end"], c) for p in T); w[0] += 1; w[1] += r / 1e9          # 최근 1년 매출, 영업이익 (십억 달러)
                 if all(p.get("opi") is not None for p in T): w[2] += r / 1e9; w[3] += sum(usd(p["opi"], p["end"], c) for p in T) / 1e9
+                n4 = 2 if half else 4; J = [(cal(P[i]["end"]), P[i - n4 + 1:i + 1]) for i in range(n4 - 1, len(P))]          # 분기마다 '그때까지 1년' 매출과 영업이익
+                K.setdefault(g, []).append({k: (sum(usd(p["rev"], p["end"], c) for p in L), sum(usd(p["opi"], p["end"], c) for p in L)) for k, L in J if all(p.get("opi") is not None for p in L)})
                 if not half:                             # 분기마다 내는 회사는 단계별 YoY 에도 넣는다
                     A = {cal(p["end"]): p["rev"] for p in P}; Y = D.get(n, {}).get("y") or {k: 100 * (v / A[a] - 1) for k, v in A.items() for a in [k[:2] + "%02d" % (int(k[2:]) - 1)] if A.get(a, 0) > 0}
                     for k, v in Y.items(): G.setdefault(g, {}).setdefault(k, []).append(v)
@@ -154,6 +137,11 @@ def comap(d, raw):
     # 단계별 매출 YoY: 회사들의 YoY 를 줄 세운 한가운데 값. 큰 합병 한 번에 흔들리지 않는다. 회사 셋 이상, 가장 많을 때의 60% 이상이 발표한 분기만
     x = quarters("1Q19", max((q for q in G["제약사"] if len(G["제약사"][q]) > 9), key=qkey)); top = {g: max(map(len, e.values())) for g, e in G.items()}
     d["stage"] = {"x": x, "v": {g: [round(statistics.median(e[q]), 1) if len(e.get(q, [])) >= max(3, .6 * top[g]) else None for q in x] for g, e in G.items() if g not in ("유통", "AI 신약")}, "n": top}
+    # 단계별 영업이익률: 회사들의 최근 1년 영업이익 합 ÷ 매출 합. 반기에 한 번 내는 회사는 다음 발표까지 앞의 값을 쓴다
+    def marg(L, q):
+        z = [v for v in (next((e[k] for k in (q, back(q), back(q, 2)) if k in e), None) for e in L) if v]
+        return round(100 * sum(o for _, o in z) / sum(r for r, _ in z), 1) if len(z) >= max(3, min(12, .6 * len(L))) else None
+    d["marg"] = {"x": x, "v": {g: [marg(L, q) for q in x] for g, L in K.items() if g not in ("AI 신약", "진단·환자 자료")}}          # 두 단계는 새로 상장한 회사가 낄 때마다 크게 튄다
 
 
 def halves(C):
@@ -272,7 +260,7 @@ def nhp(d, raw):
         for m, r in ex.map(nhp_month, sorted(set(want))):
             if r is not None:
                 R[m] = r
-                if len(R) % 6 == 0: save("raw.json", raw); print("원숭이", m, flush=True)
+                if len(R) % 6 == 0: save("raw/base.json", raw); print("원숭이", m, flush=True)
     x = I.span("2018-01", max(R)); gone = [m for m in x if m not in R]
     if gone: print("원숭이 빠진 달(다음에 다시)", gone, flush=True)
     if I.add_m(max(R), 3) < this: raise RuntimeError("원숭이 수입이 %s에서 멈춤" % max(R))
@@ -316,29 +304,7 @@ def fd(d, raw):
     d["fd"] = {"x": x, "v": [R.get(q, [None] * 3)[0] for q in x], "n": [R.get(q, [None] * 3)[1] for q in x], "b": [R.get(q, [None] * 3)[2] for q in x]}
 
 
-# ---------- 끝난 분기 ----------
-def done(days):
-    """분기가 끝나고 days 일이 지난 가장 최근 분기"""
-    t = TODAY - datetime.timedelta(days=days); q, y = (t.month - 1) // 3, t.year
-    return "%dQ%02d" % ((q, y % 100) if q else (4, y % 100 - 1))
-
-
-def ends(q):
-    """분기의 첫날과 마지막 날"""
-    y, m = 2000 + int(q[2:]), int(q[0]) * 3
-    return datetime.date(y, m - 2, 1), datetime.date(y + m // 12, m % 12 + 1, 1) - datetime.timedelta(days=1)
-
-
-grow = lambda v: [round(100 * (x / v[i - 4] - 1), 1) if i > 3 and x is not None and v[i - 4] else None for i, x in enumerate(v)]
-
-
 # ---------- 새로 등록된 임상 ----------
-CT = "https://clinicaltrials.gov/api/v2/studies?"
-
-
-def phase(s):
-    """1·2상을 묶은 시험은 2상, 2·3상을 묶은 시험은 3상"""
-    ph = s.get("designModule", {}).get("phases", []); return 3 if "PHASE3" in ph or "PHASE4" in ph else 2 if "PHASE2" in ph else 1
 
 
 AREA = {"United States": "미국", "China": "중국", "Australia": "호주", "South Korea": "한국", "Korea, Republic of": "한국", "Japan": "일본",
@@ -524,23 +490,31 @@ def ai(d, raw):
 
 
 JOBS = [co, comap, seg, rpo, nhp, fd, ct, fda, pipe, ai]
+PART = {"base": JOBS, **{m.__name__: m.JOBS for m in (firm, trial, trade, medai)}}          # 묶음마다 받아 둔 옛 분기를 raw/이름.json 에 따로 둔다
 size = lambda o: sum(map(size, o.values() if isinstance(o, dict) else o)) if isinstance(o, (dict, list)) else o not in (None, 0, "")
 
 
+def shrunk(old, new):
+    """전보다 숫자가 열에 하나 넘게 줄어든 자료. 자료를 준 곳이 빈 답을 보낸 것이다"""
+    each = lambda o: o.items() if isinstance(o, dict) else enumerate(o) if isinstance(o, list) else ()
+    return ["%s %s" % (k, m) for k, v in old.items() if k in new and new[k] != v for m, e in each(v) if (m in new[k] if isinstance(v, dict) else m < len(new[k])) and size(new[k][m]) < .9 * size(e)]
+
+
 def main():
-    want = sys.argv[1:]; d, raw, bad = load("data.json", {}), load("raw.json", {}), []
-    for j in JOBS:
-        if set(want) - {"force"} and j.__name__ not in want: continue
-        t = time.time(); k = j.__name__; old = json.loads(json.dumps({n: d[n] for n in ({"comap": ["map", "stage", "pool"]}.get(k, [k])) if n in d}))
-        try:
-            j(d, raw); less = [m for n, v in old.items() for m in (v if isinstance(v, dict) else range(len(v))) if m in d[n] or isinstance(m, int) if size(d[n][m]) < .9 * size(v[m])]
-            if less and "force" not in want: raise RuntimeError("전보다 숫자가 줄어듦 %s" % less)          # 자료를 준 곳이 빈 답을 보낸 것. 일부러 줄인 것이면 force 를 붙여 돌린다
-            print(k, "%.0f초" % (time.time() - t), flush=True)
-        except Exception as e:
-            d.update(old)
-            bad.append("%s: %s" % (k, e)); print("실패", bad[-1], flush=True)
-        save("raw.json", raw)
-    if json.loads(json.dumps(d)) != load("data.json", {}): d["at"] = datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"); save("data.json", d)
+    want, force = set(sys.argv[1:]) - {"force"}, "force" in sys.argv; d, bad = load("data.json", {}), []
+    for part, jobs in PART.items():
+        raw = load("raw/%s.json" % part, {})
+        for j in jobs:
+            if want and not want & {part, j.__name__}: continue
+            t, k, old = time.time(), j.__name__, json.loads(json.dumps(d))
+            try:
+                j(d, raw); d = json.loads(json.dumps(d)); less = shrunk(old, d)
+                if less and not force: raise RuntimeError("전보다 숫자가 줄어듦 %s" % less)          # 일부러 줄인 것이면 force 를 붙여 돌린다
+                print(k, "%.0f초" % (time.time() - t), flush=True)
+            except Exception as e:
+                d = old; bad.append("%s: %s" % (k, e)); print("실패", bad[-1], flush=True)
+            save("raw/%s.json" % part, raw)
+    if d != load("data.json", {}): d["at"] = datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"); save("data.json", d)
     else: print("새 숫자 없음")
     if bad: sys.exit("받지 못한 곳: " + " / ".join(bad))
 
