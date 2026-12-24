@@ -146,35 +146,27 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import sys,re,time,json,subprocess
+    import sys,re,time,json,subprocess,os
     sys.path.insert(0,'tech-samurai')
     from industry import sec_docs, flat, get
     from live import filing
-    j=json.loads(get("https://data.sec.gov/submissions/CIK0002120882.json"))["filings"]["recent"]
-    for i in range(len(j["form"])): print(j["form"][i],j["filingDate"][i],j["reportDate"][i],j["accessionNumber"][i],j["primaryDocument"][i],j["size"][i])
-    try:
-        f=json.loads(get("https://data.sec.gov/api/xbrl/companyfacts/CIK0002120882.json"))["facts"]
-        for ns in f:
-            for k in f[ns]:
-                if re.search("(?i)PropertyPlant.*(Invest|Purch|Pay)|Purchase.*Property",k): print(ns,k,[ (u,[(z.get("start"),z["end"],z["val"],z["form"]) for z in v[-8:]]) for u,v in f[ns][k]["units"].items()])
-    except Exception as e: print("facts",e)
-    print(subprocess.run("which pdftotext google-chrome",shell=True,capture_output=True,text=True).stdout)
-    for u in ("https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2026-results","https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2025-results","https://news.samsung.com/global/samsung-electronics-announces-third-quarter-2019-results",
-              "https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2026_3Q_conference_eng.pdf","https://images.samsung.com/is/content/samsung/assets/global/ir/docs/2025_3Q_conference_eng.pdf","https://www.samsung.com/global/ir/financial-information/earnings-release/",
-              "https://investor.tsmc.com/english/quarterly-results/2026/q3","https://www.skhynix.com/ir/UI-FR-IR06"):
-        try:
-            b=get(u,timeout=30,tries=1) if True else 0
-            print("OK",u,len(b),b[:8])
-            if b[:4]!=b"%PDF":
-                t=flat(b)
-                for x in list(re.finditer(r"(?i)capital expenditure|capex",t))[:4]: print("   ",t[max(0,x.start()-200):x.start()+350])
-                print("   links",re.findall(r'https?://[^"\']+?\.pdf',b.decode("utf8","replace"))[:12])
-            else: open("/tmp/"+u.split("/")[-1],"wb").write(b)
-        except Exception as e: print("ERR",u,str(e)[:160])
-    subprocess.run("which pdftotext || (sudo apt-get update -qq; sudo apt-get install -y -qq poppler-utils) >/dev/null 2>&1",shell=True)
-    import glob
-    for p in glob.glob("/tmp/*conference*.pdf"):
-        t=subprocess.run(["pdftotext","-layout",p,"-"],capture_output=True,text=True).stdout
-        print("##",p,len(t))
-        for x in list(re.finditer(r"(?i)capex|purchase of pp|capital expend|facilit",t))[:8]: print(">>",t[max(0,x.start()-300):x.start()+400])
+    def F(cik,acc): return flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(cik,acc)))
+    for a in ("0001193125-26-436872","0001193125-26-435019","0001193125-26-435015","0001193125-26-435008","0001193125-26-434994","0001193125-26-430986","0001193125-26-461909","0001193125-26-476869","0001193125-26-321989","0001193125-26-311230","0001193125-26-354777","0001193125-26-356133"):
+        t=F(2120882,a); print("==",a,len(t),t[600:900])
+        for x in list(re.finditer(r"(?i)(?:acquisition|purchase)s? of property|capital expenditure|capex",t))[:5]: print("   >",t[max(0,x.start()-150):x.start()+260])
+    js=r'''
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch({channel:'chrome'}),c=await b.newContext({acceptDownloads:true,locale:'ko-KR'}),p=await c.newPage();
+await p.goto('https://opendart.fss.or.kr/disclosureinfo/fnltt/dwld/main.do',{timeout:60000});await p.waitForSelector('[onclick*="_PL_"]',{state:'attached'});
+const L=await p.$$eval('[onclick*=".zip"]',L=>L.map(e=>(e.getAttribute('onclick').match(/20\d\d_\dQ_[A-Z]+_\d+\.zip/)||[])[0]).filter(Boolean));console.log(L.filter(x=>/_CF_/.test(x)).join(' '));
+const n=L.find(x=>/_CF_/.test(x));const w=p.waitForEvent('download',{timeout:100000});await p.evaluate(n=>download_ext002('','','',n),n);await(await w).saveAs('/tmp/cf.zip');await b.close()})()'''
+    open("/tmp/d.js","w").write(js)
+    r=subprocess.run("cd /tmp && PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD=1 npm i --silent --no-save --prefix /tmp/pw playwright@1.63.0 && NODE_PATH=/tmp/pw/node_modules timeout 60 node d.js",shell=True,capture_output=True,text=True); print(r.stdout[-3000:],r.stderr[-600:])
+    if os.path.exists("/tmp/cf.zip"):
+        import zipfile
+        z=zipfile.ZipFile("/tmp/cf.zip")
+        for i in z.namelist():
+            t=z.read(i).decode("cp949","replace").split("\n"); print(i.encode("cp437","replace").decode("cp949","replace") if False else i,len(t)); 
+            print(t[0])
+            for l in t:
+                if ("[005930]" in l or "[000660]" in l) and "유형자산" in l: print(l)
 globals()[sys.argv[1]]()
