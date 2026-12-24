@@ -1,11 +1,11 @@
 """제약사와 바이오 벤처의 돈. 모두 미국 증권거래위원회(SEC) 공시
 
-pill   약별 매출: glp 비만·당뇨 약, mod 새 기술 약, vac 백신 (제약사 XBRL, 노보노디스크·사노피·아스트라제네카 발표문)
+pill   약별 매출: glp 비만·당뇨 주사, oral 먹는 비만·당뇨 약, mod 새 기술 약, vac 백신 (제약사 XBRL, 노보노디스크·사노피·아스트라제네카 발표문)
 spend  제약사 돈 쓰는 곳: rd 회사별 연구비, rdall 상장 제약·바이오 전체 연구비, use 돈을 쓴 곳, buy 회사·신약 후보를 사는 데 쓴 돈, cap 공장·설비,
        per 신약 하나에 들어간 연구비, aish 전체 연구비에서 AI 신약회사 몫
 stk    바이오 상장: ipon 건수, ipov 주식으로 모은 돈 (공시 목록과 투자설명서)
 ma     상장 바이오 인수: man 건수, mav 금액 (공개매수 답변서와 합병 주주총회 안내서)
-cash   바이오의 현금: runm 버틸 수 있는 달, runs 1년치가 안 남은 회사 비율, runt 중소 바이오가 쥔 돈 (전 회사 XBRL)
+cash   바이오의 현금: runm 버틸 수 있는 달, runs 1년치가 안 남은 회사 비율, runt 중소 바이오가 쥔 돈, runn 보고서를 낸 회사 수 (전 회사 XBRL)
 cro    임상 대행사 새 일감 ÷ 매출 (실적 발표문)
 make   바이오의약품 공장이 사는 소모품과 장비 (다나허 보고서)
 
@@ -180,6 +180,17 @@ def dupi(raw):
     return R["v"]
 
 
+def foun(raw):
+    """일라이릴리의 먹는 비만약 파운다요 매출. 분기 보고서는 따로 안 적고 실적 발표문 표에만 나온다"""
+    R = raw.setdefault("foun", {"seen": [], "v": {}})
+    for day, acc in news(59478, "2026-07"):
+        if acc in R["seen"]: continue
+        m = re.search(r"Foundayo (?:\(\w\) )*\$? ?([\d,]+) ", full(59478, acc))
+        if m: R["v"][back(qof(day), 1)] = num(m[1])
+        R["seen"].append(acc)
+    return R["v"]
+
+
 def enh(raw):
     """엔허투 전 세계 매출. 아스트라제네카 실적 발표문(6-K)에 다이이치산쿄 몫까지 더한 올해 누적이 한 문장으로 나온다. 2022년까지는 일본을 뺀 값"""
     R = raw.setdefault("enh", {"seen": [], "v": {}}); V = R["v"]
@@ -212,11 +223,11 @@ def show(d, k, v, start, nd=0, scale=1.0, late=80, low=0.0, jump=0.0, need=None)
 
 def pill(d, raw):
     Q = {w: quarter(s) for w, s in xb(raw).items() if any(w in o for o in DRUG.values())}
-    Q.update(novo(raw)); Q["듀피젠트"], Q["엔허투"] = dupi(raw), enh(raw)
+    Q.update(novo(raw)); Q["듀피젠트"], Q["엔허투"], Q["파운다요"] = dupi(raw), enh(raw), foun(raw)
     def add(*n, base=None): return {q: sum(Q[w].get(q, 0) for w in n) for q in (Q[base] if base else set().union(*(Q[w] for w in n)))}
     pick = lambda *n: {w: Q[w] for w in n}
-    F = ("마운자로", "젭바운드", "오젬픽", "위고비", "위고비 알약", "리벨서스", "트루리시티")
-    show(d, "glp", pick(*F), "1Q18", 2, 1e3, jump=2.5)
+    show(d, "glp", pick("마운자로", "젭바운드", "오젬픽", "위고비"), "1Q18", 2, 1e3, jump=2.5)
+    show(d, "oral", pick("리벨서스", "위고비 알약", "파운다요"), "1Q20", jump=4)
     two = add("블린사이토", "텍베일리", "탈베이", "리브리반트", "엡킨리")          # 블린사이토가 분기마다 따로 적히기 시작한 1Q23부터. 임델트라는 4Q25 값이 따로 안 나와 뺐다
     show(d, "mod", {"RNA 간섭": Q["RNA 간섭약"], "ADC": add("엔허투", "트로델비"), "이중항체": {q: v for q, v in two.items() if q in Q["블린사이토"]}, "CAR-T": add("카빅티", "예스카타·테카투스", "브레얀지"), "유전자가위": Q["카스게비"]}, "1Q18", 2, 1e3, jump=4)
     show(d, "vac", pick("가다실", "프리베나", "홍역·수두 백신"), "1Q18", 2, 1e3, jump=4)
@@ -417,6 +428,7 @@ def cash(d, raw):
     d["runm"] = {"x": x, "v": {"버틸 수 있는 달": col(0, nd=1)}}
     d["runs"] = {"x": x, "v": {"1년치가 안 남은 회사": col(1), "2년치 넘게 남은 회사": col(2)}}
     d["runt"] = {"x": x, "v": {"중소 바이오가 쥔 돈": col(5, 1e3, 1)}}
+    d["runn"] = {"x": x, "v": {"제약·바이오 회사": col(4)}}
 
 
 # ---------- 연구비 ----------

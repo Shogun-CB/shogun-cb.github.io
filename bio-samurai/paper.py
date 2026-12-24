@@ -152,7 +152,8 @@ def pfirm(d, raw):
     S = {"대형 제약사 16곳": big + NR, **{n: any_("ad", *v) + NR for n, v in FIRM.items()}}
     A = tally(raw, "pfirm", S, x); B = tally(raw, "pfirm", {n + "+": w + " AND " + AIW for n, w in S.items()}, x)
     sane("제약사 논문", A["대형 제약사 16곳"], 1000)
-    d["pfirm"] = {"x": x[3:], "v": {n: year(B[n + "+"], A[n]) for n in S}}
+    w = STEP["전체 논문"] + NR; T = tally(raw, "pstep", {"전체 논문": w, "전체 논문+": w + " AND " + AIW}, x)          # 견줄 기준선. 단계별 비율(pstep)에서 센 것을 그대로 쓴다
+    d["pfirm"] = {"x": x[3:], "v": {**{n: year(B[n + "+"], A[n]) for n in S}, "전체 논문": year(T["전체 논문+"], T["전체 논문"])}}
 
 
 # ---------- 검사 종류별 AI 비율 ----------
