@@ -150,11 +150,13 @@ def jp():
     sys.path.insert(0,"tech-samurai")
     from industry import sec_docs, flat
     from live import filing
-    for n,c,days,p in (("깃랩",1653482,("2023-09-06","2024-09-04"),r"Net Retention R ?ate"),("테너블",1660280,("2022-08-03","2023-08-02","2022-05-05","2021-11-03"),r"[Dd]ollar-based net expansion rate"),("클라우드플레어",1477333,("2020-03-04",),r"net retention rate")):
-        for form, day, rep, acc, doc, _ in sec_docs(c, ("10-Q","10-K")):
-            if day in days:
-                t=flat(filing(c,acc)); print("@@",n,form,day,rep)
-                for m in re.finditer(p,t):
-                    s=t[m.start():m.end()+190]
-                    if re.search(r"\d{3}(\.\d)? ?%",s): print("   ",t[max(0,m.start()-120):m.end()+190])
+    for n,c in (("세일즈포스",1108524),("서비스나우",1373715),("어도비",796343),("스노우플레이크",1640147),("팔란티어",1321655),("데이터독",1561550),("클라우드플레어",1477333)):
+        L=sorted(sec_docs(c,("10-Q","10-K")),key=lambda a:a[1])
+        for form, day, rep, acc, doc, _ in L[-1:]+L[-5:-4]+[a for a in L if a[2][:7] in("2022-06","2022-07","2022-05","2020-09","2020-10")]:
+            t=flat(filing(c,acc)); print("@@",n,form,day,rep); k=0
+            for m in re.finditer(r"[Rr]emaining (?:performance obligations?|deal value)|RPO",t):
+                s=t[m.start():m.end()+230]
+                if re.search(r"\$ ?[\d.,]+ ?(million|billion)|\$ [\d,.]{4,}",s): 
+                    print("   ",t[max(0,m.start()-60):m.end()+230]); k+=1
+                    if k>2: break
 globals()[sys.argv[1]]()
