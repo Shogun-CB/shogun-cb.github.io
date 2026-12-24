@@ -151,26 +151,18 @@ def jp():
     from industry import sec_docs, flat, get
     from live import filing
     def F(cik,acc): return flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(cik,acc)))
-    k=sec_docs(1280452,("8-K","10-K","10-Q"))
-    n=0
-    for f,day,rep,acc,doc,items in reversed(k):
-        if f=="8-K" and "2.02" in items and day>"2025-01" :
-            t=F(1280452,acc)
-            print("==8K",day)
-            for x in list(re.finditer(r"[^.]{0,60}(?:Enterprise Data|Communications) [^.]{0,40}(?:revenue|end market)[\s\S]{0,420}",t))[:3]: print("  >",x[0][:480])
-        if f=="10-K" and day>"2026":
-            t=F(1280452,acc); print("==10K",day)
-            for x in list(re.finditer(r"Enterprise Data",t))[:5]: print("  >",t[max(0,x.start()-200):x.start()+450])
-        if f=="10-Q" and day>"2026-10":
-            t=F(1280452,acc); print("==10Q",day)
-            for x in list(re.finditer(r"(?i)(?:enterprise data|communications)[^.]{0,80}(?:increase|due to|driven)",t))[:5]: print("  >",t[max(0,x.start()-200):x.start()+500])
-            for x in list(re.finditer(r"(?i)reclassif",t))[:3]: print("  RC",t[max(0,x.start()-200):x.start()+300])
-    for nm,cik in (("TI",97476),("onsemi",1097864),("ADI",6281),("Vicor",751978),("Navitas",1821769),("AOS",1387467)):
-        q=[z for z in sec_docs(cik,("8-K","10-Q")) if z[1]>"2026-08" and (z[0]=="10-Q" or "2.02" in z[5])]
-        for z in q[-2:] if len(q)>1 else q:
-            t=F(cik,z[3]); print("==",nm,z[0],z[1])
-            for x in list(re.finditer(r"(?i)data ?center",t))[:60]:
-                s=t[max(0,x.start()-120):x.start()+200]
-                if re.search(r"\$ ?\d|\d+ ?%",s): print("  ",s); 
-        time.sleep(.1)
+    for nm,cik,since in (("onsemi",1097864,"2025-02"),("ADI",6281,"2025-08"),("TI",97476,"2026-01"),("Vicor",751978,"2026-07")):
+        q=[z for z in sec_docs(cik,("8-K","10-Q","10-K")) if z[1]>since and (z[0]!="8-K" or "2.02" in z[5])]
+        for z in q:
+            t=F(cik,z[3]); print("==",nm,z[0],z[1],z[2])
+            seen=set()
+            for x in re.finditer(r"(?i)(?:AI )?data ?center[*\d() ]{0,6}\$? ?[\d,.]+ [^A-Za-z]{0,90}|(?i:data center)[^.]{0,120}(?:revenue|sales)[^.]{0,80}\d+ ?%",t):
+                s=x[0][:230]
+                if s in seen: continue
+                seen.add(s)
+                if len(seen)<4: print("  ",t[max(0,x.start()-260):x.start()],"##",s)
+            if not seen:
+                m=re.search(r"(?i)(?:end[- ]markets?|by end market)[^a-z]{0,40}(?:industrial|automotive) \$? ?[\d,.]+[\s\S]{0,300}",t)
+                if m: print("  M",m[0][:380])
+            time.sleep(.1)
 globals()[sys.argv[1]]()
