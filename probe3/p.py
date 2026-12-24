@@ -146,22 +146,14 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import re, json, time, sys
+    import re, sys
     sys.path.insert(0, 'tech-samurai')
     import industry as I
-    T = "RevenueRemainingPerformanceObligation"
-    for n, c in (("CDNS", 813672), ("SNPS", 883241)):
-        for f in I.concept(c, T): print(n, 'TAG', f["end"], f["val"], f["form"], f["filed"], f.get("fy"), f.get("fp"))
-    for n, c in (("CDNS", 813672), ("SNPS", 883241)):
+    for c, reps in ((883241, ("2024-01-31", "2024-04-30", "2025-07-31", "2026-07-31", "2026-10-31")), (813672, ("2026-03-31", "2026-09-30"))):
         for form, day, rep, acc, doc, _ in I.sec_docs(c, ("10-Q", "10-K")):
-            if day < "2018-01-01": continue
+            if rep not in reps: continue
             x = I.flat(I.get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s" % (c, acc.replace("-", ""), doc)))
-            s = []
-            last = -999
-            for m in re.finditer(r"[Bb]acklog|unsatisfied|remaining performance obligations", x):
-                if m.start() - last < 350: continue
-                seg = x[max(0, m.start() - 160):m.start() + 330]
-                if re.search(r"\$ ?[\d.]+ (b|m)illion", seg): s.append(seg); last = m.start()
-            print("##", n, form, rep, I.cal(rep), len(x)); [print("   -", z) for z in s[:4 if form == "10-K" else 2]]
-            time.sleep(.15)
+            print("##", c, rep, form)
+            for p, k in ((r"Ansys (?:Merger|acquisition)|acquisition of A[Nn][Ss][Yy][Ss]", 1), (r"discontinued operations", 2), (r"Software Integrity (?:segment|business)", 2), (r"Hexagon", 3), (r"[Bb]acklog|unsatisfied performance obligations", 4), (r"divest", 3), (r"non-cancell?able FSA|Flexible Spending", 2)):
+                for m in list(re.finditer(p, x))[:k]: print("   *", p[:14], "|", x[max(0, m.start() - 150):m.start() + 330])
 globals()[sys.argv[1]]()
