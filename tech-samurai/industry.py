@@ -1889,18 +1889,14 @@ def util(d, raw):
         n, dd = int(day[5:7]), int(day[8:])
         if acc in A or day < "2018-04-15" or not (n % 3 == 1 and dd >= 14 or n % 3 == 2 and dd <= 10): continue
         t = flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(1033767, acc)))
-        m = re.search(r"utilization (?:rate )?[^.%]{0,60}?(?<!\d)(\d{2,3})%(\+)?", t, re.I) if re.search(r"gross margin", t, re.I) else None
+        m = re.search(r"Overview.{0,400}?capacity utilization rate: (\d{2,3})%(\+)?" if day > "2019-10-01" else r"(?:overall utilization rate of|utilization reached|Utilization rate (?:reached|was|increased to)) (\d{2,3})%(\+)?", t, re.I)
+        if not m and re.search(r"Quarter 20\d\d Overview", t): raise RuntimeError("UMC %s 실적 보도자료에서 가동률을 못 읽음" % day)
         k = (n - 1) // 3
         A[acc] = m and ["UMC", "%dQ%02d" % (k or 4, (int(day[:4]) - (not k)) % 100), int(m[1]), bool(m[2])]
         if m: print(day, A[acc], t[max(0, m.start() - 20):m.end() + 10], flush=True)
         time.sleep(.12)
-    H = {"User-Agent": U.UA, "X-Requested-With": "XMLHttpRequest", "Referer": "https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=en"}
-    def hk(u, q=None):
-        for i in range(4):
-            try: return urllib.request.urlopen(urllib.request.Request("https://www1.hkexnews.hk" + u + ("?" + urllib.parse.urlencode(q) if q else ""), headers=H), timeout=60).read()
-            except OSError:
-                if i == 3: raise
-                time.sleep(5 * (i + 1))
+    hk = lambda u, q=None: get("https://www1.hkexnews.hk" + u + ("?" + urllib.parse.urlencode(q) if q else ""),
+                               headers={"X-Requested-With": "XMLHttpRequest", "Referer": "https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=en"})
     N = {"FIRST": 1, "SECOND": 2, "THIRD": 3, "FOURTH": 4, "MARCH": 1, "JUNE": 2, "SEPTEMBER": 3, "DECEMBER": 4}
     seen = []
     for name, sid, title, pat in (
@@ -1915,11 +1911,8 @@ def util(d, raw):
             import pypdf
             a, b = m.groups(); y, n = (int(a), N[b]) if a.isdigit() else (int(b), N[a])
             t = re.sub(r"\s+", " ", " ".join(p.extract_text() for p in pypdf.PdfReader(io.BytesIO(hk(f))).pages))
-            g = re.search(pat, t)
-            if name != "SMIC":
-                o = re.search(pat.replace("(?:Overall capacity|Capacity)", "Overall capacity"), t)
-                g = o or g
-            if not g: raise RuntimeError("%s %dQ%d 공시에서 가동률을 못 읽음" % (name, n, y))
+            g = re.search(pat.replace("(?:Overall capacity|Capacity)", "Overall capacity"), t) or re.search(pat, t)
+            if not g: raise RuntimeError("%s %dQ%d 공시에서 가동률을 못 읽음 %s" % (name, n, y, [t[max(0, z.start() - 150):z.end() + 150] for z in re.finditer("tilization", t)][:6]))
             v = [float(z) for z in g.groups()]
             A[f] = [name, "%dQ%02d" % (n, y % 100)] + (v if name == "SMIC" else [v[0], v[2], v[1]])      # 이번, 앞 분기, 1년 전
             print(A[f], flush=True)
