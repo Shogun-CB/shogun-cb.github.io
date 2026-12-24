@@ -26,6 +26,7 @@ eci     에포크 AI(CC BY 4.0): AI 모델 벤치마크 종합 점수, 그달까
 hub     허깅페이스 모델 목록: 공개 모델을 고쳐 올린 사람 수, 바탕이 된 모델별
 csco    어닝사무라이가 모은 시스코 보안 매출
 fcf     미국 증권거래위원회: 보안 6사 현금흐름과 직원 주식 보상이 매출에서 차지하는 비중
+nrr     미국 증권거래위원회 분기·연간 보고서: 보안·소프트웨어 회사의 순매출유지율(NRR)
 cust    미국 증권거래위원회 공시 문장: 1년에 10만 달러 넘게 내는 고객 수(루브릭·센티넬원)
 lease   미국 증권거래위원회 공시 문장: 빅테크가 맺어 놓고 아직 시작하지 않은 리스 약정
 nvsup   미국 증권거래위원회 공시 문장: 엔비디아가 부품·생산 능력에 쓰기로 약속한 돈
@@ -562,7 +563,8 @@ SCO = {"팔로알토": ("PANW", 1327567), "포티넷": ("FTNT", 1262039), "크�
 def csco(d, raw):
     s = {}
     for f in ("segments.json", "segments_sec.json", "segments_edgar.json"):      # 뒤에 읽은 정기보고서가 앞선다
-        t = es(f)["CSCO"]
+        t = es(f).get("CSCO") or {}
+        if "names" not in t: continue                                            # 새 양식으로 다시 받기 전에는 빈 칸으로 온다. 값이 줄면 keep 이 막는다
         i = t["names"].index("Security") + 1
         s.update({cal(p[0]): p[i] for p in t["pts"] if p[i] and p[0] >= "2018-02-01"})
     d["csco"] = keep(d.get("csco"), table({"시스코 보안": s}), "csco")
@@ -622,6 +624,46 @@ def cust(d, raw):
             print("큰 고객", n, day, q, g and g[0][-90:], flush=True)
             time.sleep(.25)
     d["cust"] = keep(d.get("cust"), table(A, 1, "1Q23"), "cust")
+
+
+_P = r"(\d{2,3}(?:\.\d)?) ?%"
+_T = r"(?: \( ?\d ?\))? ?" + _P + r"(?: " + _P + r")?(?: " + _P + r")?(?! ?%)"       # 표: 이번, 1년 전, 2년 전
+NRR = {"보안": {"클라우드플레어": (1477333, [r"net retention rates (?:for the three months ended [^.]{10,90}? )?were " + _P + r"(?:, " + _P + r")?,? and " + _P, r"net retention rates for the three months ended [^.]{10,90}? were (\d+)% for each"]),
+                 "넷스코프": (2063196, [r"Dollar-based net retention rate" + _T]),
+                 "세일포인트": (2030781, [r"Dollar-based net retention rate" + _T, r"net retention rate has (?:increased|decreased|remained[a-z ]*)[^.%]{0,20}?" + _P + r" as of [^%]{5,45}?from " + _P, r"net retention rate has remained[a-z ]*? at " + _P + r" as of both",
+                                      r"net retention rate from \d+% as of [A-Z][a-z]+ \d+, 20\d\d to " + _P]),
+                 "옥타": (1660134, [r"Dollar-[Bb]ased [Nn]et [Rr]etention [Rr]ate for the trailing 12 months ended" + _T]),
+                 "테너블": (1660280, [r"Dollar-based net expansion rate" + _T]),
+                 "퀄리스": (1107843, [r"net dollar expansion rates? (?:were|was) " + _P + r"(?: and " + _P + r")?"])},
+       "소프트웨어": {"스노우플레이크": (1640147, [r"Net revenue retention rate(?: \( ?\d ?\))? ?" + _P]),
+                    "깃랩": (1653482, [r"Net Retention R ?ate w ?as " + _P + r"(?: and " + _P + r")?"]),
+                    "다이나트레이스": (1773383, [r"Dollar-based net retention rate" + _T])}}
+
+
+def nrr(d, raw):
+    """순매출유지율(NRR): 1년 전부터 있던 고객이 지금 쓰는 돈 ÷ 그때 쓰던 돈. 분기·연간 보고서의 표와 문장에서 읽는다.
+    1년 전 값도 같이 적히므로 가장 나중 보고서의 숫자를 쓴다. '120% 이상'처럼 뭉뚱그린 값은 쓰지 않는다"""
+    from live import filing
+    A, out = raw.setdefault("nrr", {}), {}
+    for g, cs in NRR.items():
+        S = {}
+        for n, (c, pats) in cs.items():
+            o = A.setdefault(n, {})
+            for form, day, rep, acc, doc, _ in sec_docs(c, ("10-Q", "10-K")):
+                if acc in o or day < "2018-10-01": continue
+                t = flat(filing(c, acc)); m = next((m for p in pats for m in [re.search(p, t)] if m), None)
+                v = [float(z) for z in m.groups() if z] if m else []
+                if any(not 80 <= z <= 200 for z in v): raise RuntimeError("%s %s NRR 값이 이상함 %s" % (n, day, m[0]))
+                if n == "클라우드플레어" and "for each" in t[m.end() - 9:m.end() + 9] if m else False: v = v * 3
+                o[acc] = [rep, v]
+                print("NRR", n, form, day, cal(rep), v, "| " + m[0][-110:] if m else "못 읽음", flush=True)
+                time.sleep(.15)
+            q = {}
+            for rep, v in sorted(o.values()):
+                for i, z in enumerate(v): q["%s%02d" % (cal(rep)[:2], int(cal(rep)[2:]) - i)] = z
+            S[n] = q
+        out[g] = table(S, 1, "3Q18")
+    d["nrr"], d["nrrs"] = keep(d.get("nrr"), out["보안"], "nrr"), keep(d.get("nrrs"), out["소프트웨어"], "nrrs")
 
 
 # ---------- 공시 문장 속 약정 ----------
@@ -1258,7 +1300,7 @@ def seg(d, raw):
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
 def stale(d):
@@ -1272,7 +1314,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
