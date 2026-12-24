@@ -41,7 +41,7 @@ jobs:
       - name: 올리기
         if: always() && steps.up.outcome != 'skipped'
         run: |
-          F="bio-samurai/data.json bio-samurai/raw"
+          F="bio-samurai/data.json bio-samurai/raw"; B=$(git rev-parse HEAD)
           git add $F
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
@@ -51,7 +51,10 @@ jobs:
           for i in 1 2 3 4; do
             git commit -qm "바이오사무라이: 자료 갱신"
             git push -q origin HEAD:$GITHUB_REF_NAME && exit 0
-            git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
+            git fetch -q origin $GITHUB_REF_NAME
+            # 도는 동안 수집기나 자료가 새로 올라왔으면 이번 것이 옛것이다. 덮지 않고 버린다
+            if ! git diff --quiet $B FETCH_HEAD -- $F 'bio-samurai/*.py'; then echo "그 사이 수집기나 자료가 바뀌어 이번에 받은 것은 버림"; exit 0; fi
+            git reset -q --hard FETCH_HEAD
             cp -r /tmp/bio/bio-samurai .
             git add $F
           done

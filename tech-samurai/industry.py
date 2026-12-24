@@ -33,6 +33,7 @@ gast    미국 증권거래위원회 10-Q·10-K·8-K: GE버노바 가스터빈 �
 mpsv    미국 증권거래위원회 8-K: 모놀리식파워 용도별 매출(데이터센터, PC·스토리지, 자동차, 통신, 산업, 소비자 가전)
 fabc    미국 증권거래위원회 6-K·10-Q, 삼성전자 IR 발표 자료, 전자공시: 삼성전자·TSMC·SK하이닉스·마이크론·인텔 분기 설비투자
 pltr    미국 증권거래위원회 10-Q·10-K·8-K: 팔란티어 부문별 매출(미국·해외, 민간·정부)과 신규 계약액
+util    미국 증권거래위원회 6-K, 홍콩거래소 분기 실적 공시: 파운드리 공장 가동률(UMC·SMIC·화홍반도체)
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
 metad   미국 증권거래위원회 8-K·10-Q: 메타 광고 매출, 광고 노출 수·평균 단가 증감률
 gads    미국 증권거래위원회 10-Q: 구글 검색 광고 클릭 수·클릭당 단가 증감률, 검색 매출
@@ -1879,10 +1880,68 @@ def seg(d, raw):
         d[k] = keep(d.get(k), t, k)
 
 
+def util(d, raw):
+    """파운드리 공장 가동률(%). UMC 는 실적 보도자료(6-K), SMIC·화홍반도체는 홍콩거래소 분기 실적 공시.
+    각 분기 값은 그 분기 보고서에 처음 적힌 값을 쓴다. UMC 가 "100%+"로만 적은 분기는 100 으로 두고 over 에 따로 적어 화면에서 "100%+"로 보인다"""
+    from live import filing
+    A = raw.setdefault("util", {})
+    for form, day, rep, acc, doc, _ in sec_docs(1033767, ("6-K",)):
+        n, dd = int(day[5:7]), int(day[8:])
+        if acc in A or day < "2018-04-15" or not (n % 3 == 1 and dd >= 14 or n % 3 == 2 and dd <= 10): continue
+        t = flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(1033767, acc)))
+        m = re.search(r"Overview.{0,400}?capacity utilization rate: (\d{2,3})%(\+)?" if day > "2019-10-01" else r"(?:overall utilization rate of|utilization reached|Utilization rate (?:reached|was|increased to)) (\d{2,3})%(\+)?", t, re.I)
+        if not m and re.search(r"Quarter 20\d\d Overview", t): raise RuntimeError("UMC %s 실적 보도자료에서 가동률을 못 읽음" % day)
+        k = (n - 1) // 3
+        A[acc] = m and ["UMC", "%dQ%02d" % (k or 4, (int(day[:4]) - (not k)) % 100), int(m[1]), bool(m[2])]
+        if m: print(day, A[acc], t[max(0, m.start() - 20):m.end() + 10], flush=True)
+        time.sleep(.12)
+    hk = lambda u, q=None: get("https://www1.hkexnews.hk" + u + ("?" + urllib.parse.urlencode(q) if q else ""),
+                               headers={"X-Requested-With": "XMLHttpRequest", "Referer": "https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=en"})
+    N = {"FIRST": 1, "SECOND": 2, "THIRD": 3, "FOURTH": 4, "MARCH": 1, "JUNE": 2, "SEPTEMBER": 3, "DECEMBER": 4}
+    seen = []
+    for name, sid, title, pat in (
+            ("SMIC", 7249, r"RESULTS FOR THE THREE MONTHS ENDED (MARCH|JUNE|SEPTEMBER|DECEMBER) \d+, (20\d\d)", r"Utilization rate ?(?:\(\d\))? ([\d.]+) ?% (?:- )?([\d.]+) ?% (?:- )?([\d.]+) ?%"),
+            ("화홍반도체", 112822, r"REPORTS (20\d\d) (FIRST|SECOND|THIRD|FOURTH) QUARTER RESULTS", r"Capacity\d*andCapacityUtilization.{0,700}?(?:Overallcapacity|Capacity)utilization(\d{2,3}\.\d)%(\d{2,3}\.\d)%(\d{2,3}\.\d)%")):
+        r = json.loads(json.loads(hk("/search/titleSearchServlet.do", {"sortDir": 0, "sortByOptions": "DateTime", "category": 0, "market": "SEHK", "stockId": sid, "documentType": -1, "fromDate": "20180415", "toDate": datetime.date.today().strftime("%Y%m%d"),
+                                                                            "title": "", "searchType": 1, "t1code": -2, "t2Gcode": -2, "t2code": -2, "rowRange": 3000, "lang": "EN"}))["result"])
+        L = [(m, z["FILE_LINK"]) for z in r for m in [re.search(title, re.sub(r"\s+", " ", z["TITLE"]).upper())] if m]
+        if not L: raise RuntimeError("홍콩거래소에서 %s 분기 실적 공시를 못 찾음" % name)
+        for m, f in L:
+            if f in A: continue
+            import pypdf
+            a, b = m.groups(); y, n = (int(a), N[b]) if a.isdigit() else (int(b), N[a])
+            t = re.sub(r"\s+", " ", " ".join(p.extract_text() for p in pypdf.PdfReader(io.BytesIO(hk(f))).pages))
+            g = re.search(pat, t if name == "SMIC" else t.replace(" ", ""))      # 화홍 PDF 는 낱말과 숫자 사이가 멋대로 벌어진다
+            if not g: raise RuntimeError("%s %dQ%d 공시에서 가동률을 못 읽음 %s" % (name, n, y, [t[max(0, z.start() - 150):z.end() + 150] for z in re.finditer("tilization", t)][:6]))
+            v = [float(z) for z in g.groups()]
+            A[f] = [name, "%dQ%02d" % (n, y % 100)] + (v if name == "SMIC" else [v[0], v[2], v[1]])      # 이번, 앞 분기, 1년 전
+            print(A[f], flush=True)
+            time.sleep(1)
+    S = {"UMC": {}, "SMIC": {}, "화홍반도체": {}}
+    over = []
+    prev = lambda q, k: "%dQ%02d" % ((qkey(q) - 1 - k) % 4 + 1, (qkey(q) - 1 - k) // 4)
+    for z in filter(None, A.values()):
+        if z[1] in S[z[0]] and S[z[0]][z[1]] != z[2]: raise RuntimeError("가동률이 두 가지로 읽힘 %s" % z)
+        S[z[0]][z[1]] = z[2]
+        if z[0] == "UMC" and z[3]: over.append(z[1])
+    for z in filter(None, A.values()):
+        if z[0] != "UMC":
+            for k, v in ((1, z[3]), (4, z[4])):
+                o = S[z[0]].get(prev(z[1], k))
+                if o is None: S[z[0]][prev(z[1], k)] = v
+                elif abs(o - v) > .15: print("::notice::%s %s 가동률을 나중에 고침 %s → %s (%s 공시)" % (z[0], prev(z[1], k), o, v, z[1]))
+    S = {n: {q: v for q, v in s.items() if qkey(q) >= qkey("1Q18")} for n, s in S.items()}
+    for n, s in S.items():
+        k = sorted(s, key=qkey)
+        if len(k) != qkey(k[-1]) - qkey("1Q18") + 1: raise RuntimeError("%s 가동률에 빈 분기가 있음 %s" % (n, k))
+        if not all(40 < v < 130 for v in s.values()): raise RuntimeError("%s 가동률이 이상함 %s" % (n, s))
+    d["util"] = {**keep(d.get("util"), table(S, 1, nd=1), "util"), "over": sorted(over, key=qkey)}
+
+
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
-       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
+       "sek": 6, "csco": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
 def stale(d):
@@ -1896,7 +1955,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():

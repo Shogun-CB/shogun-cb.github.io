@@ -288,28 +288,31 @@ SAID = {"모든 회사": '"indicate by check mark whether the registrant"', "AI�
 
 def filed(q, w):
     """한 분기에 낸 연간 보고서(10-K) 본문에 w 를 적은 회사들. 한 번에 100건씩 넘겨 받는다.
-    앞단 서버가 업종이 다른 옛 답을 돌려줄 때가 있어서 돌아온 답에 적힌 조건을 맞춰 본다. 처음 묻는 말은 500 오류가 몇 번 나고 나서 열린다"""
+    앞단 서버가 업종이 다른 옛 답을 돌려줄 때가 있어서 돌아온 답에 적힌 조건을 맞춰 보고, 덜 찾은 답과 빈 쪽은 다시 묻는다. 처음 묻는 말은 500 오류가 몇 번 나고 나서 열린다"""
     a, b = [e.isoformat() for e in ends(q)]; C, f = set(), 0
     while True:
         u = "https://efts.sec.gov/LATEST/search-index?" + urllib.parse.urlencode({"q": w, "dateRange": "custom", "startdt": a, "enddt": b, "forms": "10-K", "sics": ",".join(DRUG), "from": f})
         for k in range(8):
-            try: j = json.loads(get(u, timeout=90, tries=1)); e = json.dumps(j["query"])
+            try: j = json.loads(get(u, timeout=90, tries=1)); e = "" if j["timed_out"] or j["_shards"]["failed"] else json.dumps(j["query"]); H, n = j["hits"]["hits"], j["hits"]["total"]["value"]
             except (RuntimeError, ValueError, KeyError): e = ""
-            if e and j["query"].get("from", 0) == f and all('"%s"' % s in e for s in [*DRUG, a, b]): break
+            if e and j["query"].get("from", 0) == f and all('"%s"' % s in e for s in [*DRUG, a, b]) and (H or f >= n): break
             time.sleep(3 * (k + 1))
         else: raise RuntimeError("보고서 본문 검색이 답하지 않음: %s %s" % (q, w))
-        H = j["hits"]["hits"]; C |= {h["_source"]["ciks"][0] for h in H if h["_source"]["file_type"] == "10-K"}; f += len(H); time.sleep(.2)
-        if not H or f >= j["hits"]["total"]["value"]: return C
+        C |= {h["_source"]["ciks"][0] for h in H if h["_source"]["file_type"] == "10-K"}; f += len(H); time.sleep(.2)
+        if f >= n: return C
 
 
 def tenk(d, raw):
     """제약·바이오 회사 가운데 연간 보고서에 AI 를 적은 회사 비율, 최근 1년. 연간 보고서는 해마다 한 번 내므로 네 분기를 더하면 회사마다 한 번씩 센 것이 된다. 분기가 끝나고 닷새 뒤에 한 번만 센다"""
     R, x = raw.setdefault("tenk", {}), quarters("1Q17", done(5))
     for q in x:
-        if q not in R: R[q] = [len(filed(q, w)) for w in SAID.values()]; save("raw/medai.json", raw)
+        if q in R: continue
+        n, p = [len(filed(q, w)) for w in SAID.values()], R.get(back(q, 4), [0, 0, 0])
+        if not 0 < n[0] >= n[1] >= n[2] or any(e < .5 * o - 2 for e, o in zip(n, p)): raise RuntimeError("연간 보고서 수가 이상함: %s %s, 1년 전 %s" % (q, n, p))          # 다시 세지 않는 숫자라 담기 전에 막는다
+        R[q] = n; save("raw/medai.json", raw)
     T = [[sum(R[q][k] for q in x[i - 3:i + 1]) for i in range(3, len(x))] for k in range(3)]
     if T[0][-1] < 300 or not T[0][-1] >= T[1][-1] >= T[2][-1] > 0 or T[1][-1] < .5 * T[1][-2]: raise RuntimeError("연간 보고서 수가 이상함: %s" % [t[-2:] for t in T])
-    d["tenk"] = {"x": x[3:], "v": {n: [round(100 * b / a, 1) for a, b in zip(T[0], T[k])] for k, n in enumerate(SAID) if k}, "n": T[0]}
+    d["tenk"] = {"x": x[3:], "v": {n: [round(100 * b / a, 3) for a, b in zip(T[0], T[k])] for k, n in enumerate(SAID) if k}, "n": T[0]}          # 화면에서 반올림한다. 여기서 먼저 반올림하면 68.48 이 69 로 보인다
 
 
 # ---------- 깃허브에 새로 올라온 프로그램 ----------

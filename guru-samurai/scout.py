@@ -27,6 +27,14 @@ ETF = (r"(?i)\b(ETF|ETN|ISHARES|SPDR|VANGUARD (IND|SCOTT|WORLD|TAX|BD|STAR|WHITE
 TRADED = {"2025-09-30": {"BMNR"}}
 # 회사가 문을 닫으며 나눠 준 현금(한 주에 몇 달러). 마지막 값에 더해야 수익이 맞다(시그마디자인 18년 8월, 리안바이오 24년 3월)
 CASH = {"2018-09-30": {"SIGM": 6.}, "2024-03-31": {"LIANY": 4.8}}
+# 한 주에 받은 현금(달러)을 회사 공시로 확인한 합병. 마지막에 거래된 값으로 어림하지 않고, 이 현금에 바꿔 받은 주식(update.py 의 INTO 나 merged)의 분기말 값을 더한다
+PAID = {"2018-06-30": {"TWX": 53.75, "MULE": 36}, "2018-09-30": {"HRG": 0}, "2019-03-31": {"SHPG": 90.99, "90130A101": 37.98},          # 21세기폭스는 현금과 주식 가운데 고르는 합병. 현금을 고르면 37.33달러에 디즈니 0.00584주(111.03달러)로, 바우포스트가 받은 디즈니 주식 수와 똑같다
+        "2019-09-30": {"RHT": 190}, "2019-12-31": {"ONCE": 114.5, "CELG": 53.01, "GHDX": 27.5}, "2020-03-31": {"INXN": 0, "ACHN": 6.76, "FOMX": .57}, "2020-06-30": {"RTN": 0, "TSG": 29.61}, "2020-09-30": {"127686103": 12.41}, "2020-12-31": {"NBL": 0, "CCR": 0, "MVC": .39492},          # 셀진, 아킬리언, 포믹스, 조제닉스: 현금에 조건부 권리 값을 더함. 스타스: 플러터 0.2253주(131.41달러). 옛 시저스: 고르지 않았거나 현금을 고른 주주가 받은 값
+        "2021-06-30": {"IPHI": 66}, "2021-12-31": {"89620X506": 18.5, "VER": 1.316}, "2022-03-31": {"SC": 41.5, "SEAH": 0, "ZGNX": 26.68},          # 베리트: 리얼티인컴을 거쳐 받은 오리온오피스 0.0705주(18.67달러)
+        "2022-06-30": {"CERN": 95, "DIDIY": 2.95},          # 디디글로벌: 장외로 옮겨 계속 거래된 회사의 분기말 종가
+        "2022-09-30": {"192479103": 220, "42365Q103": 7}, "2022-12-31": {"TWTR": 54.2, "G11196105": 148.5},
+        "2023-09-30": {"PDCE": 0, "BKI": 75.87}, "2023-12-31": {"DEN": 0, "ATVI": 95, "VMW": 211.9}, "2025-03-31": {"EDR": 27.5},          # 브이엠웨어: 절반은 현금 142.5달러, 절반은 브로드컴 0.252주(1,116.25달러)
+        "2025-09-30": {"ANSS": 199.91, "AKYA": .38}, "2025-12-31": {"MRUS": 97}, "2026-03-31": {"CYBR": 45, "ATXS": 8.55, "G2130T108": 0}, "2026-06-30": {"CUK": 0, "UDMY": 0}, "2026-09-30": {"G4405D107": 0}}          # 0 은 주식으로만 바꿔 준 합병
 SHELL = re.compile(r"\bACQ|ACQUI|ACQU?I?ST")          # 스팩은 이름에 ACQUISITION 이 들어 있다. 13F 에는 줄여 적은 것도 많다
 # 그 펀드만 다른 조건으로 바꿔 받은 합병 {(펀드, 분기, 사라진 회사): 한 분기에 몇 배}. 소프트뱅크는 스프린트 한 주에 T모바일 0.0884주만 받았다(다른 주주는 0.1026주). 0.0884주 × 104.15달러 ÷ 8.62달러
 ALONE = {("softbank", "2020-06-30", "85207U105"): 1.068}
@@ -207,19 +215,24 @@ def twins(qs, C):
 
 def ends(q, want, seen):
     """석 달 동안의 값. 결제 불이행 파일에 날마다 전날 종가가 같이 적혀 있다. {CUSIP: {날짜: 한 주 값}}. 읽는 김에 거래된 적이 있는 CUSIP 을 seen 에 모은다"""
-    y, m, P = int(q[:4]), int(q[5:7]), {}
-    for k in range(m - 2, m + 1):
-        for h in "ab":
-            n = "%d%02d%s" % (y, k, h); p = os.path.join(DIR, "cnsfails" + n + ".zip")
-            if not os.path.exists(p):
-                if n not in fails(): print("결제 불이행 파일 없음", n, flush=True); continue
-                open(p + ".t", "wb").write(get(fails()[n])); os.replace(p + ".t", p)
-            z = zipfile.ZipFile(p)
-            for ln in z.read(z.namelist()[0]).decode("latin-1").splitlines()[1:]:
-                r = ln.split("|")
-                if len(r) > 5: seen.add(r[1])
-                if len(r) > 5 and r[1] in want and re.fullmatch(r"\d*\.?\d+", r[5].strip()): P.setdefault(r[1], {})[r[0]] = float(r[5])
-    return P
+    y, m, P = int(q[:4]), int(q[5:7]), {}; last = q.replace("-", ""); nx = "%d%02da" % ((y, m + 1) if m < 12 else (y + 1, 1))
+    for n in ["%d%02d%s" % (y, k, h) for k in range(m - 2, m + 1) for h in "ab"] + [nx]:
+        p = os.path.join(DIR, "cnsfails" + n + ".zip")
+        if not os.path.exists(p):
+            if n not in fails():
+                if n != nx: print("결제 불이행 파일 없음", n, flush=True)
+                continue
+            open(p + ".t", "wb").write(get(fails()[n])); os.replace(p + ".t", p)
+        z = zipfile.ZipFile(p)
+        for ln in z.read(z.namelist()[0]).decode("latin-1").splitlines()[1:]:
+            r = ln.split("|")
+            if len(r) < 6: continue
+            if n != nx: seen.add(r[1])
+            if r[1] in want and re.fullmatch(r"\d*\.?\d+", r[5].strip()): P.setdefault(r[1], {})[r[0]] = float(r[5])
+    end = (datetime.date(y, m, int(q[8:])) + datetime.timedelta(5)).strftime("%Y%m%d")
+    for D in P.values():                                  # 분기 마지막 날 종가는 다음 분기 첫 줄에 적혀 있다. 장외로 옮겨 계속 거래되는 회사(디디글로벌, 인텔샛)의 분기말 값
+        for x in sorted(x for x in D if x > last)[0 if min(x for x in [*D, "9"] if x > last) > end else 1:]: del D[x]
+    return {c: D for c, D in P.items() if D}
 
 
 def close(D, N, r, p1, pure):
@@ -313,11 +326,15 @@ def main():
             n0, n1 = (dict(x.select("t", "n").iter_rows()) for x in (px0, px)); swap = merged(h0, h, k, off if q in qs[-13:] else off & set(inv))
             swap = {t: e for t, e in swap.items() if not SHELL.search(n1.get(e[0], "").upper()) or n1[e[0]].split()[0] == n0.get(t, "-").split()[0]}          # 갓 상장한 스팩은 남의 회사를 인수하지 않는다. 똑같은 수를 산 것이 우연히 겹쳤다(소셜캐피탈5 와 페리도트2)
             INTO[q] = {t: e for t, e in swap.items() if t in inv and e[0] in inv}          # 최근 3년은 우리 펀드가 안 든 회사의 합병도 본다(개인 표)
-            NEXT[q] = {**swap, **{cd(t): (cd(n), r) for t, (n, r) in DEAL.get(q, {}).items()}}; deal = {t: e for t, e in NEXT[q].items() if t in off and e[0] not in k}
+            NEXT[q] = {**swap, **{cd(t): (cd(n), r) for t, (n, r) in DEAL.get(q, {}).items()}}; hand = {cd(t) for t in DEAL.get(q, {})}; deal = {t: e for t, e in NEXT[q].items() if t in off and (e[0] not in k or t in hand)}
             who = {c: t for t in off | {n for n, _ in deal.values()} for c in inv.get(t, [t])}; day = {}; p1 = dict(px.select("t", "p").iter_rows())
             for c, D1 in ends(q, set(who), seen).items(): d = day.setdefault(who[c], {}); d.update({x: v for x, v in D1.items() if v != 1 or x not in d})          # 번호가 바뀐 첫날의 1.00 이 옛 번호의 값을 덮지 않게
             own = lambda t: {c[:6] for c in inv.get(t, [t])}; big = dict(px0.select("t", "k").iter_rows())
-            fin = {t: close(day[t], *((day.get(n), r, p1.get(n), r == 1 and (big.get(n, 0) < 3 or n in ren.values()) or not own(t).isdisjoint(own(n))) if n else (None, 0, None, False))) + CASH.get(q, {}).get(t, 0) for t in off if t in day for n, r in [deal.get(t, (None, 0))]}
+            fin, paid, was = {}, PAID.get(q, {}), dict(px0.select("t", "p").iter_rows())
+            for t in off:
+                n, r = deal.get(t, (None, 0)); s = p1.get(n)
+                if t in paid and (s or not n) or s and t not in day and was.get(t) and .5 < r * s / was[t] < 1.6: fin[t] = r * (s or 0) + paid.get(t, 0)          # 조건을 아는 합병이거나, 분기 첫날 합병해서 거래된 값이 없는 것(아테네홀딩)
+                elif t in day: fin[t] = close(day[t], day.get(n), r, s, bool(n) and (r == 1 and (big.get(n, 0) < 3 or n in ren.values()) or not own(t).isdisjoint(own(n)))) + CASH.get(q, {}).get(t, 0)
             z = pl.DataFrame({"t": list(fin) or ["-"], "e": list(fin.values()) or [0.]}, schema={"t": pl.String, "e": pl.Float64}).join(px0.select("t", "p"), on="t").with_columns((pl.col("e") / pl.col("p")).alias("g"), pl.lit(1.).alias("k")).filter(pl.col("g") < 6)
             P = pl.concat([P, z.select("t", "g", "k")])                           # 사라진 종목은 마지막 값이나 바꿔 받은 주식으로 셈을 닫는다
             G[q] = dict(P.filter(pl.col("g").is_not_null()).select("t", "g").iter_rows())

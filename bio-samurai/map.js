@@ -42,7 +42,9 @@ const STAGE=[
  ['허가 심사',K,'나라가 효과와 부작용을 따져 팔아도 되는지 정하는 일','review',[['기간','약 1년'],['하는 곳',LK('fda','미국 식품의약국(FDA)')],['AI','FDA도 서류를 읽는 데 쓰기 시작']],'팔 수 있는 약이 됨'],
  ['생산',V,'항체 같은 약은 세포를 탱크에서 길러 얻고, 알약은 화학 공장에서 만듦','make',[['회사',LK('cdmo','삼성바이오로직스, 우시앱텍, 우시바이오')],['AI','아직 큰 변화 없음']],'병원과 약국으로 나감'],
  ['판매',W_,'특허가 있는 동안 혼자 팔아 개발비를 되찾고, 다음 약에 씀','sell',[['기간','10여 년'],['회사','일라이릴리, 머크, 애브비']],'']];
-const road=p=>{const e=$('<div class="road"></div>');STAGE.forEach(([n,c,t,k,f,nx],i)=>{e.append($(`<div class="stg" style="--c:${c}"><div><h4>${n}</h4><p>${t}</p></div>${PIC[k]()}<dl>${f.map(([a,b])=>`<dt${a=='AI'?' class="ai"':''}>${a}</dt><dd>${typeof b=='function'?b():b}</dd>`).join('')}</dl></div>`));if(nx)e.append($(`<div class="arr"><svg viewBox="0 0 30 34"><path d="M15,0V22" stroke="${c}" stroke-width="7"/><path d="M15,34L1,18H29Z" fill="${c}"/></svg><span>${nx}</span></div>`))});p.append(e)};
+/* 한 줄에 한 문장씩 */
+const ln1=t=>String(t).replace(/([가-힣)%>]|[A-Z]{2})\. (?=\S)/g,'$1<br>');
+const road=p=>{const e=$('<div class="road"></div>');STAGE.forEach(([n,c,t,k,f,nx],i)=>{e.append($(`<div class="stg" style="--c:${c}"><div><h4>${n}</h4><p>${ln1(t)}</p></div>${PIC[k]()}<dl>${f.map(([a,b])=>`<dt${a=='AI'?' class="ai"':''}>${a}</dt><dd>${ln1(typeof b=='function'?b():b)}</dd>`).join('')}</dl></div>`));if(nx)e.append($(`<div class="arr"><svg viewBox="0 0 30 34"><path d="M15,0V22" stroke="${c}" stroke-width="7"/><path d="M15,34L1,18H29Z" fill="${c}"/></svg><span>${nx}</span></div>`))});p.append(e)};
 
 /* 1상에 들어간 약 100개가 단계마다 몇 개 남는지 */
 const fate=p=>{const S=[['1상',100,'2.3년'],['2상',52,'3.6년'],['3상',15,'3.3년'],['허가 신청',9,'1.3년'],['승인',8,'']],m=phone(),w=m?374:980,d=m?5.4:13.6,g=m?17:47,bw=d*10,x0=(w-5*bw-4*g)/2,top=m?20:28;let h='';
@@ -117,7 +119,7 @@ const KIND=[['알약','pill','원자 수십 개짜리 작은 물질. 업계 말�
  ['RNA 약','rna','세포가 단백질을 만들게 하거나 못 만들게 하는 유전 물질. 기름막에 싸서 넣기도 함','효소나 화학 합성','코로나 백신, 렉비오(콜레스테롤)','RNA'],
  ['유전자가위','gene','병을 일으키는 DNA를 직접 고치는 약. 한 번 맞고 끝내는 것이 목표','세포를 꺼내 고치거나 몸에 바로 넣음','카스게비(유전성 빈혈)','유전자편집'],
  ['방사성 치료제','radio','암에 붙는 물질에 방사선을 내는 원소를 매단 약','원소가 며칠 만에 약해져 바로 배송해야 함','플루빅토(전립선암)','방사성 치료제']];
-const kinds=(p,live)=>p.append($(`<div class="kd">${KIND.map(([n,k,t,mk,ex,id,of])=>`<div><h4>${n}</h4>${svg(300,120,KPIC[k](),n)}<p>${t}</p><dl><dt>만드는 법</dt><dd>${mk}</dd><dt>대표 약</dt><dd>${ex}</dd>${live[id]?`<dt>새 임상</dt><dd><a href="#type">${of?of+' ':''}${live[id]}</a></dd>`:''}</dl></div>`).join('')}</div>`));
+const kinds=(p,live)=>p.append($(`<div class="kd">${KIND.map(([n,k,t,mk,ex,id,of])=>`<div><h4>${n}</h4>${svg(300,120,KPIC[k](),n)}<p>${ln1(t)}</p><dl><dt>만드는 법</dt><dd>${ln1(mk)}</dd><dt>대표 약</dt><dd>${ln1(ex)}</dd>${live[id]?`<dt>새 임상</dt><dd><a href="#type">${of?of+' ':''}${live[id]}</a></dd>`:''}</dl></div>`).join('')}</div>`));
 
 /* ---- 용어 ---- */
 const TERM=[['기초',[['단백질','몸속 일을 대부분 맡는 물질. 약은 대부분 여기에 붙음'],['DNA','몸을 만드는 정보가 글자 네 가지의 순서로 적힌 물질'],['유전자','DNA에서 단백질 하나를 만드는 정보가 적힌 부분'],['항체','몸이 병균을 막을 때 쓰는 Y자 단백질. 약으로도 씀'],['시약','실험에 섞어 쓰는 물질']]],
@@ -127,4 +129,4 @@ const TERM=[['기초',[['단백질','몸속 일을 대부분 맡는 물질. 약�
  ['사업',[['CRO','제약사 대신 시험을 해 주는 회사'],['CDMO','제약사 대신 약을 만들어 주는 회사'],['기술수출','약을 개발하고 팔 권리를 다른 회사에 넘기는 계약'],['계약금','계약할 때 바로 받고 돌려주지 않는 돈'],['마일스톤','개발 단계를 넘을 때마다 받는 돈'],['로열티','약이 팔린 뒤 매출에서 받는 몫'],['특허 절벽','큰 약의 특허가 끝나 매출이 한꺼번에 줄어드는 일'],['수주잔고','계약은 했지만 아직 매출로 잡지 않은 금액']]],
  ['AI',[['알파폴드','구글이 만든 AI. 단백질 모양을 맞힘'],['단백질 언어모델','단백질을 이루는 아미노산 순서를 읽고 성질을 맞히는 AI'],['생성형 설계','AI가 세상에 없던 약 모양을 새로 그려 내는 일'],['자율 실험실','로봇이 실험하고 AI가 다음 실험을 정하는 곳'],['AI 의료기기','엑스레이나 CT 같은 영상을 AI가 읽어 주는 기기']]],
  ['정책',[['생물보안법','미국 정부 돈을 받는 곳은 지정된 중국 바이오 대행사를 쓰지 못하게 한 법'],['약가 협상','미국 공공 보험이 오래된 비싼 약의 값을 제약사와 직접 정하는 제도'],['최혜국 약값','미국 약값을 다른 선진국 가운데 가장 싼 값에 맞추라는 정책']]]];
-const terms=p=>p.append($(`<div class="tm">${TERM.map(([n,L])=>`<div><h4>${n}</h4><dl>${L.map(([a,b])=>`<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl></div>`).join('')}</div>`));
+const terms=p=>p.append($(`<div class="tm">${TERM.map(([n,L])=>`<div><h4>${n}</h4><dl>${L.map(([a,b])=>`<dt>${a}</dt><dd>${ln1(b)}</dd>`).join('')}</dl></div>`).join('')}</div>`));
