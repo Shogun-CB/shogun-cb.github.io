@@ -147,21 +147,23 @@ def ord():
         except Exception as e: print("@@ERR",n,e)
 def jp():
     sys.path.insert(0,"tech-samurai");import industry as I
-    from live import filing
     def ter():
-        D=I.sec_docs(97210,("8-K","10-Q","10-K"))
-        for form,day,rep,acc,doc,it in D:
-            if form!="8-K": continue
-            if "2.02" not in it or day[:4] not in("2018","2020","2022","2024","2026"): continue
-            t=I.flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(97210,acc)))
-            print("@@8K",day,[t[max(0,m.start()-60):m.end()+160] for m in re.finditer(r"SOC|SoC|[Mm]emory",t)][:4])
-        for form,day,rep,acc,doc,it in [d for d in D if d[0]!="8-K"]:
+        D=I.sec_docs(97210,("10-Q","10-K"))
+        for form,day,rep,acc,doc,it in [d for d in D if d[1] in("2018-05-11","2019-03-01","2019-08-09","2022-08-05","2024-02-22","2026-02-19","2026-10-30")]:
             t=I.flat(get("https://www.sec.gov/Archives/edgar/data/97210/%s/%s"%(acc.replace("-",""),doc)))
-            g=[t[m.start():m.end()+130] for m in re.finditer(r"(?:System[- ]on[- ]a[- ]?[Cc]hip|SOC|Memory)\s+\$?\s*[\d,]{2,}",t)]
-            print("@@",form,day,rep,g[:4]);time.sleep(.15)
+            g=[t[max(0,m.start()-330):m.end()+230] for m in re.finditer(r"(?:[Ss]ystem[- ]on[- ]a[- ]?[Cc]hip|S[Oo]C|Memory|MEMORY)[^.]{0,25}?\d[\d,.]{2,}",t)]
+            print("@@",form,day,rep,len(t),len(g));[print("   >>",z) for z in g[:4]]
     T(ter)
-    for u in ("https://www.advantest.com/en/investors/ir-library/","https://www.advantest.com/en/investors/ir-library/result/","https://www.advantest.com/en/investors/financial-information/","https://www.advantest.com/en/investors/","https://www.advantest.com/investors/"):
-        try:
-            b=get(u,t=30).decode("utf-8","replace");print("@@",u,len(b),[(a[-110:],re.sub(r"<[^>]+>|\s+"," ",x)[:60]) for a,x in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',b,re.S) if re.search("invest|pdf|xls",a)][:70])
-        except Exception as e: print("!!",u,repr(e)[:150])
+    def adv():
+        b=get("https://www.advantest.com/en/investors/ir-library/result/",t=40).decode("utf-8","replace")
+        L=[(u,re.sub(r"<[^>]+>|\s+"," ",x).strip()[:70]) for u,x in re.findall(r'<a[^>]+href="([^"]+\.(?:pdf|xlsx?))[^"]*"[^>]*>(.*?)</a>',b,re.S)]
+        print("@@ADV",len(L));[print("  ",z) for z in L[:14]];print("   ...",*L[-6:])
+        import pypdf
+        P=[u for u,x in L if re.search("present|brief|slide|explan|setsumei|material",u+x,re.I)] or [u for u,x in L]
+        print(len(P),P[:3])
+        for u in [P[0],P[len(P)//2],P[-1]]:
+            u=urllib.parse.urljoin("https://www.advantest.com",u)
+            t=[re.sub(r"\s+"," ",p.extract_text()) for p in pypdf.PdfReader(io.BytesIO(get(u,t=60))).pages]
+            print("@@PDF",u,len(t));[print("   p%d"%i,x[:900]) for i,x in enumerate(t) if re.search(r"SoC",x) and re.search("Memory",x)]
+    T(adv)
 globals()[sys.argv[1]]()
