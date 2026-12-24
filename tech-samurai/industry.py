@@ -567,10 +567,11 @@ SCO = {"팔로알토": ("PANW", 1327567), "포티넷": ("FTNT", 1262039), "크�
 
 
 def csco(d, raw):
-    s = {}
+    o = d.get("csco")                                                            # 어닝사무라이가 한 파일을 비워 둔 동안에도 이미 발표된 분기는 남긴다. 새 분기가 안 들어오면 LAG 가 알린다
+    s = {q: v * 1e6 for q, v in zip(o["x"], o["v"]["시스코 보안"]) if v is not None} if o else {}
     for f in ("segments.json", "segments_sec.json", "segments_edgar.json"):      # 뒤에 읽은 정기보고서가 앞선다
         t = es(f).get("CSCO") or {}
-        if "names" not in t: continue                                            # 새 양식으로 다시 받기 전에는 빈 칸으로 온다. 값이 줄면 keep 이 막는다
+        if "names" not in t: continue                                            # 새 양식으로 다시 받기 전에는 빈 칸으로 온다
         i = t["names"].index("Security") + 1
         s.update({cal(p[0]): p[i] for p in t["pts"] if p[i] and p[0] >= "2018-02-01"})
     d["csco"] = keep(d.get("csco"), table({"시스코 보안": s}), "csco")
