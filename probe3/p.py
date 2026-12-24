@@ -150,13 +150,18 @@ def jp():
     sys.path.insert(0,'tech-samurai')
     from industry import sec_docs, flat, get
     from live import filing
-    for f,day,rep,acc,doc,items in sec_docs(1996810,("8-K","10-Q","10-K")):
-        if f=="8-K" and "2.02" not in items: continue
-        t=flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1996810,acc))) if f=="8-K" else flat(get("https://www.sec.gov/Archives/edgar/data/1996810/%s/%s"%(acc.replace("-",""),doc)))
+    for f,day,rep,acc,doc,items in sec_docs(1996810,("8-K","10-Q","10-K","10-12B/A","8-K/A")):
+        if f=="8-K":
+            print("==8K",day,items,acc)
+            if "2025-07-01"<day<"2025-08-10":
+                t=flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1996810,acc)))
+                for x in list(re.finditer(r"(?i)gigawatt|\bGWs?\b|slot res",t))[:6]: print("  8>",t[max(0,x.start()-200):x.start()+350])
+            continue
+        t=flat(get("https://www.sec.gov/Archives/edgar/data/1996810/%s/%s"%(acc.replace("-",""),doc)))
         print("=====",f,day,rep,len(t))
-        seen=-999;n=0
-        for x in re.finditer(r"\bGW\b|gigawatt|[Ss]lot reservation",t):
-            if x.start()-seen<350 or n>9: continue
-            seen=x.start();n+=1;print("  >",t[max(0,x.start()-260):x.start()+330])
+        n=0;seen=-999
+        for x in re.finditer(r"(?i)gas turbines?(?: orders)?[^.]{0,60}\(?(?:in )?(?:GWs?|gigawatts?|units)\b|\(in GWs?\)|GWs\b|Gigawatts",t):
+            if x.start()-seen<500 or n>3: continue
+            seen=x.start();n+=1;print("  >",t[max(0,x.start()-350):x.start()+650])
         time.sleep(.1)
 globals()[sys.argv[1]]()
