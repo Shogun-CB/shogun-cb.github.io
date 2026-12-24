@@ -150,18 +150,15 @@ def jp():
     sys.path.insert(0, 'tech-samurai')
     import industry as I
     from live import filing
-    for n, c in (("FTNT", 1262039), ("PANW", 1327567), ("ZS", 1713683), ("CHKP", 1015922), ("TENB", 1660280), ("QLYS", 1107843), ("OKTA", 1660134), ("CRWD", 1535527), ("NTSK", 2063196)):
-        try: L = I.sec_docs(c, ("8-K", "6-K"))
-        except Exception as e: print("!!", n, repr(e)[:200]); continue
-        L = [l for l in L if (l[0] == "6-K" or "2.02" in l[5]) and l[1] >= "2018-01-01"]
-        pick = [l for l in L if l[1][:4] in ("2018", "2021")][:2] + [l for l in L if l[1] >= "2024-01-01"][::4] + L[-2:]
-        print("##", n, len(L), L[-1][:2] if L else "")
-        for f, d, r, a, doc, it in pick:
-            t = I.flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(c, a))); time.sleep(.12)
-            M = [m.start() for m in re.finditer(r"[Bb]illings", t)]
-            print("@", n, d, r, len(M), "|", t[max(0, M[0] - 80):M[0] + 200] if M else "")
-            if M and d > "2026-07":
-                last = -999
-                for p in M[1:]:
-                    if p - last > 300: print("      ", t[max(0, p - 100):p + 320]); last = p
+    fl = lambda c, a: I.flat(re.sub(r"begin 644[\s\S]*?\nend\n", " ", filing(c, a)))
+    for f, d, r, a, doc, it in [l for l in I.sec_docs(1262039, ("8-K",)) if "2.02" in l[5] and l[1] >= "2018-04-01"]:
+        t = fl(1262039, a); time.sleep(.1)
+        m = re.search(r"Total billings(?: \(Non-GAAP\))? \$ ?([\d,.]+) \$ ?([\d,.]+)", t)
+        p = m and t[max(0, m.start() - 420):m.end()]
+        acq = m and re.findall(r"Less: ?Deferred rev[^$]*?(?=Total billings)", p)
+        print("FTNT", d, m and m.groups(), acq)
+    for f, d, r, a, doc, it in [l for l in I.sec_docs(1015922, ("6-K", "8-K")) if l[1] >= "2018-01-01" and l[1][5:7] in ("01", "02", "04", "07", "10")]:
+        t = fl(1015922, a); time.sleep(.1)
+        M = [m.start() for m in re.finditer(r"[Cc]alculated [Bb]illings", t)]
+        if "uarter" in t and len(t) > 9000 or M: print("CHKP", d, f, a, len(t), len(M), "|", " ## ".join(t[max(0, p - 120):p + 260] for p in M[-2:]) if M else "")
 globals()[sys.argv[1]]()
