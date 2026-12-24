@@ -1997,6 +1997,7 @@ def tst(d, raw):
 def hdd(d, raw):
     """시게이트 하드디스크 출하 용량. 분기 보고서 표의 세 숫자(이번·앞·1년 전 분기)를 서로 맞춰 본다. 6월에 끝나는 분기는 연간 합계에서 앞 세 분기를 뺀다"""
     A = raw.setdefault("hdd", {})
+    prev = lambda q, n: "%dQ%02d" % ((qkey(q) - 1 - n) % 4 + 1, (qkey(q) - 1 - n) // 4)
     for form, day, rep, acc, doc, _ in sec_docs(1137789, ("10-Q", "10-K")):
         if day < "2018-01-20" or acc in A: continue
         t = flat(get("https://www.sec.gov/Archives/edgar/data/1137789/%s/%s" % (acc.replace("-", ""), doc)))
@@ -2040,8 +2041,8 @@ def stale(d):
     return out
 
 
-JOBS = ["hdd", "twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
