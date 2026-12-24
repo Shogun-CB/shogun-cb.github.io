@@ -162,7 +162,7 @@ def table(cik, acc, end):
             if v.get("sshPrnamtType") == "SH" and sh > 0 and val > 0: px.append(val / sh)
             o = v.get("putCall") or (v.get("titleOfClass", "") if sh % 100 == 0 and re.search(OPT, v.get("titleOfClass", "").upper()) else "")
             if o: opt["콜" if "CALL" in o.upper() else "풋"] += val; continue
-            if v.get("sshPrnamtType") != "SH" or sh <= 0 or re.search(r"\b(NOTES?|BONDS?|DEBT|DBCV)\b", v.get("titleOfClass", "").upper()): continue          # 전환사채 원금은 주식이 아니다. 주식이라고 잘못 적은 곳도 있다(베이커 1Q26)
+            if v.get("sshPrnamtType") != "SH" or sh <= 0 or re.search(r"\b(NOTES?|BONDS?|DEBT|DBCV)(?![A-Z])", v.get("titleOfClass", "").upper()): continue          # 전환사채 원금은 주식이 아니다. 주식이라고 잘못 적은 곳도 있다(베이커 1Q26, RTW 1Q20 의 NOTE4.500%)
             if not c.strip("0"): c = "0:" + v["nameOfIssuer"].upper()          # 번호 없는 주식. 회사마다 따로 둔다
             c = TYPO.get((c, v["nameOfIssuer"].upper()), c)
             h = H.setdefault(c, [v["nameOfIssuer"], 0, 0]); h[1] += val; h[2] += sh
@@ -211,21 +211,25 @@ def fund(F):
     return fid, {"raw": dict(sorted(raw.items()))}, dg
 
 
+def notice(b):
+    """13D·13G 원문(XML). 제어문자, 홀로 쓴 &, 덜 닫힌 꼬리표를 고치고 읽는다. (꼬리표 이름으로 글을 찾는 함수, 회사 이름, CUSIP, 회사 번호, 지분율)"""
+    t = ET.fromstring(re.sub(rb"(</[\w:]+)\s*(?=<)", rb"\1>", re.sub(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]|&(?!#?\w+;)", b" ", b))); g = lambda *k: [(e.text or "").strip() for e in t.iter() if loc(e) in k and (e.text or "").strip()]
+    p = [float(x) for x in g("classPercent", "percentOfClass") if re.fullmatch(r"\d*\.?\d+|\d+\.", x)]; n, c, i = g("issuerName"), g("issuerCusip", "issuerCusipNumber", "issuerCUSIP"), g("issuerCIK", "issuerCik")
+    return g, n[0] if n else "", re.sub(r"\W", "", c[0]).upper().zfill(9) if c else "", int(i[0]) if i and i[0].isdigit() else 0, max(p) if p else None
+
+
 def holders(F, dg, seen):
     """13D·13G 원문(XML)에서 회사 이름과 지분율. 앞 공시와 견주려고 24년 12월 것부터 모두 읽는다"""
     out = []
     for day, form, cik, acc in sorted(dg, reverse=True):
         m = {"m": 1} if form.endswith("/A") else {}          # 앞서 낸 것을 고쳐 낸 공시
-        if acc in seen: out.append({**seen[acc], **m}); continue
+        if (F[0], acc, cik) in seen: out.append({**seen[F[0], acc, cik], **m}); continue
         try:
-            x = get("https://www.sec.gov/Archives/edgar/data/%d/%s/primary_doc.xml" % (cik, acc.replace("-", ""))); t = ET.fromstring(re.sub(rb"(</[\w:]+)\s*(?=<)", rb"\1>", re.sub(rb"[\x00-\x08\x0b\x0c\x0e-\x1f]|&(?!#?\w+;)", b" ", x)))       # 제어문자, 홀로 쓴 &, 덜 닫힌 꼬리표
+            x = get("https://www.sec.gov/Archives/edgar/data/%d/%s/primary_doc.xml" % (cik, acc.replace("-", ""))); _, n, c, i, p = notice(x)
         except Exception as e:
             print("13D/G 못 읽음", F[1], acc, e, flush=True); continue
-        g = lambda *k: [(e.text or "").strip() for e in t.iter() if loc(e) in k and (e.text or "").strip()]
-        p = [float(x) for x in g("classPercent", "percentOfClass") if re.fullmatch(r"[\d.]+", x)]
-        n, c, i = g("issuerName"), g("issuerCusip", "issuerCusipNumber"), g("issuerCIK", "issuerCik")
         both = re.search(r"hold (\d+(?:\.\d+)?)% [^.<]*in the aggregate", x.decode("utf-8", "ignore"))       # 운용사 둘이 나눠 들고 있으면 합친 숫자를 글로 적는다(오비메드)
-        if n and p: out.append({"a": acc, "d": day, "f": F[0], "n": n[0], "c": c[0].upper().zfill(9) if c else "", "i": int(i[0]) if i and i[0].isdigit() else 0, "p": float(both[1]) if both else max(p), "k": "D" if "13D" in form else "G", "cik": cik, **m})
+        if n and p is not None: out.append({"a": acc, "d": day, "f": F[0], "n": n, "c": c, "i": i, "p": float(both[1]) if both else p, "k": "D" if "13D" in form else "G", "cik": cik, **m})
     return out
 
 
@@ -244,7 +248,7 @@ def symbols(want):
     M = load("cusip.json", {}); old = M.get("~", ""); first = {c for c in want if c not in M}; miss = {c for c in want if M.get(c) == ""}
     try: files = fails() if first or miss else {}
     except Exception as e: BAD.append("결제 불이행 파일: %s" % e); print("결제 불이행 파일 못 읽음", e, flush=True); files = {}       # 못 찾은 번호는 회사 이름으로 보이고 다음에 다시 찾는다
-    if files:
+    try:
         for i, f in enumerate(sorted(files, reverse=True)):
             left = first | miss if f > old else first
             if not left: break
@@ -253,8 +257,8 @@ def symbols(want):
             for ln in z.read(z.namelist()[0]).decode("latin-1").splitlines()[1:]:
                 p = ln.split("|")
                 if len(p) > 4 and p[1] in left: M[p[1]] = p[2].strip(); left.discard(p[1]); first.discard(p[1]); miss.discard(p[1])
-        for c in first: M[c] = ""                          # 어디에도 없으면 빈칸으로 두고 이름으로 보인다
-        M["~"] = max(files); save("cusip.json", dict(sorted(M.items())))
+        if files: M.update(dict.fromkeys(first, "")); M["~"] = max(files); save("cusip.json", dict(sorted(M.items())))          # 어디에도 없으면 빈칸으로 두고 이름으로 보인다
+    except Exception as e: BAD.append("결제 불이행 파일 %s: %s" % (f, e)); print("결제 불이행 파일 못 읽음", f, e, flush=True)
     M.pop("~", None); M.update({c: c for c in load("corp.json", {}).get("twin", ()) if c in M}); one = {(c[:6], t) for c, t in M.items()}          # 스팩이 주식과 신주인수권을 묶어 판 것(RTPYU)은 풀리면 주식(RTPY)이 된다. 같은 종목으로 센다
     return {c: next((x for x in (t[:-1], t[:-1] + "F") if t[-1:] == "U" and len(t) > 3 and t not in UNIT and (c[:6], x) in one), t) for c, t in M.items()}
 
@@ -293,13 +297,28 @@ APART = {"90130A101"}
 # 들고 있던 곳이 적거나 인수한 회사를 누구나 사고팔아서 scout.py 가 비율을 못 세는 합병 {분기: {사라진 회사: [인수한 회사, 한 주에 받은 주식 수]}}
 INTO = {"2018-12-31": {"ORIG": ["RIG", 1.6128], "PF": ["CAG", .6494], "PNK": ["PENN", .42]}, "2019-03-31": {"698354107": ["SIRI", 1.44], "752344309": ["B", 6.128], "HDP": ["CLDR", 1.305], "SEND": ["TWLO", .485]}, "2019-09-30": {"DATA": ["CRM", 1.103]}, "2019-12-31": {"GCI": ["TDAY", .5427]}, "2020-06-30": {"85207U105": ["TMUS", .10256]},
         "2020-12-31": {"CCR": ["CEIX", .73], "ETFC": ["MS", 1.0432]}, "2021-03-31": {"PE": ["PXD", .1252], "EIDX": ["BBIO", 1.85]}, "2021-09-30": {"WORK": ["CRM", .0776], "PRAH": ["ICLR", .4125]}, "2021-12-31": {"SVBI": ["SHBI", .6207]}, "2022-12-31": {"G11196105": ["BHVN", .5]}, "2024-06-30": {"45720L107": ["INBX", .25]},
-        "2024-09-30": {"LSXMA": ["SIRI", .8375]}, "2025-03-31": {"GATO": ["AG", 2.55], "ARCH": ["CNR", 1.326]}, "2026-03-31": {"ATXS": ["BCRX", .59], "05370A108": ["RNA", .1]}}
+        "2024-09-30": {"LSXMA": ["SIRI", .8375]}, "2025-03-31": {"GATO": ["AG", 2.55], "ARCH": ["CNR", 1.326]}, "2025-06-30": {"MHLD": ["G5260K102", .05]}, "2026-03-31": {"ATXS": ["BCRX", .59], "05370A108": ["RNA", .1]}}
 # 회사를 쪼개며 나눠 준 주식 가운데 받은 곳이 적어서 scout.py 가 못 찾는 것 {분기: {새 종목: [[나눠 준 회사, 한 주에 받은 주식 수]]}}. 셀진을 인수하며 준 조건부 권리, 스미스앤웨슨의 아메리칸아웃도어, 리간드의 옴니앱, 노바티스의 산도즈, 하워드휴즈의 시포트
 SPUN = {"2019-12-31": {"BMYRT": [["CELG", 1]]}, "2020-09-30": {"02875D109": [["831754106", .25]]}, "2022-12-31": {"68218J103": [["LGND", 4.9]], "FG": [["FNF", .068]]}, "2023-12-31": {"799926100": [["NVS", .2]]}, "2024-09-30": {"SEG": [["HHH", .1111]]}}
+# 산 것이 아니라 받았거나 상장 전부터 들고 있던 주식. 공시에는 산 것처럼 새로 나타난다. 회사 공시, 상장 서류, 투자 발표로 하나씩 확인한 것만 적는다 {펀드: {분기: 종목들}}
+GIFT = {(f, q, t) for f, D in {
+    # 상장 안 한 회사를 들고 있다가 상장사와 합치며 받은 주식: 윈드스트림→유니티, 커서→스페이스X, 모듈러→퀄컴, 셀레스티얼AI→마벨, 스트림릿→스노우플레이크, 세그먼트→트윌리오, 픽시랩스→뉴렐릭, 그레일→일루미나, 디짓→오포튼, 엑시엔시아→리커전, 라이비에라의 로안
+    "elliott": {"2018-12-31": "ROAN", "2025-09-30": "UNIT"}, "nvidia": {"2026-09-30": "SPCX"}, "amd": {"2026-03-31": "MRVL"},
+    # 받은 까닭이 다른 것: 플래닛랩스 조건부 주식, CME 우선주 전환, AST 전환사채 전환, 덱스콤이 공동 개발 대가로 준 주식. 나머지는 구글벤처스와 캐피털G가 상장 전에 투자한 회사
+    "alphabet": {"2018-12-31": "DXCM", "2019-12-31": "DXCM", "2020-12-31": "TWLO NEWR", "2021-09-30": "ILMN", "2021-12-31": "OPRT FRSH TOST ME", "2022-03-31": "DXCM SNOW RANI", "2022-06-30": "GTLB", "2022-09-30": "DUOL", "2022-12-31": "GTLB", "2023-03-31": "GTLB",
+                 "2023-06-30": "GTLB", "2023-12-31": "DXCM", "2024-03-31": "FRSH GTLB", "2024-09-30": "FRSH", "2025-03-31": "ASTS", "2026-03-31": "PL CME", "2026-09-30": "SPCX QCOM"},
+    # 티모바일은 스프린트를 넘길 때 약속받은 주식, 팩바이오는 전환사채와 바꾼 주식
+    "softbank": {"2023-09-30": "SYM", "2023-12-31": "TMUS", "2024-12-31": "RXRX PACB VTEX", "2025-06-30": "MTSR", "2025-12-31": "ETOR"},
+    # 상장 전에 투자한 회사. 상장하고 한참 뒤에야 13F 에 나타났다
+    "altimeter": {"2020-12-31": "SNOW", "2021-03-31": "SNOW"}, "coatue": {"2020-12-31": "XPEV API", "2021-09-30": "MQ BZ DDL", "2026-09-30": "SPCX"}, "dragoneer": {"2021-12-31": "CWAN"}, "d1": {"2022-03-31": "CZOO"},
+    "tiger": {"2020-09-30": "DNK", "2021-06-30": "YSG", "2022-09-30": "PGY"}, "viking": {"2022-09-30": "DNA", "2023-03-31": "DNA"}, "orbimed": {"2023-09-30": "APLM"}, "ra": {"2021-06-30": "ACHL CNTB"}, "baupost": {"2018-09-30": "89374L104"}, "tcgx": {"2023-09-30": "GPCR", "2024-06-30": "ABVX"}}.items() for q, T in D.items() for t in T.split()}
+# 같이 적어 내는 회사가 늘어서 들고 있던 주식이 새로 산 것처럼 나타난 분기. 2Q22는 SB노스스타와 SB에너지, 1Q23은 비전펀드 운용사(SB글로벌어드바이저스)가 소프트뱅크 공시에 합쳐졌다. 산 것인지 알 수 없는 칸으로 둔다
+WIDE = {("softbank", "2022-06-30"), ("softbank", "2023-03-31")}
 # 상장폐지됐는데 그대로 적어 내는 곳이 많아서 scout.py 가 못 알아보는 것
-LOST = {"2020-06-30": ["TECD"]}
+LOST = {"2018-09-30": ["SIGM"], "2020-06-30": ["TECD"]}
 FIX = {("2025-06-30", "JBIO"): 1 / 35, ("2025-09-30", "IMA"): 1 / 12, ("2024-06-30", "NKLA"): 1 / 30, ("2024-09-30", "ORKA"): 1 / 12, ("2024-09-30", "SNTI"): 1 / 10, ("2019-03-31", "WES"): 1.525, ("2025-03-31", "KLRS"): 1 / 23, ("2023-06-30", "VBIVQ"): 1 / 30,
-       ("2020-12-31", "COGT"): 1 / 4, ("2021-09-30", "ATXS"): 1 / 6, ("2023-03-31", "ELVN"): 1 / 4, ("2018-12-31", "DELL"): 1.8066}                   # 델 트래킹 주식 한 주에 델 1.8066주(또는 현금 120달러)
+       ("2020-12-31", "COGT"): 1 / 4, ("2021-09-30", "ATXS"): 1 / 6, ("2023-03-31", "ELVN"): 1 / 4, ("2018-12-31", "DELL"): 1.8066, ("2025-09-30", "UNIT"): .6029, ("2026-09-30", "METCB"): 1.025, ("2025-09-30", "USAS"): .4,
+       **{(q, "HWBK"): 1.04 for q in ("2018-06-30", "2019-06-30", "2020-06-30", "2021-09-30")}}          # 델 트래킹 주식 한 주에 델 1.8066주(또는 현금 120달러), 윈드스트림과 합친 유니티는 옛 한 주에 0.6029주
 # 어닝사무라이 이름표에 없는 것(새로 상장한 곳, 상장지수펀드, 없어진 회사)
 KO = json.load(open(os.path.join(HERE, "ko.json"), encoding="utf-8")) if os.path.exists(os.path.join(HERE, "ko.json")) else {}
 
@@ -337,8 +356,8 @@ NEW, UP, SAME_, DOWN, OUT, GONE, WAIT, LIST, GOT = 1, 2, 3, 4, 5, 6, 7, 8, 9
 @functools.lru_cache(None)
 def shares(cik):
     """회사가 공시 표지에 적은 발행주식 수 [(날짜, 수)]. 주식 종류가 여럿이면 총수가 없어서 빈칸"""
-    try: u = json.loads(get("https://data.sec.gov/api/xbrl/companyconcept/CIK%010d/dei/EntityCommonStockSharesOutstanding.json" % cik))["units"]["shares"]
-    except urllib.error.HTTPError: return []
+    try: u = json.loads(get("https://data.sec.gov/api/xbrl/companyconcept/CIK%010d/dei/EntityCommonStockSharesOutstanding.json" % cik))["units"].get("shares", [])
+    except urllib.error.HTTPError: return []             # 404. 다른 까닭으로 못 받으면 get 이 멈추고, 지난 화면을 그대로 둔다
     return sorted({e["end"]: e["val"] for e in sorted(u, key=lambda e: e["filed"]) if e["val"] > 0}.items())
 
 
@@ -377,17 +396,24 @@ def tick(c, C):
     return SAME.get(t, t)
 
 
-def tickers():
+def tickers(L):
     """{CIK: 대표 종목 코드}. 주식 종류가 여럿이면 목록에서 먼저 나오는 것"""
     T = {}
-    for t, c in listed().items(): T.setdefault(c, t)
-    return T
+    for t, c in L.items(): T.setdefault(c, t)
+    T.pop(0, None); return T
 
 
 @functools.lru_cache(None)
 def listed():
-    """지금 SEC 에 등록된 회사 {종목 코드: CIK}. 인수되거나 상장폐지되면 며칠 안에 빠진다"""
+    """지금 SEC 에 등록된 회사 {종목 코드: CIK}. 인수되거나 상장폐지되면 며칠 안에 빠진다. 새 분기의 분할과 인수를 판정하는 데 쓰니 못 받으면 멈춘다. 틀린 판정을 올리는 것보다 지난 화면을 그대로 두는 편이 낫다"""
     return {e["ticker"].replace("-", ""): e["cik_str"] for e in json.loads(get("https://www.sec.gov/files/company_tickers.json")).values()}
+
+
+@functools.lru_cache(None)
+def known():
+    """listed() 와 같은데 이름을 맞추는 데에만 쓴다. 못 받으면 아는 코드는 다 있는 회사로 둔다"""
+    try: return listed()
+    except Exception as e: BAD.append("회사 목록: %s" % e); print("회사 목록 못 읽음", e, flush=True); return dict.fromkeys(load("cusip.json", {}).values(), 0)
 
 
 def splits(P, qs):
@@ -423,11 +449,11 @@ def fresh(P, a, b, CO):
     D = CO["ask"].setdefault(b, {}); T = listed()
     want = {t for f in P for t in P[f].get(b, {}) if a in P[f]} - {t for f in P for t in P[f].get(a, {})} - set(D)
     def ask(t):
-        d = json.loads(get("https://data.sec.gov/submissions/CIK%010d.json" % T[t]))["filings"]; r = d["recent"]
+        try: d = json.loads(get("https://data.sec.gov/submissions/CIK%010d.json" % T[t]))["filings"]; r = d["recent"]
+        except Exception as e: return BAD.append("%s 회사 기록: %s" % (t, e))          # 다음에 다시 물어본다
         return not d["files"] and min((day for form, day in zip(r["form"], r["filingDate"]) if re.match(r"10-[KQ]|20-F|40-F|6-K", form)), default="9") > a
     with concurrent.futures.ThreadPoolExecutor(5) as ex:
-        L = sorted(t for t in want if t in T)
-        for t, y in zip(L, ex.map(ask, L)): D[t] = int(y)
+        L = sorted(t for t in want if T.get(t)); D.update((t, int(y)) for t, y in zip(L, ex.map(ask, L)) if y is not None)
     if want: d = load("corp.json", {}); d["ask"] = CO["ask"]; save("corp.json", d)
     return {t for t, y in D.items() if y}
 
@@ -490,7 +516,7 @@ def coder(R, C):
 
 def nice(n):
     """이름표에 없는 회사: 대문자 원문에서 꼬리말만 떼고 읽기 좋게"""
-    n = re.sub(r"[,.]", " ", n); n = re.sub(r"\b(INC|CORP|CO|LTD|PLC|HLDGS?|HOLDINGS?|GROUP|NV|N V|SA|S A|AG|LLC|LP|COM|NEW|DEL|CL [A-C]|ADR|SPONSORED|THE|LIMITED|CORPORATION)\b", " ", n, flags=re.I)
+    n = re.sub(r"[,.]", " ", re.sub(r"\bU\. ?S\.", "US", n)); n = re.sub(r"\b(INC|CORP|CO|LTD|PLC|HLDGS?|HOLDINGS?|GROUP|NV|N V|SA|S A|AG|LLC|LP|COM|(?<!^)NEW|DEL|CL [A-C]|ADR|SPONSORED|THE|LIMITED|CORPORATION)\b", " ", n, flags=re.I)
     return " ".join(w if len(w) < 3 or w != w.upper() else w.capitalize() for w in n.split()) or n
 
 
@@ -539,8 +565,9 @@ def page(R, C, KN):
         i = at[q]; A = P[f].get(qs[i - 1]) if i else None; B = P[f].get(q)
         if B is None or A is None: return 0, None, 0, 0
         if t not in B: return (GONE if t in gone.get(q, ()) else OUT, None, -wt(f, qs[i - 1], t), -A[t][0]) if t in A else (0, None, 0, 0)
+        if (f, q, t) in GIFT: return GOT, 0, 0, 0
         G = [(o, r) for o, r in got.get((q, t), ()) if o in A and o != t]
-        if t not in A and not G: return LIST if t in new.get(q, ()) else NEW, None, wt(f, q, t), B[t][0]
+        if t not in A and not G: return (0, None, 0, 0) if (f, q) in WIDE and t not in new.get(q, ()) else (LIST if t in new.get(q, ()) else NEW, None, wt(f, q, t), B[t][0])
         (v0, s0), (v1, s1), k = A.get(t, (0, 0)), B[t], K.get((q, t), 1)
         if G:                                             # 합병으로 받은 만큼은 산 것이 아니다. 받은 것보다 많거나 적은 만큼만 사고판 것으로 센다
             x = s1 / (s0 * k + sum(A[o][1] * r for o, r in G))
@@ -550,6 +577,7 @@ def page(R, C, KN):
         x = s1 / (s0 * k)
         if abs(x - 1) < .005: return SAME_, 0, 0, 0
         if s0 and spac(x, v0 / s0) and t in new.get(q, ()): return LIST, None, wt(f, q, t), v1          # 위와 같은 경우(RA캐피탈의 프리놈)
+        if x > 1 and (f, q) in WIDE: return 0, None, 0, 0
         return (UP, 100 * (x - 1), wt(f, q, t) * (1 - 1 / x), v1 * (1 - 1 / x)) if x > 1 else (DOWN, 100 * (x - 1), -wt(f, qs[i - 1], t) * (1 - x), -v0 * (1 - x))
 
     def stay(f):
@@ -628,46 +656,55 @@ def debut(ciks):
 
 def feed(DG, NM, KN, code, how):
     """13D·13G. 같은 펀드가 같은 종목에 앞서 낸 지분율(b)을 옆에 붙이고, 최근 200일치만 화면에 보낸다. 앞 공시는 없지만 13F 로 보면 전부터 들고 있던 것은 h, 이번에 상장한 회사는 l"""
-    out = sorted({r["a"]: r for r in DG}.values(), key=lambda r: (r["d"], r["a"]), reverse=True); T = tickers()
+    # 회사 번호로 받은 목록에는 남이 이 회사 주식을 샀다고 낸 공시(게임스톱, 엔비디아)도 섞여 있다
+    out = sorted({(r["f"], r["a"]): r for r in DG if r["i"] != r["cik"]}.values(), key=lambda r: (r["d"], r["a"], r["f"]), reverse=True); T = tickers(known())
     for r in out:
         t = code(r["c"], r["n"]) if r["c"].strip("0") else r["c"]
         if t == r["c"]: t = T.get(r["i"]) or (nice(r["n"]) if not r["c"].strip("0") else t); t = SAME.get(t, t)       # 갓 상장한 회사: 공시에 적힌 회사 번호로 찾는다
         r["t"] = t; r["ko"] = KN.get(t) or NM.get(t) or nice(r["n"])
-    out = [r for r in out if r["i"] != r["cik"] and r["t"] not in OWN.get(r["f"], ())]          # 남이 이 회사 주식을 샀다고 낸 공시(게임스톱, 엔비디아)도 목록에 섞여 있다
-    at = {}
+    out = [r for r in out if r["t"] not in OWN.get(r["f"], ())]; at = {}
     for r in out: at.setdefault((r["f"], r["t"], r["d"]), r)          # 같은 날 같은 종목을 두 번 냈으면 나중 것만
     out = [r for r in out if at[r["f"], r["t"], r["d"]] is r]
     for i, r in enumerate(out):
-        r["b"] = next((e["p"] for e in out[i + 1:] if e["f"] == r["f"] and (e["t"] == r["t"] or 0 < e["i"] == r["i"] and e["t"] not in listed())), None)          # 이름과 코드를 바꾼 회사(스탠더드바이오툴스 → 트리라인)는 회사 번호로 잇는다. 앞 코드가 아직 살아 있으면 다른 주식이다
+        r["b"] = next((e["p"] for e in out[i + 1:] if e["f"] == r["f"] and (e["t"] == r["t"] or 0 < e["i"] == r["i"] and e["t"] not in known())), None)          # 이름과 코드를 바꾼 회사(스탠더드바이오툴스 → 트리라인)는 회사 번호로 잇는다. 앞 코드가 아직 살아 있으면 다른 주식이다
     day = str(datetime.date.today() - datetime.timedelta(days=200)); out = [r for r in out if r["d"] >= day]
-    H = {r["a"]: how(r["f"], r["t"], r["d"]) for r in out if r["b"] is None and "m" not in r}
-    try: D = debut({r["i"] for r in out if r["a"] in H and H[r["a"]] is None and r["p"] >= 4.95})
+    H = {(r["f"], r["a"]): how(r["f"], r["t"], r["d"]) for r in out if r["b"] is None and "m" not in r}
+    try: D = debut({r["i"] for r in out if H.get((r["f"], r["a"]), "") is None and r["p"] >= 4.95})
     except Exception as e: BAD.append("새로 상장한 회사: %s" % e); print("새로 상장한 회사 못 물어봄", e, flush=True); D = {}
     for r in out:                                         # 13F 에 아직 안 나온 종목은 석 달 안에 상장했으면 상장 전부터 들고 있던 것으로 본다
-        x = H.get(r["a"], "") if r["a"] not in H or H[r["a"]] is not None else "l" if D.get(str(r["i"]), "") > str(datetime.date.fromisoformat(r["d"]) - datetime.timedelta(days=100)) else ""
+        x = H.get((r["f"], r["a"]), "")
+        if x is None: x = "l" if D.get(str(r["i"]), "") > str(datetime.date.fromisoformat(r["d"]) - datetime.timedelta(days=100)) else ""
         if x: r[x] = 1
     return [{k: r[k] for k in ("d", "f", "t", "ko", "p", "b", "k", "m", "h", "l") if k in r} for r in out]
 
 
+def solo():
+    """scout.py 가 찾은 개인(발굴 탭). 13F 없이 5% 공시만 낸다. 지분 공시를 펀드와 같이 따라간다. 이름과 소개는 who.json"""
+    W, L = load("who.json", {}), []
+    for e in load("scout.json", {}).get("solo", ()): f = "p%d" % e["c"]; n, d = W.get(str(e["c"])) or (e["n"], ""); ALSO[f] = [e["c"], *e.get("v", ())]; L.append((f, n, "", n, "개인", [], d))
+    return L
+
+
 def main():
-    ids = sys.argv[1:]; G, old = load("guru.json", {}), load("dg.json", []); seen = {r["a"]: r for r in old}; bad = []; DG = []; R = {}
+    ids = sys.argv[1:]; G, old = load("guru.json", {}), load("dg.json", []); seen = {(r["f"], r["a"], r["cik"]): r for r in old}; bad = []; DG = []; R = {}; SOLO = solo(); ALL = FUNDS + SOLO
     with concurrent.futures.ThreadPoolExecutor(5) as ex:
-        jobs = {ex.submit(fund, F): F for F in FUNDS if not ids or F[0] in ids}
+        jobs = {ex.submit(fund, F): F for F in ALL if not ids or F[0] in ids}
         for j in concurrent.futures.as_completed(jobs):
             F = jobs[j]
             try: fid, d, dg = j.result()
             except Exception as e: bad.append("%s: %s" % (F[1], e)); print("실패", F[1], e, flush=True); DG += [r for r in old if r["f"] == F[0]]; continue
-            save("f/%s.json" % fid, d); R[fid] = d; DG += holders(F, dg, seen)
-    if ids: DG += [r for r in old if r["f"] not in ids and any(r["f"] == F[0] for F in FUNDS)]
+            if F in FUNDS: save("f/%s.json" % fid, d); R[fid] = d
+            DG += holders(F, dg, seen)
+    if ids: DG += [r for r in old if r["f"] not in ids and any(r["f"] == F[0] for F in ALL)]
     for F in FUNDS:
         if F[0] not in R and os.path.exists(os.path.join(HERE, "f/%s.json" % F[0])): R[F[0]] = load("f/%s.json" % F[0], None)
     R = {F[0]: R[F[0]] for F in FUNDS if F[0] in R}       # 받은 차례에 따라 이름이 달라지지 않게
     save("dg.json", sorted(DG, key=lambda r: (r["d"], r["a"]), reverse=True))
-    C = symbols({c for d in R.values() for q in d["raw"].values() for c in q["h"] if c[1] != ":"} | {r["c"] for r in DG if r["c"].strip("0")}); T = tickers()
+    C = symbols({c for d in R.values() for q in d["raw"].values() for c in q["h"] if c[1] != ":"} | {r["c"] for r in DG if r["c"].strip("0")}); T = tickers(known())
     for r in DG:                                          # 결제 불이행 파일에 아직 없는 새 회사
         if r["c"].strip("0") and not C.get(r["c"]) and r["i"] in T: C[r["c"]] = T[r["i"]]
     KN = korean(); S, NM, code, how = page(R, C, KN)
-    new = json.loads(json.dumps({**S, "dg": feed(DG, NM, KN, code, how)}))
+    new = json.loads(json.dumps({**S, "solo": [{"id": F[0], "n": F[1], "d": F[6]} for F in SOLO], "dg": feed(DG, NM, KN, code, how)}))
     if new != {k: v for k, v in G.items() if k != "at"}: save("guru.json", {"at": datetime.datetime.now(KST).strftime("%Y-%m-%d %H:%M"), **new})
     else: print("새 공시 없음")
     if bad or BAD: sys.exit("받지 못한 곳: " + " / ".join(bad + BAD))

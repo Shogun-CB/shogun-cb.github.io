@@ -30,6 +30,7 @@ jobs:
         run: python3 -u guru-samurai/scout.py check | tee -a "$GITHUB_OUTPUT"
       # 새로 더한 펀드의 지난 명세부터 받고, 전체 자료로 셈한 뒤, 화면 자료를 다시 만든다
       - name: 셈하기
+        id: count
         if: steps.see.outputs.need == '1'
         run: |
           pip install -q polars
@@ -54,3 +55,7 @@ jobs:
             git add $F
           done
           exit 1
+      # 개인 표처럼 곁가지 하나를 못 만든 것. 나머지는 올렸고 내일 다시 한다
+      - name: 못 받은 것이 있으면 실패로 남기기
+        if: steps.count.outputs.bad == '1'
+        run: exit 1
