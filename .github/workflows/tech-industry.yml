@@ -25,7 +25,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: pip install -q openpyxl duckdb pypdf
+      - run: pip install -q openpyxl duckdb pypdf cryptography
       - name: 자료 받기
         id: up
         env:
