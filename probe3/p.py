@@ -148,33 +148,6 @@ def ord():
 def jp():
     sys.path.insert(0,"tech-samurai");import industry as I
     from live import filing
-    def umc():
-        for form,day,rep,acc,doc,_ in I.sec_docs(1033767,("6-K",)):
-            md=day[5:]
-            if day<"2018-01" or not re.match(r"(01|04|07|10)-(2\d|3\d)|(02|05|08|11)-0\d",md): continue
-            t=I.flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1033767,acc)))
-            g=[t[max(0,m.start()-130):m.end()+170] for m in re.finditer(r"[Uu]tilization [Rr]ate",t)]
-            if g: print("@@UMC",day,acc,len(t),len(g)); [print("   ",z) for z in g if re.search(r"\d ?%|Q\d\d",z)][:0]; print("   T:",[t[m.start():m.end()+130] for m in re.finditer(r"Utilization [Rr]ate",t)][:4])
-            time.sleep(.12)
-    T(umc)
-    H={"X-Requested-With":"XMLHttpRequest","Referer":"https://www1.hkexnews.hk/search/titlesearch.xhtml?lang=en"}
-    def hk(code):
-        s=get("https://www1.hkexnews.hk/search/prefix.do?"+urllib.parse.urlencode({"callback":"callback","lang":"EN","type":"A","name":code,"market":"SEHK"}),h=H).decode()
-        sid=[z for z in json.loads(re.search(r"\((\{.*\})\)",s,re.S)[1])["stockInfo"] if z["code"]==code][0]["stockId"]
-        L=[]
-        r=json.loads(json.loads(get("https://www1.hkexnews.hk/search/titleSearchServlet.do?"+urllib.parse.urlencode({"sortDir":0,"sortByOptions":"DateTime","category":0,"market":"SEHK","stockId":sid,"documentType":-1,"fromDate":"20180101","toDate":"20261224","title":"","searchType":1,"t1code":-2,"t2Gcode":-2,"t2code":-2,"rowRange":3000,"lang":"EN"}),h=H))["result"])
-        print("@@HK",code,sid,len(r))
-        Q=[z for z in r if re.search("result",z["TITLE"],re.I) and re.search("month|quarter",z["TITLE"],re.I)]
-        for z in Q: print("  ",z["DATE_TIME"],z["TITLE"][:120],z["FILE_LINK"],z.get("FILE_INFO"))
-        import pypdf
-        for z in Q[:2]+Q[len(Q)//2:len(Q)//2+1]+Q[-1:]:
-            t=re.sub(r"\s+"," "," ".join(p.extract_text() for p in pypdf.PdfReader(io.BytesIO(get("https://www1.hkexnews.hk"+z["FILE_LINK"]))).pages))
-            print("@@",code,z["DATE_TIME"],z["TITLE"][:80],[t[max(0,m.start()-60):m.end()+140] for m in re.finditer(r"[Uu]tili[sz]ation",t)][:6])
-    T(hk,"00981");T(hk,"01347")
-    def gf():
-        for form,day,rep,acc,doc,it in I.sec_docs(1709048,("6-K","8-K","10-Q","20-F","10-K"))[-24:]:
-            t=I.flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1709048,acc)))
-            g=[t[max(0,m.start()-130):m.end()+130] for m in re.finditer(r"[Uu]tilization",t)]
-            print("@@GF",form,day,it,len(g),g[:3])
-    T(gf)
+    t=I.flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1033767,"0001193125-26-434992")))
+    for m in re.finditer(r"Outlook|Guidance",t): print("@@",t[m.start():m.end()+500])
 globals()[sys.argv[1]]()
