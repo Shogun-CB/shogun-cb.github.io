@@ -165,7 +165,7 @@ ${c.fx?`<div class="cu"><button aria-pressed="${!usd}">${c.cur}</button><button 
 ${dp?dp[0]:`<section><div class="q">얼마나 크나</div><h2>${N0(ry[n-1])?'매출':`매출 YoY ${sg(ry[n-1])}${N0(ry[n-2])?'':`, 직전 분기엔 ${sg(ry[n-2])}`}`} <small>(${u1[1]})</small></h2><div id="c1"></div></section>
 <section><div class="q">뭐가 끌고 가나</div><h2>${driver(P)} <small>(${u2[1]})</small></h2><div class="lg" id="l2"></div><div id="c2"></div></section>
 <section><div class="q">${c.third=='opi'?'얼마나 남기나':c.third=='ord'?'앞으로 할 일은 얼마나 쌓였나':'재고는 쌓이나'}</div><h2>${h3} <small>(${u3[1]})</small></h2><div id="c3"></div></section>`}
-<footer>자료: ${c.k[0]=='u'?'회사 SEC 공시':'회사 결산단신·공시'}, 어닝사무라이 집계. 분기는 실제 달력 기준(1Q26 = 2026년 1~3월에 가장 가까운 분기).<br>YoY·비율·PER은 자체 계산.${p?` PER은 ${p.fy} 결산 예상 이익 기준, 주가는 ${p.d.replaceAll('-','.')} 종가.`:''}${c.fx?' USD는 분기별 환율로 환산.':''}${c.k=='jp:7806'?' 재고는 완제품만.':''}${c.deep?'<br>'+c.deep.foot+'<br>제품·매장 사진과 연간 자료: 회사 사업계획 자료. 판정 기준일 '+c.deep.judged+'.':''} 투자 권유 아님.</footer>`;
+<footer>자료: ${c.k[0]=='u'?'회사 SEC 공시':'회사 결산단신·공시'}, 어닝사무라이 집계. 분기는 실제 달력 기준(1Q26 = 2026년 1~3월에 가장 가까운 분기).<br>YoY·비율·PER은 자체 계산.${p?` PER은 ${p.fy} 결산 예상 이익 기준, 주가는 ${p.d.replaceAll('-','.')} 기준.`:''}${c.fx?' USD는 분기별 환율로 환산.':''}${c.k=='jp:7806'?' 재고는 완제품만.':''}${c.deep?'<br>'+c.deep.foot+'<br>제품·매장 사진과 연간 자료: 회사 사업계획 자료. 판정 기준일 '+c.deep.judged+'.':''} 투자 권유 아님.</footer>`;
  redraw=[];const off=new Set();
  if(dp)dp[1].forEach(r=>r());else{
  mount('c1',n,duo(C.rev,ry,'매출',u1,'YoY (%)',0,n));const g2=mount('c2',n,stack(P,off,u2,n));mount('c3',n,duo(C.x,R,X[0],u3,X[1],c.third=='ord',n));
@@ -175,21 +175,22 @@ ${dp?dp[0]:`<section><div class="q">얼마나 크나</div><h2>${N0(ry[n-1])?'매
 function deepPage(c,C,P){const o=c.deep,S=o.s,N=o.N,fx=usd?S.fxq:null,cv=V=>fx?V.map((v,i)=>N0(v)||!fx[i]?null:v/fx[i]):V;
  const li=V=>{let i=V.length-1;while(i>0&&N0(V[i]))i--;return i},sg=v=>{const r=Math.round(v);return(r>0?'+':'')+pc(r)+'%'};
  const X=h=>h.replace(/\{(\w+)\|(\w+)\}/g,(_,k,w)=>{const V=S[k],i=li(V),v=V[i];return w=='y'||w=='s'?sg(w=='y'&&S[k+'y']?S[k+'y'][li(S[k+'y'])]:v):w=='p'?pc(v)+'%':w=='p4'?pc(V[i-4])+'%':w=='avg'?f(V.filter(x=>!N0(x)).reduce((a,b)=>a+b)/V.filter(x=>!N0(x)).length):f(v)});
- const uu=V=>unit(V,c,fx),first=(...L)=>Math.max(0,Math.min(...L.map(V=>V.findIndex(v=>!N0(v))).filter(i=>i>=0))),CL={높음:'b','매우 높음':'b',중간:'m',낮음:'g'};
+ const uu=V=>unit(V,c,fx),first=(...L)=>Math.max(0,Math.min(...L.map(V=>V.findIndex(v=>!N0(v))).filter(i=>i>=0))),CL={높음:'b','매우 높음':'b',중간:'m',낮음:'g',전진:'g',후퇴:'b',보류:'m'};
  let H=`<div class="now">${o.now.map(r=>`<div>${r[0]}<b class="${{good:'g',bad:'b',mid:'m'}[r[2]]}">${r[1]}</b><span>${X(r[3])}</span></div>`).join('')}</div>`,id=0;const run=[];
  for(const[sn,B]of o.sections){H+=`<div class="sec">${sn}</div>`;for(const b of B){const k='d'+id++;let un='',body='';
   const box=()=>`<div id="${k}"></div>`,lg=`<div class="lg" id="${k}l"></div>`;
   if(b.t=='photos')body=`<div class="ph">${b.L.map(p=>`<div><img src="img/${c.k.slice(3)}-${p[0]}.jpg" alt="${p[1]}" loading="lazy"><p>${p[1]}</p><b>${p[2]}</b><span>YoY ${p[3]}</span></div>`).join('')}</div>`;
   if(b.t=='flow')body=b.L.map(s=>`<div class="st" style="border-color:${s[0]}"><div><h3 style="color:${s[0]}">${s[1]}</h3><p>${s[2]}<br>${s[3]}</p></div><div>${s[4].map(q=>`<img src="img/${c.k.slice(3)}-${q}.jpg" alt="" loading="lazy">`).join('')}</div></div>${s[5]?`<div class="ar">▼ ${s[5]}</div>`:''}`).join('')+'<div style="height:8px"></div>';
   if(b.t=='table')body=`<table><tr>${b.H.map(x=>`<th>${x}</th>`).join('')}</tr>${b.R.map(r=>`<tr>${r.map((x,i)=>`<td class="${i==b.c?'c '+CL[x]:''}">${x}</td>`).join('')}</tr>`).join('')}</table>`;
+  if(b.t=='val')body=`<table><tr>${['회사','해외 매출 비중','매출 YoY','영업이익률','PER'].map(x=>`<th>${x}</th>`).join('')}</tr>${o.val.map((r,i)=>`<tr><td style="color:${o.peers[i][3]}">${r[0]}</td>${r.slice(1).map((v,q)=>`<td>${N0(v)?'—':q==1?sg(v):q==3?pc(v)+'배':pc(v)+'%'}</td>`).join('')}</tr>`).join('')}</table>`;
   if(b.t=='duo'){let V=S[b.V],R=S[b.R],n=N,lab=ql,a0;
    if(b.fy){const ks=Object.keys(V);R=ks.map(q=>R[q]??null);V=ks.map(q=>V[q]);n=ks.length;lab=i=>ks[i];a0=0}else{if(b.m)V=cv(V);n=Math.max(li(V),li(R))+1;a0=first(V,R)}
    const u=b.unit?[b.unit[1],b.unit[0],0]:b.cnt?[1,'개',0]:uu(V);if(b.m)un=u[1];else if(b.unit)un=b.unit[0];body=box();run.push(()=>mount(k,n,duo(V,R,b.a,u,b.b,b.one,n,lab,b.ev),a0,lab,b.unit?11:16))}
   if(b.t=='stack'){const Q=b.S=='seg'?P:o.cats.map((s,i)=>[s[0],cv(s[1]),['#FFCB05','#6FB59A','#5B9BD5','#B58BD9','#ED7D31','#E58A9B'][i]]),n=Math.max(...Q.map(q=>li(q[1])))+1,u=uu(Q.flatMap(q=>q[1]).concat(cv(S.rev))),off=new Set();un=u[1];body=lg+box();
    run.push(()=>legend(k+'l',Q,off,mount(k,n,stack(Q,off,u,n),first(...Q.map(q=>q[1])))))}
-  if(b.t=='bands'){const Q=b.L=='search'?o.search.map((s,i)=>[s[0],s[1],['#FFCB05','#E58A9B','#6FB59A','#5B9BD5','#B58BD9'][i]]):b.L.map(l=>[l[0],S[l[1]],l[2]]),n=Math.max(...Q.map(q=>li(q[1])))+1;if(b.u)un=b.u;body=box();run.push(()=>mount(k,n,bands(Q,b.u,b.own),first(...Q.map(q=>q[1]))))}
+  if(b.t=='bands'){const Q=b.L=='search'?o.search.map((s,i)=>[s[0],s[1],['#FFCB05','#5B9BD5','#6FB59A','#ED7D31'][i]]):b.L.map(l=>[l[0],S[l[1]],l[2]]),n=Math.max(...Q.map(q=>li(q[1])))+1;if(b.u)un=b.u;body=box();run.push(()=>mount(k,n,bands(Q,b.u,b.own),first(...Q.map(q=>q[1]))))}
   if(b.t=='tab'){un='%';body=`<div class="tb" id="${k}t">${b.L.map((l,i)=>`<button aria-pressed="${!i}">${l[0]}</button>`).join('')}</div>`+box();
-   const show=q=>{const Q=o.peers.map(p=>[p[0],o.cmp[p[0]][b.L[q][1]],p[3]]),n=Math.max(...Q.map(x=>li(x[1])))+1;mount(k,n,bands(Q,'%'),q==2?Math.max(0,n-18):first(Q[1][1]))};
+   const show=q=>{const Q=o.peers.map(p=>[p[0],o.cmp[p[0]][b.L[q][1]],p[3]]),n=Math.max(...Q.map(x=>li(x[1])))+1;mount(k,n,bands(Q,'%'),Math.max(n-19,first(...Q.map(x=>x[1]))))};
    run.push(()=>{show(0);$(k+'t').querySelectorAll('button').forEach((e,i,A)=>e.onclick=()=>{A.forEach(x=>x.setAttribute('aria-pressed',x==e));show(i)})})}
   if(b.t=='pair'){const ks=Object.keys(S[b.A]),fq=i=>fx?S.fxq[Math.min(S.fxq.length-1,(+ks[i].slice(2)-18)*4+2)]:1,A=ks.map((q,i)=>S[b.A][q]/fq(i)),Z=ks.map((q,i)=>S[b.B][q]==null?null:S[b.B][q]/fq(i)),u=uu([...A,...Z]);un=u[1];
    body=`<div class="lg"><button><i style="background:#5B9BD5"></i>${b.a}</button><button><i style="background:#FFCB05"></i>${b.b}</button></div>`+box();run.push(()=>mount(k,ks.length,pair(A,Z,b.a,b.b,u,i=>ks[i]),0,i=>ks[i]))}
