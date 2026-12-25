@@ -146,14 +146,17 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import html as H
-    UA={"User-Agent":"Mozilla/5.0 tech-samurai-data"}; F="https://www.federalreserve.gov"
-    def g(u):
-        r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40); return r.geturl(),r.read().decode("utf-8","replace")
-    u,h=g(F+"/monetarypolicy/beigebook202304-summary.htm"); print("SOFT",u,len(h),re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",h))[:200])
-    for b in ("201701","201801","202001","202304","202311"):
-        try: u,h=g(F+"/monetarypolicy/beigebook%s.htm"%b)
-        except Exception as e: print(b,e); continue
-        print("##",b,u,len(h),re.findall(r'href="([^"]*beigebook%s[^"]*)"'%b,h)[:20])
-        for m in list(re.finditer(r"<(h\d|p|a|strong)[^>]*>[^<]{0,60}(?:<[^>]+>)*[^<]{0,40}(?:Boston|New York|Philadelphia|San Francisco)[^<]{0,40}",h))[:14]: print("   ",m.start(),m.group(0)[:230].replace("\n"," "))
+    import json
+    sys.path.insert(0,"probe3"); import industry as A
+    P={}; g0=A.get
+    def G(u,*a,**k):
+        P[u]=b=g0(u,*a,**k); return b
+    A.get=G; d={}; r={}; A.beige(d,r); print("OUT",json.dumps([d["beige"],r["beige"]],ensure_ascii=False,separators=(",",":")))
+    for u,b in P.items():
+        m=re.search(r"beigebook(20\d{4})-(\w[\w-]*)\.htm",u)
+        if not m or m[1] not in("202611","202504","202405"): continue
+        h=b.decode("utf-8","replace"); t=re.sub(r"\s+"," ",A.html.unescape(re.sub(r"<[^>]+>"," ",h[h.index('id="article"'):])))
+        for s in re.split(r"(?<=[.!?]) ",t):
+            if any(re.search(w,s) for w in A.FEDW.values()): print("S",m[1],m[2],s[:330])
+    print("DIFF raw old AI", {m:v["AI"] for m,v in r["beige"].items() if m<"202401" and v["AI"]})
 globals()[sys.argv[1]]()
