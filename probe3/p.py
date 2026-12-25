@@ -147,43 +147,27 @@ def ord():
         except Exception as e: print("@@ERR",n,e)
 def jp():
     import pypdf,collections
+    from pypdf.generic import ContentStream
     b=get("https://emcorgroup.com/investor-relations/presentations",t=40).decode("utf8","replace")
     L=[u for u in dict.fromkeys(re.findall(r'href="([^"]+\.pdf)"',b)) if re.search(r"\dQ\d\d_Earnings",u)]
-    for u in L:
-        P=pypdf.PdfReader(io.BytesIO(get(u,t=60))).pages
-        for i,p in enumerate(P):
+    for u in [L[0],L[3],L[6]]:
+        R=pypdf.PdfReader(io.BytesIO(get(u,t=60)))
+        for i,p in enumerate(R.pages):
             t=re.sub(r"\s+"," ",p.extract_text() or "")
             if "By Market Sector" not in t or "By Segment" not in t: continue
-            print("#####",u.split("/")[-1],i+1,p.mediabox,"images",len(p.images))
-            col=[None];clip=[(0,0,0,0)];cs=[None];st=[];R=[];cur=[];T=[]
-            def v(op,a,cm,tm):
-                o=op.decode() if isinstance(op,bytes) else op
-                f=lambda x,y:(round(cm[0]*x+cm[2]*y+cm[4],1),round(cm[1]*x+cm[3]*y+cm[5],1))
-                try:
-                    if o in("rg","scn","g","k","sc"): col[0]=tuple(round(float(x),2) for x in a if isinstance(x,(int,float)) or hasattr(x,"real"))
-                    elif o=="re": x,y,w,h=map(float,a);cur.extend([f(x,y),f(x+w,y+h)])
-                    elif o in("m","l"): cur.append(f(float(a[0]),float(a[1])))
-                    elif o in("f","f*","B","B*","b"):
-                        if cur: X=[c[0] for c in cur];Y=[c[1] for c in cur];R.append((col[0],min(X),min(Y),max(X)-min(X),max(Y)-min(Y),len(cur)))
-                        cur.clear()
-                    elif o in("n","S","s"):
-                        if cur: X=[c[0] for c in cur];Y=[c[1] for c in cur];clip[0]=(min(X),min(Y),round(max(X)-min(X),1),round(max(Y)-min(Y),1))
-                        cur.clear()
-                    elif o=="sh": R.append(("sh",str(a[0]))+clip[0])
-                    if o in("f","f*") and R and isinstance(cs[0],str): R[-1]=(cs[0],)+R[-1][1:]
-                    if o in("scn","rg","g","k","sc"): cs[0]=str(a[-1]) if a and str(a[-1]).startswith("/") else None
-                except Exception as e: print("E",o,a,e)
-            def tx(s,cm,tm,fd,fs):
-                if s.strip(): T.append((round(cm[0]*tm[4]+cm[2]*tm[5]+cm[4]),round(cm[1]*tm[4]+cm[3]*tm[5]+cm[5]),s.strip()))
-            p.extract_text(visitor_operand_before=v,visitor_text=tx)
-            for r in R:
-                if r[0]=="sh" or (30<r[3]<200 and r[4]>.5 and r[1]<440): print(r)
-            res=p["/Resources"]; 
-            for K in ("/Shading","/Pattern"):
-                for k,z in (res.get(K) or {}).items():
-                    z=z.get_object(); z=z.get("/Shading",z); z=z.get_object() if hasattr(z,"get_object") else z
-                    f=z.get("/Function"); f=f.get_object() if f is not None else None
-                    try: print(K,k,z.get("/Coords"),f.get("/C0"),f.get("/C1"),[ (q.get_object().get("/C0"),q.get_object().get("/C1")) for q in (f.get("/Functions") or [])][:4])
-                    except Exception as e: print(K,k,repr(e)[:80],str(z)[:150])
+            print("#####",u.split("/")[-1],i+1)
+            X=p["/Resources"].get("/XObject",{})
+            for k,x in X.items():
+                x=x.get_object();print(k,x.get("/Subtype"),x.get("/Width"),x.get("/Height"),x.get("/BBox"),x.get("/Matrix"),x.get("/Filter"))
+            ops=ContentStream(p.get_contents(),R).operations
+            print(len(ops),collections.Counter(o.decode() if isinstance(o,bytes) else o for _,o in ops).most_common(30))
+            # 색이 바뀌는 곳과 채우기 앞뒤
+            out=[]
+            for a,o in ops:
+                o=o.decode() if isinstance(o,bytes) else o
+                if o in("BT","ET","Tj","TJ","Tf","Td","Tm","Tc","Tw","BDC","EMC","MP","Tr","gs"): continue
+                out.append(" ".join(str(z)[:9] for z in a)+" "+o)
+            s=" ; ".join(out)
+            print(s[:5200])
             break
 globals()[sys.argv[1]]()
