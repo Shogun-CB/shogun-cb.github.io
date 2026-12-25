@@ -93,7 +93,7 @@ const fail=p=>e=>{console.error(e);p.append($('<div class="card">자료를 불�
 /* 종목마다 누가 언제 몇 %. [코드, 이름, [[펀드 번호, 첫 분기, 비중들, 한 일들] …]] 를 필요할 때만 펴서 쓴다 */
 const stocks=()=>ST??=file('stock.json').then(d=>{const filed={};d.f.forEach((f,i)=>filed[f]=d.r[i]);
  const all=d.s.map(([t,n,L])=>({t,n,L,f:d.f,z:d.q.length})),has=new Set(all.map(e=>e.t));GD.dg.forEach(r=>{if(!has.has(r.t)){has.add(r.t);all.push({t:r.t,n:r.ko,L:[],f:d.f,z:d.q.length})}});IN=has;
- return{q:d.q,f:d.f,m:d.m||{},filed,all,last:d.q.indexOf(GD.q)}}).catch(e=>{ST=null;throw e});
+ return{q:d.q,f:d.f,m:d.m||{},filed,r:k=>GD.funds.filter(f=>(filed[f.id]||'')[k]=='1').length,all,last:d.q.indexOf(GD.q)}}).catch(e=>{ST=null;throw e});
 const open=s=>s.by??=(()=>{const M=new Map;s.L.forEach(([f,i,w,a])=>{const id=s.f[f],e=M.get(id)||M.set(id,{f:id,w:Array(s.z).fill(null),a:Array(s.z).fill(0)}).get(id);w.forEach((x,k)=>{e.w[i+k]=x;e.a[i+k]=+a[k]})});return[...M.values()]})();
 const seen=L=>[8,1,2,3,4,5,9,6,7].filter(k=>L.some(e=>e.a.includes(k)));
 const key=(ks=[1,2,3,4,5],k='')=>`<div class="key ${k}">${[...new Set(ks.map(k=>k==8?1:k==9?6:k))].map(k=>`<span><i class="a${k}"></i>${k==6?'합병·상폐 등':ACT[k]}</span>`).join('')}</div>`;
@@ -106,6 +106,8 @@ const lab=(n,w,z)=>{let k=fit(n,w,z,1),t=n;if(k>=z*.86)return[n,k,''];const s=n.
  if(k>=low)return[n,k,''];if((k=fit(t,w,z,1))>=low)return[t,k,''];const L=two(t);return[L.join('<br>'),Math.min(...L.map(e=>fit(e,w,z*.92,1))),' class="w2"']};
 const link=(h,n,w,z,d='')=>{const[t,k,c]=lab(n,w,z);return `<a href="#${h}"${c}${d} style="font-size:${k}px"${d||t.replace('<br>',' ')==n?'':` title="${n}"`}>${t}</a>`};
 const old=f=>f.r&&qk(f.q)<qk(GD.q);
+/* 이번 분기 13F를 낸 펀드 수. 몇 곳이 들고 있다고 셀 때의 분모 */
+const ALL=()=>GD.funds.filter(f=>f.q==GD.q).length,among=n=>`${ALL()}곳 중 ${n}곳`;
 const nm=(n,t,w,z)=>{const h=link('stock/'+encodeURIComponent(t),n,w,z);return IN&&!IN.has(t)?h.replace(/^<a href="[^"]*"/,'<span').replace(/a>$/,'span>'):h},fn=(id,w,z)=>link(F[id].h||'fund/'+id,F[id].n,w,z,` data-f="${id}"`);
 const NW=()=>by3(94,128,154),NZ=()=>by3(13.5,16,18);
 
@@ -156,7 +158,7 @@ function qtable(c,o){const q=o.q,n=q.length,N=by3(12,20,n),W=[];for(let b=n;b>0;
 const wcell=(e,k)=>e.w[k]==null?null:['a'+e.a[k],e.w[k]>0||!(e.a[k]==5||e.a[k]==6)?pc(e.w[k]):''];
 /* 그 분기에 이 종목을 누가 몇 % 들고 있었나 */
 const whoPop=(S,s,k,ok)=>{const L=open(s).filter(e=>ok.has(e.f)),H=L.filter(e=>e.w[k]>0).sort((a,b)=>b.w[k]-a.w[k]),X=L.filter(e=>e.a[k]>4&&!(e.w[k]>0)).sort((a,b)=>b.w[k-1]-a.w[k-1]);if(!H.length&&!X.length)return'';
- return `<h4>${s.n} <span>${S.q[k]}</span> ${H.length}곳 보유</h4><div class="L${H.length+X.length>12?' c2':''}">${H.map(e=>`<div><i class="a${e.a[k]}"></i>${F[e.f].n}<b>${pp(e.w[k])}</b><em>${did(e.a[k],e.w[k-1])}</em></div>`).join('')}${X.map(e=>`<div><i class="a${e.a[k]}"></i>${F[e.f].n}<b>${pp(e.w[k-1])}</b><em>${ACT[e.a[k]]}</em></div>`).join('')}</div>`};
+ return `<h4>${s.n} <span>${S.q[k]}</span> ${S.r(k)}곳 중 ${H.length}곳 보유</h4><div class="L${H.length+X.length>12?' c2':''}">${H.map(e=>`<div><i class="a${e.a[k]}"></i>${F[e.f].n}<b>${pp(e.w[k])}</b><em>${did(e.a[k],e.w[k-1])}</em></div>`).join('')}${X.map(e=>`<div><i class="a${e.a[k]}"></i>${F[e.f].n}<b>${pp(e.w[k-1])}</b><em>${ACT[e.a[k]]}</em></div>`).join('')}</div>`};
 const onePop=(S,a,b,e,k)=>e.w[k]==null?'':`<h4>${a} <span>${S.q[k]}</span></h4><div class="L"><div><i class="a${e.a[k]}"></i>${b}<b>${e.a[k]>1&&e.w[k-1]!=null?pp(e.w[k-1])+' → ':''}${pp(e.w[k])}</b><em>${did(e.a[k],e.w[k-1])}</em></div></div>`;
 /* 펀드별 줄: 지금 비중 순, 다 판 곳은 가장 많이 들고 있던 때 순 */
 const fundRows=(S,s,ok,n=1e9)=>{const z=S.last,L=open(s).filter(e=>ok.has(e.f)&&e.w.some(x=>x>0)).sort((a,b)=>(b.w[z]||0)-(a.w[z]||0)||Math.max(...b.w)-Math.max(...a.w));
@@ -169,7 +171,7 @@ function heat(p,groups){const c=box(p,'분기마다 들고 있는 펀드 수','�
   const filed=q.map((_,k)=>[...ok].filter(f=>S.filed[f][k]=='1').length);let R=[];
   const sort=k=>{const hi=Math.max(1,...A.map(e=>e.v[k]));R=A.filter(e=>e.v[k]>(hi>3?1:0)).sort((a,b)=>b.v[k]-a.v[k]||b.z[k]-a.z[k]).slice(0,60)};sort(n-1);
   const top=A.reduce((m,e)=>Math.max(m,...e.v),1),shade=v=>{const x=v/top;return `background:rgba(255,203,5,${(.1+.85*x).toFixed(2)});color:${x>.5?'#0f1419':'#fff'}`};
-  qtable(d,{q,k:n-1,sort,n:20,top:{id:'',h:'공시한 펀드',c:k=>['',filed[k]||'']},rows:()=>R.map(e=>({id:e.s.t,h:nm(e.s.n,e.s.t,NW()-16,NZ()),c:k=>e.v[k]?['',e.v[k],shade(e.v[k])]:null,pop:k=>whoPop(S,e.s,k,ok),
+  qtable(d,{q,k:n-1,sort,n:20,top:{id:'',h:'전체 펀드',c:k=>['',filed[k]||'']},rows:()=>R.map(e=>({id:e.s.t,h:nm(e.s.n,e.s.t,NW()-16,NZ()),c:k=>e.v[k]?['',e.v[k],shade(e.v[k])]:null,pop:k=>whoPop(S,e.s,k,ok),
    sub:a=>fundRows(S,e.s,ok).filter(r=>r.has(a))}))})};
  if(groups.length>1)picks(c,groups,i=>put(groups[i]));c.append(d);put(groups[0]);c.end()}).catch(fail(c))}
 
@@ -183,7 +185,7 @@ const deal=(n,q,a,x,p,w0,w1,v)=>`<h4>${n} <span>${q}</span></h4><table><tbody>${
 
 /* 산 것과 판 것을 나란히. e = {h 이름, a 한 일, x 주식 수 변화, p 매매 크기, w0, w1, tip} */
 function halves(c,L,R,n,unit,cnt){const hi=cap([...L,...R].map(e=>e.p)),d=$('<div class="two"></div>');c.append($(key(DID.concat(6).filter(k=>[...L,...R].some(e=>e.a==k)))));
- for(const[t,A,g]of[['산',L,'+'],['판',R,'−']]){const b=$(`<div><h4>${t} ${unit=='곳'?'펀드':'종목'}${cnt?` <span>${A.length}${unit}</span>`:''}</h4><div class="hv hd"><span></span><span>매매 크기</span><span>주식 수</span><span>비중 변화</span></div><div></div></div>`),o=b.lastChild;d.append(b);
+ for(const[t,A,g]of[['산',L,'+'],['판',R,'−']]){const b=$(`<div><h4>${t} ${unit=='곳'?'펀드':'종목'}${cnt?` <span>${among(A.length)}</span>`:''}</h4><div class="hv hd"><span></span><span>매매 크기</span><span>주식 수</span><span>비중 변화</span></div><div></div></div>`),o=b.lastChild;d.append(b);
   if(!A.length){b.children[1].remove();o.innerHTML='<p class="none">없음</p>';continue}
   grow(b,o,A.map(e=>`<div class="hv"${tipOf(e.tip)}><div class="nm">${e.h}</div>${bt(e.p,hi,e.a,g+pc(e.p))}<span>${amt(e.a,e.x)}</span><span>${ww(e.w0)} → ${ww(e.w1)}</span></div>`),n,unit,t)}
  c.append(d)}
@@ -200,7 +202,7 @@ const cell=(f,a,n,x,p,w0,w1)=>`<i class="a${a}"${tipOf(`<h4>${F[f].n}</h4>`+deal
 function duel(p,g,q){const ok=new Set(of(g).map(f=>f.id)),lo=g=='전체'?3:2,N=6;
  const A=GD.moves.map(([t,n,L])=>{const M=L.filter(e=>ok.has(e[0])&&e[2]>=TH),b=M.filter(e=>e[1]<3||e[1]==8),s=M.filter(e=>e[1]==4||e[1]==5),x=Math.max(b.length,s.length);return{t,n,b,s,x,k:Math.min(b.length,s.length)*2>x?2:b.length>s.length?0:1,z:sum(b.length>=s.length?b:s,e=>e[2])}}).filter(e=>e.x>1);
  const G=[0,1,2].map(k=>A.filter(e=>e.k==k).sort((a,b)=>b.x-a.x||Math.abs(b.b.length-b.s.length)-Math.abs(a.b.length-a.s.length)||b.z-a.z)),first=G.map((L,k)=>{const M=L.filter(e=>e.x>=lo);return M.slice(0,k==2?N-1:N)}),src=`${SEC}, 자산의 ${TH}% 넘는 매매만`;
- const c=box(p,`${GD.q}에 여럿이 사고판 종목`,'곳',src);if(!A.length){c.append($('<p class="none">두 곳 넘게 같이 사고판 종목 없음</p>'));return}
+ const c=box(p,`${GD.q}에 여럿이 사고판 종목`,among('몇 '),src);if(!A.length){c.append($('<p class="none">두 곳 넘게 같이 사고판 종목 없음</p>'));return}
  const nw=by3(92,140,170),d=$('<div class="bf"></div>'),D=$('<div></div>');c.append($(key(DID.filter(k=>A.some(e=>[...e.b,...e.s].some(m=>m[1]==k))))),d);
  const sorted=L=>[...L].sort((a,b)=>(a[1]==2||a[1]==4)-(b[1]==2||b[1]==4)||b[2]-a[2]);
  more(c,'',()=>A.length,sum(first,L=>L.length),'종목',all=>{const V=all?G:first,m=Math.max(...V.flat().flatMap(e=>[e.b.length,e.s.length])),u=`flex-basis:min(34px,calc((100% - ${by3(22,34,38)}px)/${m}))`,bl=(L,n)=>sorted(L).map(e=>cell(e[0],e[1],n,e[3],e[2],e[4],e[5]).replace('<i ',`<i style="${u}" `)).join('');
@@ -225,13 +227,13 @@ function home(p){lines(p,`${GD.q}에 누가 뭘 사고팔았나`,GD.funds,f=>old
 /* 종목마다 들고 있는 펀드. 네모 하나가 펀드 한 곳, 색은 이번 분기에 한 일 */
 const holders=(S,s,ok,z=S.last)=>{const X={};(S.m[s.t]||[]).forEach(m=>X[S.f[m[0]]]=m);return open(s).filter(e=>ok.has(e.f)&&e.w[z]>0).sort((a,b)=>b.w[z]-a.w[z]).map(e=>{const m=X[e.f],a=e.a[z],w0=z?e.w[z-1]:null;return{f:e.f,a,x:m?m[3]:null,w:e.w[z],w0,tip:`<h4>${F[e.f].n}, ${s.n} <span>${S.q[z]}</span></h4><table><tbody><tr><th>비중</th><td>${w0>0?pp(w0)+' → ':''}${pp(e.w[z])}</td></tr>${a?`<tr><th>한 일</th><td>${did(a,w0)}${m&&(a==2||a==4)?' '+amt(a,m[3]):''}</td></tr>`:''}</tbody></table>`}})};
 function crowd(p,S,g){const ok=new Set(of(g).map(f=>f.id)),z=S.last,cnt=(s,k)=>s.L.filter(([f,i,w])=>ok.has(S.f[f])&&w[k-i]>0).length;
- const A=S.all.map(s=>({s,n:cnt(s,z)})).filter(e=>e.n>1).sort((a,b)=>b.n-a.n).slice(0,60).map(e=>({...e,b:z?cnt(e.s,z-1):null,H:holders(S,e.s,ok)})).sort((a,b)=>b.n-a.n||sum(b.H,h=>h.w)-sum(a.H,h=>h.w)),c=box(p,'많이 들고 있는 종목','곳');
+ const A=S.all.map(s=>({s,n:cnt(s,z)})).filter(e=>e.n>1).sort((a,b)=>b.n-a.n).slice(0,60).map(e=>({...e,b:z?cnt(e.s,z-1):null,H:holders(S,e.s,ok)})).sort((a,b)=>b.n-a.n||sum(b.H,h=>h.w)-sum(a.H,h=>h.w)),c=box(p,'많이 들고 있는 종목',among('몇 '));
  if(!A.length){c.append($('<p class="none">두 곳 넘게 같이 들고 있는 종목 없음</p>'));return}
  const nw=by3(92,140,170),d=$('<div class="bf"></div>'),D=$('<div></div>'),n=phone()?12:15,m=Math.max(...A.map(e=>e.n)),u=`flex-basis:min(34px,calc((100% - ${by3(48,84,94)}px)/${m}))`,ord=[1,2,8,9,3,0,7,4];
  c.append($(key([1,2,8,9,3,4,7].filter(k=>A.slice(0,20).some(e=>e.H.some(h=>h.a==k))),'kb')),d);
  more(c,'',()=>A.length,n,'종목',all=>d.innerHTML=A.slice(0,all||A.length<=n+3?1e9:n).map(e=>{const x=e.b==null?0:e.n-e.b;return `<div class="bv cv" data-t="${e.s.t}"><div class="nm">${nm(e.s.n,e.s.t,nw-4,NZ()+1)}</div><div class="r">${[...e.H].sort((a,b)=>ord.indexOf(a.a)-ord.indexOf(b.a)||b.w-a.w).map(h=>`<i class="a${h.a}" style="${u}"${tipOf(h.tip)}></i>`).join('')}<b>${e.n}</b>${x?`<b class="${x>0?'up':'dn'}">${x>0?'+':'−'}${Math.abs(x)}</b>`:''}</div></div>`}).join(''),()=>d);c.end();
  p.append(D);const names=A.slice(0,by3(9,8,8));
- const show=e=>{const old=D.querySelector('.card'),c=box(D,`${e.s.n}, 누가 얼마나 들고 있나`,'그 펀드 자산의 %');if(old)old.remove();if(!names.includes(e))names.push(e);picks(c,names.map(x=>x.s.n),i=>show(names[i]),names.indexOf(e));
+ const show=e=>{const old=D.querySelector('.card'),c=box(D,`${e.s.n} 들고 있는 펀드, ${among(e.H.length)}`,'그 펀드 자산의 %');if(old)old.remove();if(!names.includes(e))names.push(e);picks(c,names.map(x=>x.s.n),i=>show(names[i]),names.indexOf(e));
   weights(c,e.H.map(h=>({...h,h:fn(h.f,by3(92,96,130),NZ()+1)})),'곳');c.end();return c};
  show(names[0]);d.onclick=ev=>{const r=!ev.target.closest('a')&&ev.target.closest('[data-t]');if(r)show(A.find(e=>e.s.t==r.dataset.t)).scrollIntoView({behavior:'smooth',block:'center'})}}
 
@@ -324,9 +326,9 @@ function stock(p){const s=p,q0=decodeURIComponent(location.hash.slice(1)).split(
   const show=e=>{o=O;o.innerHTML='';for(const g in groups)delete groups[g];const N=e.n,nt=e.n+(/^[A-Z.]{1,6}$/.test(e.t)&&low(e.n)!=low(e.t)?` ${e.t}`:''),R=fundRows(S,e,all),s=sec(o,e.n,nt.slice(e.n.length+1));[...g.children].forEach(b=>b.classList.toggle('on',b.dataset.t==e.t));o=s;
    const by=Object.fromEntries(open(e).map(x=>[x.f,x])),M=(S.m[e.t]||[]).filter(m=>all.has(S.f[m[0]])).map(m=>{const f=S.f[m[0]],x=by[f],w1=x?x.w[n-1]:0,w0=x&&n>1?x.w[n-2]:0;return{h:fn(f,by3(92,96,130),NZ()+1),a:m[1],x:m[3],p:m[2],w0,w1,tip:deal(F[f].n,q[n-1],m[1],m[3],m[2],w0||0,w1||0)}});
    if(M.length){const c=box(o,`${N} ${q[n-1]} 매매`,'그 펀드 자산의 %'),up=m=>m.a<3||m.a==8;halves(c,M.filter(up),M.filter(m=>!up(m)),10,'곳',1);c.end()}
-   const W=holders(S,e,all);if(W.length){const c=box(o,`${N} 들고 있는 펀드`,'그 펀드 자산의 %');weights(c,W.map(h=>({...h,h:fn(h.f,by3(92,120,146),NZ()+1)})),'곳');c.end()}
+   const W=holders(S,e,all);if(W.length){const c=box(o,`${N} 들고 있는 펀드, ${among(W.length)}`,'그 펀드 자산의 %');weights(c,W.map(h=>({...h,h:fn(h.f,by3(92,120,146),NZ()+1)})),'곳');c.end()}
    const T=open(e).filter(x=>x.w[n-1]>=.05).sort((a,b)=>b.w[n-1]-a.w[n-1]).slice(0,5);if(T.length){const L=T.map((x,i)=>({n:F[x.f].n,c:LINE[i],v:x.w.slice(0,n).map(y=>y||null)}));card(o,`${N} 비중 큰 펀드`,'단위: %',SEC,{x:q,f:pcp,h:440,hm:430,def:40,defm:13,zero:1,...lid(L),s:L})}
-   if(R.length){card(o,`${N} 들고 있는 펀드 수`,'단위: 곳',SEC,{x:q,bar:1,all:1,def:40,defm:14,h:300,hm:270,f:int,u:'곳',s:[{n:'펀드',c:B,v:q.map((_,k)=>cnt(k)(e)||null)}]});
+   if(R.length){card(o,`${N} 들고 있는 펀드 수`,`단위: 곳, ${GD.q} 전체 ${ALL()}곳`,SEC,{x:q,bar:1,all:1,def:40,defm:14,h:300,hm:270,f:int,u:'곳',s:[{n:'펀드',c:B,v:q.map((_,k)=>cnt(k)(e)||null)}]});
     const c=box(o,`${N} 분기별 비중`,'그 펀드 자산의 %');c.append($(key(seen(open(e).filter(x=>all.has(x.f))))));qtable(c,{q,n:15,unit:'곳',rows:(a=0)=>R.filter(r=>r.has(a)).map(r=>({...r,h:fn(r.id,NW(),NZ()+0)}))});c.end()}
    const D=GD.dg.filter(r=>r.t==e.t);if(D.length){const c=box(o,`${N} 5% 넘는 지분 공시`,'%','미국 증권거래위원회 13D·13G');c.append($(dgkey(D)));const t=$(`<table class="gt"><thead><tr><th>날짜</th><th>펀드</th><th>지분율</th><th>공시</th></tr></thead><tbody>${D.map(r=>`<tr><td class="n">${r.d.slice(2).replace(/-/g,'.')}</td><td class="n">${fn(r.f,by3(80,150,220),NZ())}</td><td class="${shade(r)}">${r.p?pc(r.p):0}</td><td class="n">13${r.k}</td></tr>`).join('')}</tbody></table>`);c.append(t);c.end()}};
   const sg=L=>{g.innerHTML='';L.slice(0,by3(9,10,11)).forEach(e=>{const b=$(`<button data-t="${e.t}">${e.n}</button>`);b.onclick=()=>{history.replaceState(null,'','#stock/'+encodeURIComponent(e.t));i.value='';sg(A);show(e)};g.append(b)})};
@@ -351,6 +353,7 @@ function scout(p){const on=$('<div></div>');p.append(on);Promise.all([file('scou
 
 const notes=(p,sum,f,v)=>foot(p,[...(v?[['제출',`${v.q.at(-1)} 보유분은 ${v.day.replace(/-/g,'.')} 제출`]]:[]),
  ['13F','미국 상장주식을 1억 달러 넘게 굴리는 곳이 분기가 끝나고 45일 안에 내는 보유 명세. 공매도, 해외 상장 주식, 채권, 현금은 안 나옴'],
+ ['전체 펀드',`여기서 따라가는 투자자 ${GD.funds.length+GD.only.length}곳 가운데 ${GD.q} 13F를 낸 ${ALL()}곳`],
  ['비중','그 펀드가 13F에 적은 주식 총액에서 그 종목이 차지하는 몫. 옵션과 자기 회사 주식은 빼고 셈. 색 없는 칸은 앞 분기 공시가 없거나 같이 적어 내는 회사가 늘어 매매를 알 수 없는 곳'],
  ['매매','앞 분기와 주식 수를 견준 것이고, 주식 분할은 되돌려서 셈. 산 것은 이번 분기말 자산의 몇 %어치, 판 것은 앞 분기말 자산의 몇 %어치인지. 분기 안에 샀다 판 것은 안 보임'],
  ...(v&&v.h&&qk(v.h.q[0])<qk('1Q18')?[['1Q18 앞','옛 공시를 종목 번호로 이어 붙인 것. 합병이나 인수로 주식이 바뀐 것도 산 것이나 판 것으로 나올 수 있음. 선이 끊긴 곳은 그 분기 공시가 없거나 읽을 수 없는 곳']]:[]),
