@@ -23,7 +23,7 @@ def put(name, new):
 
 def fx():
     d = {}
-    for l in get('https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXJPUS&cosd=2017-01-01').splitlines()[1:]:
+    for l in get('https://fred.stlouisfed.org/graph/fredgraph.csv?id=EXJPUS&cosd=2015-04-01').splitlines()[1:]:
         a, b = l.split(',')
         if b not in ('', '.'):
             d[a[:7]] = round(float(b), 2)

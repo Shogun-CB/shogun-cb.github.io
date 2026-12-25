@@ -70,6 +70,9 @@ def yoy(a, b):
     return round((a / b - 1) * 100, 2) if a is not None and b else None
 
 
+yoy_ = yoy   # build() 안에서는 yoy 가 표 이름이다
+
+
 def halves(T, f, first, last):
     """누계표 {'2027Q2': 줄, '2026Q2p': 다음 해가 다시 실은 전년 줄} → 회계 반기 [금액], [YoY]. f(줄) = 값. YoY 는 같은 보고서의 전년 값으로"""
     v, g = [], []
@@ -220,6 +223,11 @@ def build():
         d.update(seg=s, segop=p, wY=yoy['s시계'])
         if c == '8050':
             d.update(dom=[bn(v) for v in val['dom']], ovs=[bn(v) for v in val['ovs']], domY=yoy['dom'], ovsY=yoy['ovs'])
+            h = load('seiko_hist.json')   # 1Q18 앞: 일본·해외 매출만 결산단신에 있다
+            d['dx'] = [*h['dom'], *x]
+            for f in ('dom', 'ovs'):
+                v = list(h[f].values())
+                d[f + 'L'] = [v + d[f], [None if i < 4 else yoy_(v[i], v[i - 4]) for i in range(len(v))] + yoy[f]]
         full = lambda y, f: next((T.get((y, 4), {}).get(t, {}).get(f) for t in ('next', 'own') if T.get((y, 4), {}).get(t, {}).get(f) is not None), None)
         d['an'] = {f: [bn(full(y, f)) for y in years] for f in ('rev', 'op', 'ni')}
         doc = raw[c][max(raw[c])]
