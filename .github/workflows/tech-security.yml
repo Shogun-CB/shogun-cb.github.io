@@ -21,7 +21,7 @@ jobs:
         with:
           python-version: "3.12"
       # 미국 의료정보 유출은 화면에서 내려받아야 해서 브라우저가 필요하다
-      - run: pip install -q pypdf cryptography
+      - run: pip install -q pypdf cryptography pillow
       # 미국 의료정보 유출만 브라우저가 필요하다. 설치가 늦으면 건너뛰고 나머지는 받는다
       - timeout-minutes: 4
         continue-on-error: true
