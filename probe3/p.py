@@ -154,20 +154,16 @@ def jp():
     for r in e: E[r["cna"], r["month"], r["severity"]] += int(r["count"])
     cn = sorted({r["cna"] for r in e}); ms = sorted({r["month"] for r in e})
     for m in ms:
-        if m >= "2024-06": print("E", m, " ".join("%s:%d/%d/%d" % (c[:9], E[c, m, "CRITICAL"] + E[c, m, "HIGH"], sum(E[c, m, s] for s in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "NONE", "UNKNOWN")), E[c, m, "UNKNOWN"]) for c in cn))
-    j = json.loads(g("https://api.github.com/repos/CVEProject/cvelistV5/releases/latest"))
-    u = [a["browser_download_url"] for a in j["assets"] if "all_CVEs" in a["name"]]
-    z = zipfile.ZipFile(io.BytesIO(g(u[0])))
-    if z.namelist()[0].endswith(".zip"): z = zipfile.ZipFile(io.BytesIO(z.read(z.namelist()[0])))
+        if False: print("E", m, " ".join("%s:%d/%d/%d" % (c[:9], E[c, m, "CRITICAL"] + E[c, m, "HIGH"], sum(E[c, m, s] for s in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "NONE", "UNKNOWN")), E[c, m, "UNKNOWN"]) for c in cn))
     A, src, nm = collections.Counter(), collections.Counter(), collections.Counter()
     def sev(ms):
         for v in ("cvssV4_0", "cvssV3_1", "cvssV3_0"):
             for m in ms or []:
                 if v in m and m[v].get("baseScore") is not None: return float(m[v]["baseScore"]), v
         return None, None
-    for f in z.namelist():
-        if not re.search(r"cves/20(?:2[0-9]|3\d)/.*CVE-.*\.json$", f): continue
-        r = json.loads(z.read(f)); m = r["cveMetadata"]; k = m.get("datePublished", "")[:7]
+    import industry as I
+    for _, r in I.tarred("CVEProject/cvelistV5", "main", r"/cves/20(?:2\d|3\d)/.*/(CVE-\d+-\d+)\.json$"):
+        m = r["cveMetadata"]; k = m.get("datePublished", "")[:7]
         if m["state"] != "PUBLISHED" or k < "2024-06": continue
         c = r["containers"]; n = m.get("assignerShortName", "?"); s, v = sev(c.get("cna", {}).get("metrics")); w = "cna"
         if s is None:
