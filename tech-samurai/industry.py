@@ -47,6 +47,7 @@ aei     앤트로픽 경제 지수(허깅페이스): 클로드에 맡긴 일의 
 mcp     공식 MCP 레지스트리: 처음 MCP 서버를 올린 사이트 수(한 달에 한 번만 받음)
 rps     세인트루이스 연준 자료실: 미국인 생성형 AI 사용 설문(업무·전체)
 webs    HTTP Archive: 쇼피파이·버셀·윅스 같은 서비스로 만든 웹사이트 수(폰 조사, 매달)
+beige   미국 연준 베이지북: 데이터센터·AI를 말한 지역 수(12곳 중, 1년에 8번)
 bics    영국 통계청 기업 조사(BICS): 직원 수별 AI 사용 기업 비중(석 달마다)
 mlp     MLCommons 저장소: AI 칩 1장당 추론 속도(엔비디아·AMD, 반년마다)
 expl    미국 사이버보안청 vulnrichment 와 PoC-in-GitHub: 공격 코드가 공개된 취약점
@@ -1517,6 +1518,37 @@ def webs(d, raw):
     d["webs"] = {"x": x, "v": {n: [None if dip(v, i) else a for i, a in enumerate(v)] for n, v in t.items()}}
 
 
+FED = "https://www.federalreserve.gov/monetarypolicy/"
+FEDD = ["Boston", "New York", "Philadelphia", "Cleveland", "Richmond", "Atlanta", "Chicago", "St. Louis", "Minneapolis", "Kansas City", "Dallas", "San Francisco"]
+FEDW = {"데이터센터": r"(?i:data[\s-]*cent(?:er|re)s?)\b", "AI": r"\bA\.?I\b|\b(?i:artificial[\s-]+intelligence)\b"}
+
+
+def beige(d, raw):
+    """베이지북 지역별 본문에 데이터센터·AI라는 말이 한 번이라도 나오는 지역을 센다. 전국 요약은 안 센다. 24년부터는 지역마다 한 쪽, 그 전은 한 쪽에 다 있다. 읽은 회차는 다시 안 읽는다"""
+    R = raw.setdefault("beige", {})
+    text = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h)))
+    y, p = NOW.year, re.compile(r'beigebook(20\d{4,6})(?:-summary)?\.htm"(?:(?!</tr>|beigebook20\d{4}).){0,300}?beigebook_(20\d{6})\.pdf', re.S | re.I)
+    for u in ["beigebook%d.htm" % k for k in range(2018, y) if sum(z[:4] == str(k) for z in R) < 8] + ["publications/beige-book-default.htm"]:
+        for m, day in p.findall(get(FED + u).decode("utf-8", "replace")):
+            k = day[:4] + "-" + day[4:6]                         # 주소의 달이 실제 발표한 달보다 이른 때가 있어 발표일로 적는다
+            if k in R or k < "2018-01": continue
+            if k >= "2024-01":
+                t = {}
+                for b in FEDD:
+                    h = get(FED + "beigebook%s-%s.htm" % (m, b.lower().replace(". ", "-").replace(" ", "-"))).decode("utf-8", "replace")
+                    t[b] = text(h[h.index('id="article"'):])
+            else:
+                c = re.split(r"<h4>\s*(?:Federal Reserve Bank of\s+)*", get(FED + "beigebook%s.htm" % m).decode("utf-8", "replace"))[1:]
+                t = {b: next((text(z) for z in c if z.startswith(b)), "") for b in FEDD}
+            short = [b for b, z in t.items() if len(z) < 3000]
+            if short: raise RuntimeError("베이지북 %s: 본문을 못 읽은 지역 %s" % (k, short))
+            R[k] = {n: [b for b in FEDD if re.search(w, t[b])] for n, w in FEDW.items()}
+    x = sorted(R)
+    n = collections.Counter(k[:4] for k in x)
+    if any(n[str(k)] != 8 for k in range(2018, y)) or x[-1] < add_m(THIS, -2): raise RuntimeError("베이지북 회차가 빠짐 %s %s" % (dict(n), x[-1]))
+    d["beige"] = {"x": x, "v": {n: [len(R[m][n]) for m in x] for n in FEDW}}
+
+
 MLP = "https://raw.githubusercontent.com/mlcommons/inference_results_%s/main/"
 # 2H24(v4.1)는 요약 파일이 없어 원본 기록에서 읽는다. 결과 38개를 다 견줘 4장 이상 시판 시스템 가운데 가장 빠른 것을 골라 둠(회사, 시스템, 결과 번호)
 MLP41 = {"엔비디아": ("NVIDIA", "H200-SXM-141GB-CTSx8_TRT", "4.1-0046"), "AMD": ("AMD", "8xMI300X_2xEPYC-9374F", "4.1-0002")}
@@ -2743,7 +2775,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 

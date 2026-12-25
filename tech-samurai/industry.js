@@ -293,6 +293,9 @@ air(p,I){const e='에포크 AI',a=I.paper,h=I.hub,q=I.hire,w=I.swe;
  if(I.bics){card(p,'영국 기업 직원 수별 AI 사용 비중','단위: %','영국 통계청',{k:4,def:I.bics.x.length,all:1,wide:1,x:I.bics.x,f:pct,h:520,hm:520,off:['100~249명','0~9명'],s:iS(I.bics.v,{'250명 이상':O,'100~249명':P,'50~99명':G,'10~49명':T,'0~9명':V,'전체':B})});
  note(p,'글·이미지 생성, 머신러닝, 로봇 같은 AI 기술 7가지 중 하나라도 쓴다고 답한 영국 기업의 비중','영국 통계청이 석 달마다 하는 기업 조사. 약 4만 곳에 물어 1만 곳쯤이 답함. 금융·공공은 빠짐','큰 회사부터 작은 회사까지 AI가 얼마나 빨리 퍼지는지. 미국 조사와는 질문이 달라 높낮이를 바로 비교하면 안 됨');
  foot(p,[['영국 기업 AI 사용','23년 9월부터 같은 7가지를 묻습니다. 잘 모르겠다고 답한 기업은 쓰지 않는 쪽에 들어 있습니다. 큰 회사일수록 그런 답이 많습니다.',['영국 기업']],['출처','<a href="https://www.ons.gov.uk/economy/economicoutputandproductivity/output/datasets/businessinsightsandimpactontheukeconomy">영국 통계청</a>(OGL v3.0)',['영국 기업']]])}
+ if(I.beige){card(p,'데이터센터·AI를 언급한 연준 지역 수','단위: 곳','미국 연준 베이지북',{def:24,all:1,wide:1,x:kM(I.beige.x),u:'곳',f:nf,h:460,hm:460,s:iS(I.beige.v,{'데이터센터':B,'AI':O})});
+ note(p,'연준이 1년에 8번 내는 경기 보고서 베이지북에서, 12개 지역 가운데 데이터센터나 AI를 언급한 지역의 수','연준이 공개한 지역별 원문을 직접 셈. 전국 요약은 빼고, 한 지역에서 여러 번 나와도 한 곳','데이터센터 공사가 미국 어디까지 퍼져 지역 경기를 움직이는지. 채용을 줄인다거나 인건비가 오른다는 나쁜 언급도 같이 셈');
+ foot(p,[['출처','<a href="https://www.federalreserve.gov/monetarypolicy/publications/beige-book-default.htm">미국 연방준비제도 베이지북</a>',['연준 지역']]])}
  if(I.webs){const {'전체':al,...wv}=I.webs.v,wn=v=>v.map(a=>a==null?null:a/1e4),ch=Math.round((al.at(-1)/al.at(-13)-1)*100);
  card(p,'제작 서비스별 웹사이트 수','단위: 만 곳','HTTP 아카이브',{def:25,all:1,wide:1,x:kM(I.webs.x),u:'만 곳',f:v=>v<9.95?v.toFixed(1):String(Math.round(v)),h:560,hm:600,off:['웹플로','네틀리파이','워드프레스'],s:iS(wv,{'쇼피파이':G,'버셀':B,'윅스':Y,'스퀘어스페이스':P,'웹플로':T,'네틀리파이':V,'워드프레스':O},wn)});
  note(p,'각 서비스로 만들었거나 그 서버에 올린 웹사이트 수. 크롬 이용자가 실제로 찾는 사이트만 셈','HTTP 아카이브가 매달 800만 곳 넘는 사이트를 폰 화면으로 열어 보고 가림','온라인 쇼핑몰은 쇼피파이, 개발자가 만드는 사이트는 버셀, 혼자 만드는 사이트는 윅스와 스퀘어스페이스가 많음. 누가 손님을 늘리는지 회사 발표 없이 볼 수 있음');
