@@ -146,17 +146,25 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import html
+    import html,openpyxl
     H={"User-Agent":"Mozilla/5.0 (compatible; tech-samurai)"}
     def g(u,t=40):
         with urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=t) as z: return z.read()
-    def tx(b): 
-        x=re.sub(r"(?s)<(script|style).*?</\1>"," ",b.decode("utf8","replace") if isinstance(b,bytes) else b); return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",x)))
     P=lambda t:[print("|",t[i:i+500]) for i in range(0,len(t),500)]
-    t=tx(g("https://www.besi.com/disclaimer/"));i=t.lower().rfind("disclaimer");print("#### besi",len(t));P(t[600:])
-    t=tx(g("https://www.disco.co.jp/eg/lg/copyright.html"));print("#### disco cr",len(t));P(t[1000:11500])
-    for u in ("https://www.disco.co.jp/eg/ir/lg/index.html",):
-        try: P(tx(g(u))[1200:])
-        except Exception as e: print("E",u,repr(e)[:100])
-    P(g("https://www.disco.co.jp/jp/ir/js/getPdf.js").decode("utf8","replace").replace("\n"," "))
+    b=g("https://www.disco.co.jp/eg/ir/library/flash.html").decode("utf8","replace")
+    print(re.findall(r'<script[^>]*src="([^"]+)"',b)); print(re.findall(r'key="(\d+)"',b))
+    for s in re.findall(r'<script[^>]*src="([^"]+)"',b):
+        if s[0]!="/" or "jquery" in s: continue
+        j=g("https://www.disco.co.jp"+s).decode("utf8","replace")
+        for m in re.finditer("getPdfData|\.json|ajax|\.xml",j): print(s,re.sub(r"\s+"," ",j[max(0,m.start()-200):m.end()+500]));
+    b=g("https://www.disco.co.jp/eg/ir/news/topics/index.html?id=202610061").decode("utf8","replace")
+    for m in re.finditer("iframe|\.pdf",b): print("T",re.sub(r"\s+"," ",b[max(0,m.start()-200):m.end()+300]))
+    w=openpyxl.load_workbook(io.BytesIO(g("https://www.disco.co.jp/eg/ir/library/doc/fr/fr20261022.xlsx")),data_only=True)
+    for s in w:
+        print("SH",s.title,s.dimensions)
+        for r in s.iter_rows(values_only=True):
+            l=[str(x)[:22] for x in r if x is not None]
+            if re.search("hip",str(r)) or l and re.search("Q|FY|quarter",l[0]+(l[1] if len(l)>1 else "")): print("  ",l[:30])
+    for y in (2026,2025,2018):
+        b=g("https://www.besi.com/investor-relations/press-releases/%d/"%y).decode("utf8","replace");L=list(dict.fromkeys(re.findall(r'href="(/investor-relations/press-releases/details/[^"#]+)"',b)));print(y,[u.split("/")[-2] for u in L if re.search("q[1-4]|quarter|result",u)])
 globals()[sys.argv[1]]()
