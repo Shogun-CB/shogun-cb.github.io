@@ -152,14 +152,12 @@ def jp():
     g=lambda u: urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=120).read()
     t=g(B+P).decode()
     u=[u for u,w in re.findall(r'href="(/file\?uri=[^"]*bicswave(\d+)/[^"]+\.xlsx)"',t) if w=="165"][0]
-    b=openpyxl.load_workbook(io.BytesIO(g(B+u)),read_only=True,data_only=True)
-    for s in b.worksheets:
-        if s.title in ("AI Current Usage TS (WTD)","AI Workforce Use TS (WTD)","AI Impact on Headcount TS (WTD)","AI Extent Use TS (WTD)"):
-            R=[[str(x)[:60] if x is not None else "" for x in r] for r in s.iter_rows(values_only=True)]
-            print("#",s.title,len(R),len(R[0]))
-            for i,r in enumerate(R):
-                if i<14 or "Usage" in s.title and re.search(r"250|All (Ind|Bus|Size)|Not sure|not currently|None|10 -|excluding",str(r)) or "Usage" not in s.title and i<40: print(i,"|".join(r)[:700])
-    for r in b["Questionnaire Changes"].iter_rows(values_only=True):
-        c=[str(x) for x in r if x is not None]
-        if c and re.search("rtificial",str(c)): print("CH",c)
+    x=g(B+u); print(len(x)); b=openpyxl.load_workbook(io.BytesIO(x),read_only=True,data_only=True)
+    for r in b["AI Impact on Headcount TS (WTD)"].iter_rows(values_only=True):
+        if r[2] and re.search(r"\d|excl|All",str(r[2])): print(r[0],r[2:8])
+    for r in b["AI Current Usage TS (WTD)"].iter_rows(values_only=True):
+        if r[2] and re.search(r"All bus|0 - 9|Info",str(r[2])): print(r[1:3],r[-3:],r[9:12])
+    print([r for r in b["AI Current Usage TS (WTD)"].iter_rows(values_only=True)][:2])
+    for n in ("Notes (3)","Notes (2)"):
+        for r in b[n].iter_rows(values_only=True): print(n,[str(c)[:300] for c in r if c])
 globals()[sys.argv[1]]()
