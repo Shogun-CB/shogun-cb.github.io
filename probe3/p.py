@@ -146,8 +146,11 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import urllib.request as U,urllib.parse,json as J
-    t=time.time();c=None
-    for i in range(20):
-        a=time.time(); b=J.load(U.urlopen("https://registry.modelcontextprotocol.io/v0.1/servers?limit=100"+("&cursor="+urllib.parse.quote(c) if c else ""),timeout=30)); c=b["metadata"].get("nextCursor"); print("|",round(time.time()-a,2),end=" ")
+    import csv,collections,statistics as S,datetime as D
+    b=I.get("https://patchwindow.com/data/cves.csv",headers={"User-Agent":"tech-samurai"},tries=1) if 0 else __import__("urllib.request").request.urlopen(__import__("urllib.request").request.Request("https://patchwindow.com/data/cves.csv",headers={"User-Agent":"tech-samurai"}),timeout=60).read()
+    R=list(csv.DictReader(io.StringIO(b.decode("utf-8-sig")))); print("|",len(R),R[0]); print("|",R[-1])
+    print("|",[k for k in R[0]])
+    for r in R[::150]: print("|",list(r.values())[:14])
+    k=[c for c in R[0]]
+    print("|",collections.Counter(str(r.get("confidence") or r.get("Confidence")) for r in R).most_common(8))
 globals()[sys.argv[1]]()
