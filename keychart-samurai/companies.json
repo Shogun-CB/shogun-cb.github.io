@@ -1,0 +1,12 @@
+[
+ {"k": "jp:7806", "by": "seg", "third": "inv", "desc": "리파 드라이어·식스패드"},
+ {"k": "jp:7936", "by": "seg", "third": "opi", "desc": "러닝화"},
+ {"k": "jp:8136", "by": "geo", "third": "opi", "desc": "헬로키티 캐릭터"},
+ {"k": "jp:7011", "by": "seg", "third": "ord", "desc": "발전 설비·방산"},
+ {"k": "us:NVDA", "by": "seg", "third": "inv", "cik": 1045810, "desc": "AI 반도체"},
+ {"k": "us:MU", "by": "seg", "third": "inv", "cik": 723125, "desc": "메모리 반도체", "names": {"CMBU 사업부": "클라우드용", "CDBU 사업부": "데이터센터용", "MCBU": "모바일·PC용", "AEBU": "차량·산업용"}},
+ {"k": "us:GEV", "by": "seg", "third": "ord", "desc": "가스터빈·전력망"},
+ {"k": "us:PLTR", "by": "seg", "third": "opi", "desc": "데이터 분석 소프트웨어"},
+ {"k": "us:LLY", "by": "seg", "third": "opi", "desc": "비만약·당뇨약"},
+ {"k": "us:DECK", "by": "seg", "third": "opi", "desc": "호카·어그"}
+]

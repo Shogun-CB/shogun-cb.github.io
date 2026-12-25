@@ -2,7 +2,7 @@
 
 사무라이 대시보드 모음 by CB — https://shogun-cb.github.io
 
-- `index.html` 첫 화면. 카드 열한 장에 각 사이트의 실제 화면 그림이 붙습니다. 카드 목록은 파일 안 `const S=[...]`에 한 줄씩 적습니다
+- `index.html` 첫 화면. 카드 열두 장에 각 사이트의 실제 화면 그림이 붙습니다. 카드 목록은 파일 안 `const S=[...]`에 한 줄씩 적습니다
   - 그림은 `.github/workflows/shots.yml`이 매일 05:37에 `tools/shots.mjs`로 새로 찍어 `shots` 가지에 올립니다. 그 가지는 커밋 하나를 계속 덮어써서 저장소가 안 불어납니다. 한 사이트를 못 찍으면 그 그림만 예전 것을 두고 작업이 실패로 남습니다
   - `shots/` 폴더는 그 가지를 못 읽을 때 쓰는 예비 그림입니다
   - 사이트 모양이 바뀌어 엉뚱한 곳이 찍히면 `tools/shots.mjs`에서 그 사이트의 찍는 자리(`at`)와 화면 너비(`w`)를 고칩니다. 하나만 찍어 보기: `node tools/shots.mjs /tmp/s earn`. 이 저장소 안의 구루·바이오·하이어링·컨슈머사무라이를 올리기 전에 찍기: `HUB=http://127.0.0.1:8000/ node tools/shots.mjs /tmp/s guru bio hire consumer`
@@ -24,6 +24,10 @@
     - 막대 하나가 그다음 것의 두 배를 넘으면 `cap`이 잘라 틈을 냅니다. 꺾은선은 `lid`가 내내 다른 줄의 두 배를 넘는 줄만 위로 눌러 그립니다. 숫자는 늘 실제 값입니다
   - 1Q18보다 앞의 보유 명세는 `old.py`가 한 번만 받아 `old/`에 둡니다(가장 이른 것은 4Q98). 펀드를 더하면 `python3 guru-samurai/old.py`를 한 번 돌립니다. 이미 받은 펀드는 건너뜁니다. 2013년 중반까지는 글자로 된 표라서, 표지에 적힌 합계와 5% 안에서 맞는 분기만 씁니다. 없어진 옛 회사의 한글 이름은 `old/ko.json`에 `CUSIP: 이름`으로 적고, 지금도 있는 회사면 `=코드`로 적습니다. 이 앞쪽 분기는 합병이나 인수로 주식이 바뀐 것을 가리지 못해 사고판 것으로 나올 수 있습니다
   - `f/` 펀드별 원본, `v/` 펀드 화면(`h`가 전 기간 비중), `guru.json` 요약, `q/` 분기별 매매, `stock.json` 종목마다 누가 언제 몇 %(`s`)와 이번 분기에 누가 얼마나 사고팔았나(`m`), `perf.json` 공시한 종목의 분기 수익률, `cusip.json` CUSIP별 종목 코드
+- `keychart-samurai/` 키차트사무라이. 회사 하나를 차트 세 장으로 봅니다(얼마나 크나 · 뭐가 끌고 가나 · 재고·수주잔고·영업이익 중 하나). `.github/workflows/keychart-samurai.yml`이 평일 하루 두 번 `build.py`로 `index.html`과 `data/`를 만듭니다. 고칠 곳은 `template.html`과 `build.py`입니다
+  - 실적·사업부·수주·주가는 어닝사무라이가 올려 둔 자료를 읽고, 재고만 미국 SEC와 일본 TDnet 결산단신에서 받습니다. 키는 없습니다. MTG 재고의 3Q26까지는 결산단신에서 옮긴 값(`data/inv.json`)이고 그 뒤 분기는 자동으로 붙습니다
+  - 회사 추가는 `companies.json`에 한 줄. `k` 종목, `by` 두 번째 차트(`seg` 사업부 / `geo` 지역), `third` 세 번째 차트(`inv` 재고 / `ord` 수주잔고 / `opi` 영업이익). 미국 회사에 `inv`를 쓰면 `cik`도 적습니다
+  - 화면 문장은 숫자에서 자동으로 만들어집니다. 손으로 쓴 문장은 넣지 않습니다
 - `consumer-samurai/` 컨슈머사무라이. 소비재 회사 실적과 추적 지표. 첫 업종은 일본 시계 3사(세이코·시티즌·카시오)입니다. `.github/workflows/consumer-samurai.yml`이 하루 두 번 받아 `build.py`로 `index.html` 하나에 묶습니다. `index.html`은 손으로 고치지 말고 `web/`을 고칩니다
   - `scripts/jp_fin.py` 결산단신(TDnet, 최근 12일 목록)과 카시오 설명자료, `jp_exports.py` 일본 시계 수출(e-Stat), `us_imports.py` 미국 시계 수입(통계국), `misc.py` 환율(세인트루이스 연준)과 검색량(트렌드사무라이). 하나가 실패하면 지난 값을 둡니다
   - 업종 더하기: `web/page.js` 맨 아래 `MENU`에 한 줄을 넣습니다

@@ -12,15 +12,18 @@ const BIG = 2.5, SMALL = 2.2, PHONE = 1.28;       // 그림의 가로:세로. in
 const quarter = () => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === '분기별').click();
 const S = {
   earn: {url: E + 'Earning-Samurai-Calendar/', ready: '#cal .chip', cut: '.chip,.dsec,.more',
-    pc: {w: 1420, k: 1.2, r: BIG, at: '#feed', pad: [14, 14]},
+    pc: {w: 1420, k: 1.2, r: SMALL, at: '#feed', pad: [14, 14]},
     // 폰은 오늘과 그다음 날 두 칸만. 오늘이 없으면(주말) 월·화
     m: {w: 1420, k: 1.9, r: 2, at: '#shot0', to: '#shot1', pad: [0, 0], prep: () => {
       const d = [...document.querySelectorAll('#cal .day')], i = Math.max(0, Math.min(d.length - 2, d.findIndex(e => e.classList.contains('today'))));
       d[i].id = 'shot0'; d[i + 1].id = 'shot1';
     }}},
   screen: {url: E + 'Screening-Samurai/', ready: '#watch .wr', cut: '.wr',
-    pc: {w: 1130, k: 1.6, r: BIG, at: '#watch', pad: [6, 12]},             // 카드 두 줄이 되는 너비
+    pc: {w: 1130, k: 1.6, r: SMALL, at: '#watch', pad: [6, 12]},             // 카드 두 줄이 되는 너비
     m: {w: 390, phone: 1, k: 1.85, r: PHONE, at: '#watch', pad: [2, 4]}},
+  key: {url: H + 'keychart-samurai/#jp-7806', ready: '#c1 svg rect', cut: '#c1 text,.src',
+    pc: {w: 900, k: 1.5, r: SMALL, at: 'section', pad: [0, 0]},
+    m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: 'section', pad: [0, 0]}},
   tech: {url: 'https://shogun-cb.github.io/tech-samurai/#lead', ready: 'table td', cut: 'tr',
     // 가장 최근 주가 맨 아래라, 오래된 주를 접어 최근 n주만 남긴다
     prep: n => {

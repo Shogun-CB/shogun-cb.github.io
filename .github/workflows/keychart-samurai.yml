@@ -1,0 +1,41 @@
+name: 키차트사무라이
+# 어닝사무라이가 모은 실적·사업부·수주·주가와, 공시에서 받은 재고로 회사별 차트 세 장을 다시 만든다. 키 없음
+on:
+  schedule:
+    - cron: "52 8 * * 1-5"      # 17:52 KST. 일본 장 마감 뒤
+    - cron: "14 23 * * 0-4"     # 08:14 KST. 미국 장 마감 뒤
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["keychart-samurai/build.py", "keychart-samurai/template.html", "keychart-samurai/companies.json", ".github/workflows/keychart-samurai.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: keychart-samurai
+  cancel-in-progress: false
+jobs:
+  keychart:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref_name }}
+      - name: 만들기
+        run: python3 -u keychart-samurai/build.py
+      - name: 올리기
+        run: |
+          D=keychart-samurai
+          git add $D/data $D/index.html
+          if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for i in 1 2 3 4; do
+            git commit -qm "키차트사무라이: 자료 갱신"
+            git push -q origin HEAD:$GITHUB_REF_NAME && exit 0
+            git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
+            python3 -u $D/build.py       # 그 사이 화면이 바뀌었으면 새 화면으로 다시 만든다
+            git add $D/data $D/index.html
+            if git diff --cached --quiet; then exit 0; fi
+          done
+          exit 1

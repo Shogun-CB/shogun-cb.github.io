@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Keychart Samurai · 키차트사무라이</title><link rel="icon" href="samurai-icon.png">
+<meta name="description" content="키차트사무라이 — 회사 하나를 차트 세 장으로 by CB"><meta name="theme-color" content="#0f1419">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--ln:#2a3540;--yel:#FFCB05}*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{background:#0f1419;scrollbar-gutter:stable}
+body{margin:0;background:#0f1419;color:#fff;font:500 18px/1.55 "42dot Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+a{color:inherit;text-decoration:none}button{all:unset;box-sizing:border-box;cursor:pointer}:focus-visible{outline:2px solid var(--yel)!important;outline-offset:2px}
+header{border-bottom:1px solid var(--ln)}header>div{max-width:1060px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:800;white-space:nowrap}.brand img{width:48px;height:48px}.brand em{font-style:normal;color:var(--yel)}
+.day{font-size:16px;white-space:nowrap}
+main{max-width:1060px;margin:auto;padding:26px 20px 40px}
+/* 목록 */
+.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{display:block;background:#161d25;border:1px solid var(--ln);padding:18px 20px 14px}.card:hover{border-color:var(--yel)}
+.card b{font-size:20px;font-weight:800;color:var(--yel)}.card small{font-size:16px;margin-left:8px}
+.card p{margin:2px 0 10px;font-size:24px;font-weight:800;line-height:1.35;word-break:keep-all}
+/* 회사 */
+.nav{display:flex;justify-content:space-between;font-size:17px;font-weight:700;margin-bottom:14px}.nav span{display:flex;gap:22px}.nav a:hover{color:var(--yel)}
+.co{font-size:20px;font-weight:700;color:var(--yel)}
+h1{font-size:44px;line-height:1.22;font-weight:800;margin:4px 0 12px;word-break:keep-all}
+.line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;font-size:19px;font-weight:700;padding-bottom:18px;border-bottom:3px solid var(--yel)}
+.cu{display:flex;margin-left:auto;border:1px solid #3a4a57}.cu button{padding:5px 15px;font-size:17px;font-weight:700}.cu button[aria-pressed=true]{background:var(--yel);color:#0f1419}
+section{background:#161d25;border:1px solid var(--ln);margin-top:18px;padding:20px 22px 12px}
+.q{font-size:18px;font-weight:700;color:var(--yel)}
+h2 small{white-space:nowrap}
+h2{font-size:29px;line-height:1.3;font-weight:800;margin:0 0 6px;word-break:keep-all}
+.lg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:4px 0}.lg button{font-size:18px;font-weight:700;padding:4px 0}
+.lg i{display:inline-block;width:15px;height:15px;margin-right:7px;vertical-align:-1px}.lg [aria-pressed=false]{opacity:.3}
+svg{display:block;width:100%;height:auto;font-family:inherit;user-select:none;-webkit-user-select:none}
+.ax{cursor:ew-resize;touch-action:none}.src{text-align:right;font-size:14px}
+footer{margin-top:20px;font-size:15px;line-height:1.7;word-break:keep-all}
+#tip{position:fixed;pointer-events:none;background:#0f1419;border:1px solid var(--yel);padding:8px 12px;font-size:16px;font-weight:700;line-height:1.5;display:none;z-index:9;white-space:nowrap}
+@media(max-width:600px){header>div{padding:10px}.brand{font-size:20px;gap:8px}.brand img{width:36px;height:36px}.day{font-size:13px}main{padding:16px 10px 30px}
+.list{grid-template-columns:minmax(0,1fr);gap:10px}.card{padding:13px 12px 10px}.card p{font-size:20px}.card b{font-size:17px}.card small{font-size:14px}
+.nav{font-size:15px}h1{font-size:28px}.co{font-size:15px}.line{font-size:15px;gap:4px 14px}.cu button{padding:4px 11px;font-size:14px}section{padding:14px 10px 8px}h2{font-size:21px}.q{font-size:15px}.lg{gap:2px 14px}.lg button{font-size:15px}footer{font-size:13px}}
+</style></head><body>
+<header><div><a class="brand" href="#"><img src="samurai-icon.png" alt=""><span>키차트<em>사무라이</em></span></a><span class="day" id="day"></span></div></header>
+<main id="m"></main><div id="tip"></div>
+<script id="data" type="application/json">__DATA__</script>
+<script>{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),tip=$('tip'),M=$('m'),mob=()=>innerWidth<=600;
+$('day').textContent=D.day.replaceAll('-','.')+' 갱신';
+const ql=i=>i%4+1+'Q'+(18+(i>>2)),N0=v=>v==null,pc=v=>(v<0?'−':'')+Math.abs(Math.round(v)).toLocaleString();
+const f=(v,d=1)=>{const a=Math.abs(v);return(v<0?'−':'')+(a>=9.95?Math.round(a).toLocaleString():a.toFixed(d))};
+/* 막대 위 글자: 칸 폭에 맞춘 크기 */
+const fit=(sz,sw,L)=>Math.min(sz,sw*1.08/(Math.max(1,...L.map(t=>t.length))*.56));
+const yoyOf=S=>S.map((v,i)=>!N0(v)&&S[i-4]>0?(v/S[i-4]-1)*100:null);
+const COL=['#FFCB05','#ED7D31','#5B9BD5','#6FB59A','#B58BD9','#E58A9B'],GRAY='#A9B4BF',OLD='#5d6b78';
+const T3={inv:['재고','재고 ÷ 분기 매출 (%)'],ord:['수주잔고','수주잔고 ÷ 최근 1년 매출 (배)'],opi:['영업이익','영업이익률 (%)']};
+/* 받침에 맞는 조사 */
+const j=(w,a,b)=>{const c=w.replace(/\(.*?\)/g,'').trim().charCodeAt(w.replace(/\(.*?\)/g,'').trim().length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?a:b)};
+function calc(c){const n=c.n,rev=c.rev,ry=yoyOf(rev),xy=yoyOf(c.x);
+ const sum4=i=>i>2&&[0,1,2,3].every(k=>!N0(rev[i-k]))?rev[i]+rev[i-1]+rev[i-2]+rev[i-3]:null;
+ const R=c.x.map((v,i)=>{if(N0(v))return null;if(c.third=='ord'){const s=sum4(i);return s?v/s:null}return rev[i]?v/rev[i]*100:null});
+ const e=N0(c.x[n-1])?n-2:n-1;return{n,ry,xy,R,e}}
+function verdict(c){const{ry,xy,e}=calc(c),a=ry[e],b=xy[e],nm=T3[c.third][0],P=x=>Math.abs(Math.round(x));
+ const g=N0(a)?'매출은 비교할 작년 수치 없음':Math.round(a)==0?'매출 제자리일 때':a>=200?`매출 ${mul(a)} 늘 때`:`매출 ${P(a)}% ${a>0?'늘':'줄'} 때`;
+ const x=c.x[e],o=c.x[e-4];
+ if(c.third=='opi'&&(x<=0||o<=0))return g+' 영업이익은 '+(x>0?'흑자로 돌아섬':o>0?'적자로 돌아섬':x>o?'적자 줄어듦':'적자 커짐');
+ if(N0(b))return g;const s=c.third=='ord'?nm+'는':c.third=='inv'?'재고는':'영업이익은';
+ return`${g} ${s} ${Math.round(b)==0?'제자리':b>=200?mul(b)+' 늘어남':P(b)+'% '+(b>0?'늘어남':'줄어듦')}`}
+const mul=b=>{const m=1+b/100;return m<9.95?(m.toFixed(1).replace('.0',''))+'배로':Math.round(m)+'배로'};
+/* 단위: 천을 넘으면 위 단위로 */
+function unit(V,c,usd){const mx=Math.max(...V.filter(v=>!N0(v)).map(Math.abs)),k=mx>=1e12?[1e12,'tril']:mx>=1e9?[1e9,'bil']:[1e6,'mil'];return[k[0],k[1]+' '+(usd?'USD':c.cur),k[0]>1e6&&mx<9.95*k[0]?2:1]}
+const T=(x,y,s,sz,c='#fff',a='middle',w=800)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${c}" text-anchor="${a}">${s}</text>`;
+function mini(c){const S=c.rev.slice(-16),mx=Math.max(...S),w=440/S.length;return`<svg viewBox="0 0 440 74" aria-hidden="true">${S.map((v,i)=>v>0?`<rect x="${i*w+2}" y="${74-v/mx*72}" width="${w-4}" height="${v/mx*72}" fill="${i==S.length-1?'#FFCB05':'#5B9BD5'}"/>`:'').join('')}</svg>`}
+let redraw=[];
+function mount(id,N,draw){
+ const el=$(id);let hist=[],r=null;
+ const cur=()=>r||[mob()?Math.max(0,N-16):0,N-1],clear=s=>s.querySelectorAll('.hl').forEach(h=>h.dataset.st?h.setAttribute('stroke','#0f1419'):h.setAttribute('fill',h.dataset.f));
+ function go(){const[a,b]=cur(),W=mob()?420:880,g=draw(a,b,W),n=b-a+1,sw=(W-20)/n,vert=sw<44;let ax='',hit='';
+  for(let i=a;i<=b;i++){const x=10+(i-a+.5)*sw;
+   ax+=vert?`<text transform="translate(${x+5},${g.h+8}) rotate(-90)" font-size="${mob()?13:15}" font-weight="700" fill="#fff" text-anchor="end">${ql(i)}</text>`:T(x,g.h+22,ql(i),mob()?13:16,'#fff','middle',700);
+   hit+=`<rect data-i="${i}" x="${10+(i-a)*sw}" y="0" width="${sw}" height="${g.h}" fill="transparent"/>`}
+  const H=g.h+(vert?52:34);
+  el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g.s}${hit}<rect class="sel" y="${g.h}" height="${H-g.h}" width="0" fill="#FFCB05" opacity=".3"/>${ax}<rect class="ax" x="0" y="${g.h}" width="${W}" height="${H-g.h}" fill="transparent"/></svg>`;
+  const svg=el.firstChild,xOf=e=>{const q=svg.getBoundingClientRect();return(e.clientX-q.left)/q.width*W},idx=x=>Math.min(b,Math.max(a,a+Math.floor((x-10)/sw)));
+  const axr=svg.querySelector('.ax'),sel=svg.querySelector('.sel');let s0=null;
+  axr.onpointerdown=e=>{s0=xOf(e);axr.setPointerCapture(e.pointerId)};
+  axr.onpointermove=e=>{if(s0==null)return;const x=xOf(e);sel.setAttribute('x',Math.min(s0,x));sel.setAttribute('width',Math.abs(x-s0))};
+  axr.onpointerup=e=>{const x=xOf(e),s=s0;s0=null;sel.setAttribute('width',0);if(s==null)return;if(x-s>12){const A=idx(s),B=idx(x);if(B-A>=2){hist.push(r);r=[A,B];go()}}else if(s-x>12){r=hist.length?hist.pop():[0,N-1];go()}};
+  axr.onpointercancel=()=>{s0=null;sel.setAttribute('width',0)};
+  axr.ondblclick=()=>{hist=[];r=[0,N-1];go()};
+  svg.onpointermove=e=>{const i=e.target.dataset?.i;clear(svg);if(i==null){tip.style.display='none';return}
+   svg.querySelectorAll(`.hl[data-k="${i}"]`).forEach(h=>h.dataset.st?h.setAttribute('stroke','#fff'):h.setAttribute('fill','#FFCB05'));
+   tip.innerHTML=g.tip(+i);tip.style.display='block';const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+14))+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-12)+'px'};
+  svg.onpointerleave=()=>{tip.style.display='none';clear(svg)}}
+ go();redraw.push(()=>{r=null;hist=[];go()});return go}
+/* 위 막대 + 아래 꺾은선 */
+function duo(V,R,name,u,rn,one,NQ){const rf=one?(v=>v.toFixed(1)):pc;return(a,b,W)=>{
+ const m=W<500,n=b-a+1,sw=(W-20)/n,h1=m?190:235,y2=h1+(m?36:44),h2=m?104:124,sz=n>30?(m?9:13):n>22?(m?11:15):m?13:18,VV=V.slice(a,b+1).filter(v=>!N0(v)),bz=fit(sz,sw,VV.filter(v=>v>=0).map(v=>f(v/u[0],u[2]))),RR=R.slice(a,b+1).filter(v=>!N0(v));
+ const mx=Math.max(0,...VV)||1,mn=Math.min(0,...VV),top=sz+8,bot=mn<0?sz+6:0,k=(h1-top-bot)/(mx-mn),z=h1-bot+mn*k;
+ let lo=Math.min(...RR),hi=Math.max(...RR);if(!one){lo=Math.max(lo,-100);hi=Math.min(hi,500)}if(hi-lo<1e-9)hi=lo+1;
+ const yy=v=>y2+h2-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*(h2-sz*2-18)-sz-6;let s='',path='',pts='',pen=false;
+ for(let i=a;i<=b;i++){const x=10+(i-a+.5)*sw,v=V[i],last=i==NQ-1;
+  if(!N0(v)){const h=Math.abs(v)*k,c=last?'#FFCB05':'#5B9BD5';s+=`<rect class="hl" data-k="${i}" data-f="${c}" x="${x-sw*.39}" y="${v<0?z:z-h}" width="${sw*.78}" height="${h}" fill="${c}"/>`+T(x,v<0?z+h+bz:z-h-5,f(v/u[0],u[2]),v<0?fit(bz,sw,[f(v/u[0],u[2])]):bz,last?'#FFCB05':'#fff')}
+  const p=R[i];if(!N0(p)){const y=yy(p),pv=R[i-1],nx=R[i+1],dn=!N0(pv)&&!N0(nx)&&p<pv&&p<nx,c=last?'#FFCB05':'#ED7D31';path+=(pen?'L':'M')+x+' '+y;pen=true;
+   pts+=`<circle class="hl" data-k="${i}" data-f="${c}" cx="${x}" cy="${y}" r="${m?3:4}" fill="${c}"/>`+T(x,dn?y+sz+4:y-8,rf(p),sz,c)}else pen=false}
+ s+=`<line x1="10" x2="${W-10}" y1="${z}" y2="${z}" stroke="#3a4a57"/>`+T(10,y2-6,rn,m?14:18,'#ED7D31','start')+`<path d="${path}" fill="none" stroke="#ED7D31" stroke-width="2.5"/>`+pts;
+ const un=rn.match(/\((.+)\)/)[1];
+ return{s,h:y2+h2+4,tip:i=>`${ql(i)}<br>${name} ${N0(V[i])?'—':f(V[i]/u[0],u[2])+' '+u[1]}<br>${rn.replace(/ \(.+\)/,'')} ${N0(R[i])?'—':rf(R[i])+un}`}}}
+function stack(P,off,u,NQ){return(a,b,W)=>{const m=W<500,n=b-a+1,sw=(W-20)/n,h=m?290:370,sz=n>30?(m?9:13):n>22?(m?11:15):m?13:18,A=P.filter(p=>!off.has(p[0]));let s='';
+ const tot=i=>{const v=A.map(p=>p[1][i]).filter(v=>!N0(v));return v.length?v.reduce((t,x)=>t+x,0):null};let mx=0;for(let i=a;i<=b;i++)mx=Math.max(mx,A.reduce((t,p)=>t+Math.max(0,p[1][i]||0),0));mx=mx||1;const TT=[];for(let i=a;i<=b;i++)if(!N0(tot(i)))TT.push(f(tot(i)/u[0],u[2]));const bz=fit(sz,sw,TT);
+ for(let i=a;i<=b;i++){const x=10+(i-a+.5)*sw;let y=h;for(const p of A){const v=p[1][i];if(!(v>0))continue;const k=v/mx*(h-sz-10);y-=k;
+  s+=`<rect class="hl" data-st="1" data-k="${i}" data-f="${p[2]}" x="${x-sw*.44}" y="${y}" width="${sw*.88}" height="${k}" fill="${p[2]}" stroke="#0f1419" stroke-width="1.5"/>`;
+  const t=f(v/u[0]),z=Math.min(m?12:16,k-2,sw*.86/(t.length*.6));if(z>=(m?9:11))s+=T(x,y+k/2+z*.36,t,z,p[2]==OLD?'#fff':'#0f1419','middle',700)}
+  const t=tot(i);if(!N0(t))s+=T(x,y-6,f(t/u[0],u[2]),bz)}
+ return{s,h,tip:i=>ql(i)+A.filter(p=>!N0(p[1][i])).map(p=>`<br><span style="color:${p[2]}">■</span> ${p[0]} ${f(p[1][i]/u[0],u[2])}`).join('')+`<br>합계 ${N0(tot(i))?'—':f(tot(i)/u[0],u[2])+' '+u[1]}`}}}
+/* 늘어난 매출이 어디서 왔나 */
+function driver(P){const L=P[0][1].length;let e=L-1;while(e>0&&P.every(p=>N0(p[1][e])))e--;
+ const live=P.filter(p=>!N0(p[1][e])),big=live.reduce((a,b)=>b[1][e]>a[1][e]?b:a),all=live.reduce((t,p)=>t+p[1][e],0),at=e<L-1?` (${ql(e)})`:'';
+ if(e<4||live.some(p=>N0(p[1][e-4])))return`${j(big[0],'이','가')} 전체의 ${Math.round(big[1][e]/all*100)}%`+at;
+ const d=live.map(p=>[p[0],p[1][e]-p[1][e-4]]),t=P.reduce((s,p)=>s+(p[1][e]||0)-(p[1][e-4]||0),0),top=d.reduce((a,b)=>(t>0?b[1]>a[1]:b[1]<a[1])?b:a),sh=Math.round(top[1]/t*100);
+ if(t<=0)return`가장 많이 줄어든 곳은 ${top[0]}`+at;
+ return(sh>100?`${j(top[0],'이','가')} 성장을 이끌고, 나머지는 합쳐서 줄어듦`:`늘어난 매출의 ${sh}%가 ${top[0]}`)+at}
+function list(){document.title='Keychart Samurai · 키차트사무라이';M.innerHTML=`<div class="list">${D.cos.map(c=>`<a class="card" href="#${c.k.replace(':','-')}"><b>${c.name}</b><small>${c.desc}</small><p>${verdict(c)}</p>${mini(c)}</a>`).join('')}</div>`}
+let usd=false;
+function page(c){const at=D.cos.indexOf(c),go=k=>D.cos[(at+k+D.cos.length)%D.cos.length],h=x=>'#'+x.k.replace(':','-');document.title=c.name+' · 키차트사무라이';
+ const fx=usd&&c.fx,cv=S=>fx?S.map((v,i)=>N0(v)||!fx[i]?null:v/fx[i]):S;
+ const C={...c,rev:cv(c.rev),x:cv(c.x),seg:c.seg.map(s=>[s[0],cv(s[1])])},{n,ry,R,e}=calc(C),X=T3[c.third],p=c.px,cu={JPY:'엔',USD:'달러'}[c.cur]||' '+c.cur;
+ let ci=0;const P=C.seg.map(s=>[s[0],s[1],s[0]=='옛 구분'?OLD:s[0]=='기타'?GRAY:COL[ci++]]);
+ const rf=c.third=='ord'?v=>v.toFixed(1)+'배':v=>pc(v)+'%',ago=R[e-4],h3={inv:'재고가 분기 매출의 ',ord:'수주잔고가 최근 1년 매출의 ',opi:'영업이익률 '}[c.third]+rf(R[e])+(N0(ago)?'':`, 1년 전엔 ${rf(ago)}`);
+ const u1=unit(C.rev,c,fx),u2=unit(P.flatMap(q=>q[1]).concat(C.rev),c,fx),u3=unit(C.x,c,fx),sg=v=>(v>0?'+':'')+pc(v)+'%',cap=p&&p.cap?(fx?p.cap/fx[n-1]:p.cap):0,cs=cap?cap>=1e12?f(cap/1e12)+' tril':f(cap/1e9)+' bil':'';
+ M.innerHTML=`<nav class="nav"><a href="#">전체 회사</a><span><a href="${h(go(-1))}">‹ ${go(-1).name}</a><a href="${h(go(1))}">${go(1).name} ›</a></span></nav>
+<div class="co">${c.name} · ${{jp:'일본',us:'미국',hk:'홍콩'}[c.k.slice(0,2)]} ${c.k.slice(3)} · ${c.desc}</div><h1>${verdict(C)}</h1>
+<div class="line">${p?`<span>주가 ${p.p.toLocaleString(undefined,{maximumFractionDigits:p.p<100?1:0})}${cu}</span>${cs?`<span>시총 ${cs} ${fx?'USD':c.cur}</span>`:''}<span>52주 고점 대비 −${Math.round(p.hi)}%</span>${p.eps>0?`<span>PER ${Math.round(p.p/p.eps)}배</span>`:''}`:''}${c.next?`<span>다음 실적 ${+c.next.slice(5,7)}월 ${+c.next.slice(8)}일</span>`:''}
+${c.fx?`<div class="cu"><button aria-pressed="${!usd}">${c.cur}</button><button aria-pressed="${usd}">USD</button></div>`:''}</div>
+<section><div class="q">얼마나 크나</div><h2>${N0(ry[n-1])?'매출':`매출 YoY ${sg(ry[n-1])}${N0(ry[n-2])?'':`, 직전 분기엔 ${sg(ry[n-2])}`}`} <small>(${u1[1]})</small></h2><div id="c1"></div></section>
+<section><div class="q">뭐가 끌고 가나</div><h2>${driver(P)} <small>(${u2[1]})</small></h2><div class="lg" id="l2"></div><div id="c2"></div></section>
+<section><div class="q">${c.third=='opi'?'얼마나 남기나':c.third=='ord'?'앞으로 할 일은 얼마나 쌓였나':'재고는 쌓이나'}</div><h2>${h3} <small>(${u3[1]})</small></h2><div id="c3"></div></section>
+<footer>자료: ${c.k[0]=='u'?'회사 SEC 공시':'회사 결산단신·공시'}, 어닝사무라이 집계. 분기는 실제 달력 기준(1Q26 = 2026년 1~3월에 가장 가까운 분기).<br>YoY·비율·PER은 자체 계산.${p?` PER은 ${p.fy} 결산 예상 이익 기준, 주가는 ${p.d.replaceAll('-','.')} 종가.`:''}${c.fx?' USD는 분기별 환율로 환산.':''}${c.k=='jp:7806'?' 재고는 완제품만.':''} 투자 권유 아님.</footer>`;
+ redraw=[];const off=new Set();
+ mount('c1',n,duo(C.rev,ry,'매출',u1,'YoY (%)',0,n));const g2=mount('c2',n,stack(P,off,u2,n));mount('c3',n,duo(C.x,R,X[0],u3,X[1],c.third=='ord',n));
+ P.forEach(q=>{const b=document.createElement('button');b.innerHTML=`<i style="background:${q[2]}"></i>${q[0]}`;b.setAttribute('aria-pressed',true);b.onclick=()=>{off.has(q[0])?off.delete(q[0]):off.add(q[0]);b.setAttribute('aria-pressed',!off.has(q[0]));g2()};$('l2').append(b)});
+ M.querySelectorAll('.cu button').forEach((b,i)=>b.onclick=()=>{usd=!!i;page(c)})}
+function route(){tip.style.display='none';redraw=[];const k=location.hash.slice(1).replace('-',':'),c=D.cos.find(x=>x.k==k);c?page(c):list();scrollTo(0,0)}
+let was=mob();addEventListener('resize',()=>{if(was!=mob()){was=mob();redraw.forEach(g=>g())}});addEventListener('hashchange',route);route();
+}</script></body></html>
