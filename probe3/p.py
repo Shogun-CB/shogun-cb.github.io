@@ -146,11 +146,8 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
+    import json
     sys.path.insert(0,"probe3"); import industry as A
-    h=A.get(A.FED+"beigebook2023.htm").decode("utf-8","replace")
-    i=h.find("April 19"); i=i if i>0 else h.find("beigebook202304"); print(repr(h[i-300:i+1500]))
-    for u in ("beigebook202305.htm","beigebook202306.htm"):
-        try: print(u,len(A.get(A.FED+u)))
-        except Exception as e: print(u,e)
-    h=A.get(A.FED+"beigebook2018.htm").decode("utf-8","replace"); print(re.findall(r"/monetarypolicy/beigebook(20\d{4})[^\"]*",h))
+    d={}; r={}; A.beige(d,r); print("OUT",json.dumps([d["beige"],r["beige"]],ensure_ascii=False,separators=(",",":")))
+    t=time.time(); A.beige(d,r); print("again",round(time.time()-t,1))
 globals()[sys.argv[1]]()

@@ -1527,25 +1527,26 @@ def beige(d, raw):
     """베이지북 지역별 본문에 데이터센터·AI라는 말이 한 번이라도 나오는 지역을 센다. 전국 요약은 안 센다. 24년부터는 지역마다 한 쪽, 그 전은 한 쪽에 다 있다. 읽은 회차는 다시 안 읽는다"""
     R = raw.setdefault("beige", {})
     text = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h)))
-    y = NOW.year
-    for u in ["beigebook%d.htm" % k for k in range(2018 if len(R) < 40 else y - 1, y)] + ["publications/beige-book-default.htm"]:
-        for m in sorted(set(re.findall(r"/monetarypolicy/beigebook(20\d{4})(?:-summary)?\.htm", get(FED + u).decode("utf-8", "replace")))):
-            if m in R: continue
-            if m >= "202401":
+    y, p = NOW.year, re.compile(r'beigebook(20\d{4,6})(?:-summary)?\.htm"(?:(?!</tr>|beigebook20\d{4}).){0,300}?beigebook_(20\d{6})\.pdf', re.S | re.I)
+    for u in ["beigebook%d.htm" % k for k in range(2018 if len(R) < 60 else y - 1, y)] + ["publications/beige-book-default.htm"]:
+        for m, day in p.findall(get(FED + u).decode("utf-8", "replace")):
+            k = day[:4] + "-" + day[4:6]                         # 주소의 달이 실제 발표한 달보다 이른 때가 있어 발표일로 적는다
+            if k in R or k < "2018-01": continue
+            if k >= "2024-01":
                 t = {}
                 for b in FEDD:
                     h = get(FED + "beigebook%s-%s.htm" % (m, b.lower().replace(". ", "-").replace(" ", "-"))).decode("utf-8", "replace")
                     t[b] = text(h[h.index('id="article"'):])
             else:
                 c = re.split(r"<h4>\s*(?:Federal Reserve Bank of\s+)*", get(FED + "beigebook%s.htm" % m).decode("utf-8", "replace"))[1:]
-                t = {b: next((text(k) for k in c if k.startswith(b)), "") for b in FEDD}
-            short = [b for b, k in t.items() if len(k) < 3000]
-            if short: raise RuntimeError("베이지북 %s: 본문을 못 읽은 지역 %s" % (m, short))
-            R[m] = {n: [b for b in FEDD if re.search(w, t[b])] for n, w in FEDW.items()}
-
+                t = {b: next((text(z) for z in c if z.startswith(b)), "") for b in FEDD}
+            short = [b for b, z in t.items() if len(z) < 3000]
+            if short: raise RuntimeError("베이지북 %s: 본문을 못 읽은 지역 %s" % (k, short))
+            R[k] = {n: [b for b in FEDD if re.search(w, t[b])] for n, w in FEDW.items()}
     x = sorted(R)
-    if len(x) < 70 or x[-1] < add_m(THIS, -3).replace("-", ""): raise RuntimeError("베이지북 새 회차가 안 나옴 " + x[-1])
-    d["beige"] = {"x": [m[:4] + "-" + m[4:] for m in x], "v": {n: [len(R[m][n]) for m in x] for n in FEDW}}
+    n = collections.Counter(k[:4] for k in x)
+    if any(n[str(k)] != 8 for k in range(2018, y)) or x[-1] < add_m(THIS, -2): raise RuntimeError("베이지북 회차가 빠짐 %s %s" % (dict(n), x[-1]))
+    d["beige"] = {"x": x, "v": {n: [len(R[m][n]) for m in x] for n in FEDW}}
 
 
 MLP = "https://raw.githubusercontent.com/mlcommons/inference_results_%s/main/"
