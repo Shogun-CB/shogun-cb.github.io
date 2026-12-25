@@ -22,13 +22,13 @@ nav{margin-bottom:12px}.foot p{word-break:keep-all}.bar input::-webkit-search-ca
 #pop{position:fixed;inset:0;z-index:9;background:#0f1419;overflow-y:auto;display:none}#pop.on{display:block}
 #pop .top{display:flex;align-items:baseline;gap:12px;margin:6px 0 14px}#pop .top b{font-size:36px;font-weight:800;line-height:1.2}#pop .top small{font-size:19px;font-weight:700}#pop .do{font-size:20px;font-weight:700;margin:-8px 0 14px}
 #pop .x{margin-left:auto;align-self:center;border:1px solid #2a3540;background:#161d25;font-size:18px;padding:6px 16px;white-space:nowrap}#pop .x:hover{border-color:#FFCB05}
-/* 실적이 있으면 차트 여섯 개를 두 줄로 놓아 한 화면에 */
-.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.two .card{margin:0;padding:12px 14px 8px}.two h2{font-size:22px;margin:0 0 4px}.two h2 span{font-size:15px}.two .src{font-size:13.5px}.two .tip{font-size:15px;padding:5px 9px}
-/* 실적: 어닝사무라이처럼 매출 막대와 OPM 선을 한 차트에, 그 아래 같은 칸에 맞춰 YoY 와 영업이익 */
-.earn{margin:10px 0 0;padding:16px 20px 12px}.earn .hd{display:flex;align-items:center;gap:14px}.earn h2{font-size:29px;margin:0 0 4px}.earn h2 span{margin-left:4px}.earn .hd .sort{margin-left:auto}.earn .chart+.hd{margin-top:20px}
-.earn .key{gap:4px 22px;margin:5px 0 0;font-size:21px}.earn .key button{border:0;background:none;padding:2px 0;font-size:inherit}.earn .key i{width:17px;height:17px;vertical-align:-1px}.earn .key .off{opacity:.35;text-decoration:line-through}.earn .key+.hd{margin-top:18px}.earn .src{margin-top:4px}
+/* 실적이 있으면 가입자와 YoY 를 낮게 그려 위아래로 */
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.two .card{margin:0;padding:12px 14px 8px}.two h2{font-size:22px;margin:0 0 4px}.two h2 span{font-size:15px}.two .src{font-size:13.5px}.two .tip{font-size:15px;padding:5px 9px}
+/* 실적: 매출·영업이익 막대와 OPM 선을 한 차트에, 그 아래 같은 칸에 맞춰 YoY. 둘이 한 화면에 들어오는 높이로 */
+.earn{margin:10px 0 0;padding:16px 20px 12px}.earn .hd{display:flex;align-items:center;gap:14px}.earn h2{font-size:29px;margin:0 0 4px}.earn h2 span{margin-left:4px}.earn .hd .sort{margin-left:auto}.earn .chart+.hd{margin-top:10px}
+.earn .key{gap:4px 18px;margin:0 0 0 12px;font-size:20px}.earn .key button{border:0;background:none;padding:2px 0;font-size:inherit}.earn .key i{width:17px;height:17px;vertical-align:-1px}.earn .key .off{opacity:.35;text-decoration:line-through}.earn .key .ln{height:5px;vertical-align:5px}.earn .src{margin-top:4px}
 @media(min-width:601px) and (max-width:1000px){.co{grid-template-columns:repeat(3,1fr)}}
-@media(max-width:600px){nav a{flex:1 1 40%}.two{display:block}.two .card{margin-bottom:8px;padding:10px 10px 7px}.two h2{font-size:19px}.two h2 span{font-size:14px}.two .src{font-size:13px}.earn{margin-top:8px;padding:11px 8px 8px}.earn .hd{gap:8px}.earn h2{font-size:21px}.earn .key{font-size:16px;gap:2px 16px}.earn .key i{width:13px;height:13px;margin-right:5px}
+@media(max-width:600px){nav a{flex:1 1 40%}.two{display:block}.two .card{margin-bottom:8px;padding:10px 10px 7px}.two h2{font-size:19px}.two h2 span{font-size:14px}.two .src{font-size:13px}.earn{margin-top:8px;padding:11px 8px 8px}.earn .hd{gap:8px}.earn h2{font-size:21px}.earn .hd{flex-wrap:wrap}.earn .key{order:3;flex-basis:100%;margin:0 0 4px;font-size:16px;gap:2px 16px}.earn .key .ln{height:4px;vertical-align:4px}.earn .key i{width:13px;height:13px;margin-right:5px}
 .bar{gap:6px;margin-bottom:9px}.bar input{font-size:16px;padding:7px 9px}.sort button{font-size:14px;padding:7px 8px}
 .sec{font-size:19px;margin:18px 0 7px;padding-top:7px}.sec span{font-size:14px}
 .co{grid-template-columns:1fr 1fr;gap:6px}.c{padding:0 7px 3px}.c .h{display:contents}.c .h b{order:1;margin:0 -7px;padding:6px 7px 5px;background:#2b3a47;font-size:15.5px;line-height:20px;white-space:nowrap}.c .d{order:2;margin:5px 0 3px;font-size:13.5px}.c .h span{order:3;margin:auto 0 0;font-size:15.5px;line-height:20px;white-space:nowrap}.c .g{order:4;margin-top:0}
@@ -152,26 +152,36 @@ function stack(L,box){const put=l=>{const b=[...box],o=[];let c=0;for(const p of
 function earn(p,f,isQ,both){const n=f.x.length,C=$('<div class="card earn"></div>'),off=new Set(),figs=[];let a=0,b=n-1;p.append(C);
  const nn=v=>v.slice(a,b+1).filter(q=>q!=null),top=v=>{const p=10**Math.floor(Math.log10(v||1));return([1,1.2,1.5,2,2.5,3,4,5,6,8].find(k=>p*k>=v)||10)*p};
  /* 세 차트가 같은 칸을 쓴다 */
- const geo=()=>{const m=phone(),w=m?420:880,N=b-a+1,z=m?12:15.5,L=[top(Math.max(0,...nn(f.r))),...[Math.min(0,...nn(f.o)),Math.max(0,...nn(f.o))].map(v=>Math.sign(v)*top(Math.abs(v)))].map(v=>tw(won(v),z)),l=Math.max(...L,...nn(f.m).map(v=>tw(pc(Math.max(-100,v)),z)),...nn(f.y).flatMap(v=>[tw(pc(v),z),tw(pc(Math.sign(v)*Math.ceil(Math.abs(v)/50)*50),z)]))+(m?7:10),r=m?11:50,step=(w-l-r)/N;
+ const geo=()=>{const m=phone(),w=m?420:880,N=b-a+1,z=m?12:15.5,L=[top(Math.max(0,...nn(f.r))),...[Math.min(0,...nn(f.o)),Math.max(0,...nn(f.o))].map(v=>Math.sign(v)*top(Math.abs(v)))].map(v=>tw(won(v),z)),l=Math.max(...L,...nn(f.m).map(v=>tw(pc(Math.max(-100,v)),z)),...nn(f.y).flatMap(v=>[tw(pc(v),z),tw(pc(Math.sign(v)*Math.ceil(Math.abs(v)/50)*50),z)]))+(m?7:10),r=m?11:64,step=(w-l-r)/N;
   const xz=Math.min(m?12:15,step*.98),flat=Math.max(...f.x.slice(a,b+1).map(s=>tw(s,m?12.5:16)))<step-4;return{m,w,l,r,N,z,step,xz,flat,bt:flat?(m?24:30):Math.max(...f.x.slice(a,b+1).map(s=>tw(s,xz)))+(m?12:15),X:i=>l+step*(i-a+.5),bw:Math.min(step*.68,m?44:74),vz:N>26?(m?10:13.5):N>16?(m?11:15):N>9?(m?12.5:17):(m?14:19),g:m?5:8}};
  const line=(G,v,Y,c)=>{let d='',h='',pen=0,sg=[],P=[];for(let i=a;i<=b;i++){if(v[i]==null){pen=0;continue}if(i==f.cut)pen=0;const x=G.X(i),y=Y(v[i]);d+=(pen?'L':'M')+x.toFixed(1)+','+y.toFixed(1);if(pen)sg.push([P.at(-1)[0],P.at(-1)[1],x,y]);P.push([x,y,i]);pen=1;h+=`<circle class="p" data-i="${i}" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${G.m?(G.N>26?2:3):G.N>26?3.6:4.6}" fill="${c}" stroke="${BG}" stroke-width="1.2"/>`}
   return{svg:`<path d="${d}" fill="none" stroke="${c}" stroke-width="${G.m?1.8:2.6}" stroke-linejoin="round"/>`+h,sg,P}};
  const rows=(G,ts,Y,F,c='#fff')=>ts.map(v=>`<line x1="${G.l}" x2="${G.w-G.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v==0?'#53616e':'#2a3540'}"/><text x="${G.l-(G.m?5:8)}" y="${Y(v)+G.z*.34}" text-anchor="end" font-size="${G.z}" font-weight="700" fill="${c}">${F(v)}</text>`).join('');
  const apart=(ts,Y,d)=>ts.filter((v,i)=>!ts.some((q,j)=>j!=i&&Math.abs(Y(q)-Y(v))<d&&(Math.abs(q)<Math.abs(v)||Math.abs(q)==Math.abs(v)&&j<i)));
- const dash=(G,y,c='#fff')=>`<line x1="${G.l}" x2="${G.w-G.r}" y1="${y}" y2="${y}" stroke="${c}" opacity=".4" stroke-dasharray="4 4"/>`,name=(G,y,t,c)=>G.m?'':`<text x="${G.w-G.r+9}" y="${y}" font-size="17" font-weight="800" fill="${c}">${t}</text>`;
+ const dash=(G,y,c='#fff')=>`<line x1="${G.l}" x2="${G.w-G.r}" y1="${y}" y2="${y}" stroke="${c}" opacity=".4" stroke-dasharray="4 4"/>`,name=(G,y,t,c)=>G.m?'':`<text x="${G.w-G.r+9}" y="${y}" font-size="${t.length>3?14.5:17}" font-weight="800" fill="${c}">${t}</text>`;
  const foot=(G,H,t)=>{let h='';for(let i=a;i<=b;i++){const x=G.X(i),y=H-G.bt,on=i==b;if(i>a&&/^1Q/.test(f.x[i]))h+=`<line x1="${x-G.step/2}" x2="${x-G.step/2}" y1="${y+3}" y2="${H-2}" stroke="#fff" opacity=".28"/>`;
    h+=G.flat?`<text x="${x}" y="${y+(G.m?17:22)}" text-anchor="middle" font-size="${G.m?12.5:16}" font-weight="${on?800:700}">${f.x[i]}</text>`:`<text transform="translate(${x+G.xz*.36},${y+7}) rotate(-90)" text-anchor="end" font-size="${G.xz}" font-weight="${on?800:600}">${f.x[i]}</text>`}
   if(f.cut>a&&f.cut<=b){const x=G.X(f.cut)-G.step/2;h+=`<line x1="${x}" x2="${x}" y1="${t}" y2="${H-G.bt}" stroke="#fff" opacity=".5" stroke-width="1.3" stroke-dasharray="4 4"/>`}return h};
  const draws={
- main(G,H){const t=G.m?16:20,base=H-G.bt,rv=!off.has('매출'),om=!off.has('OPM')&&nn(f.m).length>1,box=[],bh=(base-t)*(om?.36:0),y0=t+bh,room=G.m?30:26,mx=top(Math.max(...nn(f.r),0)),y=v=>base-(base-y0-(om?room:4))*v/mx;let h='',o='';
-  if(f.cut>a&&f.cut<=b){const x=G.X(f.cut)-G.step/2,z=G.m?11:14,W=tw(f.mark,z),c=x+6+W>G.w-G.r?x-5-W/2:x+5+W/2;o+=txt(c,z,f.mark,z,'#fff');box.push([c-W/2,0,c+W/2,z+2])}
-  if(rv){h+=rows(G,[0,mx/2,mx],y,won);const L=[];for(let i=a;i<=b;i++){const v=f.r[i];if(v==null)continue;h+=`<rect class="p" data-i="${i}" x="${(G.X(i)-G.bw/2).toFixed(1)}" y="${y(v).toFixed(1)}" width="${G.bw.toFixed(1)}" height="${Math.max(1,base-y(v)).toFixed(1)}" fill="${BL}"/>`;L.push({x:G.X(i),y:y(v),t:won(v),z:G.vz,c:'#fff'})}o+=stack(L,box)}
-  else h+=`<line x1="${G.l}" x2="${G.w-G.r}" y1="${base}" y2="${base}" stroke="#53616e"/>`;
-  if(om){const v=nn(f.m),mn=Math.min(...v),lo=mn>=-25?mn:-10,hi=Math.max(lo+2,Math.min(100,Math.max(...v))),S=squash(v.map(q=>Math.max(-100,Math.min(100,q))),lo,hi,.3),b1=rv?y0-(G.m?8:12):base-20,b0=t+(G.m?12:16),Y=q=>b1-(b1-b0)*S.at(Math.max(-100,Math.min(100,q)));
-   const E=line(G,f.m,Y,OR);if(Math.min(...v)<0)h+=rows(G,apart(S.tk,Y,G.z*1.05),Y,pc,OR)+S.br.map(q=>dash(G,Y(q),OR)).join('');h+=E.svg;o+=seat(E.P.map(([x,Y,i])=>({x,y:Y,t:pc(f.m[i]),z:G.vz*(G.m&&G.N>26?1.12:G.m?1:1.06),c:OR,g:G.g})),E.sg,box,3,rv?base-4:base,G.w-G.r+(G.m?5:14));
-   o+=name(G,E.P.at(-1)[1]+6,'OPM',OR)}
-  if(rv&&nn(f.r).length)o+=name(G,Math.min(base-4,y(nn(f.r).at(-1))+16),'매출','#7fb5e6');
-  return h+foot(G,H,t-4)+o},
+ /* 매출과 영업이익 막대는 같은 축. 칸이 넉넉하면 나란히, 좁으면 매출 막대 앞에 가는 영업이익 막대. OPM 선은 숫자가 겹치지 않는 만큼만 막대 위로 띄운다 */
+ main(G,H){const rv=!off.has('매출'),ov=!off.has('영업이익')&&nn(f.o).length>0,om=!off.has('OPM')&&nn(f.m).length>1,fz=G.vz,big=G.step>1.9*Math.max(...nn(f.r).map(v=>tw(won(v),fz))),lift=fz*.74+9,t=lift,mx=Math.max(rv?Math.max(...nn(f.r),0):0,ov?Math.max(...nn(f.o),0):0)||1,mn=ov?Math.min(0,...nn(f.o)):0,base=H-G.bt-(mn?lift:0),zc=f.cut>a&&f.cut<=b;
+  const one=k=>{const box=[],mark=zc?(G.m?14:18):0,y0=Math.min(base-30,t+mark+(base-t)*k),y=v=>y0+(base-y0)*(mx-v)/(mx-mn),bw=big?Math.min(G.step*.38,G.m?38:62):G.bw,ow=big?bw:G.bw*.6,sh=big&&rv&&ov?bw/2+1:0,tx=[];let h='',o='';
+   if(zc){const x=G.X(f.cut)-G.step/2,z=G.m?11:14,W=tw(f.mark,z),c=x+6+W>G.w-G.r?x-5-W/2:x+5+W/2;o+=txt(c,z,f.mark,z,'#fff');box.push([c-W/2,0,c+W/2,z+2])}
+   const T=rv||ov?apart([0,top(mx)>mx*1.02?top(mx)/2:top(mx),mn&&-top(-mn)>=mn*1.02?-top(-mn):null].filter(q=>q!=null),y,G.z*1.1):[0];h+=rows(G,T,y,rv||ov?won:()=>'');
+   const U=[],D=[],bar=(v,x,w,c,i)=>`<rect class="p" data-i="${i}" x="${(x-w/2).toFixed(1)}" y="${Math.min(y(v),y(0)).toFixed(1)}" width="${w.toFixed(1)}" height="${Math.max(1,Math.abs(y(v)-y(0))).toFixed(1)}" fill="${c}"/>`;
+   for(let i=a;i<=b;i++){const v=f.r[i],q=f.o[i],x=G.X(i);if(rv&&v!=null)h+=bar(v,x-sh,bw,BL,i);if(ov&&q!=null){h+=bar(q,x+sh,ow,OR,i);(q<0?D:U).push({x:x+sh,y:y(q),t:won(q),z:fz*(big?1:.94),c:'#ffc9a3',d:q<0})}if(rv&&v!=null)U.push({x:x-sh,y:y(v),t:won(v),z:fz,c:'#fff'})}
+   o+=stack(U,box)+stack(D,box);
+   if(om){const v=nn(f.m),lm=Math.min(...v),lo=lm>=-25?lm:-10,hi=Math.max(lo+2,Math.min(100,Math.max(...v))),cl=q=>Math.max(-100,Math.min(100,q)),S=squash(v.map(cl),lo,hi,.3),b0=t+4+mark,b1=b0+(base-t)*.27,Y=q=>b1-(b1-b0)*S.at(cl(q)),E=line(G,f.m,Y,OR);
+    if(lm<0&&Math.max(...v)>0){const q=Y(0);h+=dash(G,q,OR);if(T.every(e=>Math.abs(y(e)-q)>G.z))h+=`<text x="${G.l-(G.m?5:8)}" y="${q+G.z*.34}" text-anchor="end" font-size="${G.z}" font-weight="700" fill="${OR}">0%</text>`}
+    /* 선이 막대 숫자를 지나는 곳도 겹침으로 센다 */
+    for(const[x1,Y1,x2,Y2]of E.sg)for(let e=0;e<=1;e+=.03){const X=x1+(x2-x1)*e,q=Y1+(Y2-Y1)*e;if(box.some(c=>hits([X-1,q-2,X+1,q+2],c)))one.n+=.4}
+    if(ov)for(const[X,q,i]of E.P)if(f.o[i]!=null&&(f.o[i]<0?q+fz+6>y(Math.max(0,rv?f.r[i]:0)):!big&&q+6>y(f.o[i])))one.n+=2;   /* 영업이익 막대에 파묻히는 점 */
+    h+=E.svg;o+=seat(E.P.map(([x,Y,i])=>({x,y:Y,t:pc(f.m[i]),z:fz*(G.m&&G.N>26?1.12:G.m?1:1.06),c:OR,g:G.g})),E.sg,box,1,base,G.w-G.r+(G.m?5:14));tx.push([E.P.at(-1)[1]+6,'OPM',OR])}
+   box.forEach((e,i)=>{if(e[1]<0)one.n+=3;for(let j=0;j<i;j++)if(hits(e,box[j]))one.n++});
+   if(rv&&nn(f.r).length)tx.push([Math.min(base-4,y(nn(f.r).at(-1))+16),'매출','#7fb5e6']);if(ov)tx.push([Math.min(base+4,y(nn(f.o).at(-1))+8),'영업이익',OR]);
+   tx.sort((p,q)=>p[0]-q[0]);for(let i=tx.length-2;i>=0;i--)tx[i][0]=Math.min(tx[i][0],tx[i+1][0]-19);
+   return h+foot(G,H,2)+o+tx.map(e=>name(G,...e)).join('')};
+  let best,bs=1e9;for(const k of om?[.04,.1,.16,.22,.28,.34,.4,.46]:[0]){one.n=0;const h=one(k),c=one.n+k*4;if(c<bs){bs=c;best=h}if(!one.n)break}return best},
  yoy(G,H){const t=G.m?18:24,base=H-G.bt-4,v=nn(f.y);if(!v.length)return foot(G,H,t);const rec=v.slice(-12),md=[...rec].sort((p,q)=>p-q)[rec.length>>1];const mn=Math.min(0,...v),mx=Math.max(...v);let lo=mn>=-35||md<-20?mn:-20,hi=Math.min(Math.max(5,...rec),Math.max(80,md*2));if(mx<=hi*1.4)hi=Math.max(hi,mx);const st=hi-lo>200?50:hi-lo>80?20:hi-lo>30?10:5;lo=Math.floor(lo/st)*st;hi=Math.ceil(hi/st)*st;if(mn<lo&&mn>=lo*1.6)lo=mn;if(mx>hi&&mx<=hi*1.25)hi=mx;
   const S=squash(v,lo,hi),Y=q=>base-(base-t)*S.at(q),E=line(G,f.y,Y,BL);
   return rows(G,apart(S.tk,Y,G.z*1.05),Y,pc)+S.br.map(q=>dash(G,Y(q))).join('')+foot(G,H,t-4)+E.svg+seat(E.P.map(([x,y,i])=>({x,y,t:pc(f.y[i]),z:G.vz*(G.m&&G.N>26?1.12:G.m?1:1.06),c:LB,g:G.g})),E.sg,[],3,H-G.bt+2,G.w-G.r+(G.m?5:14))},
@@ -181,10 +191,10 @@ function earn(p,f,isQ,both){const n=f.x.length,C=$('<div class="card earn"></div
  const T=isQ?'분기':'연간',sale=f.r.some(q=>q>0);let hd;
  const add=(k,name,unit,hp,hm,tip)=>{const h=$(`<div class="hd"><h2>${name} <span>(${unit})</span></h2></div>`),el=$('<div class="chart"><svg></svg><div class="tip"></div></div>');hd??=h;C.append(h,el);figs.push({k,el,svg:el.firstChild,tip:el.lastChild,hp,hm,tf:tip})};
  const u=f.u.replace(' ',''),row=(n,v,c)=>v==null?'':`<br><span style="color:${c}">${n} ${v}</span>`;
- if(sale)add('main',T+' 실적','단위: '+f.u,395,430,i=>row('매출',f.r[i]==null?null:won(f.r[i])+u,BL)+row('영업이익',f.o[i]==null?null:won(f.o[i])+u,OR)+row('OPM',f.m[i]==null?null:pc(f.m[i]),OR));
- if(sale){const lg=$('<div class="key"></div>');C.append(lg);[['매출',BL],['OPM',OR]].forEach(([t,c])=>{if(t=='OPM'&&f.m.filter(q=>q!=null).length<2)return;const k=$(`<button aria-pressed="true"><i style="background:${c}"></i>${t}</button>`);k.onclick=()=>{off.has(t)?off.delete(t):off.size<1&&lg.children.length>1&&off.add(t);[...lg.children].forEach(e=>{const o=off.has(e.textContent);e.className=o?'off':'';e.setAttribute('aria-pressed',!o)});paint()};lg.append(k)})}
- if(f.y.filter(q=>q!=null).length>1)add('yoy','매출 성장률','YoY',262,260,i=>row('YoY',f.y[i]==null?null:pc(f.y[i]),LB));
- if(f.o.some(q=>q!=null))add('op',sale?'영업이익':T+' 영업이익','단위: '+f.u,250,255,i=>row('영업이익',f.o[i]==null?null:won(f.o[i])+u,OR));
+ if(sale)add('main',T+' 실적','단위: '+f.u,f.x.length>16?345:305,330,i=>row('매출',f.r[i]==null?null:won(f.r[i])+u,BL)+row('영업이익',f.o[i]==null?null:won(f.o[i])+u,OR)+row('OPM',f.m[i]==null?null:pc(f.m[i]),OR));
+ if(sale){const lg=$('<div class="key"></div>');hd.append(lg);[['매출',BL],['영업이익',OR],['OPM',OR,1]].forEach(([t,c,ln])=>{if(ln?f.m.filter(q=>q!=null).length<2:t=='영업이익'&&f.o.every(q=>q==null))return;const k=$(`<button aria-pressed="true"><i${ln?' class="ln"':''} style="background:${c}"></i>${t}</button>`);k.onclick=()=>{off.has(t)?off.delete(t):off.size<lg.children.length-1&&off.add(t);[...lg.children].forEach(e=>{const o=off.has(e.textContent);e.className=o?'off':'';e.setAttribute('aria-pressed',!o)});paint()};lg.append(k)})}
+ if(f.y.filter(q=>q!=null).length>1)add('yoy','매출 성장률','YoY',f.x.length>16?200:180,190,i=>row('YoY',f.y[i]==null?null:pc(f.y[i]),LB));
+ if(!sale&&f.o.some(q=>q!=null))add('op',T+' 영업이익','단위: '+f.u,250,255,i=>row('영업이익',f.o[i]==null?null:won(f.o[i])+u,OR));
  if(both){const s=$(`<div class="sort">${['분기','연간'].map((t,i)=>`<button${(i==0)==isQ?' class="on"':''} aria-pressed="${(i==0)==isQ}">${t}</button>`).join('')}</div>`);[...s.children].forEach((e,i)=>e.onclick=()=>{const y=pop.scrollTop;per='qy'[i];draw();pop.scrollTop=y});hd.append(s)}
  C.append($(`<div class="src">자료: ${f.src}</div>`));
  const clr=()=>figs.forEach(g=>{g.tip.style.display='none';g.svg.querySelector('.cur')?.setAttribute('opacity',0);g.svg.querySelectorAll('.p[data-f]').forEach(c=>{c.setAttribute('fill',c.dataset.f);delete c.dataset.f})});
@@ -201,10 +211,10 @@ function earn(p,f,isQ,both){const n=f.x.length,C=$('<div class="card earn"></div
 /* 회사 하나: 가입자와 실적 차트. 날짜 줄을 끌면 가입자끼리, 실적끼리 같이 확대된다 */
 let now=null;
 function draw(){const c=now;delete groups.co;delete groups.fin;box.innerHTML='';const t=$(`<div class="top"><b>${c.n}</b><small>${c.g} · ${c.s}</small><button class="x">닫기</button></div>`);t.lastChild.onclick=()=>history.back();box.append(t);if(c.w)box.append($(`<p class="do">${c.w}</p>`));
- const Q=fin(c,'q'),A=fin(c,'y'),f=Q&&(per=='q'||!A)?Q:A,p=f?$('<div class="two"></div>'):box,m=phone()||f,big={slim:f&&250,hm:f?250:330};if(f)box.append(p);
- const a=Math.max(0,c.v.findIndex(q=>q!=null)),v=c.v.slice(a),half=m&&(last(c)>=1e3||v.length>72),x=XM.slice(a),y=yoy(v,12);
- card(p,'국민연금 가입자','단위: 명',SRC,{grp:'co',end:1,half,all:1,x,u:'명',f:num,tick:num,h:400,...big,names:false,s:[{n:'가입자',c:B,v}]});
- if(y.some(q=>q!=null))card(p,'국민연금 가입자 YoY','단위: %',SRC,{grp:'co',end:1,half,all:1,x,f:pct,h:330,...big,hm:f?250:290,names:false,wide:last(c)>=1e3?1:0,s:[{n:'YoY',c:B,v:y}]});
+ const Q=fin(c,'q'),A=fin(c,'y'),f=Q&&(per=='q'||!A)?Q:A,p=f?$('<div class="two"></div>'):box,big={hm:f?250:330};if(f)box.append(p);
+ const a=Math.max(0,c.v.findIndex(q=>q!=null)),v=c.v.slice(a),half=phone()?last(c)>=1e3||v.length>72:f&&last(c)>=1e3,x=XM.slice(a),y=yoy(v,12);
+ card(p,'국민연금 가입자','단위: 명',SRC,{grp:'co',end:1,half,all:1,x,u:'명',f:num,tick:num,h:f?225:400,...big,names:false,s:[{n:'가입자',c:B,v}]});
+ if(y.some(q=>q!=null))card(p,'국민연금 가입자 YoY','단위: %',SRC,{grp:'co',end:1,half,all:1,x,f:pct,h:f?205:330,...big,hm:f?250:290,names:false,wide:last(c)>=1e3?1:0,s:[{n:'YoY',c:B,v:y}]});
  if(!f)return;
  earn(box,f,f==Q,Q&&A)}
 function open(c){now=c;pop.className='on';document.documentElement.style.overflow='hidden';pop.scrollTop=0;draw();const u=new URL(location);u.searchParams.set('c',c.n);history.pushState({co:1},'',u);box.querySelector('.x').focus({preventScroll:true})}
