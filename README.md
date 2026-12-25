@@ -140,6 +140,7 @@
         - `aei` 앤트로픽 경제 지수(허깅페이스, CC BY): 2GB CSV 를 새 판이 나왔을 때만 줄 단위로 훑음(약 7초). 매달 중순에 전전달 숫자. 사람 기준 시간은 클로드가 어림한 값. 오픈AI 시그널스(챗GPT 용도)는 석 달 치가 한꺼번에 나와 늦어서 안 씀.
         - `mcp` MCP 공식 레지스트리(CC0): 전체 목록(40만 줄)을 달이 바뀐 뒤 한 번만 받아 자기 도메인을 인증한 사이트를 처음 올린 달로 셈. 깃허브 이름공간과 무료 호스팅 주소는 뺌.
         - `expl` 공격 코드: 미국 사이버보안청 vulnrichment(CC0)의 Exploitation(poc·active)·Automatable 과 nomi-sec/PoC-in-GitHub(CC0). 공개 뒤 일주일이 지나야 셀 수 있어 매달 8일부터 지난달을 그림. 한 달에 30개 이상 올린 계정은 뺌(26년 11월에 한 계정이 531개).
+        - `bics` 영국 통계청 기업 조사(BICS)의 직원 수별 AI 사용 비중. 2주마다 나오는 엑셀 중 여섯 번에 한 번만 AI 시계열 표가 있어, 새 파일이 나올 때만 열어 봅니다. 묻는 기술의 수(7가지)가 바뀌면 작업이 실패로 남습니다.
         - `rps` 미국인 생성형 AI 사용 설문(Real-Time Population Survey): 세인트루이스 연준 자료실의 RPSGENAIUSAGESHAREWORK·ALL. 출처를 적으면 실을 수 있는 자료(Copyrighted: Citation required). 3Q26·4Q26에 업무 사용이 내려갔으나 질문이 바뀌었다는 안내는 없음.
         - `mlp` AI 칩 1장당 추론 속도: MLCommons 의 MLPerf® Inference 결과 저장소(회차마다 하나, 1H=x.0, 2H=x.1). 데이터센터·closed·시판·llama2-70b-99.9·Offline·4장 이상만 골라 칩 수로 나눈 자체 계산. 새 저장소가 생기면 알아서 찾고, 사용 규칙(비제출자는 발표 두 주 뒤)에 맞춰 14일 뒤 차트에 넣는다. 제출 회사·칩 수·결과 번호·상표 문구를 페이지 아래에 꼭 남길 것. 점마다 칩 이름은 차트의 `tag` 로 쓴다. 시험에서 이 모델이 빠지면 실패로 남으니 모델을 바꿀 것
         - `paper2` 연구 자체에 AI 를 쓴 논문: 에포크 AI `ai_research_use_cases_monthly.csv` 의 research.

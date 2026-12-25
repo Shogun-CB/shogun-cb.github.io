@@ -46,6 +46,7 @@ rli     에포크 AI 벤치마크 묶음의 Remote Labor Index: 프리랜서 일
 aei     앤트로픽 경제 지수(허깅페이스): 클로드에 맡긴 일의 크기와 직종
 mcp     공식 MCP 레지스트리: 처음 MCP 서버를 올린 사이트 수(한 달에 한 번만 받음)
 rps     세인트루이스 연준 자료실: 미국인 생성형 AI 사용 설문(업무·전체)
+bics    영국 통계청 기업 조사(BICS): 직원 수별 AI 사용 기업 비중(석 달마다)
 mlp     MLCommons 저장소: AI 칩 1장당 추론 속도(엔비디아·AMD, 반년마다)
 expl    미국 사이버보안청 vulnrichment 와 PoC-in-GitHub: 공격 코드가 공개된 취약점
 anet    미국 증권거래위원회 공시 원자료(XBRL): 아리스타 이연매출과 구매 약정
@@ -1458,6 +1459,39 @@ def rps(d, raw):
     d["rps"] = keep(d.get("rps"), table(s, 1, "3Q24", 1), "rps")
 
 
+ONS = "https://www.ons.gov.uk"
+BICS = {"250 +": "250명 이상", "100 - 249": "100~249명", "50 - 99": "50~99명", "10 - 49": "10~49명", "0 - 9": "0~9명", "All businesses": "전체"}
+
+
+def bics(d, raw):
+    """영국 기업의 AI 사용 비중. 통계청이 2주마다 내는 기업 조사 엑셀 가운데 여섯 번에 한 번(석 달마다) AI 시계열 표가 든다. 23년 9월부터 같은 기술 7가지를 묻는다.
+    하나라도 쓰는 비중 = 1 - '안 씀' - '모름'(통계청 차트와 같은 계산)"""
+    import openpyxl
+    R = raw.setdefault("bics", {"wave": 0})
+    h = get(ONS + "/economy/economicoutputandproductivity/output/datasets/businessinsightsandimpactontheukeconomy").decode("utf-8", "replace")
+    L = sorted({int(w): u for u, w in re.findall(r'href="(/file\?uri=[^"]*/bicswave(\d+)/[^"]+\.xlsx)"', h)}.items(), reverse=True)
+    if not L: raise RuntimeError("영국 기업 조사 파일 목록을 못 읽음")
+    for w, u in L[:8]:
+        if w <= R["wave"]: break
+        b = openpyxl.load_workbook(io.BytesIO(get(ONS + u, timeout=180)), read_only=True, data_only=True)
+        n = next((n for n in b.sheetnames if re.match(r"AI Current Us\w* TS", n)), None)
+        if not n: continue
+        t = [[str(c).strip() if c is not None else "" for c in r] for r in b[n].iter_rows(values_only=True)]
+        i = next(i for i, r in enumerate(t) if r[0] == "Dates"); c = [x.lower() for x in t[i]]
+        ns, no = c.index("not sure"), next(k for k, x in enumerate(c) if x.startswith("business does not currently use"))
+        if no - 3 != 8: raise RuntimeError("영국 AI 사용: 보기가 바뀜 " + "|".join(t[i]))
+        o = {k: {} for k in BICS.values()}
+        for r in t[i + 1:]:
+            if r[2] not in BICS or "[" in r[ns] + r[no]: continue
+            m = datetime.datetime.strptime(r[0].split(" to ")[0], "%d %B %Y")
+            o[BICS[r[2]]]["%dQ%02d" % ((m.month + 2) // 3, m.year % 100)] = round(100 * (1 - float(r[ns]) - float(r[no])), 1)
+        q = table(o, 1, "3Q23", 1)
+        if any(None in v or not all(3 < z < 100 for z in v) for v in q["v"].values()): raise RuntimeError("영국 AI 사용: 빈 칸이나 이상한 값")
+        d["bics"] = keep(d.get("bics"), q, "bics")
+        break
+    R["wave"] = L[0][0]
+
+
 MLP = "https://raw.githubusercontent.com/mlcommons/inference_results_%s/main/"
 # 2H24(v4.1)는 요약 파일이 없어 원본 기록에서 읽는다. 결과 38개를 다 견줘 4장 이상 시판 시스템 가운데 가장 빠른 것을 골라 둠(회사, 시스템, 결과 번호)
 MLP41 = {"엔비디아": ("NVIDIA", "H200-SXM-141GB-CTSx8_TRT", "4.1-0046"), "AMD": ("AMD", "8xMI300X_2xEPYC-9374F", "4.1-0002")}
@@ -2669,7 +2703,7 @@ def besi(d, raw):
 
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "mlp": 5, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "bics": 5, "mlp": 5, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
@@ -2684,7 +2718,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
