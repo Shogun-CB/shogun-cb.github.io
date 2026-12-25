@@ -146,10 +146,20 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); from live import filing; import industry as I
-    for x in I.sec_docs(936395,("10-K",)):
-        if x[1][:4] not in ("2022","2023","2026"): continue
-        t=re.sub(r"[\s\u200b\xa0]+"," ",I.flat(filing(936395,x[3]))); print("==",x[:3])
-        for p,n in ((r"Our backlog was \$",900),(r"(?i)(?:advance|in advance of)[^.]{0,120}(?:order|lead time)",400),(r"direct cloud provider|Cloud provider",350)):
-            for m in list(re.finditer(p,t))[:2]: print("  |",t[max(0,m.start()-250):m.start()+n])
+    sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); import industry as I, zipfile, csv
+    def G(u,h=None):
+        try: b=I.get(u,headers=h or {"User-Agent":"tech-samurai"},tries=1,timeout=60); print("OK",u,len(b)); return b
+        except Exception as e: print("ERR",u,str(e)[:140])
+    b=G("https://epoch.ai/data/benchmark_data.zip")
+    if b:
+        z=zipfile.ZipFile(io.BytesIO(b))
+        for n in z.namelist():
+            if not n.endswith(".csv"): print("  f",n); continue
+            R=list(csv.DictReader(io.StringIO(z.read(n).decode("utf-8","replace"))))
+            if not R: print("  ",n,0); continue
+            k=[c for c in R[0] if "elease" in c]; dk=k[0] if k else None
+            print("  ",n,len(R),"last",max((r[dk] or "" for r in R),default="") if dk else "-",list(R[0])[:7])
+    for u in ("https://registry.modelcontextprotocol.io/v0/servers?limit=2","https://api.github.com/repos/HQ1995/vibe-security-radar/git/trees/main?recursive=1","https://api.github.com/search/repositories?q=vibe-security-radar","https://zerodayclock.com/","https://raw.githubusercontent.com/curl/stats/master/README.md","https://api.github.com/repos/curl/stats/git/trees/master?recursive=1"):
+        b=G(u); 
+        if b: print("  >",b[:900].decode("utf-8","replace").replace("\n"," "))
 globals()[sys.argv[1]]()
