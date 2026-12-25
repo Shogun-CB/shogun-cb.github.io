@@ -472,26 +472,35 @@ def show(name):
 
 
 def trend(P, R, known, n):
-    """업종별 채용: {업종: [[달마다 1년 새 직원을 10% 이상 늘린 회사 수], [달마다 견준 회사 수]]}. TREND 부터 지금까지, 상장·비상장을 합친다.
-    신고가로 재면 기록이 짧은 옛날일수록 높게 나와서, 어느 달이든 1년 전하고만 견준다.
-    견주는 회사는 1년 전이나 지금 상장 50명·비상장 100명(청소·경비·인력은 300명) 이상. 한 달에 25% 넘게 뛰거나 20% 넘게 준 회사는 합병·분할일 때가 많아 그 해에는 뺀다"""
-    A, T = {}, themes()
+    """업종별 직원 수와 증가율. TREND 부터 지금까지, 상장·비상장을 합친다.
+    s: {업종: [[달마다 1년 새 증가율(%)], [달마다 직원 수], 견준 회사 수]}, all: 전체 증가율, co: {업종: [[회사, 직원 수, 1년 새 늘어난 사람]]}
+    회사는 가장 많던 때 상장 50명·비상장 100명(청소·경비·인력은 300명) 이상.
+    증가율은 1년 전에도 있던 같은 회사끼리 견준다. 한 달에 25% 넘게 뛰거나 20% 넘게 준 회사는 합병·분할일 때가 많아 그 해에는 뺀다"""
+    A, C, T = {}, defaultdict(list), themes()
     for e in P:
         r, key = R.get(e["code"]), e["code"] or e["root"]
         if (e["code"] and not r) or key in known.get("skip", []):
             continue
         kind, v = fine(e, r, known, T), e["v"]
-        a = A.setdefault(kind, [[0] * n, [0] * n])
         least = 50 if r else 300 if kind in ("청소·경비·시설관리", "인력·콜센터") else 100
-        for m in range(min(n, len(v) - 12)):
-            w = v[m:m + 13]
-            if not w[0] or not w[12] or max(w[0], w[12]) < least:
+        if max(x or 0 for x in v) < least:
+            continue
+        a = A.setdefault(kind, [[0] * n, [0] * n, [0] * n, [0] * n])   # 지금, 1년 전, 회사 수, 직원 수
+        gain = None
+        for m in range(min(n, len(v))):
+            q, w = n - 1 - m, v[m:m + 13]
+            a[3][q] += w[0] or 0
+            if len(w) < 13 or not w[0] or not w[12] or max(w[0], w[12]) < least or any(x and y and not .8 < x / y < 1.25 for x, y in zip(w, w[1:])):
                 continue
-            if any(x and y and not .8 < x / y < 1.25 for x, y in zip(w, w[1:])):
-                continue
-            a[1][n - 1 - m] += 1
-            a[0][n - 1 - m] += w[0] * 10 >= w[12] * 11   # 소수로 곱하면 딱 10%인 회사가 빠진다
-    return A
+            a[0][q] += w[0]; a[1][q] += w[12]; a[2][q] += 1
+            if not m:
+                gain = w[0] - w[12]
+        if (v[0] or 0) >= least or gain is not None:
+            C[kind].append([known.get("name", {}).get(key) or (r["Name"] if r else show(e["name"])), v[0], gain])
+    up = lambda x, y, c: round(x / y * 100 - 100, 1) if c >= 10 else None   # 견줄 회사가 열 곳이 안 되면 빈칸
+    return {"s": {k: [[up(*q) for q in zip(a[0], a[1], a[2])], a[3], a[2][-1]] for k, a in A.items()},
+            "all": [up(*(sum(a[i][q] for a in A.values()) for i in range(3))) for q in range(n)],
+            "co": {k: sorted(c, key=lambda x: (-x[1], x[0])) for k, c in C.items()}}
 
 
 def pick(to, P, L, known, talk=False):
@@ -538,7 +547,7 @@ def pick(to, P, L, known, talk=False):
         if seen[d["n"]] > 1:
             d["n"] += f" {seen[d['n']]}"
     k = (int(to[:4]) - int(TREND[:4])) * 12 + int(to[5:]) - int(TREND[5:]) + 1
-    json.dump({"from": before(to, n - 1), "to": to, "ind": {"from": TREND, "s": trend(P, R, known, k)}, "co": out}, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    json.dump({"from": before(to, n - 1), "to": to, "ind": {"from": TREND, **trend(P, R, known, k)}, "co": out}, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{to}: 상장 {sum(d['g'] == '상장' for d in out)}곳, 비상장 {sum(d['g'] != '상장' for d in out)}곳. 한 번에 뛴 {len(jump)}곳은 뺌: {', '.join(jump)}")
     print(f"설명이 없는 회사 {len(new)}곳(known.json 의 what 에 적는다):", "; ".join(" | ".join(q) for q in new))
     return out, new
