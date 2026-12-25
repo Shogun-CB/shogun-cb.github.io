@@ -146,16 +146,16 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys_=__import__("sys"); 
-    sys_.path.insert(0,"tech-samurai"); from live import filing; import industry as I
+    sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); from live import filing; import industry as I
     S=lambda t,p,a=150,b=450,n=3:[print("  |",t[max(0,m.start()-a):m.start()+b][i:i+480]) for m in list(re.finditer(p,t))[:n] for i in range(0,a+b,480)]
-    r=I.concept(1035983,"RevenueRemainingPerformanceObligation"); print("RPO",[(z["end"],round(z["val"]/1e6),z["form"]) for z in r][-60:])
     D=I.sec_docs(1035983,("8-K","10-Q","10-K"))
-    q=[x for x in D if x[0]!="8-K" and x[2]>="2018"]; print(len(q),[(x[0],x[2]) for x in q])
-    for x in (q[-1],q[0]):
-        t=I.flat(filing(1035983,x[3])); print("==FIX",x[:3],len(t)); S(t,r"(?i)backlog (?:as of|at|was)",200,500,3); S(t,r"Technology",300,900,2)
-    e=[x for x in D if x[0]=="8-K" and "2.02" in x[5] and x[1]>="2018"]; print("8-K",len(e))
-    for x in (e[-1],e[0]):
-        t=I.flat(filing(1035983,x[3])); print("==FIX8",x[:3],len(t)); S(t,r"(?i)backlog",120,360,3)
-    A=I.sec_docs(1973239,("6-K","8-K","10-Q","10-K","20-F","424B4")); print("ARM",[(x[0],x[1],x[2],x[4][-40:],x[5]) for x in A if x[0]!="8-K" or "2.02" in x[5]])
+    for x in D:
+        if x[0]=="8-K" and "2.02" in x[5] and x[1]>="2018":
+            t=I.flat(filing(1035983,x[3])); m=re.search(r"Backlog as of (\w+ \d+, \d{4}) was \$ ?([\d.,]+) (\w+) as compared to \$ ?([\d.,]+) (\w+) as of (\w+ \d+, \d{4}) and \$ ?([\d.,]+) (\w+)",t)
+            print(x[1],m.groups() if m else [t[k.start()-60:k.start()+200] for k in list(re.finditer("(?i)backlog",t))[:2]]);time.sleep(.15)
+    for x in [y for y in D if y[0]!="8-K" and y[2] in("2018-03-31","2018-12-31","2020-06-30","2022-12-31","2024-09-30","2026-09-30")]:
+        t=I.flat(filing(1035983,x[3])); print("==",x[:3])
+        for m in list(re.finditer(r"Technology[\s\u200b]+\$",t))[:4]: print("  |",t[m.start()-60:m.start()+230])
+    A=I.sec_docs(1973239,("6-K",))
+    t=I.flat(filing(1973239,[y for y in A if y[1]=="2026-11-04"][0][3])); print("ARM",len(t)); S(t,r"(?i)annualized contract value",100,400,3); S(t,r"(?i)royalty revenue",60,500,4); S(t,r"(?i)data ?cent(?:er|re)",80,300,4); S(t,r"(?i)smartphone",150,250,4)
 globals()[sys.argv[1]]()
