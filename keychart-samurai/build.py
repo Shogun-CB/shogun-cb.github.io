@@ -293,6 +293,22 @@ def deep(c, out, pts, d, inv, px, capex, today):
     return json.loads(json.dumps(o), parse_float=lambda v: round(float(v), 2))
 
 
+def split(s, n, names):
+    """사업별·지역별 표 -> 지금도 쓰는 구분만 색을 주고, 없어진 구분은 하나로 묶는다."""
+    rows = {x: line(s["pts"], i + 1, n) for i, x in enumerate(s["names"])}
+    last = max(i for i in range(n) if any(v[i] is not None for v in rows.values()))
+    live = sorted((x for x in rows if rows[x][last] is not None), key=lambda x: -rows[x][last])
+    keep = [x for x in live if not x.startswith("기타")][:6]
+    add = lambda xs: [sum(v) if (v := [rows[x][i] for x in xs if rows[x][i] is not None]) else None for i in range(n)]
+    seg = [[names.get(x, x), rows[x]] for x in s["names"] if x in keep]
+    rest, old = [x for x in live if x not in keep], [x for x in rows if x not in live]
+    if rest:
+        seg.append(["기타", add(rest)])
+    if any(v is not None for v in add(old)):
+        seg.append(["옛 구분", add(old)])
+    return seg
+
+
 # ── 회사 하나 ──────────────────────────────────────────────────
 def company(c, d, px, inv, names, capex, today):
     global YR
@@ -303,24 +319,15 @@ def company(c, d, px, inv, names, capex, today):
     n = max(qn(p[0]) for p in pts) + 1
     out = {"k": k, "name": c.get("name") or names[k][0], "desc": c.get("desc") or d["descKo"].get(k, ""), "cur": fin["cur"], "n": n,
            "rev": line(pts, 1, n), "third": c["third"], **({"half": 1} if c.get("half") else {})}
-    # 뭐가 끌고 가나: 지금도 쓰는 구분만 색을 주고, 없어진 구분은 하나로 묶는다
     if c["by"] == "deep":                # 분기 자료가 어닝사무라이에 없으면 deep/회사.json 의 stacks["seg"]·s 에서 읽는다
         o = json.loads((HERE / f"deep/{k.replace(':', '-')}.json").read_text(encoding="utf-8"))
         L = [(x[0], o["s"][x[1]]) for x in o["stacks"]["seg"]]
         s = {"names": [x for x, _ in L], "pts": [[ql(i), *(v.get(ql(i)) for _, v in L)] for i in range(n)]}
     else:
         s = d[c["by"]][k]
-    rows = {x: line(s["pts"], i + 1, n) for i, x in enumerate(s["names"])}
-    last = max(i for i in range(n) if any(v[i] is not None for v in rows.values()))
-    live = sorted((x for x in rows if rows[x][last] is not None), key=lambda x: -rows[x][last])
-    keep = [x for x in live if not x.startswith("기타")][:6]
-    add = lambda xs: [sum(v) if (v := [rows[x][i] for x in xs if rows[x][i] is not None]) else None for i in range(n)]
-    out["seg"] = [[c.get("names", {}).get(x, x), rows[x]] for x in s["names"] if x in keep]
-    rest, old = [x for x in live if x not in keep], [x for x in rows if x not in live]
-    if rest:
-        out["seg"].append(["기타", add(rest)])
-    if any(v is not None for v in add(old)):
-        out["seg"].append(["옛 구분", add(old)])
+    out["seg"] = split(s, n, c.get("names", {}))
+    if k in d["geo"] and c["by"] != "geo" and any(0 <= (qn(q[0]) or -1) < n for q in d["geo"][k]["pts"]):   # 반기로만 나온 지역 자료는 분기 축에 못 얹음
+        out["geo"] = split(d["geo"][k], n, c.get("names", {}))
     if c["third"] == "opi":
         out["x"] = line(pts, 2, n)
     elif c["third"] == "ord":
