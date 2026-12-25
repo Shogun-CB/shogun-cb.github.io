@@ -231,7 +231,7 @@ let PICK='W';const NM=c=>c=='W'?'전 세계':CN[c];
 const FM=m=>FXM[m]||FXM[FXL];
 const EX0=XM[0]<'2018-01'?'2018-01':XM[0];
 
-const TABS=[['fin','전체 실적',p=>{
+const TABS=[['fin','전사 실적',p=>{
   const a=grp(p,'분기 실적',1);
   duo(a,Q3('매출',BU(),c=>cq(c.rev)),Q3('매출 YoY','단위: %',c=>cg(c.revY),{f:pct}));
   duo(a,Q3('영업이익',BU(),c=>cq(c.op)),Q3('영업이익률','단위: %',c=>div(c.op,c.rev),{f:pct}));
