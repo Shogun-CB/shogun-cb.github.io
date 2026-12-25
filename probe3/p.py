@@ -146,15 +146,27 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); import industry as I, zipfile, csv
-    b=I.get("https://epoch.ai/data/benchmark_data.zip",headers={"User-Agent":"tech-samurai"},tries=1,timeout=60)
-    z=zipfile.ZipFile(io.BytesIO(b))
-    for l in z.read("README.md").decode().split("\n")[:60]: print("|",l[:600])
-    for n in ("rli_external.csv","apex_agents_external.csv","cursorbench_external.csv","gdp_pdf_external.csv","vending_bench_2_external.csv","exploitbench_external.csv","frontierswe_external.csv"):
-        R=list(csv.DictReader(io.StringIO(z.read(n).decode("utf-8","replace"))))
-        print("#",n,len(R),list(R[0]))
-        for r in sorted(R,key=lambda r:r["Release date"])[-30:]: print("|",r["Release date"],r["Organization"],r["Country"],r["Model version"][:40],list(r.values())[1:4])
-    M=list(csv.DictReader(io.StringIO(z.read("benchmark_metadata.csv").decode())))
-    for r in M:
-        if any(k in r["source_file"] for k in ("rli","apex","cursor","gdp_pdf","vending")): print("| M",dict(r))
+    import zipfile,csv,collections,urllib.request as U
+    try:
+        b=U.urlopen(U.Request("https://cdn.openai.com/signals/data-download-csv.zip",headers={"User-Agent":"Mozilla/5.0"}),timeout=60).read()
+        z=zipfile.ZipFile(io.BytesIO(b)); print("|zip",len(b))
+        for n in z.namelist():
+            if n.endswith(".csv"):
+                L=z.read(n).decode("utf-8","replace").splitlines(); print("|",n,len(L),L[0][:150],"//",L[-1][:150])
+        for n in z.namelist():
+            if n.endswith("work_related_month.csv") and n.split("/")[-1].startswith("share_of_messages_by_work"): print("|",z.read(n).decode()[:3500].replace("\n"," ; "))
+    except Exception as e: print("ERR oai",e)
+    t=time.time(); C=collections.Counter(); S={}; n=0; G=collections.defaultdict(dict)
+    r=U.urlopen(U.Request("https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/v1.0/claude_ai.csv",headers={"User-Agent":"tech-samurai"}),timeout=60)
+    print("|",r.headers.get("Content-Length"),r.headers.get("ETag"))
+    f=io.TextIOWrapper(io.BufferedReader(r,1<<20),encoding="utf-8"); h=f.readline(); print("|",h)
+    for l in f:
+        n+=1
+        if "GLOBAL" in l[:80].upper():
+            k=l.split(",")
+            C[(k[0],)]+=1
+            if n%50==0 or C[(k[0],)]<4: S.setdefault(tuple(k[2:7]),l[:200])
+        if time.time()-t>65: print("|cut",n); break
+    print("|rows",n,round(time.time()-t)); print("|",sorted(C.items())[:40])
+    for k,v in list(S.items())[:80]: print("|",v.strip())
 globals()[sys.argv[1]]()
