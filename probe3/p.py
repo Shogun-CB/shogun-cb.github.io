@@ -146,10 +146,18 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    def p(u):
-        b=get(u,t=30).decode("utf-8","replace");print("@@U",u,len(b))
-        for a,x in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',b,re.S):
-            y=re.sub(r"<[^>]+>|\s+"," ",x).strip()
-            if re.search("pdf|static-files|quarter|performance|presentation|financ",a+y,re.I): print("  ",a[-170:],"|",y[:80])
-    for u in ("https://investors.delltechnologies.com/financial-information/quarterly-results","https://investors.delltechnologies.com/","https://investors.delltechnologies.com/financial-information/financial-results"): T(p,u)
+    import pypdf
+    b=get("https://investors.delltechnologies.com/financial-information/quarterly-results",t=40).decode("utf-8","replace")
+    L=[a for a in dict.fromkeys(re.findall(r'href="([^"]+\.pdf)"',b)) if re.search("webcast_transcript|performance_review",a)]
+    print(len(L))
+    def f(a):
+        t=" ".join((p.extract_text() or "") for p in pypdf.PdfReader(io.BytesIO(get(a,t=60))).pages);t=re.sub(r"\s+"," ",t)
+        k="TR" if "transcript" in a else "PR"
+        print("@@",k,a.split("/")[-1],len(t),re.findall(r"[A-Z][a-z]+ \d+, 20\d\d",t)[:2])
+        n=0
+        for z in re.split(r"\.(?!\d)|•|●",t):
+            if re.search(r"backlog|AI[ -](?:optimized |server )*(?:orders?|shipment|server)|shipped|booked",z,re.I) and re.search(r"\$ ?\d",z):
+                n+=1
+                if n<=(12 if k=="TR" else 8): print("   ",z.strip()[:330])
+    for a in L[:27]: T(f,a)
 globals()[sys.argv[1]]()
