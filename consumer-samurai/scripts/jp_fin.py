@@ -146,7 +146,16 @@ def regions(w, x):
         for k in val[f]:
             if val[f].get(before(k)) and k not in grow[f]:
                 grow[f][k] = yoy(val[f][k], val[f][before(k)])
-    q['e'] = x[x.index('2Q21'):]
+    for k, r in load('casio_hist.json').items():   # 2Q21 전: 옛 사업 매출에 구성비를 곱한 값
+        for f, v in zip(val, r.get('em', ())):
+            val[f].setdefault(k, v / 10)
+        for f, v in zip(op, r.get('op', ())):
+            op[f].setdefault(k, v / 10)
+    for f in val:
+        for k in x:
+            if k in val[f] and val[f].get(before(k)) and grow[f].get(k) is None:
+                grow[f][k] = yoy(val[f][k], val[f][before(k)])
+    q['e'] = list(x)
     rd = lambda d, f, n=2: [round(d[f][k], n) if d[f].get(k) is not None else None for k in q['e']]
     q['rev'], q['revY'], q['op'] = ({f: rd(d, f) for f in val} for d in (val, grow, op))
     # 3사 시계 지역별(반기). 카시오는 분기 비중을 두 분기씩 더한다
@@ -218,14 +227,30 @@ def build():
             d['an']['rev'][-1], d['an']['op'][-1] = [bn(v) for v in doc['fc']]
         d['fcq'] = max(raw[c])
         out['co'][c] = d
-    K = sorted(kpi, key=lambda k: x.index(k))
-    ks = x[x.index(K[0]):]
-    pick = lambda f: [f(kpi.get(k, {})) for k in ks]
+    # 카시오 세부: 2Q22부터는 설명자료의 비중, 그 전은 설명자료 그래프에서 옮긴 값(casio_hist.json)
+    hist = load('casio_hist.json')
+    ks = x[x.index('2Q18'):]
     w = out['co']['6952']['seg']['시계']
-    out['casio'] = {'x': ks, 'units': pick(lambda r: r.get('units')), 'ia': pick(lambda r: r.get('ia')), 'g': pick(lambda r: (r.get('g') or [None])[0]),
-                    'metal': pick(lambda r: (r.get('g') or [None] * 3)[1]), 'plastic': pick(lambda r: (r.get('g') or [None] * 3)[2]),
-                    'mix': {n: [None if not (kpi.get(k, {}).get('mix') or {}).get(n) else round(kpi[k]['mix'][n] * w[x.index(k)] / 100, 2) for k in ks] for n in ('국내', '북미', '유럽', '중국', '기타')},
-                    'loc': {n: pick(lambda r: (r.get('loc') or {}).get(n)) for n in ('전체', '국내', '북미', '유럽', '중국', '기타')}}
+    wk = dict(zip(x, w))
+    def g3(k, i):   # i: 0 지샥 전체, 1 메탈, 2 플라스틱 → (매출 bil JPY, 비중 %)
+        if (kpi.get(k) or {}).get('g'):
+            p = kpi[k]['g'][i]
+            return round(p * wk[k] / 100, 3), p
+        if k in hist and 'gs' in hist[k]:
+            v = hist[k]['gs']
+            assert abs(sum(v) / 10 - wk[k]) < .25, (k, v, wk[k])
+            a = v[0] + v[1] if i == 0 else v[i - 1]
+            return a / 10, round(a / sum(v) * 100, 1)
+        return None, None
+    def mx(k, n):
+        r = (kpi.get(k) or {}).get('mix') or hist.get(k, {}).get('mix') or {}
+        return round(r[n] * wk[k] / 100, 2) if r.get(n) else None
+    both = lambda k, f: (kpi.get(k) or {}).get(f) or hist.get(k, {}).get(f)
+    G = {n: [g3(k, i) for k in ks] for i, n in enumerate(('g', 'metal', 'plastic'))}
+    out['casio'] = {'x': ks, 'units': [both(k, 'units') for k in ks], 'ia': [(kpi.get(k) or {}).get('ia') for k in ks],
+                    **{n: [z[1] for z in v] for n, v in G.items()}, **{n + 'V': [z[0] for z in v] for n, v in G.items()},
+                    'mix': {n: [mx(k, n) for k in ks] for n in ('국내', '북미', '유럽', '중국', '기타')},
+                    'loc': {n: [(both(k, 'loc') or {}).get(n) for k in ks] for n in ('국내', '북미', '유럽', '중국', '기타')}}
     out['reg'] = regions(out['casio'], x)
     # 검산: 사업부 합 = 연결 매출(반올림·본사 조정 1% 안)
     for c, d in out['co'].items():
