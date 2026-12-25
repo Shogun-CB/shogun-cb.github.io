@@ -19,7 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).parent
 ES = "https://cbturbomax.github.io/Earning-Samurai-Calendar/"
 RAW = "https://raw.githubusercontent.com/CBturbomax/Earning-Samurai-Calendar/main/data/"
-PEERS = {"us:SN", "kr:278470"}         # 깊은 화면에서 비교하는 회사
+PEERS = {"us:SN", "kr:278470", "us:NVO", "us:ONON", "kr:000660"}         # 깊은 화면에서 비교하는 회사
 KST = timezone(timedelta(hours=9))
 
 
@@ -170,7 +170,7 @@ def inv_jp(book, codes):
 
 
 # ── 회사 깊은 화면(deep/회사.json) ─────────────────────────────
-def per_next(a, px, today):
+def per_next(a, px, today, fx=1):
     """1년 뒤에 가장 가까운 결산의 증권사 예상 이익으로 본 PER."""
     if not a:
         return None
@@ -183,7 +183,7 @@ def per_next(a, px, today):
         return None
     far = date.fromisoformat(today) + timedelta(days=365)
     _, eps, ni = min(y, key=lambda e: abs((date.fromisoformat(e[0]) - far).days))
-    return px[1] / eps if eps and px else a["m"] / ni if ni and a.get("m") else None
+    return px[1] * fx / eps if eps and px else a["m"] / ni if ni and a.get("m") else None
 
 
 CAPEX = {"마이크로소프트": (789019, "PaymentsToAcquirePropertyPlantAndEquipment"), "알파벳": (1652044, "PaymentsToAcquirePropertyPlantAndEquipment"),
@@ -255,6 +255,8 @@ def deep(c, out, pts, d, inv, px, capex, today):
     a, e4 = d["ann"].get(k) or {}, ((d["fin"][k].get("eps") or {}).get("done") or [])[-4:]
     fc = d["fcst"].get(k) or {}
     eps = sum(e["actual"] for e in e4) if len(e4) == 4 else fc["ni"] / (a["m"] / a["p"]) if fc.get("ni") and a.get("p") else o.get("eps")
+    if o.get("eps_at") and e4 and e4[-1].get("period") == o["eps_at"]["after"]:      # 새 분기 EPS가 아직 자료에 안 들어온 동안만
+        eps = o["eps_at"]["v"]
     if out.get("px") and "px" in S:
         S["px"][N - 1] = out["px"]["p"]
         if "per" in S:
@@ -262,13 +264,17 @@ def deep(c, out, pts, d, inv, px, capex, today):
         if "psr" in S:
             S["psr"][N - 1] = out["px"]["cap"] / end(ttm(S["rev"]))
     # 같은 유형 회사 표: 전부 어닝사무라이 값
+    def adr(pk):                                            # 미국에 상장한 외국 회사: 주가는 달러, 예상 이익은 그 나라 돈
+        cur = d["fin"][pk]["cur"]
+        return end(list(d["fx"][cur].values())) if pk[:2] == "us" and cur != "USD" else 1
     o["val"] = []
     for name, pk, _ in o.get("peers", []):
         r, p = (line(d["fin"][pk]["points"], i, N) for i in (1, 2))
-        o["val"].append([name, end(yoy(r)), end(rat(p, r)), per_next(d["ann"].get(pk), px.get(pk), today)])
+        o["val"].append([name, end(yoy(r)), end(rat(p, r)), per_next(d["ann"].get(pk), px.get(pk), today, adr(pk))])
     used = set(re.findall(r'"(\w+)"|\{(\w+)\|', json.dumps([o["sections"], o.get("stacks")])))
     used = {x for t in used for x in t}
     used |= {x + "y" for x in used} | set(re.findall(r"\{(\w+)\|", json.dumps(o))) | {"rev", "fxq"}
+    used |= {x + "y" for x in used}
     o["s"], o["N"] = {x: v for x, v in S.items() if x in used}, N
     return json.loads(json.dumps(o), parse_float=lambda v: round(float(v), 2))
 
