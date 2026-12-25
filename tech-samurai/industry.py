@@ -39,6 +39,7 @@ hdd     미국 증권거래위원회 10-Q·10-K: 시게이트 하드디스크 �
 dello   델 투자자 자료실의 실적 발표 자료와 콜 원고: 델 AI 서버 수주잔고·신규 주문·출하
 eme     미국 증권거래위원회 10-Q·10-K, 엠코 실적 발표 자료: 엠코 데이터센터·통신 공사 매출과 수주잔고
 anet    미국 증권거래위원회 공시 원자료(XBRL): 아리스타 이연매출과 구매 약정
+besi    베시 홈페이지 분기 발표문: 반도체 패키징(본딩) 장비 신규 수주
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
 metad   미국 증권거래위원회 8-K·10-Q: 메타 광고 매출, 광고 노출 수·평균 단가 증감률
 gads    미국 증권거래위원회 10-Q: 구글 검색 광고 클릭 수·클릭당 단가 증감률, 검색 매출
@@ -57,7 +58,7 @@ seg     미국 증권거래위원회 공시 원자료(XBRL): 데이터센터 매
 지난 달까지 다 받아 둔 느린 자료(us·tw·plant)의 원본 합계는 industry_raw.json 에 쌓는다.
 사용: python3 industry.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다. 새 숫자가 제때 안 나오면 실패로 남긴다
 """
-import collections, concurrent.futures, csv, datetime, io, json, os, re, statistics, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
+import collections, concurrent.futures, csv, datetime, html, io, json, os, re, statistics, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -2241,9 +2242,68 @@ def anet(d, raw):
     d["anet"] = keep(d.get("anet"), table(G), "anet")
 
 
+def besi(d, raw):
+    """베시(BE Semiconductor) 분기 신규 수주, 백만 유로. 회사 홈페이지의 분기 발표문(글)에 적힌 금액.
+    분기 금액이 글에 없는 때(1Q20·4Q20·3Q25)는 회사가 밝힌 누적 금액에서 앞 누적을 뺀다"""
+    base, c = "https://www.besi.com", raw.setdefault("besi", {})
+    H = {"User-Agent": "Mozilla/5.0 (compatible; tech-samurai)"}
+    y0 = 2018 if len(c) < 30 else NOW.year - (NOW.month < 7)
+    for y in range(y0, NOW.year + 1):
+        n = 0
+        for p in ("", "page/2/", "page/3/"):
+            try: b = get("%s/investor-relations/press-releases/%d/%s" % (base, y, p), headers=H, timeout=40)
+            except Exception as e:
+                if p and "404" in repr(e): break                # 그해 글이 적으면 둘째·셋째 쪽이 없다
+                raise
+            for u in dict.fromkeys(re.findall(r'href="(/investor-relations/press-releases/[^"#]*details[^"#]*/[^"#/]+/)"', b.decode("utf-8", "replace") if isinstance(b, bytes) else b)):
+                m = re.search(r"q([1-4])-?(?:20)?(\d\d)\b", u.split("/")[-2])
+                if not m or "result" not in u or re.search("conference|adjust|meeting", u): continue
+                n += 1
+                q = "%sQ%s" % (m[1], m[2])
+                if q in c or qkey(q) < qkey("1Q18"): continue
+                t = get(base + u, headers=H, timeout=40)
+                t = t.decode("utf-8", "replace") if isinstance(t, bytes) else t
+                t = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", re.sub(r"(?s)<(script|style).*?</\1>", " ", t))))
+                o = [re.split(r"Gross margin|Net income|Besi’s gross", t[m.start():m.start() + 230])[0] for m in re.finditer(r"\bOrders?\b", t)]
+                o = [z for z in o if re.search(r"€ ?[\d.]+ million|\d%", z, re.I)]
+                if not o: raise RuntimeError("베시 %s 발표문에서 수주를 못 읽음" % q)
+                c[q] = o
+                time.sleep(.5)
+        if not n and y < NOW.year: raise RuntimeError("베시 %d년 분기 발표문이 하나도 없음" % y)
+    one, cum = {}, {}
+    for q, o in c.items():
+        for z in o:
+            m = re.match(r"Orders?(?: (Q\d|YTD|H1)-\d\d)?(?: of| were| was)* € ?([\d.]+) million", z, re.I)
+            if not m: continue
+            w = m[1] or (re.search(r"(?:vs\.|versus)[^.%]{0,60}?\b(Q\d|H1|YTD|FY)-\d\d", z, re.I) or [0, "FY"])[1]
+            t = one if w[0] in "Qq" or q[0] == "1" else cum
+            if abs(t.setdefault(q, float(m[2])) - float(m[2])) > .05: raise RuntimeError("베시 %s 수주가 두 가지로 읽힘 %s %s" % (q, t[q], m[2]))
+    ks = range(qkey("1Q18"), max(map(qkey, c)) + 1)
+    nm = {qkey("%dQ%02d" % (a, b)): "%dQ%02d" % (a, b) for b in range(17, 60) for a in (1, 2, 3, 4)}
+    for turn in (1, 2):
+        for k in ks:
+            q, y = nm[k], nm[k][2:]
+            sums = [one.get("%dQ%s" % (i, y)) for i in range(1, int(q[0]) + 1)]
+            if None not in sums: cum.setdefault(q, round(sum(sums), 1))
+            a, b = cum.get(q), cum.get(nm[k - 1]) if q[0] != "1" else 0
+            if q not in one and a and b is not None: one[q] = round(a - b, 1)
+            if q[0] != "1" and q in one and a and nm[k - 1] not in cum: cum[nm[k - 1]] = round(a - one[q], 1)
+            if q[0] == "1" and q in cum: one.setdefault(q, cum[q])
+    miss = [nm[k] for k in ks if nm[k] not in one]
+    if miss: raise RuntimeError("베시 빠진 분기가 있음 %s" % miss)
+    for k in ks:                                                # 회사가 함께 적은 앞 분기·전년 대비 %와 맞는지 본다
+        q = nm[k]
+        p = [float(x) for z in c.get(q, c.get(nm.get(k + 1), [])) for x in re.findall(r"([\d.]+)%", z)]
+        r = [abs(one[q] / one[nm[j]] - 1) * 100 for j in (k - 1, k - 4) if nm[j] in one]
+        if q not in c: r = [abs(one[nm[k + 1]] / one[q] - 1) * 100]
+        if r and not any(abs(a - b) < .25 for a in r for b in p): raise RuntimeError("베시 %s 수주 %s가 회사가 적은 증감률과 안 맞음 %s %s" % (q, one[q], r, p))
+        if q in cum and abs(cum[q] - sum(one["%dQ%s" % (i, q[2:])] for i in range(1, int(q[0]) + 1))) > .35: raise RuntimeError("베시 %s 누적 수주가 안 맞음" % q)
+    d["besi"] = keep(d.get("besi"), {"x": [nm[k] for k in ks], "v": {"베시 신규 수주": [one[nm[k]] for k in ks]}}, "besi")
+
+
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
@@ -2258,7 +2318,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "besi", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
