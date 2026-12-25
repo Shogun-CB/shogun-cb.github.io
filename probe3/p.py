@@ -147,7 +147,7 @@ def ord():
         except Exception as e: print("@@ERR",n,e)
 def jp():
     sys_=__import__("sys"); 
-    sys_.path.insert(0,"tech-samurai"); from live import filing
+    sys_.path.insert(0,"tech-samurai"); from live import filing; import industry as I
     S=lambda t,p,a=150,b=450,n=3:[print("  |",t[max(0,m.start()-a):m.start()+b][i:i+480]) for m in list(re.finditer(p,t))[:n] for i in range(0,a+b,480)]
     r=I.concept(1035983,"RevenueRemainingPerformanceObligation"); print("RPO",[(z["end"],round(z["val"]/1e6),z["form"]) for z in r][-60:])
     D=I.sec_docs(1035983,("8-K","10-Q","10-K"))
