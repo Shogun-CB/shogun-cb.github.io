@@ -31,6 +31,13 @@ jobs:
           python-version: "3.12"
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
       # 한 곳이 막혀도 나머지는 갱신한다. 실패한 것은 지난 값을 그대로 둔다
+      # 세이코·시티즌 지역별 매출(유가증권보고서·반기보고서). 결산보다 먼저 돌아야 같은 날 화면에 들어간다
+      - id: reg
+        name: 지역별 매출
+        continue-on-error: true
+        env:
+          EDINET_KEY: ${{ secrets.EDINET_KEY }}
+        run: python3 -u consumer-samurai/scripts/jp_regions.py
       - {id: fin, name: 3사 결산, continue-on-error: true, run: python3 -u consumer-samurai/scripts/jp_fin.py}
       - {id: exp, name: 일본 수출, continue-on-error: true, run: "python3 -u consumer-samurai/scripts/jp_exports.py ${{ inputs.all && '--all' || '' }}"}
       - {id: us, name: 미국 수입, continue-on-error: true, run: python3 -u consumer-samurai/scripts/us_imports.py}
@@ -56,5 +63,5 @@ jobs:
           done
           exit 1
       - name: 못 받은 것이 있으면 실패로 남기기
-        if: steps.fin.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.us.outcome == 'failure' || steps.misc.outcome == 'failure' || steps.ship.outcome == 'failure'
+        if: steps.reg.outcome == 'failure' || steps.fin.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.us.outcome == 'failure' || steps.misc.outcome == 'failure' || steps.ship.outcome == 'failure'
         run: exit 1
