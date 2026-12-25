@@ -146,10 +146,17 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import subprocess, json, faulthandler; faulthandler.dump_traceback_later(50,exit=True)
-    subprocess.run([sys.executable,"-m","pip","install","-q","pyarrow"],check=True)
-    sys.path.insert(0,"probe3"); import ai_live as A; g=A.get
-    def G(u,**k):
-        t=time.time(); b=g(u,**k); print(u[-60:],len(b),round(time.time()-t,1),flush=True); return b
-    A.get=G; d={}; A.media(d); print("OUT",json.dumps(d["media"],ensure_ascii=False,separators=(",",":")))
+    import json
+    UA={"User-Agent":"Mozilla/5.0 tech-samurai-data"}
+    def g(u):
+        t=time.time(); r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60); b=r.read(); print(u[:170],r.status,len(b),round(time.time()-t,1),dict((k,v) for k,v in r.headers.items() if k.lower() in("last-modified","cache-control","content-type"))); return b
+    for u in ["https://cdn.httparchive.org/robots.txt","https://httparchive.org/robots.txt"]:
+        try: print(g(u)[:600])
+        except Exception as e: print(u,e)
+    B="https://cdn.httparchive.org/v1/adoption?technology=%s&geo=ALL&rank=ALL"
+    for n in ["ALL","Vercel","Shopify","Wix","Squarespace","WordPress","Webflow","Netlify","Framer Sites","Next.js","Lovable","GoDaddy Website Builder","Cloudflare","Hostinger Website Builder"]:
+        try:
+            b=json.loads(g(B%urllib.parse.quote(n)+"&start=2020-01-01")); b.sort(key=lambda r:r["date"])
+            print("OUT",n,len(b),b[0]); print("M",json.dumps([(r["date"][2:7],r["adoption"].get("mobile"),r["adoption"].get("desktop")) for r in b]).replace('"','').replace(' ',''))
+        except Exception as e: print(n,"ERR",e, getattr(e,'read',lambda:b'')()[:300])
 globals()[sys.argv[1]]()
