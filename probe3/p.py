@@ -146,18 +146,14 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import pypdf
-    b=get("https://investors.delltechnologies.com/financial-information/quarterly-results",t=40).decode("utf-8","replace")
-    L=[a for a in dict.fromkeys(re.findall(r'href="([^"]+\.pdf)"',b)) if re.search("webcast_transcript|performance_review",a)]
-    print(len(L))
-    def f(a):
-        t=" ".join((p.extract_text() or "") for p in pypdf.PdfReader(io.BytesIO(get(a,t=60))).pages);t=re.sub(r"\s+"," ",t)
-        k="TR" if "transcript" in a else "PR"
-        print("@@",k,a.split("/")[-1],len(t),re.findall(r"[A-Z][a-z]+ \d+, 20\d\d",t)[:2])
-        n=0
-        for z in re.split(r"\.(?!\d)|•|●",t):
-            if re.search(r"backlog|AI[ -](?:optimized |server )*(?:orders?|shipment|server)|shipped|booked",z,re.I) and re.search(r"\$ ?\d",z):
-                n+=1
-                if n<=(12 if k=="TR" else 8): print("   ",z.strip()[:330])
-    for a in L[:27]: T(f,a)
+    sys.path.insert(0,"tech-samurai");import industry as I, pypdf
+    from live import filing
+    b=get(I.DELL_IR,t=40).decode("utf-8","replace")
+    for q,k in (("Q2_FY26","5.6"),("Q4_FY26","34.1"),("Q2_FY25","3.8"),("Q4_FY26","9.5"),("Q1_FY26","1.8")):
+        u=[a for a in re.findall(r'href="([^"]+\.pdf)"',b) if "performance_review" in a and q in a][0]
+        t=re.sub(r"\s+"," "," ".join(p.extract_text() or "" for p in pypdf.PdfReader(io.BytesIO(get(u,t=60))).pages))
+        print("@@PR",q,k,[t[max(0,m.start()-100):m.end()+60] for m in re.finditer(r"\$ ?"+k.replace(".",r"\.")+r"\d? ?(?:B|M|b)",t)][:5])
+    for z in I.sec_docs(1571996,("8-K",)):
+        if "2.02" in z[5] and z[1] in("2025-08-28","2026-02-26"):
+            t=I.flat(filing(1571996,z[3]));print("@@8K",z[1],[t[max(0,m.start()-100):m.end()+60] for m in re.finditer(r"\$ ?(?:5\.6|34\.1|9\.5) ?b",t)])
 globals()[sys.argv[1]]()

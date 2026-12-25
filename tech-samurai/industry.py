@@ -2111,7 +2111,7 @@ def dello(d, raw):
         a, c = dell_say(pr), dell_say(tr)
         v = {k: a.get(k, c.get(k)) for k in "bos"}
         # 발표 자료나 보도자료의 같은 낱말 근처에 같은 금액이 있으면 공시된 숫자다
-        near = lambda k, n: any(re.search({"b": "backlog", "o": "order|booked", "s": "ship|revenue"}[k], s[max(0, m.start() - 90):m.end() + 60]) and mil(m) == n
+        near = lambda k, n: any(re.search({"b": "backlog", "o": "order|booked", "s": "ship|revenue"}[k], s[max(0, m.start() - 90):m.end() + 60], re.I) and mil(m) == n
                                 for s in (pr.replace("half a billion dollars", "$0.5 billion"), R.get(q, "")) for m in re.finditer(AMT, s))
         A[q] = {**v, "c": [k for k in "bos" if v[k] is not None and not near(k, v[k])], "tr": bool(tr)}
         print("델 AI 서버", q, A[q], flush=True)
