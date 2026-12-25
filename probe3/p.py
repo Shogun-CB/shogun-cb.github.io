@@ -146,11 +146,18 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys.path.insert(0,"tech-samurai");import industry as I, pypdf
-    b=get(I.DELL_IR,t=40).decode("utf-8","replace")
-    for u in re.findall(r'href="([^"]+\.pdf)"',b):
-        if "performance_review" not in u or not re.search("FY2[4567]|/Performance_Review.pdf",u): continue
-        for i,p in enumerate(pypdf.PdfReader(io.BytesIO(get(u,t=60))).pages):
-            t=re.sub(r"\s+"," ",p.extract_text() or "")
-            if re.search(r"AI[- ][Oo]ptimized [Ss]ervers?|AI [Ss]erver",t) and len(re.findall(r"\$\d+\.\dB",t))>12 and re.search("[Bb]acklog|[Oo]rders",t): print("@@",u.split("/")[-1],i+1,t[:1500])
+    sys.path.insert(0,"tech-samurai");import industry as I
+    from live import filing
+    D=I.sec_docs(105634,("10-Q","10-K","8-K"))
+    print(len(D),[ (z[0],z[1],z[2],z[4]) for z in D if z[0]!="8-K" and z[1]>"2021"])
+    for z in D:
+        if z[0]=="8-K" or z[1]<"2021": continue
+        try: t=I.flat(get("https://www.sec.gov/Archives/edgar/data/105634/%s/%s"%(z[3].replace("-",""),z[4]),t=60))
+        except Exception as e: print("ERR",z,e); continue
+        print("=====",z[0],z[2],len(t))
+        seen=0
+        for m in re.finditer(r"[Nn]etwork and communications",t):
+            if seen<14: print("  ..",t[max(0,m.start()-130):m.end()+200])
+            seen+=1
+        print("  count",seen)
 globals()[sys.argv[1]]()
