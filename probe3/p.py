@@ -146,27 +146,23 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import zipfile,csv,collections,urllib.request as U
-    try:
-        b=U.urlopen(U.Request("https://cdn.openai.com/signals/data-download-csv.zip",headers={"User-Agent":"Mozilla/5.0"}),timeout=60).read()
-        z=zipfile.ZipFile(io.BytesIO(b)); print("|zip",len(b))
-        for n in z.namelist():
-            if n.endswith(".csv"):
-                L=z.read(n).decode("utf-8","replace").splitlines(); print("|",n,len(L),L[0][:150],"//",L[-1][:150])
-        for n in z.namelist():
-            if n.endswith("work_related_month.csv") and n.split("/")[-1].startswith("share_of_messages_by_work"): print("|",z.read(n).decode()[:3500].replace("\n"," ; "))
-    except Exception as e: print("ERR oai",e)
-    t=time.time(); C=collections.Counter(); S={}; n=0; G=collections.defaultdict(dict)
-    r=U.urlopen(U.Request("https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/v1.0/claude_ai.csv",headers={"User-Agent":"tech-samurai"}),timeout=60)
-    print("|",r.headers.get("Content-Length"),r.headers.get("ETag"))
-    f=io.TextIOWrapper(io.BufferedReader(r,1<<20),encoding="utf-8"); h=f.readline(); print("|",h)
-    for l in f:
-        n+=1
-        if "GLOBAL" in l[:80].upper():
-            k=l.split(",")
-            C[(k[0],)]+=1
-            if n%50==0 or C[(k[0],)]<4: S.setdefault(tuple(k[2:7]),l[:200])
-        if time.time()-t>65: print("|cut",n); break
-    print("|rows",n,round(time.time()-t)); print("|",sorted(C.items())[:40])
-    for k,v in list(S.items())[:80]: print("|",v.strip())
+    import csv,collections,urllib.request as U
+    for F in ("claude_ai","claude_code","1p_api"):
+        r=U.urlopen(U.Request(f"https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/v1.0/{F}.csv",headers={"User-Agent":"tech-samurai"}),timeout=60)
+        f=io.TextIOWrapper(io.BufferedReader(r,1<<20),encoding="utf-8"); f.readline()
+        O=collections.defaultdict(dict); S=collections.defaultdict(dict); C=collections.defaultdict(dict); Q=collections.defaultdict(dict)
+        for l in f:
+            if ",overall," in l:
+                k=next(csv.reader([l]))
+                if k[2]=="GLOBAL": O[k[6]][k[0][2:7]]=float(k[7])
+                elif k[3]=="country" and k[6]=="usage_pct": C[k[2]][k[0][2:7]]=float(k[7])
+            elif ",GLOBAL," in l and ",soc_occupation,1,pct" in l:
+                k=next(csv.reader([l])); S[k[8]][k[0][2:7]]=float(k[7])
+            elif ",GLOBAL," in l and ",request,2,pct" in l:
+                k=next(csv.reader([l])); Q[k[8]][k[0][2:7]]=float(k[7])
+        def show(t,D,top=99):
+            print("| ##",F,t); 
+            for n,v in sorted(D.items(),key=lambda x:-list(x[1].values())[-1])[:top]:
+                ks=sorted(v); print("|",n[:60],ks[0],[v[x] for x in ks][::3 if len(ks)>12 else 1],"last",ks[-1],v[ks[-1]])
+        show("overall",O); show("soc",S,12); show("req",Q,14); show("country",C,14)
 globals()[sys.argv[1]]()
