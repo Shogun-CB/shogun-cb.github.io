@@ -147,11 +147,11 @@ def ord():
         except Exception as e: print("@@ERR",n,e)
 def jp():
     sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); from live import filing; import industry as I
-    D=I.sec_docs(1035983,("10-Q","10-K"))
-    for y in D:
-        if y[2]<"2018" or y[2] not in("2018-03-31","2018-12-31","2019-03-31","2020-06-30","2021-12-31","2022-03-31","2022-12-31","2023-03-31","2023-12-31","2024-12-31","2025-12-31","2026-03-31"): continue
-        t=re.sub(r"[\s\u200b]+"," ",I.flat(filing(1035983,y[3])).replace("\u2011","-")); print("==",y[:3])
-        for m in list(re.finditer(r"(?i)Revenue by (?:Type of Customer|Customer Type|Customer)|Technology \$? ?[\d,]{5,}",t))[:3]: print("  |",t[m.start()-30:m.start()+330])
-        for m in list(re.finditer(r"(?i)technology (?:customers|sector|vertical)[^.]{0,200}(?:data center|chip)",t))[:1]: print("  T",t[m.start()-200:m.start()+250])
-        time.sleep(.15)
+    D=I.sec_docs(820313,("8-K","10-Q","10-K"))
+    for x in D:
+        if x[1]<"2018" or (x[0]=="8-K" and "2.02" not in x[5]): continue
+        t=re.sub(r"[\s\u200b\xa0]+"," ",I.flat(filing(820313,x[3]))); time.sleep(.15)
+        h=[t[max(0,m.start()-130):m.start()+170] for m in re.finditer(r"(?i)book-to-bill|orders (?:of|were|increased|reached|totaled)|record orders|new orders|unfilled orders|backlog",t)]
+        print("==",x[:3],len(h))
+        for z in h[:(5 if x[1]>"2025-12" else 2)]: print("  |",z)
 globals()[sys.argv[1]]()
