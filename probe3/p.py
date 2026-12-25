@@ -146,22 +146,20 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import pypdf,collections
-    from pypdf.generic import ContentStream
-    R=pypdf.PdfReader(io.BytesIO(get("https://emcorgroup.com/application/files/2817/5390/7471/2Q25_Earnings_Presentation_FINAL.pdf",t=60)))
-    p=R.pages[4]
-    for k,x in p["/Resources"].get("/XObject",{}).items():
-        x=x.get_object();print(k,x.get("/Subtype"),x.get("/Width"),x.get("/Height"),x.get("/BBox"),x.get("/Matrix"),x.get("/Filter"))
-        if x.get("/Subtype")=="/Image" and x.get("/Width")>300:
-            d=x._data;print("img bytes",len(d))
-    out=[]
-    for a,o in ContentStream(p.get_contents(),R).operations:
-        o=o.decode() if isinstance(o,bytes) else o
-        if o in("BT","ET","Tj","TJ","Tf","Td","TD","T*","Tm","Tc","Tw","BDC","EMC","BMC","MP","Tr","gs"): continue
-        out.append(" ".join(str(z)[:7] for z in a)+" "+o)
-    s=" ; ".join(out)
-    print(len(s)); i=s.find("Do"); 
-    print([m.start() for m in re.finditer(r" Do ",s)], [s[max(0,m.start()-200):m.start()+5] for m in re.finditer(r" Do ",s)])
-    c=collections.Counter(re.findall(r"([\d. ]+ rg) ;",s));print(c)
-    print(s[9000:15000])
+    sys.path.insert(0,"tech-samurai");import industry as I
+    from live import filing
+    f=json.loads(get("https://data.sec.gov/api/xbrl/companyfacts/CIK0001596532.json",t=60))["facts"]["us-gaap"]
+    for k in f:
+        if re.search("ContractWithCustomerLiab|DeferredRevenue|PurchaseObl|PurchaseComm|UnrecordedUncond|OtherCommitment",k):
+            r=[z for u in f[k]["units"].values() for z in u]
+            print("##",k,len(r)); s={}
+            for z in r: s.setdefault(z["end"],{}).setdefault((z.get("start"),z["val"]),(z["form"],z["filed"]))
+            for e in sorted(s)[-26:]: print("  ",e,list(s[e])[:4])
+    for z in I.sec_docs(1596532,("10-Q","10-K")):
+        if z[1]<"2018-04": continue
+        t=I.flat(filing(1596532,z[3])); time.sleep(.2)
+        t=re.sub(r"[‘’]","'",t)
+        S=[s for s in re.split(r"\.(?!\d)",t) if re.search(r"purchase (commitment|obligation)|contractual commitment|non-?cancel",s,re.I) and re.search(r"\$ ?[\d.]+ (b|m)illion",s)]
+        D=[s for s in re.split(r"\.(?!\d)",t) if re.search(r"deferred revenue",s,re.I) and re.search(r"\$ ?[\d.]+ billion|\$ ?[\d.]+ million",s)]
+        print("=====",z[0],z[2]);[print("  P",s.strip()[-420:]) for s in S[:4]];[print("  D",s.strip()[-300:]) for s in D[:2]]
 globals()[sys.argv[1]]()
