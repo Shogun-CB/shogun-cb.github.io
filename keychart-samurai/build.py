@@ -210,6 +210,10 @@ def capex_us(cik, tag):
 def deep(c, out, pts, d, inv, px, capex, today):
     """사람이 정리한 설명·공시에서 옮긴 숫자(s)에, 매일 받는 숫자(auto)를 얹는다. N = 오늘이 든 분기까지."""
     o = json.loads((HERE / f"deep/{c['k'].replace(':', '-')}.json").read_text(encoding="utf-8"))
+    for _, blocks in o["sections"]:                         # 사업 그림은 회사마다 따로 그린 deep/회사.html
+        for b in blocks:
+            if b["t"] == "biz":
+                b["html"] = re.sub(r"\s*\n\s*", " ", (HERE / f"deep/{c['k'].replace(':', '-')}.html").read_text(encoding="utf-8"))
     k, n = c["k"], out["n"]
     N = max(n, qn(f"{(int(today[5:7]) - 1) // 3 + 1}Q{today[2:4]}") + 1)
     arr = lambda m: [m.get(ql(i)) for i in range(N)]

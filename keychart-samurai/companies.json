@@ -7,6 +7,5 @@
  {"k": "us:MU", "by": "seg", "third": "inv", "cik": 723125, "desc": "메모리 반도체", "names": {"CMBU 사업부": "클라우드용", "CDBU 사업부": "데이터센터용", "MCBU": "모바일·PC용", "AEBU": "차량·산업용"}},
  {"k": "us:GEV", "by": "seg", "third": "ord", "desc": "가스터빈·전력망"},
  {"k": "us:PLTR", "by": "seg", "third": "opi", "desc": "데이터 분석 소프트웨어"},
- {"k": "us:LLY", "by": "seg", "third": "opi", "desc": "비만약·당뇨약"},
- {"k": "us:DECK", "by": "seg", "third": "opi", "desc": "호카·어그"}
+ {"k": "us:LLY", "by": "seg", "third": "opi", "desc": "비만약·당뇨약"}
 ]
