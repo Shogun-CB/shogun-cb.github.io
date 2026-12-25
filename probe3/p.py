@@ -146,13 +146,18 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); import industry as I
-    for a in ("000103089426000049","000103089426000011"):
-        try:
-            j=json.loads(I.get("https://www.sec.gov/Archives/edgar/data/1030894/%s/index.json"%a)); print(a,[(z["name"],z["size"]) for z in j["directory"]["item"]][:40])
-        except Exception as e: print("ERR",a,str(e)[:200])
-    for u in ("https://corporate.celestica.com/","https://corporate.celestica.com/financials/quarterly-results/default.aspx","https://corporate.celestica.com/events-and-presentations","https://corporate.celestica.com/feed/FinancialReport.svc/GetFinancialReportList?LanguageId=1&reportTypes=Third%20Quarter"):
-        try:
-            b=I.get(u,tries=1).decode("utf-8","replace"); print("OK",u,len(b)); L=sorted(set(re.findall(r'(?:href|src)="([^"]*(?:\.pdf|quarter|present|q4cdn)[^"]*)"',b,re.I)))[:30]; print("  |",L)
-        except Exception as e: print("ERR",u,str(e)[:160])
+    sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); from live import filing; import industry as I
+    try:
+        j=json.loads(I.get("https://data.sec.gov/api/xbrl/companyconcept/CIK0000936395/us-gaap/RevenueRemainingPerformanceObligation.json"))
+        for u,v in j["units"].items():
+            s={}
+            for z in v: s.setdefault(z["end"],set()).add((z["val"],z["form"],z["filed"]))
+            for k in sorted(s): print("X",k,sorted(s[k],key=lambda a:a[2])[:3])
+    except Exception as e: print("ERR",e)
+    D=[x for x in I.sec_docs(936395,("10-Q","10-K")) if x[1]>="2018-12"]
+    for x in D:
+        t=re.sub(r"[\s\u200b\xa0]+"," ",I.flat(filing(936395,x[3]))); time.sleep(.12)
+        print("==",x[0],x[1],x[2])
+        for p,n in ((r"(?i)remaining performance obligations?[^.]{0,200}\$ ?[\d.,]+ (?:billion|million)",330),(r"(?i)aggregate amount of (?:RPO|transaction)",300),(r"(?i)backlog was (?:approximately )?\$|backlog of (?:approximately )?\$|order backlog[^.]{0,80}\$",230)):
+            for m in list(re.finditer(p,t))[:1]: print("  |",t[max(0,m.start()-40):m.start()+n])
 globals()[sys.argv[1]]()
