@@ -49,7 +49,7 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.slim&&!phone()?O
  function draw(){me.pb=0;paint();if(O.bar||O.floor!=null||on().length<2||me.crowd<.06)return;let b=[me.cost,0];for(const k of me.pts>24?[.2]:[.09,.18,.25]){me.pb=k;paint();if(me.cost<b[0]*.93)b=[me.cost,k]}if(me.pb!=b[1]){me.pb=b[1];paint()}}
  function paint(){
   o=pack(O,grp.a,grp.b,cap(),grp.ex)||O;sr.textContent=srcOf(o);
-  const a=o.nm?0:grp.a,b=o.nm?o.x.length-1:grp.b,m=tiny(),w=m?420:880,H=Math.round(Math.min(TOP(),(m?o.hm:o.h)*me.tall)),N=b-a+1,bar=o.bar,big=Math.max(...on().flatMap(q=>q.v.slice(a,b+1)).map(v=>Math.abs(v||0))),t=m?22:28;
+  const a=o.nm?0:grp.a,b=o.nm?o.x.length-1:grp.b,m=tiny(),w=m?420:o.w||880,H=Math.round(Math.min(TOP(),(m?o.hm:o.h)*me.tall)),N=b-a+1,bar=o.bar,big=Math.max(...on().flatMap(q=>q.v.slice(a,b+1)).map(v=>Math.abs(v||0))),t=m?22:28;
   const z=m?(N>26?10.5:12):N>30?14:N>16?15.5:18,names=!bar&&o.names!==false,r=names?Math.max(...on().map(s=>tw(s.n,m?13:19)))+(m?16:26):m?6:12;
   const gf=Math.min(...on().filter(s=>s.gd&&s.v.slice(s.fc,b+1).some(v=>v!=null)).map(s=>s.fc)),fs=o.fc!=null?o.fc:gf,fn=o.fc!=null?'전망':'가이던스';
   let vals=on().flatMap(s=>s.v.slice(a,b+1)).filter(v=>v!=null);if(o.base)vals.push(o.base[0]);if(!vals.length)vals=[0,1];
