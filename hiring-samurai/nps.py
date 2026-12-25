@@ -464,7 +464,7 @@ def trend(P, R, known, n):
             if any(x and y and not .8 < x / y < 1.25 for x, y in zip(w, w[1:])):
                 continue
             a[1][n - 1 - m] += 1
-            a[0][n - 1 - m] += w[0] >= w[12] * 1.1
+            a[0][n - 1 - m] += w[0] * 10 >= w[12] * 11   # 소수로 곱하면 딱 10%인 회사가 빠진다
     return A
 
 
