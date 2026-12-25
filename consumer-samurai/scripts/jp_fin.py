@@ -90,7 +90,8 @@ def regions(w, x):
     R, ref, kpi = load('regions.json'), load('casio_ref.json'), load('casio_kpi.json')
     both = {**R['7762'], **R['8050']}
     end = max(int(k[:4]) for k in both)
-    H = lambda a, b: [f'FY{y % 100} {n}H' for y in range(a, b + 1) for n in (1, 2)]
+    # 1H26 = 2026년 4~9월, 2H26 = 2026년 10월~2027년 3월. a, b 는 회계연도
+    H = lambda a, b: [f'{n}H{y % 100 - 1}' for y in range(a, b + 1) for n in (1, 2)]
     cut = lambda d, n: {k: [q[:n] for q in v] for k, v in d.items()}
     done = lambda T, y: 2 if any(k[:6] == f'{y}Q4' for k in T) else 1
     out = {'h': H(2022, end)[:2 * (end - 2022) + done(both, end)]}
@@ -153,7 +154,7 @@ def regions(w, x):
     def two_q(names):
         o = []
         for h in out['h']:
-            y, n = int(h[2:4]), int(h[5])
+            y, n = int(h[2:]) + 1, int(h[0])
             ks = [f'2Q{y - 1}', f'3Q{y - 1}'] if n == 1 else [f'4Q{y - 1}', f'1Q{y}']
             v = [cm[a][w['x'].index(k)] if k in w['x'] else None for k in ks for a in names]
             o.append(None if None in v else round(sum(v), 2))
