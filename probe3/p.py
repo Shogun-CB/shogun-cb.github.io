@@ -146,11 +146,29 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys.path.insert(0,"probe3"); import security as S, json
-    d={}; S.covpay(d); a=d["covpay"]; print("SEED",json.dumps(a))
-    c={"covpay":{k:v[:29] if k!="est" else [] for k,v in a.items()}}; print("START",c["covpay"]["x"][-1])
-    S.covpay(c); b=c["covpay"]; print("REPLAY",json.dumps(b)); print("SAME",a==b)
-    e=json.load(open("probe3/security.json")); g={"cov":{k:v[:-2] for k,v in e["cov"].items()}}; S.cov(g); print("COV",g["cov"]==e["cov"],g["cov"]["x"][-1],g["cov"]["avg"][-2:],g["cov"]["med"][-2:])
-    p=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",S.get(S.VEEAM%(3,2026),headers=S.BR).decode("utf-8","replace")))
-    for m in list(re.finditer(r"(?i)(methodolog|based on|cases (?:handled|managed)|sample|terms of use|terms of service|reproduc)",p))[:14]: print("  ~",p[max(0,m.start()-150):m.end()+200])
+    import subprocess, json, collections
+    subprocess.run([sys.executable,"-m","pip","install","-q","pyarrow"],check=True)
+    import pyarrow.parquet as pq
+    H={"User-Agent":"tech-samurai"}
+    g=lambda u: urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=120).read()
+    B="https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/"
+    j=json.loads(g("https://huggingface.co/api/datasets/lmarena-ai/leaderboard-dataset/tree/main?recursive=true")); print([ (x["path"],x.get("size")) for x in j if x["type"]=="file"][:60])
+    t=g(B+"raw/main/README.md").decode(); i=t.find("---",4); print(t[:300]); print("README",t[i:i+5000])
+    for c in ("text_to_image","text_to_video"):
+        T=pq.read_table(io.BytesIO(g(B+"resolve/main/%s/full-00000-of-00001.parquet"%c))).to_pylist()
+        print("==",c,len(T),list(T[0].items())); print(collections.Counter(q.get("category") for q in T))
+        T=[q for q in T if q.get("category","overall")=="overall"]
+        D=collections.defaultdict(dict)
+        for q in T: D[str(q["leaderboard_publish_date"])[:10]][q["model_name"]]=(round(float(q["rating"])),q["organization"])
+        ds=sorted(D); print(len(ds),"날짜",ds[0],ds[-1]); pv=None
+        for k in ds:
+            m=D[k]; o={}
+            for n,(r,g2) in m.items():
+                if r>o.get(g2,(0,))[0]: o[g2]=(r,n)
+            top=sorted(o.items(),key=lambda a:-a[1][0])[:7]
+            dl=""
+            if pv:
+                z=sorted(m[n][0]-D[pv][n][0] for n in m if n in D[pv]); gone=[n for n in D[pv] if n not in m]
+                dl="공통%d 중간변화%s 최소%s 최대%s 사라짐%s"%(len(z),z[len(z)//2] if z else None,z[0] if z else None,z[-1] if z else None,gone[:4])
+            print(k,len(m),[(a,b[0],b[1][:26]) for a,b in top],dl); pv=k
 globals()[sys.argv[1]]()
