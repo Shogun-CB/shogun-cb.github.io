@@ -148,18 +148,13 @@ def ord():
 def jp():
     import pypdf
     b=get("https://emcorgroup.com/investor-relations/presentations",t=40).decode("utf8","replace")
-    L=re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',b,re.S)
-    K=[(u,re.sub(r"\s+"," ",re.sub("<[^>]+>"," ",x)).strip()) for u,x in L if ".pdf" in u or re.search("resentation|ranscript|webcast",u+x,re.I)]
-    for k in K[:80]: print(k)
-    n=0
-    for u in dict.fromkeys(u for u,_ in K if ".pdf" in u):
-        if n>=5: break
-        n+=1
-        if u[0]=="/": u="https://emcorgroup.com"+u
+    L=list(dict.fromkeys(re.findall(r'href="([^"]+\.pdf)"',b)))
+    for u in L:
+        if "Form_SD" in u or "Sustain" in u or "Shareholder" in u: continue
         try: P=pypdf.PdfReader(io.BytesIO(get(u,t=60))).pages
         except Exception as e: print("ERR",u,repr(e)[:100]);continue
-        print("#####",u,len(P))
+        print("#####",u.split("/")[-1],len(P))
         for i,p in enumerate(P):
             t=re.sub(r"\s+"," ",p.extract_text() or "")
-            if re.search(r"[Nn]etwork (and|&) [Cc]omm|RPO",t): print("@@",i+1,t[:1300])
+            if re.search(r"[Nn]etwork (and|&) [Cc]omm",t) and re.search(r"RPO|REMAINING",t,re.I) and len(re.findall(r"\d%|\$[\d.,]+",t))>3 and "SUMMARY »" not in t: print("@@",i+1,t[-620:] if "Earnings" not in u else t[:1100])
 globals()[sys.argv[1]]()
