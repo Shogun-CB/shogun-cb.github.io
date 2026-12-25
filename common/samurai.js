@@ -34,7 +34,7 @@ function pack(o,a,b,cap,ex=0){
  const pb=bin(o.part);
  return{...o,nm,of,bin,x,s:o.s.map(s=>({...s,v:use.map(l=>val(s.v,l)),fc:s.fc==null?s.fc:bin(s.fc)})),fc:o.fc==null?o.fc:bin(o.fc),cut:o.cut==null?o.cut:bin(o.cut),part:pb>=0&&pb<x.length&&lone(pb)?pb:o.lastq&&nm=='분기별'&&b==o.x.length-1&&of.at(-1).length<3?x.length-1:-1,ev:(o.ev||[]).map(([i,n])=>[bin(i),n])}}
 /* slim: 두 줄로 나란히 놓는 작은 차트. 글자와 숫자를 폰 크기로 그리고, 높이는 그 값에 묶어 옆 차트와 맞춘다 */
-function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.slim&&!phone()?O.slim:TALL;if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc??=s.v.fc;s.gd=1}}); /* gd: 회사 가이던스(guide.js) */let o=O;
+function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.top?O.top:O.slim&&!phone()?O.slim:TALL; /* top: 높이 한도를 직접 정한다 */if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc??=s.v.fc;s.gd=1}}); /* gd: 회사 가이던스(guide.js) */let o=O;
  const n=o.x.length,grp=groups[o.grp||Symbol()]??={a:0,b:0,init:0,list:[]};if(o.grp)groups[o.grp]=grp;
  const cap=()=>grp.cap??=o0.cap&&!tiny()?o0.cap:tiny()?o0.cap?22:Math.max(o0.defm||Math.round((o0.def||0)*.55),22):Math.max(o0.def||0,40),sr=card.querySelector('.src'),s0=sr.textContent,o0=O;
  if(!grp.init){grp.init=1;grp.b=n-1;grp.a=o.def?Math.max(0,n-(tiny()?(o.defm||Math.round(o.def*.55)):o.def)):0}
@@ -52,7 +52,7 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.slim&&!phone()?O
   const a=o.nm?0:grp.a,b=o.nm?o.x.length-1:grp.b,m=tiny(),w=m?420:o.w||880,H=Math.round(Math.min(TOP(),(m?o.hm:o.h)*me.tall)),N=b-a+1,bar=o.bar,big=Math.max(...on().flatMap(q=>q.v.slice(a,b+1)).map(v=>Math.abs(v||0))),t=m?22:28;
   const z=m?(N>26?10.5:12):N>30?14:N>16?15.5:18,names=!bar&&o.names!==false,r=names?Math.max(...on().map(s=>tw(s.n,m?13:19)))+(m?16:26):m?6:12;
   const gf=Math.min(...on().filter(s=>s.gd&&s.v.slice(s.fc,b+1).some(v=>v!=null)).map(s=>s.fc)),fs=o.fc!=null?o.fc:gf,fn=o.fc!=null?'전망':'가이던스';
-  let vals=on().flatMap(s=>s.v.slice(a,b+1)).filter(v=>v!=null);if(o.base)vals.push(o.base[0]);if(!vals.length)vals=[0,1];
+  let vals=on().flatMap(s=>s.v.slice(a,b+1)).filter(v=>v!=null);if(o.bg)vals.push(...o.bg.flatMap(q=>q.slice(a,b+1)).filter(v=>v!=null));if(o.base)vals.push(o.base[0]);if(!vals.length)vals=[0,1];
   /* floor: 이 값 아래는 맨 밑 얇은 띠에 눌러 흐리게 두고, 숫자는 실제 값을 단다. ceil: 이 값 위는 맨 위 띠에 */
   const vm=Math.min(...vals),fl=o.floor!=null&&vm<o.floor?o.floor:null,bd=fl==null?0:m?16:24;if(fl!=null)vals=vals.map(v=>Math.max(v,fl));
   const vx=Math.max(...vals),ce=o.ceil!=null&&vx>o.ceil?o.ceil:null,bu=ce==null?0:m?20:30;if(ce!=null)vals=vals.map(v=>Math.min(v,ce));
@@ -64,6 +64,8 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.slim&&!phone()?O
   const step=(w-l-r)/N,xw=Math.max(...o.x.slice(a,b+1).map(s=>tw(s,m?12:15))),flat=xw<step-3,bt=flat?(m?26:32):xw+16,pw=H-t-bt;
   const y=v=>fl!=null&&v<fl?t+pw-bd+bd*(.28+.5*(fl-v)/(fl-vm)):ce!=null&&v>ce?t+bu-bu*(.3+.7*(v-ce)/(vx-ce)):t+bu+(pw-bd-bu)*(1-(v-lo)/(hi-lo));X=i=>l+step*(i-a+.5);M={w,l,step,a,b};let h='',top='';const box=[];
   for(const v of ticks){h+=`<line x1="${l}" x2="${w-r}" y1="${y(v)}" y2="${y(v)}" stroke="${v===0?'#53616e':'#2a3540'}"/><text x="${l-7}" y="${y(v)+5}" text-anchor="end" font-size="${ts}" font-weight="700">${tl(v)}</text>`;const W=tw(tl(v),ts);box.push([l-7-W,y(v)-(m?5:7),l-7,y(v)+(m?5:6)])}
+  /* bg: 견주어 볼 나머지 선. 숫자와 이름 없이 뒤에 흐리게 깐다(묶지 않는 자료에만) */
+  if(o.bg&&!o.nm)o.bg.forEach(q=>{const p=q.slice(a,b+1).map((v,i)=>v==null?null:X(i+a).toFixed(1)+','+y(v).toFixed(1)).filter(Boolean);h+=`<polyline points="${p.join(' ')}" fill="none" stroke="#6b7a88" stroke-width="${m?1:1.4}" opacity=".5"/>`});
   if(o.base)h+=`<line x1="${l}" x2="${w-r}" y1="${y(o.base[0])}" y2="${y(o.base[0])}" stroke="#fff" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${l+6}" y="${y(o.base[0])-7}" font-size="${m?13:18}" font-weight="800">${o.base[1]}</text>`,box.push([l+6,y(o.base[0])-(m?17:22),l+6+tw(o.base[1],m?13:18),y(o.base[0])-4]);
   if(fs<=b){const fx=l+step*(Math.max(fs,a)-a);h+=`<rect x="${fx}" y="${t-10}" width="${w-r-fx}" height="${H-bt-t+10}" fill="#fff" opacity=".06"/><text x="${w-r-6}" y="${t+(m?4:6)}" text-anchor="end" font-size="${m?13:18}" font-weight="800">${fn}</text>`;const W=tw(fn,m?13:18);box.push([w-r-6-W,t-(m?8:11),w-r-6,t+(m?6:9)])}
   (o.ev||[]).forEach(([i,n])=>{if(i<a||i>b)return;const W=tw(n,m?13:18),ex=Math.max(l+2,Math.min(X(i)-W/2,w-r-W));h+=`<text x="${ex}" y="${t+(m?4:6)}" font-size="${m?13:18}" font-weight="800">${n}</text><line x1="${X(i)}" x2="${X(i)}" y1="${t+(m?9:13)}" y2="${H-bt}" stroke="#fff" stroke-width="1.3" stroke-dasharray="3 5" opacity=".55"/>`;box.push([ex,t-(m?8:11),ex+W,t+(m?6:9)])});
