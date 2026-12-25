@@ -146,28 +146,16 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import html
-    def tx(b):
-        x=re.sub(r"(?s)<(script|style).*?</\1>"," ",b); return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",x)))
-    B="https://www.besi.com"
-    def g(u):
-        with urllib.request.urlopen(urllib.request.Request(B+u,headers={"User-Agent":"Mozilla/5.0 (compatible; tech-samurai)"}),timeout=40) as z: return z.read().decode("utf8","replace")
-    seen={}
-    for y in range(2018,2027):
-        for p in ("","page/2/","page/3/"):
-            try: b=g("/investor-relations/press-releases/%d/%s"%(y,p))
-            except Exception as e: print("E",y,p,repr(e)[:60]); continue
-            for u in re.findall(r'<a[^>]+href="(/investor-relations/press-releases/[^"#]*details[^"#]*/[^"#/]+/)"',b):
-                s=u.split("/")[-2]
-                m=re.search(r"q([1-4])-?(?:20)?(\d\d)",s)
-                if m and "result" in s and not re.search("conference|adjust|meeting",s): seen.setdefault(m[1]+"Q"+m[2],[]).append(u) if u not in seen.get(m[1]+"Q"+m[2],[]) else 0
-    for y in range(18,27):
-        for q in "1234":
-            k=q+"Q%d"%y
-            if k not in seen: print("없음",k); continue
-            print(k,len(seen[k]),end=" ")
-            if k in ("4Q19","1Q20","4Q20","4Q21","4Q23","1Q24","4Q24","3Q25","4Q25"):
-                print(seen[k][0][-90:]); t=tx(g(seen[k][0]))
-                for m in list(re.finditer(r"\bOrders?\b[^.]{0,40}",t))[:12]: print("   .",t[m.start():m.start()+230])
-    print()
+    sys_=__import__("sys"); 
+    from live import filing
+    S=lambda t,p,a=150,b=450,n=3:[print("  |",t[max(0,m.start()-a):m.start()+b][i:i+480]) for m in list(re.finditer(p,t))[:n] for i in range(0,a+b,480)]
+    r=I.concept(1035983,"RevenueRemainingPerformanceObligation"); print("RPO",[(z["end"],round(z["val"]/1e6),z["form"]) for z in r][-60:])
+    D=I.sec_docs(1035983,("8-K","10-Q","10-K"))
+    q=[x for x in D if x[0]!="8-K" and x[2]>="2018"]; print(len(q),[(x[0],x[2]) for x in q])
+    for x in (q[-1],q[0]):
+        t=I.flat(filing(1035983,x[3])); print("==FIX",x[:3],len(t)); S(t,r"(?i)backlog (?:as of|at|was)",200,500,3); S(t,r"Technology",300,900,2)
+    e=[x for x in D if x[0]=="8-K" and "2.02" in x[5] and x[1]>="2018"]; print("8-K",len(e))
+    for x in (e[-1],e[0]):
+        t=I.flat(filing(1035983,x[3])); print("==FIX8",x[:3],len(t)); S(t,r"(?i)backlog",120,360,3)
+    A=I.sec_docs(1973239,("6-K","8-K","10-Q","10-K","20-F","424B4")); print("ARM",[(x[0],x[1],x[2],x[4][-40:],x[5]) for x in A if x[0]!="8-K" or "2.02" in x[5]])
 globals()[sys.argv[1]]()
