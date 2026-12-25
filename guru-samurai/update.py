@@ -596,6 +596,56 @@ def page(R, C, KN):
             if a > 0 and b > 0: T.append(sum(abs(v / a - w / b) for v, w in L) / 2)
         return min(round(3 / max(statistics.mean(T), .01)), 3 * len(P[f])) if len(T) > 3 and next(F for F in FUNDS if F[0] == f)[3] != "회사가 투자한 주식" else None
 
+    # ---- 펀드 화면 맨 위 비중 차트. old.py 가 받아 둔 1Q18 앞 분기를 앞에 잇는다. 여기에만 쓰고 다른 셈에는 넣지 않는다
+    OK_ = load("old/ko.json", {}); X = {**load("old/~.json", {}), **{c: n[1:] for c, n in OK_.items() if n[0] == "="}}; OQ, ON = {}, {}
+    for f in ids:
+        for q, r in load("old/%s.json" % f, {}).items():
+            o = OQ.setdefault(f, {})[q] = {}
+            for c, (n, v, s) in r["h"].items():
+                t = c if OK_.get(c, "=")[0] != "=" else tick(c, X); t = now(t, q, CO["same"]) if t else c; e = o.setdefault(t, [0, 0, 100 * v / r["t"]]); e[2] = 100 * (e[0] + v) / r["t"]; e[0] += v; e[1] += s
+                n = n if re.search(r"\w{2}", nice(n)) else ""          # 회사 꼬리말(INC, CORP)만 읽힌 줄은 이름으로 안 쓴다
+                if t not in ON or n and (q >= ON[t][1] or not ON[t][0]): ON[t] = (n, q)
+    aq = sorted({q for d in OQ.values() for q in d} | set(qs)); nx = dict(zip(aq, aq[1:])); jump = collections.defaultdict(list); gonef = collections.defaultdict(lambda: [0, 0])
+    side = lambda f, q: OQ.get(f, {}).get(q) if q < qs[0] else {t: [v, s, wt(f, q, t)] for t, (v, s) in P[f][q].items()} if q in P[f] else None
+    for f in OQ:                                          # 분할: 한 주 값과 주식 수가 같은 배수로 바뀐 것
+        for q in OQ[f]:
+            B = side(f, nx[q])
+            for t, (v, s, w) in OQ[f][q].items() if B else ():
+                gonef[nx[q], t][0] += 1; gonef[nx[q], t][1] += t not in B
+                if t in B and v and B[t][0]: jump[nx[q], t].append((v / s / (B[t][0] / B[t][1]), B[t][1] / s))
+    OK = {}
+    for e, L in jump.items():
+        for k in (1.5, 2, 3, 4, 5, 6, 7, 8, 10, 15, 20, 25, 30, 50, 1 / 2, 1 / 3, 1 / 4, 1 / 5, 1 / 6, 1 / 7, 1 / 8, 1 / 10, 1 / 15, 1 / 20, 1 / 25, 1 / 30):
+            if any(abs(x / k - 1) < .01 and abs(math.log(p / k)) < (.25 if k == 1.5 else .4) for p, x in L): OK[e] = k; break
+        else:
+            if statistics.median(p for p, _ in L) > 1.7 or statistics.median(p for p, _ in L) < .55: OK[e] = 0          # 한 주 값이 크게 뛰었는데 분할인지 가릴 수 없는 것
+
+    def long(f):
+        """{"q": 분기들, "s": [[코드, 이름, [[첫 자리, 비중들, 한 일들, 사고판 크기들] …]]]}. 가장 클 때 1%를 넘은 종목 160개까지와 지금 들고 있는 종목. 1Q18 앞은 합병과 인수를 가리지 못해 산 것이나 판 것으로 나온다"""
+        Q = [q for q in aq if q >= min([*OQ.get(f, {}), *P[f]])]; Q = Q[:Q.index(max(P[f])) + 1]; D = {q: side(f, q) for q in Q}; R = {}
+        def deed(q, a, t):
+            """(한 일, 크기 %)"""
+            if a and a >= qs[0]: k, _, p, _ = act(f, q, t); return k, r2(abs(p))
+            A, B = D.get(a) if a else None, D[q]
+            if A is None: return 0, 0
+            if t not in B: n, g = gonef[q, t]; return GONE if n > 2 and n == g else OUT, r2(A[t][2])
+            if t not in A: return (GOT, 0) if any(o not in B and abs(A[o][1] / B[t][1] - 1) < .001 for o in A) else (NEW, r2(B[t][2]))
+            k = OK.get((q, t), 1); x = B[t][1] / (A[t][1] * k) if k else 0
+            if not k: x = B[t][1] / A[t][1]; return (0, 0) if x > 1.25 or x < .8 else (SAME_, 0) if abs(x - 1) < .005 else (UP, r2(B[t][2] * (1 - 1 / x))) if x > 1 else (DOWN, r2(A[t][2] * (1 - x)))
+            return (SAME_, 0) if abs(x - 1) < .005 else (UP, r2(B[t][2] * (1 - 1 / x))) if x > 1 else (DOWN, r2(A[t][2] * (1 - x)))
+        for t in {t for h in D.values() if h for t, e in h.items() if e[2] >= 1} | {t for t, e in D[Q[-1]].items() if e[2] >= .1}:
+            run, L = None, []
+            for i, q in enumerate(Q):
+                h = D[q]; has = h is not None and t in h
+                if h is None: run = None; continue
+                if not has and not run: continue
+                if not run: run = [i, [], "", []]; L.append(run)
+                k, p = deed(q, Q[i - 1] if i else None, t); run[1].append(r2(h[t][2]) if has else 0); run[2] += str(k); run[3].append(round(p, 1))
+                if not has: run = None
+            R[t] = L
+        top = lambda t: max(w for r in R[t] for w in r[1])
+        return {"q": [qn(q) for q in Q], "s": [[t, OK_.get(t) or (name(t) if t in NM else KN.get(t) or KN.get(t.replace(".", "")) or re.sub(r"^\W*(?:D|\d+)\s+(?=\w)", "", nice(ON[t][0])) or t), R[t]] for i, t in enumerate(sorted(R, key=lambda t: (-top(t), t))) if i < 160 or t in D[Q[-1]]]}
+
     S, PF, top = {}, load("perf.json", {"q": [], "spy": [], "f": {}}), {}
     for n, f in enumerate(ids):
         Q = sorted(P[f]); last = Q[-1]; span = qs[at[Q[0]]:at[last] + 1]
@@ -619,7 +669,7 @@ def page(R, C, KN):
         has = lambda q, x: x if q in P[f] else None; o = lambda k: [has(q, 0) if q not in P[f] else R[f]["raw"][q]["o"].get(k, 0) for q in span]
         g = dict(zip(PF["q"], PF["f"].get(f, []))); sp = dict(zip(PF["q"], PF["spy"]))
         save("v/%s.json" % f, {"q": [qn(q) for q in span], "day": R[f]["raw"][last]["day"], "k": len(P[f][last]), "tot": [has(q, 0) if q not in P[f] else round(TOT[f][q], 1) for q in span], "call": o("콜"), "put": o("풋"),
-             "ret": [g.get(qn(q)) for q in span], "spy": [sp.get(qn(q)) for q in span], "buy": buy, "sell": sell})
+             "ret": [g.get(qn(q)) for q in span], "spy": [sp.get(qn(q)) for q in span], "buy": buy, "sell": sell, "h": long(f)})
         q = q1 if q1 in P[f] else last; buy, sell = trades(q); L = sorted(P[f][q], key=lambda t: -P[f][q][t][0]); v = PF["f"].get(f, [])          # 요약에는 화면의 기준 분기 것을 보낸다
         pa = lambda n: None if len(v) < n or None in v[-n:] else round(100 * (math.prod(1 + x / 100 for x in v[-n:]) ** (4 / n) - 1))
         top[f] = {"q": qn(q), "day": R[f]["raw"][q]["day"], "tot": round(TOT[f][q]), "k": len(L), "hp": stay(f), "r": [pa(4), pa(12), pa(20)], "top": [[name(t), t, r2(wt(f, q, t)), act(f, q, t)[0]] for t in L[:10]], **({} if at[q] and qs[at[q] - 1] in P[f] else {"x": 1}), "buy": buy[:5], "sell": [e for e in sell if e[2] != GONE][:5]}
