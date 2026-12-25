@@ -146,20 +146,29 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import html,openpyxl
+    import html
     H={"User-Agent":"Mozilla/5.0 (compatible; tech-samurai)"}
     def g(u,t=40):
         with urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=t) as z: return z.read()
-    w=openpyxl.load_workbook(io.BytesIO(g("https://www.disco.co.jp/eg/ir/library/doc/fr/fr20261022.xlsx")),data_only=True)
-    for r in w["Notes"].iter_rows(values_only=True):
-        l=[str(x) for x in r if x is not None]
-        if l: print("N"," ".join(l)[:400])
-    s=w["Quarterly"]
-    for i,r in enumerate(s.iter_rows(values_only=True),1):
-        if r[0] or r[1]: print(i,[str(x)[:60] for x in r[:2]],"...",[x if not isinstance(x,float) else round(x,2) for x in r[-20:]])
-    print([ (c.column_letter,c.value) for row in s.iter_rows(min_row=1,max_row=3) for c in row if c.value is not None][-14:])
-    for y in (2026,2018):
-        b=g("https://www.besi.com/investor-relations/press-releases/%d/"%y).decode("utf8","replace")
-        print(y,len(b),[(a[-110:],re.sub("<[^>]+>"," ",c).strip()[:70]) for a,c in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',b,re.S) if re.search("esult|uarter|Q[1-4]",a+c)][:24])
-        print(re.findall(r'href="([^"]*(?:page|press)[^"]*)"',b)[-20:])
+    def tx(b): 
+        x=re.sub(r"(?s)<(script|style).*?</\1>"," ",b.decode("utf8","replace")); return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",x)))
+    seen=set()
+    for y in range(2018,2027):
+        L=[]
+        for p in ("","page-2/","page/2/"):
+            try: b=g("https://www.besi.com/investor-relations/press-releases/%d/%s"%(y,p)).decode("utf8","replace")
+            except Exception as e: 
+                if not p: print("E",y,repr(e)[:80])
+                continue
+            L+=re.findall(r'<a[^>]+href="(/investor-relations/press-releases/[^"#]*details[^"#]*/[^"#/]+/)"',b)
+            if not p: print("PAG",y,sorted(set(re.findall(r'href="([^"]*(?:page|currentPage)[^"]*)"',b)))[:5])
+        L=[u for u in dict.fromkeys(L) if re.search(r"results|q[1-4]-?\d\d",u.split("/")[-2]) and not re.search("conference-call|guidance|webcast",u)]
+        for u in L:
+            s=u.split("/")[-2]
+            if s in seen: continue
+            seen.add(s)
+            t=tx(g("https://www.besi.com"+u));time.sleep(.3)
+            i=t.find("Duiven",1500)
+            print("==",y,s[:110],len(t))
+            for m in [m for m in re.finditer(r"\bOrders?\b[^.]{0,12}(?:of |were |was )?(?:€|EUR) ?[\d.]+ ?million.{0,190}",t)][:5]: print("   .",m[0][:260])
 globals()[sys.argv[1]]()
