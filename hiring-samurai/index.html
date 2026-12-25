@@ -126,10 +126,10 @@ function trend(p){
  const m=phone(),[x,at]=cut(m?6:3),[X3,A3]=cut(3),R=Math.round,GY='#8D99A6',r0=v=>v==null?'–':String(R(v)||0),qt=v=>A3.map(i=>v[i]),all=qt(I.all);
  /* v 비율, b 300명 이상, l 300명 미만, p 지금, o 1년 전 같은 달. 묶음은 지금 수준과 1년 새 바뀐 폭으로, 화면에 보이는 정수로 나눈다 */
  const E=Object.entries(I.s).filter(([k,q])=>!/^(서비스·기타|기타 IT)$/.test(k)&&q[3]>=20).map(([k,q])=>{const v=qt(q[0]);return{n:k,r:q[0],v,b:qt(q[1]),l:qt(q[2]),c:q[3],k:q[4],t:q[5].map(i=>I.co[k][i]),p:v.at(-1),o:q[0][n-13]}}).sort((a,b)=>b.p-a.p);
- const df=s=>s.o==null?0:R(s.p)-R(s.o),G=[['더 뜨거워진 업종',Y,s=>R(s.p)>=30&&df(s)>=5],['그대로 뜨거운 업종','#7FC97F',s=>R(s.p)>=30&&df(s)>-5],['식어 가는 업종',O,s=>R(s.o)>=25&&df(s)<=-5],['나머지',GY,s=>1]].map(([t,c,f],i)=>({t,c,f,L:[],shut:i>2}));
+ const df=s=>s.o==null?0:R(s.p)-R(s.o),G=[['업황 개선',Y,s=>R(s.p)>=30&&df(s)>=5],['호황 유지','#7FC97F',s=>R(s.p)>=30&&df(s)>-5],['업황 둔화',O,s=>R(s.o)>=25&&df(s)<=-5],['그 외',GY,s=>1]].map(([t,c,f],i)=>({t,c,f,L:[],shut:i>2}));
  E.forEach(s=>G.find(g=>g.f(s)).L.push(s));G[2].L.sort((a,b)=>df(a)-df(b));
  /* 첫 화면은 큰 업종끼리 비교. 여섯 개만 켜 둔다 */
- const BG={t:'큰 업종 비교',c:B,on:6,L:Object.entries(I.big).map(([n,v])=>({n,v:qt(v)}))};
+ const BG={t:'주요 섹터',c:B,on:6,L:Object.entries(I.big).map(([n,v])=>({n,v:qt(v)}))};
  const sp=(v,c)=>{const a=v.map(z=>z??0),h=Math.max(...a),q=a.map((z,i)=>`${(1+i*36/(a.length-1)).toFixed(1)},${(17-z/h*14).toFixed(1)}`);return`<svg viewBox="0 0 42 20" fill="none" stroke="${c}" stroke-width="1.6"><polyline points="${q.join(' ')}"/><circle cx="37" cy="${q.at(-1).split(',')[1]}" r="1.8" fill="${c}"/></svg>`};
  /* 왼쪽 목록에서 업종을 누르면 그 업종의 차트와 회사 명단, 묶음 이름을 누르면 묶음 안 업종을 한 차트에 겹쳐서. 접어 둔 묶음은 누르면 편다 */
  const w=$('<div class="trend"><div class="card pk"><div class="hd"><span></span>1년 전 → 지금 (단위: %)</div></div><div class="big"></div></div>'),lst=w.firstChild,bigc=w.lastChild;p.append(w);
@@ -170,7 +170,7 @@ function trend(p){
  g.onpointermove=q=>{const d=q.target.dataset;if(d.i==null)return g.onpointerleave();const e=E[d.i],i=at[d.j],Q=g.getBoundingClientRect(),k=Q.width/W,px=(l+cw*(+d.j+.5))*k,[Y1,M1]=ym(i);tip.innerHTML=`${e.n}<br>${String(Y1).slice(2)}년 ${M1}월 ${r0(e.r[i])}%`;tip.style.display='block';tip.style.left=(px>Q.width/2?px-tip.offsetWidth-cw*k:px+cw*k)+'px';tip.style.top=Math.min((hd+d.i*rh)*k,Q.height-tip.offsetHeight)+'px'};
  g.onpointerleave=()=>tip.style.display='none';
  const[Y9,M9]=ym(n-1);
- foot(p,[['비율','직원(국민연금 가입자)이 1년 전 같은 달보다 10% 이상 많아진 회사의 비율. 상장·비상장 모두, 회사 크기와 상관없이 한 곳을 하나로 셈'],['회사',`지금이나 1년 전에 직원이 50명 이상인 ${num(Object.values(I.s).reduce((a,q)=>a+q[3],0))}곳. 한 달 새 크게 뛰거나 준 회사는 합병·분할일 때가 많아 뺌. 견줄 회사가 20곳이 안 되는 업종은 뺌. 하는 일을 알기 어려운 회사(기타 IT, 서비스·기타)는 전체 업종에만 셈`],['대표 회사','직원이 많은 순. 상장사와 잘 알려진 회사에 가점을 줌'],['크기별','1년 전 직원 수로 나눔. 작은 회사는 몇 명만 늘어도 10%를 넘기 쉬움'],['묶음','1년 전 같은 달과 비교. 지금 30% 이상이면서 1년 전보다 5%p 이상 오르면 더 뜨거워진, 5%p 안에서 움직이면 그대로 뜨거운. 1년 전 25% 이상이었는데 5%p 이상 내리면 식어 가는'],['큰 업종',`전력기기·전기공사는 전선·변압기 회사와 설비·전기공사 회사. 인터넷·IT서비스는 플랫폼·쇼핑앱·클라우드·보안·결제와 기업용 소프트웨어`],['날짜',`${m?'차트는 분기, 전체 업종 표는 반기마다':'분기마다'} 마지막 달 값. 최신은 ${String(Y9).slice(2)}년 ${M9}월`],['참고','지금 남아 있는 회사만 있어 그사이 문 닫은 회사는 빠지고, 그만큼 지난 숫자가 조금 높을 수 있음. 업종은 지금 하는 일 기준'],['출처',`<a href="https://www.data.go.kr/data/15083277/fileData.do">국민연금공단 가입 사업장 내역</a>`]])}
+ foot(p,[['비율','직원(국민연금 가입자)이 1년 전 같은 달보다 10% 이상 많아진 회사의 비율. 상장·비상장 모두, 회사 크기와 상관없이 한 곳을 하나로 셈'],['회사',`지금이나 1년 전에 직원이 50명 이상인 ${num(Object.values(I.s).reduce((a,q)=>a+q[3],0))}곳. 한 달 새 크게 뛰거나 준 회사는 합병·분할일 때가 많아 뺌. 견줄 회사가 20곳이 안 되는 업종은 뺌. 하는 일을 알기 어려운 회사(기타 IT, 서비스·기타)는 전체 업종에만 셈`],['대표 회사','직원이 많은 순. 상장사와 잘 알려진 회사에 가점을 줌'],['크기별','1년 전 직원 수로 나눔. 작은 회사는 몇 명만 늘어도 10%를 넘기 쉬움'],['묶음','1년 전 같은 달과 비교. 지금 30% 이상이면서 1년 전보다 5%p 이상 오르면 업황 개선, 5%p 안에서 움직이면 호황 유지. 1년 전 25% 이상이었는데 5%p 이상 내리면 업황 둔화'],['주요 섹터',`여러 업종을 크게 묶은 것. 전력기기·전기공사는 전선·변압기 회사와 설비·전기공사 회사. 인터넷·IT서비스는 플랫폼·쇼핑앱·클라우드·보안·결제와 기업용 소프트웨어`],['날짜',`${m?'차트는 분기, 전체 업종 표는 반기마다':'분기마다'} 마지막 달 값. 최신은 ${String(Y9).slice(2)}년 ${M9}월`],['참고','지금 남아 있는 회사만 있어 그사이 문 닫은 회사는 빠지고, 그만큼 지난 숫자가 조금 높을 수 있음. 업종은 지금 하는 일 기준'],['출처',`<a href="https://www.data.go.kr/data/15083277/fileData.do">국민연금공단 가입 사업장 내역</a>`]])}
 const low=t=>t.toLowerCase().replace(/[\s()]/g,'');
 
 /* 실적: fin.json 은 백만 원, 화면은 억 원(분기든 한 해든 10조 원이 넘는 회사는 조 원). 상장사는 분기와 연간을 바꿔 보고, 비상장사는 연간만 */
