@@ -28,6 +28,8 @@ jobs:
         run: pip install -q playwright && playwright install --with-deps chromium > /dev/null
       - name: 자료 받기
         id: up
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: python3 -u tech-samurai/security.py
       # 한 곳이 실패해도 나머지에서 받은 것은 올린다
       - name: 올리기

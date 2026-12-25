@@ -179,7 +179,8 @@ AIS = (("앤트로픽", r"(?<![-\w])Claude(?! (?!Opus|Sonnet|Haiku|Fable|Mythos|
 def aicve(d):
     """CVE 원본(cvelistV5)의 발견자 칸에 AI 나 AI 회사가 적힌 취약점. 공개된 달 기준"""
     import re, zipfile
-    j = json.loads(get("https://api.github.com/repos/CVEProject/cvelistV5/releases/latest"))
+    k = os.environ.get("GH_TOKEN")            # 이름 없이 부르면 시간당 횟수가 적어 자주 막힌다
+    j = json.loads(get("https://api.github.com/repos/CVEProject/cvelistV5/releases/latest", headers={"Authorization": "Bearer " + k} if k else {}))
     u = [a["browser_download_url"] for a in j["assets"] if "all_CVEs" in a["name"]]
     z = zipfile.ZipFile(io.BytesIO(get(u[0], timeout=300)))
     if z.namelist()[0].endswith(".zip"):      # 압축 안에 압축이 한 번 더 있다
