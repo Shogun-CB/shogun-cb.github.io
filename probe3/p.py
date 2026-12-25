@@ -146,12 +146,10 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); import industry as I
-    for n,c in (("COHR",820318),("LITE",1633978),("CRDO",1807794),("FN",1408710),("ANET",1596532),("AAOI",1158114),("GLW",24741),("CSCO",858877)):
-        try:
-            j=json.loads(I.get("https://data.sec.gov/api/xbrl/companyconcept/CIK%010d/us-gaap/RevenueRemainingPerformanceObligation.json"%c,tries=1)); s={}
-            for u,v in j["units"].items():
-                for z in v: s[z["end"]]=z["val"]/1e6
-            print(n,[(I.cal(k),round(s[k])) for k in sorted(s)][-20:],len(s))
-        except Exception as e: print(n,"ERR",str(e)[:90])
+    sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); from live import filing; import industry as I
+    for x in I.sec_docs(936395,("10-K",)):
+        if x[1][:4] not in ("2022","2023","2026"): continue
+        t=re.sub(r"[\s\u200b\xa0]+"," ",I.flat(filing(936395,x[3]))); print("==",x[:3])
+        for p,n in ((r"Our backlog was \$",900),(r"(?i)(?:advance|in advance of)[^.]{0,120}(?:order|lead time)",400),(r"direct cloud provider|Cloud provider",350)):
+            for m in list(re.finditer(p,t))[:2]: print("  |",t[max(0,m.start()-250):m.start()+n])
 globals()[sys.argv[1]]()
