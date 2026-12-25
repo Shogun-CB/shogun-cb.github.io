@@ -82,20 +82,21 @@ def load_px(keys):
 
 
 # ── 분기 ───────────────────────────────────────────────────────
+B0 = 16                                  # 모든 분기 배열의 첫 칸 = 2016년 1분기
 YR = 4                                   # 한 해에 몇 번 실적을 내나. 반기만 내는 홍콩 회사는 2 (companies.json 의 "half")
 
 
 def qn(label):
     m = re.fullmatch(r"([1-4])Q(\d\d)" if YR == 4 else r"([12])H(\d\d)", label)
-    return (int(m[2]) - 18) * YR + int(m[1]) - 1 if m else None
+    return (int(m[2]) - B0) * YR + int(m[1]) - 1 if m else None
 
 
 def ql(n):
-    return f"{n % YR + 1}{'Q' if YR == 4 else 'H'}{18 + n // YR}"
+    return f"{n % YR + 1}{'Q' if YR == 4 else 'H'}{B0 + n // YR}"
 
 
 def fxm(i):                              # 그 분기(반기)의 끝 달
-    return f"{2018 + i // YR}-{(i % YR + 1) * 12 // YR:02d}"
+    return f"{2000 + B0 + i // YR}-{(i % YR + 1) * 12 // YR:02d}"
 
 
 def end_q(day):
@@ -201,7 +202,7 @@ CAPEX = {"마이크로소프트": (789019, "PaymentsToAcquirePropertyPlantAndEqu
 def capex_us(cik, tag):
     """현금흐름표 설비투자. 분기 값이 따로 없으면 누계끼리 뺀다."""
     rows = json.loads(get(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/us-gaap/{tag}.json"))["units"]["USD"]
-    cum = {(r["start"], r["end"]): r["val"] for r in sorted(rows, key=lambda r: r["filed"]) if r["end"] > "2017-06"}
+    cum = {(r["start"], r["end"]): r["val"] for r in sorted(rows, key=lambda r: r["filed"]) if r["end"] > "2015-06"}
     days = lambda a, b: (date.fromisoformat(b) - date.fromisoformat(a)).days
     got = {}
     for (s, e), v in cum.items():
@@ -221,8 +222,18 @@ def deep(c, out, pts, d, inv, px, capex, today):
         for b in blocks:
             if b["t"] == "biz":
                 b["html"] = re.sub(r"\s*\n\s*", " ", (HERE / f"deep/{c['k'].replace(':', '-')}.html").read_text(encoding="utf-8"))
+    # 2018년보다 앞선 분기와 핵심 차트에만 쓰는 연간·월간 숫자는 hist/회사.json 에. 분기 값은 아래 s 에 합친다
+    h = read_json(f"hist/{c['k'].replace(':', '-')}.json", {})
+    hx = {}
+    for x, v in h.get("s", {}).items():
+        q, z = ({a: b for a, b in v.items() if b is not None and (qn(a) is not None) == w} for w in (True, False))
+        if q:
+            o["s"][x] = {**q, **{a: b for a, b in o["s"].get(x, {}).items() if b is not None}}
+        if z:
+            hx[x] = z
+    o["hx"] = {**hx, **h.get("x", {})}
     k, n = c["k"], out["n"]
-    N = max(n, (int(today[2:4]) - 18) * YR + (int(today[5:7]) - 1) * YR // 12 + 1)
+    N = max(n, (int(today[2:4]) - B0) * YR + (int(today[5:7]) - 1) * YR // 12 + 1)
     arr = lambda m: [m.get(ql(i)) for i in range(N)]
     rat = lambda a, b, m=100: [x / y * m if x is not None and y else None for x, y in zip(a, b)]
     yoy = lambda a: [(a[i] / a[i - YR] - 1) * 100 if i >= YR and a[i] is not None and (a[i - YR] or 0) > 0 else None for i in range(N)]
@@ -287,7 +298,9 @@ def deep(c, out, pts, d, inv, px, capex, today):
         o["val"].append([name, end(yoy(r)), end(rat(p, r)), per_next(d["ann"].get(pk), px.get(pk), today, adr(pk))])
     used = set(re.findall(r'"(\w+)"|\{(\w+)\|', json.dumps([o["sections"], o.get("stacks")])))
     used = {x for t in used for x in t}
-    used |= {x + "y" for x in used} | set(re.findall(r"\{(\w+)\|", json.dumps(o))) | {"rev", "fxq"}
+    js = (HERE / "key.js").read_text(encoding="utf-8").split(f"KEY['{k}']=", 1)[-1].split("\nKEY['", 1)[0]      # 그 회사 핵심 차트가 쓰는 숫자
+    used |= set(re.findall(r"\bS\.(\w+)|'(cx\d)'", js) and [x or y for x, y in re.findall(r"\bS\.(\w+)|'(cx\d)'", js)])
+    used |= {x + "y" for x in used} | set(re.findall(r"\{(\w+)\|", json.dumps(o))) | {"rev", "op", "opm", "fxq"}
     used |= {x + "y" for x in used}
     o["s"], o["N"] = {x: v for x, v in S.items() if x in used}, N
     return json.loads(json.dumps(o), parse_float=lambda v: round(float(v), 2))
@@ -406,7 +419,7 @@ def main():
     (HERE / "data/capex.json").write_text(json.dumps(capex, ensure_ascii=False, indent=0), encoding="utf-8")
     (HERE / "data/site.json").write_text(site, encoding="utf-8")
     t = (HERE / "template.html").read_text(encoding="utf-8")
-    (HERE / "index.html").write_text(t.replace("__DATA__", site.replace("</", "<\\/")), encoding="utf-8")
+    (HERE / "index.html").write_text(t.replace("__KEY__", (HERE / "key.js").read_text(encoding="utf-8")).replace("__DATA__", site.replace("</", "<\\/")), encoding="utf-8")
     print(f"{len(cos)}개 회사, 실패 {bad}")
 
 

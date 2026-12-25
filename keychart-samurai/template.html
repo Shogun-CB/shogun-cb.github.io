@@ -55,7 +55,7 @@ header>div{padding:10px}.brand{font-size:20px;gap:8px}.brand img{width:36px;heig
 <script>{
 const PAL=['#FFCB05','#5B9BD5','#ED7D31','#6FB59A','#B58BD9','#E58A9B'],D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),tip=$('tip'),M=$('m'),mob=()=>innerWidth<=600;
 $('day').textContent=D.day.replaceAll('-','.')+' 갱신';
-let YR=4;const ql=i=>i%YR+1+(YR==4?'Q':'H')+(18+Math.floor(i/YR)),N0=v=>v==null,pc=v=>(Math.round(v)<0?'−':'')+Math.abs(Math.round(v)).toLocaleString();
+let YR=4;const ql=i=>i%YR+1+(YR==4?'Q':'H')+(16+Math.floor(i/YR)),N0=v=>v==null,pc=v=>(Math.round(v)<0?'−':'')+Math.abs(Math.round(v)).toLocaleString();
 const f=(v,d=1)=>{const a=Math.abs(v);return(v<0?'−':'')+(a>=9.95?Math.round(a).toLocaleString():a.toFixed(d))};
 /* 막대 위 글자: 칸 폭에 맞춘 크기 */
 const fit=(sz,sw,L)=>Math.min(sz,sw*(L.some(t=>t.includes(','))?.94:1.03)/(Math.max(1,...L.map(t=>t.length))*.56));
@@ -77,7 +77,8 @@ function verdict(c){const{ry,xy,e}=calc(c),a=ry[e],b=xy[e],nm=T3[c.third][0],P=x
 const mul=b=>{const m=1+b/100;return m<9.95?(m.toFixed(1).replace('.0',''))+'배로':Math.round(m)+'배로'};
 /* 단위: 천을 넘으면 위 단위로 */
 function unit(V,c,usd){const mx=Math.max(...V.filter(v=>!N0(v)).map(Math.abs)),k=mx>=1e12?[1e12,'tril']:mx>=1e9?[1e9,'bil']:[1e6,'mil'];return[k[0],k[1]+' '+(usd?'USD':c.cur),k[0]>1e6&&mx<9.95*k[0]?2:1]}
-const T=(x,y,s,sz,c='#fff',a='middle',w=800,k='')=>`<text${k} x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${c}" text-anchor="${a}">${s}</text>`;
+let NRW=0;
+const T=(x,y,s,sz,c='#fff',a='middle',w=800,k='')=>{if(NRW){NRW=0;k=' class="ln"';if(c=='#0f1419')c='#fff'}return sz<8?'':`<text${k} x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${c}" text-anchor="${a}">${(s+'').replace(/%$/,'<tspan font-size="75%">%</tspan>')}</text>`};
 function mini(c){const S=c.rev.slice(-16),mx=Math.max(...S),w=440/S.length;return`<svg viewBox="0 0 440 74" aria-hidden="true">${S.map((v,i)=>v>0?`<rect x="${i*w+2}" y="${74-v/mx*72}" width="${w-4}" height="${v/mx*72}" fill="${i==S.length-1?'#FFCB05':'#5B9BD5'}"/>`:'').join('')}</svg>`}
 let redraw=[];
 /* 꺾은선 값 글자: 옆 글자와 겹치면 점의 반대쪽(위↔아래)으로, 둘 다 겹치면 덜 겹치는 쪽에 두고 조금 줄임 */
@@ -90,8 +91,9 @@ function mount(id,N,draw,a0=0,lab=ql,mq=16){
  const cur=()=>r||[mob()?Math.max(a0,N-mq):a0,N-1],clear=s=>s.querySelectorAll('.hl').forEach(h=>h.dataset.st?h.setAttribute('stroke','#0f1419'):h.setAttribute('fill',h.dataset.f));
  function go(){const[a,b]=cur(),W=mob()?420:880,g=draw(a,b,W),n=b-a+1,sw=(W-20)/n,vert=sw<44;let ax='',hit='';
   for(let i=a;i<=b;i++){const x=10+(i-a+.5)*sw;
-   ax+=vert?`<text transform="translate(${x+5},${g.h+8}) rotate(-90)" font-size="${mob()?13:15}" font-weight="700" fill="#fff" text-anchor="end">${lab(i)}</text>`:T(x,g.h+22,lab(i),mob()?13:16,'#fff','middle',700);
-   hit+=`<rect data-i="${i}" x="${10+(i-a)*sw}" y="0" width="${sw}" height="${g.h}" fill="transparent"/>`}
+   hit+=`<rect data-i="${i}" x="${10+(i-a)*sw}" y="0" width="${sw}" height="${g.h}" fill="transparent"/>`;
+   if(sw<(mob()?14.5:11)&&lab(i)[0]!='1')continue;ax+=vert?`<text transform="translate(${x+5},${g.h+8}) rotate(-90)" font-size="${mob()?13:15}" font-weight="700" fill="#fff" text-anchor="end">${lab(i)}</text>`:T(x,g.h+22,lab(i),mob()?13:16,'#fff','middle',700);
+   }
   const H=g.h+(vert?52:34);
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g.s}${hit}<rect class="sel" y="${g.h}" height="${H-g.h}" width="0" fill="#FFCB05" opacity=".3"/>${ax}<rect class="ax" x="0" y="${g.h}" width="${W}" height="${H-g.h}" fill="transparent"/></svg>`;
   const svg=el.firstChild,xOf=e=>{const q=svg.getBoundingClientRect();return(e.clientX-q.left)/q.width*W},idx=x=>Math.min(b,Math.max(a,a+Math.floor((x-10)/sw)));
@@ -121,7 +123,7 @@ function duo(V,R,name,u,rn,one,NQ,lab=ql,ev){const rf=one?(v=>v.toFixed(1)):pc,p
  const un=rn.match(/\((.+)\)/)[1];
  return{s,h:y2+h2+4,tip:i=>`${lab(i)}<br>${name} ${N0(V[i])?'—':f(V[i]/u[0],u[2])+' '+u[1]}<br>${rn.replace(/ \(.+\)/,'')} ${N0(R[i])?'—':rf(R[i])+un}`}}}
 function stack(P,off,u,NQ){return(a,b,W)=>{const m=W<500,n=b-a+1,sw=(W-20)/n,h=m?290:370,sz=n>30?(m?9:13):n>22?(m?11:15):m?13:18,A=P.filter(p=>!off.has(p[0]));let s='';
- const tot=i=>{const v=A.map(p=>p[1][i]).filter(v=>!N0(v));return v.length?v.reduce((t,x)=>t+x,0):null};let mx=0;for(let i=a;i<=b;i++)mx=Math.max(mx,A.reduce((t,p)=>t+Math.max(0,p[1][i]||0),0));mx=mx||1;const TT=[];for(let i=a;i<=b;i++)if(!N0(tot(i)))TT.push(f(tot(i)/u[0],u[2]));const bz=fit(sz,sw,TT);
+ const tot=i=>{const v=A.map(p=>p[1][i]).filter(v=>!N0(v));return v.length?v.reduce((t,x)=>t+x,0):null};let mx=0;for(let i=a;i<=b;i++)mx=Math.max(mx,A.reduce((t,p)=>t+Math.max(0,p[1][i]||0),0));mx=mx||1;const TT=[];for(let i=a;i<=b;i++)if(!N0(tot(i)))TT.push(f(tot(i)/u[0],u[2]));const bz=fit(sz,sw*.9,TT);
  for(let i=a;i<=b;i++){const x=10+(i-a+.5)*sw;let y=h;for(const p of A){const v=p[1][i];if(!(v>0))continue;const k=v/mx*(h-sz-10);y-=k;
   s+=`<rect class="hl" data-st="1" data-k="${i}" data-f="${p[2]}" x="${x-sw*.44}" y="${y}" width="${sw*.88}" height="${k}" fill="${p[2]}" stroke="#0f1419" stroke-width="1.5"/>`;
   const t=f(v/u[0]),z=Math.min(m?12:16,k-2,sw*.86/(t.length*.6));if(z>=(m?9:11))s+=T(x,y+k/2+z*.36,t,z,p[2]==OLD?'#fff':'#0f1419','middle',700)}
@@ -136,18 +138,10 @@ function bands(L,u,own){const pf=u&&u!='%'?f:pc,ps=u&&u!='%'?'':'%';return(a,b,W
   for(let i=a;i<=b;i++){const v=V[i];if(N0(v)){pen=false;continue}const x=10+(i-a+.5)*sw,yv=Y(v),pv=V[i-1],nx=V[i+1],dn=!N0(pv)&&!N0(nx)&&v<pv&&v<nx;p+=(pen?'L':'M')+x+' '+yv;pen=true;t+=`<circle class="hl" data-k="${i}" data-f="${c}" cx="${x}" cy="${yv}" r="${m?3:4}" fill="${c}"/>`;LB.push({x,y:yv,t:(L[q][3]!=null?f(v):pf(v)+ps),c,dn})}
   s+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="2.5"/>`+t+labs(LB,sz,7);y=yb+sz+8});
  return{s,h:y+2,tip:i=>ql(i)+L.map(l=>`<br><span style="color:${l[2]}">■</span> ${l[0]} ${N0(l[1][i])?'—':l[3]!=null?f(l[1][i])+l[3]:pf(l[1][i])+(u=='%'||!u?'%':' '+u)}`).join('')}}}
-/* 주가(위)와 시장이 보는 숫자(아래)를 같은 날짜 줄에. 칸 색 = 주가를 끈 주인공이 바뀐 구간 */
-const qi=l=>(+l.slice(2)-18)*YR+ +l[0]-1,EC={y:'#FFCB05',o:'#ED7D31',b:'#5B9BD5'};
-function wrap(s,w,z){const cw=c=>(c==' '?.28:/[가-힣]/.test(c)?.93:.6)*z,O=[];let l='',n=0;for(const x of s.split(' ')){const k=[...x].reduce((t,c)=>t+cw(c),0);if(l&&n+k+.28*z>w){O.push(l);l=x;n=k}else{l+=(l?' ':'')+x;n+=k+.28*z}}O.push(l);return O}
-function keyc(px,cu,L,E){return(a,b,W)=>{const m=W<500,n=b-a+1,sw=(W-20)/n,sz=n>22?(m?11:14):m?12.5:16,ez=m?12:16;
- const ER=E.map(e=>[Math.max(a,qi(e[0])),Math.min(b,e[1]?qi(e[1]):b),e[2],EC[e[3]]]).filter(e=>e[0]<=e[1]).map(e=>{const w=(e[1]-e[0]+1)*sw-10;let z=ez,T=wrap(e[2],w,z);while(z>10&&Math.max(...T.map(x=>[...x].reduce((t,c)=>t+(c==' '?.28:/[가-힣]/.test(c)?.93:.6)*z,0)))>w)T=wrap(e[2],w,z-=.5);return[...e,T,z]});
- const eh=Math.max(...ER.map(e=>e[4].length*(e[5]+4)))+16,y0=eh+(m?26:32),h1=m?150:190,V=px.slice(a,b+1).filter(v=>!N0(v)),lo=Math.min(...V),hi=Math.max(...V),Y=v=>y0+sz+10+(1-(v-lo)/((hi-lo)||1))*(h1-sz*2-20);
- let p='',c='',pen=false,li=b;while(N0(px[li]))li--;const LB=[];
- for(let i=a;i<=b;i++){const v=px[i];if(N0(v)){pen=false;continue}const x=10+(i-a+.5)*sw,y=Y(v),q=px[i-1],w=px[i+1],k=i==li?'#FFCB05':'#fff';p+=(pen?'L':'M')+x+' '+y;pen=true;c+=`<circle class="hl" data-k="${i}" data-f="${k}" cx="${x}" cy="${y}" r="${m?3:4}" fill="${k}"/>`;LB.push({x,y,t:f(v),c:k,dn:i>a&&!N0(q)&&!N0(w)&&v<q&&v<w})}
- const g=bands(L,'%',1)(a,b,W),y2=y0+h1+8,H=y2+g.h;let s='';
- for(const[i,j,,col,TT,z]of ER){const x=10+(i-a)*sw;s+=`<rect x="${x+1}" y="0" width="${(j-i+1)*sw-2}" height="${H}" fill="${col}" opacity=".1"/><rect x="${x+1}" y="0" width="${(j-i+1)*sw-2}" height="4" fill="${col}"/>`+TT.map((l,q)=>T(x+(j-i+1)*sw/2,z+10+q*(z+4),l,z,col)).join('')}
- s+=T(10,y0-(m?4:2),`주가 (${cu})`,m?15:19,'#fff','start')+`<path d="${p}" fill="none" stroke="#fff" stroke-width="3"/>`+c+labs(LB,sz,8)+`<line x1="10" x2="${W-10}" y1="${y2-2}" y2="${y2-2}" stroke="#2a3540"/><g transform="translate(0,${y2})">${g.s}</g>`;
- return{s,h:H,tip:i=>{const e=ER.find(e=>e[0]<=i&&i<=e[1]);return g.tip(i).replace(ql(i),`${ql(i)}${e?`<br><span style="color:${e[3]}">${e[2]}</span>`:''}<br>주가 ${N0(px[i])?'—':f(px[i])+' '+cu}`)}}}}
+const qi=l=>(+l.slice(2)-16)*YR+ +l[0]-1;
+/* 분기 축이 아닌 차트: 폭만 받아 그림 */
+function still(id,draw){const el=$(id);const go=()=>{const W=mob()?420:880,g=draw(W);el.innerHTML=`<svg viewBox="0 0 ${W} ${g.h}">${g.s}</svg>`;const v=el.firstChild;let on=null;const cl=()=>{if(on){on.removeAttribute('stroke');on.setAttribute('stroke',on._s||'none');on=null}};v.onpointermove=e=>{const q=e.target.dataset?.t;if(e.target!=on)cl();if(!q){tip.style.display='none';return}if(!on){on=e.target;on._s=on.getAttribute('stroke');on.setAttribute('stroke','#fff');on.setAttribute('stroke-width',2)}tip.innerHTML=q;tip.style.display='block';const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+14))+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-12)+'px'};v.onpointerleave=()=>{tip.style.display='none';cl()}};go();redraw.push(go);return go}
+__KEY__
 /* 1년 전보다 늘거나 준 금액을 어디서 왔는지로 쪼갬 */
 function contrib(P,off,u){const D1=P.map(p=>[p[0],p[1].map((v,i)=>i<YR||N0(v)||N0(p[1][i-YR])?null:v-p[1][i-YR]),p[2]]);return(a,b,W)=>{const m=W<500,n=b-a+1,sw=(W-20)/n,h=m?290:350,A=D1.filter(p=>!off.has(p[0])),sm=(i,g)=>A.reduce((t,p)=>t+Math.max(0,g*(p[1][i]||0)),0),I=[...Array(n)].map((_,i)=>i+a);
  const up=Math.max(...I.map(i=>sm(i,1)))||1,dn=Math.max(...I.map(i=>sm(i,-1))),sz=n>30?(m?9:13):n>22?(m?11:15):m?13:17,k=(h-sz*2-22)/(up+dn),z=sz+12+up*k,tot=i=>A.some(p=>!N0(p[1][i]))?sm(i,1)-sm(i,-1):null,sg=v=>(v>0?'+':'')+f(v/u[0]),tx=v=>f(v/u[0]),bz=v=>Math.min(sz,sw*.97/(tx(v).length*.6));let s='';
@@ -215,13 +209,16 @@ function deepPage(c,C,P){const cu={JPY:'엔',USD:'달러'}[c.cur]&&c.k[0]!='h'?{
   if(b.t=='stack'){const Q=b.S=='seg'?P:o.stacks[b.S].map((s,i)=>[s[0],b.unit?S[s[1]]:cv(S[s[1]]),s[2]||PAL[i]]),n=Math.max(...Q.map(q=>li(q[1])))+1,u=b.unit?[b.unit[1],b.unit[0],1]:uu(Q.flatMap(q=>q[1]).concat(b.S=='seg'?cv(S.rev):Q[0][1].map((_,i)=>Q.reduce((t,q)=>t+(q[1][i]||0),0)))),off=new Set();un=u[1];body=lg+box();
    run.push(()=>legend(k+'l',Q,off,mount(k,n,stack(Q,off,u,n),b.all?Math.max(...Q.map(q=>first(q[1]))):first(...Q.map(q=>q[1])))))}
   const grp=s=>s=='seg'?P:s=='geo'?paint(c.geo.map(q=>[q[0],cv(q[1])])):o.stacks[s].map((q,i)=>[q[0],cv(S[q[1]]),q[2]||PAL[i]]);
-  if(b.t=='key'){const E=b.E,n=N,bk=o.sections.flatMap(q=>q[1]).filter(q=>q.t=='brk').flatMap(q=>grp(q.S)),us=new Set(),lc=l=>{const q=bk.find(q=>l[0].startsWith(q[0].replace(/\(.*|\s*몫.*/,'')));const z=q&&!us.has(q[2])?q[2]:['#ED7D31','#5B9BD5','#6FB59A','#B58BD9'].find(x=>!us.has(x));us.add(z);return z};body=box();run.push(()=>mount(k,n,keyc(S.px,cu,b.L.map(l=>[l[0],S[l[1]],l.z||(l.z=lc(l)),l[2]]),E),Math.max(0,S.px.findIndex(v=>!N0(v)))))}
+  if(b.t=='my'){const cy=(y,v)=>{if(!fx)return v;const i=(+String(y).slice(0,4)-2016)*YR,q=S.fxq.slice(Math.max(0,i),i+YR).filter(v=>v);return v/(q.length?q.reduce((a,b)=>a+b)/q.length:S.fxq.find(v=>v))},K=KEY[c.k]({S,o,c,D,N,cv,cy,u:uu}),off=new Set();b.h=K.h;un=K.u;body=(K.lg?lg:'')+box();
+   run.push(()=>{let go;if(K.still)go=still(k,W=>K.still(W,off));else{const n=K.n||c.n;go=mount(k,n,(a,b,W)=>K.draw(a,b,W,off),K.a0||0,ql,99)}if(K.lg)legend(k+'l',K.lg.map(l=>[l[0],0,l[1]]),off,go)})}
+  if(b.t=='fin'){const R=cv(S.rev),nm=b.nm||'영업이익',O=cv(S[b.V||'op']),u=uu(R);un=u[1];body='<div class="lg"><button><i style="background:#3f6f9f"></i>매출</button><button><i style="background:#FFCB05"></i>'+nm+'</button></div>'+box();run.push(()=>mount(k,li(R)+1,FIN(R,O,yy(R),S[b.M||'opm'],u,nm),first(R),ql,99))}
+  if(b.t=='px'){const Q=b.L.map(l=>[l[0],S[l[1]]]);body=box();run.push(()=>mount(k,li(Q[0][1])+1,PXC(Q),first(Q[0][1]),ql,99))}
   if(b.t=='contrib'||b.t=='brk'){const Q=grp(b.S),n=Math.max(...Q.map(q=>li(q[1])))+1,off=new Set(),a0=first(...Q.map(q=>q[1])),ct=b.t=='contrib';let u=uu(ct?Q.flatMap(q=>q[1].map((v,i)=>i<YR||N0(v)||N0(q[1][i-YR])?0:Math.abs(v-q[1][i-YR]))):Q[0][1].map((_,i)=>Q.reduce((t,q)=>t+(q[1][i]||0),0)));if(ct){const M=Q[0][1].map((_,i)=>Q.reduce((t,q)=>t+(q[1][i]||0),0)),v=uu(M),D=Math.max(...M.map((x,i)=>i<YR?0:Math.abs(x-M[i-YR])));if(D/v[0]>=2)u=v}un=u[1];body=lg+box();if(ct)b.h=lead(Q,b.w);
    run.push(()=>legend(k+'l',Q,off,mount(k,n,ct?contrib(Q,off,u):brk(Q,off,u,n),ct?a0+YR:a0)))}
   if(b.t=='bands'){const Q=b.L.map((l,i)=>[l[0],S[l[1]],l[2]||PAL[i]]),n=Math.max(...Q.map(q=>li(q[1])))+1;if(b.u&&b.u!='배')un=b.u;body=box();run.push(()=>mount(k,n,bands(Q,b.u,b.own),first(...Q.map(q=>q[1]))))}
-  if(b.t=='pair'){const ks=Object.keys(S[b.A]),fq=i=>fx?S.fxq[Math.min(S.fxq.length-1,(+ks[i].slice(2)-18)*4+2)]:1,A=ks.map((q,i)=>S[b.A][q]/fq(i)),Z=ks.map((q,i)=>S[b.B][q]==null?null:S[b.B][q]/fq(i)),u=uu([...A,...Z]);un=u[1];
+  if(b.t=='pair'){const ks=Object.keys(S[b.A]),fq=i=>fx?S.fxq[Math.min(S.fxq.length-1,(+ks[i].slice(2)-16)*4+2)]:1,A=ks.map((q,i)=>S[b.A][q]/fq(i)),Z=ks.map((q,i)=>S[b.B][q]==null?null:S[b.B][q]/fq(i)),u=uu([...A,...Z]);un=u[1];
    body=`<div class="lg"><button><i style="background:#5B9BD5"></i>${b.a}</button><button><i style="background:#FFCB05"></i>${b.b}</button></div>`+box();run.push(()=>mount(k,ks.length,pair(A,Z,b.a,b.b,u,i=>ks[i]),0,i=>ks[i]))}
-  H+=`<section><h2>${X(b.h)}${un?` <small>(${un})</small>`:''}</h2>${body}</section>`}}
+  H+=`<section${b.t=="my"?" data-my=1":""}><h2>${X(b.h)}${un?` <small>(${un})</small>`:''}</h2>${body}</section>`}}
  H+=`<div class="sec">결론</div><div class="end">${o.end.map((e,i)=>`<div><h3 class="${'gbm'[i]}">${e[0]}</h3>${e[1].map(x=>`<p>${X(x)}</p>`).join('')}</div>`).join('')}</div>`;
  return[H,run]}
 function legend(id,Q,off,g){Q.forEach(q=>{const b=document.createElement('button');b.innerHTML=`<i style="background:${q[2]}"></i>${q[0]}`;b.setAttribute('aria-pressed',true);b.onclick=()=>{off.has(q[0])?off.delete(q[0]):off.add(q[0]);b.setAttribute('aria-pressed',!off.has(q[0]));g()};$(id).append(b)})}
