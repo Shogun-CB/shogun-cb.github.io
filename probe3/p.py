@@ -149,9 +149,9 @@ def jp():
     sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); from live import filing; import industry as I
     D=I.sec_docs(820313,("8-K","10-Q","10-K"))
     for x in D:
-        if x[1]<"2018" or (x[0]=="8-K" and "2.02" not in x[5]): continue
+        if x[1]<"2024-06" or (x[0]=="8-K" and "2.02" not in x[5]): continue
         t=re.sub(r"[\s\u200b\xa0]+"," ",I.flat(filing(820313,x[3]))); time.sleep(.15)
-        h=[t[max(0,m.start()-130):m.start()+170] for m in re.finditer(r"(?i)book-to-bill|orders (?:of|were|increased|reached|totaled)|record orders|new orders|unfilled orders|backlog",t)]
+        h=[t[max(0,m.start()-130):m.start()+330] for m in re.finditer(r"(?i)book-to-bill|orders (?:of|were|increased|reached|totaled)|record orders|new orders|unfilled orders|backlog of unfilled",t)]
         print("==",x[:3],len(h))
-        for z in h[:(5 if x[1]>"2025-12" else 2)]: print("  |",z)
+        for z in h[:7]: print("  |",z)
 globals()[sys.argv[1]]()
