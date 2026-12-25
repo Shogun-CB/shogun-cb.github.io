@@ -146,13 +146,10 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys.path.insert(0,"tech-samurai");import industry as I
-    from live import filing
-    for form,day,rep,acc,doc,it in I.sec_docs(1571996,("8-K","10-K","10-Q")):
-        if day<"2023-05-01" or (form=="8-K" and "2.02" not in it): continue
-        t=I.flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1571996,acc))) if form=="8-K" else I.flat(get("https://www.sec.gov/Archives/edgar/data/1571996/%s/%s"%(acc.replace("-",""),doc)))
-        print("@@",form,day,rep)
-        for z in re.split(r"\.(?!\d)",t):
-            if re.search(r"\bAI[- ]?(?:[Oo]ptimized|server|order|backlog|shipment)|backlog|AI (?:solution|demand)",z) and re.search(r"\$ ?\d",z): print("   ",z[-420:] if len(z)>700 else z.strip()[:500])
-        time.sleep(.1)
+    def p(u):
+        b=get(u,t=30).decode("utf-8","replace");print("@@U",u,len(b))
+        for a,x in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',b,re.S):
+            y=re.sub(r"<[^>]+>|\s+"," ",x).strip()
+            if re.search("pdf|static-files|quarter|performance|presentation|financ",a+y,re.I): print("  ",a[-170:],"|",y[:80])
+    for u in ("https://investors.delltechnologies.com/financial-information/quarterly-results","https://investors.delltechnologies.com/","https://investors.delltechnologies.com/financial-information/financial-results"): T(p,u)
 globals()[sys.argv[1]]()
