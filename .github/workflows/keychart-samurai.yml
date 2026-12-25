@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["keychart-samurai/build.py", "keychart-samurai/template.html", "keychart-samurai/companies.json", "keychart-samurai/deep/**", ".github/workflows/keychart-samurai.yml"]
+    paths: ["keychart-samurai/build.py", "keychart-samurai/template.html", "keychart-samurai/companies.json", "keychart-samurai/deep/**", "keychart-samurai/key.js", "keychart-samurai/hist/**", ".github/workflows/keychart-samurai.yml"]
 permissions:
   contents: write
 concurrency:
