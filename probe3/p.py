@@ -146,22 +146,13 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); from live import filing; import industry as I
-    D=I.sec_docs(1030894,("8-K","6-K","10-Q","10-K"))
-    def T(a): return re.sub(r"[\s\u200b\xa0]+"," ",I.flat(filing(1030894,a)))
-    for x in D:
-        if x[1]<"2018-04": continue
-        if x[0]=="8-K" and "2.02" in x[5]:
-            t=T(x[3]); print("==",x[1],len(t))
-            for p,n in ((r"Revenue by segment",420),(r"(?:Communications|Networking) (?:end market )?\$? ?[\d,.]+",200),(r"Hardware Platform Solutions[^.]{0,20}revenue",170)):
-                for m in list(re.finditer(p,t))[:2]: print("  |",t[max(0,m.start()-20):m.start()+n])
-        if x[0]=="6-K" and "prfs" in x[4]:
-            t=T(x[3]); print("==",x[1])
-            m=re.search(r"Communications end market revenue as",t)
-            if m: print("  |",t[m.start():m.start()+230])
-            for m in list(re.finditer(r"(?:HPS|Hardware Platform Solutions)[^.]{0,30}revenue",t))[:2]: print("  H",t[max(0,m.start()-20):m.start()+170])
-        if x[0]=="10-Q" and x[2]=="2026-09-30":
-            t=T(x[3]); print("==Q",x[1])
-            for p,n in ((r"three customers|10% or more of",500),(r"Networking \$ ?[\d,.]+",300),(r"Compute & Storage end market revenue|Networking end market revenue|HPS revenue",420)):
-                for m in list(re.finditer(p,t))[:3]: print("  |",t[max(0,m.start()-200):m.start()+n])
+    sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); import industry as I
+    for a in ("000103089426000049","000103089426000011"):
+        try:
+            j=json.loads(I.get("https://www.sec.gov/Archives/edgar/data/1030894/%s/index.json"%a)); print(a,[(z["name"],z["size"]) for z in j["directory"]["item"]][:40])
+        except Exception as e: print("ERR",a,str(e)[:200])
+    for u in ("https://corporate.celestica.com/","https://corporate.celestica.com/financials/quarterly-results/default.aspx","https://corporate.celestica.com/events-and-presentations","https://corporate.celestica.com/feed/FinancialReport.svc/GetFinancialReportList?LanguageId=1&reportTypes=Third%20Quarter"):
+        try:
+            b=I.get(u,tries=1).decode("utf-8","replace"); print("OK",u,len(b)); L=sorted(set(re.findall(r'(?:href|src)="([^"]*(?:\.pdf|quarter|present|q4cdn)[^"]*)"',b,re.I)))[:30]; print("  |",L)
+        except Exception as e: print("ERR",u,str(e)[:160])
 globals()[sys.argv[1]]()
