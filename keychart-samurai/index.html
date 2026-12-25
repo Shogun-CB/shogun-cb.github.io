@@ -80,6 +80,11 @@ function unit(V,c,usd){const mx=Math.max(...V.filter(v=>!N0(v)).map(Math.abs)),k
 const T=(x,y,s,sz,c='#fff',a='middle',w=800,k='')=>`<text${k} x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${c}" text-anchor="${a}">${s}</text>`;
 function mini(c){const S=c.rev.slice(-16),mx=Math.max(...S),w=440/S.length;return`<svg viewBox="0 0 440 74" aria-hidden="true">${S.map((v,i)=>v>0?`<rect x="${i*w+2}" y="${74-v/mx*72}" width="${w-4}" height="${v/mx*72}" fill="${i==S.length-1?'#FFCB05':'#5B9BD5'}"/>`:'').join('')}</svg>`}
 let redraw=[];
+/* 꺾은선 값 글자: 옆 글자와 겹치면 점의 반대쪽(위↔아래)으로, 둘 다 겹치면 덜 겹치는 쪽에 두고 조금 줄임 */
+function labs(L,sz,up){const B=[],wd=(t,z)=>[...t].reduce((s,c)=>s+(c=='%'?.66:c==','||c=='.'?.26:.57),0)*z;
+ return L.map(o=>{const box=(dn,z)=>{const w=wd(o.t,z)/2,y=dn?o.y+z+4:o.y-up;return[o.x-w,o.x+w,y-z*.76,y]},hit=q=>B.slice(-4).reduce((s,b)=>{const x=Math.min(b[1],q[1])-Math.max(b[0],q[0])+1,y=Math.min(b[3],q[3])-Math.max(b[2],q[2]);return s+(x>0&&y>0?x:0)},0);
+  let dn=o.dn,z=sz,q=box(dn,z);if(hit(q)){const q2=box(!dn,z);if(hit(q2)<hit(q)){dn=!dn;q=q2}while(hit(q)&&z>sz*.75){z-=.5;q=box(dn,z)}}
+  B.push(q);const s=o.t.endsWith('%')?o.t.slice(0,-1)+`<tspan font-size="${z*.8}">%</tspan>`:o.t;return T(o.x,dn?o.y+z+4:o.y-up,s,z,o.c,'middle',800,' class="ln"')}).join('')}
 function mount(id,N,draw,a0=0,lab=ql,mq=16){
  const el=$(id);let hist=[],r=null;
  const cur=()=>r||[mob()?Math.max(a0,N-mq):a0,N-1],clear=s=>s.querySelectorAll('.hl').forEach(h=>h.dataset.st?h.setAttribute('stroke','#0f1419'):h.setAttribute('fill',h.dataset.f));
@@ -102,17 +107,17 @@ function mount(id,N,draw,a0=0,lab=ql,mq=16){
   svg.onpointerleave=()=>{tip.style.display='none';clear(svg)}}
  go();redraw.push(()=>{r=null;hist=[];go()});return go}
 /* 위 막대 + 아래 꺾은선 */
-function duo(V,R,name,u,rn,one,NQ,lab=ql,ev){const rf=one?(v=>v.toFixed(1)):pc;return(a,b,W)=>{
+function duo(V,R,name,u,rn,one,NQ,lab=ql,ev){const rf=one?(v=>v.toFixed(1)):pc,ps=rn.includes('(%)')?'%':'';return(a,b,W)=>{
  const m=W<500,n=b-a+1,sw=(W-20)/n,h1=m?190:235,y2=h1+(m?36:44),h2=m?104:124,sz=n>30?(m?9:13):n>22?(m?11:15):m?13:18,VV=V.slice(a,b+1).filter(v=>!N0(v)),bz=fit(sz,sw,VV.filter(v=>v>=0).map(v=>f(v/u[0],u[2]))),RR=R.slice(a,b+1).filter(v=>!N0(v));
  const mx=Math.max(0,...VV)||1,mn=Math.min(0,...VV),top=sz+8+(ev?sz+8:0),bot=mn<0?sz+6:0,k=(h1-top-bot)/(mx-mn),z=h1-bot+mn*k;
  let lo=Math.min(...RR),hi=Math.max(...RR);if(!one&&rn.includes('%')){lo=Math.max(lo,-100);hi=Math.min(hi,500)}if(hi-lo<1e-9)hi=lo+1;
- const yy=v=>y2+h2-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*(h2-sz*2-18)-sz-6;let s='',path='',pts='',pen=false;
+ const yy=v=>y2+h2-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*(h2-sz*2-18)-sz-6;let s='',path='',pts='',pen=false;const LB=[];
  for(let i=a;i<=b;i++){const x=10+(i-a+.5)*sw,v=V[i],last=i==NQ-1;
   if(!N0(v)){const h=Math.abs(v)*k,c=last?'#FFCB05':'#5B9BD5';s+=`<rect class="hl" data-k="${i}" data-f="${c}" x="${x-sw*.39}" y="${v<0?z:z-h}" width="${sw*.78}" height="${h}" fill="${c}"/>`+T(x,v<0?z+h+bz:z-h-5,f(v/u[0],u[2]),v<0?fit(bz,sw,[f(v/u[0],u[2])]):bz,last?'#FFCB05':'#fff')}
   if(ev&&ev[lab(i)]&&!N0(v))s+=`<line x1="${x}" x2="${x}" y1="${sz+8}" y2="${z-v*k-bz-8}" stroke="#ED7D31" stroke-width="1.5" stroke-dasharray="4 3"/>`+T(i>b-3?Math.min(W-4,x+sw/2):x,sz+2,ev[lab(i)],Math.max(sz,14),'#ED7D31',i>b-3?'end':'middle');
   const p=R[i];if(!N0(p)){const y=yy(p),pv=R[i-1],nx=R[i+1],dn=!N0(pv)&&!N0(nx)&&p<pv&&p<nx,c=last?'#FFCB05':'#ED7D31';path+=(pen?'L':'M')+x+' '+y;pen=true;
-   pts+=`<circle class="hl" data-k="${i}" data-f="${c}" cx="${x}" cy="${y}" r="${m?3:4}" fill="${c}"/>`+T(x,dn?y+sz+4:y-8,rf(p),sz,c,'middle',800,' class="ln"')}else pen=false}
- s+=`<line x1="10" x2="${W-10}" y1="${z}" y2="${z}" stroke="#3a4a57"/>`+T(10,y2-6,rn,m?14:18,'#ED7D31','start')+`<path d="${path}" fill="none" stroke="#ED7D31" stroke-width="2.5"/>`+pts;
+   pts+=`<circle class="hl" data-k="${i}" data-f="${c}" cx="${x}" cy="${y}" r="${m?3:4}" fill="${c}"/>`;LB.push({x,y,t:rf(p)+ps,c,dn})}else pen=false}
+ s+=`<line x1="10" x2="${W-10}" y1="${z}" y2="${z}" stroke="#3a4a57"/>`+T(10,y2-6,rn,m?14:18,'#ED7D31','start')+`<path d="${path}" fill="none" stroke="#ED7D31" stroke-width="2.5"/>`+pts+labs(LB,sz,8);
  const un=rn.match(/\((.+)\)/)[1];
  return{s,h:y2+h2+4,tip:i=>`${lab(i)}<br>${name} ${N0(V[i])?'—':f(V[i]/u[0],u[2])+' '+u[1]}<br>${rn.replace(/ \(.+\)/,'')} ${N0(R[i])?'—':rf(R[i])+un}`}}}
 function stack(P,off,u,NQ){return(a,b,W)=>{const m=W<500,n=b-a+1,sw=(W-20)/n,h=m?290:370,sz=n>30?(m?9:13):n>22?(m?11:15):m?13:18,A=P.filter(p=>!off.has(p[0]));let s='';
@@ -123,14 +128,14 @@ function stack(P,off,u,NQ){return(a,b,W)=>{const m=W<500,n=b-a+1,sw=(W-20)/n,h=m
   const t=tot(i);if(!N0(t))s+=T(x,y-6,f(t/u[0],u[2]),bz)}
  return{s,h,tip:i=>ql(i)+A.filter(p=>!N0(p[1][i])).map(p=>`<br><span style="color:${p[2]}">■</span> ${p[0]} ${f(p[1][i]/u[0],u[2])}`).join('')+`<br>합계 ${N0(tot(i))?'—':f(tot(i)/u[0],u[2])+' '+u[1]}`}}}
 /* 여러 줄: 같은 시간축, 줄마다 이름과 값. 눈금 간격은 모두 같음(own이면 줄마다 따로) */
-function bands(L,u,own){const pf=u&&u!='%'?f:pc;return(a,b,W)=>{const m=W<500,n=b-a+1,sw=(W-20)/n,sz=n>30?(m?9:13):n>22?(m?11:14):m?13:17,pad=sz*2+(m?28:40),R=L.map(l=>{const v=l[1].slice(a,b+1).filter(v=>!N0(v));return v.length?[Math.min(...v),Math.max(...v)]:[0,1]});
+function bands(L,u,own){const pf=u&&u!='%'?f:pc,ps=u&&u!='%'?'':'%';return(a,b,W)=>{const m=W<500,n=b-a+1,sw=(W-20)/n,sz=n>30?(m?9:13):n>22?(m?11:14):m?13:17,pad=sz*2+(m?28:40),R=L.map(l=>{const v=l[1].slice(a,b+1).filter(v=>!N0(v));return v.length?[Math.min(...v),Math.max(...v)]:[0,1]});
  const tot=R.reduce((t,r)=>t+r[1]-r[0],0)||1,H=m?250:300;let s='',y=0;
- L.forEach(([nm,V,c],q)=>{const[lo,hi]=R[q],bh=own?H/L.length:Math.max(m?14:18,(hi-lo)/tot*H),k=own?bh/((hi-lo)||1):Math.min(H/tot,bh/((hi-lo)||1)),yb=y+pad-sz+bh,Y=v=>yb-(v-lo)*k;let p='',t='',pen=false;
+ L.forEach(([nm,V,c],q)=>{const[lo,hi]=R[q],bh=own?H/L.length:Math.max(m?14:18,(hi-lo)/tot*H),k=own?bh/((hi-lo)||1):Math.min(H/tot,bh/((hi-lo)||1)),yb=y+pad-sz+bh,Y=v=>yb-(v-lo)*k;let p='',t='',pen=false;const LB=[];
   if(q)s+=`<line x1="10" x2="${W-10}" y1="${y+3}" y2="${y+3}" stroke="#2a3540"/>`;s+=T(10,y+(m?20:25),nm,m?15:19,c,'start');
   if(lo<0&&hi>0)s+=`<line x1="10" x2="${W-10}" y1="${Y(0)}" y2="${Y(0)}" stroke="#4a5b69" stroke-dasharray="3 4"/>`;
-  for(let i=a;i<=b;i++){const v=V[i];if(N0(v)){pen=false;continue}const x=10+(i-a+.5)*sw,yv=Y(v),pv=V[i-1],nx=V[i+1],dn=!N0(pv)&&!N0(nx)&&v<pv&&v<nx;p+=(pen?'L':'M')+x+' '+yv;pen=true;t+=`<circle class="hl" data-k="${i}" data-f="${c}" cx="${x}" cy="${yv}" r="${m?3:4}" fill="${c}"/>`+T(x,dn?yv+sz+4:yv-7,pf(v),sz,c,'middle',800,' class="ln"')}
-  s+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="2.5"/>`+t;y=yb+sz+8});
- return{s,h:y+2,tip:i=>ql(i)+L.map(l=>`<br><span style="color:${l[2]}">■</span> ${l[0]} ${N0(l[1][i])?'—':pf(l[1][i])+(u=='%'||!u?u:' '+u)}`).join('')}}}
+  for(let i=a;i<=b;i++){const v=V[i];if(N0(v)){pen=false;continue}const x=10+(i-a+.5)*sw,yv=Y(v),pv=V[i-1],nx=V[i+1],dn=!N0(pv)&&!N0(nx)&&v<pv&&v<nx;p+=(pen?'L':'M')+x+' '+yv;pen=true;t+=`<circle class="hl" data-k="${i}" data-f="${c}" cx="${x}" cy="${yv}" r="${m?3:4}" fill="${c}"/>`;LB.push({x,y:yv,t:pf(v)+ps,c,dn})}
+  s+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="2.5"/>`+t+labs(LB,sz,7);y=yb+sz+8});
+ return{s,h:y+2,tip:i=>ql(i)+L.map(l=>`<br><span style="color:${l[2]}">■</span> ${l[0]} ${N0(l[1][i])?'—':pf(l[1][i])+(u=='%'||!u?'%':' '+u)}`).join('')}}}
 /* 막대 두 개씩: 목표와 실제 */
 function pair(A,B,na,nb,u,lab){return(a,b,W)=>{const m=W<500,n=b-a+1,sw=(W-20)/n,h=m?250:300,sz=m?11:17,V=[...A,...B].filter(v=>!N0(v)),mx=Math.max(...V),mn=Math.min(0,...V),k=(h-sz*2-22)/(mx-mn),z=sz+10+mx*k;let s='';
  for(let i=a;i<=b;i++)[[A[i],'#5B9BD5'],[B[i],'#FFCB05']].forEach(([v,c],j)=>{if(N0(v))return;const w=sw*.42,x=10+(i-a+.5)*sw+(j-1)*w,H=Math.abs(v)*k,t=f(v/u[0],1);s+=`<rect class="hl" data-k="${i}" data-f="${c}" x="${x}" y="${v<0?z:z-H}" width="${w-2}" height="${H}" fill="${c}"/>`+T(x+w/2-1,v<0?z+H+sz+2:z-H-5,t,Math.min(sz,w*1.3/(t.length*.56)),c)});
