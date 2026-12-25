@@ -146,22 +146,18 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    BR={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36","Accept":"text/html,*/*"}
+    import base64
+    BR={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"}
     def g(u):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers=BR),timeout=60).read()
         except Exception as e: return ("ERR %r"%e).encode()
-    c=g("https://coveware.com/ransomware-blog/").decode("utf-8","replace")
-    P=sorted(set(re.findall(r'href="(https://coveware\.com/20\d\d/\d\d/[^"#?]+)"',c)))
-    print(len(c),P[-12:]); print("coveware robots",g("https://coveware.com/robots.txt").decode()[:600])
-    for u in ["https://www.veeam.com/blog/cyber-extortion-payment-trends-q2-2026.html"]+P[-7:]:
-        t=g(u).decode("utf-8","replace")
-        print("==",u,len(t),re.findall(r"<title>(.*?)</title>",t,re.S)[:1])
-        for m in re.finditer(r'<img[^>]+>',t):
-            a=re.findall(r'alt="([^"]*)"',m[0]); s=[x[-140:] for x in re.findall(r'(?:src|data-src)="([^"]+)"',m[0]) if x.startswith("http")]
-            if s and re.search("ayment|esolution|ates|q\d-20|svg",m[0]) and "badge" not in m[0]: print("  img",a,s[:1])
-        p=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",re.sub(r"<(script|style).*?</\1>"," ",t,flags=re.S)))
-        for m in list(re.finditer(r"[^.]{0,200}\d{2}%[^.]{0,200}",p)):
-            if re.search(r"pa(y|id)",m[0]): print("  *",m[0][:380])
-    l=g("https://www.veeam.com/legal.html").decode("utf-8","replace")
-    print([x for x in set(re.findall(r'href="([^"]+)"[^>]*>',l)) if re.search("terms|copyright|legal/",x)][:40])
+    U="https://coveware.com/wp-content/uploads/"
+    for p in ["2026/04/paymentresolutionrates.png-940x391.webp","2026/04/paymentresolutionrates.png.webp","2026/04/dxf-onlypaymentresolution.png-940x391.webp","2026/05/paymentrate.webp","2026/05/dxfpaymentrate.webp","2026/07/payment-rates.png","2026/07/payment-rates-940x392.png","2026/07/DXF-Only-Payment-Resolution-Rates-940x392.png"]:
+        b=g(U+p); print("FILE",p,len(b),b[:12]); 
+        if len(b)<400000 and b[:3]!=b"ERR": print("B64",base64.b64encode(b).decode())
+    print("SVG2"); print(g("https://www.veeam.com/blog/wp-content/uploads/2026/10/cyber-extortion-payment-trends-q3-2026-img2.svg").decode())
+    print("SVG3"); print(g("https://www.veeam.com/blog/wp-content/uploads/2026/10/cyber-extortion-payment-trends-q3-2026-img3.svg").decode())
+    t=g("https://coveware.com/2026/10/the-silent-ransom-group-leak-shows-why-paying-for-silence-fails/").decode()
+    print("OCT",[x for x in re.findall(r'<(?:img|svg|object|iframe|canvas|figure)[^>]*>',t)][:30])
+    i=t.find("Payment Rates in Q3"); print(t[i:i+2500])
 globals()[sys.argv[1]]()
