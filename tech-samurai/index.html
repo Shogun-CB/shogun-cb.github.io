@@ -84,7 +84,7 @@ function pack(o,a,b,cap,ex=0){
  const pb=bin(o.part);
  return{...o,nm,of,bin,x,s:o.s.map(s=>({...s,v:use.map(l=>val(s.v,l)),fc:s.fc==null?s.fc:bin(s.fc),ec:s.ec&&bin(s.ec)})),fc:o.fc==null?o.fc:bin(o.fc),cut:o.cut==null?o.cut:bin(o.cut),part:pb>=0&&pb<x.length&&lone(pb)?pb:-1,ev:(o.ev||[]).map(([i,n])=>[bin(i),n])}}
 function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc??=s.v.fc;s.gd=1}}); /* gd: 회사 가이던스(guide.js) */let o=O;
- const n=o.x.length,grp=groups[o.grp||Symbol()]??={a:0,b:0,init:0,list:[]};if(o.grp)groups[o.grp]=grp;
+ const n=o.x.length,gk=o.grp&&o.grp+'|'+n/* 칸 수가 다른 차트끼리는 기간을 같이 움직이지 않는다 */,grp=groups[gk||Symbol()]??={a:0,b:0,init:0,list:[]};if(gk)groups[gk]=grp;
  const cap=()=>grp.cap??=o0.cap&&!phone()?o0.cap:phone()?o0.cap?22:Math.max(o0.defm||Math.round((o0.def||0)*.55),22):Math.max(o0.def||0,40),sr=card.querySelector('.src'),s0=sr.textContent,o0=O;
  if(!grp.init){grp.init=1;grp.b=n-1;grp.a=o.def?Math.max(0,n-(phone()?(o.defm||Math.round(o.def*.55)):o.def)):0}
  const lg=card.lg,el=card.querySelector('.chart'),off=new Set(o.off||[]),f=o.f||one;
