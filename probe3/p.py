@@ -150,19 +150,18 @@ def jp():
     def g(u):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers=BR),timeout=60).read()
         except Exception as e: return ("ERR %r"%e).encode()
-    for q,y in ((3,2026),(2,2026),(1,2026),(4,2025),(3,2025)):
-        t=g("https://www.veeam.com/blog/cyber-extortion-payment-trends-q%d-%d.html"%(q,y)).decode("utf-8","replace")
-        im=list(dict.fromkeys(re.findall(r'https://[^"\s]+?/uploads/[^"\s]+?\.(?:svg|png|jpg|webp)',t)))
-        print("==",q,y,len(t),t[:60] if len(t)<300 else "",[i.split("/")[-1] for i in im if "q%d"%q in i or "xtortion" in i][:14])
+    c=g("https://coveware.com/ransomware-blog/").decode("utf-8","replace")
+    P=sorted(set(re.findall(r'href="(https://coveware\.com/20\d\d/\d\d/[^"#?]+)"',c)))
+    print(len(c),P[-12:]); print("coveware robots",g("https://coveware.com/robots.txt").decode()[:600])
+    for u in ["https://www.veeam.com/blog/cyber-extortion-payment-trends-q2-2026.html"]+P[-7:]:
+        t=g(u).decode("utf-8","replace")
+        print("==",u,len(t),re.findall(r"<title>(.*?)</title>",t,re.S)[:1])
+        for m in re.finditer(r'<img[^>]+>',t):
+            a=re.findall(r'alt="([^"]*)"',m[0]); s=[x[-140:] for x in re.findall(r'(?:src|data-src)="([^"]+)"',m[0]) if x.startswith("http")]
+            if s and re.search("ayment|esolution|ates|q\d-20|svg",m[0]) and "badge" not in m[0]: print("  img",a,s[:1])
         p=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",re.sub(r"<(script|style).*?</\1>"," ",t,flags=re.S)))
-        for m in re.finditer(r"[^.]{0,160}(?:payment rate|resolution rate|resolved without|opted to pay|paid a ransom)[^.]{0,200}(?:\.\d[^.]*)?",p): print("  *",m[0][:380])
-        for m in re.finditer(r'<img[^>]+alt="([^"]*)"[^>]*>',t):
-            if "ate" in m[1]: print("  alt",m[1], re.findall(r'src="([^"]+)"',m[0]))
-        if q==3 and y==2026:
-            for n in (2,3):
-                s=g([i for i in im if "img%d.svg"%n in i][0]).decode("utf-8","replace")
-                print("svg",n,len(s),"text",len(re.findall(r"<text",s)),"path",len(re.findall(r"<path",s)),"image",len(re.findall("<image",s)))
-                print([re.sub(r"<[^>]+>","",x) for x in re.findall(r"<text.*?</text>",s,re.S)])
-                print(s[:3000])
-                open("/tmp/s%d"%n,"w").write(s)
+        for m in list(re.finditer(r"[^.]{0,200}\d{2}%[^.]{0,200}",p)):
+            if re.search(r"pa(y|id)",m[0]): print("  *",m[0][:380])
+    l=g("https://www.veeam.com/legal.html").decode("utf-8","replace")
+    print([x for x in set(re.findall(r'href="([^"]+)"[^>]*>',l)) if re.search("terms|copyright|legal/",x)][:40])
 globals()[sys.argv[1]]()
