@@ -146,18 +146,23 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import openpyxl
-    B="https://www.ons.gov.uk"
-    P="/economy/economicoutputandproductivity/output/datasets/businessinsightsandimpactontheukeconomy"
-    g=lambda u: urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=120).read()
-    t=g(B+P).decode()
-    u=[u for u,w in re.findall(r'href="(/file\?uri=[^"]*bicswave(\d+)/[^"]+\.xlsx)"',t) if w=="165"][0]
-    x=g(B+u); print(len(x)); b=openpyxl.load_workbook(io.BytesIO(x),read_only=True,data_only=True)
-    for r in b["AI Impact on Headcount TS (WTD)"].iter_rows(values_only=True):
-        if r[2] and re.search(r"\d|excl|All",str(r[2])): print(r[0],r[2:8])
-    for r in b["AI Current Usage TS (WTD)"].iter_rows(values_only=True):
-        if r[2] and re.search(r"All bus|0 - 9|Info",str(r[2])): print(r[1:3],r[-3:],r[9:12])
-    print([r for r in b["AI Current Usage TS (WTD)"].iter_rows(values_only=True)][:2])
-    for n in ("Notes (3)","Notes (2)"):
-        for r in b[n].iter_rows(values_only=True): print(n,[str(c)[:300] for c in r if c])
+    BR={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36","Accept":"text/html,*/*"}
+    def g(u):
+        try: return urllib.request.urlopen(urllib.request.Request(u,headers=BR),timeout=60).read()
+        except Exception as e: return ("ERR %r"%e).encode()
+    for q,y in ((3,2026),(2,2026),(1,2026),(4,2025),(3,2025)):
+        t=g("https://www.veeam.com/blog/cyber-extortion-payment-trends-q%d-%d.html"%(q,y)).decode("utf-8","replace")
+        im=list(dict.fromkeys(re.findall(r'https://[^"\s]+?/uploads/[^"\s]+?\.(?:svg|png|jpg|webp)',t)))
+        print("==",q,y,len(t),t[:60] if len(t)<300 else "",[i.split("/")[-1] for i in im if "q%d"%q in i or "xtortion" in i][:14])
+        p=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",re.sub(r"<(script|style).*?</\1>"," ",t,flags=re.S)))
+        for m in re.finditer(r"[^.]{0,160}(?:payment rate|resolution rate|resolved without|opted to pay|paid a ransom)[^.]{0,200}(?:\.\d[^.]*)?",p): print("  *",m[0][:380])
+        for m in re.finditer(r'<img[^>]+alt="([^"]*)"[^>]*>',t):
+            if "ate" in m[1]: print("  alt",m[1], re.findall(r'src="([^"]+)"',m[0]))
+        if q==3 and y==2026:
+            for n in (2,3):
+                s=g([i for i in im if "img%d.svg"%n in i][0]).decode("utf-8","replace")
+                print("svg",n,len(s),"text",len(re.findall(r"<text",s)),"path",len(re.findall(r"<path",s)),"image",len(re.findall("<image",s)))
+                print([re.sub(r"<[^>]+>","",x) for x in re.findall(r"<text.*?</text>",s,re.S)])
+                print(s[:3000])
+                open("/tmp/s%d"%n,"w").write(s)
 globals()[sys.argv[1]]()
