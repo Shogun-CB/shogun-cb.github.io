@@ -147,19 +147,14 @@ def ord():
         except Exception as e: print("@@ERR",n,e)
 def jp():
     sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); import industry as I, zipfile, csv
-    def G(u,h=None):
-        try: b=I.get(u,headers=h or {"User-Agent":"tech-samurai"},tries=1,timeout=60); print("OK",u,len(b)); return b
-        except Exception as e: print("ERR",u,str(e)[:140])
-    b=G("https://epoch.ai/data/benchmark_data.zip")
-    if b:
-        z=zipfile.ZipFile(io.BytesIO(b))
-        for n in z.namelist():
-            if not n.endswith(".csv"): print("  f",n); continue
-            R=list(csv.DictReader(io.StringIO(z.read(n).decode("utf-8","replace"))))
-            if not R: print("  ",n,0); continue
-            k=[c for c in R[0] if "elease" in c]; dk=k[0] if k else None
-            print("  ",n,len(R),"last",max((r[dk] or "" for r in R),default="") if dk else "-",list(R[0])[:7])
-    for u in ("https://registry.modelcontextprotocol.io/v0/servers?limit=2","https://api.github.com/repos/HQ1995/vibe-security-radar/git/trees/main?recursive=1","https://api.github.com/search/repositories?q=vibe-security-radar","https://zerodayclock.com/","https://raw.githubusercontent.com/curl/stats/master/README.md","https://api.github.com/repos/curl/stats/git/trees/master?recursive=1"):
-        b=G(u); 
-        if b: print("  >",b[:900].decode("utf-8","replace").replace("\n"," "))
+    b=I.get("https://epoch.ai/data/benchmark_data.zip",headers={"User-Agent":"tech-samurai"},tries=1,timeout=60)
+    z=zipfile.ZipFile(io.BytesIO(b))
+    for l in z.read("README.md").decode().split("\n")[:60]: print("|",l[:600])
+    for n in ("rli_external.csv","apex_agents_external.csv","cursorbench_external.csv","gdp_pdf_external.csv","vending_bench_2_external.csv","exploitbench_external.csv","frontierswe_external.csv"):
+        R=list(csv.DictReader(io.StringIO(z.read(n).decode("utf-8","replace"))))
+        print("#",n,len(R),list(R[0]))
+        for r in sorted(R,key=lambda r:r["Release date"])[-30:]: print("|",r["Release date"],r["Organization"],r["Country"],r["Model version"][:40],list(r.values())[1:4])
+    M=list(csv.DictReader(io.StringIO(z.read("benchmark_metadata.csv").decode())))
+    for r in M:
+        if any(k in r["source_file"] for k in ("rli","apex","cursor","gdp_pdf","vending")): print("| M",dict(r))
 globals()[sys.argv[1]]()
