@@ -1,4 +1,4 @@
-/* 차트 엔진. 테크 사무라이와 같은 것이다. 고치면 두 곳을 같이 고친다 */
+/* 차트 엔진. 테크 사무라이 것을 옮겨 왔다. 여기서 더한 것: pal(위아래로 붙은 두 장이 범례를 같이 씀), max(높이 한도), full(처음부터 전체 기간), nox(날짜 줄은 아래 장에만), KEEP(통화를 바꿔도 보던 기간 유지) */
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
 const Y='#FFCB05',B='#74B0E4',O='#ED7D31',G='#7FC97F',V='#B58BE0',P='#E8799A',T='#4FC1C9',K='#D3AC55';
 const one=v=>v&&Math.abs(v)<.05&&Math.abs(v)>=.005?v.toFixed(2):Math.abs(v)>=9.95?String(Math.round(v)):(v+(v<0?-1e-9:1e-9)).toFixed(1).replace(/\.0$/,''),pct=v=>Math.round(v)+'%',int=v=>String(Math.round(v)),
@@ -8,7 +8,7 @@ const phone=()=>innerWidth<=600;
 const mctx=document.createElement('canvas').getContext('2d');
 const tw=(t,z)=>{mctx.font=`800 ${z}px '42dot Sans',sans-serif`;return mctx.measureText(t).width};
 /* 어닝사무라이 방식: 날짜 줄을 왼→오로 끌면 확대, 오→왼은 바로 전 기간, 두 번 누르면 전체. 같은 grp 끼리는 기간과 마우스 위치를 같이 쓴다 */
-const groups={};
+const groups={};let KEEP={};
 /* 차트 높이 한도. PC 는 제목부터 날짜까지 600px 안팎이라 노트북 한 화면에 들어온다. 숫자가 몰려도 이보다 길게 늘리지 않는다. 길어지면 오히려 읽기 어렵다(회원님 12/24) */
 const TALL=440;
 /* 점이 많아지면 숫자가 선에서 떨어져 쌓인다. 보이는 점이 cap 을 넘으면 주 → 달 → 분기까지만 묶어 평균을 찍고, 좁히면 원래 점으로 돌아온다. 분기 자료는 묶지 않는다. 반기·연 평균은 의미가 없다(회원님 12/24).
@@ -26,10 +26,10 @@ function pack(o,a,b,cap,ex=0){
 function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc??=s.v.fc;s.gd=1}}); /* gd: 회사 가이던스(guide.js) */let o=O;
  const n=o.x.length,grp=groups[o.grp||Symbol()]??={a:0,b:0,init:0,list:[]};if(o.grp)groups[o.grp]=grp;
  const cap=()=>grp.cap??=o0.cap&&!phone()?o0.cap:phone()?o0.cap?22:Math.max(o0.defm||Math.round((o0.def||0)*.55),22):Math.max(o0.def||0,40),sr=card.querySelector('.src'),s0=sr.textContent,o0=O;
- if(!grp.init){grp.init=1;grp.b=n-1;grp.a=o.def?Math.max(0,n-(phone()?(o.defm||Math.round(o.def*.55)):o.def)):0}
- const lg=card.lg,el=card.querySelector('.chart'),off=new Set(o.off||[]),f=o.f||one;
+ if(!grp.init){grp.init=1;grp.b=n-1;const k=KEEP[o.grp];if(k){grp.a=k.a;grp.b=k.b}else grp.a=o.def?Math.max(0,n-(phone()?(o.defm||Math.round(o.def*.55)):o.def)):0}
+ const lg=card.lg,el=card.querySelector('.chart'),off=o.pal?o.pal.off:new Set(o.off||[]),TOP=o.max||TALL,f=o.f||one;
  if(lg)o.s.forEach(s=>{const k=$(`<button><i style="background:${s.c}"></i>${s.n}</button>`);const set=()=>{k.className=off.has(s.n)?'off':'';k.setAttribute('aria-pressed',String(!off.has(s.n)))};set();
-  k.onclick=()=>{off.has(s.n)?off.delete(s.n):off.size<o.s.length-1&&off.add(s.n);set();draw()};lg.append(k)});
+  k.onclick=()=>{off.has(s.n)?off.delete(s.n):off.size<o.s.length-1&&off.add(s.n);set();o.pal?o.pal.list.forEach(c=>c.draw()):draw()};lg.append(k)});
  el.innerHTML='<svg></svg><div class="tip"></div>';const svg=el.firstChild,tip=el.lastChild;let X,M;
  const on=()=>o.s.filter(s=>!off.has(s.n));
  /* 점을 묶어 평균을 그린 동안에만 출처 줄에 '월평균'이라고 덧붙인다. 괄호에는 단위만 둔다. 비율과 이미 평균인 자료는 그대로 */
@@ -38,9 +38,9 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
  function draw(){me.pb=0;paint();if(O.bar||O.floor!=null||on().length<2||me.crowd<.06)return;let b=[me.cost,0];for(const k of me.pts>24?[.2]:[.09,.18,.25]){me.pb=k;paint();if(me.cost<b[0]*.93)b=[me.cost,k]}if(me.pb!=b[1]){me.pb=b[1];paint()}}
  function paint(){
   o=pack(O,grp.a,grp.b,cap(),grp.ex)||O;sr.textContent=srcOf(o);
-  const a=o.nm?0:grp.a,b=o.nm?o.x.length-1:grp.b,m=phone(),w=m?420:880,H=Math.round(Math.min(TALL,(m?o.hm:o.h)*me.tall)),N=b-a+1,bar=o.bar,big=Math.max(...on().flatMap(q=>q.v.slice(a,b+1)).map(v=>Math.abs(v||0))),l=Math.max(m?(o.wide>1?45:o.wide?37:30):o.wide>1?54:44,big*1.2>=1e3?tw('0'.repeat(String(Math.round(big*1.25)).length),m?12:16)+10:0),t=m?22:28;
+  const a=o.nm?0:grp.a,b=o.nm?o.x.length-1:grp.b,m=phone(),w=m?420:880,H=Math.round(Math.min(TOP,(m?o.hm:o.h)*me.tall)),N=b-a+1,bar=o.bar,big=Math.max(...on().flatMap(q=>q.v.slice(a,b+1)).map(v=>Math.abs(v||0))),l=Math.max(m?(o.wide>1?45:o.wide?37:30):o.wide>1?54:44,big*1.2>=1e3?tw('0'.repeat(String(Math.round(big*1.25)).length),m?12:16)+10:0),t=m?22:28;
   const z=m?(N>26?10.5:12):N>30?14:N>16?15.5:18,names=!bar&&o.names!==false,r=names?Math.max(...on().map(s=>tw(s.n,m?13:19)))+(m?16:26):m?6:12;
-  const step=(w-l-r)/N,xw=Math.max(...o.x.slice(a,b+1).map(s=>tw(s,m?12:15))),flat=xw<step-3,bt=flat?(m?26:32):xw+16,pw=H-t-bt;
+  const step=(w-l-r)/N,xw=Math.max(...o.x.slice(a,b+1).map(s=>tw(s,m?12:15))),flat=xw<step-3,bt=o.nox?(m?10:14):flat?(m?26:32):xw+16,pw=H-t-bt;
   const gf=Math.min(...on().filter(s=>s.gd&&s.v.slice(s.fc,b+1).some(v=>v!=null)).map(s=>s.fc)),fs=o.fc!=null?o.fc:gf,fn=o.fc!=null?'전망':'가이던스';
   let vals=on().flatMap(s=>s.v.slice(a,b+1)).filter(v=>v!=null);if(o.base)vals.push(o.base[0]);if(!vals.length)vals=[0,1];
   /* floor: 이 값 아래는 맨 밑 얇은 띠에 눌러 흐리게 두고 숫자를 달지 않는다 */
@@ -53,7 +53,7 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
   if(fs<=b){const fx=l+step*(Math.max(fs,a)-a);h+=`<rect x="${fx}" y="${t-10}" width="${w-r-fx}" height="${H-bt-t+10}" fill="#fff" opacity=".06"/><text x="${w-r-6}" y="${t+(m?4:6)}" text-anchor="end" font-size="${m?13:18}" font-weight="800">${fn}</text>`;const W=tw(fn,m?13:18);box.push([w-r-6-W,t-(m?8:11),w-r-6,t+(m?6:9)])}
   (o.ev||[]).forEach(([i,n])=>{if(i<a||i>b)return;const W=tw(n,m?13:18),ex=Math.max(l+2,Math.min(X(i)-W/2,w-r-W));h+=`<text x="${ex}" y="${t+(m?4:6)}" font-size="${m?13:18}" font-weight="800">${n}</text><line x1="${X(i)}" x2="${X(i)}" y1="${t+(m?9:13)}" y2="${H-bt}" stroke="#fff" stroke-width="1.3" stroke-dasharray="3 5" opacity=".55"/>`;box.push([ex,t-(m?8:11),ex+W,t+(m?6:9)])});
   const every=Math.ceil((m?12:16)/step);
-  for(let i=a;i<=b;i++){if((b-i)%every)continue;h+=flat?`<text x="${X(i)}" y="${H-bt+(m?18:24)}" text-anchor="middle" font-size="${m?12:15}" font-weight="700">${o.x[i]}</text>`:`<text transform="translate(${X(i)+(m?4:5)},${H-bt+8}) rotate(-90)" text-anchor="end" font-size="${m?11:15}" font-weight="700">${o.x[i]}</text>`}
+  for(let i=a;i<=b;i++){if((b-i)%every||o.nox)continue;h+=flat?`<text x="${X(i)}" y="${H-bt+(m?18:24)}" text-anchor="middle" font-size="${m?12:15}" font-weight="700">${o.x[i]}</text>`:`<text transform="translate(${X(i)+(m?4:5)},${H-bt+8}) rotate(-90)" text-anchor="end" font-size="${m?11:15}" font-weight="700">${o.x[i]}</text>`}
   const hit=q=>box.some(k=>q[0]<k[2]&&q[2]>k[0]&&q[1]<k[3]&&q[3]>k[1]);
   const S=on(),ends=[],todo=[];let far=0;
   const segs=[];
@@ -104,7 +104,7 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
   if(names){const g=m?14.5:21;ends.sort((p,q)=>p[0]-q[0]);let min=t;ends.forEach(e=>{e[0]=Math.max(e[0],min);min=e[0]+g});let max=H-bt;[...ends].reverse().forEach(e=>{e[0]=Math.min(e[0],max);max=e[0]-g});
    ends.forEach(([yy,s])=>top+=`<text x="${w-r+(m?13:20)}" y="${yy+(m?4:6)}" font-size="${m?13:19}" font-weight="800" fill="${s.c}">${s.n}</text>`)}
   svg.setAttribute('viewBox',`0 0 ${w} ${H}`);
-  svg.innerHTML=`<rect class="cur" y="${t-10}" width="${step}" height="${H-t+10}" fill="#FFCB05" opacity="0"/><g fill="#fff">${h}${top}</g><rect class="sel" y="${t}" height="${H-t}" fill="#FFCB05" opacity=".16" width="0"/><rect class="ax" x="0" y="${H-bt}" width="${w}" height="${bt}" fill="transparent" style="cursor:ew-resize;touch-action:none"/>`;
+  svg.innerHTML=`<rect class="cur" y="${t-10}" width="${step}" height="${H-t+10}" fill="#FFCB05" opacity="0"/><g fill="#fff">${h}${top}</g><rect class="sel" y="${t}" height="${H-t}" fill="#FFCB05" opacity=".16" width="0"/><rect class="ax" x="0" y="${H-bt}" width="${w}" height="${bt}" fill="transparent" style="cursor:ew-resize;touch-action:none"${o.nox?' display="none"':''}/>`;
   const ax=svg.querySelector('.ax'),sel=svg.querySelector('.sel');let s0=null,s1;
   ax.onpointerdown=e=>{s0=s1=idx(e);ax.setPointerCapture(e.pointerId)};
   ax.onpointermove=e=>{if(s0==null)return;s1=idx(e);const p=Math.min(s0,s1),q=Math.max(s0,s1);sel.setAttribute('x',X(p)-step/2);sel.setAttribute('width',p==q?0:step*(q-p+1))};
@@ -121,7 +121,8 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
  /* 숫자가 선에서 멀어지는 비율(crowd)이 크면: 처음 화면은 기간을 줄이고, 넓게 볼 때는 한 단계 더 크게 묶는다(분기까지만) */
  const bad=(k=.12)=>grp.list.some(c=>c.crowd>k),all=()=>grp.list.forEach(c=>c.draw());
  const fit=()=>{for(grp.ex=0;;grp.ex++){all();if(grp.ex>1||!BIN.some(([,g])=>g(o.x[0]))||(o.nm?o.x.length:grp.b-grp.a+1)<20||!bad(.3))break}};
- const me={draw,show,clr,crowd:0,cost:0,pb:0,tall:1};grp.list.push(me);draw();
+ const me={draw,show,clr,crowd:0,cost:0,pb:0,tall:1};grp.list.push(me);O.pal?.list.push(me);draw();
  /* 숫자가 몰리면 한도(TALL)까지만 키우고, 그래도 몰리면 처음 보이는 기간을 줄인다 */
- if(!O.bar)while(me.crowd>.06&&(phone()?O.hm:O.h)*me.tall<TALL){me.tall+=.1;draw()}
+ if(!O.bar)while(me.crowd>.06&&(phone()?O.hm:O.h)*me.tall<TOP){me.tall+=.1;draw()}
+ if(O.full||KEEP[O.grp])return;
  if(!o.nm&&!O.join){const lo=phone()?10:O.fc!=null?16:13;while(bad()&&grp.b-grp.a+1>lo){grp.a++;all()}}else if(o.nm&&bad(.3))fit()}
