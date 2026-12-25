@@ -12,7 +12,7 @@
 .w2{display:block;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;line-height:1.06}
 .card a{color:inherit;text-decoration:none}.card a:hover{color:#FFCB05}
 .key{margin-bottom:8px}
-.qv{overflow-anchor:none}.bv.tb{grid-template-columns:var(--fw) 1fr 1fr;height:36px}.bv.tb.hd{height:26px}.bv.tb i:hover a{color:#0f1419}.bv.tb i{flex:none;height:32px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;font-style:normal}.bv.tb i a{line-height:1.08;text-align:center;color:#fff;text-decoration:none;font-weight:700}.bv.tb u{flex:none;width:7px;height:32px;background:repeating-linear-gradient(115deg,#566573 0 2px,transparent 2px 5px);text-decoration:none}.qs{display:flex;gap:3px;margin:0 0 12px}.qs button{flex:1 1 0;min-width:0;font-size:17px;font-weight:800;border:0;background:#1b232c;padding:6px 0;white-space:nowrap}.qs button[data-m]{flex:0 0 34px;font-size:22px;line-height:1}.qs button:hover{color:#FFCB05}.qs button.on{background:#FFCB05;color:#0f1419}.qs button:disabled{opacity:.3;pointer-events:none}
+.qv{overflow-anchor:none}.bv.tb{grid-template-columns:var(--fw) 1fr 1fr;height:36px}.bv.tb.hd{height:26px}.bv.tb i:hover a{color:#0f1419}.bv.tb i{flex:none;height:32px;display:flex;align-items:center;justify-content:center;overflow:hidden;white-space:nowrap;font-style:normal}.bv.tb i a{line-height:1.08;letter-spacing:-.03em;text-align:center;color:#fff;text-decoration:none;font-weight:700}.bv.tb u{flex:none;width:7px;height:32px;background:repeating-linear-gradient(115deg,#566573 0 2px,transparent 2px 5px);text-decoration:none}.qs{display:flex;gap:3px;margin:0 0 12px}.qs button{flex:1 1 0;min-width:0;font-size:17px;font-weight:800;border:0;background:#1b232c;padding:6px 0;white-space:nowrap}.qs button[data-m]{flex:0 0 34px;font-size:22px;line-height:1}.qs button:hover{color:#FFCB05}.qs button.on{background:#FFCB05;color:#0f1419}.qs button:disabled{opacity:.3;pointer-events:none}
 .pick{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 12px}.pick button{font-size:18px;border:0;background:#1b232c;padding:7px 15px;white-space:nowrap}.pick button:hover{color:#FFCB05}.pick button.on{background:#FFCB05;color:#0f1419}
 .more{display:block;margin:10px auto 0;border:1px solid #2a3540;background:#1b232c;font-size:18px;padding:6px 22px}.more:hover{border-color:#FFCB05}
 /* 펀드별 대표 종목 */
@@ -80,7 +80,7 @@ h2{word-break:keep-all}.find button{border:1px solid #2a3540;background:#161d25;
 .more{font-size:14.5px;padding:5px 16px}.chips{gap:3px}.chips a,.chips span{font-size:13px;padding:5px 6px}.row{grid-template-columns:104px 1fr;gap:4px 8px;padding:4px 0}.row>a{font-size:14.5px}.who1 td.ds{font-size:13.5px;padding:6px 7px}
 .pop{font-size:14px;padding:8px 10px}.pop h4{font-size:15px}.pop th,.pop td{font-size:14px}
 .find input{font-size:16px;padding:8px 10px}.sg button{font-size:14px;padding:6px 8px}}
-.wrap{max-width:1300px}
+.wrap{max-width:1500px}
 </style></head><body><div class="wrap">
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Guru Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
@@ -227,16 +227,14 @@ let PT;function duel(p,Q,go){const N=6,lo=3;
 /* 펀드마다 한 줄. 오른쪽은 산 것, 왼쪽은 판 것. 칸 하나가 종목 하나이고 길이가 자산의 몇 %어치인지. 이름은 들어가는 칸에만 쓴다 */
 // 칸 안에는 티커를, 티커가 없는 옛 종목은 이름을 적는다
 const TI=e=>/^[A-Z]{1,6}$/.test(e.t)?e.t:short(e.n);
-// 칸에 넣을 글씨: 한 줄이 작아지면 두 줄로 나눠 더 큰 쪽을 쓴다. 그래도 너무 작으면 비운다
-const inCell=(t,w,z)=>{const sz=(x,m)=>Math.min(m,w/tw(x,100)*100),a=sz(t,z);if(a>=z*.75)return[a.toFixed(1),t];
- const c=/^[A-Z]+$/.test(t)?[...t].slice(1).map((_,i)=>[t.slice(0,i+1),t.slice(i+1)]):[two(t)];let k=a,h=t;for(const p of c.sort((x,y)=>Math.abs(x[0].length*2-t.length-.5)-Math.abs(y[0].length*2-t.length-.5))){const q=Math.min(...p.map(x=>sz(x,z*.8)));if(q>k){k=q;h=p.join('<br>');if(q>=(phone()?8:9))break}}
- return k>=(phone()?8:9)?[k.toFixed(1),h]:[0,'']};
+// 칸에 넣을 글씨: 한 줄로만, 칸에 맞춰 줄인다. 너무 작아지면 비운다
+const inCell=(t,w,z)=>{const k=Math.min(z,w/(tw(t,100)/100-.03*t.length));return k>=8.5?[k.toFixed(1),t]:[0,'']};
 function lines(p,Q,go){const n=20,B={},c=box(p,`${Q.q}에 누가 뭘 사고팔았나`,'포트폴리오 대비 %',`${SEC}, ${TH}% 넘는 매매만`);go(c);
  Q.s.forEach(([t,k,M])=>M.forEach(([f,a,p,x,w0,w1,v])=>(B[f]??=[[],[]])[a==4||a==5?1:0].push({n:k,t,a,p,v,tip:deal(`${F[f].n}, ${k}`,Q.q,a,x,p,w0,w1,v)})));
  const R=GD.funds.filter(f=>Q.f.includes(f.id)||Q.q==GD.q).map(f=>[f,...(B[f.id]||[[],[]]).map(M=>M.sort((a,b)=>b.p-a.p||b.v-a.v))]),V=R.filter(r=>r[1].length||r[2].length),d=$('<div class="bf"></div>');
- const S=L=>sum(L,e=>e.p),mx=[...V.flatMap(r=>[S(r[1]),S(r[2])])].sort((a,b)=>b-a),hi=Math.max(6,mx[Math.floor(mx.length*.16)]||1),fw=by3(0,124,150),half=(phone()?innerWidth-34:Math.min(1300,innerWidth-40)-42-fw)/2-by3(66,84,102),z=by3(12,14,16);d.style.setProperty('--fw',fw+'px');
+ const S=L=>sum(L,e=>e.p),mx=[...V.flatMap(r=>[S(r[1]),S(r[2])])].sort((a,b)=>b-a),hi=Math.max(6,mx[Math.floor(mx.length*.16)]||1),fw=by3(0,124,136),half=(phone()?innerWidth-34:Math.min(1500,innerWidth-40)-42-fw)/2-by3(66,84,102),z=by3(12,14,16);d.style.setProperty('--fw',fw+'px');
  c.append($(key(DID.filter(k=>V.some(r=>[...r[1],...r[2]].some(e=>e.a==k))))),d);
- const side=(L,g)=>{const T=S(L);let left=half,o='';for(const e of L){const w=Math.min(left,e.p/hi*half);if(w<2)break;left-=w;const[k,m]=inCell(TI(e),w-3,z);o+=`<i class="a${e.a}" style="width:${w.toFixed(1)}px"${tipOf(e.tip)}>${m?`<a href="#stock/${encodeURIComponent(e.t)}" style="font-size:${k}px">${m}</a>`:''}</i>`}return `<div class="${g=='+'?'r':'l'}">${g=='+'?o:o.replace(/<i /g,'\n<i ').split('\n').reverse().join('')}</div>`.replace(g=='+'?/<\/div>$/:/^<div class="l">/,x=>{const b=T?`<b>${g}${pc(T)}%</b>`:'';return g=='+'?(T>hi*1.001?'<u></u>':'')+b+x:x+b+(T>hi*1.001?'<u></u>':'')})};
+ const side=(L,g)=>{const T=S(L);let left=half,o='';for(const e of L){const w=Math.min(left,e.p/hi*half);if(w<2)break;left-=w;const[k,m]=inCell(TI(e),w-(w<34?3:6),z);o+=`<i class="a${e.a}" style="width:${w.toFixed(1)}px"${tipOf(e.tip)}>${m?`<a href="#stock/${encodeURIComponent(e.t)}" style="font-size:${k}px">${m}</a>`:''}</i>`}return `<div class="${g=='+'?'r':'l'}">${g=='+'?o:o.replace(/<i /g,'\n<i ').split('\n').reverse().join('')}</div>`.replace(g=='+'?/<\/div>$/:/^<div class="l">/,x=>{const b=T?`<b>${g}${pc(T)}%</b>`:'';return g=='+'?(T>hi*1.001?'<u></u>':'')+b+x:x+b+(T>hi*1.001?'<u></u>':'')})};
  grow(c,d,[`<div class="bv tb hd"><span></span><span class="l">판 종목</span><span class="r">산 종목</span></div>`,...V.map(([f,a,b])=>`<div class="bv tb"><div class="nm">${fn(f.id,phone()?200:fw-6,by3(15,17,19))}</div>${side(b,'−')}${side(a,'+')}</div>`)],n+1,'곳');
  const X=R.filter(r=>!V.includes(r)),why=f=>!Q.f.includes(f.id)?`${Q.q} 미제출`:Q.x.includes(f.id)?'앞 분기 공시 없음':`${TH}% 넘는 매매 없음`,W=[...new Set(X.map(r=>why(r[0])))];
  W.forEach(w=>c.append($(`<div class="row"><b>${w}</b><div class="chips">${X.filter(r=>why(r[0])==w).map(([f])=>`<a class="a0" href="#fund/${f.id}" data-f="${f.id}">${f.n}</a>`).join('')}</div></div>`)));c.end()}
