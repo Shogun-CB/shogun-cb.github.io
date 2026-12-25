@@ -5,7 +5,7 @@ const iB=(p,t,u,src,x,v,g,o={})=>{const w={grp:g,def:36,x,all:1};card(p,t,`단�
  card(p,t+' YoY','단위: %',src,{...w,f:pct,h:300,hm:260,names:false,wide:o.wide,s:[{n:'YoY',c:B,v:o.y||yoy(v,o.k||12)}],...(o.def?{def:o.def}:{})})};
 /* 여러 선: 금액과 전년비 */
 const iL=(p,t,u,src,x,s,g,o={})=>{const {k=12,hy={},from=0,...r}=o,cut=v=>gKeep(Object.assign(v.slice(from),v.raw?{raw:v.raw,k:v.k,d:from}:{}),v,from),w={grp:g,def:24,x:x.slice(from),all:1,h:480,hm:460,...r};card(p,t,`단위: ${u}`,src,{...w,s:s.map(q=>({...q,v:cut(q.v)})),u:' '+u.split(',')[0]});
- card(p,t+' YoY','단위: %',src,{...w,f:pct,...hy,s:s.map(q=>({...q,v:cut(yoy(q.v,k))}))})};
+ card(p,t+' YoY','단위: %',src,{...w,f:pct,...hy,s:s.map(q=>({...q,v:cut(q.y||yoy(q.v,k))}))})};
 const iFlash=(p,I)=>{if(!I?.flash)return;const a=I.flash['반도체'],c=I.flash['컴퓨터 주변기기'],n=a['20'].at(-1)==null?-1:a.x.length,cut=v=>v.slice(0,n),x=kM(cut(a.x)),s='관세청 10일 단위 잠정치',w={grp:'fl',def:36,x,all:1};
  card(p,'매달 1~20일 반도체 수출','단위: bil USD',s,{...w,bar:1,u:' bil USD',h:360,hm:300,s:[{n:'반도체',c:B,v:iK(cut(a['20']))}]});
  card(p,'매달 1~20일 수출 YoY','단위: %',s,{...w,f:pct,h:460,hm:420,s:[{n:'반도체',c:B,v:yoy(cut(a['20']),12)},{n:'컴퓨터 주변기기',c:O,v:yoy(cut(c['20']),12)}]});
@@ -225,9 +225,11 @@ px(p,I){const q=I.px,x=kM(q.x),b=q.x.indexOf('2020-01'),bs=v=>v.map(a=>a==null?n
  card(p,'미국 반도체 공장 가동률','단위: %',f,{def:36,all:1,wide:2,x:gx,f:pct,h:340,hm:300,names:false,s:[{n:'가동률',c:G,v:g.v['반도체 공장 가동률']}]});
  note(p,'미국 안에서 만든 반도체·전자부품과 컴퓨터의 양, 그리고 공장을 얼마나 돌리는지','미국 연방준비제도 산업생산, 계절 조정. 매달 중순에 나옴','미국 공장 투자가 실제 생산으로 이어지는지. 텍사스에서 조립하는 AI 서버도 컴퓨터 생산에 들어감');
  foot(p,[['갱신','매일 아침 확인합니다. 정부 셧다운으로 조사하지 못한 달은 비어 있습니다.'],['출처','<a href="https://fred.stlouisfed.org/series/IR21320">미국 노동통계국</a> · <a href="https://fred.stlouisfed.org/series/IPG3344S">미국 연방준비제도</a>(세인트루이스 연준 경유)']])},
-part(p,I){const s='미국 증권거래위원회 공시',a=I.dc,c={'엔비디아':G,'마이크론':Y,'AMD':P,'인텔':B,'샌디스크':O,'마벨':V},m=I.mu;
- iL(p,'데이터센터용 반도체 매출','bil USD',s,a.x,iS(a.v,c,iK,Object.keys(c)),'dc',{k:4,def:14,off:['엔비디아'],h:560,hm:540,hy:{off:['샌디스크','인텔'],h:560,hm:560}});
- note(p,'반도체 회사 매출 가운데 데이터센터에 판 것만 모은 금액','각 회사 분기 보고서. 마이크론은 클라우드·데이터센터 두 부문을 더한 금액','AI 투자가 엔비디아에서 메모리·스토리지·다른 반도체 회사로 번지는지. 엔비디아는 너무 커서 처음에는 꺼 둠');
+part(p,I){const s='미국 증권거래위원회 공시',a=I.dc,c={'엔비디아':G,'마이크론':Y,'브로드컴':T,'AMD':P,'인텔':B,'샌디스크':O,'마벨':V},m=I.mu,L=iS(a.v,c,iK,Object.keys(c)),b=L.find(q=>q.n=='브로드컴'),ap=new Set((a.e?.['브로드컴']||[]).map(q=>b?.v[a.x.indexOf(q)]));
+ /* 브로드컴 YoY 는 회사가 밝힌 숫자가 있으면 그대로 쓴다. 금액을 한 자리로만 밝혀 직접 나누면 조금 어긋난다 */
+ if(b&&a.y){const y=yoy(b.v,4);a.x.forEach((q,i)=>{const w=a.y['브로드컴']?.[q];if(w!=null)y[i]=w});b.y=y}
+ iL(p,'데이터센터용 반도체 매출','bil USD',s,a.x,L,'dc',{k:4,def:14,f:v=>(ap.has(v)?'≈':'')+one(v),off:['엔비디아','샌디스크','마벨'],h:560,hm:540,hy:{off:['샌디스크','인텔'],h:560,hm:560}});
+ note(p,'반도체 회사 매출 가운데 데이터센터에 판 것만 모은 금액','각 회사 분기 보고서. 마이크론은 클라우드·데이터센터 두 부문을 더한 금액, 브로드컴은 AI 반도체(맞춤형 AI 칩과 AI용 네트워크 칩)만','AI 투자가 엔비디아에서 메모리·스토리지·다른 반도체 회사로 번지는지. 엔비디아는 너무 커서, 샌디스크·마벨은 작아서 처음에는 꺼 둠');
  iL(p,'마이크론 디램·낸드 매출','bil USD',s,m.x,iS(m.v,{'디램':B,'낸드':O},iK),'mu',{k:4,def:16,h:420,hm:400});
  note(p,'미국 메모리 회사 마이크론의 제품별 분기 매출','마이크론 분기 보고서. 9~11월 분기를 4Q로 표시','결산이 삼성전자·SK하이닉스보다 한 달 빨라, 두 회사 실적을 먼저 가늠할 수 있음');
  if(I.fabc){const c={'삼성전자':B,'TSMC':G,'SK하이닉스':O,'마이크론':Y,'인텔':V},o={k:4,def:14,all:1,grp:'fb',x:I.fabc.x,off:['인텔']},s='회사 공시';
@@ -244,7 +246,7 @@ part(p,I){const s='미국 증권거래위원회 공시',a=I.dc,c={'엔비디아'
  note(p,'반도체 테스트 장비 1·2위 회사의 매출. SoC용은 AI 칩과 스마트폰·자동차 칩, 메모리용은 디램·HBM·낸드를 테스트하는 장비','어드반테스트 분기 발표 자료, 테라다인 분기 보고서. 테라다인 4Q는 연간에서 앞 세 분기를 뺀 금액','칩을 만든 다음 단계라 AI 칩과 HBM 생산이 실제로 느는지 보임. 큰 고객 몇 곳의 주문에 분기마다 크게 튐')}
  card(p,'반도체 장비 회사 매출 중 중국 비중','단위: %',s,{def:19,all:1,x:I.cnsh.x,f:pct,h:560,hm:560,s:iS(I.cnsh.v,{'램리서치':O,'KLA':B,'어플라이드':P})});
  note(p,'회사 매출 가운데 중국으로 판 비중','각 회사 분기 보고서의 국가별 매출','미국 수출 규제가 실제 매출에 미치는 영향. 중국이 장비를 미리 사 두면 높아지고 규제가 세지면 낮아짐');
- foot(p,[['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 4분기를 따로 공시하지 않는 회사는 연간에서 앞 세 분기를 뺐습니다.'],['시작 시점','회사가 데이터센터 매출을 지금과 같은 기준으로 낸 첫 분기부터 그립니다. 마벨은 2Q19, AMD는 1Q21, 샌디스크는 3Q23, 인텔은 1Q24, 마이크론은 3Q24부터입니다.',['데이터센터용']],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>']])},
+ foot(p,[['분기','회사 회계분기가 아니라 실제 달력 분기에 맞췄습니다. 4분기를 따로 공시하지 않는 회사는 연간에서 앞 세 분기를 뺐습니다.'],['시작 시점','회사가 데이터센터 매출을 지금과 같은 기준으로 낸 첫 분기부터 그립니다. 마벨은 2Q19, AMD는 1Q21, 샌디스크는 3Q23, 브로드컴은 4Q23, 인텔은 1Q24, 마이크론은 3Q24부터입니다.',['데이터센터용']],['브로드컴','≈가 붙은 네 분기는 회사가 증가율만 밝혀, 이듬해 매출과 증가율로 거꾸로 계산했습니다.',['데이터센터용']],['출처','<a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>']])},
 air(p,I){const e='에포크 AI',a=I.paper,h=I.hub,q=I.hire,w=I.swe;
  if(I.eci){const y={def:36,all:1,x:kM(I.eci.x),f:int,u:'점',wide:1};
  card(p,'AI 벤치마크 종합 점수: 미국과 중국','단위: 점',e,{...y,h:460,hm:440,s:iS(I.eci.v,{'미국':B,'중국':P})});

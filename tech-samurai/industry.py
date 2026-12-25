@@ -49,7 +49,7 @@ fast    미국 국립표준기술연구소·사이버보안청: 공개 일주일
 aivul   미국 국립표준기술연구소: AI 제품에서 나온 취약점(설명에 든 말로 찾음)
 govs    미국 연방 지출 공개 사이트: 보안 용역과 구독 계약 금액
 twe     대만 에너지서 열린 자료: 전자·전력설비 제조업의 월 전기 사용량
-seg     미국 증권거래위원회 공시 원자료(XBRL): 데이터센터 매출, 중국 매출 비중, 마이크론 디램·낸드, 델 서버, 광통신 부품, 발전기, 오라클 클라우드 인프라
+seg     미국 증권거래위원회 공시 원자료(XBRL): 데이터센터 매출(브로드컴 AI 반도체는 8-K 문장), 중국 매출 비중, 마이크론 디램·낸드, 델 서버, 광통신 부품, 발전기, 오라클 클라우드 인프라
 
 지난 달까지 다 받아 둔 느린 자료(us·tw·plant)의 원본 합계는 industry_raw.json 에 쌓는다.
 사용: python3 industry.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다. 새 숫자가 제때 안 나오면 실패로 남긴다
@@ -1854,6 +1854,43 @@ def dcold(raw):
     return out
 
 
+def avgo(raw):
+    """브로드컴 AI 반도체 매출(맞춤형 AI 칩 + AI용 네트워크 칩). 공시 표에는 없고 실적 보도자료 첫머리 문장에만 있다.
+    금액 없이 증가율만 적은 분기는 이듬해 금액과 증가율로 거꾸로 계산하고 e 에 적어 화면에서 ≈ 를 붙인다. → ({분기: 달러}, [계산한 분기], {분기: 회사가 밝힌 YoY})"""
+    from live import filing
+    from guide import reported
+    A = raw.setdefault("avgo", {})
+    for _, day, _, acc, _, it in sec_docs(1730168, ("8-K",)):
+        if day < "2024-06-01" or "2.02" not in it or acc in A: continue
+        t = flat(filing(1730168, acc))
+        q = reported(t, day)
+        if not q: A[acc] = None; continue
+        v = g = None
+        for s in re.split(r"\.(?!\d)", t[:9000]):
+            m = re.search(r"AI (?:semiconductor )?revenue|[Rr]evenue from (?:our )?AI", s)
+            if not m or "expect" in s: continue
+            f = re.search(r"\bQ([1-4])\b", s[:m.end()])
+            if not f and "during the quarter" not in s: continue
+            if f and int(f[1]) != int(q[0]) % 4 + 1: raise RuntimeError("브로드컴 %s: 다른 분기 문장 %s" % (q, s[-200:]))
+            z = re.split(r",? and infrastructure", s[m.start():])[0]
+            a, b = re.search(r"\$([\d.]+) billion", z), re.search(r"(\d+)(?:%| percent) year[- ]o[vn]e?r?[- ]year", z)
+            if a or b: v, g = a and round(float(a[1]) * 1e9), b and int(b[1]); break
+        # 25년부터는 매 분기 적었다. 24년 9월·12월 발표에는 그 분기 숫자가 없다
+        if v is None and g is None and day > "2025": raise RuntimeError("브로드컴 %s %s: AI 매출 문장을 못 찾음" % (q, day))
+        A[acc] = [q, v, g]
+        print("브로드컴 AI", day, A[acc], flush=True)
+    R = {z[0]: z[1:] for z in A.values() if z}
+    V, G, E = {q: v for q, (v, _) in R.items() if v}, {q: g for q, (_, g) in R.items() if g}, {}
+    for q in sorted(G, key=qkey, reverse=True):
+        p, now = "%s%02d" % (q[:2], int(q[2:]) - 1), V.get(q) or E.get(q)
+        if not now: raise RuntimeError("브로드컴 %s: 증가율만 있고 금액을 모름" % q)
+        b = now / (1 + G[q] / 100)
+        if p in V:
+            if abs(V[p] / b - 1) > .05: raise RuntimeError("브로드컴 %s: 금액과 증가율이 안 맞음 %s %s %s" % (q, now, V[p], G[q]))
+        else: E[p] = round(b)
+    return {**E, **V}, sorted(E, key=qkey), G
+
+
 def seg(d, raw):
     A, C = raw.setdefault("xb", {}), {}
     for n, (cik, want) in XB.items():
@@ -1872,6 +1909,7 @@ def seg(d, raw):
         diff = {q: (v[q], dc[n][q]) for q in v if q in dc[n] and abs(v[q] - dc[n][q]) > 1.1e6}
         if diff: raise RuntimeError("%s 데이터센터 옛 숫자가 지금 공시와 다름 %s" % (n, diff))
         dc[n] = {**v, **dc[n]}
+    dc["브로드컴"], est, yy = avgo(raw)
     dl = {"AI 서버": C["델"]["ai"], "일반 서버": C["델"]["std"], "전체": {**C["델"]["all"], **add(C["델"]["ai"], C["델"]["std"])}}
     for k, t in (("dc", table(dc)), ("mu", table({n: {q: v for q, v in C["마이크론"][k].items() if qkey(q) >= qkey("4Q18")} for n, k in (("디램", "dram"), ("낸드", "nand"))})), ("dell", table(dl)),
                  ("cnsh", table({n: {q: 100 * v / C[n]["all"][q] for q, v in C[n]["cn"].items() if C[n]["all"].get(q)} for n in ("어플라이드", "램리서치", "KLA")}, 1)),
@@ -1880,6 +1918,7 @@ def seg(d, raw):
                  ("oci", table({"오라클": C["오라클"]["oci"]}))):
         if any(v is not None and v < 0 for a in t["v"].values() for v in a): raise RuntimeError("%s: 음수" % k)
         d[k] = keep(d.get(k), t, k)
+    d["dc"].update(e={"브로드컴": est}, y={"브로드컴": yy})
 
 
 def util(d, raw):

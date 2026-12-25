@@ -16,7 +16,7 @@ function gApply(D,S,I){if(!GD)return[D,S,I];const g=GD,E=(o,k,w,no)=>{const x=gL
  if(S?.arr){const o=S.arr,x=gLong(o.x,[o.v,g.arr]),v=gAll(x,o.v,g.arr),c=v['크라우드스트라이크'],at=f=>Object.fromEntries(x.map((q,i)=>[q,f(i)])),y={};
   for(const n in o.y)y[n]=gFill(x,o.y[n],v[n]?.fc!=null&&at(i=>i>=v[n].fc&&v[n][i]!=null&&v[n][i-4]>0?(v[n][i]/v[n][i-4]-1)*100:null));
   S={...S,arr:{...o,x,v,y,n:gFill(x,o.n,c?.fc!=null&&at(i=>i>=c.fc&&c[i]!=null&&c[i-1]!=null?c[i]-c[i-1]:null))}}}
- if(I){I={...I};['opt','sto','soft','pow','sek'].forEach(k=>I[k]&&(I[k]=E(I[k],'v',g.rev,'어도비'))); /* 어도비는 혼자 한 분기 앞서고 처음엔 꺼 둔 선이라, 빈 칸이 생기지 않게 날짜를 늘리지 않는다 */if(I.fbil)I.fbil=E(I.fbil,'v',{'청구액':I.fbil.g,'매출':g.rev?.['포티넷']});if(I.dell)I.dell=E(I.dell,'v',{'AI 서버':g.dell?.['델 AI 서버']});if(I.cloud)I.cloud=E(I.cloud,'y',{'마이크로소프트 애저':g.azure?.['마이크로소프트']})}
+ if(I){I={...I};['opt','sto','soft','pow','sek'].forEach(k=>I[k]&&(I[k]=E(I[k],'v',g.rev,'어도비'))); /* 어도비는 혼자 한 분기 앞서고 처음엔 꺼 둔 선이라, 빈 칸이 생기지 않게 날짜를 늘리지 않는다 */if(I.fbil)I.fbil=E(I.fbil,'v',{'청구액':I.fbil.g,'매출':g.rev?.['포티넷']});if(I.dc)I.dc=E(I.dc,'v',g.ai);if(I.dell)I.dell=E(I.dell,'v',{'AI 서버':g.dell?.['델 AI 서버']});if(I.cloud)I.cloud=E(I.cloud,'y',{'마이크로소프트 애저':g.azure?.['마이크로소프트']})}
  return[D,S,I]}
 /* 모든 회사 값이 있는 분기만 더한다. 한 곳이라도 전망이면 그 분기부터 전망이다 */
 const gSum=(x,s)=>{const ks=Object.keys(s),v=x.map((_,i)=>ks.some(k=>s[k][i]==null)?null:ks.reduce((a,k)=>a+s[k][i],0)),n=gLast(v)+1,r=v.slice(0,n),f=Math.min(...ks.map(k=>s[k].fc??n));if(f<n)r.fc=f;return[x.slice(0,n),r]};

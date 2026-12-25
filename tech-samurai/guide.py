@@ -212,6 +212,10 @@ def one(n, cik, s, q):
         c = g and re.match(r"\$([\d.]+) billion", s[g.end():])
         if g and c and "rev" in out: out["opm"] = round(float(g[1]) - float(c[1]) * 1e5 / (sum(out["rev"]) / 2), 1)
         else: miss.append("영업이익률")
+    if n == "브로드컴":                         # AI 반도체 매출 전망. 데이터센터용 반도체 차트에 쓴다
+        v, _ = find([r"expect (?:growth in |continued strength in )?(?:AI semiconductor revenue|semiconductor revenue from AI)\b[^.$]{0,80}?(?=\$)"], s)
+        if v: out["ai"] = v
+        else: miss.append("AI 반도체 매출")
     if n == "크라우드스트라이크":
         v, _ = find([r"Annual recurring revenue (?=\$[\d.,]+ - \$[\d.,]+ million)"], s)
         if v: out["arr"] = v
@@ -309,7 +313,7 @@ def actual():
     rev = {n: ser(D["rev"]["x"], v) for n, v in D["rev"]["s"].items()}
     for k in ("opt", "sto", "soft", "pow", "sek"): rev.update({n: ser(I[k]["x"], v) for n, v in I[k]["v"].items()})
     rev.update({n: ser(S["stocks"]["x"], v) for n, v in S["stocks"]["rev"].items()})
-    return {"rev": rev, "capex": {n: ser(D["capex"]["x"], v) for n, v in D["capex"]["s"].items()}, "dell": {"델 AI 서버": ser(I["dell"]["x"], I["dell"]["v"]["AI 서버"])},
+    return {"rev": rev, "capex": {n: ser(D["capex"]["x"], v) for n, v in D["capex"]["s"].items()}, "ai": {n: ser(I["dc"]["x"], v) for n, v in I["dc"]["v"].items()}, "dell": {"델 AI 서버": ser(I["dell"]["x"], I["dell"]["v"]["AI 서버"])},
             "arr": {n: ser(S["arr"]["x"], v) for n, v in S["arr"]["v"].items()}, "rpo": {n: ser(S["stocks"]["x"], v) for n, v in S["stocks"]["rpo"].items()},
             "op": {n: ser(D["op"]["x"], v) for n, v in D["op"]["s"].items()}}
 
@@ -325,7 +329,7 @@ def spread(left, total):
 
 def calc(d, A, asof=None):
     """asof: 그 분기 발표까지만 안다고 보고 계산(점검용)"""
-    g = {k: {} for k in ("rev", "capex", "dell", "opm", "azure", "arr", "rpo")}
+    g = {k: {} for k in ("rev", "capex", "dell", "opm", "azure", "arr", "rpo", "ai")}
     for n, h in d["r"].items():
         qs = sorted((q for q in h if not asof or key(q) <= key(asof)), key=key)
         if not qs or h[qs[-1]].get("off"): continue
@@ -338,7 +342,7 @@ def calc(d, A, asof=None):
             elif "rev" in r: put("rev", nx, mid(r["rev"]))
             if "opm" in r: put("opm", nx, r["opm"])
             if "azure" in r: put("azure", nx, mid(r["azure"]))
-            for k in ("arr", "rpo"):
+            for k in ("arr", "rpo", "ai"):
                 if k in r: put(k, nx, mid(r[k]))
             if n == "마이크로소프트" and "cap" in r and "ratio" in r: put("capex", nx, mid(r["cap"]) * r["ratio"][0] / r["ratio"][1])
         q, k, first = qs[-1], YEAR[n][0] if n in YEAR else "capex", YEAR[n][3] if n in YEAR else 1
@@ -362,7 +366,7 @@ def calc(d, A, asof=None):
         put(k, None, spread(left, t))
     # 지난 분기와 너무 다르면 잘못 읽은 것이다
     bad = []
-    for k in ("rev", "capex", "dell", "arr", "rpo"):
+    for k in ("rev", "capex", "dell", "arr", "rpo", "ai"):
         for n, v in g[k].items():
             a = A[k].get(n, {})
             for q in list(v):
