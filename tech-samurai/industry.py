@@ -2114,17 +2114,24 @@ def dello(d, raw):
         near = lambda k, n: any(re.search({"b": "backlog", "o": "order|booked", "s": "ship|revenue"}[k], s[max(0, m.start() - 90):m.end() + 60], re.I) and mil(m) == n
                                 for s in (pr.replace("half a billion dollars", "$0.5 billion"), R.get(q, "")) for m in re.finditer(AMT, s))
         A[q] = {**v, "c": [k for k in "bos" if v[k] is not None and not near(k, v[k])], "tr": bool(tr)}
+        # 분기별 주문·출하·잔고 막대그래프가 있는 자료면 그 숫자 묶음도 남긴다
+        g = re.search(r"((?:\dQ\d\d )+)((?:\$[\d.]+B ?)+)\1((?:\$[\d.]+B ?)+)\1((?:\$[\d.]+B ?)+).{0,900}ORDERS ?SHIPPED ?BACKLOG", pr)
+        if g: A[q]["g"] = {k: [round(float(x) * 1000) for x in re.findall(r"\$([\d.]+)B", g[i])] for k, i in (("o", 2), ("s", 3), ("b", 4))}
         print("델 AI 서버", q, A[q], flush=True)
     qs = sorted(A, key=qkey)
+    show = lambda k, n: any(n in z.get("g", {}).get(k, []) for z in A.values())
+    # 4Q23 신규 주문은 그때는 증가율만 밝혔고, 뒤에 낸 그래프에 금액이 있다. 잔고에서 거꾸로 구한 값이 그래프에 있을 때만 쓴다
+    o = A["4Q23"]["b"] - A["3Q23"]["b"] + A["4Q23"]["s"]
+    if A["4Q23"]["o"] is None and show("o", o): A["4Q23"]["o"] = o
     for i, q in enumerate(qs):
         z, y = A[q], A[qs[i - 1]] if i else None
-        if any(z[k] is None for k in ("bos" if i > 1 else "bs")):
+        if any(z[k] is None for k in ("bos" if i else "bs")):
             if q == qs[-1] and not z["tr"]: continue            # 콜 원고는 며칠 뒤에 올라온다
             raise RuntimeError("델 %s: 못 읽은 숫자가 있음 %s" % (q, z))
-        if i > 1 and abs(y["b"] + z["o"] - z["s"] - z["b"]) > 300 + .02 * z["b"]: raise RuntimeError("델 %s: 수주잔고가 앞 분기와 안 맞음 %s %s" % (q, y, z))
+        if i and abs(y["b"] + z["o"] - z["s"] - z["b"]) > 300 + .02 * z["b"]: raise RuntimeError("델 %s: 수주잔고가 앞 분기와 안 맞음 %s %s" % (q, y, z))
     N = (("수주잔고", "b"), ("신규 주문", "o"), ("출하", "s"))
     t = table({n: {q: A[q][k] for q in qs if A[q][k] is not None} for n, k in N}, 1)
-    t["c"] = {n: [q for q in qs if k in A[q]["c"]] for n, k in N}
+    t["c"] = {n: [q for q in qs if k in A[q]["c"] and not show(k, A[q][k])] for n, k in N}
     d["dello"] = keep(d.get("dello"), t, "dello")
 
 
