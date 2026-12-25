@@ -146,8 +146,11 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys.path.insert(0,"tech-samurai"); import security as S, json
+    sys.path.insert(0,"probe3"); import security as S, json
     d={}; S.covpay(d); a=d["covpay"]; print("SEED",json.dumps(a))
-    c={"covpay":{k:v[:27] for k,v in a.items()}}; print("START",c["covpay"]["x"][-1])
+    c={"covpay":{k:v[:29] for k,v in a.items()}}; print("START",c["covpay"]["x"][-1])
     S.covpay(c); b=c["covpay"]; print("REPLAY",json.dumps(b)); print("SAME",a==b)
+    e=json.load(open("probe3/security.json")); g={"cov":{k:v[:-2] for k,v in e["cov"].items()}}; S.cov(g); print("COV",g["cov"]==e["cov"],g["cov"]["x"][-1],g["cov"]["avg"][-2:],g["cov"]["med"][-2:])
+    p=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",S.get(S.VEEAM%(3,2026),headers=S.BR).decode("utf-8","replace")))
+    for m in list(re.finditer(r"(?i)(methodolog|based on|cases (?:handled|managed)|sample|terms of use|terms of service|reproduc)",p))[:14]: print("  ~",p[max(0,m.start()-150):m.end()+200])
 globals()[sys.argv[1]]()
