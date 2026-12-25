@@ -55,11 +55,11 @@ header>div{padding:10px}.brand{font-size:20px;gap:8px}.brand img{width:36px;heig
 <script>{
 const PAL=['#FFCB05','#5B9BD5','#ED7D31','#6FB59A','#B58BD9','#E58A9B'],D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),tip=$('tip'),M=$('m'),mob=()=>innerWidth<=600;
 $('day').textContent=D.day.replaceAll('-','.')+' 갱신';
-const ql=i=>i%4+1+'Q'+(18+(i>>2)),N0=v=>v==null,pc=v=>(Math.round(v)<0?'−':'')+Math.abs(Math.round(v)).toLocaleString();
+let YR=4;const ql=i=>i%YR+1+(YR==4?'Q':'H')+(18+Math.floor(i/YR)),N0=v=>v==null,pc=v=>(Math.round(v)<0?'−':'')+Math.abs(Math.round(v)).toLocaleString();
 const f=(v,d=1)=>{const a=Math.abs(v);return(v<0?'−':'')+(a>=9.95?Math.round(a).toLocaleString():a.toFixed(d))};
 /* 막대 위 글자: 칸 폭에 맞춘 크기 */
 const fit=(sz,sw,L)=>Math.min(sz,sw*(L.some(t=>t.includes(','))?.94:1.03)/(Math.max(1,...L.map(t=>t.length))*.56));
-const yoyOf=S=>S.map((v,i)=>!N0(v)&&S[i-4]>0?(v/S[i-4]-1)*100:null);
+const yoyOf=S=>S.map((v,i)=>!N0(v)&&S[i-YR]>0?(v/S[i-YR]-1)*100:null);
 const COL=['#FFCB05','#ED7D31','#5B9BD5','#6FB59A','#B58BD9','#E58A9B'],GRAY='#A9B4BF',OLD='#5d6b78';
 const T3={inv:['재고','재고 ÷ 분기 매출 (%)'],ord:['수주잔고','수주잔고 ÷ 최근 1년 매출 (배)'],opi:['영업이익','영업이익률 (%)']};
 /* 받침에 맞는 조사 */
@@ -145,7 +145,7 @@ function driver(P){const L=P[0][1].length;let e=L-1;while(e>0&&P.every(p=>N0(p[1
  return(sh>100?`${j(top[0],'이','가')} 성장을 이끌고, 나머지는 합쳐서 줄어듦`:`늘어난 매출의 ${sh}%가 ${top[0]}`)+at}
 function list(){document.title='Keychart Samurai · 키차트사무라이';M.innerHTML=`<div class="list">${D.cos.map(c=>`<a class="card" href="#${c.k.replace(':','-')}"><b>${c.name}</b><small>${c.desc}</small><p>${c.deep?c.deep.what:verdict(c)}</p>${mini(c)}</a>`).join('')}</div>`}
 let usd=false;
-function page(c){const at=D.cos.indexOf(c),go=k=>D.cos[(at+k+D.cos.length)%D.cos.length],h=x=>'#'+x.k.replace(':','-');document.title=c.name+' · 키차트사무라이';
+function page(c){YR=c.half?2:4;const at=D.cos.indexOf(c),go=k=>D.cos[(at+k+D.cos.length)%D.cos.length],h=x=>'#'+x.k.replace(':','-');document.title=c.name+' · 키차트사무라이';
  const fx=usd&&c.fx,cv=S=>fx?S.map((v,i)=>N0(v)||!fx[i]?null:v/fx[i]):S;
  const C={...c,rev:cv(c.rev),x:cv(c.x),seg:c.seg.map(s=>[s[0],cv(s[1])])},{n,ry,R,e}=calc(C),X=T3[c.third],p=c.px,cu={JPY:'엔',USD:'달러'}[c.cur]||' '+c.cur;
  let ci=0;const P=C.seg.map(s=>[s[0],s[1],s[0]=='옛 구분'?OLD:s[0]=='기타'?GRAY:COL[ci++]]);
@@ -158,7 +158,7 @@ ${c.fx?`<div class="cu"><button aria-pressed="${!usd}">${c.cur}</button><button 
 ${dp?dp[0]:`<section><div class="q">얼마나 크나</div><h2>${N0(ry[n-1])?'매출':`매출 YoY ${sg(ry[n-1])}${N0(ry[n-2])?'':`, 직전 분기엔 ${sg(ry[n-2])}`}`} <small>(${u1[1]})</small></h2><div id="c1"></div></section>
 <section><div class="q">뭐가 끌고 가나</div><h2>${driver(P)} <small>(${u2[1]})</small></h2><div class="lg" id="l2"></div><div id="c2"></div></section>
 <section><div class="q">${c.third=='opi'?'얼마나 남기나':c.third=='ord'?'앞으로 할 일은 얼마나 쌓였나':'재고는 쌓이나'}</div><h2>${h3} <small>(${u3[1]})</small></h2><div id="c3"></div></section>`}
-<footer>자료: ${c.k[0]=='u'?'회사 SEC 공시':'회사 결산단신·공시'}, 어닝사무라이 집계. 분기는 실제 달력 기준(1Q26 = 2026년 1~3월에 가장 가까운 분기).<br>YoY·비율·PER은 자체 계산.${p&&!c.deep?` PER은 ${p.fy} 결산 예상 이익 기준, 주가는 ${p.d.replaceAll('-','.')} 기준.`:''}${c.fx?' USD는 분기별 환율로 환산.':''}${c.k=='jp:7806'?' 재고는 완제품만.':''}${c.deep?'<br>'+c.deep.foot+'<br>사진: 회사 공식 자료. 판정 기준일 '+c.deep.judged+'.':''} 투자 권유 아님.</footer>`;
+<footer>자료: ${c.k[0]=='u'?'회사 SEC 공시':'회사 결산단신·공시'}, 어닝사무라이 집계. ${c.half?'회사가 반기 실적만 발표(1H26 = 2026년 1~6월)':'분기는 실제 달력 기준(1Q26 = 2026년 1~3월에 가장 가까운 분기)'}.<br>YoY·비율·PER은 자체 계산.${p&&!c.deep?` PER은 ${p.fy} 결산 예상 이익 기준, 주가는 ${p.d.replaceAll('-','.')} 기준.`:''}${c.fx?' USD는 ${c.half?'반기':'분기'}별 환율로 환산.':''}${c.k=='jp:7806'?' 재고는 완제품만.':''}${c.deep?'<br>'+c.deep.foot+'<br>사진: 회사 공식 자료. 판정 기준일 '+c.deep.judged+'.':''} 투자 권유 아님.</footer>`;
  redraw=[];const off=new Set();
  if(dp)dp[1].forEach(r=>r());else{
  mount('c1',n,duo(C.rev,ry,'매출',u1,'YoY (%)',0,n));const g2=mount('c2',n,stack(P,off,u2,n));mount('c3',n,duo(C.x,R,X[0],u3,X[1],c.third=='ord',n));
@@ -167,7 +167,7 @@ ${dp?dp[0]:`<section><div class="q">얼마나 크나</div><h2>${N0(ry[n-1])?'매
 /* 깊은 화면: deep/회사.json 의 순서대로 */
 function deepPage(c,C,P){const o=c.deep,S=o.s,N=o.N,fx=usd?S.fxq:null,cv=V=>fx?V.map((v,i)=>N0(v)||!fx[i]?null:v/fx[i]):V;
  const li=V=>{let i=V.length-1;while(i>0&&N0(V[i]))i--;return i},sg=v=>{const r=Math.round(v);return(r>0?'+':'')+pc(r)+'%'};
- const X=h=>h.replace(/\{(\w+)\|(\w+)\}/g,(_,k,w)=>{const V=S[k],i=li(V),v=V[i];return w=='y'||w=='s'?sg(w=='y'&&S[k+'y']?S[k+'y'][li(S[k+'y'])]:v):w=='p'?pc(v)+'%':w=='p4'?pc(V[i-4])+'%':w=='bn'?f(v/1e9):w=='avg'?f(V.filter(x=>!N0(x)).reduce((a,b)=>a+b)/V.filter(x=>!N0(x)).length):f(v)});
+ const X=h=>h.replace(/\{(\w+)\|(\w+)\}/g,(_,k,w)=>{const V=S[k],i=li(V),v=V[i];return w=='y'||w=='s'?sg(w=='y'&&S[k+'y']?S[k+'y'][li(S[k+'y'])]:v):w=='p'?pc(v)+'%':w=='p4'?pc(V[i-YR])+'%':w=='bn'?f(v/1e9):w=='avg'?f(V.filter(x=>!N0(x)).reduce((a,b)=>a+b)/V.filter(x=>!N0(x)).length):f(v)});
  const uu=V=>unit(V,c,fx),first=(...L)=>Math.max(0,Math.min(...L.map(V=>V.findIndex(v=>!N0(v))).filter(i=>i>=0))),CL={높음:'b','매우 높음':'b',중간:'m',낮음:'g',전진:'g',후퇴:'b',보류:'m',좋음:'g',나쁨:'b'};
  let H='',id=0;const run=[];
  for(const[sn,B]of o.sections){H+=`<div class="sec">${sn}</div>`;for(const b of B){const k='d'+id++;let un='',body='';

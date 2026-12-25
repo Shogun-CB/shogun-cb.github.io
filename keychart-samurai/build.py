@@ -82,13 +82,20 @@ def load_px(keys):
 
 
 # ── 분기 ───────────────────────────────────────────────────────
+YR = 4                                   # 한 해에 몇 번 실적을 내나. 반기만 내는 홍콩 회사는 2 (companies.json 의 "half")
+
+
 def qn(label):
-    m = re.fullmatch(r"([1-4])Q(\d\d)", label)
-    return (int(m[2]) - 18) * 4 + int(m[1]) - 1 if m else None
+    m = re.fullmatch(r"([1-4])Q(\d\d)" if YR == 4 else r"([12])H(\d\d)", label)
+    return (int(m[2]) - 18) * YR + int(m[1]) - 1 if m else None
 
 
 def ql(n):
-    return f"{n % 4 + 1}Q{18 + n // 4}"
+    return f"{n % YR + 1}{'Q' if YR == 4 else 'H'}{18 + n // YR}"
+
+
+def fxm(i):                              # 그 분기(반기)의 끝 달
+    return f"{2018 + i // YR}-{(i % YR + 1) * 12 // YR:02d}"
 
 
 def end_q(day):
@@ -215,11 +222,11 @@ def deep(c, out, pts, d, inv, px, capex, today):
             if b["t"] == "biz":
                 b["html"] = re.sub(r"\s*\n\s*", " ", (HERE / f"deep/{c['k'].replace(':', '-')}.html").read_text(encoding="utf-8"))
     k, n = c["k"], out["n"]
-    N = max(n, qn(f"{(int(today[5:7]) - 1) // 3 + 1}Q{today[2:4]}") + 1)
+    N = max(n, (int(today[2:4]) - 18) * YR + (int(today[5:7]) - 1) * YR // 12 + 1)
     arr = lambda m: [m.get(ql(i)) for i in range(N)]
     rat = lambda a, b, m=100: [x / y * m if x is not None and y else None for x, y in zip(a, b)]
-    yoy = lambda a: [(a[i] / a[i - 4] - 1) * 100 if i > 3 and a[i] is not None and (a[i - 4] or 0) > 0 else None for i in range(N)]
-    ttm = lambda a: [sum(a[i - 3:i + 1]) if i > 2 and None not in a[i - 3:i + 1] else None for i in range(N)]
+    yoy = lambda a: [(a[i] / a[i - YR] - 1) * 100 if i >= YR and a[i] is not None and (a[i - YR] or 0) > 0 else None for i in range(N)]
+    ttm = lambda a: [sum(a[i - YR + 1:i + 1]) if i >= YR - 1 and None not in a[i - YR + 1:i + 1] else None for i in range(N)]
     end = lambda a: next((v for v in reversed(a) if v is not None), None)
     S = {x: v if qn(next(iter(v))) is None else arr(v) for x, v in o["s"].items()}      # 분기가 아닌 시점 이름은 그대로 둔다
     mix = lambda a, b: [x if x is not None else y for x, y in zip(a or [None] * N, b)]   # 옮겨 적은 값(정정·재분류)이 먼저
@@ -254,7 +261,7 @@ def deep(c, out, pts, d, inv, px, capex, today):
         S[x] = mix(S.get(x), do[f](*a))
     if out["cur"] != "USD":
         fx = d["fx"][out["cur"]]
-        S["fxq"] = [fx.get(f"{2018 + i // 4}-{i % 4 * 3 + 3:02d}") for i in range(N)]
+        S["fxq"] = [fx.get(fxm(i)) for i in range(N)]
     # PER: 미국은 최근 네 분기 실제 EPS, 일본은 회사 예상 순이익 ÷ 주식 수
     a, e4 = d["ann"].get(k) or {}, ((d["fin"][k].get("eps") or {}).get("done") or [])[-4:]
     fc = d["fcst"].get(k) or {}
@@ -285,12 +292,14 @@ def deep(c, out, pts, d, inv, px, capex, today):
 
 # ── 회사 하나 ──────────────────────────────────────────────────
 def company(c, d, px, inv, names, capex, today):
+    global YR
+    YR = 2 if c.get("half") else 4
     k = c["k"]
     fin = d["fin"][k]
     pts = [p for p in fin["points"] if qn(p[0]) is not None and p[1] is not None]
     n = max(qn(p[0]) for p in pts) + 1
     out = {"k": k, "name": c.get("name") or names[k][0], "desc": c.get("desc") or d["descKo"].get(k, ""), "cur": fin["cur"], "n": n,
-           "rev": line(pts, 1, n), "third": c["third"]}
+           "rev": line(pts, 1, n), "third": c["third"], **({"half": 1} if c.get("half") else {})}
     # 뭐가 끌고 가나: 지금도 쓰는 구분만 색을 주고, 없어진 구분은 하나로 묶는다
     s = d[c["by"]][k]
     rows = {x: line(s["pts"], i + 1, n) for i, x in enumerate(s["names"])}
@@ -315,7 +324,7 @@ def company(c, d, px, inv, names, capex, today):
         raise ValueError(f"세 번째 차트가 비었음: {c['third']}")
     if fin["cur"] != "USD":              # 분기 환율(1달러에 몇)
         fx = d["fx"][fin["cur"]]
-        out["fx"] = [fx.get(f"{2018 + i // 4}-{i % 4 * 3 + 3:02d}") for i in range(n)]
+        out["fx"] = [fx.get(fxm(i)) for i in range(n)]
     p, a = px.get(k), d["ann"].get(k)
     if p:
         out["px"] = {"d": p[0], "p": p[1], "hi": p[7]}
@@ -374,6 +383,8 @@ def main():
             cos.append(o)
     if bad > len(cfg) / 2:
         sys.exit("절반 넘게 실패 — 지난 화면을 그대로 둔다")
+    global YR
+    YR = 4
     dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     site = dump({"day": today, "cos": cos})
     (HERE / "data/inv.json").write_text(json.dumps(inv, ensure_ascii=False, indent=0), encoding="utf-8")
