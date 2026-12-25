@@ -1874,8 +1874,7 @@ def avgo(raw):
             if f and int(f[1]) != int(q[0]) % 4 + 1: raise RuntimeError("브로드컴 %s: 다른 분기 문장 %s" % (q, s[-200:]))
             z = re.split(r",? and infrastructure", s[m.start():])[0]
             a, b = re.search(r"\$([\d.]+) billion", z), re.search(r"(\d+)(?:%| percent) year[- ]o[vn]e?r?[- ]year", z)
-            v, g = a and float(a[1]) * 1e9, b and int(b[1])
-            break
+            if a or b: v, g = a and round(float(a[1]) * 1e9), b and int(b[1]); break
         # 25년부터는 매 분기 적었다. 24년 9월·12월 발표에는 그 분기 숫자가 없다
         if v is None and g is None and day > "2025": raise RuntimeError("브로드컴 %s %s: AI 매출 문장을 못 찾음" % (q, day))
         A[acc] = [q, v, g]
