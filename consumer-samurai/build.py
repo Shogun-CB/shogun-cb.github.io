@@ -1,15 +1,12 @@
 #!/usr/bin/env python3
-"""web/ 와 data/ 를 한 파일 index.html 로 묶는다. --private 는 밖에 올리면 안 되는 자료(private/)까지 넣은 개인용 파일을 따로 만든다."""
-import base64, json, pathlib, sys
+"""web/ 와 data/ 를 한 파일 index.html 로 묶는다."""
+import base64, json, pathlib
 
 R = pathlib.Path(__file__).resolve().parent
 rd = lambda p: (R / p).read_text(encoding='utf-8')
 D = {'fin': json.loads(rd('data/fin.json')), 'exp': json.loads(rd('data/jp_exports.json')), 'ctry': json.loads(rd('data/jp_countries.json')),
      'us': json.loads(rd('data/us_imports.json')), 'fx': json.loads(rd('data/fx.json')), 'trend': json.loads(rd('data/trends.json')),
-     'box': json.loads(rd('data/casio_box.json'))}
-priv = '--private' in sys.argv
-if priv:
-    D['ship'] = json.loads(rd('private/ship.json'))
+     'box': json.loads(rd('data/casio_box.json')), 'ship': json.loads(rd('data/shipments.json'))}
 icon = 'data:image/png;base64,' + base64.b64encode((R / 'samurai-icon.png').read_bytes()).decode()
 html = f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -26,6 +23,6 @@ html = f'''<!DOCTYPE html>
 const D={json.dumps(D, ensure_ascii=False, separators=(',', ':'))};
 {rd('web/engine.js')}{rd('web/page.js')}</script></body></html>
 '''
-out = R / ('private/index.html' if priv else 'index.html')
+out = R / 'index.html'
 out.write_text(html, encoding='utf-8')
 print(out, len(html) // 1024, 'KB')

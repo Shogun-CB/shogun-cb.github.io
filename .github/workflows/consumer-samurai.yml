@@ -1,5 +1,5 @@
 name: 컨슈머사무라이
-# 일본 시계 3사 결산(TDnet), 일본 시계 수출(재무성), 미국 시계 수입(통계국), 환율, 검색량을 하루 두 번 받는다
+# 일본 시계 3사 결산(TDnet), 일본 시계 수출(재무성), 미국 시계 수입(통계국), 환율, 검색량, 미국 법인 선적을 하루 두 번 받는다
 on:
   schedule:
     - cron: "17 9 * * *"     # 18:17 KST. 일본 결산은 장 마감 뒤에 많이 나온다
@@ -35,6 +35,7 @@ jobs:
       - {id: exp, name: 일본 수출, continue-on-error: true, run: "python3 -u consumer-samurai/scripts/jp_exports.py ${{ inputs.all && '--all' || '' }}"}
       - {id: us, name: 미국 수입, continue-on-error: true, run: python3 -u consumer-samurai/scripts/us_imports.py}
       - {id: misc, name: 환율·검색량, continue-on-error: true, run: python3 -u consumer-samurai/scripts/misc.py}
+      - {id: ship, name: 미국 선적, continue-on-error: true, run: python3 -u consumer-samurai/scripts/shipments.py}
       - name: 올리기
         run: |
           D=consumer-samurai
@@ -55,5 +56,5 @@ jobs:
           done
           exit 1
       - name: 못 받은 것이 있으면 실패로 남기기
-        if: steps.fin.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.us.outcome == 'failure' || steps.misc.outcome == 'failure'
+        if: steps.fin.outcome == 'failure' || steps.exp.outcome == 'failure' || steps.us.outcome == 'failure' || steps.misc.outcome == 'failure' || steps.ship.outcome == 'failure'
         run: exit 1
