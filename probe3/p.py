@@ -146,17 +146,18 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import json
     sys.path.insert(0,"probe3"); import industry as A
-    P={}; g0=A.get
-    def G(u,*a,**k):
-        P[u]=b=g0(u,*a,**k); return b
-    A.get=G; d={}; r={}; A.beige(d,r); print("OUT",json.dumps([d["beige"],r["beige"]],ensure_ascii=False,separators=(",",":")))
-    for u,b in P.items():
-        m=re.search(r"beigebook(20\d{4})-(\w[\w-]*)\.htm",u)
-        if not m or m[1] not in("202611","202504","202405"): continue
-        h=b.decode("utf-8","replace"); t=re.sub(r"\s+"," ",A.html.unescape(re.sub(r"<[^>]+>"," ",h[h.index('id="article"'):])))
-        for s in re.split(r"(?<=[.!?]) ",t):
-            if any(re.search(w,s) for w in A.FEDW.values()): print("S",m[1],m[2],s[:330])
-    print("DIFF raw old AI", {m:v["AI"] for m,v in r["beige"].items() if m<"202401" and v["AI"]})
+    for y in range(2018,2024):
+        h=A.get(A.FED+"beigebook%d.htm"%y).decode("utf-8","replace")
+        for m in sorted(set(re.findall(r"/monetarypolicy/beigebook(20\d{4})(?:-summary)?\.htm",h))):
+            t=A.get(A.FED+"beigebook%s.htm"%m).decode("utf-8","replace")
+            c=re.split(r"<h4>\s*(?:Federal Reserve Bank of\s+)+",t)[1:]
+            b=[k[:14] for k in c]; miss=[d for d in A.FEDD if not any(k.startswith(d) and len(k)>4000 for k in c)]
+            if miss:
+                print(m,miss,[len(k) for k in c])
+                for d in miss:
+                    for k in list(re.finditer(re.escape(d).replace(r"\ ",r"(?:\s|&nbsp;)*"),t)):
+                        z=t[max(0,k.start()-60):k.end()+30]
+                        if "<h" in z: print("   ",repr(z))
+    print("done")
 globals()[sys.argv[1]]()
