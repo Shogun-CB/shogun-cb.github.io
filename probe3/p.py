@@ -146,11 +146,20 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import json,io,contextlib
-    sys.path.insert(0,"probe3"); import industry as A
-    seed=json.load(open("probe3/beige_seed.json"))
-    r={"beige":{k:v for k,v in seed.items() if k not in ("2026-11","2026-10","2021-06")}}; d={}
-    t=time.time(); A.beige(d,r); print("refetched",round(time.time()-t,1),"same",r["beige"]==seed,len(r["beige"]),[ (n,v[-3:]) for n,v in d["beige"]["v"].items()])
+    import json,urllib.request,collections,time
+    def g(u):
+        r=urllib.request.Request(u,headers={"User-Agent":"tech-samurai"}); t=time.time(); b=urllib.request.urlopen(r,timeout=100).read(); print(u,len(b),round(time.time()-t,1)); return json.loads(b)
+    j=g("https://vercel.com/api/ai/leaderboard-export?dataset=labs&modality=all&from=2025-10-01")
+    print({k:v for k,v in j.items() if k!="rows"}, len(j["rows"]), j["rows"][:3])
+    R=j["rows"]; print(collections.Counter((r["metric"],r["modality"]) for r in R))
+    out={}
+    for m in ("spend","tokens","requests"):
+        d=collections.defaultdict(dict)
+        for r in R:
+            if r["metric"]==m: d[r["date"]][r["name"]]=r["share_percent"]
+        out[m]=d
+        ks=sorted(d); print(m,len(ks),ks[0],ks[-1],"sum",[round(sum(d[k].values()),1) for k in ks[::40]],"n",[len(d[k]) for k in ks[::40]])
+    print("OUT",json.dumps(out,ensure_ascii=False,separators=(",",":")))
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
