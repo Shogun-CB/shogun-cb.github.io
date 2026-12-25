@@ -6,8 +6,11 @@ const duo=(p,A,Z)=>{const w=$('<div class="duo"></div>'),pal={off:new Set(),list
  [A,Z].forEach(([t,u,src,o],i)=>{const c=$(`<div class="card hl"><h2>${t} <span>(${u})</span></h2><div class="chart"></div><div class="src"${i||src!=Z[2]?'':' hidden'}>자료: ${src}</div></div>`);w.append(c);if(i&&o.s.length>1){c.lg=$('<div class="lg"></div>');w.after(c.lg)}
   chart(c,{...o,nox:!i,lm,pal,h:H[i][0],hm:H[i][1],max:phone()?H[i][1]:H[i][0]})})};
 /* 통화: 엔으로 받은 자료를 그 분기(달)의 평균 환율로 나눈다 */
-let USD=0;
-const grp=(p,t,cur)=>{const g=$(`<section class="grp"><h3>${t}</h3></section>`);if(cur){const b=$(`<div class="cur2">${['JPY','mil USD'].map((n,i)=>`<button${i==USD?' class="on"':''} aria-pressed="${i==USD}">${n}</button>`).join('')}</div>`);[...b.children].forEach((k,i)=>k.onclick=()=>{if(USD==i)return;const y=k.getBoundingClientRect().top,n=[...document.querySelectorAll('.cur2')].indexOf(b);USD=i;KEEP={};for(const z in groups)KEEP[z]={a:groups[z].a,b:groups[z].b};go();KEEP={};const m=document.querySelectorAll('.cur2')[n];if(m)scrollBy(0,m.getBoundingClientRect().top-y)});g.append(b)}p.append(g);return g};
+let USD=0,QTR=0;
+/* 통화나 월별·분기를 바꿔도 다른 차트가 보던 기간과 화면 위치는 그대로 둔다 */
+const flip=(k,set)=>{const y=k.getBoundingClientRect().top,q='.cur2 button',n=[...document.querySelectorAll(q)].indexOf(k);set();KEEP={};for(const z in groups)KEEP[z]={a:groups[z].a,b:groups[z].b};go();KEEP={};const m=document.querySelectorAll(q)[n];if(m)scrollBy(0,m.getBoundingClientRect().top-y)};
+const sw=(names,at,set)=>{const b=$(`<div>${names.map((n,i)=>`<button${i==at?' class="on"':''} aria-pressed="${i==at}">${n}</button>`).join('')}</div>`);[...b.children].forEach((k,i)=>k.onclick=()=>i!=at&&flip(k,()=>set(i)));return b};
+const grp=(p,t,cur,per)=>{const g=$(`<section class="grp"><h3>${t}</h3></section>`);if(cur){const b=$('<div class="cur2"></div>');if(per)b.append(sw(['월별','분기'],QTR,i=>QTR=i));b.append(sw(['JPY','mil USD'],USD,i=>USD=i));g.append(b)}p.append(g);return g};
 const foot=(p,a)=>p.append($(`<div class="card foot">${a.map(([b,t])=>`<p><b>${b}</b> ${t}</p>`).join('')}</div>`));
 const mon=m=>m.slice(2,4)+'년 '+ +m.slice(5)+'월';
 const yoy=(v,k)=>Object.assign(v.map((x,i)=>x!=null&&v[i-k]>0?(x/v[i-k]-1)*100:null),{raw:v,k,d:0});
@@ -24,16 +27,6 @@ const Q3=(t,u,f,o={})=>[t,u,TD,{grp:'q',x:X,full:1,h:400,hm:360,s:each(f),...o}]
 const pair=(p,g,t,u,src,x,v,c,o={})=>{const big=Math.max(...v.filter(z=>z!=null));duo(p,[t,u,src,{grp:g,bar:1,x,def:36,defm:20,wide:big>=1e3,...o,s:[{n:t,c,v}]}],[t+' YoY','단위: %',src,{grp:g,x,f:pct,def:36,defm:20,wide:big>=1e3,names:false,s:[{n:'YoY',c,v:o.yoy||yoy(v,12)}]}])};
 /* 앞 12달은 YoY 를 내는 데만 쓰고 화면은 그 다음부터 */
 const from=(x,v,a)=>{const i=Math.max(0,x.findIndex(m=>m>=a));const y=yoy(v,12);return[x.slice(i).map(mon),v.slice(i),Object.assign(y.slice(i),{raw:v,k:12,d:i})]};
-
-/* 표: 줄 = 항목, 칸 = 날짜. 전체 복사는 처음부터 끝까지 엑셀에 그대로 붙는다 */
-function sheet(p,t,u,x,rows){const c=$(`<div class="card"><h2>${t} <span>(${u})</span></h2><div class="tb"><button class="pv">이전</button><button class="nx">다음</button><button class="cp">엑셀용 전체 복사</button></div><div class="bd"></div></div>`);p.append(c);
- const n=()=>phone()?4:9;let e=x.length;const f=(v,k)=>v==null?'':k=='%'?int(v)+'%':k=='0'?Math.round(v).toLocaleString():v.toFixed(1);
- const draw=()=>{const a=Math.max(0,e-n());c.querySelector('.pv').disabled=a==0;c.querySelector('.nx').disabled=e==x.length;
-  c.querySelector('.bd').innerHTML=`<table class="sheet"><colgroup><col class="k">${'<col>'.repeat(e-a)}</colgroup><thead><tr><th></th>${x.slice(a,e).map(q=>`<th>${q}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>r[1]?`<tr><th>${r[0]}</th>${r[1].slice(a,e).map((v,i)=>`<td${a+i==x.length-1?' class="now"':''}>${f(v,r[2])}</td>`).join('')}</tr>`:`<tr class="h"><th colspan="${e-a+1}">${r[0]}</th></tr>`).join('')}</tbody></table>`};
- c.querySelector('.pv').onclick=()=>{e=Math.max(Math.min(n(),x.length),e-n());draw()};c.querySelector('.nx').onclick=()=>{e=Math.min(x.length,e+n());draw()};
- const cp=c.querySelector('.cp');cp.onclick=async()=>{let h='';const s=['\t'+x.join('\t')].concat(rows.map(r=>{if(!r[1]){h=r[0];return h}return r[0]+'\t'+r[1].map(v=>v==null?'':r[2]=='%'?v.toFixed(2)+'%':+v.toFixed(3)).join('\t')})).join('\n');
-  try{await navigator.clipboard.writeText(s)}catch{const a=$('<textarea style="position:fixed;opacity:0"></textarea>');a.value=s;document.body.append(a);a.select();document.execCommand('copy');a.remove()}cp.textContent='복사됨';setTimeout(()=>cp.textContent='엑셀용 전체 복사',1500)};
- draw();c.redraw=draw}
 
 const SRC_JP='일본 재무성 무역통계',SRC_US='미국 통계국',LK={td:'<a href="https://www.release.tdnet.info/inbs/I_main_00.html">결산단신(TDnet)</a>',jp:'<a href="https://www.customs.go.jp/toukei/info/index.htm">일본 재무성 무역통계</a>',us:'<a href="https://www.census.gov/foreign-trade/data/IMDB.html">미국 통계국 수입 통계</a>',fx:'<a href="https://fred.stlouisfed.org/series/EXJPUS">세인트루이스 연준</a>'};
 const cutE=at('2Q21'),fyx=F.fy.slice(0,-1).concat(F.fy.at(-1)+' 전망');
@@ -76,9 +69,9 @@ const TABS=[['fin','전체 실적',p=>{
    pair(g,'e',`일본${to} ${n} 수출액`,USD?'단위: mil USD':big?'단위: bil JPY':'단위: mil JPY',sr,x,v2,c,{f:big||USD?two:int,yoy:y2});
    pair(g,'e',`일본${to} ${n} 수출량`,'단위: 만 개',sr,x,q2,c,{f:sm,u:'만 개',yoy:qy});
    card(g,`일본${to} ${n} 수출 단가`,USD?'단위: USD':z=='move'?'단위: 엔':'단위: 천 엔',sr,{grp:'e',x,def:36,defm:20,h:320,hm:280,names:false,...(z=='move'&&!USD?{f:int}:{}),s:[{n:'단가',c,v:p2}]})});
-  if(PICK=='W'){const g=grp(p,'나라별',1),qx=[],qm={};XM.forEach(m=>{const q=Math.ceil(+m.slice(5)/3)+'Q'+m.slice(2,4);if(!qm[q]){qm[q]=[];qx.push(q)}qm[q].push(m)});const xs=qx.filter(q=>qm[q].length==3),pal=[B,O,G,P,Y,V];
+  if(PICK=='W'){const g=grp(p,'나라별',1,1),qx=[],qm={};XM.forEach(m=>{const q=Math.ceil(+m.slice(5)/3)+'Q'+m.slice(2,4);if(!qm[q]){qm[q]=[];qx.push(q)}qm[q].push(m)});const xs=qx.filter(q=>qm[q].length==3),pal=[B,O,G,P,Y,V];
    [['mech','기계식 시계'],['quartz','쿼츠 시계'],['move','무브먼트']].forEach(([z,n])=>{if(!EX[z])return;const t=Object.keys(EX[z]).filter(c=>c!='W'&&CN[c]).map(c=>[c,L12.reduce((a,m)=>a+(EX[z][c][m]?.[0]||0),0)]).sort((a,b)=>b[1]-a[1]).slice(0,6);
-    card(g,`${n} 나라별 분기 수출액`,BU(),sr,{grp:'c',x:xs,full:1,h:440,hm:420,s:t.map(([c],i)=>({n:CN[c],c:{304:B,108:P,207:O,112:G,105:'#E04A50',601:V,123:T,103:K}[c]||pal[i],v:cq(xs.map(q=>qm[q].reduce((a,m)=>a+(EX[z][c][m]?.[0]||0),0)/1e6),xs)}))})})}
+    card(g,`${n} 나라별 ${QTR?'분기':'월별'} 수출액`,BU(),sr,{...(QTR?{grp:'c',x:xs,full:1}:{grp:'cm',x:XM.map(mon),def:24,defm:13}),f:two,h:440,hm:420,s:t.map(([c],i)=>({n:CN[c],c:{304:B,108:P,207:O,112:G,105:'#E04A50',601:V,123:T,103:K}[c]||pal[i],v:QTR?cq(xs.map(q=>qm[q].reduce((a,m)=>a+(EX[z][c][m]?.[0]||0),0)/1e6),xs):XM.map(m=>(EX[z][c][m]?.[0]||0)/(USD?1e3*FM(m):1e6))}))})})}
   foot(p,[['범위','일본 공장에서 나간 물량입니다. 카시오는 태국·중국 공장 비중이 커서 이 숫자에 덜 잡힙니다.'],['기계식','태엽으로 가는 자동·수동 손목시계입니다.'],['쿼츠','전지로 가는 손목시계입니다. 스마트워치도 들어갑니다.'],['네덜란드·홍콩·싱가포르','유럽과 아시아로 다시 나가는 물류 거점이라 실제 판매국과 다를 수 있습니다.'],['무브먼트','시계 안에 들어가는 구동 장치입니다. 시티즌의 미요타와 세이코가 다른 시계 회사에도 팝니다. 대부분 홍콩을 거쳐 나갑니다.'],['품목 번호','기계식 910121·910129·910221·910229 · 쿼츠 9101·9102의 11·12·19'+(EX.move?' · 무브먼트 9108':'')],['갱신','다음 달 28일쯤 새 달이 나옵니다.'],['출처',LK.jp]])}],
  ['us','미국 수입',p=>{
   const U=D.us,xm=Object.keys(U.W).sort(),a=grp(p,'미국이 사 간 손목시계');
@@ -94,16 +87,7 @@ const TABS=[['fin','전체 실적',p=>{
   const b=grp(p,'엔·달러 환율'),x=Object.keys(D.fx).sort(),[q,v,y]=from(x,x.map(m=>D.fx[m]),'2018-01');
   card(b,'1달러당 엔','단위: 엔, 월평균','세인트루이스 연준',{grp:'f',x:q,f:int,def:36,defm:20,h:340,hm:300,names:false,s:[{n:'엔',c:B,v}]});
   card(b,'1달러당 엔 YoY','단위: %','세인트루이스 연준',{grp:'f',x:q,f:pct,def:36,defm:20,h:300,hm:260,names:false,s:[{n:'YoY',c:B,v:y}]});
-  foot(p,[['검색량','다섯 검색어를 같은 자로 잰 값이라 서로 비교할 수 있습니다. 가장 높았던 주가 100이고, 그 주들을 달마다 평균 냈습니다.'],['환율','숫자가 커지면 엔이 싸진 것입니다. 세 회사 모두 해외 매출이 커서 엔이 싸지면 매출이 늘어납니다.'],['출처','<a href="https://trends.google.com/trends/">구글 트렌드</a> · '+LK.fx]])}],
- ['tab','표',p=>{
-  grp(p,'표',1);
-  const R=(n,f,k='')=>CO.map(([c,nm])=>[`${nm} ${n}`,f(F.co[c]),k]);
-  sheet(p,'3사 분기 실적',BU(),X,[['회사 전체'],...R('매출',c=>cq(c.rev)),...R('YoY',c=>cg(c.revY),'%'),...R('영업이익',c=>cq(c.op)),...R('OPM',c=>div(c.op,c.rev),'%'),...R('GPM',c=>div(c.gp,c.rev),'%'),...R('순이익',c=>cq(c.ni)),['시계부문'],...R('시계 매출',c=>cq(c.seg['시계'])),...R('시계 YoY',c=>cg(c.wY),'%'),...R('시계 영업이익',c=>cq(c.segop['시계'])),...R('시계 OPM',c=>div(c.segop['시계'],c.seg['시계']),'%')]);
-  const i=XM.findIndex(m=>m>=EX0),xs=XM.slice(i).map(m=>m.slice(2).replace('-','.')),jm=(z,c)=>ser(z,c,0).map((v,i)=>v==null?null:v/1e3/(USD?FM(XM[i]):1)),T=(z,n)=>{const cs=['W',...TOP.filter(c=>EX[z][c]).slice(0,11)];return[[n+' 수출액'],...cs.map(c=>[NM(c),jm(z,c).slice(i),USD?'':'0']),[n+' 수출액 YoY'],...cs.map(c=>[NM(c)+' YoY',yoy(jm(z,c),12).slice(i),'%'])]};
-  sheet(p,'일본 시계 월별 수출',USD?'단위: mil USD':'단위: mil JPY',xs,[...T('mech','기계식'),...T('quartz','쿼츠')]);
-  const U=D.us,xm=Object.keys(U.W).sort(),j=xm.findIndex(m=>m>='2018-01'),US=[['W','전체'],['JP','일본산'],['CH','스위스산'],['TH','태국산'],['CN','중국산']];
-  sheet(p,'미국 손목시계 월별 수입','단위: mil USD',xm.slice(j).map(m=>m.slice(2).replace('-','.')),[['수입액'],...US.map(([k,n])=>[n,xm.map(m=>U[k][m]/1e6).slice(j)]),['YoY'],...US.map(([k,n])=>[n+' YoY',yoy(xm.map(m=>U[k][m]),12).slice(j),'%'])]);
-  foot(p,[['분기','실제 달력 분기입니다. 3Q26은 2026년 7~9월입니다.'],['출처',LK.td+' · '+LK.jp+' · '+LK.us]])}]];
+  foot(p,[['검색량','다섯 검색어를 같은 자로 잰 값이라 서로 비교할 수 있습니다. 가장 높았던 주가 100이고, 그 주들을 달마다 평균 냈습니다.'],['환율','숫자가 커지면 엔이 싸진 것입니다. 세 회사 모두 해외 매출이 커서 엔이 싸지면 매출이 늘어납니다.'],['출처','<a href="https://trends.google.com/trends/">구글 트렌드</a> · '+LK.fx]])}]];
 
 /* 업종이 늘면 여기에 한 줄씩 더한다: [주소, 이름, 탭들] */
 const MENU=[['watch','시계',TABS]];

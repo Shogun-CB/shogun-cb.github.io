@@ -11,7 +11,7 @@ icon = 'data:image/png;base64,' + base64.b64encode((R / 'samurai-icon.png').read
 html = f'''<!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Consumer Samurai · 컨슈머 사무라이</title>
-<meta name="claude:search" content="일본 시계 3사(세이코·시티즌·카시오) 실적과 시계부문을 한 차트에서 비교하고, 일본 시계 수출, 미국 시계 수입, 지샥 판매량, 검색량, 엔·달러 환율을 시계열로 보는 어두운 배경의 차트 페이지. 엑셀로 복사할 수 있는 표가 있다."><link rel="icon" href="{icon}">
+<meta name="claude:search" content="일본 시계 3사(세이코·시티즌·카시오) 실적과 시계부문을 한 차트에서 비교하고, 일본 시계 수출, 미국 시계 수입, 지샥 판매량, 검색량, 엔·달러 환율을 시계열로 보는 어두운 배경의 차트 페이지."><link rel="icon" href="{icon}">
 <meta name="description" content="세이코·시티즌·카시오 실적과 시계부문, 일본 시계 수출, 미국 시계 수입, 지샥 판매량, 구글 검색량">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@500;700;800&display=swap" rel="stylesheet">
