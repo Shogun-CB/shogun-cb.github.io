@@ -148,18 +148,13 @@ def ord():
 def jp():
     sys.path.insert(0,"tech-samurai");import industry as I
     from live import filing
-    f=json.loads(get("https://data.sec.gov/api/xbrl/companyfacts/CIK0001596532.json",t=60))["facts"]["us-gaap"]
-    for k in f:
-        if re.search("ContractWithCustomerLiab|DeferredRevenue|PurchaseObl|PurchaseComm|UnrecordedUncond|OtherCommitment",k):
-            r=[z for u in f[k]["units"].values() for z in u]
-            print("##",k,len(r)); s={}
-            for z in r: s.setdefault(z["end"],{}).setdefault((z.get("start"),z["val"]),(z["form"],z["filed"]))
-            for e in sorted(s)[-26:]: print("  ",e,list(s[e])[:4])
-    for z in I.sec_docs(1596532,("10-Q","10-K")):
-        if z[1]<"2018-04": continue
-        t=I.flat(filing(1596532,z[3])); time.sleep(.2)
-        t=re.sub(r"[‘’]","'",t)
-        S=[s for s in re.split(r"\.(?!\d)",t) if re.search(r"purchase (commitment|obligation)|contractual commitment|non-?cancel",s,re.I) and re.search(r"\$ ?[\d.]+ (b|m)illion",s)]
-        D=[s for s in re.split(r"\.(?!\d)",t) if re.search(r"deferred revenue",s,re.I) and re.search(r"\$ ?[\d.]+ billion|\$ ?[\d.]+ million",s)]
-        print("=====",z[0],z[2]);[print("  P",s.strip()[-420:]) for s in S[:4]];[print("  D",s.strip()[-300:]) for s in D[:2]]
+    for tag in ("PurchaseCommitmentRemainingMinimumAmountCommitted","ContractWithCustomerLiability","DeferredRevenue"):
+        s={}
+        for z in I.concept(1596532,tag):
+            if z["end"]>="2018": s.setdefault(z["end"],set()).add(z["val"])
+        print(tag,len(s),{k:[round(x/1e6) for x in v] for k,v in sorted(s.items())})
+    for z in I.sec_docs(1596532,("10-Q","10-K"))[-3:]:
+        t=re.sub(r"[‘’]","'",I.flat(get("https://www.sec.gov/Archives/edgar/data/1596532/%s/%s"%(z[3].replace("-",""),z[4]),t=60)))
+        print("=====",z[2])
+        for m in list(re.finditer(r"purchase commitments|deferred revenue balance|[Pp]roduct deferred|customer acceptance",t))[:14]: print(" ..",t[max(0,m.start()-250):m.end()+300])
 globals()[sys.argv[1]]()
