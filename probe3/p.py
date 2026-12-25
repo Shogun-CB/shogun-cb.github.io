@@ -147,17 +147,12 @@ def ord():
         except Exception as e: print("@@ERR",n,e)
 def jp():
     sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); from live import filing; import industry as I
-    try:
-        j=json.loads(I.get("https://data.sec.gov/api/xbrl/companyconcept/CIK0000936395/us-gaap/RevenueRemainingPerformanceObligation.json"))
-        for u,v in j["units"].items():
-            s={}
-            for z in v: s.setdefault(z["end"],set()).add((z["val"],z["form"],z["filed"]))
-            for k in sorted(s): print("X",k,sorted(s[k],key=lambda a:a[2])[:3])
-    except Exception as e: print("ERR",e)
-    D=[x for x in I.sec_docs(936395,("10-Q","10-K")) if x[1]>="2018-12"]
-    for x in D:
-        t=re.sub(r"[\s\u200b\xa0]+"," ",I.flat(filing(936395,x[3]))); time.sleep(.12)
-        print("==",x[0],x[1],x[2])
-        for p,n in ((r"(?i)remaining performance obligations?[^.]{0,200}\$ ?[\d.,]+ (?:billion|million)",330),(r"(?i)aggregate amount of (?:RPO|transaction)",300),(r"(?i)backlog was (?:approximately )?\$|backlog of (?:approximately )?\$|order backlog[^.]{0,80}\$",230)):
-            for m in list(re.finditer(p,t))[:1]: print("  |",t[max(0,m.start()-40):m.start()+n])
+    print(I.cal("2026-10-31"),I.cal("2026-08-01"),I.cal("2026-05-02"),I.cal("2024-11-02"),I.cal("2026-01-31"))
+    x=[x for x in I.sec_docs(936395,("10-K",))][-1]
+    t=re.sub(r"[\s\u200b\xa0]+"," ",I.flat(filing(936395,x[3]))); print(x[:3])
+    for p,n in ((r"aggregate amount of RPO",900),(r"(?i)backlog",700),(r"(?i)cloud provider[^.]{0,120}%",400)):
+        e=0
+        for m in re.finditer(p,t):
+            if m.start()<e: continue
+            e=m.start()+n; print("  |",p[:10],"|",t[max(0,m.start()-(900 if "aggreg" in p else 250)):e]); 
 globals()[sys.argv[1]]()
