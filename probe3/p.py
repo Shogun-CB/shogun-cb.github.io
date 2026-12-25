@@ -146,12 +146,10 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    s = urllib.request.urlopen(urllib.request.Request("https://epoch.ai/data/cve/cve_monthly_by_cna.csv", headers=UA), timeout=60).read().decode()
-    E = collections.Counter()
-    for r in csv.DictReader(io.StringIO(s)):
-        E[r["cna"], r["month"], "S" if r["severity"] in ("CRITICAL", "HIGH") else "U" if r["severity"] == "UNKNOWN" else "O"] += int(r["count"])
-    ms = sorted({k[1] for k in E}); cn = sorted({k[0] for k in E})
-    print(ms[0], ms[-1])
-    for c in cn:
-        print("C", c, "| U%", {y: "%d/%d" % (sum(E[c, m, "U"] for m in ms if m[:4] == y), sum(E[c, m, q] for m in ms if m[:4] == y for q in "SOU")) for y in ("2022", "2023", "2024", "2025", "2026")}, "| U24", [E[c, m, "U"] for m in ms if m[:4] == "2024"], "| S", [E[c, m, "S"] for m in ms if m >= "2024-01"])
+    B="https://www.ons.gov.uk"
+    P="/economy/economicoutputandproductivity/output/datasets/businessinsightsandimpactontheukeconomy"
+    for u in (B+P+"/data", B+P, B+"/businessindustryandtrade/business/businessservices/articles/artificialintelligenceinukbusinesses/2023to2026/data", "https://api.beta.ons.gov.uk/v1/data?uri="+P):
+        try:
+            r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60); t=r.read().decode("utf-8","replace"); print("==",u,r.status,len(t)); print(t[:1800] if t[:1]=="{" else re.findall(r'href="([^"]+(?:xlsx|csv|/current|previous)[^"]*)"',t)[:20])
+        except Exception as e: print("==",u,repr(e)[:200])
 globals()[sys.argv[1]]()
