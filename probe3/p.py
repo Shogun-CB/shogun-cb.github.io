@@ -147,11 +147,12 @@ def ord():
         except Exception as e: print("@@ERR",n,e)
 def jp():
     sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); from live import filing; import industry as I
-    D=I.sec_docs(820313,("8-K","10-Q","10-K"))
-    for x in D:
-        if x[1]<"2024-06" or (x[0]=="8-K" and "2.02" not in x[5]): continue
-        t=re.sub(r"[\s\u200b\xa0]+"," ",I.flat(filing(820313,x[3]))); time.sleep(.15)
-        h=[t[max(0,m.start()-130):m.start()+330] for m in re.finditer(r"(?i)book-to-bill|orders (?:of|were|increased|reached|totaled)|record orders|new orders|unfilled orders|backlog of unfilled",t)]
-        print("==",x[:3],len(h))
-        for z in h[:7]: print("  |",z)
+    D=I.sec_docs(1030894,("8-K","6-K","10-Q","10-K","20-F","40-F"))
+    print(len(D),[(x[0],x[1],x[2],x[4][:32],x[5]) for x in D if x[1]>="2018" and (x[0]!="8-K" or "2.02" in x[5])])
+    def T(a): return re.sub(r"[\s\u200b\xa0]+"," ",I.flat(filing(1030894,a)))
+    for x in D[-60:]:
+        if x[0] in("10-Q","10-K") and x[2] in("2026-09-30","2025-12-31","2025-03-31") or x[0]=="8-K" and "2.02" in x[5] and x[1] in [y[1] for y in D if y[0]=="8-K" and "2.02" in y[5]][-1:]:
+            t=T(x[3]); print("==",x[:3],len(t))
+            for p in (r"Communications \$? ?[\d,.]+",r"Enterprise \$? ?[\d,.]+",r"(?i)CCS segment revenue",r"HPS revenue",r"(?i)revenue (?:outlook|guidance)|Q4 2026 (?:outlook|guidance)"):
+                for m in list(re.finditer(p,t))[:3]: print("  |",p[:18],"|",t[max(0,m.start()-160):m.start()+330])
 globals()[sys.argv[1]]()
