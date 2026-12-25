@@ -146,15 +146,16 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys.path.insert(0,"tech-samurai");import industry as I
-    from live import filing
-    for tag in ("PurchaseCommitmentRemainingMinimumAmountCommitted","ContractWithCustomerLiability","DeferredRevenue"):
-        s={}
-        for z in I.concept(1596532,tag):
-            if z["end"]>="2018": s.setdefault(z["end"],set()).add(z["val"])
-        print(tag,len(s),{k:[round(x/1e6) for x in v] for k,v in sorted(s.items())})
-    for z in I.sec_docs(1596532,("10-Q","10-K"))[-3:]:
-        t=re.sub(r"[‘’]","'",I.flat(get("https://www.sec.gov/Archives/edgar/data/1596532/%s/%s"%(z[3].replace("-",""),z[4]),t=60)))
-        print("=====",z[2])
-        for m in list(re.finditer(r"purchase commitments|deferred revenue balance|[Pp]roduct deferred|customer acceptance",t))[:14]: print(" ..",t[max(0,m.start()-250):m.end()+300])
+    H={"User-Agent":"Mozilla/5.0 (compatible; tech-samurai)"}
+    def g(u,t=30):
+        r=urllib.request.Request(u,headers=H)
+        with urllib.request.urlopen(r,timeout=t) as z: return z.status,z.geturl(),z.read()
+    for u in ("https://www.besi.com/robots.txt","https://www.besi.com/investor-relations/press-releases/","https://www.besi.com/investor-relations/press-releases/details/be-semiconductor-industries-nv-announces-q3-2026-results/","https://www.besi.com/disclaimer/","https://www.globenewswire.com/robots.txt","https://www.globenewswire.com/search/organization/BE%20Semiconductor%20Industries%20N%C2%A7V%C2%A7","https://rss.globenewswire.com/news-release/2019/04/26/1810317/0/en/be-semiconductor-industries-n-v-announces-q1-19-results.html","https://www.disco.co.jp/robots.txt","https://www.disco.co.jp/eg/ir","https://www.disco.co.jp/eg/ir/","https://www.disco.co.jp/jp/ir/","https://www.disco.co.jp/eg/ir/library/","https://www2.jpx.co.jp/disc/61460/140120261006546587.pdf","https://www2.jpx.co.jp/robots.txt","https://www.disco.co.jp/eg/terms/"):
+        try:
+            s,v,b=g(u);x=b.decode("utf8","replace")
+            print("OK",s,u,"->",v,len(b)); 
+            if "robots" in u: print(x[:900])
+            elif b[:4]!=b"%PDF":
+                print("  ",[(a[:160],re.sub("<[^>]+>|\s+"," ",c).strip()[:80]) for a,c in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',x,re.S) if re.search(r"pdf|result|ship|quarter|terms|legal|disclaim|copyright|preliminar|xls",a+c,re.I)][:45])
+        except Exception as e: print("ERR",u,repr(e)[:160])
 globals()[sys.argv[1]]()
