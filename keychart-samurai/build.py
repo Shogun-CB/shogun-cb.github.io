@@ -26,7 +26,7 @@ KST = timezone(timedelta(hours=9))
 
 
 def get(url, binary=False):
-    for i in range(3):
+    for i in range(5):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Encoding": "gzip"})
             with urllib.request.urlopen(req, timeout=90) as r:
@@ -34,10 +34,10 @@ def get(url, binary=False):
                 if r.headers.get("Content-Encoding") == "gzip":
                     b = gzip.decompress(b)
                 return b if binary else b.decode("utf-8")
-        except Exception:
-            if i == 2:
+        except Exception as e:                 # 없는 주소(404)는 바로 넘기고, 잠깐 막힌 것은 1분 반까지 기다린다
+            if i == 4 or getattr(e, "code", 0) == 404:
                 raise
-            time.sleep(2 + 3 * i)
+            time.sleep((3, 10, 25, 50)[i])
 
 
 def read_json(p, default):
