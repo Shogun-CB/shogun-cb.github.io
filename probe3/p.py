@@ -146,23 +146,21 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import csv,collections,urllib.request as U
-    for F in ("claude_ai","claude_code","1p_api"):
-        r=U.urlopen(U.Request(f"https://huggingface.co/datasets/Anthropic/EconomicIndex/resolve/main/v1.0/{F}.csv",headers={"User-Agent":"tech-samurai"}),timeout=60)
-        f=io.TextIOWrapper(io.BufferedReader(r,1<<20),encoding="utf-8"); f.readline()
-        O=collections.defaultdict(dict); S=collections.defaultdict(dict); C=collections.defaultdict(dict); Q=collections.defaultdict(dict)
-        for l in f:
-            if ",overall," in l:
-                k=next(csv.reader([l]))
-                if k[2]=="GLOBAL": O[k[6]][k[0][2:7]]=float(k[7])
-                elif k[3]=="country" and k[6]=="usage_pct": C[k[2]][k[0][2:7]]=float(k[7])
-            elif ",GLOBAL," in l and ",soc_occupation,1,pct" in l:
-                k=next(csv.reader([l])); S[k[8]][k[0][2:7]]=float(k[7])
-            elif ",GLOBAL," in l and ",request,2,pct" in l:
-                k=next(csv.reader([l])); Q[k[8]][k[0][2:7]]=float(k[7])
-        def show(t,D,top=99):
-            print("| ##",F,t); 
-            for n,v in sorted(D.items(),key=lambda x:-list(x[1].values())[-1])[:top]:
-                ks=sorted(v); print("|",n[:60],ks[0],[v[x] for x in ks][::3 if len(ks)>12 else 1],"last",ks[-1],v[ks[-1]])
-        show("overall",O); show("soc",S,12); show("req",Q,14); show("country",C,14)
+    import zipfile,csv,collections,urllib.request as U,tarfile
+    b=U.urlopen(U.Request("https://epoch.ai/data/benchmark_data.zip",headers={"User-Agent":"tech-samurai"}),timeout=60).read(); z=zipfile.ZipFile(io.BytesIO(b))
+    R=list(csv.DictReader(io.StringIO(z.read("apex_agents_external.csv").decode())))
+    for r in sorted(R,key=lambda r:r["Release date"])[:46]: print("|",r["Release date"],r["Organization"],r["Model version"][:44],r["Pass@1 score"],r["Notes"][:80])
+    print("|",{r["Notes"][:120] for r in R})
+    R=list(csv.DictReader(io.StringIO(U.urlopen(U.Request("https://epoch.ai/data/ai_research_use_cases_monthly.csv",headers={"User-Agent":"tech-samurai"}),timeout=60).read().decode())))
+    print("|",R[0]); 
+    for f in sorted({(r["source"],r["field"]) for r in R}):
+        for u in sorted({r["use_case"] for r in R}):
+            v=[(r["period"],r["acknowledged"],r["examined"]) for r in R if (r["source"],r["field"])==f and r["use_case"]==u and not r["subfield"]]
+            if v: v.sort(); print("|",f,u,[round(100*int(a)/max(1,int(b)),1) for _,a,b in v][-14:],v[-1])
+    t=time.time(); n=0
+    r=U.urlopen(U.Request("https://codeload.github.com/cisagov/vulnrichment/tar.gz/refs/heads/develop",headers={"User-Agent":"tech-samurai"}),timeout=60)
+    for m in tarfile.open(fileobj=r,mode="r|gz"):
+        n+=1
+        if time.time()-t>45: break
+    print("|tar",n,round(time.time()-t))
 globals()[sys.argv[1]]()
