@@ -46,6 +46,7 @@ rli     에포크 AI 벤치마크 묶음의 Remote Labor Index: 프리랜서 일
 aei     앤트로픽 경제 지수(허깅페이스): 클로드에 맡긴 일의 크기와 직종
 mcp     공식 MCP 레지스트리: 처음 MCP 서버를 올린 사이트 수(한 달에 한 번만 받음)
 rps     세인트루이스 연준 자료실: 미국인 생성형 AI 사용 설문(업무·전체)
+mlp     MLCommons 저장소: AI 칩 1장당 추론 속도(엔비디아·AMD, 반년마다)
 expl    미국 사이버보안청 vulnrichment 와 PoC-in-GitHub: 공격 코드가 공개된 취약점
 anet    미국 증권거래위원회 공시 원자료(XBRL): 아리스타 이연매출과 구매 약정
 besi    베시 홈페이지 분기 발표문: 반도체 패키징(본딩) 장비 신규 수주
@@ -1457,6 +1458,84 @@ def rps(d, raw):
     d["rps"] = keep(d.get("rps"), table(s, 1, "3Q24", 1), "rps")
 
 
+MLP = "https://raw.githubusercontent.com/mlcommons/inference_results_%s/main/"
+# 2H24(v4.1)는 요약 파일이 없어 원본 기록에서 읽는다. 결과 38개를 다 견줘 4장 이상 시판 시스템 가운데 가장 빠른 것을 골라 둠(회사, 시스템, 결과 번호)
+MLP41 = {"엔비디아": ("NVIDIA", "H200-SXM-141GB-CTSx8_TRT", "4.1-0046"), "AMD": ("AMD", "8xMI300X_2xEPYC-9374F", "4.1-0002")}
+MLPN = {"NVIDIA": "엔비디아", "Oracle": "오라클", "ORACLE": "오라클", "Dell": "델", "Cisco": "시스코", "Supermicro": "슈퍼마이크로", "Google": "구글", "Azure": "마이크로소프트", "Lenovo": "레노버", "Nebius": "네비우스", "CoreWeave": "코어위브", "GigaComputing": "기가컴퓨팅"}
+
+
+def mlp_chip(s):
+    """제품 이름에서 칩 이름만. 두 가지 칩을 섞은 시스템은 None"""
+    s = str(s or "")
+    if "+" in s or " and " in s.lower() or "virtual" in s.lower(): return None
+    a = re.search(r"\bMI\d{3}[A-Z]?\b", s)
+    if a: return "AMD", a[0]
+    if re.search(r"\bVR\d{3}|Vera Rubin", s): return "엔비디아", "베라 루빈"
+    if re.search("nvidia", s, re.I):
+        a = re.search(r"\b(G?[A-Z]\d{3})\b", s.replace("-", " "))
+        return ("엔비디아", a[1]) if a else None
+
+
+def mlp_round(v):
+    """한 회차의 회사별 가장 빠른 칩 1장당 속도. 새 회차라 저장소가 없으면 None"""
+    base, rows = MLP % v, None
+    try: get(base + "README.md", tries=2)
+    except urllib.error.HTTPError as e:
+        if e.code == 404: return None
+        raise
+    for f in ("summary_results.json", "summary.json"):
+        try: rows = json.loads(get(base + f, timeout=180, tries=2)); break
+        except urllib.error.HTTPError as e:
+            if e.code != 404: raise
+    if rows is None: raise RuntimeError("AI 칩 추론 속도 %s: 요약 파일 이름이 바뀜" % v)
+    best, seen = {}, 0
+    for r in rows if isinstance(rows, list) else rows.values():
+        g = lambda *k: next((r[n] for n in k if r.get(n) not in (None, "")), None)
+        if (g("Category", "Division"), g("Model"), g("Scenario")) != ("closed", "llama2-70b-99.9", "Offline") or "datacenter" not in str(g("Suite", "SystemType")) or g("Availability") != "available": continue
+        if g("Performance_Units", "Units") != "Tokens/s": raise RuntimeError("AI 칩 추론 속도 %s: 단위가 바뀜 %s" % (v, g("Performance_Units", "Units")))
+        seen += 1
+        c = mlp_chip(g("Accelerator", "accelerator_model_name"))
+        n = int(float(g("Total Accelerators", "total_accelerators") or float(g("a#", "accelerators_per_node") or 0) * float(g("Nodes", "number_of_nodes") or 0)))
+        if not c or n < 4: continue
+        t = float(g("Performance_Result", "Result")) / n
+        if t > best.get(c[0], [0])[0]: best[c[0]] = [round(t), c[1], g("Submitter", "Organization"), n, g("ID"), g("Platform")]
+    if seen < 5 or set(best) != {"엔비디아", "AMD"}: raise RuntimeError("AI 칩 추론 속도 %s: 이 모델로 낸 결과가 없거나 모자람(%d건, %s)" % (v, seen, "·".join(best)))
+    if not all(b[4] for b in best.values()):      # 26년 하반기부터 결과 번호는 엑셀에만 있다
+        import openpyxl
+        ws = openpyxl.load_workbook(io.BytesIO(get(base + "summary.xlsx", timeout=120)), read_only=True, data_only=True)
+        ids = {str(r[1]): r[0] for s in ws.worksheets for r in s.iter_rows(values_only=True) if r and re.fullmatch(r"\d+\.\d+-\d+", str(r[0]))}
+        for b in best.values(): b[4] = ids["datacenter/closed/%s/%s" % (b[2], b[5])]
+    return {c: b[:5] for c, b in best.items()}
+
+
+def mlp(d, raw):
+    """AI 칩 1장당 추론 속도: MLCommons 의 MLPerf Inference 시험 제출 결과. 데이터센터·closed 부문·시판 제품·라마2 70B(정확도 99.9%)·Offline 만 견주고, 시스템 결과를 칩 수로 나눈다(자체 계산).
+    MLCommons 사용 규칙: 공식 값이 아니라고 밝히고, 제출 회사·시스템·칩 수·결과 번호·상표 문구를 같이 적는다. 제출자가 아니면 발표 두 주 뒤부터 실을 수 있어, 새 회차는 처음 본 날부터 14일을 기다린다"""
+    R = raw.setdefault("mlp", {}); today = NOW.strftime("%Y-%m-%d")
+    if "v4.1" not in R:
+        o = {}
+        for c, (co, sy, i) in MLP41.items():
+            b = MLP % "v4.1" + "closed/%s/" % co
+            s = get(b + "results/%s/llama2-70b-99.9/Offline/performance/run_1/mlperf_log_summary.txt" % sy).decode(); j = json.loads(get(b + "systems/%s.json" % sy))
+            n = int(j["accelerators_per_node"]) * int(j["number_of_nodes"])
+            if "Result is : VALID" not in s or j["status"] != "available": raise RuntimeError("AI 칩 추론 속도 v4.1: 기록이 바뀜 " + sy)
+            o[c] = [round(float(re.search(r"Tokens per second: ([\d.]+)", s)[1]) / n), mlp_chip(j["accelerator_model_name"])[1], co, n, i]
+        R["v4.1"] = {"seen": "2024-08-28", "r": o}
+    v = max(R, key=lambda k: tuple(map(int, k[1:].split("."))))
+    if v != "v4.1": R[v]["r"] = mlp_round(v) or R[v]["r"]      # 나중에 고친 결과가 있으면 따라간다
+    while True:
+        a, b = map(int, v[1:].split("."))
+        v = "v%d.%d" % ((a, 1) if b == 0 else (a + 1, 0)); r = mlp_round(v)
+        if not r: break
+        R[v] = {"seen": "2026-09-16" if (a, b) < (6, 1) else today, "r": r}
+    lim = (NOW - datetime.timedelta(days=14)).strftime("%Y-%m-%d")
+    ks = sorted((k for k in R if R[k]["seen"] <= lim), key=lambda k: tuple(map(int, k[1:].split("."))))
+    hy = lambda k: "%dH%d" % (int(k[-1]) + 1, 20 + int(k[1:].split(".")[0]))
+    col = lambda i: {c: [R[k]["r"][c][i] for k in ks] for c in MLP41}
+    d["mlp"] = {**keep(d.get("mlp"), {"x": [hy(k) for k in ks], "v": col(0)}, "mlp"), "c": col(1), "day": today,
+                "r": [[hy(k), k] + [[c, R[k]["r"][c][1], R[k]["r"][c][3], MLPN.get(R[k]["r"][c][2], R[k]["r"][c][2]), R[k]["r"][c][4]] for c in MLP41] for k in ks]}
+
+
 def copper(d, raw):
     import openpyxl
     t = get("https://www.worldbank.org/en/research/commodity-markets").decode("utf-8", "replace")
@@ -2596,7 +2675,7 @@ def besi(d, raw):
 
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "mlp": 5, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
@@ -2606,11 +2685,12 @@ def stale(d):
         if k not in d: out.append(k + " 없음"); continue
         x = (d[k]["반도체"] if k == "flash" else d[k])["x"][-1]
         if "Q" in x: x = "20%s-%02d" % (x[2:], int(x[0]) * 3)
+        if "H" in x: x = "20%s-%02d" % (x[2:], int(x[0]) * 6)
         if x[:7] < add_m(THIS, -n): out.append("%s %s 까지뿐" % (k, x))
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 

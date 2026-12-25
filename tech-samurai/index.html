@@ -56,7 +56,7 @@ td small{font-size:7px;top:1px;right:1px}td.r{font-size:12.3px;letter-spacing:-.
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Tech Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
 <script src="guide.js?v=1225j"></script>
-<script src="industry.js?v=1225w"></script>
+<script src="industry.js?v=1225x"></script>
 <script src="keyed.js?v=1224h"></script>
 <script>
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
@@ -159,7 +159,9 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
     for(let n=0;n<(wd?9:14);n++){let mv=0;od.forEach(([p,N])=>{let bc=1e9,bq;for(const q of p.C){if(q.c>=bc)break;let c=q.c;for(const k of N){if(!k.at)continue;if(lap(q,k.at))c+=26;else if(k.i==p.i&&(q.by-k.at.by)*(p.v-k.v)>0)c+=1.3;if(c>=bc)break}if(c<bc){bc=c;bq=q}}if(bq!=p.at){p.at=bq;mv++}});if(!mv)break}
     let c=0,ov=0,far=0;L2.forEach(([p,N])=>{const o=N.filter(k=>lap(p.at,k.at)).length;c+=p.at.c+o*6+N.filter(k=>k.i==p.i&&(p.at.by-k.at.by)*(p.v-k.v)>0).length*.65;ov+=o/2;if(p.at.gap>p.k.hh*1.2||p.at.c>3.4)far++});if(!best||c<best.c)best={c,far:Math.min(L2.length,far+ov*2),at:L2.map(([p])=>p.at)}});
    return{far:best?best.far:0,cost:best?best.c:0,out:L2.map(([p],n)=>{const q=best.at[n];return`<text x="${q.cx}" y="${q.by}" text-anchor="middle" font-size="${p.k.zz}" font-weight="800" fill="${p.s.c}" stroke="#161d25" stroke-width="3.5" paint-order="stroke">${p.k.tx}</text>`}).join('')}};
-  const pick=bar?place(list):solve();top+=pick.out;far=pick.far;me.cost=pick.cost/(list.length||1);
+  /* tag: 점마다 이름(칩 이름 등)을 숫자와 같이 두 줄로 쓴다. 맨 위 선은 위에, 나머지는 아래에 */
+  const tags=()=>({far:0,cost:0,out:todo.map(([i,v,s])=>{const{tx,zz,hh}=sz([i,v,s]),up=side(i,v)>=0,g=m?8:12,z2=zz*(m?.86:.8),y0=y(v),n=up?y0-g:y0+g+hh,k=up?n-hh-(m?5:7):n+(m?5:7)+z2*.76,nb=up?s.v[i+1]:s.v[i-1],st=nb!=null&&Math.abs(y(nb)-y0)>step*.5&&(up?nb>v:nb<v)?(up?-1:1)*tw(s.tag[i],z2)*(m?.42:.5):0,T=(t,yy,q)=>`<text x="${Math.max(tw(t,q)/2+2,X(i)+st)}" y="${yy}" text-anchor="middle" font-size="${q}" font-weight="800" fill="${s.c}" stroke="#161d25" stroke-width="3.5" paint-order="stroke">${t}</text>`;return T(tx,n,zz)+T(s.tag[i],k,z2)}).join('')});
+  const pick=S.some(s=>s.tag)?tags():bar?place(list):solve();top+=pick.out;far=pick.far;me.cost=pick.cost/(list.length||1);
   me.crowd=far/(list.length||1);me.pts=N;
   if(names){const g=m?14.5:21;ends.sort((p,q)=>p[0]-q[0]);let min=t;ends.forEach(e=>{e[0]=Math.max(e[0],min);min=e[0]+g});let max=H-bt;[...ends].reverse().forEach(e=>{e[0]=Math.min(e[0],max);max=e[0]-g});
    ends.forEach(([yy,s])=>top+=`<text x="${w-r+(m?13:20)}" y="${yy+(m?4:6)}" font-size="${m?13:19}" font-weight="800" fill="${s.c}">${s.n}</text>`)}
@@ -404,7 +406,7 @@ const MENU=[
  ['lead','리드타임'],
  ['dram','메모리',['# 가격','hbm|메모리 g당 수출 단가','# 디램 캐파','dram|회사별 디램 캐파','dram|세계 디램 캐파','dram|연말 캐파 전망','# HBM 캐파','dram|HBM용 연말 캐파','dram|3사 연말 캐파: HBM용과 일반 디램용','# 공장별 디램 캐파','dram|삼성전자 공장별 캐파','dram|SK하이닉스 공장별 캐파','dram|마이크론 공장별 캐파','dram|창신메모리 공장별 캐파']],
  ['chip','회사 실적',['# 대만 회사 월매출','tw|TSMC 월매출','tw|메모리·팹리스·테스트 월매출','# 매출과 이익','chip|반도체 회사 매출','chip|반도체 회사 영업이익률','# TSMC','opt|TSMC 용도별 매출','opt|TSMC 공정별 매출 비중','# 공장 가동률','opt|파운드리 공장 가동률','# 공급 약정·재고·수주잔고','opt|엔비디아 공급 약정','opt|반도체 회사 재고일수','opt|반도체 회사 수주잔고','opt|반도체 설계 소프트웨어 회사 수주잔고','# 마이크론','part|마이크론 디램·낸드 매출']],
- ['part','AI 칩',['# GPU 임대료','ail|최근 1년 GPU 종류별 임대료','# 매출','part|데이터센터용 반도체 매출','# 판매량','aic|H100 환산 AI 칩 판매량','# GPU 임대료 정가','ail|엔비디아 GPU 시간당 임대료: 람다','ail|엔비디아 GPU 시간당 임대료: 아마존']],
+ ['part','AI 칩',['# GPU 임대료','ail|최근 1년 GPU 종류별 임대료','# 매출','part|데이터센터용 반도체 매출','# 추론 속도','part|AI 칩 1장당 추론 속도','# 판매량','aic|H100 환산 AI 칩 판매량','# GPU 임대료 정가','ail|엔비디아 GPU 시간당 임대료: 람다','ail|엔비디아 GPU 시간당 임대료: 아마존']],
  ['equip','장비',['# 반도체 회사 설비투자','part|반도체 회사 설비투자','# 장비 회사','chip|반도체 장비 회사 매출','part|어플라이드 용도별 장비 매출','part|반도체 장비 회사 매출 중 중국 비중','# 테스트 장비','part|어드반테스트 용도별 매출','part|테라다인 용도별 매출','# 패키징 장비','part|베시 신규 수주','# 장비 수출','hbm|네덜란드 반도체 장비 수출 3개월 평균: 국가별','hbm|일본 반도체 장비 수출','hbm|일본 반도체 장비 수출 3개월 평균: 국가별','# 장비 수입','hbm|반도체 장비 수입: 한국과 대만','hbm|한국 반도체 장비 수입: 국가별','hbm|한국 반도체 테스트 장비 수입','# 일본 장비 생산','prod|일본 반도체 제조장비 생산','# 일본 생산과 재고','prod|일본 반도체 재고율','prod|일본 메모리 반도체 생산·재고','prod|일본 반도체 생산·출하·재고','# 공장 가동','px|미국 반도체 공장 가동률','px|미국 반도체·컴퓨터 생산','sek|대만 전자업종 전력 사용량','# 국가별 반도체 생산','prod|국가별 반도체 생산 3개월 평균','prod|대만 반도체 생산','prod|중국 반도체 생산량']]]],
 ['AI 투자',[
  ['capex','설비투자',['# 빅테크 투자','capex|빅테크 5사 설비투자 합계','capex|회사별 설비투자','# 투자 부담','cloud|최근 1년 영업현금흐름 대비 설비투자 비중','cloud|빅테크 미개시 리스 약정','cloud|빅테크 장기차입금','cloud|빅테크 감가상각비','# 미국 기업 전체','aij|미국 기업의 AI 관련 투자']],
