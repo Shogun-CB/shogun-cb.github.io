@@ -301,7 +301,12 @@ def company(c, d, px, inv, names, capex, today):
     out = {"k": k, "name": c.get("name") or names[k][0], "desc": c.get("desc") or d["descKo"].get(k, ""), "cur": fin["cur"], "n": n,
            "rev": line(pts, 1, n), "third": c["third"], **({"half": 1} if c.get("half") else {})}
     # 뭐가 끌고 가나: 지금도 쓰는 구분만 색을 주고, 없어진 구분은 하나로 묶는다
-    s = d[c["by"]][k]
+    if c["by"] == "deep":                # 분기 자료가 어닝사무라이에 없으면 deep/회사.json 의 stacks["seg"]·s 에서 읽는다
+        o = json.loads((HERE / f"deep/{k.replace(':', '-')}.json").read_text(encoding="utf-8"))
+        L = [(x[0], o["s"][x[1]]) for x in o["stacks"]["seg"]]
+        s = {"names": [x for x, _ in L], "pts": [[ql(i), *(v.get(ql(i)) for _, v in L)] for i in range(n)]}
+    else:
+        s = d[c["by"]][k]
     rows = {x: line(s["pts"], i + 1, n) for i, x in enumerate(s["names"])}
     last = max(i for i in range(n) if any(v[i] is not None for v in rows.values()))
     live = sorted((x for x in rows if rows[x][last] is not None), key=lambda x: -rows[x][last])
