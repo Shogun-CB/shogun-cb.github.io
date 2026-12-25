@@ -50,7 +50,7 @@ nav{margin-bottom:12px}.foot p{word-break:keep-all}.bar input::-webkit-search-ca
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Hiring Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
 <div id="pop" role="dialog" aria-modal="true"><div class="wrap"></div></div>
-<script src="../common/samurai.js?v=1253"></script>
+<script src="../common/samurai.js?v=1254"></script>
 <script>
 const SRC='국민연금공단 가입 사업장 내역',pop=document.getElementById('pop'),box=pop.firstChild;
 let D,X,XM,M0;                                         // X 달 목록('2019-07'), XM 화면에 쓰는 달('19년 7월'), M0 작은 차트가 시작하는 달
@@ -142,9 +142,9 @@ function trend(p){
    if(Z.length==2){const d=$(`<div class="card"><h2>회사 크기별 <span>(단위: %)</span></h2></div>`);bigc.append(d);
     Z.forEach(([t,c,v],i)=>{const q=$(`<div><h2 hidden>%</h2>${key([[t,c]])}<div class="chart"></div><div class="src"${i?'':' hidden'}>자료: ${SRC}</div></div>`);d.append(q);chart(q,{...o,h:195,top:m?185:195,hm:185,s:[{n:t,c,v}]})})}
    return bigc.append(firms(k))}
-  /* 묶음: 업종을 한 차트에 색을 달리해 겹친다. 처음엔 높은 순으로 여덟 곳만 켜 두고, 이름을 누르면 켜고 끈다 */
+  /* 묶음: 업종을 한 차트에 색을 달리해 겹친다. 처음엔 높은 순으로 다섯 곳만 켜 두고, 이름을 누르면 켜고 끈다 */
   const C=[Y,O,B,'#7FC97F','#B58BE0','#E8799A','#4FC1C9','#C9A58A'],e=$(`<div class="card"><h2>${T}</h2><div class="lg in"></div><div class="chart"></div>${src}</div>`);bigc.append(e);e.lg=e.querySelector('.lg');
-  chart(e,{grp:'ind',x:X3,w:830,h:660,top:m?430:660,hm:430,names:!m,yr:1,whole:1,f:r0,tick:num,u:'%',zero:1,off:on.slice(8).map(s=>s.n),s:on.map((s,i)=>({n:s.n,c:C[i%8],v:s.v})),bg:[all]});e.lg.append($(`<span><i></i>전체 업종</span>`))};
+  chart(e,{grp:'ind',x:X3,w:830,h:660,top:m?430:660,hm:430,names:!m,yr:1,whole:1,f:r0,tick:num,u:'%',zero:1,solo:1,off:on.slice(5).map(s=>s.n),s:on.map((s,i)=>({n:s.n,c:C[i%8],v:s.v})),bg:[all]});e.lg.append($(`<span><i></i>전체 업종</span>`))};
  /* 회사 명단 [이름, 직원 수, 1년 전, 상장이면 1]. 머리글을 누르면 그 순서로. 회사별 차트가 있는 회사는 이름을 누르면 열린다 */
  const firms=k=>{const L=I.co[k.n],e=$(`<div class="card"><h2>직원 10% 이상 늘린 회사 <span>총 ${num(k.c)}곳 중 ${num(k.k)}곳</span></h2><table class="cl"><thead><tr><th>회사</th></tr></thead><tbody></tbody></table></div>`),tb=e.querySelector('tbody'),ys=q=>(q[1]/q[2]-1)*100;let by=2,all=0;
   const H=[['직원 수 (명)',q=>q[1],q=>num(q[1])],['1년 전 (명)',q=>q[2],q=>num(q[2])],['직원 YoY (%)',ys,q=>(R(ys(q))>0?'+':'')+r0(ys(q))]];

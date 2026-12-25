@@ -33,6 +33,7 @@ function pack(o,a,b,cap,ex=0){
   if(r){const q=ok.filter(i=>r[i+v.d]!=null&&r[i+v.d-v.k]>0),t=d=>q.reduce((c,i)=>c+r[i+v.d-d],0);if(q.length)return (t(0)/t(v.k)-1)*100}return ok.reduce((c,i)=>c+v[i],0)/ok.length};
  const pb=bin(o.part);
  return{...o,nm,of,bin,x,s:o.s.map(s=>({...s,v:use.map(l=>val(s.v,l)),fc:s.fc==null?s.fc:bin(s.fc)})),fc:o.fc==null?o.fc:bin(o.fc),cut:o.cut==null?o.cut:bin(o.cut),part:pb>=0&&pb<x.length&&lone(pb)?pb:o.lastq&&nm=='분기별'&&b==o.x.length-1&&of.at(-1).length<3?x.length-1:-1,ev:(o.ev||[]).map(([i,n])=>[bin(i),n])}}
+/* solo: 마우스를 올린 선(또는 위쪽 이름)만 남기고 나머지는 흐리게. 남은 선은 모든 숫자를 단다 */
 /* yr: 켜진 선이 넷 이상이면 숫자를 해마다 같은 분기에만 단다 */
 /* slim: 두 줄로 나란히 놓는 작은 차트. 글자와 숫자를 폰 크기로 그리고, 높이는 그 값에 묶어 옆 차트와 맞춘다 */
 function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.top?O.top:O.slim&&!phone()?O.slim:TALL; /* top: 높이 한도를 직접 정한다 */if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc??=s.v.fc;s.gd=1}}); /* gd: 회사 가이던스(guide.js) */let o=O;
@@ -43,7 +44,7 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.top?O.top:O.slim
  const key=[];if(lg)o.s.forEach(s=>{const k=$(`<button><i style="background:${s.c}"></i>${s.n}</button>`);const set=()=>{k.className=off.has(s.n)?'off':'';k.setAttribute('aria-pressed',String(!off.has(s.n)))};set();key.push([s.n,k]);
   k.onclick=()=>{off.has(s.n)?off.delete(s.n):off.size<o.s.length-1&&off.add(s.n);set();draw()};lg.append(k)});
  el.innerHTML='<svg></svg><div class="tip"></div>';const svg=el.firstChild,tip=el.lastChild;let X,M;
- const on=()=>o.s.filter(s=>!off.has(s.n));
+ const on=()=>o.s.filter(s=>!off.has(s.n)||s.n==me.solo),dim=s=>me.solo&&s.n!=me.solo;
  /* 점을 묶어 평균을 그린 동안에만 출처 줄에 '월평균'이라고 덧붙인다. 괄호에는 단위만 둔다. 비율과 이미 평균인 자료는 그대로 */
  const srcOf=o=>{const p=/^\d\d\.\d\d\.\d\d$/.test(O.x[0])?'주':/월$/.test(O.x[0])?'월':'분기';return !o.nm||O.end||/%|평균/.test(card.querySelector('h2').textContent)?s0:`${s0}, ${p}평균`};
  /* 아래쪽에 선이 몰린 차트는 바닥에 숫자 놓을 자리를 조금 더 둬 보고, 더 잘 읽히는 쪽을 쓴다 */
@@ -73,12 +74,12 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.top?O.top:O.slim
   const every=Math.ceil((m?12:16)/step);
   for(let i=a;i<=b;i++){if((b-i)%every)continue;h+=flat?`<text x="${X(i)}" y="${H-bt+(m?18:24)}" text-anchor="middle" font-size="${m?12:15}" font-weight="700">${o.x[i]}</text>`:`<text transform="translate(${X(i)+(m?4:5)},${H-bt+8}) rotate(-90)" text-anchor="end" font-size="${m?11:15}" font-weight="700">${o.x[i]}</text>`}
   const hit=q=>box.some(k=>q[0]<k[2]&&q[2]>k[0]&&q[1]<k[3]&&q[3]>k[1]);
-  const S=on(),ends=[],todo=[];let far=0;
+  const S=on().sort((p,q)=>!dim(p)-!dim(q)),ends=[],todo=[];let far=0;
   const segs=[];
-  S.forEach(s=>{let d='',d2='',d3='',pen='M',last;for(let i=a;i<=b;i++){const v=s.v[i];if(v==null){if(!o.join)pen='M';continue}if(i===o.cut)pen='M';
+  S.forEach(s=>{let d='',d2='',d3='',pen='M',last;if(dim(s)){for(let i=a;i<=b;i++){if(s.v[i]==null){pen='M';continue}d+=pen+X(i).toFixed(1)+','+y(s.v[i]).toFixed(1);pen='L';last=i}if(last!=null)ends.push([y(s.v[last]),s,last]);h+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${m?1.4:2}" opacity=".16"/>`;return}for(let i=a;i<=b;i++){const v=s.v[i];if(v==null){if(!o.join)pen='M';continue}if(i===o.cut)pen='M';
     if(bar){const bw=step*.74;h+=`<rect class="p" data-i="${i}" x="${X(i)-bw/2}" width="${bw}" y="${Math.min(y(v),y(0))}" height="${Math.max(1,Math.abs(y(0)-y(v)))}" fill="${s.c}"${i===o.part?' opacity=".5"':s.gd&&i>=s.fc?` fill-opacity=".3" stroke="${s.c}" stroke-width="${m?1.2:1.8}" stroke-dasharray="${m?'3 2':'5 3'}"`:''}/>`}
     else{const F=o.fc!=null&&i>=o.fc||s.fc!=null&&i>=s.fc,pt=X(i).toFixed(1)+','+y(v).toFixed(1);if(F)d2+=pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L${pt}`:'M'+pt;else if(i===o.part)d3=(pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L`:'M')+pt;else d+=pen+pt;if(pen=='L')segs.push([X(last),y(s.v[last]),X(i),y(v),s]);pen='L';top+=`<circle class="p" data-i="${i}" cx="${X(i)}" cy="${y(v)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" ${F?`fill="#161d25" stroke="${s.c}" stroke-width="${m?1.4:2}"`:`fill="${s.c}" stroke="#161d25" stroke-width="1.3"`}${i===o.part?' opacity=".5"':''}/>`}
-    last=i;if(!(o.yr&&S.length>3&&(b-i)%4))todo.push([i,v,s])}
+    last=i;if(!(o.yr&&!me.solo&&S.length>3&&(b-i)%4))todo.push([i,v,s])}
    if(d)h+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-linejoin="round"/>`;
    if(d3)h+=`<path d="${d3}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" opacity=".5"/>`;
    if(d2)h+=`<path d="${d2}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-dasharray="${m?'4 3':'7 5'}"/>`;
@@ -130,7 +131,9 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.top?O.top:O.slim
   /* 보이는 기간에 값이 없는 것은 아래 이름에서도 뺀다 */
   me.key.forEach(([n,k])=>{const q=o.s.find(q=>q.n==n);k.style.display=q.v.slice(a,b+1).some(v=>v!=null)?'':'none'});
   if(names){const g=m?14.5:21;cutName.forEach(e=>ends.splice(ends.indexOf(e),1));ends.sort((p,q)=>p[0]-q[0]);let min=t;ends.forEach(e=>{e[0]=Math.max(e[0],min);min=e[0]+g});let max=H-bt;[...ends].reverse().forEach(e=>{e[0]=Math.min(e[0],max);max=e[0]-g});
-   ends.forEach(([yy,s])=>top+=`<text x="${w-r+(m?13:20)}" y="${yy+(m?4:6)}" font-size="${m?13:19}" font-weight="800" fill="${s.c}">${s.n}</text>`)}
+   ends.forEach(([yy,s])=>top+=`<text x="${w-r+(m?13:20)}" y="${yy+(m?4:6)}" font-size="${m?13:19}" font-weight="800" fill="${s.c}"${dim(s)?' opacity=".22"':''}>${s.n}</text>`)}
+  me.at=(px,py)=>{if(py>H-bt)return;if(px>w-r)return names?ends.map(e=>[Math.abs(e[0]-py),e[1].n]).sort((p,q)=>p[0]-q[0]).filter(e=>e[0]<12).map(e=>e[1])[0]||null:null;
+   const k=Math.max(a,Math.min(b,(px-l)/step+a-.5)),i=Math.min(b-1,Math.floor(k)),L=S.filter(s=>s.v[i]!=null&&s.v[i+1]!=null).map(s=>{const p=y(s.v[i]),q=y(s.v[i+1]);return[Math.abs(p+(q-p)*(k-i)-py)/Math.hypot(1,(q-p)/step),s.n]}).sort((p,q)=>p[0]-q[0])[0];return L&&L[0]<(m?16:22)?L[1]:null};
   svg.setAttribute('viewBox',`0 0 ${w} ${H}`);
   svg.innerHTML=`<rect class="cur" y="${t-10}" width="${step}" height="${H-t+10}" fill="#FFCB05" opacity="0"/><g fill="#fff">${h}${top}</g><rect class="sel" y="${t}" height="${H-t}" fill="#FFCB05" opacity=".16" width="0"/><rect class="ax" x="0" y="${H-bt}" width="${w}" height="${bt}" fill="transparent" style="cursor:ew-resize;touch-action:none"/>`;
   const ax=svg.querySelector('.ax'),sel=svg.querySelector('.sel');let s0=null,s1;
@@ -141,15 +144,18 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.top?O.top:O.slim
  const idx=e=>{const R=svg.getBoundingClientRect();return Math.max(M.a,Math.min(M.b,M.a+Math.floor(((e.clientX-R.left)/R.width*M.w-M.l)/M.step)))};
  svg.ondblclick=()=>{grp.a=0;grp.b=n-1;fit()};
  const clr=()=>{tip.style.display='none';svg.querySelector('.cur')?.setAttribute('opacity',0);svg.querySelectorAll('.p[data-f]').forEach(c=>{c.setAttribute('fill',c.dataset.f);delete c.dataset.f})};
- const show=i0=>{clr();const i=o.nm?o.bin(i0):i0;if(i<0||i>=o.x.length)return;const hv=on().filter(s=>s.v[i]!=null);if(!hv.length)return;const c=svg.querySelector('.cur');c.setAttribute('x',X(i)-M.step/2);c.setAttribute('opacity',.1);
+ const show=i0=>{clr();const i=o.nm?o.bin(i0):i0;if(i<0||i>=o.x.length)return;const hv=on().filter(s=>s.v[i]!=null&&!dim(s));if(!hv.length)return;const c=svg.querySelector('.cur');c.setAttribute('x',X(i)-M.step/2);c.setAttribute('opacity',.1);
   svg.querySelectorAll(`.p[data-i="${i}"]`).forEach(c=>{c.dataset.f=c.getAttribute('fill');c.setAttribute('fill',Y)});
   tip.innerHTML=o.x[i]+(o.fc!=null&&i>=o.fc?' 전망':i===o.part?' 집계 중':'')+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.c}">${s.n} ${s.fc!=null&&i>=s.fc?s.gd?'가이던스 ':'추정 ':''}${(f.tip||f)(s.v[i])}${/\d$/.test(f(s.v[i]))?o.u||'':''}</span>`).join('');tip.style.display='block';
   const R=svg.getBoundingClientRect(),px=X(i)/M.w*R.width,W=tip.offsetWidth;tip.style.top='6px';tip.style.left=Math.max(0,Math.min(R.width-W,px>R.width/2?px-W-14:px+14))+'px'};
+ if(O.solo){const set=n=>{if(n===undefined||n==me.solo||on().length<2&&!n)return;me.solo=n;paint()},mv=e=>{const R=svg.getBoundingClientRect(),k=M.w/R.width;set(me.at((e.clientX-R.left)*k,(e.clientY-R.top)*k))};
+  svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv);svg.addEventListener('pointerleave',e=>e.pointerType=='mouse'&&set(null));
+  key.forEach(([n,k])=>{k.onpointerenter=e=>e.pointerType=='mouse'&&set(n);k.onpointerleave=()=>set(null);k.addEventListener('click',()=>{me.solo=null},true)})}
  svg.addEventListener('pointermove',e=>{const i=idx(e),k=o.nm?o.of[i][0]:i;grp.list.forEach(c=>c.show(k))});svg.addEventListener('pointerleave',()=>grp.list.forEach(c=>c.clr()));
  /* 숫자가 선에서 멀어지는 비율(crowd)이 크면: 처음 화면은 기간을 줄이고, 넓게 볼 때는 한 단계 더 크게 묶는다(분기까지만) */
  const bad=(k=.12)=>grp.list.some(c=>c.crowd>k),all=()=>grp.list.forEach(c=>c.draw());
  const fit=()=>{grp.list.forEach(c=>c.clr());for(grp.ex=0;;grp.ex++){all();if(grp.ex>1||!BIN.some(([,g])=>g(o.x[0]))||(o.nm?o.x.length:grp.b-grp.a+1)<20||!bad(.3))break}};
- const me={draw,show,clr,key,crowd:0,cost:0,pb:0,tall:1};grp.list.push(me);draw();
+ const me={draw,show,clr,key,crowd:0,cost:0,pb:0,tall:1,solo:null};grp.list.push(me);draw();
  /* 숫자가 몰리면 한도(TALL)까지만 키우고, 그래도 몰리면 처음 보이는 기간을 줄인다 */
  if(!O.bar)while(me.crowd>.06&&(tiny()?O.hm:O.h)*me.tall<TOP()){me.tall+=.1;draw()}
  if(!o.nm&&!O.join&&!O.whole){const lo=tiny()?10:O.fc!=null?16:13;while(bad()&&grp.b-grp.a+1>lo){grp.a++;all()}}else if(o.nm&&bad(.3))fit()}
