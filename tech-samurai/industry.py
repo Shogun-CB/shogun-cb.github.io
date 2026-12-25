@@ -1521,7 +1521,7 @@ def webs(d, raw):
 VGW = {"anthropic": "앤트로픽", "openai": "오픈AI", "google": "구글", "zai": "지푸", "moonshotai": "문샷", "deepseek": "딥시크", "spacexai": "xAI"}
 
 
-def spend(d, raw):
+def aispend(d, raw):
     """버셀 AI 게이트웨이를 거친 AI 사용액의 회사별 비중. 금액 없이 하루 비중만 공개해 날마다의 비중을 달별로 평균한다. 맨 끝 날은 덜 모였을 수 있어 뺀다"""
     R, day = raw.setdefault("spend", {}), {}
     j = json.loads(get("https://vercel.com/api/ai/leaderboard-export?dataset=labs&modality=all&from=2025-10-01", timeout=180))
@@ -2805,7 +2805,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "spend", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "aispend", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
