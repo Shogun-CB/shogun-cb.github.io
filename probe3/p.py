@@ -146,17 +146,11 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import json
     sys.path.insert(0,"probe3"); import industry as A
-    P={}; g0=A.get
-    def G(u,*a,**k):
-        P[u]=b=g0(u,*a,**k); return b
-    A.get=G; d={}; r={}; A.beige(d,r); print("OUT",json.dumps([d["beige"],r["beige"]],ensure_ascii=False,separators=(",",":")))
-    for u,b in P.items():
-        m=re.search(r"beigebook(20\d{4})-(\w[\w-]*)\.htm",u)
-        if not m or m[1] not in("202611","202504","202405"): continue
-        h=b.decode("utf-8","replace"); t=re.sub(r"\s+"," ",A.html.unescape(re.sub(r"<[^>]+>"," ",h[h.index('id="article"'):])))
-        for s in re.split(r"(?<=[.!?]) ",t):
-            if any(re.search(w,s) for w in A.FEDW.values()): print("S",m[1],m[2],s[:330])
-    print("DIFF raw old AI", {m:v["AI"] for m,v in r["beige"].items() if m<"202401" and v["AI"]})
+    h=A.get(A.FED+"beigebook2023.htm").decode("utf-8","replace")
+    i=h.find("April 19"); i=i if i>0 else h.find("beigebook202304"); print(repr(h[i-300:i+1500]))
+    for u in ("beigebook202305.htm","beigebook202306.htm"):
+        try: print(u,len(A.get(A.FED+u)))
+        except Exception as e: print(u,e)
+    h=A.get(A.FED+"beigebook2018.htm").decode("utf-8","replace"); print(re.findall(r"/monetarypolicy/beigebook(20\d{4})[^\"]*",h))
 globals()[sys.argv[1]]()
