@@ -2152,7 +2152,8 @@ def eme_bars(pdf):
         days = sorted({"20%s-%02d" % (d.split("/")[2][-2:], int(d.split("/")[0])) for d in days})
         tot = sorted({int(z.replace(",", "")) for z in re.findall(r"\$(\d{1,2},\d{3})\b", t)} - set(range(0, 99000, 500)))
         C, cur, P = collections.defaultdict(set), [], []
-        for a, o in ContentStream(p.get_contents(), R).operations:
+        F = [z.get_object() for z in (p["/Resources"].get("/XObject") or {}).values()]      # 그래프가 통째로 끼워 넣은 그림 조각일 때도 있다
+        for a, o in [z for c in [p.get_contents()] + [f for f in F if f.get("/Subtype") == "/Form"] for z in ContentStream(c, R).operations]:
             o = o.decode() if isinstance(o, bytes) else o
             if o == "re":
                 x, y, w, h = map(float, a); P.append((x, min(y, y + h), w, abs(h)))
