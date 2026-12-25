@@ -3,7 +3,7 @@
 미국 증권거래위원회(SEC) 원본만 쓴다.
   13F-HR     분기말 보유 종목 → f/<펀드>.json (1Q18부터)
   결제 불이행 파일   CUSIP → 종목 코드 (cusip.json 에 쌓는다)
-화면이 읽는 것: guru.json 요약, stock.json 종목마다 누가 언제 몇 %, v/<펀드>.json 펀드 화면
+화면이 읽는 것: guru.json 요약, stock.json 종목마다 누가 언제 몇 %, q/<분기>.json 그 분기에 누가 뭘 사고팔았나, v/<펀드>.json 펀드 화면
 split.json(주식 분할)과 perf.json(수익률)은 분기에 한 번 scout.py 가 만든다
 사용: python3 update.py [펀드 …]   (없으면 전부. 아무 펀드도 아닌 말을 주면 받지 않고 있는 자료로 화면 자료만 다시 만든다)
 """
@@ -641,22 +641,29 @@ def page(R, C, KN):
         g = dict(zip(PF["q"], PF["f"].get(f, []))); sp = dict(zip(PF["q"], PF["spy"]))
         save("v/%s.json" % f, {"q": [qn(q) for q in span], "day": R[f]["raw"][last]["day"], "k": len(P[f][last]), "tot": [has(q, 0) if q not in P[f] else round(TOT[f][q], 1) for q in span], "call": o("콜"), "put": o("풋"),
              "ret": [g.get(qn(q)) for q in span], "spy": [sp.get(qn(q)) for q in span], "buy": buy, "sell": sell, "h": long(f)})
-        q = q1 if q1 in P[f] else last; buy, sell = trades(q); L = sorted(P[f][q], key=lambda t: -P[f][q][t][0]); v = PF["f"].get(f, [])          # 요약에는 화면의 기준 분기 것을 보낸다
+        q = q1 if q1 in P[f] else last; L = sorted(P[f][q], key=lambda t: -P[f][q][t][0]); v = PF["f"].get(f, [])          # 요약에는 화면의 기준 분기 것을 보낸다
         pa = lambda n: None if len(v) < n or None in v[-n:] else round(100 * (math.prod(1 + x / 100 for x in v[-n:]) ** (4 / n) - 1))
-        top[f] = {"q": qn(q), "day": R[f]["raw"][q]["day"], "tot": round(TOT[f][q]), "k": len(L), "hp": stay(f), "r": [pa(4), pa(12), pa(20)], "top": [[name(t), t, r2(wt(f, q, t)), act(f, q, t)[0]] for t in L[:10]], **({} if at[q] and qs[at[q] - 1] in P[f] else {"x": 1}), "buy": buy[:5], "sell": [e for e in sell if e[2] != GONE][:5]}
+        top[f] = {"q": qn(q), "day": R[f]["raw"][q]["day"], "tot": round(TOT[f][q]), "k": len(L), "hp": stay(f), "r": [pa(4), pa(12), pa(20)], "top": [[name(t), t, r2(wt(f, q, t)), act(f, q, t)[0]] for t in L[:10]], **({} if at[q] and qs[at[q] - 1] in P[f] else {"x": 1})}
     z = at[q1]; order = sorted(S, key=lambda t: (-sum(r[1] <= z < r[1] + len(r[2]) and r[2][z - r[1]] > 0 for r in S[t]), t))
-    M = {}                                                # 이번 분기 매매 {종목: [[펀드, 한 일, 자산의 몇 %어치, 주식 수 변화 %, 앞 비중, 지금 비중]]}. 자산의 0.05%도 안 되게 사고판 것은 뺀다
-    for f in ids:
-        for t in {*P[f].get(q1, {}), *P[f].get(q0, {})}:
-            k, x, p, _ = act(f, q1, t)
-            if k in (NEW, UP, DOWN, OUT, LIST) and abs(p) >= .05: M.setdefault(t, []).append([f, k, r2(abs(p)), None if x is None else round(x) or (x > 0) - (x < 0), r2(wt(f, q0, t)), r2(wt(f, q1, t))])
-    for L in M.values(): L.sort(key=lambda e: (-e[2], e[0]))
+    def deals(q):
+        """그 분기 매매 {종목: [[펀드, 한 일, 자산의 몇 %어치, 주식 수 변화 %, 앞 비중, 지금 비중, mil USD]]}. 자산의 0.05%도 안 되게 사고판 것은 뺀다"""
+        M, a = {}, qs[at[q] - 1]
+        for f in ids:
+            for t in {*P[f].get(q, {}), *P[f].get(a, {})}:
+                k, x, p, v = act(f, q, t)
+                if k in (NEW, UP, DOWN, OUT, LIST) and abs(p) >= .05: M.setdefault(t, []).append([f, k, r2(abs(p)), None if x is None else round(x) or (x > 0) - (x < 0), r2(wt(f, a, t)), r2(wt(f, q, t)), round(abs(v), 1)])
+        for L in M.values(): L.sort(key=lambda e: (-e[2], e[0]))
+        return M
+    # 첫 화면의 분기별 매매. f 는 그 분기에 낸 펀드, x 는 그 가운데 앞 분기 공시가 없는 곳, s 는 자산의 1% 넘게 사고판 것
+    past = qs[1:at[q1] + 1]; os.makedirs(os.path.join(HERE, "q"), exist_ok=True)
+    for q in past:
+        M = deals(q); fs = [f for f in ids if q in P[f]]; L = {t: [[fs.index(e[0]), *e[1:]] for e in M[t] if e[2] >= 1] for t in sorted(M)}
+        save("q/%s.json" % qn(q), {"f": fs, "x": [f for f in fs if qs[at[q] - 1] not in P[f]], "s": [[t, name(t), e] for t, e in L.items() if e]})
     save("stock.json", {"q": [qn(q) for q in qs], "f": ids, "r": ["".join(str(int(q in P[f])) for q in qs) for f in ids], "s": [[t, name(t), S[t]] for t in order],
          "m": {t: [[ids.index(e[0]), *e[1:4]] for e in M[t]] for t in sorted(M)}})
 
     sp = PF["spy"]; spa = lambda n: round(100 * (math.prod(1 + x / 100 for x in sp[-n:]) ** (4 / n) - 1)) if len(sp) >= n else None
-    return {"q": qn(q1), "wait": wait, "funds": [{"id": F[0], "n": F[1], "o": F[2], "w": F[3], "g": F[4], "d": F[6], **top[F[0]]} for F in FUNDS if F[0] in P], "spy": [spa(4), spa(12), spa(20)], "pq": (PF["q"] or [None])[-1],
-            "moves": [[t, name(t), M[t]] for t in sorted(M) if len(M[t]) > 1]}
+    return {"q": qn(q1), "wait": wait, "funds": [{"id": F[0], "n": F[1], "o": F[2], "w": F[3], "g": F[4], "d": F[6], **top[F[0]]} for F in FUNDS if F[0] in P], "spy": [spa(4), spa(12), spa(20)], "pq": (PF["q"] or [None])[-1], "qs": [qn(q) for q in past]}
 
 
 def main():

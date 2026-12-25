@@ -31,7 +31,7 @@ jobs:
       - name: 올리기
         if: always() && steps.up.outcome != 'skipped'
         run: |
-          F="guru-samurai/f guru-samurai/v guru-samurai/guru.json guru-samurai/stock.json guru-samurai/cusip.json guru-samurai/split.json guru-samurai/corp.json"
+          F="guru-samurai/f guru-samurai/v guru-samurai/q guru-samurai/guru.json guru-samurai/stock.json guru-samurai/cusip.json guru-samurai/split.json guru-samurai/corp.json"
           git add $F
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
