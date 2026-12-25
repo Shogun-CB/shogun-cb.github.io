@@ -1528,7 +1528,7 @@ def beige(d, raw):
     R = raw.setdefault("beige", {})
     text = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h)))
     y, p = NOW.year, re.compile(r'beigebook(20\d{4,6})(?:-summary)?\.htm"(?:(?!</tr>|beigebook20\d{4}).){0,300}?beigebook_(20\d{6})\.pdf', re.S | re.I)
-    for u in ["beigebook%d.htm" % k for k in range(2018 if len(R) < 60 else y - 1, y)] + ["publications/beige-book-default.htm"]:
+    for u in ["beigebook%d.htm" % k for k in range(2018, y) if sum(z[:4] == str(k) for z in R) < 8] + ["publications/beige-book-default.htm"]:
         for m, day in p.findall(get(FED + u).decode("utf-8", "replace")):
             k = day[:4] + "-" + day[4:6]                         # 주소의 달이 실제 발표한 달보다 이른 때가 있어 발표일로 적는다
             if k in R or k < "2018-01": continue

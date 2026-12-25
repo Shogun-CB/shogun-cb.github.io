@@ -146,8 +146,11 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import json
+    import json,io,contextlib
     sys.path.insert(0,"probe3"); import industry as A
-    d={}; r={}; A.beige(d,r); print("OUT",json.dumps([d["beige"],r["beige"]],ensure_ascii=False,separators=(",",":")))
-    t=time.time(); A.beige(d,r); print("again",round(time.time()-t,1))
-globals()[sys.argv[1]]()
+    seed=json.load(open("probe3/beige_seed.json"))
+    r={"beige":{k:v for k,v in seed.items() if k not in ("2026-11","2026-10","2021-06")}}; d={}
+    t=time.time(); A.beige(d,r); print("refetched",round(time.time()-t,1),"same",r["beige"]==seed,len(r["beige"]),[ (n,v[-3:]) for n,v in d["beige"]["v"].items()])
+import traceback
+try: globals()[sys.argv[1]]()
+except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
