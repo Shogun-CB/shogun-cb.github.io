@@ -5,23 +5,26 @@ ai      AI 해킹 인시던트: AI를 쓴 해킹을 달별로 센다
 stocks  어닝사무라이가 모아 둔 미국 보안주 분기 매출·영업이익·수주잔고, 포티넷 장비 매출
 kev     미국 사이버보안청(CISA)이 실제 공격에 쓰였다고 확인한 취약점을 목록에 오른 달별로 센다
 cve     미국 국립표준기술연구소(NIST) 취약점 데이터베이스에 새로 공개된 취약점 수
+aicve   AI가 찾았다고 적힌 취약점 (CVE 원본의 발견자 칸)
+short   보안주 공매도 잔고 비중 (미국 금융산업규제국, 증권거래위원회)
+npm     깃허브가 막은 npm 악성 패키지 (아워월드인데이터)
 leak    해브아이빈폰드(HIBP)에 새로 등록된 개인정보 유출 사건 수와 계정 수
 taiwan  대만 보안장비 제조사 란너·에이윈 월매출. 거래소 공개 자료에서 새 달을 붙인다
 health  미국 보건복지부에 신고된 의료정보 유출(500명 이상). 신고한 달별 건수와 피해자 수. 사이트가 화면으로만 자료를 줘서 플레이라이트로 받는다
 fund    핀포인트: 보안 스타트업 투자금(mil USD)과 인수 건수, 달별
-phish   피싱방지실무그룹(APWG) 분기 보고서 PDF 에서 달별 피싱 사이트 수를 읽는다. 새 분기 보고서가 뜨면 붙인다
 cyins   마시 글로벌 보험지수: 사이버 보험료 등락률(YoY). 첫 화면이 새 분기로 바뀌면 붙인다
 coin    디파이라마: 가상자산 해킹 건수와 피해액(mil USD), 달별
 kevco   kev 목록을 회사별·분기별로 센다
 kr      과기정통부·한국인터넷진흥원 반기 사이버위협 동향 보도자료의 첨부 원문에서 침해사고·랜섬웨어 신고 건수를 읽는다
 cov     코브웨어 분기 보고서(빔 블로그)에서 낸 몸값 평균·중간값을 읽는다
+covpay  코브웨어 분기 보고서의 그림에서 몸값을 낸 비중을 읽는다. 그림이 SVG 면 글자를, 사진이면 선 높이를 잰다(지난 분기가 모두 맞을 때만)
 cpa     체크포인트 월간 보고서에서 조직 한 곳이 일주일에 받는 사이버 공격 수(세계 평균)를 읽는다
 ddos    클라우드플레어 분기 디도스 보고서에서 막은 네트워크 공격 수를 읽는다
 arr_*   실적 보도자료 전문에서 연간 반복 매출을 읽는다 (팔로알토, 크라우드스트라이크, 지스케일러, 센티넬원)
         KR·COV·DDOS·ARR·NNEW 상수는 자동으로 바꾸기 전까지의 값. 새 분기는 security.json 에 바로 붙으니 손댈 일이 없다
 사용: python3 security.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다
 """
-import collections, datetime, json, os, sys, time
+import collections, csv, datetime, io, json, os, sys, time
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from update import get
@@ -34,6 +37,10 @@ CO = {"팔로알토": "PANW", "포티넷": "FTNT", "크라우드스트라이크"
 
 # 체크포인트 월간 보고서 25년 9월~26년 11월(자동으로 바꾸기 전까지의 값)
 CPA = [[1900, 1938, 2003, 2027, 2090, 2086, 1995, 2201, 2055, 2270, 2336, 2422, 2803, 2550, 2332], [None, 5, 4, 9, 17, 10, -5, 8, 2, 17, 16, 22, 48, 32, 16]]
+# 월간 보고서가 나오기 전의 분기 값(세계 평균). 같은 회사가 같은 기준으로 이어 온 숫자다(25년 1·2분기 보고서가 21년부터 같은 차트에 숫자를 적음)
+# 분기 숫자를 따로 적지 않은 다섯은 회사가 적은 증가율·연평균·월 숫자로 나눈 값: 3Q21=1130/1.28, 3Q23=1876/1.75, 4Q23=1308/1.28, 4Q24=연평균 1673×4-앞 세 분기, 3Q25=7·8·9월 평균
+CPAQ = {"1Q21": 702, "2Q21": 818, "3Q21": 883, "4Q21": 925, "1Q22": 1160, "2Q22": 1163, "3Q22": 1130, "4Q22": 1168, "1Q23": 1248, "2Q23": 1258, "3Q23": 1072, "4Q23": 1022,
+        "1Q24": 1308, "2Q24": 1636, "3Q24": 1876, "4Q24": 1872, "1Q25": 1925, "2Q25": 1984, "3Q25": 1967}
 
 
 def months(start=2023):
@@ -148,6 +155,87 @@ def cve(d):
     d["cve"] = {"x": x, "v": v}
 
 
+def npm(d):
+    """깃허브가 악성으로 판정해 npm 에서 막은 패키지. 원자료(OpenSSF)를 아워월드인데이터가 매달 세어 올린다"""
+    r = list(csv.DictReader(io.StringIO(get("https://ourworldindata.org/grapher/malicious-npm-packages.csv?csvType=full&useColumnShortNames=true").decode())))
+    c = {a["month"]: int(float(a["malicious_packages_reported"])) for a in r if a["month"] < NOW.strftime("%Y-%m")}
+    x = [k for k in months(2023) if min(c) <= k <= max(c)]
+    old = d.get("npm", {}).get("x", [])
+    if len(x) < max(40, len(old)):
+        raise RuntimeError("달 수가 줄어듦: %d" % len(x))
+    y, m = map(int, x[-1].split("-"))
+    if (NOW.year - y) * 12 + NOW.month - m > 3:
+        raise RuntimeError("석 달 넘게 새 숫자가 없음: %s" % x[-1])
+    d["npm"] = {"x": x, "v": [c.get(k, 0) for k in x]}
+
+
+# 취약점을 찾은 사람 칸에 적힌 AI. 회사 이름에 .ai 가 붙었을 뿐인 곳(Horizon3.ai 등)은 세지 않는다
+AIS = (("앤트로픽", r"(?<![-\w])Claude(?! (?!Opus|Sonnet|Haiku|Fable|Mythos|Code|Security|AI\b)[A-Z][a-z])\b|\bAnthropic\b|\bMythos\b"),
+       ("오픈AI", r"\bOpenAI\b|\bChatGPT\b|\bGPT-?\d|\bCodex\b|\bAardvark\b"),
+       ("에이슬", r"\bAISLE\b"),
+       ("기타", r"\bBig ?Sleep\b|\bCodeMender\b|\bGoogle DeepMind\b|\bXBOW\b|\bdepthfirst\b|\bXint\b|\bZeroPath\b|\bRunSybil\b|\bHacktron\b|\bVulnhuntr\b|\bDeepSeek\b|\bGemini Cyber\b"
+                r"|\bAI[- ](?:security )?agent\b|\bLLM\b|^Artificial Intelligence$"))
+
+
+def aicve(d):
+    """CVE 원본(cvelistV5)의 발견자 칸에 AI 나 AI 회사가 적힌 취약점. 공개된 달 기준"""
+    import re, zipfile
+    k = os.environ.get("GH_TOKEN")            # 이름 없이 부르면 시간당 횟수가 적어 자주 막힌다
+    j = json.loads(get("https://api.github.com/repos/CVEProject/cvelistV5/releases/latest", headers={"Authorization": "Bearer " + k} if k else {}))
+    u = [a["browser_download_url"] for a in j["assets"] if "all_CVEs" in a["name"]]
+    z = zipfile.ZipFile(io.BytesIO(get(u[0], timeout=300)))
+    if z.namelist()[0].endswith(".zip"):      # 압축 안에 압축이 한 번 더 있다
+        z = zipfile.ZipFile(io.BytesIO(z.read(z.namelist()[0])))
+    x, pat = months(2025), [(n, re.compile(r, re.I)) for n, r in AIS]
+    t, c, seen = collections.Counter(), {n: collections.Counter() for n, _ in AIS}, 0
+    for f in z.namelist():
+        if not re.search(r"cves/20(?:2[4-9]|3\d)/.*CVE-.*\.json$", f):
+            continue
+        r = json.loads(z.read(f)); m = r["cveMetadata"]; k = m.get("datePublished", "")[:7]
+        if m["state"] != "PUBLISHED" or k < x[0]:
+            continue
+        seen += 1
+        w = [a.get("value", "") for a in r["containers"].get("cna", {}).get("credits", []) if not (a.get("type") or "").startswith(("sponsor", "remediation"))]
+        hit = [n for n, q in pat if any(q.search(v) for v in w)]
+        t[k] += bool(hit)
+        for n in hit:
+            c[n][k] += 1
+    old = sum(d.get("aicve", {}).get("v", []))
+    if seen < 60000 or sum(t.values()) < max(1200, old * .9):
+        raise RuntimeError("수가 줄어듦: 취약점 %d, AI %d (전 %d)" % (seen, sum(t.values()), old))
+    d["aicve"] = {"x": x, "v": [t[k] for k in x], "w": {n: [c[n][k] for k in x] for n in c}}
+
+
+def short(d):
+    """미국 금융산업규제국(FINRA)이 한 달에 두 번 내는 공매도 잔고를 발행 주식 수(증권거래위원회 공시)로 나눈다. 달마다 마지막 값"""
+    CIK = {"팔로알토": ("PANW", 1327567), "크라우드스트라이크": ("CRWD", 1535527), "포티넷": ("FTNT", 1262039), "지스케일러": ("ZS", 1713683), "옥타": ("OKTA", 1660134), "센티넬원": ("S", 1583708)}
+    day = datetime.date.fromisoformat
+    x, v = months(2023), {}
+    for n, (s, cik) in CIK.items():
+        q = {"limit": 5000, "compareFilters": [{"compareType": "EQUAL", "fieldName": "symbolCode", "fieldValue": s}]}
+        r = json.loads(get("https://api.finra.org/data/group/otcMarket/name/consolidatedShortInterest", json.dumps(q).encode(), {"Content-Type": "application/json", "Accept": "application/json"}))
+        r = sorted((a["settlementDate"], a["currentShortPositionQuantity"], a["stockSplitFlag"]) for a in r)
+        split = [t for t, _, f in r if f]
+        first = {}                            # 분기마다 처음 신고한 주식 수
+        for a in json.loads(get("https://data.sec.gov/api/xbrl/companyconcept/CIK%010d/us-gaap/WeightedAverageNumberOfSharesOutstandingBasic.json" % cik))["units"]["shares"]:
+            if 80 <= (day(a["end"]) - day(a["start"])).days <= 100 and a["filed"] < first.get(a["end"], ("9",))[0]:
+                first[a["end"]] = (a["filed"], a["val"])
+        o = {}
+        for t, k, _ in r:
+            if t[:7] < x[0]:
+                continue
+            # 주식 분할을 사이에 두지 않은 신고 가운데 가장 가까운 분기의 주식 수
+            ok = [(abs((day(t) - day(e)).days), w) for e, (f, w) in first.items() if not any(min(f, t) < g <= max(f, t) for g in split)]
+            o[t[:7]] = round(k / min(ok)[1] * 100, 1) if ok and min(ok)[0] < 200 else None
+        if len(o) < 40 or not all(0 < z < 40 for z in o.values() if z is not None):
+            raise RuntimeError("%s 값이 이상함: %s" % (n, list(o.items())[-5:]))
+        v[n] = o
+    x = [k for k in x if any(k in o for o in v.values())]
+    if (NOW.date() - day(x[-1] + "-01")).days > 75:
+        raise RuntimeError("새 숫자가 끊김: %s" % x[-1])
+    d["short"] = {"x": x, "v": {n: [o.get(k) for k in x] for n, o in v.items()}}
+
+
 def leak(d):
     r = [b for b in json.loads(get("https://haveibeenpwned.com/api/v3/breaches")) if not b["IsSpamList"] and not b["IsFabricated"]]
     n, a = collections.Counter(), collections.Counter()
@@ -179,10 +267,22 @@ def taiwan(d):
 
 
 # 반기, 침해사고 신고 전체, 랜섬웨어 신고 (한국인터넷진흥원 사이버 위협 동향 보고서)
-KR = [("1H23", 664, 134), ("2H23", 613, 124), ("1H24", 899, 92), ("2H24", 988, 103), ("1H25", 1034, 82), ("2H25", 1349, 192), ("1H26", 1236, 145)]
+KR = [("1H22", 473, None), ("2H22", 669, None), ("1H23", 664, 134), ("2H23", 613, 124), ("1H24", 899, 92), ("2H24", 988, 103), ("1H25", 1034, 82), ("2H25", 1349, 192), ("1H26", 1236, 145)]
 # 분기, 낸 몸값 평균, 중간값 (달러, 코브웨어 분기 보고서)
-COV = [("4Q24", 553959, 110890), ("1Q25", 552777, 200000), ("2Q25", 1130070, 400000), ("3Q25", 376941, 140000),
+# 코브웨어 분기 보고서 원문 값(달러): 분기, 평균, 중간값. 19년 3분기까지는 중간값을 밝히지 않았다
+COV = [("4Q18", 6733, None), ("1Q19", 12762, None), ("2Q19", 36295, None), ("3Q19", 41198, None),
+       ("4Q19", 84116, 41179), ("1Q20", 111605, 44021), ("2Q20", 178254, 108597), ("3Q20", 233817, 110532),
+       ("4Q20", 154108, 49450), ("1Q21", 220298, 78398), ("2Q21", 136576, 47008), ("3Q21", 139739, 71674),
+       ("4Q21", 322168, 117116), ("1Q22", 211529, 73906), ("2Q22", 228125, 36360), ("3Q22", 258143, 41987),
+       ("4Q22", 408644, 185972), ("1Q23", 327883, 158076), ("2Q23", 740144, 190424), ("3Q23", 850700, 200000),
+       ("4Q23", 568705, 200000), ("1Q24", 381980, 250000), ("2Q24", 391015, 170000), ("3Q24", 479237, 200000),
+       ("4Q24", 553959, 110890), ("1Q25", 552777, 200000), ("2Q25", 1130070, 400000), ("3Q25", 376941, 140000),
        ("4Q25", 591988, 325000), ("1Q26", 680081, 300750), ("2Q26", 1880612, 150000), ("3Q26", 1025278, 400000)]
+
+
+def man(v):
+    """달러를 만 달러로. 10만 달러가 안 되는 옛 값은 소수 한 자리까지"""
+    return None if v is None else round(v / 1e4, 1) if v < 1e5 else round(v / 1e4)
 
 
 MON = {m: i + 1 for i, m in enumerate("January February March April May June July August September October November December".split())}
@@ -204,37 +304,6 @@ def fund(d):
     if len(x) < 71 or len(x) != (int(x[-1][:4]) - 2021) * 12 + int(x[-1][5:]):
         raise RuntimeError("빠진 달이 있음: %d" % len(x))
     d["fund"] = {"x": x, "v": [m[k][0] for k in x], "m": [m[k][1] for k in x]}
-
-
-def phish(d):
-    import io, re
-    from pypdf import PdfReader
-    old = d.get("phish", {"x": [], "v": []})
-    m = dict(zip(old["x"], old["v"]))
-    y, q = 2022, 1
-    while (y, q) < (NOW.year, (NOW.month + 2) // 3):
-        ks = ["%d-%02d" % (y, q * 3 - 2 + i) for i in range(3)]
-        if not all(k in m for k in ks):
-            try:
-                b = get("https://docs.apwg.org/reports/apwg_trends_report_q%d_%d.pdf" % (q, y), headers=BR, tries=2)
-            except Exception as e:
-                age = (NOW.date() - datetime.date(y + q // 4, q * 3 % 12 + 1, 1)).days
-                if age < 150:                 # 보고서는 분기가 끝나고 두세 달 뒤에 나온다
-                    print("phish %dQ%d 아직 없음" % (q, y)); break
-                raise
-            t = "\n".join(g.extract_text() or "" for g in PdfReader(io.BytesIO(b)).pages[:6])
-            f = re.search(r"Number of unique phishing Web ?sites[^\d]*([\d,]{6,}) +([\d,]{6,}) +([\d,]{6,})", t, re.I)
-            if not f:
-                raise RuntimeError("%dQ%d 보고서에서 숫자를 못 찾음" % (q, y))
-            m.update({k: int(v.replace(",", "")) for k, v in zip(ks, f.groups())})
-        y, q = (y, q + 1) if q < 4 else (y + 1, 1)
-    x = sorted(m)
-    d["phish"] = {"x": x, "v": [m[k] for k in x]}
-
-
-# 마시 분기 보도자료에서 옮긴 지난 분기 값, %
-CYINS = [("3Q22", 53), ("4Q22", 28), ("1Q23", 11), ("2Q23", 1), ("3Q23", -2), ("4Q23", -3), ("1Q24", -6), ("2Q24", -6), ("3Q24", -6), ("4Q24", -7),
-         ("1Q25", -6), ("2Q25", -7), ("3Q25", -6), ("4Q25", -7), ("1Q26", -5), ("2Q26", -4), ("3Q26", -4)]
 
 
 def cyins(d):
@@ -281,7 +350,8 @@ def kevco(d):
 
 # 클라우드플레어가 막은 네트워크 디도스 공격, 만 건. 3Q24~3Q26 은 분기 보고서 값.
 # 1Q24·2Q24 는 1Q25 보고서의 YoY 509%, 3Q24 보고서의 QoQ 51% 로, 4Q25 는 25년 연간 3,440만에서 앞 세 분기를 빼서 구했다
-DDOS = [("1Q24", 276), ("2Q24", 199), ("3Q24", 300), ("4Q24", 340), ("1Q25", 1680), ("2Q25", 320), ("3Q25", 590), ("4Q25", 850),
+# 23년은 1Q24 보고서와 23년 네 보고서의 전 분기 대비 증가율(-14%, +14%, +25%, +5%)로 거꾸로 계산. 네 분기 합 874 가 회사가 밝힌 23년 합계 870(만 건)과 맞는다
+DDOS = [("1Q23", 216), ("2Q23", 185), ("3Q23", 210), ("4Q23", 263), ("1Q24", 276), ("2Q24", 199), ("3Q24", 300), ("4Q24", 340), ("1Q25", 1680), ("2Q25", 320), ("3Q25", 590), ("4Q25", 850),
         ("1Q26", 1004), ("2Q26", 1317), ("3Q26", 1820)]
 # 연간 반복 매출(mil USD)과 회사가 발표한 YoY(%). 분기는 달력 분기(10월 말 결산 = 3Q). 팔로알토는 차세대 보안 부문만
 ARR = {
@@ -421,7 +491,32 @@ def ddos(d):
     d["ddos"] = {"x": list(m), "v": list(m.values())}
 
 
+def cpaq(a):
+    """화면에 그리는 분기 값: 옛 분기 값 뒤에 월 숫자의 평균을 잇는다. 달이 덜 모인 분기는 part 이고 YoY 는 같은 달끼리 비교한다"""
+    q = dict(CPAQ); m = dict(zip(a["x"], a["v"])); g = {}
+    for k in a["x"]:
+        n = "%dQ%s" % ((int(k[5:]) + 2) // 3, k[2:4])
+        if n not in CPAQ: g.setdefault(n, []).append(k)
+    y = {}
+    for n, ks in g.items():
+        q[n] = round(sum(m[k] for k in ks) / len(ks))
+        old = [m.get("%d%s" % (int(k[:4]) - 1, k[4:])) for k in ks]
+        if all(old): y[n] = round((sum(m[k] for k in ks) / sum(old) - 1) * 100)
+    x = sorted(q, key=lambda n: (n[2:], n[0]))
+    for n in x:
+        p = q.get("%sQ%02d" % (n[0], int(n[2:]) - 1))
+        if n not in y: y[n] = round((q[n] / p - 1) * 100) if p and not (n in g and len(g[n]) < 3) else None
+    a["q"] = {"x": x, "v": [q[n] for n in x], "y": [y[n] for n in x], "part": len(x) - 1 if len(g.get(x[-1], [1] * 3)) < 3 else -1}
+
+
 def cpa(d):
+    try:
+        cpam(d)
+    finally:
+        if d.get("cpa"): cpaq(d["cpa"])
+
+
+def cpam(d):
     """체크포인트 월간 보고서: 조직 한 곳이 일주일에 받는 사이버 공격 수(세계 평균)와 회사가 밝힌 YoY"""
     import re
     if not d.get("cpa"):
@@ -455,7 +550,7 @@ def cpa(d):
 
 def cov(d):
     import re
-    o = d.get("cov") or {"x": [r[0] for r in COV], "avg": [round(r[1] / 1e4) for r in COV], "med": [round(r[2] / 1e4) for r in COV]}
+    o = d.get("cov") or {"x": [r[0] for r in COV], "avg": [man(r[1]) for r in COV], "med": [man(r[2]) for r in COV]}
     while days(nxt(o["x"][-1])) > 0:
         k = nxt(o["x"][-1]); q, y = int(k[0]), 2000 + int(k[2:])
         def read(t):
@@ -473,8 +568,105 @@ def cov(d):
             wait("cov", k, 130); break
         if not 1e4 < r[1] < r[0] < 2e7:
             raise RuntimeError("값이 이상함: %s" % (r,))
-        o["x"].append(k); o["avg"].append(round(r[0] / 1e4)); o["med"].append(round(r[1] / 1e4))
+        o["x"].append(k); o["avg"].append(man(r[0])); o["med"].append(man(r[1]))
     d["cov"] = o
+
+
+def paysvg(t):
+    """글자가 살아 있는 그림(SVG): 분기와 붉은 숫자(낸 비중)를 그대로 읽는다"""
+    import re
+    x = ["%sQ%s" % k for k in re.findall(r">Q([1-4]) 20(\d\d)<", t)]
+    v = [int(k) for k in re.findall(r'<text[^>]*fill="#ea4335"[^>]*>(\d+)%<', t)]
+    if len(x) != len(v) or len(x) < 8 or any(nxt(a) != b for a, b in zip(x, x[1:])) or not all(0 <= k <= 100 for k in v):
+        return None
+    return x, v
+
+
+def paybmp(b, old):
+    """사진 그림: 파란 칸(안 냄)과 붉은 칸(냄) 사이 선의 높이를 분기마다 잰다.
+    old 는 이미 가진 지난 분기 값. 그 값에 맞춰 눈금을 잡고, 지난 값이 모두 맞을 때만 새 분기 값을 돌려준다"""
+    from PIL import Image
+    im = Image.open(io.BytesIO(b)).convert("RGB"); w, h = im.size; p = im.load(); n = len(old) + 1
+    if w < 1200 or not 2.2 < w / h < 2.6:
+        return None
+    pink = lambda c: c[0] > 225 and 170 < c[1] < 215 and 165 < c[2] < 210
+    blue = lambda c: 180 < c[0] < 212 and 200 < c[1] < 228 and c[2] > 230
+    on = lambda c: pink(c) or blue(c)
+    xs = [x for x in range(w) if sum(on(p[x, y]) for y in range(0, h, 3)) > h / 3 * .4]
+    if len(xs) < w * .7:
+        return None
+    l, r = xs[0], xs[-1]
+    ys = [y for y in range(h) if sum(on(p[x, y]) for x in range(l, r, 7)) > (r - l) / 7 * .5]
+    o = []
+    for i in range(n):
+        x = min(r - 1, max(l + 1, round(l + (r - l) * i / (n - 1))))
+        z = max((y for y in ys if blue(p[x, y])), default=None)
+        f = z and next((y for y in range(z, ys[-1] + 1) if pink(p[x, y])), None)
+        if not f:
+            return None
+        g = [(y, max(0, p[x, y][0] - p[x, y][2] - 60)) for y in range(z - 1, f + 2)]
+        q = sum(k for _, k in g)
+        o.append(sum(y * k for y, k in g) / q if q else (z + f) / 2)
+    u, v = sum(o[:-1]) / (n - 1), sum(old) / (n - 1)
+    a = sum((y - u) * (k - v) for y, k in zip(o, old)) / (sum((y - u) ** 2 for y in o[:-1]) or 1)
+    e = [v + a * (y - u) for y in o]
+    if a >= 0 or max(abs(y - k) for y, k in zip(e, old)) > .8 or not 0 <= e[-1] <= 100:
+        return None
+    return round(e[-1])
+
+
+def covpay(d):
+    """코브웨어가 맡은 사건 가운데 몸값을 낸 비중. 보고서 그림 두 장(전체, 자료만 훔친 사건)에서 읽는다"""
+    import re
+    o = d.get("covpay") or {}
+
+    def pull(u):
+        if "coveware.com" in u:
+            time.sleep(10)                    # 코브웨어 robots.txt 의 접속 간격
+        return get(u, headers=BR, timeout=40, tries=1 if "/uploads/" in u else 2)
+
+    while True:
+        k = nxt(o["x"][-1]) if o else "3Q26"
+        if days(k) <= 0:
+            break
+        q, y = int(k[0]), 2000 + int(k[2:]); e = "%d/%02d" % (y + q // 4, q * 3 % 12 + 1)
+        raw = pull("https://coveware.com/ransomware-blog/").decode("utf-8", "replace")
+        posts = sorted({u for u in re.findall(r'href="(https://coveware\.com/20\d\d/\d\d/[^"#?]+)"', raw) if u[21:28] >= e})
+        new, seen = {}, set()
+        for u in ["https://www.veeam.com/blog/cyber-extortion-payment-trends-q%d-%d.html" % (q, y)] + posts[:6]:
+            try:
+                t = pull(u).decode("utf-8", "replace")
+            except Exception as x:
+                print("covpay", u, str(x)[:80]); continue
+            for g in dict.fromkeys(re.findall(r'src="(https://(?:www\.veeam|img\.veeam|coveware)\.com/[^"\s]*/uploads/[^"\s]+\.(?:svg|png|jpe?g|webp))"', t)):
+                g = re.sub(r"-\d+x\d+(?=\.\w+$)", "", g)      # 줄인 그림 말고 원래 크기
+                if g in seen or len(new) == 2:
+                    continue
+                seen.add(g)
+                try:
+                    b = pull(g)
+                    if g.endswith(".svg"):
+                        s = b.decode("utf-8", "replace"); r = "Payment Resolution Rates" in s and paysvg(s)
+                        if r and r[0][-1] == k:
+                            new["dxf" if "DXF" in s else "all"] = r
+                    elif o:
+                        for m in ("all", "dxf"):
+                            v = [c for c in o[m] if c is not None]
+                            r = m not in new and paybmp(b, v)
+                            if r:
+                                new[m] = (o["x"][-len(v):] + [k], v + [r]); break
+                except Exception as x:
+                    print("covpay", g, str(x)[:80])
+            if len(new) == 2:
+                print("covpay", k, {m: r[1][-1] for m, r in new.items()}, u); break
+        if len(new) < 2:
+            wait("covpay", k, 130); break
+        x = new["all"][0]
+        if o and max(abs(a - b) for a, b in zip(new["all"][1], o["all"])) > 5:
+            raise RuntimeError("지난 값이 크게 바뀜")
+        z = dict(zip(*new["dxf"]))
+        o = {"x": x, "all": new["all"][1], "dxf": [z.get(c) for c in x]}
+    d["covpay"] = o
 
 
 def kr(d):
@@ -616,8 +808,8 @@ def arr_s(d): arr(d, "센티넬원")
 def main():
     raw = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else "{}"
     bad = []
-    for name in sys.argv[1:] or ["ransom", "ai", "stocks", "kev", "cve", "leak", "taiwan", "health", "fund", "phish", "cyins", "coin", "kevco",
-                                 "kr", "cov", "ddos", "cpa", "arr_panw", "arr_crwd", "arr_zs", "arr_s"]:
+    for name in sys.argv[1:] or ["ransom", "ai", "stocks", "kev", "cve", "aicve", "npm", "leak", "taiwan", "health", "fund", "short", "cyins", "coin", "kevco",
+                                 "kr", "cov", "covpay", "ddos", "cpa", "arr_panw", "arr_crwd", "arr_zs", "arr_s"]:
         d = json.loads(raw)
         try:
             globals()[name](d)

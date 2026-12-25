@@ -146,18 +146,8 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import base64
-    BR={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0 Safari/537.36"}
-    def g(u):
-        try: return urllib.request.urlopen(urllib.request.Request(u,headers=BR),timeout=60).read()
-        except Exception as e: return ("ERR %r"%e).encode()
-    U="https://coveware.com/wp-content/uploads/"
-    for p in ["2026/04/paymentresolutionrates.png-940x391.webp","2026/04/paymentresolutionrates.png.webp","2026/04/dxf-onlypaymentresolution.png-940x391.webp","2026/05/paymentrate.webp","2026/05/dxfpaymentrate.webp","2026/07/payment-rates.png","2026/07/payment-rates-940x392.png","2026/07/DXF-Only-Payment-Resolution-Rates-940x392.png"]:
-        b=g(U+p); print("FILE",p,len(b),b[:12]); 
-        if len(b)<400000 and b[:3]!=b"ERR": print("B64",base64.b64encode(b).decode())
-    print("SVG2"); print(g("https://www.veeam.com/blog/wp-content/uploads/2026/10/cyber-extortion-payment-trends-q3-2026-img2.svg").decode())
-    print("SVG3"); print(g("https://www.veeam.com/blog/wp-content/uploads/2026/10/cyber-extortion-payment-trends-q3-2026-img3.svg").decode())
-    t=g("https://coveware.com/2026/10/the-silent-ransom-group-leak-shows-why-paying-for-silence-fails/").decode()
-    print("OCT",[x for x in re.findall(r'<(?:img|svg|object|iframe|canvas|figure)[^>]*>',t)][:30])
-    i=t.find("Payment Rates in Q3"); print(t[i:i+2500])
+    sys.path.insert(0,"tech-samurai"); import security as S, json
+    d={}; S.covpay(d); a=d["covpay"]; print("SEED",json.dumps(a))
+    c={"covpay":{k:v[:27] for k,v in a.items()}}; print("START",c["covpay"]["x"][-1])
+    S.covpay(c); b=c["covpay"]; print("REPLAY",json.dumps(b)); print("SAME",a==b)
 globals()[sys.argv[1]]()
