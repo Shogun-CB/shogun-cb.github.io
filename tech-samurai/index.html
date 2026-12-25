@@ -347,7 +347,7 @@ ail:(p,_,__,___,A)=>{const D=A&&A.live;if(!D||!D.git)return;
  note(p,'엔비디아 GPU 한 장의 시간당 임대료. V100(17년)부터 B300(25년)까지 세대 순','아마존과 람다는 온디맨드 정가, 최근 1년 시세는 클라우드 수십 곳 호가의 중간값. 실제 계약가는 다를 수 있음','오르면 AI 연산이 모자란다는 뜻, 내리면 남는다는 뜻. 나온 지 오래된 칩까지 오르면 그만큼 많이 모자란 것');
  card(p,'LM아레나 점수: 회사별 최고 모델','단위: 점','LM아레나 글쓰기 순위',{...M(D.arena),cut:D.arena.x.indexOf('2025-06'),ev:[[D.arena.x.indexOf('2025-06'),'25년 6월 점수 기준 변경']],f:int,wide:1,off:['xAI','딥시크','알리바바'],pb:.05,h:640,hm:760,s:S(D.arena.v)});
  note(p,'사람들이 두 AI의 답을 이름 없이 비교해 더 나은 쪽을 고른 결과로 매긴 점수','LM아레나 공개 순위표. 회사마다 가장 높은 모델 하나','누가 앞서는지, 새 모델이 순위를 바꿨는지. 10점 안팎 차이는 사실상 비슷한 수준');
- if(D.media){const md=(t,g)=>{const n=Object.keys(g.v);card(p,t+' AI 점수: 회사별 최고 모델','단위: 점','LM아레나 '+t+' 순위',{...M(g),f:int,wide:1,off:n.slice(4),pb:.05,h:540,hm:600,s:n.map((k,i)=>({n:k,c:c[k]||['#9FB4C7','#C9A27A','#8FA36B'][i%3],v:g.v[k]}))})};
+ if(D.media){const md=(t,g)=>{const n=Object.keys(g.v);card(p,t+' AI 점수: 회사별 최고 모델','단위: 점','LM아레나 '+t+' 순위',{...M(g,15),f:int,wide:1,off:n.slice(4),pb:.05,h:580,hm:620,s:n.map((k,i)=>({n:k,c:c[k]||['#9FB4C7','#C9A27A','#8FA36B'][i%3],v:g.v[k]}))})};
   md('그림',D.media.img);md('영상',D.media.vid);
   note(p,'같은 주문으로 두 AI가 만든 그림이나 영상을 이름 없이 보고 사람들이 더 나은 쪽을 고른 결과로 매긴 점수','LM아레나 공개 순위표. 회사마다 가장 높은 모델 하나, 지금 점수가 높은 여덟 곳','그림과 영상 AI에서 누가 앞서는지. 글쓰기 점수와는 기준이 달라 서로 비교하면 안 됨')}
  const e=D.grid,eo={...M(e),grp:'gr'};
