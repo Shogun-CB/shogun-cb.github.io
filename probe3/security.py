@@ -583,10 +583,11 @@ def paysvg(t):
 
 def paybmp(b, old):
     """사진 그림: 파란 칸(안 냄)과 붉은 칸(냄) 사이 선의 높이를 분기마다 잰다.
-    old 는 이미 가진 지난 분기 값. 그 값에 맞춰 눈금을 잡고, 지난 값이 모두 맞을 때만 새 분기 값을 돌려준다"""
+    old 는 이미 가진 지난 분기 값. 그 값에 맞춰 눈금을 잡고, 지난 값이 모두 맞을 때만 새 분기 값을 돌려준다.
+    1%p 안에서 어긋날 수 있다(지난 보고서 그림 10장으로 시험). 다음에 글자 그림이 나오면 그 값으로 바로잡힌다"""
     from PIL import Image
     im = Image.open(io.BytesIO(b)).convert("RGB"); w, h = im.size; p = im.load(); n = len(old) + 1
-    if w < 1200 or not 2.2 < w / h < 2.6:
+    if w < 600 or not 2.2 < w / h < 2.6:
         return None
     pink = lambda c: c[0] > 225 and 170 < c[1] < 215 and 165 < c[2] < 210
     blue = lambda c: 180 < c[0] < 212 and 200 < c[1] < 228 and c[2] > 230
@@ -596,20 +597,29 @@ def paybmp(b, old):
         return None
     l, r = xs[0], xs[-1]
     ys = [y for y in range(h) if sum(on(p[x, y]) for x in range(l, r, 7)) > (r - l) / 7 * .5]
-    o = []
-    for i in range(n):
-        x = min(r - 1, max(l + 1, round(l + (r - l) * i / (n - 1))))
+
+    def line(x):
         z = max((y for y in ys if blue(p[x, y])), default=None)
         f = z and next((y for y in range(z, ys[-1] + 1) if pink(p[x, y])), None)
         if not f:
             return None
         g = [(y, max(0, p[x, y][0] - p[x, y][2] - 60)) for y in range(z - 1, f + 2)]
         q = sum(k for _, k in g)
-        o.append(sum(y * k for y, k in g) / q if q else (z + f) / 2)
+        return sum(y * k for y, k in g) / q if q else (z + f) / 2
+
+    st, o = (r - l) / (n - 1), []
+    for i in range(n):                        # 앞 분기에서 오는 선분을 여러 곳에서 재어 그 분기 자리까지 잇는다
+        c = l + st * i; j = l + st * (i - 1 if i else 1)
+        m = [(x, line(x)) for x in range(int(min(c, j) + st * .15), int(max(c, j) - st * .1) + 1)]
+        m = [k for k in m if k[1] is not None]
+        if len(m) < 5:
+            return None
+        u, v = sum(x for x, _ in m) / len(m), sum(y for _, y in m) / len(m)
+        o.append(v + sum((x - u) * (y - v) for x, y in m) / sum((x - u) ** 2 for x, _ in m) * (c - u))
     u, v = sum(o[:-1]) / (n - 1), sum(old) / (n - 1)
     a = sum((y - u) * (k - v) for y, k in zip(o, old)) / (sum((y - u) ** 2 for y in o[:-1]) or 1)
     e = [v + a * (y - u) for y in o]
-    if a >= 0 or max(abs(y - k) for y, k in zip(e, old)) > .8 or not 0 <= e[-1] <= 100:
+    if a >= 0 or max(abs(y - k) for y, k in zip(e, old)) > 1.3 or not 0 <= e[-1] <= 100:
         return None
     return round(e[-1])
 
@@ -618,12 +628,11 @@ def covpay(d):
     """코브웨어가 맡은 사건 가운데 몸값을 낸 비중. 보고서 그림 두 장(전체, 자료만 훔친 사건)에서 읽는다"""
     import re
     o = d.get("covpay") or {}
-
     while True:
         k = nxt(o["x"][-1]) if o else "3Q26"
         if days(k) <= 0:
             break
-        q, y = int(k[0]), 2000 + int(k[2:]); new = {}
+        q, y = int(k[0]), 2000 + int(k[2:]); new, est = {}, False
         try:
             t = get(VEEAM % (q, y), headers=BR, timeout=40, tries=2).decode("utf-8", "replace")
         except Exception as x:
@@ -642,7 +651,7 @@ def covpay(d):
                         v = [c for c in o[m] if c is not None]
                         r = m not in new and paybmp(b, v)
                         if r:
-                            new[m] = (o["x"][-len(v):] + [k], v + [r]); break
+                            new[m] = (o["x"][-len(v):] + [k], v + [r]); est = True; break
             except Exception as x:
                 print("covpay", g, str(x)[:80])
         if len(new) < 2:
@@ -651,7 +660,8 @@ def covpay(d):
         if o and max(abs(a - b) for a, b in zip(new["all"][1], o["all"])) > 5:
             raise RuntimeError("지난 값이 크게 바뀜")
         z = dict(zip(*new["dxf"]))
-        o = {"x": x, "all": new["all"][1], "dxf": [z.get(c) for c in x]}
+        o = {"x": x, "all": new["all"][1], "dxf": [z.get(c) for c in x], "est": o.get("est", []) + [k] if est else []}
+        print("covpay", k, o["all"][-1], o["dxf"][-1], "그림에서 잼" if est else "글자")
     d["covpay"] = o
 
 
