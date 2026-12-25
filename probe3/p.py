@@ -146,16 +146,18 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys.path.insert(0,"tech-samurai");import industry as I
-    from live import filing
-    for form,day,rep,acc,doc,it in I.sec_docs(1730168,("8-K","10-K","10-Q")):
-        if day<"2023-02-01" or (form=="8-K" and "2.02" not in it): continue
-        t=I.flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1730168,acc))) if form=="8-K" else I.flat(get("https://www.sec.gov/Archives/edgar/data/1730168/%s/%s"%(acc.replace("-",""),doc)))
-        print("@@",form,day,rep)
-        for m in re.finditer(r"[^.]*(?:\.\d[^.]*)*\b(?:AI|artificial intelligence|generative)\b(?:[^.]|\.\d)*\.",t):
-            z=m[0].strip()
-            if re.search(r"\$|%|percent",z) and len(z)<900: print("   ",z[:600])
-        if form=="8-K":
-            for m in list(re.finditer(r"Semiconductor solutions",t))[:3]: print("  SS",t[m.start():m.end()+90])
-        time.sleep(.1)
+    sys.path.insert(0,"tech-samurai");import industry as I, guide as GU, traceback
+    d=json.load(open("tech-samurai/industry.json"));raw=json.load(open("tech-samurai/industry_raw.json"))
+    try: I.seg(d,raw)
+    except Exception: traceback.print_exc()
+    print("@@DC",json.dumps(d["dc"],ensure_ascii=False));print("@@RAW",json.dumps(raw.get("avgo"),ensure_ascii=False))
+    json.dump(d,open("tech-samurai/industry.json","w"))
+    g=json.load(open("tech-samurai/guide.json"))
+    print(GU.read(g,["브로드컴"]) if 0 else "")
+    h=g["r"]["브로드컴"];h.clear();g.get("skip",{}).pop("브로드컴",None);R=GU.REV["브로드컴"]
+    for day,acc in reversed(GU.releases(1730168)):
+        s=GU.filing(1730168,acc);q=GU.reported(s,day)
+        if q: got,miss=GU.one("브로드컴",1730168,s,q);h[q]={"day":day,"acc":acc,**got};print(q,got,miss)
+    c,bad=GU.calc(g,GU.actual());print(bad);g["g"]=c
+    print("@@G",json.dumps({"g":c,"b":h},ensure_ascii=False))
 globals()[sys.argv[1]]()
