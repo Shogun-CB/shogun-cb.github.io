@@ -147,12 +147,15 @@ def ord():
         except Exception as e: print("@@ERR",n,e)
 def jp():
     sys.path.insert(0,"tech-samurai");import industry as I
-    for form,day,rep,acc,doc,it in I.sec_docs(1137789,("10-Q","10-K")):
-        if day[:4] not in("2019","2020","2022","2024","2025","2026"): continue
-        t=I.flat(get("https://www.sec.gov/Archives/edgar/data/%d/%s/%s"%(1137789,acc.replace("-",""),doc)))
-        g=[t[max(0,m.start()-10):m.end()+330] for m in re.finditer(r"HDD Exabytes Shipped|we shipped \d+ exa",t)]
-        print("@@",form,day,rep,len(g),g[:2]);time.sleep(.1)
-    def p(u):
-        b=get(u,t=30).decode("utf-8","replace");print("@@U",u,len(b),[(a[-140:],re.sub(r"<[^>]+>|\s+"," ",x).strip()[:60]) for a,x in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',b,re.S) if re.search("pdf|fact|quarter|financial|static-files|xls",a+x,re.I)][:50])
-    for u in ("https://investor.wdc.com/financial-information/quarterly-results","https://investor.wdc.com/","https://investor.wdc.com/financial-information/financial-results"): T(p,u)
+    from live import filing
+    for form,day,rep,acc,doc,it in I.sec_docs(1730168,("8-K","10-K","10-Q")):
+        if day<"2023-02-01" or (form=="8-K" and "2.02" not in it): continue
+        t=I.flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1730168,acc))) if form=="8-K" else I.flat(get("https://www.sec.gov/Archives/edgar/data/1730168/%s/%s"%(acc.replace("-",""),doc)))
+        print("@@",form,day,rep)
+        for m in re.finditer(r"[^.]*(?:\.\d[^.]*)*\b(?:AI|artificial intelligence|generative)\b(?:[^.]|\.\d)*\.",t):
+            z=m[0].strip()
+            if re.search(r"\$|%|percent",z) and len(z)<900: print("   ",z[:600])
+        if form=="8-K":
+            for m in list(re.finditer(r"Semiconductor solutions",t))[:3]: print("  SS",t[m.start():m.end()+90])
+        time.sleep(.1)
 globals()[sys.argv[1]]()
