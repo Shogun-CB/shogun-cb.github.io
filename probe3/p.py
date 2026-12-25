@@ -150,18 +150,16 @@ def jp():
     B="https://www.ons.gov.uk"
     P="/economy/economicoutputandproductivity/output/datasets/businessinsightsandimpactontheukeconomy"
     g=lambda u: urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=120).read()
-    print(g(B+"/generator?uri=/businessindustryandtrade/business/businessservices/bulletins/businessinsightsandimpactontheukeconomy/8october2026/a52309bf&format=csv").decode("utf-8","replace")[:3000])
     t=g(B+P).decode()
-    L=re.findall(r'href="(/file\?uri=[^"]*bicswave(\d+)/[^"]+\.xlsx)"',t); print(len(L),L[-1][1])
-    for u,w in L:
-        if w not in ("165","168","170","159"): continue
-        b=openpyxl.load_workbook(io.BytesIO(g(B+u)),read_only=True,data_only=True)
-        print("#",w,b.sheetnames[:60])
-        for s in b.worksheets:
-            n=0
-            for i,r in enumerate(s.iter_rows(values_only=True)):
-                c=[str(x).strip() for x in r if x is not None]
-                if any(re.search(r"artificial intelligence|\bAI\b",x) for x in c): 
-                    print("  ",s.title,i,str(c)[:420]); n+=1
-                    if n>5: break
+    u=[u for u,w in re.findall(r'href="(/file\?uri=[^"]*bicswave(\d+)/[^"]+\.xlsx)"',t) if w=="165"][0]
+    b=openpyxl.load_workbook(io.BytesIO(g(B+u)),read_only=True,data_only=True)
+    for s in b.worksheets:
+        if s.title in ("AI Current Usage TS (WTD)","AI Workforce Use TS (WTD)","AI Impact on Headcount TS (WTD)","AI Extent Use TS (WTD)"):
+            R=[[str(x)[:60] if x is not None else "" for x in r] for r in s.iter_rows(values_only=True)]
+            print("#",s.title,len(R),len(R[0]))
+            for i,r in enumerate(R):
+                if i<14 or "Usage" in s.title and re.search(r"250|All (Ind|Bus|Size)|Not sure|not currently|None|10 -|excluding",str(r)) or "Usage" not in s.title and i<40: print(i,"|".join(r)[:700])
+    for r in b["Questionnaire Changes"].iter_rows(values_only=True):
+        c=[str(x) for x in r if x is not None]
+        if c and re.search("rtificial",str(c)): print("CH",c)
 globals()[sys.argv[1]]()
