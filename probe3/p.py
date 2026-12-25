@@ -151,17 +151,13 @@ def jp():
     def g(u,t=40):
         with urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=t) as z: return z.read()
     def tx(b): 
-        x=re.sub(r"(?s)<(script|style|nav|header|footer).*?</\1>"," ",b.decode("utf8","replace")); return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",x)))
-    for u in ("https://www.besi.com/disclaimer/","https://www.disco.co.jp/eg/lg/copyright.html","https://www.disco.co.jp/eg/ir/lg/index.html"):
-        print("####",u,tx(g(u))[-3800:])
-    s=g("https://www.besi.com/sitemap.xml").decode("utf8","replace");print("SM",len(s),s[:300])
-    U=re.findall(r"<loc>(.*?)</loc>",s)
-    for u in [html.unescape(x) for x in U if "sitemap" in x][:6]:
-        try: k=re.findall(r"<loc>(.*?)</loc>",g(u).decode("utf8","replace"));print(u,len(k),[x for x in k if "press" in x][:3]);U+=k
-        except Exception as e: print("E",u,repr(e)[:80])
-    R=[u for u in U if re.search("press-releases/details",u)];print("PR",len(R),[u.split("/")[-2] for u in R if re.search("result",u)][:60])
-    t=tx(g("https://www.besi.com/investor-relations/press-releases/details/be-semiconductor-industries-nv-announces-q3-2026-results/"));print("Q3",len(t),t[:200]);
-    for m in list(re.finditer("[Oo]rders",t))[:12]: print("  ..",t[max(0,m.start()-160):m.end()+160])
-    b=g("https://www.disco.co.jp/eg/ir/library/flash.html").decode("utf8","replace");print("FLASH",len(b),re.findall(r'href="([^"]+(?:pdf|xlsx|id=)[^"]*)"',b)[:80]); print(tx(b.encode())[:2500])
-    b=g("https://www.disco.co.jp/eg/ir/library/fr.html").decode("utf8","replace");print("FR",re.findall(r'href="([^"]+(?:pdf|xlsx|xls)[^"]*)"',b)[:60])
+        x=re.sub(r"(?s)<(script|style).*?</\1>"," ",b.decode("utf8","replace") if isinstance(b,bytes) else b); return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",x)))
+    print("start")
+    t=tx(g("https://www.besi.com/disclaimer/"));i=t.lower().rfind("disclaimer");print("#### besi",len(t));print(t[-4200:])
+    t=tx(g("https://www.disco.co.jp/eg/lg/copyright.html"));print("#### disco cr",len(t));print(t[600:7000])
+    for u in ("https://www.disco.co.jp/eg/ir/lg/index.html",):
+        try: print("#### disco ir",tx(g(u))[-2500:])
+        except Exception as e: print("E",u,repr(e)[:100])
+    b=g("https://www.disco.co.jp/eg/ir/library/flash.html").decode("utf8","replace");i=b.find("2nd quarter");print("FL",b[i-1500:i+800])
+    b=g("https://www.disco.co.jp/eg/ir/news/topics/index.html?id=202610061").decode("utf8","replace");print("TOPIC",len(b),tx(b)[:1800]);print(re.findall(r'(?:href|src)="([^"]+)"',b)[-25:])
 globals()[sys.argv[1]]()
