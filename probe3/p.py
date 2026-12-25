@@ -149,16 +149,19 @@ def jp():
     sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); from live import filing; import industry as I
     D=I.sec_docs(1030894,("8-K","6-K","10-Q","10-K"))
     def T(a): return re.sub(r"[\s\u200b\xa0]+"," ",I.flat(filing(1030894,a)))
-    x=[y for y in D if y[0]=="8-K" and "2.02" in y[5]][-1]; t=T(x[3]); print("==",x[:3],len(t))
-    for p in (r"(?i)guidance|outlook",r"CCS segment",r"(?i)2027"):
-        for m in list(re.finditer(p,t))[:6]: print("  |",p[:18],"|",t[max(0,m.start()-100):m.start()+260])
     for x in D:
-        if x[1]<"2018-04" or x[0] in ("10-Q","10-K") or (x[0]=="8-K" and "2.02" not in x[5]) or (x[0]=="6-K" and not re.search(r"pr|mda|fs",x[4])) or x[4][:2] in("tm","a1","a2"): continue
-        t=T(x[3]); time.sleep(.12); print("==",x[1],x[2],x[4][:30],len(t))
-        m=re.search(r"CCS (?:segment )?(?:revenue )?\$? ?[\d,.]+ [\d]+ ?% \$? ?[\d,.]+",t) 
-        if m: print("  C",t[max(0,m.start()-150):m.start()+120])
-        m=re.search(r"Communications [\d]+ ?% [\d]+ ?%",t)
-        if m: print("  P",t[max(0,m.start()-160):m.start()+120])
-        m=re.search(r"Communications \$ ?[\d,.]+",t)
-        if m: print("  A",t[max(0,m.start()-160):m.start()+160])
+        if x[1]<"2018-04": continue
+        if x[0]=="8-K" and "2.02" in x[5]:
+            t=T(x[3]); print("==",x[1],len(t))
+            for p,n in ((r"Revenue by segment",420),(r"(?:Communications|Networking) (?:end market )?\$? ?[\d,.]+",200),(r"Hardware Platform Solutions[^.]{0,20}revenue",170)):
+                for m in list(re.finditer(p,t))[:2]: print("  |",t[max(0,m.start()-20):m.start()+n])
+        if x[0]=="6-K" and "prfs" in x[4]:
+            t=T(x[3]); print("==",x[1])
+            m=re.search(r"Communications end market revenue as",t)
+            if m: print("  |",t[m.start():m.start()+230])
+            for m in list(re.finditer(r"(?:HPS|Hardware Platform Solutions)[^.]{0,30}revenue",t))[:2]: print("  H",t[max(0,m.start()-20):m.start()+170])
+        if x[0]=="10-Q" and x[2]=="2026-09-30":
+            t=T(x[3]); print("==Q",x[1])
+            for p,n in ((r"three customers|10% or more of",500),(r"Networking \$ ?[\d,.]+",300),(r"Compute & Storage end market revenue|Networking end market revenue|HPS revenue",420)):
+                for m in list(re.finditer(p,t))[:3]: print("  |",t[max(0,m.start()-200):m.start()+n])
 globals()[sys.argv[1]]()
