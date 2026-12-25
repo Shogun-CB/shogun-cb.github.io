@@ -473,9 +473,9 @@ def show(name):
 
 def trend(P, R, known, n):
     """업종마다 직원을 1년 새 10% 이상 늘린 회사의 비율. TREND 부터 지금까지 달마다, 상장·비상장을 합쳐 회사 한 곳을 한 표로 센다
-    s: {업종: [[비율(%)], [1년 전 300명 이상이던 회사만], [300명 미만이던 회사만], 견준 회사 수, 늘린 회사 수]}, all: 전체 비율, co: {업종: [[회사, 직원 수, 1년 전, 상장이면 1]]}
+    s: {업종: [[비율(%)], [1년 전 300명 이상이던 회사만], [300명 미만이던 회사만], 견준 회사 수, 늘린 회사 수, 대표 회사]}, all: 전체 비율, co: {업종: [[회사, 직원 수, 1년 전, 상장이면 1]]}
     지금이나 1년 전에 50명 이상인 회사만. 한 달에 25% 넘게 뛰거나 20% 넘게 준 회사는 합병·분할일 때가 많아 그 해에는 뺀다. 열 곳이 안 되면 빈칸"""
-    A, C, T = {}, defaultdict(list), themes()
+    A, B, C, T = {}, {}, defaultdict(list), themes()
     for e in P:
         r, key, v = R.get(e["code"]), e["code"] or e["root"], e["v"]
         if (e["code"] and not r) or key in known.get("skip", []):
@@ -491,10 +491,15 @@ def trend(P, R, known, n):
             q[1] += 1
             if not m:
                 C[kind].append([known.get("name", {}).get(key) or (r["Name"] if r else show(e["name"])), w[0], w[12], int(bool(r))])
+                B[id(C[kind][-1])] = math.log10(w[0]) + .25 * known.get("star", {}).get(key, 0) + .3 * bool(r)
     sh = lambda L: [round(x / y * 100, 1) if y >= 10 else None for x, y in L]
     both = lambda L: [[sum(x) for x in zip(*q)] for q in zip(*L)]
     S = {k: [sh(both(a)), sh(a[0]), sh(a[1]), *both(a)[-1][::-1]] for k, a in A.items()}
-    return {"s": S, "all": sh(both([both(a) for a in A.values()])), "co": {k: sorted(c, key=lambda x: (-x[1] / x[2], x[0])) for k, c in C.items()}}
+    for c in C.values():
+        c.sort(key=lambda x: (-x[1] / x[2], x[0]))
+    for k in S:                           # 대표 회사: 직원이 많고 이름난 곳부터 다섯 곳. co 에서 몇 번째인지
+        S[k].append(sorted(range(len(C[k])), key=lambda i: -B[id(C[k][i])])[:5])
+    return {"s": S, "all": sh(both([both(a) for a in A.values()])), "co": C}
 
 
 def pick(to, P, L, known, talk=False):
