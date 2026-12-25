@@ -446,22 +446,25 @@ def show(name):
 
 
 def trend(P, R, known, n):
-    """업종별 신고가: {업종: [[달마다 신고가 회사 수], [달마다 견준 회사 수]]}. TREND 부터 지금까지, 상장·비상장을 합친다.
-    견주는 회사는 1년 전에도 있던 상장 50명·비상장 100명 이상. 신고가의 뜻과 빼는 회사는 pick 과 같다"""
+    """업종별 채용: {업종: [[달마다 1년 새 직원을 10% 이상 늘린 회사 수], [달마다 견준 회사 수]]}. TREND 부터 지금까지, 상장·비상장을 합친다.
+    신고가로 재면 기록이 짧은 옛날일수록 높게 나와서, 어느 달이든 1년 전하고만 견준다.
+    견주는 회사는 1년 전이나 지금 상장 50명·비상장 100명(인력·시설관리는 300명) 이상. 한 달에 25% 넘게 뛰거나 20% 넘게 준 회사는 합병·분할일 때가 많아 그 해에는 뺀다"""
     A = {}
     for e in P:
         r, key = R.get(e["code"]), e["code"] or e["root"]
         if (e["code"] and not r) or key in known.get("skip", []):
             continue
-        kind, v, low = sector(e, r, known), e["v"], known.get("before", {}).get(key, 0)
+        kind, v = sector(e, r, known), e["v"]
         a = A.setdefault(kind, [[0] * n, [0] * n])
         least = 50 if r else 300 if kind == "인력·시설관리" else 100
         for m in range(min(n, len(v) - 12)):
-            if (v[m] or 0) < least or not v[m + 12]:
+            w = v[m:m + 13]
+            if not w[0] or not w[12] or max(w[0], w[12]) < least:
+                continue
+            if any(x and y and not .8 < x / y < 1.25 for x, y in zip(w, w[1:])):
                 continue
             a[1][n - 1 - m] += 1
-            if v[m] >= v[m + 12] * 1.05 and v[m] > low and record(v[m:], bool(r)) == "ok":
-                a[0][n - 1 - m] += 1
+            a[0][n - 1 - m] += w[0] >= w[12] * 1.1
     return A
 
 
