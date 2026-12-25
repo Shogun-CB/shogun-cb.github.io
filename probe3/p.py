@@ -146,12 +146,12 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import json
+    import json,time
     sys.path.insert(0,"probe3"); import industry as A
-    d={}; r={}; A.spend(d,r); print("OUT",json.dumps([d["spend"],r["spend"]],ensure_ascii=False,separators=(",",":")))
-    import urllib.request
-    j=json.loads(A.get("https://vercel.com/api/ai/leaderboard-export?dataset=models&modality=all&from=2026-12-15&to=2026-12-20"))
-    print(sorted({x["name"] for x in j["rows"] if "grok" in x["name"].lower() or "spacex" in x["name"].lower() or "glm" in x["name"].lower()})[:40])
+    for n in ("aispend","gov","govs"):
+        d={}; r={}; t=time.time()
+        try: A.__dict__[n](d,r); print(n,"ok",round(time.time()-t),{k:(v["x"][-1] if "x" in v else "") for k,v in d.items()})
+        except Exception as e: print(n,"FAIL",repr(e)[:300])
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
