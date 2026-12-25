@@ -217,8 +217,8 @@ def audit(limit=60):
         if not left():
             return c, None, None
         h = re.sub(r"\s+", " ", re.sub("<[^>]*>", " ", get("dsae001/selectPopup.ax?selectKey=" + c)))
-        b = re.search(r"사업자등록번호 (\d{3})-(\d\d)-", h)
-        return c, fin.filings(corp=c), b and b[1] + b[2]
+        b = re.search(r"사업자등록번호 (\d{3})-(\d\d)-(\d)", h)
+        return c, fin.filings(corp=c), b and b[1] + b[2] + b[3]
     old = []
     with ThreadPoolExecutor(4) as x:
         for c, G, b in x.map(past, more):
