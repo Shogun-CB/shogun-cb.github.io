@@ -13,7 +13,7 @@ fred    세인트루이스 연준: 변압기·배전반 생산자물가, 전기�
 copper  세계은행 월평균 구리 값
 plant   미국 에너지정보청 860M: 새로 지을 발전소 계획 용량, 연료별
 layoff  챌린저 그레이 월간 보고서 글: 미국 기업 감원 계획과 그중 AI를 까닭으로 든 수
-ms      마이크로소프트 보안 업데이트 안내: 달마다 고친 자기 제품 취약점 수(Azure 리눅스에 든 남의 부품과 크롬 엔진은 뺌)
+sevco   에포크 AI: 회사별 심각한(7점 이상) 신규 취약점. CVE 공식 기록을 회사별로 나눈 표
 gov     미국 연방 지출 공개 사이트: 팔란티어가 받은 정부 계약 금액
 debt    미국 증권거래위원회: 빅테크 5사 장기 빚
 elecp   미국 에너지정보청 861M: 미국·버지니아 전기요금, 데이터센터가 몰리는 주의 상업용 전력 판매
@@ -1672,28 +1672,22 @@ def layoff(d, raw):
     d["layoff"] = keep(d.get("layoff"), {"x": x, "v": {"AI": [M[m] for m in x], "전체": [R[m]["t"] for m in x]}}, "layoff")
 
 
-def ms_month(m):
-    j = json.loads(get("https://api.msrc.microsoft.com/cvrf/v3.0/cvrf/%s-%s" % (m[:4], MN[int(m[5:]) - 1][:3].title()), headers={"Accept": "application/json"}, timeout=180))
-    n = c = 0
-    for v in j["Vulnerability"]:
-        tag = next((a.get("Value") or "" for a in v.get("Notes", []) if a.get("Type") == 7), "")
-        ok = v["CVE"].startswith("CVE") and tag.lower() not in ("mariner", "azure linux")
-        n += ok and "chromium" not in tag.lower()
-        c += ok and "chromium" in tag.lower()
-    return m, [n, c]
+SEVCO = {"마이크로소프트": "Microsoft", "구글": "Google", "오라클": "Oracle", "아파치": "Apache", "IBM": "IBM", "모질라": "Mozilla", "레드햇": "Red Hat", "어도비": "Adobe", "시스코": "Cisco", "엔비디아": "NVIDIA", "애플": "Apple"}
 
 
-def ms(d, raw):
-    R = raw.setdefault("ms", {})
-    for m in [m for m, v in R.items() if isinstance(v, int)]: del R[m]      # 크롬 엔진 수를 세기 전에 쌓은 것
-    end = THIS if NOW.day >= 16 else add_m(THIS, -1)          # 매달 둘째 화요일에 나온다
-    want = [m for m in span("2022-01", end) if m not in R or m >= add_m(end, -1)]
-    with concurrent.futures.ThreadPoolExecutor(3) as ex:
-        for m, n in ex.map(ms_month, want):
-            if n[0] < 20: raise RuntimeError("마이크로소프트 %s: %s건뿐" % (m, n))
-            R[m] = n
-    x = span("2022-01", end)
-    d["ms"] = {"x": x, "v": {"취약점": [R[m][0] for m in x], "크롬": [R[m][1] for m in x]}}
+def sevco(d, raw):
+    """회사별 심각한 취약점: 에포크 AI(CC BY 4.0)가 CVE 공식 기록(cvelistV5)을 번호를 준 회사별로 나눈 표. 7점(CVSS) 이상만.
+    24년 전에는 구글·애플 등에 점수가 없는 것이 절반이라 24년부터. 리눅스는 지금도 셋 중 둘이 점수가 없어 뺀다"""
+    C, back = collections.Counter(), {b: a for a, b in SEVCO.items()}
+    for r in csv.DictReader(io.StringIO(get("https://epoch.ai/data/cve/cve_monthly_by_cna.csv").decode("utf-8-sig"))):
+        if r["cna"] in back: C[back[r["cna"]], r["month"], {"CRITICAL": "S", "HIGH": "S", "UNKNOWN": "U"}.get(r["severity"], "O")] += int(r["count"])
+    x = span("2024-01", max(k[1] for k in C))
+    for n in SEVCO:
+        m = [k for k in x if k < THIS][-6:]
+        a, u = sum(C[n, k, q] for k in m for q in "SOU"), sum(C[n, k, "U"] for k in m)
+        if a < 20 or u > a * .1: raise RuntimeError("심각한 취약점 %s: 최근 여섯 달 %d건 중 점수 없음 %d건" % (n, a, u))
+    d["sevco"] = keep(d.get("sevco"), {"x": x, "v": {n: [C[n, k, "S"] for k in x] for n in SEVCO}}, "sevco")
+    for o in (d, raw, raw.get("_ok", {})): o.pop("ms", None)      # 회사별 차트로 바꾸면서 뺀 옛 자료
 
 
 def gov(d, raw):
@@ -2673,7 +2667,7 @@ def besi(d, raw):
     d["besi"] = keep(d.get("besi"), {"x": [nm[k] for k in ks], "v": {"베시 신규 수주": [one[nm[k]] for k in ks]}}, "besi")
 
 
-LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
+LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "mlp": 5, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
@@ -2690,7 +2684,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
