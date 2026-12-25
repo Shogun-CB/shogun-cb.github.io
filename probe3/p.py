@@ -146,15 +146,33 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import pypdf
+    import pypdf,collections
     b=get("https://emcorgroup.com/investor-relations/presentations",t=40).decode("utf8","replace")
-    L=list(dict.fromkeys(re.findall(r'href="([^"]+\.pdf)"',b)))
+    L=[u for u in dict.fromkeys(re.findall(r'href="([^"]+\.pdf)"',b)) if re.search(r"\dQ\d\d_Earnings",u)]
     for u in L:
-        if "Form_SD" in u or "Sustain" in u or "Shareholder" in u: continue
-        try: P=pypdf.PdfReader(io.BytesIO(get(u,t=60))).pages
-        except Exception as e: print("ERR",u,repr(e)[:100]);continue
-        print("#####",u.split("/")[-1],len(P))
+        P=pypdf.PdfReader(io.BytesIO(get(u,t=60))).pages
         for i,p in enumerate(P):
             t=re.sub(r"\s+"," ",p.extract_text() or "")
-            if re.search(r"[Nn]etwork (and|&) [Cc]omm",t) and re.search(r"RPO|REMAINING",t,re.I) and len(re.findall(r"\d%|\$[\d.,]+",t))>3 and "SUMMARY »" not in t: print("@@",i+1,t[-620:] if "Earnings" not in u else t[:1100])
+            if "By Market Sector" not in t or "By Segment" not in t: continue
+            print("#####",u.split("/")[-1],i+1,p.mediabox,"images",len(p.images))
+            col=[None];st=[];R=[];cur=[];T=[]
+            def v(op,a,cm,tm):
+                o=op.decode() if isinstance(op,bytes) else op
+                f=lambda x,y:(round(cm[0]*x+cm[2]*y+cm[4],1),round(cm[1]*x+cm[3]*y+cm[5],1))
+                try:
+                    if o in("rg","scn","g","k","sc"): col[0]=tuple(round(float(x),2) for x in a if isinstance(x,(int,float)) or hasattr(x,"real"))
+                    elif o=="re": x,y,w,h=map(float,a);cur.extend([f(x,y),f(x+w,y+h)])
+                    elif o in("m","l"): cur.append(f(float(a[0]),float(a[1])))
+                    elif o in("f","f*","B","B*","b"):
+                        if cur: X=[c[0] for c in cur];Y=[c[1] for c in cur];R.append((col[0],min(X),min(Y),max(X)-min(X),max(Y)-min(Y),len(cur)))
+                        cur.clear()
+                    elif o in("n","S","s"): cur.clear()
+                except Exception as e: print("E",o,a,e)
+            def tx(s,cm,tm,fd,fs):
+                if s.strip(): T.append((round(cm[0]*tm[4]+cm[2]*tm[5]+cm[4]),round(cm[1]*tm[4]+cm[3]*tm[5]+cm[5]),s.strip()))
+            p.extract_text(visitor_operand_before=v,visitor_text=tx)
+            for r in R:
+                if r[3]>3 and r[4]>0.5 and r[3]<200: print(r)
+            print(T)
+            break
 globals()[sys.argv[1]]()
