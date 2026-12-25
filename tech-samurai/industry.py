@@ -42,6 +42,10 @@ fix     미국 증권거래위원회 공시: 컴포트시스템즈 수주잔고�
 aph     미국 증권거래위원회 공시: 암페놀 신규 주문과 매출 (1Q26 앞의 주문은 어닝콜)
 cls     미국 증권거래위원회: 셀레스티카 네트워크·서버 장비(CCS 부문) 매출
 cien    미국 증권거래위원회: 시에나 수주잔고
+rli     에포크 AI 벤치마크 묶음의 Remote Labor Index: 프리랜서 일감을 AI 가 끝낸 비율, 회사별 최고
+aei     앤트로픽 경제 지수(허깅페이스)와 오픈AI 시그널스: 클로드에 맡긴 일의 크기·직종, 업무 비중
+mcp     공식 MCP 레지스트리: 처음 MCP 서버를 올린 사이트 수(한 달에 한 번만 받음)
+expl    미국 사이버보안청 vulnrichment 와 PoC-in-GitHub: 공격 코드가 공개된 취약점
 anet    미국 증권거래위원회 공시 원자료(XBRL): 아리스타 이연매출과 구매 약정
 besi    베시 홈페이지 분기 발표문: 반도체 패키징(본딩) 장비 신규 수주
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
@@ -62,7 +66,7 @@ seg     미국 증권거래위원회 공시 원자료(XBRL): 데이터센터 매
 지난 달까지 다 받아 둔 느린 자료(us·tw·plant)의 원본 합계는 industry_raw.json 에 쌓는다.
 사용: python3 industry.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다. 새 숫자가 제때 안 나오면 실패로 남긴다
 """
-import collections, concurrent.futures, csv, datetime, html, io, json, os, re, statistics, sys, time, urllib.error, urllib.parse, urllib.request, zipfile
+import collections, concurrent.futures, csv, datetime, html, io, json, os, re, statistics, sys, tarfile, time, urllib.error, urllib.parse, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -1703,6 +1707,12 @@ def epoch(d, raw):
         if k and not r["subfield"] and int(r["examined"]) >= 200: s[k][r["period"]] = 100 * int(r["acknowledged"]) / int(r["examined"])
     x = span("2023-01", min(max(v) for v in s.values()))
     d["paper"] = keep(d.get("paper"), {"x": x, "v": {n: [None if m not in s[n] else round(s[n][m], 1) for m in x] for n in N.values()}}, "paper")
+    s = collections.defaultdict(dict)                            # 그중 연구 자체(증명·아이디어·실험 설계)에 AI 를 썼다고 밝힌 논문
+    for r in rd(get(EP + "ai_research_use_cases_monthly.csv")):
+        k = N.get((r["source"], r["field"]))
+        if k and not r["subfield"] and r["use_case"] == "research" and int(r["examined"]) >= 200: s[k][r["period"]] = 100 * int(r["acknowledged"]) / int(r["examined"])
+    x = span("2023-01", min(max(v) for v in s.values()))
+    d["paper2"] = keep(d.get("paper2"), {"x": x, "v": {n: [None if m not in s[n] else round(s[n][m], 1) for m in x] for n in N.values()}}, "paper2")
     z = zipfile.ZipFile(io.BytesIO(get(EP + "frontier_lab_hiring.zip", timeout=180)))
     c = {"Go-to-market": "영업·고객 지원", "Corporate": "경영 지원", "Product": "제품 개발", "Research": "연구", "Compute": "데이터센터·컴퓨팅"}
     H = collections.defaultdict(collections.Counter)
@@ -1754,6 +1764,121 @@ def hub(d, raw):
     x = span("2023-07", add_m(THIS, -1))
     if any(s[m][0] < 300 for m in x): raise RuntimeError("허깅페이스 올린 사람이 너무 적음 %s" % s)
     d["hub"] = keep(d.get("hub"), {"x": x, "v": {n: [s[m][i] for m in x] for i, n in enumerate(["전체", *FAM])}}, "hub")
+
+
+def rli(d, raw):
+    """프리랜서 일감 240개 중 AI 가 돈 받을 만하게 끝낸 비율(Remote Labor Index). 에포크 AI 묶음의 모델별 점수로 회사별 그때까지 최고값"""
+    z = zipfile.ZipFile(io.BytesIO(get(EP + "benchmark_data.zip", timeout=120)))
+    R = [(r["Release date"][:7], 100 * float(r["Score"]), r["Organization"]) for r in csv.DictReader(io.StringIO(z.read("rli_external.csv").decode("utf-8")))]
+    if len(R) < 22: raise RuntimeError("모델이 %d개뿐" % len(R))
+    x, v = span("2025-06", max(r[0] for r in R)), {}
+    for n, o in {"앤트로픽": "Anthropic", "오픈AI": "OpenAI", "구글": "Google"}.items():
+        a = {m: max(r[1] for r in R if r[0] == m and r[2].startswith(o)) for m in {r[0] for r in R if r[2].startswith(o)}}
+        if not a: raise RuntimeError("%s 모델이 없음" % n)
+        v[n] = [round(max(a[k] for k in a if k <= m), 1) if min(a) <= m else None for m in x]
+    d["rli"] = keep(d.get("rli"), {"x": x, "v": v}, "rli")
+
+
+SOC = {"Computer and Mathematical": "컴퓨터·수학", "Educational Instruction and Library": "교육", "Arts, Design, Entertainment, Sports, and Media": "예술·디자인·미디어",
+       "Office and Administrative Support": "사무·행정", "Sales and Related": "영업·판매", "Business and Financial Operations": "금융·경영 지원", "Management": "관리직"}
+
+
+def aei(d, raw):
+    """클로드에 맡기는 일(앤트로픽 경제 지수, CC BY)과 챗GPT 업무 비중(오픈AI 시그널스, CC BY 4.0). 클로드 파일은 2GB라 새 판이 나왔을 때만 줄 단위로 훑는다"""
+    H = "https://huggingface.co/"
+    j = json.loads(get(H + "api/datasets/Anthropic/EconomicIndex"))
+    F = [f["rfilename"] for f in j["siblings"]]
+    ver = max({f.split("/")[0] for f in F if re.fullmatch(r"v[\d.]+/claude_ai\.csv", f)}, key=lambda s: [int(a) for a in s[1:].split(".")])
+    if raw.get("aei", {}).get("sha") != j["sha"]:
+        S = collections.defaultdict(dict)
+        for f, n in (("claude_ai", "클로드 채팅"), ("claude_code", "클로드 코드")):
+            r = urllib.request.urlopen(urllib.request.Request(H + "datasets/Anthropic/EconomicIndex/resolve/main/%s/%s.csv" % (ver, f), headers={"User-Agent": "tech-samurai"}), timeout=120)
+            t = io.TextIOWrapper(io.BufferedReader(r, 1 << 20), encoding="utf-8", newline="")
+            if t.readline().strip() != "date_start,date_end,geo_id,geo_level,category_name,hierarchy_level,metric_id,value,node_name,node_external_id": raise RuntimeError("파일 모양이 바뀜")
+            for l in t:
+                if ",GLOBAL,global,overall," in l:
+                    c = l.split(",")
+                    if c[6] in ("human_only_time_mean", "use_case_work_pct"): S[c[6] + "|" + n][c[0][:7]] = float(c[7])
+                elif f == "claude_ai" and ",GLOBAL,global,soc_occupation,1,pct," in l:
+                    c = next(csv.reader([l]))
+                    if c[8] in SOC: S["soc|" + SOC[c[8]]][c[0][:7]] = float(c[7])
+        if len(S) != 4 + len(SOC): raise RuntimeError("항목이 빠짐 %s" % sorted(S))
+        raw["aei"] = {"sha": j["sha"], "v": S}
+    S = raw["aei"]["v"]
+    z = zipfile.ZipFile(io.BytesIO(get("https://cdn.openai.com/signals/data-download-csv.zip", timeout=120)))
+    f = [n for n in z.namelist() if n.endswith("/share_of_messages_by_work_related_month.csv")][0]
+    G = {r["month"][:7]: 100 * float(r["share_of_messages"]) for r in csv.DictReader(io.StringIO(z.read(f).decode("utf-8"))) if r["work_related"] == "1"}
+    def put(k, src, a, nd):
+        x = span(a, max(m for v in src.values() for m in v))
+        d[k] = keep(d.get(k), {"x": x, "v": {n: [None if m not in v else round(v[m], nd) for m in x] for n, v in src.items()}}, k)
+    put("aeih", {n: S["human_only_time_mean|" + n] for n in ("클로드 채팅", "클로드 코드")}, "2024-04", 1)
+    put("aeiw", {"클로드": S["use_case_work_pct|클로드 채팅"], "챗GPT": G}, "2024-04", 1)
+    put("aeis", {n: S["soc|" + n] for n in SOC.values()}, "2024-04", 1)
+
+
+HOST = {"dev.workers", "dev.pages", "app.vercel", "site.chatgpt", "app.railway", "app.netlify", "life.lhr", "com.trycloudflare", "dev.fly", "io.sslip", "com.onrender", "com.googleapis", "org.duckdns",
+        "live.alpic", "app.web", "com.herokuapp", "com.azurewebsites", "app.run", "io.github", "com.github", "app.ngrok", "dev.ngrok", "io.gitlab", "space.hf", "app.replit", "dev.deno", "com.amazonaws"}
+
+
+def mcp(d, raw):
+    """공식 MCP 레지스트리(CC0): 자기 도메인을 인증하고 MCP 서버를 올린 사이트를, 처음 올린 달로 센다. 전체 목록이 40만 줄이라 달이 바뀐 뒤 한 번만 받는다"""
+    end = add_m(THIS, -1)
+    if d.get("mcp") and d["mcp"]["x"][-1] == end: return
+    first, cur, n, t = {}, None, 0, time.time()
+    while True:
+        j = json.loads(get("https://registry.modelcontextprotocol.io/v0.1/servers?limit=100" + ("&cursor=" + urllib.parse.quote(cur) if cur else ""), tries=5))
+        for r in j["servers"]:
+            p = r["server"]["name"].split("/")[0].lower().split("."); n += 1
+            if len(p) < 2 or ".".join(p[:2]) in HOST: continue
+            k = ".".join(p[:3 if len(p[0]) == 2 and p[1] in ("co", "com", "org", "net", "ac", "gov", "edu", "go", "or", "ne", "gob") else 2])
+            m = r["_meta"]["io.modelcontextprotocol.registry/official"]["publishedAt"][:7]
+            if m < first.get(k, "9"): first[k] = m
+        cur = j["metadata"].get("nextCursor")
+        if not cur: break
+        if time.time() - t > 3000: raise RuntimeError("레지스트리가 너무 느림 %d" % n)
+    if n < 390000: raise RuntimeError("목록이 %d줄뿐" % n)
+    c = collections.Counter(first.values())
+    x = span("2025-10", end)                                     # 25년 9월은 문 연 달
+    d["mcp"] = keep(d.get("mcp"), {"x": x, "v": {"사이트": [c[m] for m in x]}}, "mcp")
+
+
+def tarred(repo, branch, pat):
+    """저장소를 통째로 받으면서 이름이 맞는 JSON 만 읽는다"""
+    r = urllib.request.urlopen(urllib.request.Request("https://codeload.github.com/%s/tar.gz/refs/heads/%s" % (repo, branch), headers={"User-Agent": "tech-samurai"}), timeout=120)
+    with tarfile.open(fileobj=r, mode="r|gz") as t:
+        for m in t:
+            g = re.search(pat, m.name)
+            if g and m.isfile():
+                try: yield g.group(1), json.load(t.extractfile(m))
+                except ValueError: pass
+
+
+def expl(d, raw):
+    """공격 코드. 미국 사이버보안청이 취약점마다 붙이는 표(vulnrichment, CC0)의 Exploitation·Automatable 과, 깃허브에 올라온 공격 코드 목록(PoC-in-GitHub, CC0)을 취약점이 공개된 달로 센다"""
+    end = add_m(THIS, -1 if NOW.day >= 8 else -2)                # 마지막 날 공개된 것도 일주일이 지난 달까지
+    x, pub = span("2024-01", end), {}
+    E, A, F = collections.Counter(), collections.Counter(), collections.Counter()
+    for i, j in tarred("cisagov/vulnrichment", "develop", r"/(CVE-\d+-\d+)\.json$"):
+        p = (j.get("cveMetadata", {}).get("datePublished") or "")[:10]
+        if p < "2024": continue
+        pub[i] = p; o = {}
+        for c in j["containers"].get("adp", []):
+            for q in c.get("metrics", []):
+                if (q.get("other") or {}).get("type") == "ssvc":
+                    for w in q["other"]["content"]["options"]: o.update(w)
+        if o.get("Exploitation", "").lower() in ("poc", "active"):
+            E[p[:7]] += 1; A[p[:7]] += o.get("Automatable", "").lower() == "yes"
+    if len(pub) < 150000: raise RuntimeError("취약점이 %d개뿐" % len(pub))
+    R, own, first = [], collections.Counter(), {}
+    for i, j in tarred("nomi-sec/PoC-in-GitHub", "master", r"/(CVE-\d+-\d+)\.json$"):
+        for r in j:
+            t = r["created_at"][:10]; R.append((i, t, r["owner"]["login"])); own[t[:7], r["owner"]["login"]] += 1
+    for i, t, o in R:                                            # 한 달에 30개 넘게 쏟아 내는 계정은 빈 저장소가 많아 뺀다
+        if own[t[:7], o] < 30: first[i] = min(t, first.get(i, "9"))
+    D = datetime.date.fromisoformat
+    for i, t in first.items():
+        if i in pub and (D(t) - D(pub[i])).days <= 7: F[pub[i][:7]] += 1
+    d["expl"] = keep(d.get("expl"), {"x": x, "v": {"공격 코드 공개": [E[m] for m in x], "자동 공격 가능": [A[m] for m in x], "일주일 안": [F[m] for m in x]}}, "expl")
 
 
 # ---------- 공시 원자료(XBRL)에서 사업부·나라별 매출 ----------
@@ -2465,7 +2590,7 @@ def besi(d, raw):
 
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeiw": 4, "aeis": 4, "mcp": 2, "expl": 3, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
@@ -2479,7 +2604,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
