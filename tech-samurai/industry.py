@@ -38,6 +38,7 @@ tst     어드반테스트 분기 발표 자료, 미국 증권거래위원회 �
 hdd     미국 증권거래위원회 10-Q·10-K: 시게이트 하드디스크 출하 용량(엑사바이트)
 dello   델 투자자 자료실의 실적 발표 자료와 콜 원고: 델 AI 서버 수주잔고·신규 주문·출하
 eme     미국 증권거래위원회 10-Q·10-K, 엠코 실적 발표 자료: 엠코 데이터센터·통신 공사 매출과 수주잔고
+fix     미국 증권거래위원회 공시: 컴포트시스템즈 수주잔고와 테크 고객 매출
 anet    미국 증권거래위원회 공시 원자료(XBRL): 아리스타 이연매출과 구매 약정
 besi    베시 홈페이지 분기 발표문: 반도체 패키징(본딩) 장비 신규 수주
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
@@ -2223,6 +2224,48 @@ def eme(d, raw):
     d["emeb"] = keep(d.get("emeb"), table({"수주잔고": G}, 1), "emeb")
 
 
+def fix(d, raw):
+    """컴포트시스템즈(기계·전기설비 공사 회사) 수주잔고(실적 발표문 문장)와 테크 고객 매출(10-Q·10-K 고객 종류 표)"""
+    from live import filing
+    B, A = raw.setdefault("fixb", {}), raw.setdefault("fixt", {})
+    n, day_ = lambda v, u: round(float(v.replace(",", "")) * (1000 if u == "billion" else 1), 1), lambda s: datetime.datetime.strptime(s, "%B %d, %Y").strftime("%Y-%m-%d")
+    for f, day, rep, acc, doc, items in sec_docs(1035983, ("8-K", "10-Q", "10-K")):
+        if f == "8-K":
+            if "2.02" not in items or day < "2018-04" or acc in B: continue
+            t = re.sub(r"[\s\u200b]+", " ", flat(filing(1035983, acc))); time.sleep(.2)
+            m = re.search(r"Backlog as of (\w+ \d+, \d{4}) was \$ ?([\d.,]+) (\w+),? (?:as )?compared to \$ ?([\d.,]+) (\w+) as of (\w+ \d+, \d{4}),? and \$ ?([\d.,]+) (\w+)", t)
+            if not m: raise RuntimeError("컴포트시스템즈 %s 발표문에서 수주잔고 문장을 못 찾음" % day)
+            B[acc] = {cal(day_(m[1])): n(m[2], m[3]), cal(day_(m[6])): n(m[4], m[5])}
+        elif rep >= "2023-03" and rep[:7] not in A:
+            t = re.sub(r"[\s\u200b]+", " ", flat(filing(1035983, acc))); time.sleep(.2)
+            m = re.search(r"Revenue by (?:Type of Customer|Customer Type) %s %d .{0,120}?Technology \$? ?([\d,]+) [\d.]+ ?%% \$? ?([\d,]+) [\d.]+ ?%%" % (rep[:4], int(rep[:4]) - 1), t)
+            if not m: raise RuntimeError("컴포트시스템즈 %s 고객 종류 표를 못 찾음" % rep)
+            A[rep[:7]] = [int(m[i].replace(",", "")) for i in (1, 2)]
+    G = {}
+    for v in B.values():                                        # 접수한 순서. 앞 분기 숫자는 먼저 발표한 값과 같아야 한다
+        for q, z in v.items():
+            if q in G and abs(G[q] / z - 1) > .02: raise RuntimeError("컴포트시스템즈 %s 수주잔고가 발표문마다 다름 %s %s" % (q, G[q], z))
+            G.setdefault(q, z)
+    G = {q: z for q, z in G.items() if qkey(q) >= qkey("1Q18")}
+    if len(G) != max(map(qkey, G)) - qkey("1Q18") + 1: raise RuntimeError("컴포트시스템즈 수주잔고에 빠진 분기가 있음 %s" % sorted(G, key=qkey))
+    Q, Y = {}, {}
+    for r in sorted(A):
+        y, m = int(r[:4]), int(r[5:])
+        for i, yy in ((1, y - 1), (0, y)):
+            q = "%dQ%02d" % (m // 3, yy % 100)
+            if m == 12:
+                if i == 0 or yy not in Y: Y[yy] = A[r][i]
+                continue
+            if i and q in Q and abs(Q[q] / A[r][i] - 1) > .03: raise RuntimeError("컴포트시스템즈 %s 테크 매출을 고쳐 냄 %s → %s" % (q, Q[q], A[r][i]))
+            if i == 0 or q not in Q: Q[q] = A[r][i]
+    for y, v in Y.items():
+        z = [Q.get("%dQ%02d" % (k, y % 100)) for k in (1, 2, 3)]
+        if all(z): Q["4Q%02d" % (y % 100)] = v - sum(z)
+    if min(Q.values()) <= 0 or len(Q) != max(map(qkey, Q)) - min(map(qkey, Q)) + 1: raise RuntimeError("컴포트시스템즈 테크 매출이 이상함 %s" % Q)
+    d["fixb"] = keep(d.get("fixb"), table({"수주잔고": G}, 1), "fixb")
+    d["fixt"] = keep(d.get("fixt"), table({"테크 고객": Q}, 1e3), "fixt")
+
+
 def anet(d, raw):
     """아리스타 이연매출(단기+장기)과 구매 약정. 공시 원자료(XBRL)의 분기 말 금액"""
     G = {}
@@ -2303,7 +2346,7 @@ def besi(d, raw):
 
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
@@ -2318,7 +2361,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "besi", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
