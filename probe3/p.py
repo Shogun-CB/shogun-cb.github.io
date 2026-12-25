@@ -146,18 +146,20 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys.path.insert(0,"tech-samurai");import industry as I
-    from live import filing
-    D=I.sec_docs(105634,("8-K",))
-    for z in D:
-        if "2.02" not in z[5] or z[1]<"2022-04": continue
-        t=I.flat(filing(105634,z[3]))
-        print("=====",z[1],z[5],z[3],len(t))
-        for m in list(re.finditer(r"[Nn]etwork (?:and|&) [Cc]ommunications|data center",t))[:6]: print("  ..",t[max(0,m.start()-160):m.end()+160])
-        for m in list(re.finditer(r"[Rr]emaining performance obligations",t))[:2]: print("  RPO",t[max(0,m.start()-60):m.end()+200])
-    for z in I.sec_docs(105634,("8-K",))[-14:]: print(z)
-    for u in ("https://emcorgroup.com/investor-relations","https://emcorgroup.com/investor-relations/events-presentations","https://investors.emcorgroup.com/","https://www.emcorgroup.com/investor-relations"):
-        try:
-            b=get(u,t=30).decode("utf8","replace");print("OK",u,len(b),re.findall(r'href="([^"]+(?:pdf|resent|vent|ranscript)[^"]*)"',b)[:50])
-        except Exception as e: print("ERR",u,repr(e)[:150])
+    import pypdf
+    b=get("https://emcorgroup.com/investor-relations/presentations",t=40).decode("utf8","replace")
+    L=re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',b,re.S)
+    K=[(u,re.sub(r"\s+"," ",re.sub("<[^>]+>"," ",x)).strip()) for u,x in L if ".pdf" in u or re.search("resentation|ranscript|webcast",u+x,re.I)]
+    for k in K[:80]: print(k)
+    n=0
+    for u in dict.fromkeys(u for u,_ in K if ".pdf" in u):
+        if n>=5: break
+        n+=1
+        if u[0]=="/": u="https://emcorgroup.com"+u
+        try: P=pypdf.PdfReader(io.BytesIO(get(u,t=60))).pages
+        except Exception as e: print("ERR",u,repr(e)[:100]);continue
+        print("#####",u,len(P))
+        for i,p in enumerate(P):
+            t=re.sub(r"\s+"," ",p.extract_text() or "")
+            if re.search(r"[Nn]etwork (and|&) [Cc]omm|RPO",t): print("@@",i+1,t[:1300])
 globals()[sys.argv[1]]()
