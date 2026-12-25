@@ -152,8 +152,7 @@ def jp():
         if day<"2023-05-01" or (form=="8-K" and "2.02" not in it): continue
         t=I.flat(re.sub(r"begin 644[\s\S]*?\nend\n"," ",filing(1571996,acc))) if form=="8-K" else I.flat(get("https://www.sec.gov/Archives/edgar/data/1571996/%s/%s"%(acc.replace("-",""),doc)))
         print("@@",form,day,rep)
-        for m in re.finditer(r"[^.]*(?:\.\d[^.]*)*\b(?:AI[- ](?:[Oo]ptimized|server|order|backlog)|backlog)[^.]*(?:\.\d[^.]*)*\.",t):
-            z=m[0].strip()
-            if re.search(r"\$ ?\d",z): print("   ",z[-520:] if len(z)>900 else z[:520])
+        for z in re.split(r"\.(?!\d)",t):
+            if re.search(r"\bAI[- ]?(?:[Oo]ptimized|server|order|backlog|shipment)|backlog|AI (?:solution|demand)",z) and re.search(r"\$ ?\d",z): print("   ",z[-420:] if len(z)>700 else z.strip()[:500])
         time.sleep(.1)
 globals()[sys.argv[1]]()
