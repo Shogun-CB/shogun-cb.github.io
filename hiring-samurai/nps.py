@@ -404,6 +404,9 @@ def sector(e, r, known):
 
 
 # ---------- 고르기 ----------
+TREND = "2018-01"      # 업종별 추이가 시작하는 달
+
+
 def caps():
     """시가총액 {종목코드: 억 원}. 못 받으면 빈칸"""
     for k in range(12):
@@ -440,6 +443,26 @@ def record(v, listed):
 def show(name):
     t = CORP.sub("", re.sub(r"\s*\([^()가-힣]*\)?\s*$", "", unicodedata.normalize("NFKC", name)))
     return re.sub(r"\s+", " ", re.sub(r"(아일랜드)?리미티드(\(영업소\))?$|인크$|피티이엘티디한국지점$|한국지점$", "", t)).strip(" -/") or name
+
+
+def trend(P, R, known, n):
+    """업종별 신고가: {업종: [[달마다 신고가 회사 수], [달마다 견준 회사 수]]}. TREND 부터 지금까지, 상장·비상장을 합친다.
+    견주는 회사는 1년 전에도 있던 상장 50명·비상장 100명 이상. 신고가의 뜻과 빼는 회사는 pick 과 같다"""
+    A = {}
+    for e in P:
+        r, key = R.get(e["code"]), e["code"] or e["root"]
+        if (e["code"] and not r) or key in known.get("skip", []):
+            continue
+        kind, v, low = sector(e, r, known), e["v"], known.get("before", {}).get(key, 0)
+        a = A.setdefault(kind, [[0] * n, [0] * n])
+        least = 50 if r else 300 if kind == "인력·시설관리" else 100
+        for m in range(min(n, len(v) - 12)):
+            if (v[m] or 0) < least or not v[m + 12]:
+                continue
+            a[1][n - 1 - m] += 1
+            if v[m] >= v[m + 12] * 1.05 and v[m] > low and record(v[m:], bool(r)) == "ok":
+                a[0][n - 1 - m] += 1
+    return A
 
 
 def pick(to, P, L, known, talk=False):
@@ -485,7 +508,8 @@ def pick(to, P, L, known, talk=False):
         seen[d["n"]] += 1
         if seen[d["n"]] > 1:
             d["n"] += f" {seen[d['n']]}"
-    json.dump({"from": before(to, n - 1), "to": to, "co": out}, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    k = (int(to[:4]) - int(TREND[:4])) * 12 + int(to[5:]) - int(TREND[5:]) + 1
+    json.dump({"from": before(to, n - 1), "to": to, "ind": {"from": TREND, "s": trend(P, R, known, k)}, "co": out}, open(DATA, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
     print(f"{to}: 상장 {sum(d['g'] == '상장' for d in out)}곳, 비상장 {sum(d['g'] != '상장' for d in out)}곳. 한 번에 뛴 {len(jump)}곳은 뺌: {', '.join(jump)}")
     print(f"설명이 없는 회사 {len(new)}곳(known.json 의 what 에 적는다):", "; ".join(" | ".join(q) for q in new))
     return out, new
