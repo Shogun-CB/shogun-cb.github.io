@@ -146,7 +146,16 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import json
-    sys.path.insert(0,"probe3"); import industry as A
-    d={}; r={}; A.webs(d,r); print("OUT",json.dumps([d["webs"],r["webs"]],ensure_ascii=False,separators=(",",":")))
+    UA={"User-Agent":"Mozilla/5.0 tech-samurai-data"}
+    def g(u):
+        try:
+            r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40); b=r.read().decode("utf-8","replace"); print("##",u,r.status,r.geturl(),len(b)); return b
+        except Exception as e: print("##",u,e); return ""
+    F="https://www.federalreserve.gov"
+    print(g(F+"/robots.txt")[:1500])
+    h=g(F+"/monetarypolicy/publications/beige-book-default.htm")
+    print(re.findall(r'href="([^"]*beige[^"]*)"',h,re.I)[:80])
+    for y in (2017,2019,2021,2024,2025):
+        h=g(F+"/monetarypolicy/beigebook%d.htm"%y); print(re.findall(r'href="([^"]*beige[^"]*)"',h,re.I)[:40])
+    t=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",g(F+"/disclaimer.htm"))); i=t.find("copyright"); print(t[max(0,i-1500):i+1500])
 globals()[sys.argv[1]]()
