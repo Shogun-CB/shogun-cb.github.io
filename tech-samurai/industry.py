@@ -39,6 +39,7 @@ hdd     미국 증권거래위원회 10-Q·10-K: 시게이트 하드디스크 �
 dello   델 투자자 자료실의 실적 발표 자료와 콜 원고: 델 AI 서버 수주잔고·신규 주문·출하
 eme     미국 증권거래위원회 10-Q·10-K, 엠코 실적 발표 자료: 엠코 데이터센터·통신 공사 매출과 수주잔고
 fix     미국 증권거래위원회 공시: 컴포트시스템즈 수주잔고와 테크 고객 매출
+aph     미국 증권거래위원회 공시: 암페놀 신규 주문과 매출 (1Q26 앞의 주문은 어닝콜)
 anet    미국 증권거래위원회 공시 원자료(XBRL): 아리스타 이연매출과 구매 약정
 besi    베시 홈페이지 분기 발표문: 반도체 패키징(본딩) 장비 신규 수주
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
@@ -2266,6 +2267,47 @@ def fix(d, raw):
     d["fixt"] = keep(d.get("fixt"), table({"테크 고객": Q}, 1e3), "fixt")
 
 
+# 암페놀 신규 주문(백만 달러)과 주문 ÷ 매출. 1Q26 보도자료부터 적기 시작해서, 그 전은 어닝콜에서 재무책임자가 말한 금액이다. 지난 분기라 더 바뀌지 않는다
+APH_CALL = {"1Q18": (2017, 1.08), "2Q18": (2025, 1.02), "3Q18": (2120, 1.0), "4Q18": (2198, .99), "1Q19": (2003, 1.02), "2Q19": (2019, 1.0), "3Q19": (2091, 1.0), "4Q19": (2200, 1.02),
+            "1Q20": (2150, 1.15), "2Q20": (1971, .99), "3Q20": (2275, .98), "4Q20": (2512, 1.04), "1Q21": (2734, 1.15), "2Q21": (3120, 1.18), "3Q21": (3016, 1.07), "4Q21": (3278, 1.08),
+            "1Q22": (3441, 1.17), "2Q22": (3449, 1.1), "3Q22": (3151, .96), "4Q22": (2884, .89), "1Q23": (2896, .97), "2Q23": (3044, 1.0), "3Q23": (3164, .99), "4Q23": (3164, .95),
+            "1Q24": (3348, 1.03), "2Q24": (4061, 1.12), "3Q24": (4412, 1.09), "4Q24": (5014, 1.16), "1Q25": (5292, 1.1), "2Q25": (5523, .98), "3Q25": (6111, .99), "4Q25": (8431, 1.31)}
+
+
+def aph(d, raw):
+    """암페놀 신규 주문(1Q26부터 실적 보도자료, 그 전은 어닝콜)과 매출(공시 원자료). 회사가 밝힌 주문 ÷ 매출 비율과 맞춰 본다"""
+    from live import filing
+    A, O = raw.setdefault("aph", {}), dict(APH_CALL)
+    for f, day, rep, acc, doc, items in sec_docs(820313, ("8-K",)):
+        if "2.02" not in items or day < "2026-04": continue
+        q = cal((datetime.date.fromisoformat(day).replace(day=1) - datetime.timedelta(days=1)).isoformat())
+        if q in A: continue
+        t = re.sub(r"[\s\u200b\xa0]+", " ", flat(filing(820313, acc))); time.sleep(.2)
+        m = re.search(r"Orders of \$ ?([\d.,]+) (billion|million), resulting in a book-to-bill of ([\d.]+) ?(?::|to) ?1", t)
+        z = re.search(r"Sales of \$ ?([\d.,]+) (billion|million)", t)
+        if not m or not z: raise RuntimeError("암페놀 %s 보도자료에서 신규 주문을 못 찾음" % q)
+        n = lambda a, u: round(float(a.replace(",", "")) * (1000 if u == "billion" else 1))
+        A[q] = [n(m[1], m[2]), float(m[3]), n(z[1], z[2])]
+        print("암페놀", q, A[q], flush=True)
+    O.update({q: (v[0], v[1]) for q, v in A.items()})
+    R, Y = {}, {}
+    for z in concept(820313, "RevenueFromContractWithCustomerExcludingAssessedTax") + concept(820313, "Revenues"):
+        if "start" not in z or z["end"] < "2018-03": continue
+        n = (datetime.date.fromisoformat(z["end"]) - datetime.date.fromisoformat(z["start"])).days
+        if 80 < n < 100: R[cal(z["end"])] = z["val"] / 1e6
+        elif 350 < n < 380: Y[z["end"][2:4]] = z["val"] / 1e6
+    for y, v in Y.items():
+        k = [R.get("%dQ%s" % (i, y)) for i in (1, 2, 3)]
+        if None not in k: R["4Q" + y] = v - sum(k)
+    for q, v in A.items(): R.setdefault(q, v[2])                 # 분기 보고서가 나오기 전 며칠은 보도자료의 매출
+    lo, hi = qkey("1Q18"), max(map(qkey, O))
+    if len(O) != hi - lo + 1: raise RuntimeError("암페놀 빠진 분기가 있음 %s" % sorted(O, key=qkey))
+    for q, (o, b) in O.items():
+        if q not in R: raise RuntimeError("암페놀 %s 매출이 없음" % q)
+        if abs(o / R[q] - b) > .015: raise RuntimeError("암페놀 %s 주문 ÷ 매출이 회사 숫자와 안 맞음 %s ÷ %s, %s" % (q, o, R[q], b))
+    d["aph"] = keep(d.get("aph"), table({"신규 주문": {q: v[0] for q, v in O.items()}, "매출": {q: R[q] for q in O}}, 1), "aph")
+
+
 def anet(d, raw):
     """아리스타 이연매출(단기+장기)과 구매 약정. 공시 원자료(XBRL)의 분기 말 금액"""
     G = {}
@@ -2346,7 +2388,7 @@ def besi(d, raw):
 
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
@@ -2361,7 +2403,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
