@@ -158,7 +158,7 @@ ${c.fx?`<div class="cu"><button aria-pressed="${!usd}">${c.cur}</button><button 
 ${dp?dp[0]:`<section><div class="q">얼마나 크나</div><h2>${N0(ry[n-1])?'매출':`매출 YoY ${sg(ry[n-1])}${N0(ry[n-2])?'':`, 직전 분기엔 ${sg(ry[n-2])}`}`} <small>(${u1[1]})</small></h2><div id="c1"></div></section>
 <section><div class="q">뭐가 끌고 가나</div><h2>${driver(P)} <small>(${u2[1]})</small></h2><div class="lg" id="l2"></div><div id="c2"></div></section>
 <section><div class="q">${c.third=='opi'?'얼마나 남기나':c.third=='ord'?'앞으로 할 일은 얼마나 쌓였나':'재고는 쌓이나'}</div><h2>${h3} <small>(${u3[1]})</small></h2><div id="c3"></div></section>`}
-<footer>자료: ${c.k[0]=='u'?'회사 SEC 공시':'회사 결산단신·공시'}, 어닝사무라이 집계. ${c.half?'회사가 반기 실적만 발표(1H26 = 2026년 1~6월)':'분기는 실제 달력 기준(1Q26 = 2026년 1~3월에 가장 가까운 분기)'}.<br>YoY·비율·PER은 자체 계산.${p&&!c.deep?` PER은 ${p.fy} 결산 예상 이익 기준, 주가는 ${p.d.replaceAll('-','.')} 기준.`:''}${c.fx?` USD는 ${c.half?'반기':'분기'}별 환율로 환산.`:''}${c.k=='jp:7806'?' 재고는 완제품만.':''}${c.deep?'<br>'+c.deep.foot+'<br>사진: 회사 공식 자료. 판정 기준일 '+c.deep.judged+'.':''} 투자 권유 아님.</footer>`;
+<footer>자료: ${c.k[0]=='u'?'회사 SEC 공시':'회사 결산단신·공시'}, 어닝사무라이 집계. ${c.half?'회사가 반기 실적만 발표(1H26 = 2026년 1~6월)':'분기는 실제 달력 기준(1Q26 = 2026년 1~3월에 가장 가까운 분기)'}.<br>YoY·비율·PER은 자체 계산.${p&&!c.deep?` PER은 ${p.fy} 결산 예상 이익 기준, 주가는 ${p.d.replaceAll('-','.')} 기준.`:''}${c.fx?` USD는 ${c.half?'반기':'분기'}별 환율로 환산.`:''}${c.k=='jp:7806'?' 재고는 완제품만.':''}${c.deep?'<br>'+c.deep.foot+'<br>'+(c.deep.foot.includes('사진:')?'':'사진: 회사 공식 자료. ')+'판정 기준일 '+c.deep.judged+'.':''} 투자 권유 아님.</footer>`;
  redraw=[];const off=new Set();
  if(dp)dp[1].forEach(r=>r());else{
  mount('c1',n,duo(C.rev,ry,'매출',u1,'YoY (%)',0,n));const g2=mount('c2',n,stack(P,off,u2,n));mount('c3',n,duo(C.x,R,X[0],u3,X[1],c.third=='ord',n));

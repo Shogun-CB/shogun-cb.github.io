@@ -275,6 +275,8 @@ def deep(c, out, pts, d, inv, px, capex, today):
             S["per"][N - 1] = out["px"]["p"] / eps
         if "psr" in S:
             S["psr"][N - 1] = out["px"]["cap"] / end(ttm(S["rev"]))
+        if "pop" in S:                                      # 투자 지분 평가이익이 순이익을 흔드는 회사: 시총 ÷ 최근 1년 영업이익
+            S["pop"][N - 1] = out["px"]["cap"] / end(ttm(S["op"]))
     # 같은 유형 회사 표: 전부 어닝사무라이 값
     def adr(pk):                                            # 미국에 상장한 외국 회사: 주가는 달러, 예상 이익은 그 나라 돈
         cur = d["fin"][pk]["cur"]
