@@ -146,10 +146,22 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
+    import openpyxl
     B="https://www.ons.gov.uk"
     P="/economy/economicoutputandproductivity/output/datasets/businessinsightsandimpactontheukeconomy"
-    for u in (B+P+"/data", B+P, B+"/businessindustryandtrade/business/businessservices/articles/artificialintelligenceinukbusinesses/2023to2026/data", "https://api.beta.ons.gov.uk/v1/data?uri="+P):
-        try:
-            r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60); t=r.read().decode("utf-8","replace"); print("==",u,r.status,len(t)); print(t[:1800] if t[:1]=="{" else re.findall(r'href="([^"]+(?:xlsx|csv|/current|previous)[^"]*)"',t)[:20])
-        except Exception as e: print("==",u,repr(e)[:200])
+    g=lambda u: urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=120).read()
+    print(g(B+"/generator?uri=/businessindustryandtrade/business/businessservices/bulletins/businessinsightsandimpactontheukeconomy/8october2026/a52309bf&format=csv").decode("utf-8","replace")[:3000])
+    t=g(B+P).decode()
+    L=re.findall(r'href="(/file\?uri=[^"]*bicswave(\d+)/[^"]+\.xlsx)"',t); print(len(L),L[-1][1])
+    for u,w in L:
+        if w not in ("165","168","170","159"): continue
+        b=openpyxl.load_workbook(io.BytesIO(g(B+u)),read_only=True,data_only=True)
+        print("#",w,b.sheetnames[:60])
+        for s in b.worksheets:
+            n=0
+            for i,r in enumerate(s.iter_rows(values_only=True)):
+                c=[str(x).strip() for x in r if x is not None]
+                if any(re.search(r"artificial intelligence|\bAI\b",x) for x in c): 
+                    print("  ",s.title,i,str(c)[:420]); n+=1
+                    if n>5: break
 globals()[sys.argv[1]]()
