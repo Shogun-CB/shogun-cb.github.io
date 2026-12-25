@@ -4,16 +4,16 @@
   split.json   종목마다 주식 분할 배수 (모든 제출자의 주식 수로 판정)
   corp.json    코드가 바뀐 회사(same), 인수·상장폐지로 사라진 회사(gone), 주식을 주고받은 합병(into), 쪼개며 나눠 준 주식(spun), 새로 상장한 회사(new). 사고판 것과 구분한다
   perf.json    화면에 나오는 펀드가 공시한 종목을 그대로 들고 갔을 때 분기 수익률, S&P500
-  scout.json   아직 화면에 없는 곳 가운데 성적이 좋은 곳, 새로 나타난 곳, 13F 없이 5% 공시만 내는 개인 가운데 시장보다 잘한 사람
+  scout.json   아직 화면에 없는 곳 가운데 성적이 좋은 곳, 새로 나타난 곳
 을 만든다. 새 묶음이 나왔거나 펀드를 더한 날만 일한다. 필요한 것: pip install polars
 사용: python3 scout.py          할 일이 있을 때만 셈
       python3 scout.py check    할 일이 있는지만 본다(need=1 또는 0)
       python3 scout.py force    무조건 셈. 자료 폴더를 정하려면 SCOUT_DIR
 """
-import collections, concurrent.futures, datetime, gzip, html, io, json, math, os, re, sys, tempfile, threading, zipfile
+import concurrent.futures, datetime, io, os, re, sys, tempfile, zipfile
 try: import polars as pl
 except ImportError: pl = None                            # check 만 할 때는 없어도 된다
-from update import ALSO, APART, BAD, FIX, FUNDS, HALT, HERE, INTO as DEAL, KST, LOST, MOVE, OPT, OWN, SPUN, coder, corp, fails, get, korean, listed, load, mend, nice, notice, now, qn, save, symbols, tick, tickers
+from update import APART, BAD, FIX, FUNDS, HALT, INTO as DEAL, KST, LOST, MOVE, OPT, OWN, SPUN, coder, corp, fails, get, korean, load, mend, nice, now, qn, save, symbols, tick
 
 DIR = os.environ.get("SCOUT_DIR") or tempfile.mkdtemp()
 PAGE = "https://www.sec.gov/data-research/sec-markets-data/form-13f-data-sets"
@@ -378,160 +378,6 @@ def renamed(L, qs):
     return out
 
 
-# 사람 이름이 아닌 것(회사·펀드·기관)
-FIRM = (r"(?i)[^A-Za-z'. -]|\b(INC|LLC|LP|LLP|LTD|LTDA|LIMITED|CORP|CORPORATION|CO|COMPANY|COMPANIES|PLC|TRUST|BANK|GROUP|PARTNERS|PARTNERSHIP|HOLDINGS?|HOLDCO|CAPITAL|MANAGEMENT|ADVIS[OE]RS?|ADVISORY|FUNDS?|INVEST\w*|ASSETS?|SA|S\.A|AG|NV|N\.V|SE|AB|KG|ASA|SPA|GMBH|PTE|BV|B\.V|L\.P|SCA|SARL|ZRT|\w*BANCORP\w*"
-        r"|BANCSHARES|PBC|FOUNDATION|ASSOCIATES|INTERNATIONAL|GLOBAL|FINANCIAL|INSURANCE|SECURITIES|VENTURES?|EQUITY|REALTY|PROPERTIES|TECHNOLOG\w+|PHARMA\w*|THERAPEUTICS|BIO\w*|ENERGY|RESOURCES|INDUSTRIES|SYSTEMS?|SOLUTIONS|SERVICES|ENTERPRISES|ACQUISITION|SPONSOR|MEDICAL|HEALTH\w*|PENSION\w*|SUPERANNUATION|AKTIENGESELLSCHAFT|\w+AKTIEBOLAGET|STRS)\b")
-BOSS = r"(?i)\b(chief (executive|financial|operating)|executive chairman|chairman of the board|president|founder|CEO)\b[^.;]{0,70}\b(issuer|the company)\b"
-
-
-def kept(name, url):
-    p = os.path.join(DIR, name)
-    if not os.path.exists(p): b = get(url); t = "%s.%d" % (p, threading.get_ident()); open(t, "wb").write(b); os.replace(t, p)
-    return open(p, "rb").read()
-
-
-def stake(acc, cik, xml, who):
-    """13D·13G 한 장에서 (CUSIP, 지분율, 주식 수, 돈 주고 산 지분인가, 고쳐 낸 것인가, 이 사람 이름이 있나, 낸 사람들 이름). who 는 이 사람 이름에 든 말이고, 여럿이 같이 낸 공시에서는 이 사람 줄을 읽는다.
-    13G 는 13d-1(c)로 낸 것, 13D 는 자기 돈으로 샀다고 적은 것만 산 지분으로 본다(13d-1(b)는 운용사, (d)는 상장 전부터 들고 있던 주주). 안 적혀 있으면 None, 회사 경영진이 낸 것은 "boss".
-    24년 12월부터는 XML 이고 그 앞은 글이라 표지에 적힌 것을 찾아 읽는다"""
-    paid = {"PF", "WC", "AF", "BK"}
-    if xml:
-        g, _, c, _, p = notice(kept(acc + ".xml", "https://www.sec.gov/Archives/edgar/data/%d/%s/primary_doc.xml" % (cik, acc.replace("-", "")))); N, r, F = g("reportingPersonName"), g("designateRulePursuantThisScheduleFiled"), set(g("fundType"))
-        num = lambda *k: [float(e) for e in g(*k) if re.fullmatch(r"\d*\.?\d+|\d+\.", e)]; s, L, k = num("reportingPersonBeneficiallyOwnedAggregateNumberOfShares", "aggregateAmountOwned"), num("classPercent", "percentOfClass"), next((k for k, n in enumerate(N) if len(who & words(n)) > 1), None)
-        ok = "(c)" in r[0] if r else "boss" if re.search(BOSS, " ".join(g("principalJob", "commentText", "commentContent", "transactionPurpose"))) else bool(paid & F) if F else None
-        return c, L[k] if k is not None and len(L) == len(N) else p, s[k] if k is not None and len(s) == len(N) else max(s, default=0), ok, False, k is not None, N
-    x = kept(acc + ".txt", "https://www.sec.gov/Archives/edgar/data/%d/%s.txt" % (cik, acc)).decode("utf-8", "ignore").split("</SEC-HEADER>")[-1].split("<TYPE>EX")[0]; T = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", x)))
-    def good(c): n = [int(e, 36) * (1 + i % 2) for i, e in enumerate(c[:8])]; return len(c) == 9 and str(-sum(e // 10 + e % 10 for e in n) % 10) == c[8]          # CUSIP 끝자리는 앞 여덟 자리로 셈한 숫자다
-    c = collections.Counter(e for e in (re.sub(r"\W", "", m) for m in re.findall(r"\b[0-9A-Z]{3}[ -]?[0-9][0-9A-Z][0-9A-Z][ -]?[0-9A-Z]{2}[ -]?\d\b", T)) if good(e)).most_common(1)
-    p = [float(m) for m in re.findall(r"(?i)percent(?:age)? of (?:the )?class.{0,160}?(\d{1,3}(?:\.\d+)?|\.\d+)\s*%", T)]; s = [float(m.replace(",", "")) for m in re.findall(r"(?i)aggregate amount beneficially owned.{0,90}?(\d[\d,]{3,})", T)]
-    am = bool(re.search(r"(?i)amendment\s+(no\.?|number)\s*:?[\s\[(_]*[1-9]", T[:3000]))          # 양식 이름은 처음 내는 것인데 표지에는 몇 번째로 고쳐 낸 것이라고 적은 공시(레먼의 스마트파이낸셜)
-    if re.search(r"(?i)schedule 13D\b", T[:3000]): F = {f for m in re.findall(r"(?i:source of funds)(.{0,120})", T) for f in re.findall(r"\b(PF|WC|AF|BK|OO|SC)\b", m)}; ok = "boss" if re.search(BOSS, T) else bool(paid & F) if F or not am else None
-    else: r = re.findall(r"(?i)[x☒☑þ✓✔]\s*\]?\s*rule\s*13d-1\s*(\([bcd]\))", T); ok = "(c)" in r[0] if r else None
-    return c[0][0] if c else "", max(p, default=None), max(s, default=0), ok, am, len(who & words(T)) > 1, []
-
-
-def tape(Q, want):
-    """13F 에 값이 없는 장외 종목의 분기말 값. 결제 불이행 파일에 날마다 적힌 전날 종가로 잇는다. 번호가 바뀌면서 값이 몇 배로 뛴 것은 주식을 합친 것이라 되돌려 센다(아테나골드 9.9주를 1주로).
-    want 는 {회사: 공시에 적은 CUSIP 과 지금 종목 코드}. {회사: {분기말: (맨 처음 한 주에 맞춘 값, 그 한 주가 그때는 몇 주인가)}}"""
-    L, by, out = [], {}, {}
-    for p in (os.path.join(DIR, "cnsfails%s%02d%s.zip" % (q[:4], k, h)) for q in Q for k in range(int(q[5:7]) - 2, int(q[5:7]) + 1) for h in "ab"):
-        if os.path.exists(p): z = zipfile.ZipFile(p); L.append(pl.read_csv(io.BytesIO(z.read(z.namelist()[0])), separator="|", quote_char=None, infer_schema=False, has_header=False, skip_rows=1, new_columns=list("dctsnp"), truncate_ragged_lines=True, encoding="utf8-lossy").select("d", "c", "t", pl.col("p").str.strip_chars().cast(pl.Float64, strict=False)).filter(pl.col("p") > 0))
-    T = pl.concat(L)
-    for c, t in T.select("c", "t").unique().iter_rows(): by.setdefault(c, set()).add(t); by.setdefault(t, set()).add(c)
-    want = {i: S | {y for x in S for y in by.get(x, ())} | {z for x in S for y in by.get(x, ()) for z in by.get(y, ())} for i, S in want.items()}; row = {}          # 번호로 코드를, 코드로 다른 번호를 찾는다
-    for d, c, p in T.filter(pl.col("c").is_in(list(set().union(*want.values())))).select("d", "c", "p").iter_rows(): row.setdefault(c, []).append((d, c, p))
-    for i, S in want.items():
-        k, was, V = 1., None, {}
-        for d, c, p in sorted({e for c in S for e in row.get(c, ())}):
-            if was and c != was[0] and not .6 < p / was[1] < 1.6: k *= was[1] / p
-            was = c, p; V[d] = p * k, k
-        for q in Q:                                       # 거래가 뜸하면 그 전에 마지막으로 거래된 값. 석 달 동안 값이 없고 그 뒤로도 없으면 모르는 것
-            a, L = q.replace("-", ""), [d for d in V if d <= q.replace("-", "")]
-            if L and (max(V) > a or max(L) >= str(datetime.date.fromisoformat(q) - datetime.timedelta(days=92)).replace("-", "")): out.setdefault(i, {})[q] = V[max(L)]
-    return out
-
-
-def people(qs, K, G, SP, REN, NEXT, W, last, C, names):
-    """13F 는 안 내고 5% 공시만 내는 개인 가운데 시장보다 잘한 사람. 최근 3년 동안 세 회사 넘게 공시한 사람을 SEC 목차에서 찾아 그 사람과 그 사람 회사가 낸 공시를 모두 읽고,
-    공시가 나온 뒤 첫 분기말에 따라 샀다가 5% 밑으로 내려갔다는 공시가 나온 분기말에 팔았다면(안 나왔으면 지금까지) S&P 500 보다 얼마나 더 벌었을지 견준다. 회사 경영진이 낸 것은 뺀다"""
-    Q = qs[-13:]; y, n = int(Q[0][:4]), (int(Q[0][5:7]) + 2) // 3; day = datetime.date.today(); end = day.year, (day.month + 2) // 3; firm, by, inside = set(), {}, {}
-    while (y, n) < end:
-        y, n = (y, n + 1) if n < 4 else (y + 1, 1)
-        for ln in gzip.decompress(kept("form%dq%d%s.gz" % (y, n, "" if (y, n) < end else "." + str(day)), "https://www.sec.gov/Archives/edgar/full-index/%d/QTR%d/form.gz" % (y, n))).decode("latin-1").splitlines():
-            m = re.match(r"(SCHEDULE 13[DG]|SC 13[DG]|10-[KQ]|20-F|40-F|6-K|8-K|DEF 14A|[345])(/A)? +(\S.*?) +(\d+) +(\d{4}-\d\d-\d\d) +edgar/\S+?(\d{10}-\d\d-\d{6})\.txt", ln)
-            if not m: continue
-            if "13" in m[1]: by.setdefault(m[6], {})[int(m[4])] = (m[3], m[5], bool(m[2]), m[1][:3] == "SCH")
-            elif len(m[1]) == 1: inside.setdefault(m[6], []).append(int(m[4]))
-            else: firm.add(int(m[4]))                     # 실적이나 공시를 내는 회사. 지분 공시에서 사람과 회사를 가른다
-    A, nm, pals, near = {}, {}, {}, {}                    # A 는 {낸 곳: {회사: {접수번호: (낸 날, 고쳐 낸 것인가, XML 인가, 회사 이름)}}}, near 는 {회사: 그 회사 지분을 공시한 곳}
-    for a, L in by.items():
-        for c in L:
-            if c in firm: continue
-            nm[c] = L[c][0]; pals.setdefault(c, set()).update(L)
-            for i in L:
-                if i in firm: A.setdefault(c, {}).setdefault(i, {})[a] = (*L[c][1:], L[i][0]); near.setdefault(i, set()).add(c)
-    late = W.filter(pl.col("q") >= qs[-4]); filer, big = set(late["CIK"]) | {c for F in FUNDS for c in F[5]} | {c for L in ALSO.values() for c in L}, {plain(n) for n in late["name"].unique()}
-    who = {c: words(nm[c]) for c in A if 1 < len(nm[c].split()) < 6 and not re.search(FIRM, nm[c])}
-    # 자기 회사 이름으로 낸 공시도 그 사람 것이다. 그 회사 접속 번호로 본인 공시를 냈거나(에이킨의 탤컷캐피털), 같은 회사 지분을 공시했고 이름에 성이 들어간 곳(코프먼캐피털) 가운데 공시에 그 사람 이름이 있는 것
-    kin = {c: [x for x in sorted({int(a[:10]) for D in A[c].values() for a in D} | {x for i in A[c] for x in near[i] if {w for w in who[c] if len(w) > 3} & words(nm[x])}) if x in A and x not in who] for c in who if not filer & (pals[c] - set(A[c]))}          # 투자한 회사가 13F 를 내는 것은 괜찮다
-    def join(c):
-        D = {i: dict(N) for i, N in A[c].items()}
-        for x in kin[c]:
-            for i, N in A[x].items(): D.setdefault(i, {}).update(N)
-        return {i: sorted((d, am, xml, a, n) for a, (d, am, xml, n) in N.items()) for i, N in D.items()}
-    lost = []                                             # 못 받은 공시. SEC 가 막으면 지난번 표를 두고 내일 다시 한다. 몇 장 빠진 채로 셈하면 엉뚱한 사람이 들어오고 나간다
-    def read(f, *k):
-        if lost: return None
-        try: return f(*k)
-        except RuntimeError as e: lost.append(str(e))
-        except Exception as e: print("지분 공시 못 읽음", k, e, flush=True)
-    with concurrent.futures.ThreadPoolExecutor(5) as ex:
-        some = [c for c in kin if len(join(c)) > 2]; ask = [(c, x, i, max((d, am, xml, a, n) for a, (d, am, xml, n) in A[x][i].items())) for c in some for x in kin[c] for i in [max(A[x], key=lambda i: max(A[x][i].values()))]]
-        named = {(c, x) for (c, x, _, _), r in zip(ask, ex.map(lambda e: read(stake, e[3][3], e[2], e[3][2], who[e[0]]), ask)) if r and r[5]}; kin = {c: [x for x in kin[c] if (c, x) in named] for c in some}
-        P = {c: D for c in some for D in [join(c)] if len(D) > 2 and not filer & set(kin[c])}
-        pair = {(c, i): a for a, L in inside.items() for c in L if c in P for i in L if i in P[c]}          # 내부자 거래 신고(3·4·5)를 낸 회사. 10% 주주도 내니 임원인지 열어 본다
-        jobs = [(c, i, n) for c in P for i in P[c] for n in P[c][i]]; X = {}
-        for (c, i, n), r in zip(jobs, ex.map(lambda e: read(stake, e[2][3], e[1], e[2][2], who[e[0]]), jobs)):
-            if r and r[1] is not None: X.setdefault((c, i), []).append((n[0], n[1] or r[4], *r[:4], r[6]))          # [(낸 날, 고쳐 낸 것인가, CUSIP, 지분율, 주식 수, 산 지분인가, 이름)]
-        own = lambda e: e in pair and read(kept, pair[e] + ".own", "https://www.sec.gov/Archives/edgar/data/%d/%s.txt" % (e[1], pair[e])) or b""
-        boss = {e for e, b in zip(X, ex.map(own, X)) if re.search(rb"<is(Officer%s)>\s*(1|true)" % (b"|Director" if X[e][0][1] else b""), b)}          # 이사이면서 3년 전부터 들고 있던 것은 창업자 집안이다(매디슨스퀘어가든의 돌란)
-    if lost: raise RuntimeError("지분 공시 못 받음. " + lost[0])
-    old = {(q, n): t for t, L in REN.items() for q, n in L}; price = dict(last[2].select("t", "p").iter_rows()); live = {t for q in Q[1:] for t in G[q]}; T = tickers(listed()); sym = {}
-    z = zipfile.ZipFile(os.path.join(DIR, "cnsfails%s%sb.zip" % (Q[-1][:4], Q[-1][5:7])))
-    for r in (ln.split("|") for ln in z.read(z.namelist()[0]).decode("latin-1").splitlines()): sym[r[2] if len(r) > 5 else ""] = r[1] if len(r) > 5 else ""
-    def code(c, i, e):
-        """공시에 적은 CUSIP 의 분기말 e 무렵 종목 코드. 옛 번호를 그대로 적은 것(하이크로프트, 아메리카스골드앤실버)은 바뀐 코드를 따라가거나 회사 번호로 찾는다"""
-        t = tick(c, C) or c; u = sym.get(T.get(i), ""); u = tick(u, C) or u
-        if t not in live: t = u or t
-        for q in [q for q in Q if q <= e]: t = next((n for d, n in REN.get(t, ()) if d == q), t)
-        return u if e == Q[-1] and t not in price and u in price else t
-    otc = tape(Q, {i: {c for (_, j), L in X.items() if j == i for e in L for c in (e[2], T.get(i)) if c} for i in {i for _, i in X}}); then = lambda i, q: otc.get(i, {}).get(q, (None, 1))
-    def path(t, e):
-        """분기말 e 무렵 코드가 t 인 주식의 분기마다 코드와, 합병해서 바뀐 코드. 이름이 바뀌거나 주식으로 바꿔 준 합병을 따라간다"""
-        U, u, new = {}, t, None
-        for q in reversed([q for q in Q if q <= e]): U[q] = u; u = old.get((q, u), u)
-        u = t
-        for q in [q for q in Q if q > e]:
-            U[q] = u = next((n for d, n in REN.get(u, ()) if d == q), u)
-            if u in NEXT.get(q, {}): new = u = NEXT[q][u][0]
-        return U, new
-    def run(i, U, new, Z):
-        """Z [(산 분기말, 판 분기말)] 동안 들고 있었으면 (몇 배, 그동안 S&P 500 은 몇 배, 값을 아나). 공시한 뒤에 상장한 회사는 값이 처음 나온 때부터, 인수됐거나 거래가 끊긴 회사는 마지막 값까지 센다.
-        값을 전혀 모르는 장외 종목은 다 잃은 것으로 센다(빼면 망한 종목만 빠져서 성적이 좋아 보인다). 사기도 전에 인수되어 없어진 회사는 세지 않는다(GSE시스템즈)"""
-        def up(o, q): y, z = then(i, q)[0], then(i, o)[0]; return G[q].get(U[q]) or (y / z if y and z and not new else None)
-        S = [(up(o, q), SP[q] / SP[o]) for a, b in Z for o, q in zip(Q, Q[1:]) if a < q <= b]; V = S[:]; seen = any(U[d] in G[d] or then(i, d)[0] for d in Q)
-        while V and V[0][0] is None: V.pop(0)
-        while V and V[-1][0] is None: V.pop()
-        if V and all(g for g, _ in V): return math.prod(g for g, _ in V), math.prod(m for _, m in V), True
-        return (0, 0, True) if not S or not V and seen and i not in T else (0, math.prod(m for _, m in S), False)
-    took = {(n, q) for q in NEXT for n, _ in NEXT[q].values()}; R, none = [], []
-    for c in P:
-        if any(plain(n) in big for i in P[c] for e in X.get((c, i), ()) for n in e[6]): continue          # 자기 회사 이름으로 13F 를 내는 사람(허시먼의 AIGH)
-        E, L = {}, []                                     # E 는 회사마다 S&P 500 보다 몇 %p 더 벌었나
-        for i in P[c]:
-            N = X.get((c, i), []); u = next((e[2] for e in N[::-1] if e[2]), "")
-            if not u or (c, i) in boss: continue
-            at = lambda d: next((q for q in Q if q >= d), Q[-1]); Z, a, e = [], None, at(N[-1][0]); p, s, t, now_ = N[-1][3], N[-1][4], code(u, i, e), code(u, i, Q[-1]); U, new = path(t, e)
-            for k, (d, am, _, w, *_) in enumerate(N):
-                if a is None and (w >= 5 or not k and am): a = Q[0] if not k and am else at(d)          # 처음 보는 것이 고쳐 낸 공시면 3년 전부터 들고 있던 것
-                if a and w < 5: Z.append((a, at(d))); a = None
-            if a: Z.append((a, Q[-1]))
-            ok = {e[5] for e in N}; ok = "boss" not in ok and next((e[5] for e in N if e[5] is not None), True)
-            if Z and not N[0][1] and {(t, Z[0][0]), (t, Q[max(0, Q.index(Z[0][0]) - 1)])} & took: ok = False          # 합병한 때 처음 낸 공시는 산 것이 아니라 받은 것일 수 있다(레먼의 버크앤허버트)
-            if ok and Z:
-                g, m, know = run(i, U, new, Z); E[i] = (100 * (g - m), now_, new)
-                if not know: none.append((nm[c], P[c][i][-1][4]))
-            # 지금 든 종목: 회사가 아직 있고(합병된 빌리지뱅크는 뺀다) 두 해 안에 낸 공시에 5%가 넘는 것
-            if p >= 5 and N[-1][0] >= str(day - datetime.timedelta(days=730)) and (now_ in price or u == sym.get(T.get(i))):
-                for q in Q: s *= K.get(q, {}).get(U[q], 1) if q > e and now_ in price else 1          # 공시한 뒤에 나누거나 합친 주식
-                L.append((s * (price.get(now_) or (then(i, Q[-1])[0] or 0) / then(i, e)[1]), names.get(now_) or nice(P[c][i][-1][4]), now_, p))
-        heir = {n for _, _, n in E.values() if n}; E = [x for x, t, n in E.values() if x and (n or t not in heir)]; tot = sum(e[0] for e in L)          # 합병해서 받은 주식을 새로 공시한 것은 앞의 것과 이어서 하나로 센다(에이킨의 메이든과 케스트럴)
-        if len(E) > 2 and sum(E) > 0 and 2 * sum(e > 0 for e in E) >= len(E) and tot >= 1e7:
-            a, *b = nm[c].title().split()                 # 목차에는 성을 앞에 적는다(LEHMAN KENNETH R)
-            R.append({"c": c, **({"v": kin[c]} if kin[c] else {}), "n": " ".join([*b, a]), "x": round(sum(E) / len(E)), "w": sum(e > 0 for e in E), "m": len(E), "k": len(L), "tot": round(tot / 1e6), "top": [[n, t, round(p, 1)] for _, n, t, p in sorted(L, key=lambda e: (-e[0], -e[3]))[:10]]})
-    print("5% 공시를 내는 개인", len(P), "공시", len(jobs), "시장보다 잘한 사람", len(R), "값을 모르는 것", none, flush=True); return sorted(R, key=lambda r: -r["x"])
-
-
 def out(qs, K, R, M, W, SP, last, C, G, REN, NEXT):
     # 1. 분할: 우리 펀드가 들고 있는 종목만. "~" 는 전체 자료로 판정이 끝난 분기라는 표시
     same, mine, S = corp()["same"], {tick(c, C) or c for c in C}, load("split.json", {})
@@ -569,12 +415,10 @@ def out(qs, K, R, M, W, SP, last, C, G, REN, NEXT):
     new = D.filter((pl.col("first") >= qs[-4]) & (pl.col("aum") >= 5e8) & (pl.col("cnt").is_between(3, 100)) & (pl.col("etf") < .1) & (pl.col("w1") < .7)).sort("aum", descending=True)
     new = new.filter(~pl.col("CIK").is_in(list(renamed(list(new.iter_rows(named=True)), qs))))
     best, fresh = [row(e) for e in good.head(40).iter_rows(named=True)], [row(e) for e in new.head(25).iter_rows(named=True)]
-    try: solo = people(qs, K, G, SP, REN, NEXT, W, last, C, names)
-    except Exception as e: BAD.append("개인 표: %s" % e); print("개인 표 못 만듦", repr(e), flush=True); solo = load("scout.json", {}).get("solo", [])          # 지난번 것을 두고 내일 다시 한다
-    C = symbols({x[1] for e in best + fresh + solo for x in e["top"] if len(x[1]) == 9})          # 우리 펀드가 안 든 종목은 아직 CUSIP 이다. 코드를 찾아 한글 이름을 붙인다
-    for x in (x for e in best + fresh + solo for x in e["top"] if len(x[1]) == 9 and tick(x[1], C)): x[1] = tick(x[1], C); x[0] = names.get(x[1]) or x[0]
+    C = symbols({x[1] for e in best + fresh for x in e["top"] if len(x[1]) == 9})          # 우리 펀드가 안 든 종목은 아직 CUSIP 이다. 코드를 찾아 한글 이름을 붙인다
+    for x in (x for e in best + fresh for x in e["top"] if len(x[1]) == 9 and tick(x[1], C)): x[1] = tick(x[1], C); x[0] = names.get(x[1]) or x[0]
     save("scout.json", {"at": datetime.datetime.now(KST).strftime("%Y-%m-%d"), "end": qs[-1], "q": qn(qs[-1]), "n": cur.height, "spy": [round(100 * ((SP[qs[-1]] / SP[qs[-1 - n]]) ** (4 / n) - 1)) for n in (4, 12, 20, N)],
-         "best": best, "new": fresh, "solo": solo, **({"redo": 1} if BAD else {})})
+         "best": best, "new": fresh, **({"redo": 1} if BAD else {})})
     print("성적 대상", good.height, "새 얼굴", new.height)
 
 
