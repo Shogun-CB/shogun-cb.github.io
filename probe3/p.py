@@ -161,7 +161,7 @@ def jp():
             for m in ms or []:
                 if v in m and m[v].get("baseScore") is not None: return float(m[v]["baseScore"]), v
         return None, None
-    import industry as I
+    sys.path.insert(0,"tech-samurai"); import industry as I
     for _, r in I.tarred("CVEProject/cvelistV5", "main", r"/cves/20(?:2\d|3\d)/.*/(CVE-\d+-\d+)\.json$"):
         m = r["cveMetadata"]; k = m.get("datePublished", "")[:7]
         if m["state"] != "PUBLISHED" or k < "2024-06": continue
