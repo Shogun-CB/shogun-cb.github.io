@@ -148,16 +148,16 @@ def ord():
 def jp():
     sys.path.insert(0,"tech-samurai");import industry as I
     from live import filing
-    D=I.sec_docs(105634,("10-Q","10-K","8-K"))
-    print(len(D),[ (z[0],z[1],z[2],z[4]) for z in D if z[0]!="8-K" and z[1]>"2021"])
+    D=I.sec_docs(105634,("8-K",))
     for z in D:
-        if z[0]=="8-K" or z[1]<"2021": continue
-        try: t=I.flat(get("https://www.sec.gov/Archives/edgar/data/105634/%s/%s"%(z[3].replace("-",""),z[4]),t=60))
-        except Exception as e: print("ERR",z,e); continue
-        print("=====",z[0],z[2],len(t))
-        seen=0
-        for m in re.finditer(r"[Nn]etwork and communications",t):
-            if seen<14: print("  ..",t[max(0,m.start()-130):m.end()+200])
-            seen+=1
-        print("  count",seen)
+        if "2.02" not in z[5] or z[1]<"2022-04": continue
+        t=I.flat(filing(105634,z[3]))
+        print("=====",z[1],z[5],z[3],len(t))
+        for m in list(re.finditer(r"[Nn]etwork (?:and|&) [Cc]ommunications|data center",t))[:6]: print("  ..",t[max(0,m.start()-160):m.end()+160])
+        for m in list(re.finditer(r"[Rr]emaining performance obligations",t))[:2]: print("  RPO",t[max(0,m.start()-60):m.end()+200])
+    for z in I.sec_docs(105634,("8-K",))[-14:]: print(z)
+    for u in ("https://emcorgroup.com/investor-relations","https://emcorgroup.com/investor-relations/events-presentations","https://investors.emcorgroup.com/","https://www.emcorgroup.com/investor-relations"):
+        try:
+            b=get(u,t=30).decode("utf8","replace");print("OK",u,len(b),re.findall(r'href="([^"]+(?:pdf|resent|vent|ranscript)[^"]*)"',b)[:50])
+        except Exception as e: print("ERR",u,repr(e)[:150])
 globals()[sys.argv[1]]()
