@@ -2,9 +2,9 @@
 const two=Object.assign(v=>one(v),{tip:v=>v.toFixed(2)});
 const card=(p,t,u,src,o)=>{const c=$(`<div class="card"><h2>${t} <span>(${u})</span></h2><div class="chart"></div><div class="src">자료: ${src}</div></div>`);p.append(c);if(o.s.length>1){c.lg=$('<div class="lg"></div>');p.append(c.lg);c.classList.add('hl')}chart(c,o)};
 /* 위아래로 딱 붙은 두 장(금액 + YoY, 이익 + 이익률). 범례는 맨 아래 하나 */
-const duo=(p,A,Z)=>{const w=$('<div class="duo"></div>'),pal={off:new Set(),list:[]},H=[[265,270],[305,320]];p.append(w);
+const duo=(p,A,Z)=>{const w=$('<div class="duo"></div>'),pal={off:new Set(),list:[]},H=[[265,270],[305,320]],top=Math.max(...[A,Z].flatMap(q=>q[3].s.flatMap(s=>s.v)).map(v=>Math.abs(v||0)))*1.25,lm=top>=1e3?tw('0'.repeat(String(Math.round(top)).length),phone()?12:16)+10:0;p.append(w);
  [A,Z].forEach(([t,u,src,o],i)=>{const c=$(`<div class="card hl"><h2>${t} <span>(${u})</span></h2><div class="chart"></div><div class="src"${i||src!=Z[2]?'':' hidden'}>자료: ${src}</div></div>`);w.append(c);if(i&&o.s.length>1){c.lg=$('<div class="lg"></div>');w.after(c.lg)}
-  chart(c,{...o,nox:!i,pal,h:H[i][0],hm:H[i][1],max:phone()?H[i][1]:H[i][0]})})};
+  chart(c,{...o,nox:!i,lm,pal,h:H[i][0],hm:H[i][1],max:phone()?H[i][1]:H[i][0]})})};
 /* 통화: 엔으로 받은 자료를 그 분기(달)의 평균 환율로 나눈다 */
 let USD=0;
 const grp=(p,t,cur)=>{const g=$(`<section class="grp"><h3>${t}</h3></section>`);if(cur){const b=$(`<div class="cur2">${['JPY','mil USD'].map((n,i)=>`<button${i==USD?' class="on"':''} aria-pressed="${i==USD}">${n}</button>`).join('')}</div>`);[...b.children].forEach((k,i)=>k.onclick=()=>{if(USD==i)return;const y=k.getBoundingClientRect().top,n=[...document.querySelectorAll('.cur2')].indexOf(b);USD=i;KEEP={};for(const z in groups)KEEP[z]={a:groups[z].a,b:groups[z].b};go();KEEP={};const m=document.querySelectorAll('.cur2')[n];if(m)scrollBy(0,m.getBoundingClientRect().top-y)});g.append(b)}p.append(g);return g};
@@ -83,10 +83,10 @@ const TABS=[['fin','전체 실적',p=>{
  ['us','미국 수입',p=>{
   const U=D.us,xm=Object.keys(U.W).sort(),a=grp(p,'미국이 사 간 손목시계');
   [['JP','일본산',O],['W','전체',B],['CH','스위스산',P],['TH','태국산',G],['CN','중국산',V]].forEach(([k,n,c])=>{const[x,v,y]=from(xm,xm.map(m=>U[k][m]/1e6),'2018-01');pair(a,'u',`미국 ${n} 손목시계 수입`,'단위: mil USD',SRC_US,x,v,c,{yoy:y,wide:k=='W'||k=='CH'?false:undefined})});
+  if(D.box){const b=grp(p,'카시오 아메리카 시계 수입'),q=D.box,x=q.x.map(mon);
+   duo(b,['카시오 아메리카 시계 수입량','단위: 박스','임포트예티',{grp:'bx',bar:1,x,def:36,defm:14,part:x.length-1,wide:true,f:int,s:[{n:'박스',c:O,v:q.v}]}],['카시오 아메리카 시계 수입량 YoY','단위: %','임포트예티',{grp:'bx',x,def:36,defm:14,wide:true,f:pct,names:false,s:[{n:'YoY',c:O,v:yoy(q.v,12).map((v,k)=>k==x.length-1?null:v)}]}])}
   const S=D.ship;if(S){const b=grp(p,'미국행 배편 선적'),x=S.x.map(mon);S.s.forEach(([n,v],i)=>card(b,`${n} 선적 건수`,'단위: 건','미국 세관 선하증권',{grp:'sh',bar:1,x,f:int,u:'건',part:S.part?x.length-1:-1,h:320,hm:280,s:[{n,c:[O,B][i],v}]}))}
-  if(S?.box){const b=grp(p,'카시오 아메리카 시계 수입'),q=S.box,x=q.x.map(mon);
-   duo(b,['카시오 아메리카 시계 수입량','단위: 천 박스','임포트예티',{grp:'bx',bar:1,x,part:x.length-1,wide:false,f:two,s:[{n:'박스',c:O,v:q.v.map(v=>v/1e3)}]}],['카시오 아메리카 시계 수입량 YoY','단위: %','임포트예티',{grp:'bx',x,f:pct,names:false,s:[{n:'YoY',c:O,v:yoy(q.v,12).map((v,k)=>k==x.length-1?null:v)}]}])}
-  foot(p,[...(S?.box?[['박스 수','받은 차트에서 읽은 어림값이라 실제와 조금 다를 수 있습니다. 26년 12월은 18일까지입니다.']]:[]),['범위','만든 나라 기준입니다. 금·백금 케이스 시계는 빠져 있습니다.'],['태국산','카시오와 시티즌 등 일본 회사의 시계 공장이 태국에 있습니다.'],['스위스산','2025년 4월과 7월은 관세 인상 전에 미리 들여온 물량이 몰렸습니다.'],...(S?[['선적','배로 온 짐만 잡힙니다. 카시오는 계산기와 악기, 시티즌은 벽시계와 진열대도 섞여 있고 비행기로 온 시계는 빠져 있습니다. 세이코는 거의 잡히지 않습니다. 흐린 막대는 아직 집계 중인 달입니다.']]:[]),['품목 번호','9102'],['갱신','다다음 달 5일쯤 새 달이 나옵니다.'],['출처',LK.us+(S?' · 임포트키':'')]])}],
+  foot(p,[...(D.box?[['박스 수','임포트예티 월별 차트에서 읽은 어림값이라 실제와 조금 다를 수 있습니다. 26년 12월은 18일까지입니다.']]:[]),['범위','만든 나라 기준입니다. 금·백금 케이스 시계는 빠져 있습니다.'],['태국산','카시오와 시티즌 등 일본 회사의 시계 공장이 태국에 있습니다.'],['스위스산','2025년 4월과 7월은 관세 인상 전에 미리 들여온 물량이 몰렸습니다.'],...(S?[['선적','배로 온 짐만 잡힙니다. 카시오는 계산기와 악기, 시티즌은 벽시계와 진열대도 섞여 있고 비행기로 온 시계는 빠져 있습니다. 세이코는 거의 잡히지 않습니다. 흐린 막대는 아직 집계 중인 달입니다.']]:[]),['품목 번호','9102'],['갱신','다다음 달 5일쯤 새 달이 나옵니다.'],['출처',LK.us+(D.box?' · 임포트예티':'')+(S?' · 임포트키':'')]])}],
  ['etc','검색량·환율',p=>{
   const N=[['g-shock','지샥',O],['casio','카시오',G],['seiko','세이코',Y],['citizen watch','시티즌',B],['grand seiko','그랜드세이코',V]];
   const a=grp(p,'구글 검색량');[['WW','전 세계'],['US','미국']].forEach(([g,n])=>{const s=D.trend[g];if(!s)return;const w=[...new Set(Object.values(s).flatMap(o=>Object.keys(o)))].sort().slice(0,-1),ms=[...new Set(w.map(d=>d.slice(0,7)))],mo=k=>ms.map(m=>{const q=w.filter(d=>d.startsWith(m)&&s[k][d]!=null);return q.length?q.reduce((c,d)=>c+s[k][d],0)/q.length:null});

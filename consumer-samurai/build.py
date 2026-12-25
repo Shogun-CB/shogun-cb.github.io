@@ -5,7 +5,8 @@ import base64, json, pathlib, sys
 R = pathlib.Path(__file__).resolve().parent
 rd = lambda p: (R / p).read_text(encoding='utf-8')
 D = {'fin': json.loads(rd('data/fin.json')), 'exp': json.loads(rd('data/jp_exports.json')), 'ctry': json.loads(rd('data/jp_countries.json')),
-     'us': json.loads(rd('data/us_imports.json')), 'fx': json.loads(rd('data/fx.json')), 'trend': json.loads(rd('data/trends.json'))}
+     'us': json.loads(rd('data/us_imports.json')), 'fx': json.loads(rd('data/fx.json')), 'trend': json.loads(rd('data/trends.json')),
+     'box': json.loads(rd('data/casio_box.json'))}
 priv = '--private' in sys.argv
 if priv:
     D['ship'] = json.loads(rd('private/ship.json'))

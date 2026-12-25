@@ -1,4 +1,4 @@
-/* 차트 엔진. 테크 사무라이 것을 옮겨 왔다. 여기서 더한 것: pal(위아래로 붙은 두 장이 범례를 같이 씀), max(높이 한도), full(처음부터 전체 기간), nox(날짜 줄은 아래 장에만), KEEP(통화를 바꿔도 보던 기간 유지) */
+/* 차트 엔진. 테크 사무라이 것을 옮겨 왔다. 여기서 더한 것: pal(위아래로 붙은 두 장이 범례를 같이 씀), max(높이 한도), full(처음부터 전체 기간), nox(날짜 줄은 아래 장에만), lm(왼쪽 여백을 두 장이 똑같이), KEEP(통화를 바꿔도 보던 기간 유지) */
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
 const Y='#FFCB05',B='#74B0E4',O='#ED7D31',G='#7FC97F',V='#B58BE0',P='#E8799A',T='#4FC1C9',K='#D3AC55';
 const one=v=>v&&Math.abs(v)<.05&&Math.abs(v)>=.005?v.toFixed(2):Math.abs(v)>=9.95?String(Math.round(v)):(v+(v<0?-1e-9:1e-9)).toFixed(1).replace(/\.0$/,''),pct=v=>Math.round(v)+'%',int=v=>String(Math.round(v)),
@@ -38,7 +38,7 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
  function draw(){me.pb=0;paint();if(O.bar||O.floor!=null||on().length<2||me.crowd<.06)return;let b=[me.cost,0];for(const k of me.pts>24?[.2]:[.09,.18,.25]){me.pb=k;paint();if(me.cost<b[0]*.93)b=[me.cost,k]}if(me.pb!=b[1]){me.pb=b[1];paint()}}
  function paint(){
   o=pack(O,grp.a,grp.b,cap(),grp.ex)||O;sr.textContent=srcOf(o);
-  const a=o.nm?0:grp.a,b=o.nm?o.x.length-1:grp.b,m=phone(),w=m?420:880,H=Math.round(Math.min(TOP,(m?o.hm:o.h)*me.tall)),N=b-a+1,bar=o.bar,big=Math.max(...on().flatMap(q=>q.v.slice(a,b+1)).map(v=>Math.abs(v||0))),l=Math.max(m?(o.wide>1?45:o.wide?37:30):o.wide>1?54:44,big*1.2>=1e3?tw('0'.repeat(String(Math.round(big*1.25)).length),m?12:16)+10:0),t=m?22:28;
+  const a=o.nm?0:grp.a,b=o.nm?o.x.length-1:grp.b,m=phone(),w=m?420:880,H=Math.round(Math.min(TOP,(m?o.hm:o.h)*me.tall)),N=b-a+1,bar=o.bar,big=Math.max(...on().flatMap(q=>q.v.slice(a,b+1)).map(v=>Math.abs(v||0))),l=Math.max(m?(o.wide>1?45:o.wide?37:30):o.wide>1?54:44,big*1.2>=1e3?tw('0'.repeat(String(Math.round(big*1.25)).length),m?12:16)+10:0,o.lm||0),t=m?22:28;
   const z=m?(N>26?10.5:12):N>30?14:N>16?15.5:18,names=!bar&&o.names!==false,r=names?Math.max(...on().map(s=>tw(s.n,m?13:19)))+(m?16:26):m?6:12;
   const step=(w-l-r)/N,xw=Math.max(...o.x.slice(a,b+1).map(s=>tw(s,m?12:15))),flat=xw<step-3,bt=o.nox?(m?10:14):flat?(m?26:32):xw+16,pw=H-t-bt;
   const gf=Math.min(...on().filter(s=>s.gd&&s.v.slice(s.fc,b+1).some(v=>v!=null)).map(s=>s.fc)),fs=o.fc!=null?o.fc:gf,fn=o.fc!=null?'전망':'가이던스';
