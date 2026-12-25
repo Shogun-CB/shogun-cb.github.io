@@ -1537,7 +1537,7 @@ def beige(d, raw):
                     h = get(FED + "beigebook%s-%s.htm" % (m, b.lower().replace(". ", "-").replace(" ", "-"))).decode("utf-8", "replace")
                     t[b] = text(h[h.index('id="article"'):])
             else:
-                c = re.split(r"<h4>\s*Federal Reserve Bank of ", get(FED + "beigebook%s.htm" % m).decode("utf-8", "replace"))[1:]
+                c = re.split(r"<h4>\s*(?:Federal Reserve Bank of\s+)+", get(FED + "beigebook%s.htm" % m).decode("utf-8", "replace"))[1:]
                 t = {b: next((text(k) for k in c if k.startswith(b)), "") for b in FEDD}
             short = [b for b, k in t.items() if len(k) < 3000]
             if short: raise RuntimeError("베이지북 %s: 본문을 못 읽은 지역 %s" % (m, short))
