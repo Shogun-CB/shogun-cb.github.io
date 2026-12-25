@@ -146,13 +146,12 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); from live import filing; import industry as I
-    print(I.cal("2026-10-31"),I.cal("2026-08-01"),I.cal("2026-05-02"),I.cal("2024-11-02"),I.cal("2026-01-31"))
-    x=[x for x in I.sec_docs(936395,("10-K",))][-1]
-    t=re.sub(r"[\s\u200b\xa0]+"," ",I.flat(filing(936395,x[3]))); print(x[:3])
-    for p,n in ((r"aggregate amount of RPO",900),(r"(?i)backlog",700),(r"(?i)cloud provider[^.]{0,120}%",400)):
-        e=0
-        for m in re.finditer(p,t):
-            if m.start()<e: continue
-            e=m.start()+n; print("  |",p[:10],"|",t[max(0,m.start()-(900 if "aggreg" in p else 250)):e]); 
+    sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); import industry as I
+    for n,c in (("COHR",820318),("LITE",1633978),("CRDO",1807794),("FN",1408710),("ANET",1596532),("AAOI",1158114),("GLW",24741),("CSCO",858877)):
+        try:
+            j=json.loads(I.get("https://data.sec.gov/api/xbrl/companyconcept/CIK%010d/us-gaap/RevenueRemainingPerformanceObligation.json"%c,tries=1)); s={}
+            for u,v in j["units"].items():
+                for z in v: s[z["end"]]=z["val"]/1e6
+            print(n,[(I.cal(k),round(s[k])) for k in sorted(s)][-20:],len(s))
+        except Exception as e: print(n,"ERR",str(e)[:90])
 globals()[sys.argv[1]]()
