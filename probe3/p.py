@@ -146,21 +146,8 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import zipfile,csv,collections,urllib.request as U,tarfile
-    b=U.urlopen(U.Request("https://epoch.ai/data/benchmark_data.zip",headers={"User-Agent":"tech-samurai"}),timeout=60).read(); z=zipfile.ZipFile(io.BytesIO(b))
-    R=list(csv.DictReader(io.StringIO(z.read("apex_agents_external.csv").decode())))
-    for r in sorted(R,key=lambda r:r["Release date"])[:46]: print("|",r["Release date"],r["Organization"],r["Model version"][:44],r["Pass@1 score"],r["Notes"][:80])
-    print("|",{r["Notes"][:120] for r in R})
-    R=list(csv.DictReader(io.StringIO(U.urlopen(U.Request("https://epoch.ai/data/ai_research_use_cases_monthly.csv",headers={"User-Agent":"tech-samurai"}),timeout=60).read().decode())))
-    print("|",R[0]); 
-    for f in sorted({(r["source"],r["field"]) for r in R}):
-        for u in sorted({r["use_case"] for r in R}):
-            v=[(r["period"],r["acknowledged"],r["examined"]) for r in R if (r["source"],r["field"])==f and r["use_case"]==u and not r["subfield"]]
-            if v: v.sort(); print("|",f,u,[round(100*int(a)/max(1,int(b)),1) for _,a,b in v][-14:],v[-1])
-    t=time.time(); n=0
-    r=U.urlopen(U.Request("https://codeload.github.com/cisagov/vulnrichment/tar.gz/refs/heads/develop",headers={"User-Agent":"tech-samurai"}),timeout=60)
-    for m in tarfile.open(fileobj=r,mode="r|gz"):
-        n+=1
-        if time.time()-t>45: break
-    print("|tar",n,round(time.time()-t))
+    import urllib.request as U,urllib.parse,json as J
+    t=time.time();c=None
+    for i in range(20):
+        a=time.time(); b=J.load(U.urlopen("https://registry.modelcontextprotocol.io/v0.1/servers?limit=100"+("&cursor="+urllib.parse.quote(c) if c else ""),timeout=30)); c=b["metadata"].get("nextCursor"); print("|",round(time.time()-a,2),end=" ")
 globals()[sys.argv[1]]()
