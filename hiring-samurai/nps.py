@@ -10,8 +10,6 @@ known.json: 사람이 확인한 것. sector 회사별 업종, old 이름을 바�
 import csv, datetime, gzip, io, json, math, multiprocessing, os, re, subprocess, sys, tempfile, time, unicodedata
 from collections import defaultdict
 
-import dart
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 PANEL, DATA, KNOWN = (os.path.join(HERE, f) for f in ("panel.tsv.gz", "data.json", "known.json"))
 PK, WEB = "15083277", "https://www.data.go.kr"
@@ -474,59 +472,29 @@ def show(name):
 
 
 def trend(P, R, known, n):
-    """업종별 직원 수와 증가율. TREND 부터 지금까지, 상장·비상장을 합친다.
-    q: 실적의 가장 새 분기, e: {업종: [매출 YoY, 영업이익률, 회사 수]}(earned). co 의 상장사는 뒤에 매출 YoY, 영업이익률이 붙는다
-    s: {업종: [[달마다 1년 새 증가율(%)], [달마다 직원 수], 견준 회사 수]}, all: 전체 증가율, co: {업종: [[회사, 직원 수, 1년 새 늘어난 사람]]}
-    회사는 가장 많던 때 상장 50명·비상장 100명(청소·경비·인력은 300명) 이상.
-    증가율은 1년 전에도 있던 같은 회사끼리 견준다. 한 달에 25% 넘게 뛰거나 20% 넘게 준 회사는 합병·분할일 때가 많아 그 해에는 뺀다"""
-    A, C, T, K = {}, defaultdict(list), themes(), {}
+    """업종마다 직원을 1년 새 10% 이상 늘린 회사의 비율. TREND 부터 지금까지 달마다, 상장·비상장을 합쳐 회사 한 곳을 한 표로 센다
+    s: {업종: [[비율(%)], [1년 전 300명 이상이던 회사만], [300명 미만이던 회사만], 견준 회사 수, 늘린 회사 수]}, all: 전체 비율, co: {업종: [[회사, 직원 수, 1년 전, 상장이면 1]]}
+    지금이나 1년 전에 50명 이상인 회사만. 한 달에 25% 넘게 뛰거나 20% 넘게 준 회사는 합병·분할일 때가 많아 그 해에는 뺀다. 열 곳이 안 되면 빈칸"""
+    A, C, T = {}, defaultdict(list), themes()
     for e in P:
-        r, key = R.get(e["code"]), e["code"] or e["root"]
+        r, key, v = R.get(e["code"]), e["code"] or e["root"], e["v"]
         if (e["code"] and not r) or key in known.get("skip", []):
             continue
-        kind, v = fine(e, r, known, T), e["v"]
-        if r:
-            K[e["code"]] = kind
-        least = 50 if r else 300 if kind in ("청소·경비·시설관리", "인력·콜센터") else 100
-        if max(x or 0 for x in v) < least:
-            continue
-        a = A.setdefault(kind, [[0] * n, [0] * n, [0] * n, [0] * n])   # 지금, 1년 전, 회사 수, 직원 수
-        gain = None
-        for m in range(min(n, len(v))):
-            q, w = n - 1 - m, v[m:m + 13]
-            a[3][q] += w[0] or 0
-            if len(w) < 13 or not w[0] or not w[12] or max(w[0], w[12]) < least or any(x and y and not .8 < x / y < 1.25 for x, y in zip(w, w[1:])):
+        kind = fine(e, r, known, T)
+        a = A.setdefault(kind, [[[0, 0] for _ in range(n)] for _ in range(2)])   # 300명 이상, 미만마다 [늘린 회사, 견준 회사]
+        for m in range(min(n, len(v) - 12)):
+            w = v[m:m + 13]
+            if not w[0] or not w[12] or max(w[0], w[12]) < FLOOR or any(x and y and not .8 < x / y < 1.25 for x, y in zip(w, w[1:])):
                 continue
-            a[0][q] += w[0]; a[1][q] += w[12]; a[2][q] += 1
+            q = a[w[12] < 300][n - 1 - m]
+            q[0] += w[0] * 10 >= w[12] * 11
+            q[1] += 1
             if not m:
-                gain = w[0] - w[12]
-        if (v[0] or 0) >= least or gain is not None:
-            C[kind].append([known.get("name", {}).get(key) or (r["Name"] if r else show(e["name"])), v[0], gain, e["code"]])
-    X, Q, S = earned(K, set(known.get("mix", {})))
-    for L in C.values():                  # 상장사에는 가장 새 분기의 매출 YoY 와 영업이익률을 붙인다
-        for c in L:
-            if q := c.pop():
-                w = Q.get(q)
-                c += [round(w[0] / w[2] * 100 - 100), round(w[1] / w[0] * 100)] if dart.ok(w) else [None, None]
-    up = lambda x, y, c: round(x / y * 100 - 100, 1) if c >= 10 else None   # 견줄 회사가 열 곳이 안 되면 빈칸
-    return {"s": {k: [[up(*q) for q in zip(a[0], a[1], a[2])], a[3], a[2][-1]] for k, a in A.items()},
-            "all": [up(*(sum(a[i][q] for a in A.values()) for i in range(3))) for q in range(n)],
-            "q": X, "e": S, "co": {k: sorted(c, key=lambda x: (-x[1], x[0])) for k, c in C.items()}}
-
-
-def earned(K, mix):
-    """상장사 실적(dart.py)을 업종으로 더한다. K: {종목코드: 업종}, mix: 다른 사업이 매출 대부분이라 뺄 회사
-    → 가장 새 분기('3Q26'), 그 분기의 회사별 값, {업종: [[1Q18 부터 분기마다 매출 YoY(%)], [영업이익률(%)], 회사 수]}. 다섯 곳이 안 되는 분기는 빈칸"""
-    V = dart.quarters(dart.load())
-    new = max(t for v in V.values() for t in v)
-    T = [t for y in range(2018, new[0] + 1) for t in ((y, q) for q in (1, 2, 3, 4)) if t <= new]
-    S = {}
-    for k in sorted(set(K.values()) - {"은행·카드", "증권·자산운용", "보험", "금융 기타", "지주회사"}):
-        a = [[V[c][t] for c in K if K[c] == k and c not in mix and c in V and dart.ok(V[c].get(t))] for t in T]
-        a = [[sum(x) for x in zip(*L)] + [len(L)] if len(L) >= 5 else None for L in a]
-        if a[-1]:
-            S[k] = [[x and round(x[0] / x[2] * 100 - 100, 1) for x in a], [x and round(x[1] / x[0] * 100, 1) for x in a], a[-1][4]]
-    return f"{new[1]}Q{new[0] % 100}", {c: v[new] for c, v in V.items() if new in v}, S
+                C[kind].append([known.get("name", {}).get(key) or (r["Name"] if r else show(e["name"])), w[0], w[12], int(bool(r))])
+    sh = lambda L: [round(x / y * 100, 1) if y >= 10 else None for x, y in L]
+    both = lambda L: [[sum(x) for x in zip(*q)] for q in zip(*L)]
+    S = {k: [sh(both(a)), sh(a[0]), sh(a[1]), *both(a)[-1][::-1]] for k, a in A.items()}
+    return {"s": S, "all": sh(both([both(a) for a in A.values()])), "co": {k: sorted(c, key=lambda x: (-x[1] / x[2], x[0])) for k, c in C.items()}}
 
 
 def pick(to, P, L, known, talk=False):
