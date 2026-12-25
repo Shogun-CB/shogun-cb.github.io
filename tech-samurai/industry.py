@@ -46,6 +46,7 @@ rli     에포크 AI 벤치마크 묶음의 Remote Labor Index: 프리랜서 일
 aei     앤트로픽 경제 지수(허깅페이스): 클로드에 맡긴 일의 크기와 직종
 mcp     공식 MCP 레지스트리: 처음 MCP 서버를 올린 사이트 수(한 달에 한 번만 받음)
 rps     세인트루이스 연준 자료실: 미국인 생성형 AI 사용 설문(업무·전체)
+webs    HTTP Archive: 쇼피파이·버셀·윅스 같은 서비스로 만든 웹사이트 수(폰 조사, 매달)
 bics    영국 통계청 기업 조사(BICS): 직원 수별 AI 사용 기업 비중(석 달마다)
 mlp     MLCommons 저장소: AI 칩 1장당 추론 속도(엔비디아·AMD, 반년마다)
 expl    미국 사이버보안청 vulnrichment 와 PoC-in-GitHub: 공격 코드가 공개된 취약점
@@ -1492,6 +1493,30 @@ def bics(d, raw):
     R["wave"] = L[0][0]
 
 
+WEBS = {"Shopify": "쇼피파이", "Vercel": "버셀", "Wix": "윅스", "Squarespace": "스퀘어스페이스", "Webflow": "웹플로", "Netlify": "네틀리파이", "WordPress": "워드프레스"}
+
+
+def webs(d, raw):
+    """서비스별 웹사이트 수. HTTP Archive 가 크롬 이용자가 찾은 사이트를 매달 열어 보고 무엇으로 만들었는지 가린다. PC 조사와 겹치므로 폰 조사만 쓴다.
+    22년 8월에 조사 대상이 크게 늘어 9월부터. 한 달만 푹 꺼졌다 돌아온 값(24년 8월 쇼피파이·윅스)은 못 알아본 것이라 비운다. 지난 값은 얼려 둔다"""
+    R, o = raw.setdefault("webs", {}), {}
+    for q, n in {"ALL": "전체", **WEBS}.items():
+        j = json.loads(get("https://cdn.httparchive.org/v1/adoption?technology=%s&geo=ALL&rank=ALL&start=2022-09-01" % q))
+        o[n] = {r["date"][:7]: r["adoption"]["mobile"] for r in j if r["adoption"].get("mobile")}
+    end = min(max(v) for v in o.values())
+    if end < add_m(THIS, -2): raise RuntimeError("웹사이트 조사: 새 달이 안 나옴 " + end)
+    x = span("2022-09", end)
+    for n, v in o.items():
+        f = R.setdefault(n, {})
+        for m in x[:-1]: f.setdefault(m, v[m])
+        f[end] = v[end]
+        a, b = (f[m] / R["전체"][m] for m in x[-2:])
+        if n != "전체" and not .8 < b / a < 1.25: raise RuntimeError("웹사이트 조사: %s 비중이 한 달에 %.0f%% 바뀜. 알아보는 규칙이 바뀌었는지 볼 것" % (n, 100 * (b / a - 1)))
+    dip = lambda v, i: 0 < i < len(v) - 1 and v[i] < .92 * min(v[i - 1], v[i + 1])
+    t = {n: [R[n][m] for m in x] for n in o}
+    d["webs"] = {"x": x, "v": {n: [None if dip(v, i) else a for i, a in enumerate(v)] for n, v in t.items()}}
+
+
 MLP = "https://raw.githubusercontent.com/mlcommons/inference_results_%s/main/"
 # 2H24(v4.1)는 요약 파일이 없어 원본 기록에서 읽는다. 결과 38개를 다 견줘 4장 이상 시판 시스템 가운데 가장 빠른 것을 골라 둠(회사, 시스템, 결과 번호)
 MLP41 = {"엔비디아": ("NVIDIA", "H200-SXM-141GB-CTSx8_TRT", "4.1-0046"), "AMD": ("AMD", "8xMI300X_2xEPYC-9374F", "4.1-0002")}
@@ -2718,7 +2743,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
