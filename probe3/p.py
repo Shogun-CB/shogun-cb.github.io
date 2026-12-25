@@ -146,16 +146,43 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    UA={"User-Agent":"Mozilla/5.0 tech-samurai-data"}
+    import html as H, concurrent.futures, json
+    UA={"User-Agent":"Mozilla/5.0 tech-samurai-data"}; F="https://www.federalreserve.gov"
     def g(u):
-        try:
-            r=urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40); b=r.read().decode("utf-8","replace"); print("##",u,r.status,r.geturl(),len(b)); return b
-        except Exception as e: print("##",u,e); return ""
-    F="https://www.federalreserve.gov"
-    print(g(F+"/robots.txt")[:1500])
-    h=g(F+"/monetarypolicy/publications/beige-book-default.htm")
-    print(re.findall(r'href="([^"]*beige[^"]*)"',h,re.I)[:80])
-    for y in (2017,2019,2021,2024,2025):
-        h=g(F+"/monetarypolicy/beigebook%d.htm"%y); print(re.findall(r'href="([^"]*beige[^"]*)"',h,re.I)[:40])
-    t=re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",g(F+"/disclaimer.htm"))); i=t.find("copyright"); print(t[max(0,i-1500):i+1500])
+        for i in range(3):
+            try: return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=40).read().decode("utf-8","replace")
+            except urllib.error.HTTPError as e:
+                if e.code==404: return ""
+            except Exception: pass
+            time.sleep(2)
+        return ""
+    D=["Boston","New York","Philadelphia","Cleveland","Richmond","Atlanta","Chicago","St. Louis","Minneapolis","Kansas City","Dallas","San Francisco"]
+    L=[]
+    for y in range(2017,2027):
+        h=g(F+("/monetarypolicy/beigebook%d.htm"%y if y<2026 else "/monetarypolicy/publications/beige-book-default.htm"))
+        L+=sorted(set(re.findall(r'/monetarypolicy/(beigebook\d{6})(?:-summary)?\.htm',h)))
+    print(len(L),L[:3],L[-3:])
+    txt=lambda h: re.sub(r"\s+"," ",H.unescape(re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<(script|style).*?</\1>"," ",h))))
+    def body(h):
+        i=h.find('id="article"'); return h[i:] if i>0 else h
+    A=re.compile(r"\bAI\b|\bA\.I\.|artificial[\s-]+intelligence|machine learning",re.I); DC=re.compile(r"data[\s-]*cent(?:er|re)s?\b",re.I)
+    def one(b):
+        out={}
+        s=g(F+"/monetarypolicy/%s-summary.htm"%b)
+        if s:
+            for d in D:
+                u="%s-%s.htm"%(b,d.lower().replace(". ","-").replace(" ","-")); p=g(F+"/monetarypolicy/"+u); out[d]=txt(body(p)) if p else None
+            return b,"split",out
+        p=body(g(F+"/monetarypolicy/%s.htm"%b)); t=p
+        pos=[]
+        for d in D:
+            m=[x.start() for x in re.finditer(r"(?:Federal Reserve Bank of|<h\d[^>]*>\s*(?:<[^>]+>\s*)*(?:First|Second|Third|Fourth|Fifth|Sixth|Seventh|Eighth|Ninth|Tenth|Eleventh|Twelfth)[^<]{0,30}District[^<]{0,6}|name=\"?)\s*"+re.escape(d),t)]
+            pos.append((d,m))
+        return b,"one %d"%len(p),dict(pos=[(d,m[:4]) for d,m in pos])
+    with concurrent.futures.ThreadPoolExecutor(6) as ex: R=list(ex.map(one,L))
+    for b,k,o in R:
+        if k!="split": print(b,k,str(o)[:230] if b[-4:] in("1701","1911","2212","2301") else ""); continue
+        miss=[d for d in D if not o[d] or len(o[d])<3000]
+        dc=[d for d in D if o[d] and DC.search(o[d])]; ai=[d for d in D if o[d] and re.search(r"\bAI\b|\bA\.I\.|artificial[\s-]+intelligence",o[d])]
+        print(b,k,"DC",len(dc),"AI",len(ai),"miss",miss,"n",sum(len(DC.findall(o[d] or "")) for d in D),min(len(o[d] or "") for d in D))
 globals()[sys.argv[1]]()
