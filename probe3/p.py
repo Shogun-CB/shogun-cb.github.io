@@ -160,4 +160,5 @@ def jp():
         if q: got,miss=GU.one("브로드컴",1730168,s,q);h[q]={"day":day,"acc":acc,**got};print(q,got,miss)
     c,bad=GU.calc(g,GU.actual());print(bad);g["g"]=c
     print("@@G",json.dumps({"g":c,"b":h},ensure_ascii=False))
+    #2
 globals()[sys.argv[1]]()

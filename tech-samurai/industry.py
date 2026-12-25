@@ -1866,7 +1866,7 @@ def avgo(raw):
         q = reported(t, day)
         if not q: A[acc] = None; continue
         v = g = None
-        for s in re.split(r"(?<!Inc)\.(?!\d)", t[:9000]):
+        for s in re.split(r"\.(?!\d)", t[:9000]):
             m = re.search(r"AI (?:semiconductor )?revenue|[Rr]evenue from (?:our )?AI", s)
             if not m or "expect" in s: continue
             f = re.search(r"\bQ([1-4])\b", s[:m.end()])
