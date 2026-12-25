@@ -403,27 +403,30 @@ def sector(e, r, known):
     return "서비스·기타"
 
 
-# 업종별 탭에서만 더 잘게 나눈다. 화장품과 식품처럼 흐름이 다른 업종이 한데 묻히지 않게. 맨 끝은 나머지
-FINE = {"소비재·유통·식품": [("화장품", "화장품|코스메|코스맥|뷰티"), ("식품·외식", "음식점|커피|프랜차이즈|주점|급식|식품|사료|음료|제과|제빵|도축|주류|담배|육류|수산|곡물|푸드|건강보조|낙농|과자|농산"),
-                     ("패션", "의복|의류|패션|신발|가죽|섬유|잡화|봉제|가방|안경|시계|직물"), ("유통·생활용품", "")],
-        "조선·방산·기계": [("조선", "선박|조선|해양"), ("방산·항공", "방산(?!업)|방위산업|무기(?! ?(화학|화합|안료))|인공위성|항공기|항공우주|우주선|유도"), ("기계", "")],
-        "전력기기·2차전지": [("2차전지", "2차전지|이차전지|축전지|배터리|리튬|양극|음극|전해|분리막"), ("전력기기", "")],
-        "플랫폼·게임·엔터": [("게임", "게임"), ("플랫폼·엔터", "")],
-        "바이오·의료": [("제약·바이오", "의약|제약"), ("의료기기", "기기|기구|치과|임플란트|레이저|진단"), ("제약·바이오", "")]}
+# 업종별 탭에서만 더 잘게 나눈다. themes.json 의 한 줄 = [세부 업종, 이 큰 업종 안에서만, 하는 일에 이 말, 신고 업종에 이 말, 회사 이름]
+# 위에서부터 처음 맞는 줄로 정한다. 회사 이름이 가장 먼저고, 뒤의 세 칸이 다 비면 그 큰 업종의 나머지
 NOTFINE = "교원|교육|에듀|출판|아카데미|예스24"   # 방문판매·온라인몰로 신고했지만 화장품 회사가 아닌 곳
 
 
-def fine(e, r, known):
-    k = sector(e, r, known)
-    if k not in FINE:
-        return k
+def themes():
+    T = json.load(open(os.path.join(HERE, "themes.json"), encoding="utf-8"))
+    return {canon(n): t[0] for t in reversed(T) for n in t[4].split("|") if n}, [t[:4] for t in T if t[1] or t[2] or t[3]]
+
+
+def fine(e, r, known, T):
     name = r["Name"] if r else e["name"]
+    if canon(name) in T[0]:
+        return T[0][canon(name)]
+    k = sector(e, r, known)
     what = known.get("what", {}).get(e["code"] or e["root"])
-    for t in ([what if isinstance(what, str) else ""] + ([r["Products"], r["Industry"], name] if r else [name, e.get("upn", "")])):
-        for s, w in FINE[k][:-1]:
-            if re.search(w, t or "") and not (s == "화장품" and re.search(NOTFINE, name)):
-                return s
-    return FINE[k][-1][0]
+    does = [what if isinstance(what, str) else "", r["Products"] if r else "", name]
+    kind = (r["Industry"] if r else e.get("upn", "")) or ""
+    for s, within, a, b in T[1]:
+        if within and k not in within.split("|") or s == "화장품" and re.search(NOTFINE, name):
+            continue
+        if not a and not b or a and any(re.search(a, t or "") for t in does) or b and re.search(b, kind):
+            return s
+    return k
 
 
 # ---------- 고르기 ----------
@@ -471,15 +474,15 @@ def show(name):
 def trend(P, R, known, n):
     """업종별 채용: {업종: [[달마다 1년 새 직원을 10% 이상 늘린 회사 수], [달마다 견준 회사 수]]}. TREND 부터 지금까지, 상장·비상장을 합친다.
     신고가로 재면 기록이 짧은 옛날일수록 높게 나와서, 어느 달이든 1년 전하고만 견준다.
-    견주는 회사는 1년 전이나 지금 상장 50명·비상장 100명(인력·시설관리는 300명) 이상. 한 달에 25% 넘게 뛰거나 20% 넘게 준 회사는 합병·분할일 때가 많아 그 해에는 뺀다"""
-    A = {}
+    견주는 회사는 1년 전이나 지금 상장 50명·비상장 100명(청소·경비·인력은 300명) 이상. 한 달에 25% 넘게 뛰거나 20% 넘게 준 회사는 합병·분할일 때가 많아 그 해에는 뺀다"""
+    A, T = {}, themes()
     for e in P:
         r, key = R.get(e["code"]), e["code"] or e["root"]
         if (e["code"] and not r) or key in known.get("skip", []):
             continue
-        kind, v = fine(e, r, known), e["v"]
+        kind, v = fine(e, r, known, T), e["v"]
         a = A.setdefault(kind, [[0] * n, [0] * n])
-        least = 50 if r else 300 if kind == "인력·시설관리" else 100
+        least = 50 if r else 300 if kind in ("청소·경비·시설관리", "인력·콜센터") else 100
         for m in range(min(n, len(v) - 12)):
             w = v[m:m + 13]
             if not w[0] or not w[12] or max(w[0], w[12]) < least:
