@@ -147,28 +147,27 @@ def ord():
         except Exception as e: print("@@ERR",n,e)
 def jp():
     import html
-    H={"User-Agent":"Mozilla/5.0 (compatible; tech-samurai)"}
-    def g(u,t=40):
-        with urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=t) as z: return z.read()
-    def tx(b): 
-        x=re.sub(r"(?s)<(script|style).*?</\1>"," ",b.decode("utf8","replace")); return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",x)))
-    seen=set()
+    def tx(b):
+        x=re.sub(r"(?s)<(script|style).*?</\1>"," ",b); return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",x)))
+    B="https://www.besi.com"
+    def g(u):
+        with urllib.request.urlopen(urllib.request.Request(B+u,headers={"User-Agent":"Mozilla/5.0 (compatible; tech-samurai)"}),timeout=40) as z: return z.read().decode("utf8","replace")
+    seen={}
     for y in range(2018,2027):
-        L=[]
-        for p in ("","page-2/","page/2/"):
-            try: b=g("https://www.besi.com/investor-relations/press-releases/%d/%s"%(y,p)).decode("utf8","replace")
-            except Exception as e: 
-                if not p: print("E",y,repr(e)[:80])
-                continue
-            L+=re.findall(r'<a[^>]+href="(/investor-relations/press-releases/[^"#]*details[^"#]*/[^"#/]+/)"',b)
-            if not p: print("PAG",y,sorted(set(re.findall(r'href="([^"]*(?:page|currentPage)[^"]*)"',b)))[:5])
-        L=[u for u in dict.fromkeys(L) if re.search(r"results|q[1-4]-?\d\d",u.split("/")[-2]) and not re.search("conference-call|guidance|webcast",u)]
-        for u in L:
-            s=u.split("/")[-2]
-            if s in seen: continue
-            seen.add(s)
-            t=tx(g("https://www.besi.com"+u));time.sleep(.3)
-            i=t.find("Duiven",1500)
-            print("==",y,s[:110],len(t))
-            for m in [m for m in re.finditer(r"\bOrders?\b[^.]{0,12}(?:of |were |was )?(?:€|EUR) ?[\d.]+ ?million.{0,190}",t)][:5]: print("   .",m[0][:260])
+        for p in ("","page/2/","page/3/"):
+            try: b=g("/investor-relations/press-releases/%d/%s"%(y,p))
+            except Exception as e: print("E",y,p,repr(e)[:60]); continue
+            for u in re.findall(r'<a[^>]+href="(/investor-relations/press-releases/[^"#]*details[^"#]*/[^"#/]+/)"',b):
+                s=u.split("/")[-2]
+                m=re.search(r"q([1-4])-?(?:20)?(\d\d)",s)
+                if m and "result" in s and not re.search("conference|adjust|meeting",s): seen.setdefault(m[1]+"Q"+m[2],[]).append(u) if u not in seen.get(m[1]+"Q"+m[2],[]) else 0
+    for y in range(18,27):
+        for q in "1234":
+            k=q+"Q%d"%y
+            if k not in seen: print("없음",k); continue
+            print(k,len(seen[k]),end=" ")
+            if k in ("4Q19","1Q20","4Q20","4Q21","4Q23","1Q24","4Q24","3Q25","4Q25"):
+                print(seen[k][0][-90:]); t=tx(g(seen[k][0]))
+                for m in list(re.finditer(r"\bOrders?\b[^.]{0,40}",t))[:12]: print("   .",t[m.start():m.start()+230])
+    print()
 globals()[sys.argv[1]]()
