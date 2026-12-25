@@ -88,11 +88,12 @@ def halves(T, f, first, last):
 def regions(w, x):
     """지역별·제품별 매출. 시티즌·세이코는 보고서의 수익 분해표(반기), 카시오는 참고자료(반기)와 설명자료(분기)"""
     R, ref, kpi = load('regions.json'), load('casio_ref.json'), load('casio_kpi.json')
-    end = max(int(k[:4]) for k in R['7762'])
+    both = {**R['7762'], **R['8050']}
+    end = max(int(k[:4]) for k in both)
     H = lambda a, b: [f'FY{y % 100} {n}H' for y in range(a, b + 1) for n in (1, 2)]
     cut = lambda d, n: {k: [q[:n] for q in v] for k, v in d.items()}
     done = lambda T, y: 2 if any(k[:6] == f'{y}Q4' for k in T) else 1
-    out = {'h': H(2022, end)[:2 * (end - 2022) + done(R['7762'], end)]}
+    out = {'h': H(2022, end)[:2 * (end - 2022) + done(both, end)]}
     n = len(out['h'])
     for c, names in (('7762', ['일본', '미주', '유럽', '아시아', '그 밖']), ('8050', ['일본', '미주', '유럽', '아시아·기타'])):
         T = R[c]
