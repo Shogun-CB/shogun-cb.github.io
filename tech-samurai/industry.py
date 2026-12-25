@@ -36,6 +36,7 @@ pltr    미국 증권거래위원회 10-Q·10-K·8-K: 팔란티어 부문별 매
 util    미국 증권거래위원회 6-K, 홍콩거래소 분기 실적 공시: 파운드리 공장 가동률(UMC·SMIC·화홍반도체)
 tst     어드반테스트 분기 발표 자료, 미국 증권거래위원회 공시 원자료(XBRL): 어드반테스트·테라다인 테스트 장비 매출(SoC용·메모리용)
 hdd     미국 증권거래위원회 10-Q·10-K: 시게이트 하드디스크 출하 용량(엑사바이트)
+dello   델 투자자 자료실의 실적 발표 자료와 콜 원고: 델 AI 서버 수주잔고·신규 주문·출하
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
 metad   미국 증권거래위원회 8-K·10-Q: 메타 광고 매출, 광고 노출 수·평균 단가 증감률
 gads    미국 증권거래위원회 10-Q: 구글 검색 광고 클릭 수·클릭당 단가 증감률, 검색 매출
@@ -2064,9 +2065,79 @@ def hdd(d, raw):
     d["hdd"] = keep(d.get("hdd"), h, "hdd")
 
 
+DELL_IR = "https://investors.delltechnologies.com/financial-information/quarterly-results"
+AMT = r"\$ ?(\d+(?:\.\d+)?) ?(billion|million|B|M)\b"
+mil = lambda m: round(float(m[1]) * (1000 if m[2][0] in "bB" else 1))
+# 델 문장들. N 은 금액이고, 앞 묶음에서 찾으면 뒤 묶음은 안 본다. 'more than'·'about' 이 붙은 누계나 전망은 걸리지 않게 바로 이어진 금액만 읽는다
+DELL_SAY = {
+    "b": [[r"(?:exiting|ending|exit)\b[^.$]{0,40}?backlog[^.$]{0,30}?N", r"backlog[^.$]{0,40}?N[^.$]{0,4}? exiting", r"N AI backlog exiting", r"[Bb]acklog (?:remains healthy, exiting|exited) Q\d at N"],
+          [r"backlog of N", r"backlog was N", r"backlog remains healthy at N", r"N in backlog"]],
+    "o": [[r"[Bb]ooked (?:a record )?N (?:in|of) (?:AI )?orders"], [r"orders demand (?:was|of) N"],
+          [r"server orders(?: revenue| demand)?(?: increased)?(?: up \d+% sequentially)? (?:to|of) N"]],
+    "s": [[r"[Ss]hipped (?:a record |over )?N (?:of|in) AI[- ](?:optimized )?servers?\b"], [r"recognized (?:a record )?N (?:in|of) AI[- ]server revenue"],
+          [r"server shipments of N"], [r"orders of [^ ]+ with N (?:in )?revenue"]]}
+
+
+def dell_say(t):
+    """글 하나에서 수주잔고(b)·신규 주문(o)·출하(s)를 mil USD 로. 가장 여러 번 나온 숫자를 쓴다"""
+    out = {}
+    for k, G in DELL_SAY.items():
+        for g in G:
+            c = collections.Counter(mil(m) for one in g for m in re.finditer(one.replace("N", AMT), t))
+            if c: out[k] = c.most_common(1)[0][0]; break
+    return out
+
+
+def dello(d, raw):
+    """델 AI 서버 수주잔고·신규 주문·출하. 델 투자자 자료실의 실적 발표 자료(Performance Review)와 콜 원고 PDF.
+    발표 자료에도 실적 보도자료(8-K)에도 없고 콜에서만 말한 숫자는 c 에 적는다. 앞 분기 잔고 + 주문 - 출하 = 이번 잔고인지 맞춰 본다"""
+    import logging, pypdf
+    from live import filing
+    from guide import reported
+    logging.getLogger("pypdf").setLevel(logging.CRITICAL)
+    A = raw.setdefault("dello", {})
+    b, L = get(DELL_IR, timeout=60).decode("utf-8", "replace"), {}
+    for u, x in re.findall(r'<a[^>]+href="([^"]+\.pdf)"[^>]*>(.*?)</a>', b, re.S):
+        k = "tr" if "webcast_transcript" in u else "pr" if "performance_review" in u else ""
+        m = re.search(r"(Q[1-4]|FY) (20\d\d)", flat(x))
+        if k and m: L.setdefault("%sQ%02d" % ("4" if m[1] == "FY" else m[1][1], int(m[2]) % 100 - 1), {})[k] = u
+    if len(L) < 13: raise RuntimeError("델 자료 목록이 줄어듦 %s" % sorted(L))
+    R = None
+    for q in sorted((q for q in L if qkey(q) >= qkey("3Q23")), key=qkey):
+        if A.get(q, {}).get("tr") or "pr" not in L[q]: continue
+        pdf = lambda u: re.sub(r"\s+", " ", " ".join(p.extract_text() or "" for p in pypdf.PdfReader(io.BytesIO(get(u, timeout=60))).pages))
+        pr = pdf(L[q]["pr"]); tr = pdf(L[q]["tr"]) if "tr" in L[q] else ""
+        if R is None: R = {reported(s, z[1]): s for z in sec_docs(1571996, ("8-K",)) if "2.02" in z[5] and z[1] > "2023-11" for s in [flat(filing(1571996, z[3]))]}
+        a, c = dell_say(pr), dell_say(tr)
+        v = {k: a.get(k, c.get(k)) for k in "bos"}
+        # 발표 자료나 보도자료의 같은 낱말 근처에 같은 금액이 있으면 공시된 숫자다
+        near = lambda k, n: any(re.search({"b": "backlog", "o": "order|booked", "s": "ship|revenue"}[k], s[max(0, m.start() - 90):m.end() + 60], re.I) and mil(m) == n
+                                for s in (pr.replace("half a billion dollars", "$0.5 billion"), R.get(q, "")) for m in re.finditer(AMT, s))
+        A[q] = {**v, "c": [k for k in "bos" if v[k] is not None and not near(k, v[k])], "tr": bool(tr)}
+        # 분기별 주문·출하·잔고 막대그래프가 있는 자료면 그 숫자 묶음도 남긴다
+        g = re.search(r"((?:\dQ\d\d )+)((?:\$[\d.]+B ?)+)\1((?:\$[\d.]+B ?)+)\1((?:\$[\d.]+B ?)+).{0,900}ORDERS ?SHIPPED ?BACKLOG", pr)
+        if g: A[q]["g"] = {k: [round(float(x) * 1000) for x in re.findall(r"\$([\d.]+)B", g[i])] for k, i in (("o", 2), ("s", 3), ("b", 4))}
+        print("델 AI 서버", q, A[q], flush=True)
+    qs = sorted(A, key=qkey)
+    show = lambda k, n: any(n in z.get("g", {}).get(k, []) for z in A.values())
+    # 4Q23 신규 주문은 그때는 증가율만 밝혔고, 뒤에 낸 그래프에 금액이 있다. 잔고에서 거꾸로 구한 값이 그래프에 있을 때만 쓴다
+    o = A["4Q23"]["b"] - A["3Q23"]["b"] + A["4Q23"]["s"]
+    if A["4Q23"]["o"] is None and show("o", o): A["4Q23"]["o"] = o
+    for i, q in enumerate(qs):
+        z, y = A[q], A[qs[i - 1]] if i else None
+        if any(z[k] is None for k in ("bos" if i else "bs")):
+            if q == qs[-1] and not z["tr"]: continue            # 콜 원고는 며칠 뒤에 올라온다
+            raise RuntimeError("델 %s: 못 읽은 숫자가 있음 %s" % (q, z))
+        if i and abs(y["b"] + z["o"] - z["s"] - z["b"]) > 300 + .02 * z["b"]: raise RuntimeError("델 %s: 수주잔고가 앞 분기와 안 맞음 %s %s" % (q, y, z))
+    N = (("수주잔고", "b"), ("신규 주문", "o"), ("출하", "s"))
+    t = table({n: {q: A[q][k] for q in qs if A[q][k] is not None} for n, k in N}, 1)
+    t["c"] = {n: [q for q in qs if k in A[q]["c"] and not show(k, A[q][k])] for n, k in N}
+    d["dello"] = keep(d.get("dello"), t, "dello")
+
+
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
@@ -2081,7 +2152,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
