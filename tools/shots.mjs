@@ -49,15 +49,18 @@ const S = {
     pc: {w: 820, k: 1.5, r: SMALL, at: '.card h2', pad: [10, 18], prep: () => [...document.querySelectorAll('label,button')].find(e => e.textContent.trim() === '1년')?.click()},
     m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.card h2', pad: [8, 8]}},
   guru: {url: H + 'guru-samurai/', ready: '.bv i', cut: '.bv,.bf h4',         // 이번 분기에 여럿이 사고판 종목
-    pc: {w: 900, k: 1.6, r: BIG, at: '.bf', pad: [6, 14]},
+    pc: {w: 900, k: 1.6, r: SMALL, at: '.bf', pad: [6, 14]},
     m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.bf', pad: [6, 4]}},
   bio: {url: H + 'bio-samurai/#aipipe', ready: '.pt .tk i', cut: 'tr',        // AI 신약 임상 일정. 위의 차트는 접는다
     prep: () => { for (let e = document.querySelector('.pl'); (e = e.previousElementSibling);) e.style.display = 'none'; },
-    pc: {w: 900, k: 1.6, r: BIG, at: '.pt', pad: [6, 14]},
+    pc: {w: 900, k: 1.6, r: SMALL, at: '.pt', pad: [6, 14]},
     m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.pt', pad: [4, 4]}},
+  consumer: {url: H + 'consumer-samurai/', ready: '.card svg path', cut: '.card svg text',
+    pc: {w: 900, k: 1.5, r: SMALL, at: '.card h2', pad: [10, 18]},
+    m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.card h2', pad: [8, 8]}},
   hire: {url: H + 'hiring-samurai/', ready: '.c svg', cut: '.c',
     pc: {w: 450, phone: 1, k: 1.9, r: SMALL, at: '.co', pad: [4, 8]},         // 맨 위 회사 둘을 크게
-    m: {w: 440, phone: 1, k: 1.7, r: 2, at: '.co', pad: [4, 8]}},                // 폰에서는 맨 끝 카드라 한 줄을 다 쓴다
+    m: {w: 440, phone: 1, k: 1.7, r: PHONE, at: '.co', pad: [4, 8]}},
   tw: {url: E + 'Taiwan-Samurai/', ready: '.cbox svg',
     pc: {w: 1380, k: 2.2, r: SMALL, at: '.cbox', to: '#shot1', pad: [6, 8], prep: () => {
       const c = document.querySelectorAll('.cbox'); c[1].id = 'shot1'; c[2].style.visibility = 'hidden';   // 앞의 두 장만
