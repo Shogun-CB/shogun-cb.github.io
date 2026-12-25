@@ -56,7 +56,7 @@ td small{font-size:7px;top:1px;right:1px}td.r{font-size:12.3px;letter-spacing:-.
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Tech Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
 <script src="guide.js?v=1225j"></script>
-<script src="industry.js?v=1225r"></script>
+<script src="industry.js?v=1225s"></script>
 <script src="keyed.js?v=1224h"></script>
 <script>
 const $=(h)=>{const t=document.createElement('template');t.innerHTML=h;return t.content.firstElementChild};
@@ -82,7 +82,7 @@ function pack(o,a,b,cap,ex=0){
  const use=of.map(l=>l.length>1?l.filter(i=>i!==o.part&&!(o.cut>l[0]&&o.cut<=l.at(-1)&&i<o.cut)):l); /* 기준이 바뀐 달 앞뒤도 섞지 않는다 */
  const val=(v,l)=>{const r=v.raw,ok=l.filter(i=>v[i]!=null);if(!ok.length)return null;if(r){const q=ok.filter(i=>r[i+v.d]!=null&&r[i+v.d-v.k]>0),t=d=>q.reduce((c,i)=>c+r[i+v.d-d],0);if(q.length)return (t(0)/t(v.k)-1)*100}return ok.reduce((c,i)=>c+v[i],0)/ok.length};
  const pb=bin(o.part);
- return{...o,nm,of,bin,x,s:o.s.map(s=>({...s,v:use.map(l=>val(s.v,l)),fc:s.fc==null?s.fc:bin(s.fc)})),fc:o.fc==null?o.fc:bin(o.fc),cut:o.cut==null?o.cut:bin(o.cut),part:pb>=0&&pb<x.length&&lone(pb)?pb:-1,ev:(o.ev||[]).map(([i,n])=>[bin(i),n])}}
+ return{...o,nm,of,bin,x,s:o.s.map(s=>({...s,v:use.map(l=>val(s.v,l)),fc:s.fc==null?s.fc:bin(s.fc),ec:s.ec&&bin(s.ec)})),fc:o.fc==null?o.fc:bin(o.fc),cut:o.cut==null?o.cut:bin(o.cut),part:pb>=0&&pb<x.length&&lone(pb)?pb:-1,ev:(o.ev||[]).map(([i,n])=>[bin(i),n])}}
 function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc??=s.v.fc;s.gd=1}}); /* gd: 회사 가이던스(guide.js) */let o=O;
  const n=o.x.length,grp=groups[o.grp||Symbol()]??={a:0,b:0,init:0,list:[]};if(o.grp)groups[o.grp]=grp;
  const cap=()=>grp.cap??=o0.cap&&!phone()?o0.cap:phone()?o0.cap?22:Math.max(o0.defm||Math.round((o0.def||0)*.55),22):Math.max(o0.def||0,40),sr=card.querySelector('.src'),s0=sr.textContent,o0=O;
@@ -119,7 +119,7 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
   const segs=[];
   S.forEach(s=>{let d='',d2='',pen='M',last;for(let i=a;i<=b;i++){const v=s.v[i];if(v==null){if(!o.join)pen='M';continue}if(i===o.cut)pen='M';
     if(bar){const bw=step*.74;h+=`<rect class="p" data-i="${i}" x="${X(i)-bw/2}" width="${bw}" y="${Math.min(y(v),y(0))}" height="${Math.max(1,Math.abs(y(0)-y(v)))}" fill="${s.c}"${i===o.part?' opacity=".5"':s.gd&&i>=s.fc?` fill-opacity=".3" stroke="${s.c}" stroke-width="${m?1.2:1.8}" stroke-dasharray="${m?'3 2':'5 3'}"`:''}/>`}
-    else{const F=o.fc!=null&&i>=o.fc||s.fc!=null&&i>=s.fc,pt=X(i).toFixed(1)+','+y(v).toFixed(1);if(F)d2+=pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L${pt}`:'M'+pt;else d+=pen+pt;if(pen=='L')segs.push([X(last),y(s.v[last]),X(i),y(v),s]);pen='L';top+=`<circle class="p" data-i="${i}" cx="${X(i)}" cy="${y(v)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" ${F?`fill="#161d25" stroke="${s.c}" stroke-width="${m?1.4:2}"`:`fill="${s.c}" stroke="#161d25" stroke-width="1.3"`}/>`}
+    else{const F=o.fc!=null&&i>=o.fc||s.fc!=null&&i>=s.fc||i<s.ec,pt=X(i).toFixed(1)+','+y(v).toFixed(1);if(F)d2+=pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L${pt}`:'M'+pt;else d+=(pen=='L'&&last<s.ec?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}`:'')+pen+pt;if(pen=='L')segs.push([X(last),y(s.v[last]),X(i),y(v),s]);pen='L';top+=`<circle class="p" data-i="${i}" cx="${X(i)}" cy="${y(v)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" ${F?`fill="#161d25" stroke="${s.c}" stroke-width="${m?1.4:2}"`:`fill="${s.c}" stroke="#161d25" stroke-width="1.3"`}/>`}
     last=i;todo.push([i,v,s])}
    if(d)h+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-linejoin="round"/>`;
    if(d2)h+=`<path d="${d2}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-dasharray="${m?'4 3':'7 5'}"/>`;
@@ -175,7 +175,7 @@ function chart(card,O){if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc?
  const clr=()=>{tip.style.display='none';svg.querySelector('.cur')?.setAttribute('opacity',0);svg.querySelectorAll('.p[data-f]').forEach(c=>{c.setAttribute('fill',c.dataset.f);delete c.dataset.f})};
  const show=i0=>{clr();const i=o.nm?o.bin(i0):i0;if(i<0||i>=o.x.length)return;const hv=on().filter(s=>s.v[i]!=null);if(!hv.length)return;const c=svg.querySelector('.cur');c.setAttribute('x',X(i)-M.step/2);c.setAttribute('opacity',.1);
   svg.querySelectorAll(`.p[data-i="${i}"]`).forEach(c=>{c.dataset.f=c.getAttribute('fill');c.setAttribute('fill',Y)});
-  tip.innerHTML=o.x[i]+(o.fc!=null&&i>=o.fc?' 전망':i===o.part?' 집계 중':'')+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.c}">${s.n} ${s.fc!=null&&i>=s.fc?s.gd?'가이던스 ':'추정 ':''}${(f.tip||f)(s.v[i])}${/\d$/.test(f(s.v[i]))?o.u||'':''}</span>`).join('');tip.style.display='block';
+  tip.innerHTML=o.x[i]+(o.fc!=null&&i>=o.fc?' 전망':i===o.part?' 집계 중':'')+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.c}">${s.n} ${s.fc!=null&&i>=s.fc?s.gd?'가이던스 ':'추정 ':i<s.ec?'어림 ':''}${(f.tip||f)(s.v[i])}${/\d$/.test(f(s.v[i]))?o.u||'':''}</span>`).join('');tip.style.display='block';
   const R=svg.getBoundingClientRect(),px=X(i)/M.w*R.width;tip.style.top='6px';tip.style.left=(px>R.width/2?px-tip.offsetWidth-14:px+14)+'px'};
  svg.addEventListener('pointermove',e=>{const i=idx(e),k=o.nm?o.of[i][0]:i;grp.list.forEach(c=>c.show(k))});svg.addEventListener('pointerleave',()=>grp.list.forEach(c=>c.clr()));
  /* 숫자가 선에서 멀어지는 비율(crowd)이 크면: 처음 화면은 기간을 줄이고, 넓게 볼 때는 한 단계 더 크게 묶는다(분기까지만) */
@@ -411,7 +411,7 @@ const MENU=[
  ['cloud','클라우드',['# 매출과 이익','cloud|클라우드 매출','cloud|클라우드 영업이익률','# 수주잔고','cloud|클라우드 회사 수주잔고','# 오라클','cloud|오라클 클라우드 인프라 매출']],
  ['dc','데이터센터',['# 건설 지출','capex|미국 데이터센터 연 환산 건설 지출','capex|미국 연 환산 건설 지출 비교','# 건설 회사','lea|엠코 데이터센터·통신 공사 수주잔고','lea|컴포트시스템즈 수주잔고','lea|건설 회사 데이터센터·테크 공사 매출','# 임대','lea|디지털 리얼티 신규 임대 계약액','lea|디지털 리얼티 재계약 임대료 인상률','# 가동 규모','aic|AI 데이터센터 가동 전력','aic|AI 데이터센터 가동 전력: 회사별']]]],
 ['AI 서버',[
- ['srv','서버',['# 대만 조립사','tw|AI 서버 조립 5사 월매출','# 델','tw|델 AI 서버 수주와 출하','tw|델 서버 매출','# 대만 수주와 수출','tw|대만 수출수주: 서버와 반도체','tw|대만 수출: 서버와 반도체','# 미국 수입','tw|미국 서버 수입','tw|미국 서버 수입: 국가별','# 가격','px|반도체·서버·컴퓨터 가격','# 한국 수입','tw|한국 서버 수입']],
+ ['srv','서버',['# 대만 조립사','tw|AI 서버 조립 5사 월매출','# 델','tw|델 AI 서버 수주와 출하','tw|델 서버 매출','# 셀레스티카','tw|셀레스티카 네트워크·서버 장비 매출','# 대만 수주와 수출','tw|대만 수출수주: 서버와 반도체','tw|대만 수출: 서버와 반도체','# 미국 수입','tw|미국 서버 수입','tw|미국 서버 수입: 국가별','# 가격','px|반도체·서버·컴퓨터 가격','# 한국 수입','tw|한국 서버 수입']],
  ['opt','부품',['# 대만 부품 회사','tw|기판·광통신·냉각·전원 월매출','# 광통신','opt|광통신·네트워크 회사 매출','opt|광섬유·커넥터 회사 매출','# 암페놀','opt|암페놀 신규 주문과 매출','# 아리스타','opt|아리스타 이연매출과 구매 약정','# 전원 반도체','opt|모놀리식파워 용도별 매출','# 한국 부품 수출','hbm|기판·부품 수출','# 스토리지','opt|스토리지 회사 매출','opt|시게이트 하드디스크 출하 용량']]]],
 ['AI 산업',[
  ['aic','매출',['# AI 회사','aic|오픈AI·앤트로픽 연 환산 매출','aic|그 밖의 AI 회사 연 환산 매출','# 소프트웨어 회사','aij|소프트웨어 회사 매출','aij|소프트웨어 회사 수주잔고','aij|소프트웨어 회사 순매출유지율','# 팔란티어','aij|팔란티어 부문별 매출','aij|팔란티어 신규 계약액','aij|팔란티어 미국 정부 수주','# IT서비스 회사','aij|액센츄어 신규 수주','aij|IT서비스 회사 최근 1년 신규 수주']],
