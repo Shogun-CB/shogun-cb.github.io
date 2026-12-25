@@ -5,7 +5,7 @@
 data/jp_raw.json 은 공시 한 건 = 한 줄(그 공시에 적힌 [전년 누계, 당기 누계], 백만 엔).
 분기 값 = 누계 차이. 다음 해 공시가 전년 값을 고쳐 실으면 그 값을 쓴다. 전년비는 같은 공시 안의 전년·당기로만 낸다(기준이 바뀌어도 안 어긋난다)."""
 import datetime, html, json, pathlib, re, sys, tempfile, urllib.request
-from jp_parse import casio_deck, norm, period, tanshin, text
+from jp_parse import AREA, casio_deck, casio_ref, norm, period, tanshin, text
 
 DATA = pathlib.Path(__file__).resolve().parents[1] / 'data'
 CO = {'7762': '시티즌', '8050': '세이코', '6952': '카시오'}
@@ -66,6 +66,104 @@ def quarter(T, y, q, f, tags):
     return None if a is None or b is None else a - b
 
 
+def yoy(a, b):
+    return round((a / b - 1) * 100, 2) if a is not None and b else None
+
+
+def halves(T, f, first, last):
+    """누계표 {'2027Q2': 줄, '2026Q2p': 다음 해가 다시 실은 전년 줄} → 회계 반기 [금액], [YoY]. f(줄) = 값. YoY 는 같은 보고서의 전년 값으로"""
+    v, g = [], []
+    def h(y, n, tag):
+        a, b = T.get(f'{y}Q2{tag}'), T.get(f'{y}Q4{tag}')
+        a, b = a and f(a), b and f(b)
+        return a if n == 1 else None if a is None or b is None else b - a
+    for y in range(first, last + 1):
+        for n in (1, 2):
+            own, re_, pre = h(y, n, ''), h(y, n, 'p'), h(y - 1, n, 'p')
+            v.append(re_ if re_ is not None else own)
+            g.append(yoy(own, pre if pre is not None else h(y - 1, n, '')))
+    return [None if q is None else round(q / 1000, 3) for q in v], g
+
+
+def regions(w, x):
+    """지역별·제품별 매출. 시티즌·세이코는 보고서의 수익 분해표(반기), 카시오는 참고자료(반기)와 설명자료(분기)"""
+    R, ref, kpi = load('regions.json'), load('casio_ref.json'), load('casio_kpi.json')
+    end = max(int(k[:4]) for k in R['7762'])
+    H = lambda a, b: [f'FY{y % 100} {n}H' for y in range(a, b + 1) for n in (1, 2)]
+    cut = lambda d, n: {k: [q[:n] for q in v] for k, v in d.items()}
+    done = lambda T, y: 2 if any(k[:6] == f'{y}Q4' for k in T) else 1
+    out = {'h': H(2022, end)[:2 * (end - 2022) + done(R['7762'], end)]}
+    n = len(out['h'])
+    for c, names in (('7762', ['일본', '미주', '유럽', '아시아', '그 밖']), ('8050', ['일본', '미주', '유럽', '아시아·기타'])):
+        T = R[c]
+        if c == '8050':   # 2022년도는 옛 사업부 기준이라 다음 해 보고서가 새 기준으로 다시 실은 값만 쓴다
+            T = {k: v for k, v in T.items() if not v['old']}
+        d = out[c] = {'reg': {}, 'item': {}}
+        for s in (['시계', '공작기계', '디바이스'] if c == '7762' else ['시계']):
+            d['reg'][s] = cut({m: halves(T, lambda r, i=i: r[s][i], 2022, end) for i, m in enumerate(names) if m != '그 밖'}, n)
+        if c == '8050':
+            d['item'] = cut({m: halves(R[c], lambda r: r[m], 2022, end) for m in ('도매', '소매', '전자', '정밀', '프린팅', '시스템', 'IoT', '결제')}, n)
+        ys = sorted(R['an'][c])
+        d['ay'] = [f'FY{int(y) % 100}' for y in ys]
+        d['an'] = {m: [round(R['an'][c][y][m] / 1000, 2) if m in R['an'][c][y] else None for y in ys] for m in R['an'][c][ys[-1]]}
+    # 카시오: 전사 지역(반기), 국내·해외(분기), 교육·악기(분기)
+    e = max(int(k[:4]) for k in ref)
+    m = 2 * (e - 2018) + done(ref, e)
+    q = out['6952'] = {'h': H(2018, e)[:m], 'reg': cut({a: halves(ref, lambda r: r[a], 2018, e) for a in AREA}, m)}
+    lab = lambda y, k: f'{k + 1}Q{(y - 1) % 100}' if k < 4 else f'1Q{y % 100}'
+    seen = {}
+    for key in sorted(ref):
+        y = int(key[:4])
+        for f in ('qd', 'qo'):
+            r = ref[key][f]
+            for i, at in enumerate(((y - 1, 1), (y - 1, 2), None, (y - 1, 3), (y - 1, 4), None, (y, 1), (y, 2), None, (y, 3), (y, 4))):
+                if at and i < len(r):
+                    seen.setdefault(f, {})[lab(*at)] = r[i]
+    q['q'] = [k for k in x if k in seen['qd']]
+    before = lambda k: f'{k[:2]}{int(k[2:]) - 1}'
+    for f, nm in (('qd', '일본'), ('qo', '해외')):
+        q[nm] = [round(seen[f][k] / 1000, 3) for k in q['q']], [yoy(seen[f][k], seen[f].get(before(k))) for k in q['q']]
+    T, val, op = R['6952'], {'EdTech': {}, '사운드': {}}, {'EdTech': {}, '사운드': {}}
+    grow = {'EdTech': {}, '사운드': {}}
+    for f, tag in (('EdTech', 'edu'), ('사운드', 'snd')):
+        for tg in ('', 'p'):
+            for y in range(2022, 2025):
+                for k in range(1, 5):
+                    a, b = T.get(f'{y}Q{k}{tg}'), T.get(f'{y}Q{k - 1}{tg}') if k > 1 else {f: 0}
+                    if a and b:
+                        val[f][lab(y, k)] = (a[f] - b[f]) / 1000
+        for k in x:
+            r = kpi.get(k, {}).get(tag)
+            if not r:
+                continue
+            p = before(k)
+            for z, i in ((p, 0), (k, 1)):
+                val[f].setdefault(z, r[i] / 10)
+                op[f][z] = r[2 + i] * (r[i] / 1000 if tag == 'edu' else .1)
+            grow[f][k] = yoy(r[1], r[0])
+        for k in val[f]:
+            if val[f].get(before(k)) and k not in grow[f]:
+                grow[f][k] = yoy(val[f][k], val[f][before(k)])
+    q['e'] = x[x.index('2Q21'):]
+    rd = lambda d, f, n=2: [round(d[f][k], n) if d[f].get(k) is not None else None for k in q['e']]
+    q['rev'], q['revY'], q['op'] = ({f: rd(d, f) for f in val} for d in (val, grow, op))
+    # 3사 시계 지역별(반기). 카시오는 분기 비중을 두 분기씩 더한다
+    cm = w['mix']
+    def two_q(names):
+        o = []
+        for h in out['h']:
+            y, n = int(h[2:4]), int(h[5])
+            ks = [f'2Q{y - 1}', f'3Q{y - 1}'] if n == 1 else [f'4Q{y - 1}', f'1Q{y}']
+            v = [cm[a][w['x'].index(k)] if k in w['x'] else None for k in ks for a in names]
+            o.append(None if None in v else round(sum(v), 2))
+        return o
+    out['cw'] = {}
+    for a, names in (('일본', ['국내']), ('미주', ['북미']), ('유럽', ['유럽']), ('아시아·기타', ['중국', '기타'])):
+        v = two_q(names)
+        out['cw'][a] = [v, [yoy(v[i], v[i - 2]) if i > 1 else None for i in range(len(v))]]
+    return out
+
+
 def build():
     raw, old, kpi = load('jp_raw.json'), load('casio_old.json'), load('casio_kpi.json')
     last = max((int(k[:4]), int(k[5])) for d in raw.values() for k in d)
@@ -122,10 +220,11 @@ def build():
     ks = x[x.index(K[0]):]
     pick = lambda f: [f(kpi.get(k, {})) for k in ks]
     w = out['co']['6952']['seg']['시계']
-    out['casio'] = {'x': ks, 'units': pick(lambda r: r.get('units')), 'g': pick(lambda r: (r.get('g') or [None])[0]),
+    out['casio'] = {'x': ks, 'units': pick(lambda r: r.get('units')), 'ia': pick(lambda r: r.get('ia')), 'g': pick(lambda r: (r.get('g') or [None])[0]),
                     'metal': pick(lambda r: (r.get('g') or [None] * 3)[1]), 'plastic': pick(lambda r: (r.get('g') or [None] * 3)[2]),
                     'mix': {n: [None if not (kpi.get(k, {}).get('mix') or {}).get(n) else round(kpi[k]['mix'][n] * w[x.index(k)] / 100, 2) for k in ks] for n in ('국내', '북미', '유럽', '중국', '기타')},
                     'loc': {n: pick(lambda r: (r.get('loc') or {}).get(n)) for n in ('전체', '국내', '북미', '유럽', '중국', '기타')}}
+    out['reg'] = regions(out['casio'], x)
     # 검산: 사업부 합 = 연결 매출(반올림·본사 조정 1% 안)
     for c, d in out['co'].items():
         for i, k in enumerate(x):
@@ -149,7 +248,7 @@ def when(day):
 
 def update(days=12):
     """TDnet 목록은 최근 한 달치만 있다. 매일 돌면서 최근 며칠을 다시 훑는다"""
-    raw, kpi, new, seen = load('jp_raw.json'), load('casio_kpi.json'), [], 0
+    raw, kpi, ref, new, seen = load('jp_raw.json'), load('casio_kpi.json'), load('casio_ref.json'), [], 0
     today = datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9))).date()
     for back in range(days):
         day = (today - datetime.timedelta(back)).strftime('%Y%m%d')
@@ -167,7 +266,7 @@ def update(days=12):
                 if not code or code[1] not in CO or not a:
                     continue
                 c, title = code[1], norm(html.unescape(re.sub('<[^>]+>', '', a[2])))
-                kind = 't' if '決算短信' in title and '訂正' not in title else 'd' if c == '6952' and re.search('決算.{0,6}説明|説明資料', title) else ''
+                kind = 't' if '決算短信' in title and '訂正' not in title else 'd' if c == '6952' and re.search('決算.{0,6}説明|説明資料|参考資料|決算概要', title) else ''
                 if not kind:
                     continue
                 with tempfile.NamedTemporaryFile(suffix='.pdf') as f:
@@ -182,6 +281,12 @@ def update(days=12):
                     if raw[c].get(f'{y}Q{q}', {}).get('doc') != a[1][:-4]:
                         raw[c][f'{y}Q{q}'] = {'doc': a[1][:-4], **r}
                         new.append(f'{CO[c]} {y}Q{q}')
+                elif '地域別売上高' in (z := re.sub(r'\s', '', norm(body))) and '決算参考資料' in z:
+                    y, q = period(norm(body)) or when(day)
+                    r = {'doc': a[1][:-4], **casio_ref(body)}
+                    if ref.get(f'{y}Q{q}') != r:
+                        ref[f'{y}Q{q}'] = r
+                        new.append(f'카시오 참고자료 {y}Q{q}')
                 else:
                     r = casio_deck(body)
                     if not r['mix'] and not r['g']:
@@ -196,6 +301,7 @@ def update(days=12):
     if new:
         save('jp_raw.json', raw)
         save('casio_kpi.json', kpi)
+        save('casio_ref.json', ref)
     print('새 공시:', new or '없음')
 
 

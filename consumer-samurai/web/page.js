@@ -16,7 +16,7 @@ const mon=m=>m.slice(2,4)+'년 '+ +m.slice(5)+'월';
 const yoy=(v,k)=>Object.assign(v.map((x,i)=>x!=null&&v[i-k]>0?(x/v[i-k]-1)*100:null),{raw:v,k,d:0});
 const div=(a,b)=>a.map((x,i)=>x!=null&&b[i]?x/b[i]*100:null);
 const FXM=D.fx,FXL=Object.keys(FXM).sort().at(-1),avg=a=>{const q=a.map(m=>FXM[m]).filter(Boolean);return q.length?q.reduce((c,v)=>c+v,0)/q.length:FXM[FXL]};
-const fxQ=(q,d=0)=>{const n=+q[0],y=2000+ +q.slice(2)-d;return avg([2,1,0].map(k=>`${y}-${String(n*3-k).padStart(2,'0')}`))},fxY=f=>{const y=2000+ +f.slice(2,4);return avg([4,5,6,7,8,9,10,11,12].map(m=>`${y-1}-${String(m).padStart(2,'0')}`).concat([1,2,3].map(m=>`${y}-0${m}`)))};
+const fxQ=(q,d=0)=>{if(q[0]=='F'){const y=2000+ +q.slice(2,4)-d;return q[5]?avg((q[5]==1?[4,5,6,7,8,9]:[10,11,12,1,2,3]).map(m=>`${m<4?y:y-1}-${String(m).padStart(2,'0')}`)):fxY('FY'+(y-2000))}const n=+q[0],y=2000+ +q.slice(2)-d;return avg([2,1,0].map(k=>`${y}-${String(n*3-k).padStart(2,'0')}`))},fxY=f=>{const y=2000+ +f.slice(2,4);return avg([4,5,6,7,8,9,10,11,12].map(m=>`${y-1}-${String(m).padStart(2,'0')}`).concat([1,2,3].map(m=>`${y}-0${m}`)))};
 const BU=()=>USD?'단위: mil USD':'단위: bil JPY',cq=(v,x=F.x)=>USD?v.map((z,i)=>z==null?null:z*1e3/fxQ(x[i])):v,cy=v=>USD?v.map((z,i)=>z==null?null:z*1e3/fxY(F.fy[i])):v,cg=(v,x=F.x)=>USD?v.map((z,i)=>z==null?null:((1+z/100)*fxQ(x[i],1)/fxQ(x[i])-1)*100):v;
 const F=D.fin,X=F.x,CO=[['8050','세이코',Y],['7762','시티즌',B],['6952','카시오',O]];
 const each=f=>CO.map(([k,n,c])=>({n,c,v:f(F.co[k])}));
@@ -28,7 +28,7 @@ const pair=(p,g,t,u,src,x,v,c,o={})=>{const big=Math.max(...v.filter(z=>z!=null)
 /* 앞 12달은 YoY 를 내는 데만 쓰고 화면은 그 다음부터 */
 const from=(x,v,a)=>{const i=Math.max(0,x.findIndex(m=>m>=a));const y=yoy(v,12);return[x.slice(i).map(mon),v.slice(i),Object.assign(y.slice(i),{raw:v,k:12,d:i})]};
 
-const SRC_JP='일본 재무성 무역통계',SRC_US='미국 통계국',LK={td:'<a href="https://www.release.tdnet.info/inbs/I_main_00.html">결산단신(TDnet)</a>',jp:'<a href="https://www.customs.go.jp/toukei/info/index.htm">일본 재무성 무역통계</a>',us:'<a href="https://www.census.gov/foreign-trade/data/IMDB.html">미국 통계국 수입 통계</a>',fx:'<a href="https://fred.stlouisfed.org/series/EXJPUS">세인트루이스 연준</a>'};
+const SRC_JP='일본 재무성 무역통계',SRC_US='미국 통계국',LK={ed:'<a href="https://disclosure2.edinet-fsa.go.jp/">유가증권보고서·반기보고서(EDINET)</a>',td:'<a href="https://www.release.tdnet.info/inbs/I_main_00.html">결산단신(TDnet)</a>',jp:'<a href="https://www.customs.go.jp/toukei/info/index.htm">일본 재무성 무역통계</a>',us:'<a href="https://www.census.gov/foreign-trade/data/IMDB.html">미국 통계국 수입 통계</a>',fx:'<a href="https://fred.stlouisfed.org/series/EXJPUS">세인트루이스 연준</a>'};
 const cutE=at('2Q21'),fyx=F.fy.slice(0,-1).concat(F.fy.at(-1)+' 전망');
 const EX=D.exp,XM=Object.keys(EX.all.W).sort(),CN=D.ctry,ser=(k,c,j)=>XM.map(m=>EX[k][c]?.[m]?.[j]??(EX[k][c]?0:null));
 const L12=XM.slice(-12),TOP=Object.keys(EX.all).filter(c=>c!='W'&&CN[c]).map(c=>[c,L12.reduce((a,m)=>a+(EX.all[c][m]?.[0]||0),0)]).sort((a,b)=>b[1]-a[1]).map(z=>z[0]);
@@ -36,11 +36,59 @@ let PICK='W';const NM=c=>c=='W'?'전 세계':CN[c];
 const FM=m=>FXM[m]||FXM[FXL];
 const EX0=XM[0]<'2018-01'?'2018-01':XM[0];
 
+/* 회사별 탭 */
+const SRC_R='유가증권보고서·반기보고서',SRC_C='카시오 결산 설명자료',REG=F.reg;
+/* 여러 갈래를 금액과 YoY 두 장으로. L=[[이름,색,[금액,YoY]]] */
+const lines=(p,g,t,src,x,L,o={})=>duo(p,[t,BU(),src,{grp:g,x,full:1,s:L.map(([n,c,v])=>({n,c,v:cq(v[0],x)})),...o}],[t+' YoY','단위: %',src,{grp:g,x,full:1,f:pct,s:L.map(([n,c,v])=>({n,c,v:cg(v[1],x)})),...o}]);
+const y4=(v,k=4)=>[v,v.map((z,i)=>z!=null&&v[i-k]>0?(z/v[i-k]-1)*100:null)];
+const segs=(g,k,n,pal)=>{const c=F.co[k],ks=Object.keys(c.seg).filter(z=>!(k=='8050'&&z=='기타')),S=(t,q)=>[t,BU(),TD,{grp:'s'+k,x:X,full:1,s:ks.map((z,i)=>({n:z.split('·')[0]=='전자사전'?'교육·악기':z,c:pal[i],v:cq(c[q][z])}))}];
+ duo(g,S(n+' 사업부별 매출','seg'),S(n+' 사업부별 영업이익','segop'));
+ card(g,n+' 사업부별 영업이익률','단위: %',TD,{grp:'s'+k,x:X,full:1,f:pct,h:400,hm:380,s:ks.filter(z=>z!='기타').map((z,i)=>({n:z.split('·')[0]=='전자사전'?'교육·악기':z,c:pal[i],v:div(c.segop[z],c.seg[z])}))})};
+const year=(g,k,n,L)=>{const q=REG[k],i=q.ay.indexOf('FY18');lines(g,'a'+k,n+(k=='8050'?' 중국·미국':' 지역별')+' 연간 매출',SRC_R,q.ay.slice(i),L.map(([a,c])=>[a,c,y4(q.an[a].slice(i),1)]))};
+const HF=['반기','4월에 시작하는 회계연도 기준입니다. FY27 1H는 2026년 4~9월, FY26 2H는 2025년 10월~2026년 3월입니다. 이 표는 회사가 반기에 한 번만 냅니다.'],P4=[Y,B,G,P];
+const seikoTab=p=>{const k='8050',q=REG[k],c=F.co[k],I=(L)=>L.map(([n,z,col])=>[n,col,q.item[z]]);
+ const a=grp(p,'사업부',1);segs(a,k,'세이코',[Y,B,G]);
+ const b=grp(p,'시계',1);
+ lines(b,'h','세이코 시계 도매·소매 매출',SRC_R,REG.h,I([['도매','도매',Y],['소매','소매',B]]));
+ lines(b,'h','세이코 지역별 시계 매출',SRC_R,REG.h,['일본','미주','유럽','아시아·기타'].map((z,i)=>[z,P4[i],q.reg['시계'][z]]));
+ const d=grp(p,'전자부품·시스템',1);
+ lines(d,'h','세이코 전자부품 제품별 매출',SRC_R,REG.h,I([['수정진동자·전지','전자',Y],['정밀부품','정밀',B],['프린터 부품','프린팅',G]]));
+ lines(d,'h','세이코 시스템 사업 매출',SRC_R,REG.h,I([['IT 시스템','시스템',Y],['IoT','IoT',B],['결제','결제',G]]));
+ const e=grp(p,'전사 지역',1);
+ lines(e,'s'+k,'세이코 일본·해외 매출',TD,X,[['해외',B,[c.ovs,c.ovsY]],['일본',Y,[c.dom,c.domY]]]);
+ year(e,k,'세이코',[['중국',P],['미국',B]]);
+ foot(p,[['도매','세이코 자체 브랜드를 만들어 매장에 넘기는 매출입니다. 수리도 들어갑니다.'],['소매','와코 등 직접 운영하는 매장 매출입니다. 다른 회사 시계도 팝니다.'],['지역별 시계','와코 백화점이 들어간 시계 사업부 숫자입니다.'],HF,['미국','회사가 FY22부터 따로 냈습니다.'],['시계 사업부','2Q21부터 와코와 벽시계 등이 합쳐졌습니다. YoY는 같은 기준끼리 비교했습니다.'],['출처',LK.td+' · '+LK.ed]])};
+const citizenTab=p=>{const k='7762',q=REG[k];
+ const a=grp(p,'사업부',1);segs(a,k,'시티즌',[B,Y,G]);
+ [['시계','시계'],['공작기계','공작기계'],['디바이스','디바이스']].forEach(([z,n])=>lines(grp(p,n+' 지역별',1),'h',`시티즌 지역별 ${n} 매출`,SRC_R,REG.h,['일본','미주','유럽','아시아'].map((r,i)=>[r,P4[i],q.reg[z][r]])));
+ year(grp(p,'전사 지역',1),k,'시티즌',[['일본',Y],['미국',B],['유럽',G],['아시아',P]]);
+ foot(p,[['시계','시티즌·부로바 완제품과 미요타 무브먼트를 합친 숫자입니다.'],['디바이스','자동차·LED 부품에 프린터와 건강기기를 더했습니다. 회사가 FY26부터 한 사업부로 합쳐서 그 전도 똑같이 더했습니다.'],HF,['아시아','중국을 포함합니다. 회사가 내는 중국 숫자는 FY25에 기준이 달라진 것으로 보여 따로 그리지 않았습니다.'],['출처',LK.td+' · '+LK.ed]])};
+const casioTab=p=>{const k='6952',q=F.casio,r=REG[k],sr=SRC_C,w=q.x.map(z=>F.co[k].seg['시계'][at(z)]),sh=v=>v.map((z,i)=>z==null?null:z*w[i]/100),g=sh(q.g),R=[['일본',Y,'국내'],['북미',B,'북미'],['유럽',G,'유럽'],['중국',P,'중국'],['그 밖',V,'기타']];
+ const a=grp(p,'사업부',1);segs(a,k,'카시오',[O,B,V]);
+ const b=grp(p,'지샥과 카시오 워치',1);
+ lines(b,'gs','지샥·카시오 워치 매출',sr,q.x,[['지샥',O,y4(g)],['카시오 워치 등',B,y4(g.map((v,i)=>v==null?null:w[i]-v))]]);
+ lines(b,'gs','지샥 메탈·플라스틱 매출',sr,q.x,[['플라스틱',B,y4(sh(q.plastic))],['메탈',Y,y4(sh(q.metal))]]);
+ card(b,'카시오 시계 매출에서 지샥 비중','단위: %',sr,{grp:'gs',full:1,x:q.x,f:pct,h:380,hm:340,s:[{n:'지샥 전체',c:O,v:q.g},{n:'플라스틱',c:B,v:q.plastic},{n:'메탈',c:Y,v:q.metal}]});
+ duo(b,['지샥 판매량','단위: 만 개',sr,{grp:'gs',full:1,bar:1,x:q.x,f:int,u:'만 개',s:[{n:'지샥',c:O,v:q.units}]}],['지샥 판매량 YoY','단위: %',sr,{grp:'gs',full:1,x:q.x,f:pct,names:false,s:[{n:'YoY',c:O,v:yoy(q.units,4)}]}]);
+ {const v=g.map((z,i)=>z==null||!q.units[i]?null:z/q.units[i]*100*(USD?1e3/fxQ(q.x[i]):1));duo(b,['지샥 1개당 매출',USD?'단위: USD':'단위: 천 엔',sr,{grp:'gs',full:1,x:q.x,names:false,s:[{n:'지샥',c:O,v}]}],['지샥 1개당 매출 YoY','단위: %',sr,{grp:'gs',full:1,x:q.x,f:pct,names:false,s:[{n:'YoY',c:O,v:y4(v)[1]}]}])}
+ const d=grp(p,'시계 지역별',1);
+ card(d,'카시오 지역별 시계 매출',BU(),sr,{grp:'gs',full:1,x:q.x,h:420,hm:390,s:R.map(([n,c,z])=>({n,c,v:cq(q.mix[z],q.x)}))});
+ {const i=q.loc['북미'].findIndex(v=>v!=null);card(d,'카시오 지역별 시계 매출 YoY, 현지 통화','단위: %',sr,{grp:'gl',full:1,x:q.x.slice(i),f:pct,h:440,hm:400,s:R.map(([n,c,z])=>({n,c,v:q.loc[z].slice(i)}))})}
+ {const i=q.ia.findIndex(v=>v!=null);lines(d,'ia','카시오 인도·아세안 시계 매출',sr,q.x.slice(i),[['인도·아세안',T,y4(sh(q.ia).slice(i))]],{names:false})}
+ const e=grp(p,'교육·악기',1),N=[['교육','EdTech',B],['악기','사운드',V]];
+ lines(e,'ed','카시오 교육·악기 매출',sr,r.e,N.map(([n,z,c])=>[n,c,[r.rev[z],r.revY[z]]]));
+ {const i=r.op.EdTech.findIndex(v=>v!=null),x=r.e.slice(i),S=f=>N.map(([n,z,c])=>({n,c,v:f(z).slice(i)}));duo(e,['카시오 교육·악기 영업이익',BU(),sr,{grp:'eo',x,full:1,s:S(z=>cq(r.op[z],r.e))}],['카시오 교육·악기 영업이익률','단위: %',sr,{grp:'eo',x,full:1,f:pct,s:S(z=>div(r.op[z],r.rev[z]))}])}
+ const h=grp(p,'전사 지역',1);
+ lines(h,'s'+k,'카시오 일본·해외 매출','카시오 결산 참고자료',r.q,[['해외',B,r['해외']],['일본',Y,r['일본']]]);
+ lines(h,'hc','카시오 지역별 전체 매출','카시오 결산 참고자료',r.h,[['일본','국내'],['북미','북미'],['유럽','유럽'],['아시아·기타','아시아·기타']].map(([n,z],i)=>[n,P4[i],r.reg[z]]));
+ foot(p,[['지샥 매출','회사가 낸 비중(정수)을 시계 매출에 곱했습니다. 비중이 반올림된 값이라 분기마다 3억 엔쯤 차이가 날 수 있습니다. 베이비지를 포함합니다.'],['카시오 워치 등','시계 매출에서 지샥을 뺀 값입니다. 에디피스·오셔너스·프로트렉도 들어 있습니다.'],['지샥 1개당 매출','지샥 매출을 판매량으로 나눈 값입니다. 매장 판매가가 아니라 카시오가 받은 금액입니다.'],['인도·아세안','지역별 매출의 그 밖에 들어 있는 숫자입니다.'],['교육','공학용·일반 계산기와 전자사전입니다.'],['악기','전자피아노와 키보드입니다. 회사가 사운드라고 부르는 사업입니다.'],['교육·악기 영업이익','교육은 회사가 낸 이익률을 매출에 곱했습니다.'],['반기','4월에 시작하는 회계연도 기준입니다. FY27 1H는 2026년 4~9월입니다.'],['시계','1Q20까지는 설명자료의 시계 매출과 이익률로 계산했습니다.'],['관세 환급','2026년 4~9월 이익에 미국 관세 환급이 들어 있습니다. 3Q26 시계 영업이익률은 환급을 빼면 18.7%입니다.'],['출처',LK.td+' · 카시오 결산 설명자료·참고자료 · '+LK.ed]])};
+
 const TABS=[['fin','전사 실적',p=>{
   const a=grp(p,'분기 실적',1);
   duo(a,Q3('매출',BU(),c=>cq(c.rev)),Q3('매출 YoY','단위: %',c=>cg(c.revY),{f:pct}));
   duo(a,Q3('영업이익',BU(),c=>cq(c.op)),Q3('영업이익률','단위: %',c=>div(c.op,c.rev),{f:pct}));
   duo(a,Q3('순이익',BU(),c=>cq(c.ni)),Q3('매출총이익률','단위: %',c=>div(c.gp,c.rev),{f:pct}));
+  duo(a,Q3('판매관리비',BU(),c=>cq(c.gp.map((v,i)=>v-c.op[i]))),Q3('매출 대비 판매관리비','단위: %',c=>div(c.gp.map((v,i)=>v-c.op[i]),c.rev),{f:pct}));
   const b=grp(p,'연간 실적과 회사 전망',1),n=fyx.length-1,Z=(t,u,f,o={})=>[t,u,TD,{grp:'y',x:fyx.map(z=>phone()?z.replace(' 전망','E'):z),fc:n,s:each(f),...o}];
   duo(b,Z('연간 매출',BU(),c=>cy(c.an.rev)),Z('연간 매출 YoY','단위: %',c=>cy(c.an.rev).map((v,i,q)=>i?(v/q[i-1]-1)*100:null),{f:pct}));
   duo(b,Z('연간 영업이익',BU(),c=>cy(c.an.op)),Z('연간 영업이익률','단위: %',c=>div(c.an.op,c.an.rev),{f:pct}));
@@ -50,17 +98,10 @@ const TABS=[['fin','전사 실적',p=>{
   duo(a,Q3('시계 매출',BU(),c=>cq(c.seg['시계'])),Q3('시계 매출 YoY','단위: %',c=>cg(c.wY),{f:pct}));
   duo(a,Q3('시계 영업이익',BU(),c=>cq(c.segop['시계'])),Q3('시계 영업이익률','단위: %',c=>div(c.segop['시계'],c.seg['시계']),{f:pct}));
   three(a,'전체 매출에서 시계 비중','단위: %',c=>div(c.seg['시계'],c.rev),{f:pct});
-  const pal=[Y,B,G,V];
-  CO.forEach(([k,n])=>{const g=grp(p,n,1),c=F.co[k],ks=Object.keys(c.seg).filter(z=>!(k=='8050'&&z=='기타')),S=(t,q)=>[t,BU(),TD,{grp:'s'+k,x:X,full:1,s:ks.map((z,i)=>({n:z.split('·')[0]=='전자사전'?'교육·악기':z,c:pal[i],v:cq(c[q][z])}))}];
-   duo(g,S(n+' 사업부별 매출','seg'),S(n+' 사업부별 영업이익','segop'));
-   if(k=='8050'){const L=(t,u,f,q)=>[t,u,TD,{grp:'s'+k,x:X,full:1,...q,s:[{n:'해외',c:B,v:f[0]},{n:'일본',c:Y,v:f[1]}]}];
-    duo(g,L('세이코 일본·해외 매출',BU(),[cq(c.ovs),cq(c.dom)]),L('세이코 일본·해외 매출 YoY','단위: %',[cg(c.ovsY),cg(c.domY)],{f:pct}))}
-   if(k=='6952'){const q=F.casio,sr='카시오 결산 설명자료',R=[['일본',Y,'국내'],['북미',B,'북미'],['유럽',G,'유럽'],['중국',P,'중국'],['그 밖',V,'기타']];
-    duo(g,['지샥 판매량','단위: 만 개',sr,{grp:'gs',bar:1,x:q.x,f:int,u:'만 개',s:[{n:'지샥',c:O,v:q.units}]}],['지샥 판매량 YoY','단위: %',sr,{grp:'gs',x:q.x,f:pct,names:false,s:[{n:'YoY',c:O,v:yoy(q.units,4)}]}]);
-    card(g,'카시오 시계 매출에서 지샥 비중','단위: %',sr,{grp:'gs',x:q.x,f:pct,h:380,hm:340,s:[{n:'지샥 전체',c:O,v:q.g},{n:'플라스틱',c:B,v:q.plastic},{n:'메탈',c:Y,v:q.metal}]});
-    card(g,'카시오 지역별 시계 매출',BU(),sr,{grp:'gs',x:q.x,h:420,hm:390,s:R.map(([n,c,z])=>({n,c,v:cq(q.mix[z],q.x)}))});
-    const i=q.loc['북미'].findIndex(v=>v!=null);card(g,'카시오 지역별 시계 매출 YoY, 현지 통화','단위: %',sr,{grp:'gl',x:q.x.slice(i),f:pct,h:440,hm:400,s:R.map(([n,c,z])=>({n,c,v:q.loc[z].slice(i)}))})}});
-  foot(p,[['세이코 시계','2Q21부터 와코 백화점과 벽시계 등이 합쳐진 사업부 숫자입니다. 그 전은 손목시계 사업만입니다. YoY는 같은 기준끼리 비교했습니다.'],['카시오 시계','1Q20까지는 설명자료에 나온 시계 매출과 이익률로 계산했습니다. 이때 영업이익은 이익률이 정수라 조금 다를 수 있습니다.'],['시티즌 시계','시티즌·부로바 완제품과 미요타 무브먼트를 합친 숫자입니다. 2Q24부터 사업부 기준이 조금 바뀌었습니다.'],['지샥','베이비지를 포함합니다. 지역별 매출은 회사가 낸 비중(정수)을 시계 매출에 곱했습니다.'],['관세 환급','2026년 4~9월 이익에 미국 관세 환급이 들어 있습니다. 카시오 3Q26 시계 영업이익률은 환급을 빼면 18.7%입니다.'],['출처',LK.td+' · 카시오 결산 설명자료']])}],
+  const r=grp(p,'지역별 시계 매출 비교',1),sr=SRC_R+', 카시오 결산 설명자료',RG=F.reg,one3=(z,i)=>[['세이코',Y,RG['8050'].reg['시계'][z]],['시티즌',B,RG['7762'].reg['시계'][z.slice(0,3)=='아시아'?'아시아':z]],['카시오',O,RG.cw[z]]].map(([n,c,v])=>({n,c,v:i?cg(v[1],RG.h):cq(v[0],RG.h)}));
+  ['일본','미주','유럽','아시아·기타'].forEach(z=>duo(r,[z+' 시계 매출',BU(),sr,{grp:'rw',x:RG.h,full:1,s:one3(z,0)}],[z+' 시계 매출 YoY','단위: %',sr,{grp:'rw',x:RG.h,full:1,f:pct,s:one3(z,1)}]));
+  foot(p,[['세이코 시계','2Q21부터 와코 백화점과 벽시계 등이 합쳐진 사업부 숫자입니다. 그 전은 손목시계 사업만입니다. YoY는 같은 기준끼리 비교했습니다.'],['카시오 시계','1Q20까지는 설명자료에 나온 시계 매출과 이익률로 계산했습니다. 이때 영업이익은 이익률이 정수라 조금 다를 수 있습니다.'],['시티즌 시계','시티즌·부로바 완제품과 미요타 무브먼트를 합친 숫자입니다. 2Q24부터 사업부 기준이 조금 바뀌었습니다.'],['지역별','세이코와 시티즌은 이 표를 반기에 한 번만 냅니다. FY27 1H는 2026년 4~9월, FY26 2H는 2025년 10월~2026년 3월입니다. 세이코는 와코 백화점이 들어간 시계 사업부 숫자이고, 카시오의 미주는 북미만입니다. 카시오 중남미는 아시아·기타에 들어갑니다.'],['관세 환급','2026년 4~9월 이익에 미국 관세 환급이 들어 있습니다. 카시오 3Q26 시계 영업이익률은 환급을 빼면 18.7%입니다.'],['출처',LK.td+' · '+LK.ed+' · 카시오 결산 설명자료']])}],
+ ['seiko','세이코',seikoTab],['citizen','시티즌',citizenTab],['casio','카시오',casioTab],
  ['exp','일본 수출',p=>{
   const k=$('<div class="pick"></div>');['W',...TOP.slice(0,11)].forEach(c=>{const b=$(`<button${c==PICK?' class="on" aria-pressed="true"':''}>${NM(c)}</button>`);b.onclick=()=>{PICK=c;const y=scrollY;go();scrollTo(0,y)};k.append(b)});p.append(k);
   const to=PICK=='W'?'':` ${NM(PICK)}행`,sr=SRC_JP;

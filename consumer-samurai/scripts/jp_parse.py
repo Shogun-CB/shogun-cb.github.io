@@ -109,4 +109,45 @@ def casio_deck(raw):
     r['g'] = m and [int(x) for x in m.groups()]
     m = re.search(r'G-SHOCK売上個数(?:\(BABY-G含\))?約(\d+)万個', s)
     r['units'] = m and int(m[1])
+    m = re.search(r'インド・アセアン:?(?:約)?(\d+)%', s)
+    r['ia'] = m and int(m[1])
+    r.update(casio_edu(norm(raw)))
+    return r
+
+
+def casio_edu(t):
+    """교육·악기 사업의 그 분기 실적(억 엔, %). [전년, 당기]. 분기 열은 3Q·4Q 표에서 상반기 열 뒤에 온다"""
+    L, r = t.split('\n'), {}
+    for k, name in (('edu', 'EdTech'), ('snd', 'サウンド')):
+        i = next((i for i, x in enumerate(L) if re.search(r'■\s*' + name, x)), None)
+        if i is None:
+            continue
+        B = L[i:i + 13]
+        q = re.search(r'第([1-4])四半期', ''.join(B[:5]))
+        if not q:
+            continue
+        cut = lambda x: re.split(r'売上高\s*:|営業利益率\s*:|営業利益\s*:|【', x)[0]
+        a = next((num(x[x.index('売上高'):]) for x in map(cut, B[2:]) if re.match(r'\s*売上高\s+\d', x)), [])
+        b = next((re.findall(r'-?\d+(?:\.\d+)?', x.split('営業利益')[1]) for x in map(cut, B[2:]) if re.match(r'\s*営業利益率?\s+[-\d]', x)), [])
+        j = 0 if q[1] in '12' else 1 if q[1] == '4' or len(a) == 4 else 2
+        if len(a) > j + 1 and len(b) > j + 1:
+            r[k] = [a[j], a[j + 1], float(b[j]), float(b[j + 1])]
+    return r
+
+
+AREA = {'국내': '国内', '북미': '北米', '유럽': '欧州', '아시아·기타': 'アジア・'}
+
+
+def casio_ref(raw):
+    """카시오 결산 참고자료(반기마다). 지역별 누계 매출(백만 엔)과 1Q부터의 국내·해외 분기 매출"""
+    t = norm(raw)
+    L = t.split('\n')
+    r = {}
+    i = next(i for i, x in enumerate(L) if re.search('地域別売上高', x))
+    for k, j in AREA.items():
+        x = next(x for x in L[i:] if re.match(r'\s*' + j, x) and re.search(r'\d,\d{3}', x))
+        r[k] = num(x.split('金額')[-1])[-1]
+    a = next(x for x in L if re.match(r'\s*国内\s+[\d,\s]+$', x))
+    b = next(x for x in L if re.match(r'\s*海外\s+[\d,\s]+$', x))
+    r['qd'], r['qo'] = num(a), num(b)
     return r
