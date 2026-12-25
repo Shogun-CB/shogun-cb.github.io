@@ -146,17 +146,9 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import json
     sys.path.insert(0,"probe3"); import industry as A
-    P={}; g0=A.get
-    def G(u,*a,**k):
-        P[u]=b=g0(u,*a,**k); return b
-    A.get=G; d={}; r={}; A.beige(d,r); print("OUT",json.dumps([d["beige"],r["beige"]],ensure_ascii=False,separators=(",",":")))
-    for u,b in P.items():
-        m=re.search(r"beigebook(20\d{4})-(\w[\w-]*)\.htm",u)
-        if not m or m[1] not in("202611","202504","202405"): continue
-        h=b.decode("utf-8","replace"); t=re.sub(r"\s+"," ",A.html.unescape(re.sub(r"<[^>]+>"," ",h[h.index('id="article"'):])))
-        for s in re.split(r"(?<=[.!?]) ",t):
-            if any(re.search(w,s) for w in A.FEDW.values()): print("S",m[1],m[2],s[:330])
-    print("DIFF raw old AI", {m:v["AI"] for m,v in r["beige"].items() if m<"202401" and v["AI"]})
+    for m in ("201901",):
+        h=A.get(A.FED+"beigebook%s.htm"%m).decode("utf-8","replace")
+        for k in re.finditer(r"Federal Reserve Bank of\W{0,30}\s*(?:New York|Boston|Phil)",h): print(m,k.start(),repr(h[max(0,k.start()-80):k.end()+20]))
+        i=h.find("Second District"); print(repr(h[i-400:i+50]))
 globals()[sys.argv[1]]()
