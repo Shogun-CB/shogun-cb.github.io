@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["hiring-samurai/nps.py", "hiring-samurai/fin.py", "hiring-samurai/known.json", ".github/workflows/hiring-samurai.yml"]
+    paths: ["hiring-samurai/nps.py", "hiring-samurai/fin.py", "hiring-samurai/dart.py", "hiring-samurai/known.json", ".github/workflows/hiring-samurai.yml"]
 permissions:
   contents: write
 concurrency:
@@ -15,7 +15,7 @@ concurrency:
 jobs:
   hire:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -25,7 +25,13 @@ jobs:
         run: |
           git fetch -q --depth 1 origin nps
           git show FETCH_HEAD:panel.tsv.gz > hiring-samurai/panel.tsv.gz
-          cp hiring-samurai/panel.tsv.gz /tmp/old.gz
+          git show FETCH_HEAD:sales.json.gz > hiring-samurai/sales.json.gz
+          cat hiring-samurai/{panel.tsv,sales.json}.gz > /tmp/old.gz
+      # 업종별 탭의 매출과 영업이익률. 금융감독원이 느려 못 받는 날은 쌓아 둔 것으로 만든다
+      - name: 상장사 분기 실적 받기
+        continue-on-error: true
+        timeout-minutes: 25
+        run: python3 -u hiring-samurai/dart.py update
       - name: 새 달 받기
         id: up
         run: python3 -u hiring-samurai/nps.py update
@@ -39,9 +45,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! cmp -s hiring-samurai/panel.tsv.gz /tmp/old.gz; then
+          if ! cat hiring-samurai/{panel.tsv,sales.json}.gz | cmp -s - /tmp/old.gz; then
             b=$(git hash-object -w hiring-samurai/panel.tsv.gz)
-            c=$(git commit-tree "$(printf '100644 blob %s\tpanel.tsv.gz\n' "$b" | git mktree)" -m "국민연금 회사별 가입자 표 $(TZ=Asia/Seoul date '+%Y-%m-%d')")
+            s=$(git hash-object -w hiring-samurai/sales.json.gz)
+            c=$(git commit-tree "$(printf '100644 blob %s\tpanel.tsv.gz\n100644 blob %s\tsales.json.gz\n' "$b" "$s" | git mktree)" -m "국민연금 회사별 가입자 표와 상장사 분기 실적 $(TZ=Asia/Seoul date '+%Y-%m-%d')")
             git push -q --force origin "$c:refs/heads/nps"
           fi
           cd hiring-samurai
