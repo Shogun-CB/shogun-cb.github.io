@@ -150,21 +150,16 @@ def jp():
     H={"User-Agent":"Mozilla/5.0 (compatible; tech-samurai)"}
     def g(u,t=40):
         with urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=t) as z: return z.read()
-    P=lambda t:[print("|",t[i:i+500]) for i in range(0,len(t),500)]
-    b=g("https://www.disco.co.jp/eg/ir/library/flash.html").decode("utf8","replace")
-    print(re.findall(r'<script[^>]*src="([^"]+)"',b)); print(re.findall(r'key="(\d+)"',b))
-    for s in re.findall(r'<script[^>]*src="([^"]+)"',b):
-        if s[0]!="/" or "jquery" in s: continue
-        j=g("https://www.disco.co.jp"+s).decode("utf8","replace")
-        for m in re.finditer("getPdfData|\.json|ajax|\.xml",j): print(s,re.sub(r"\s+"," ",j[max(0,m.start()-200):m.end()+500]));
-    b=g("https://www.disco.co.jp/eg/ir/news/topics/index.html?id=202610061").decode("utf8","replace")
-    for m in re.finditer("iframe|\.pdf",b): print("T",re.sub(r"\s+"," ",b[max(0,m.start()-200):m.end()+300]))
     w=openpyxl.load_workbook(io.BytesIO(g("https://www.disco.co.jp/eg/ir/library/doc/fr/fr20261022.xlsx")),data_only=True)
-    for s in w:
-        print("SH",s.title,s.dimensions)
-        for r in s.iter_rows(values_only=True):
-            l=[str(x)[:22] for x in r if x is not None]
-            if re.search("hip",str(r)) or l and re.search("Q|FY|quarter",l[0]+(l[1] if len(l)>1 else "")): print("  ",l[:30])
-    for y in (2026,2025,2018):
-        b=g("https://www.besi.com/investor-relations/press-releases/%d/"%y).decode("utf8","replace");L=list(dict.fromkeys(re.findall(r'href="(/investor-relations/press-releases/details/[^"#]+)"',b)));print(y,[u.split("/")[-2] for u in L if re.search("q[1-4]|quarter|result",u)])
+    for r in w["Notes"].iter_rows(values_only=True):
+        l=[str(x) for x in r if x is not None]
+        if l: print("N"," ".join(l)[:400])
+    s=w["Quarterly"]
+    for i,r in enumerate(s.iter_rows(values_only=True),1):
+        if r[0] or r[1]: print(i,[str(x)[:60] for x in r[:2]],"...",[x if not isinstance(x,float) else round(x,2) for x in r[-20:]])
+    print([ (c.column_letter,c.value) for row in s.iter_rows(min_row=1,max_row=3) for c in row if c.value is not None][-14:])
+    for y in (2026,2018):
+        b=g("https://www.besi.com/investor-relations/press-releases/%d/"%y).decode("utf8","replace")
+        print(y,len(b),[(a[-110:],re.sub("<[^>]+>"," ",c).strip()[:70]) for a,c in re.findall(r'<a[^>]+href="([^"]+)"[^>]*>(.*?)</a>',b,re.S) if re.search("esult|uarter|Q[1-4]",a+c)][:24])
+        print(re.findall(r'href="([^"]*(?:page|press)[^"]*)"',b)[-20:])
 globals()[sys.argv[1]]()
