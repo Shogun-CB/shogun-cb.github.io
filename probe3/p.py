@@ -146,8 +146,10 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import subprocess, json
+    import subprocess, json, faulthandler; faulthandler.dump_traceback_later(50,exit=True)
     subprocess.run([sys.executable,"-m","pip","install","-q","pyarrow"],check=True)
-    sys.path.insert(0,"probe3"); import ai_live as A
-    d={}; A.media(d); print("OUT",json.dumps(d["media"],ensure_ascii=False,separators=(",",":")))
+    sys.path.insert(0,"probe3"); import ai_live as A; g=A.get
+    def G(u,**k):
+        t=time.time(); b=g(u,**k); print(u[-60:],len(b),round(time.time()-t,1),flush=True); return b
+    A.get=G; d={}; A.media(d); print("OUT",json.dumps(d["media"],ensure_ascii=False,separators=(",",":")))
 globals()[sys.argv[1]]()
