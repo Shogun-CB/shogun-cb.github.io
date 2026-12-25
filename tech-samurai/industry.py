@@ -41,6 +41,7 @@ eme     미국 증권거래위원회 10-Q·10-K, 엠코 실적 발표 자료: �
 fix     미국 증권거래위원회 공시: 컴포트시스템즈 수주잔고와 테크 고객 매출
 aph     미국 증권거래위원회 공시: 암페놀 신규 주문과 매출 (1Q26 앞의 주문은 어닝콜)
 cls     미국 증권거래위원회: 셀레스티카 네트워크·서버 장비(CCS 부문) 매출
+cien    미국 증권거래위원회: 시에나 수주잔고
 anet    미국 증권거래위원회 공시 원자료(XBRL): 아리스타 이연매출과 구매 약정
 besi    베시 홈페이지 분기 발표문: 반도체 패키징(본딩) 장비 신규 수주
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
@@ -2313,6 +2314,18 @@ def aph(d, raw):
     d["aph"] = keep(d.get("aph"), table({"신규 주문": {q: v[0] for q, v in O.items()}, "매출": {q: R[q] for q in O}}, 1), "aph")
 
 
+def cien(d, raw):
+    """시에나 수주잔고(RPO): 취소할 수 없는 주문 가운데 아직 매출로 안 잡힌 금액. 공시 원자료(XBRL)의 분기 말 금액, 새 회계 기준을 쓴 4Q18부터.
+    보고서 앞쪽에 가끔 나오는 전체 수주잔고(backlog)는 취소할 수 있는 주문까지 넣은 다른 숫자라 섞지 않는다"""
+    s = {cal(z["end"]): z["val"] for z in concept(936395, "RevenueRemainingPerformanceObligation") if z["end"] >= "2019-01"}
+    k = sorted(map(qkey, s))
+    if not k or k != list(range(qkey("4Q18"), k[-1] + 1)): raise RuntimeError("시에나 수주잔고에 빠진 분기가 있음 %s" % sorted(s, key=qkey))
+    o = sorted(s, key=qkey)
+    for a, b in zip(o, o[1:]):
+        if not s[a] / 2.5 < s[b] < s[a] * 2.5: raise RuntimeError("시에나 수주잔고 %s 앞 분기와 크게 다름 %s → %s" % (b, s[a], s[b]))
+    d["cien"] = keep(d.get("cien"), table({"수주잔고": s}), "cien")
+
+
 def cls(d, raw):
     """셀레스티카 CCS 부문(네트워크·서버 장비) 매출. 1Q24부터 분기·연간 보고서에 네트워크와 서버·스토리지를 나눈 금액이 있고,
     그 전은 부문 금액만 있어 회사가 밝힌 비중(전체 매출의 %)을 곱해 어림한다. 4분기는 연간에서 앞 세 분기를 뺀다"""
@@ -2452,7 +2465,7 @@ def besi(d, raw):
 
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
@@ -2467,7 +2480,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
