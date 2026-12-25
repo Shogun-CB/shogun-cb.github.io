@@ -124,14 +124,14 @@ function trend(p){
  const I=D.ind,[y0,m0]=I.from.split('-').map(Number),n=I.all.length,ym=i=>{const k=y0*12+m0-1+i;return[k/12|0,k%12+1]};
  const cut=k=>{const x=[],at=[];for(let i=0;i<n;i++){const[y,m]=ym(i),t=Math.ceil(m/k)+(k==3?'Q':'H')+String(y).slice(2);if(y<2018)continue;if(x.at(-1)==t)at[at.length-1]=i;else x.push(t),at.push(i)}return[x,at]};
  const m=phone(),[x,at]=cut(m?6:3),[X3,A3]=cut(3),R=Math.round,GY='#8D99A6',r0=v=>v==null?'–':String(R(v)||0),qt=v=>A3.map(i=>v[i]),all=qt(I.all);
- /* v 비율, b 300명 이상, l 300명 미만, p 지금, o 1년 전, pk 최고. 묶음은 화면에 보이는 정수로 나눈다 */
- const E=Object.entries(I.s).filter(([k,q])=>k!='서비스·기타'&&q[3]>=20).map(([k,q])=>{const v=qt(q[0]);return{n:k,r:q[0],v,b:qt(q[1]),l:qt(q[2]),c:q[3],k:q[4],p:v.at(-1),o:v.at(-5),pk:Math.max(...v.map(z=>z??0))}}).sort((a,b)=>b.p-a.p);
+ /* v 비율, b 300명 이상, l 300명 미만, p 지금, pk 최고. 묶음은 화면에 보이는 정수로 나눈다 */
+ const E=Object.entries(I.s).filter(([k,q])=>k!='서비스·기타'&&q[3]>=20).map(([k,q])=>{const v=qt(q[0]);return{n:k,r:q[0],v,b:qt(q[1]),l:qt(q[2]),c:q[3],k:q[4],p:v.at(-1),pk:Math.max(...v.map(z=>z??0))}}).sort((a,b)=>b.p-a.p);
  const hot=s=>R(s.p)>=40,was=s=>!hot(s)&&R(s.pk)>=50,G=[['지금 핫한',Y,hot],['괜찮은','#7FC97F',s=>!was(s)&&R(s.p)>=25],['한때 핫했던',O,was],['애매','#aab4be',s=>R(s.p)>=15],['별로',GY,s=>1]].map(([t,c,f],i)=>({t,c,f,L:[],shut:i>2}));
  E.forEach(s=>G.find(g=>g.f(s)).L.push(s));
  /* 왼쪽 목록에서 업종을 누르면 그 업종의 차트와 회사 명단, 묶음 이름을 누르면 묶음 안 업종을 한 차트에 겹쳐서. 접어 둔 묶음은 누르면 편다 */
- const w=$('<div class="trend"><div class="card pk"><div class="hd"><span>(단위: %)</span><em>지금</em><em>1년 전</em></div></div><div class="big"></div></div>'),lst=w.firstChild,bigc=w.lastChild;p.append(w);
+ const w=$('<div class="trend"><div class="card pk"><div class="hd"><span></span>(단위: %)</div></div><div class="big"></div></div>'),lst=w.firstChild,bigc=w.lastChild;p.append(w);
  const B1=[],has=new Map(D.co.map(c=>[c.n,c]));let now;
- G.filter(g=>g.L.length).forEach(g=>{const h=$(`<button class="gh"><i style="background:${g.c}"></i>${g.t}${g.shut?`<b>${g.L.length}개</b>`:''}</button>`);lst.append(h);B1.push([h,g]);g.L.forEach(s=>{const r=$(`<button class="rw"><span>${s.n}</span><em>${r0(s.p)}</em><em>${r0(s.o)}</em></button>`);r.g=g;r.hidden=g.shut;lst.append(r);B1.push([r,s])})});
+ G.filter(g=>g.L.length).forEach(g=>{const h=$(`<button class="gh"><i style="background:${g.c}"></i>${g.t}${g.shut?`<b>${g.L.length}개</b>`:''}</button>`);lst.append(h);B1.push([h,g]);g.L.forEach(s=>{const r=$(`<button class="rw"><span>${s.n}</span><em>${r0(s.p)}</em></button>`);r.g=g;r.hidden=g.shut;lst.append(r);B1.push([r,s])})});
  const T='직원 10% 이상 늘린 회사 비율 <span>(단위: %)</span>',key=L=>`<div class="ky">${L.map(([t,c])=>`<b style="color:${c}">${t}</b>`).join('')}</div>`,src=`<div class="src">자료: ${SRC}</div>`;
  const show=k=>{if(k==now)return;now=k;const on=k.L;
   B1.forEach(([b,q])=>{b.classList.toggle('on',q==k);b.setAttribute('aria-pressed',String(q==k))});
