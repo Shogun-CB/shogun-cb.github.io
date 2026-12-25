@@ -430,12 +430,6 @@ def fine(e, r, known, T):
 
 
 # ---------- 고르기 ----------
-# 첫 화면에서 견주는 큰 업종. 세부 업종(themes.json)을 묶는다. 어디에도 없는 세부 업종은 첫 화면에만 안 나온다
-BIG = {"AI 소프트웨어": "AI 소프트웨어", "화장품·피부미용": "화장품|피부미용기기·필러", "반도체": "반도체 소재·부품|반도체 패키징·테스트|반도체 장비|반도체 제조·기타|AI·반도체 설계|PCB·기판",
-       "방산·로봇·조선": "방산·항공우주|로봇|조선·기자재", "전력기기·전기공사": "전력기기·전선|설비·전기공사",
-       "인터넷·IT서비스": "플랫폼·앱|기업용 소프트웨어|클라우드·호스팅|이커머스·쇼핑앱|보안|결제·핀테크|IT서비스",
-       "게임·콘텐츠": "게임|K팝·엔터|영상·웹툰", "바이오·의료": "바이오 신약·CDMO|체외진단·유전체|임상시험 대행|의료 AI·디지털헬스|의료기기|임플란트·치과|제약",
-       "금융": "은행·카드|보험|증권·자산운용|금융 기타", "소비·유통": "식품|외식·급식|패션|백화점·마트·편의점|생활용품·기타 소비재|가전·렌탈|가구·인테리어|호텔·여행·레저|명품"}
 TREND = "2016-11"      # 업종별 추이가 시작하는 달. 자료가 2015-11부터라 1년 전과 견줄 수 있는 첫 달
 
 
@@ -478,8 +472,8 @@ def show(name):
 
 
 def trend(P, R, known, n):
-    """업종마다 직원을 1년 새 10% 이상 늘린 회사의 비율. TREND 부터 지금까지 달마다, 상장·비상장을 합쳐 회사 한 곳을 한 표로 센다
-    s: {업종: [[비율(%)], [1년 전 300명 이상이던 회사만], [300명 미만이던 회사만], 견준 회사 수, 늘린 회사 수, 대표 회사]}, big: {큰 업종: [비율]}, all: 전체 비율, co: {업종: [[회사, 직원 수, 1년 전, 상장이면 1]]}
+    """업종마다 직원을 1년 새 10% 이상 늘린 회사와 줄인 회사의 비율. TREND 부터 지금까지 달마다, 상장·비상장을 합쳐 회사 한 곳을 한 표로 센다
+    s: {업종: [[늘린 비율(%)], [줄인 비율], 견준 회사 수, 늘린 회사 수, 줄인 회사 수, 대표 회사]}, all: 전체 [[늘린 비율], [줄인 비율]], co: {업종: [[회사, 직원 수, 1년 전, 상장이면 1]]}
     지금이나 1년 전에 50명 이상인 회사만. 한 달에 25% 넘게 뛰거나 20% 넘게 준 회사는 합병·분할일 때가 많아 그 해에는 뺀다. 열 곳이 안 되면 빈칸"""
     A, B, C, T = {}, {}, defaultdict(list), themes()
     for e in P:
@@ -487,29 +481,25 @@ def trend(P, R, known, n):
         if (e["code"] and not r) or key in known.get("skip", []):
             continue
         kind = fine(e, r, known, T)
-        a = A.setdefault(kind, [[[0, 0] for _ in range(n)] for _ in range(2)])   # 300명 이상, 미만마다 [늘린 회사, 견준 회사]
+        a = A.setdefault(kind, [[0, 0, 0] for _ in range(n)])   # [늘린 회사, 줄인 회사, 견준 회사]
         for m in range(min(n, len(v) - 12)):
             w = v[m:m + 13]
             if not w[0] or not w[12] or max(w[0], w[12]) < FLOOR or any(x and y and not .8 < x / y < 1.25 for x, y in zip(w, w[1:])):
                 continue
-            q = a[w[12] < 300][n - 1 - m]
+            q = a[n - 1 - m]
             q[0] += w[0] * 10 >= w[12] * 11
-            q[1] += 1
+            q[1] += w[0] * 10 <= w[12] * 9
+            q[2] += 1
             if not m:
                 C[kind].append([known.get("name", {}).get(key) or (r["Name"] if r else show(e["name"])), w[0], w[12], int(bool(r))])
                 B[id(C[kind][-1])] = math.log10(w[0]) + .25 * known.get("star", {}).get(key, 0) + .3 * bool(r)
-    sh = lambda L: [round(x / y * 100, 1) if y >= 10 else None for x, y in L]
-    both = lambda L: [[sum(x) for x in zip(*q)] for q in zip(*L)]
-    S = {k: [sh(both(a)), sh(a[0]), sh(a[1]), *both(a)[-1][::-1]] for k, a in A.items()}
+    sh = lambda L: [[round(q[i] / q[2] * 100, 1) if q[2] >= 10 else None for q in L] for i in (0, 1)]
+    S = {k: [*sh(a), a[-1][2], a[-1][0], a[-1][1]] for k, a in A.items()}
     for c in C.values():
         c.sort(key=lambda x: (-x[1] / x[2], x[0]))
     for k in S:                           # 대표 회사: 직원이 많고 이름난 곳부터 다섯 곳. co 에서 몇 번째인지
         S[k].append(sorted(range(len(C[k])), key=lambda i: -B[id(C[k][i])])[:5])
-    lost = [k for q in BIG.values() for k in q.split("|") if k not in A]
-    if lost:
-        raise RuntimeError(f"BIG 에 적힌 세부 업종이 없음: {lost}")
-    big = {b: sh(both([both(A[k]) for k in q.split("|")])) for b, q in BIG.items()}
-    return {"s": S, "big": big, "all": sh(both([both(a) for a in A.values()])), "co": C}
+    return {"s": S, "all": sh([[sum(x) for x in zip(*q)] for q in zip(*A.values())]), "co": C}
 
 
 def pick(to, P, L, known, talk=False):

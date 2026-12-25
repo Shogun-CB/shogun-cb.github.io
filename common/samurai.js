@@ -35,6 +35,7 @@ function pack(o,a,b,cap,ex=0){
  return{...o,nm,of,bin,x,s:o.s.map(s=>({...s,v:use.map(l=>val(s.v,l)),fc:s.fc==null?s.fc:bin(s.fc)})),fc:o.fc==null?o.fc:bin(o.fc),cut:o.cut==null?o.cut:bin(o.cut),part:pb>=0&&pb<x.length&&lone(pb)?pb:o.lastq&&nm=='분기별'&&b==o.x.length-1&&of.at(-1).length<3?x.length-1:-1,ev:(o.ev||[]).map(([i,n])=>[bin(i),n])}}
 /* solo: 마우스를 올린 선(또는 위쪽 이름)만 남기고 나머지는 흐리게. 남은 선은 모든 숫자를 단다 */
 /* yr: 켜진 선이 넷 이상이면 숫자를 해마다 같은 분기에만 단다 */
+/* hue: 막대 숫자를 막대 색으로 단다. 0보다 작은 막대는 s.neg 색. 폰에서 막대가 많으면 숫자를 해마다 같은 분기에만 */
 /* slim: 두 줄로 나란히 놓는 작은 차트. 글자와 숫자를 폰 크기로 그리고, 높이는 그 값에 묶어 옆 차트와 맞춘다 */
 function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.top?O.top:O.slim&&!phone()?O.slim:TALL; /* top: 높이 한도를 직접 정한다 */if(O.bar)O.all??=1;O.s.forEach(s=>{if(s.v.fc!=null){s.fc??=s.v.fc;s.gd=1}}); /* gd: 회사 가이던스(guide.js) */let o=O;
  const n=o.x.length,grp=groups[o.grp||Symbol()]??={a:0,b:0,init:0,list:[]};if(o.grp)groups[o.grp]=grp;
@@ -77,9 +78,9 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.top?O.top:O.slim
   const S=on().sort((p,q)=>!dim(p)-!dim(q)),ends=[],todo=[];let far=0;
   const segs=[];
   S.forEach(s=>{let d='',d2='',d3='',pen='M',last;if(dim(s)){for(let i=a;i<=b;i++){if(s.v[i]==null){pen='M';continue}d+=pen+X(i).toFixed(1)+','+y(s.v[i]).toFixed(1);pen='L';last=i}if(last!=null)ends.push([y(s.v[last]),s,last]);h+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${m?1.4:2}" opacity=".16"/>`;return}for(let i=a;i<=b;i++){const v=s.v[i];if(v==null){if(!o.join)pen='M';continue}if(i===o.cut)pen='M';
-    if(bar){const bw=step*.74;h+=`<rect class="p" data-i="${i}" x="${X(i)-bw/2}" width="${bw}" y="${Math.min(y(v),y(0))}" height="${Math.max(1,Math.abs(y(0)-y(v)))}" fill="${s.c}"${i===o.part?' opacity=".5"':s.gd&&i>=s.fc?` fill-opacity=".3" stroke="${s.c}" stroke-width="${m?1.2:1.8}" stroke-dasharray="${m?'3 2':'5 3'}"`:''}/>`}
+    if(bar){const bw=step*.74;h+=`<rect class="p" data-i="${i}" x="${X(i)-bw/2}" width="${bw}" y="${Math.min(y(v),y(0))}" height="${Math.max(1,Math.abs(y(0)-y(v)))}" fill="${v<0&&s.neg||s.c}"${i===o.part?' opacity=".5"':s.gd&&i>=s.fc?` fill-opacity=".3" stroke="${s.c}" stroke-width="${m?1.2:1.8}" stroke-dasharray="${m?'3 2':'5 3'}"`:''}/>`}
     else{const F=o.fc!=null&&i>=o.fc||s.fc!=null&&i>=s.fc,pt=X(i).toFixed(1)+','+y(v).toFixed(1);if(F)d2+=pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L${pt}`:'M'+pt;else if(i===o.part)d3=(pen=='L'?`M${X(last).toFixed(1)},${y(s.v[last]).toFixed(1)}L`:'M')+pt;else d+=pen+pt;if(pen=='L')segs.push([X(last),y(s.v[last]),X(i),y(v),s]);pen='L';top+=`<circle class="p" data-i="${i}" cx="${X(i)}" cy="${y(v)}" r="${m?(N>26?2.2:3):N>40?3:4.3}" ${F?`fill="#161d25" stroke="${s.c}" stroke-width="${m?1.4:2}"`:`fill="${s.c}" stroke="#161d25" stroke-width="1.3"`}${i===o.part?' opacity=".5"':''}/>`}
-    last=i;if(!(o.yr&&!me.solo&&S.length>3&&(b-i)%4))todo.push([i,v,s])}
+    last=i;if(!((o.yr&&!me.solo&&S.length>3||o.hue&&m&&N>26)&&(b-i)%4))todo.push([i,v,s])}
    if(d)h+=`<path d="${d}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-linejoin="round"/>`;
    if(d3)h+=`<path d="${d3}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" opacity=".5"/>`;
    if(d2)h+=`<path d="${d2}" fill="none" stroke="${s.c}" stroke-width="${m?2.3:3.2}" stroke-dasharray="${m?'4 3':'7 5'}"/>`;
@@ -108,7 +109,7 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.top?O.top:O.slim
   const place=list=>{const n0=box.length;let out='',cost=0,far=0;list.forEach(([i,v,s])=>{const{big,tx,zz,W,hh}=sz([i,v,s]),g=m?5:8,sd=bar?0:side(i,v);let best,bs=99;
     const cand=bar?[[0,v<0?hh+4:-5],...(o.all?[[0,(v<0?sink:lift)(i,v,W,hh,box)]]:[])]:[[0,-g],[0,g+hh],[W*.45,-g],[-W*.45,-g],[W*.45,g+hh],[-W*.45,g+hh],[0,-g-hh*1.1],[0,g+hh*2.1],...(o.all?[[W*.5,-g-hh*1.1],[-W*.5,-g-hh*1.1],[W*.5,g+hh*2.1],[-W*.5,g+hh*2.1],[0,-g-hh*2.3],[0,g+hh*3.3],[0,-g-hh*3.5],[0,g+hh*4.5]]:[])];
     cand.forEach(([dx,dy],k)=>{const cx=Math.min(X(i)+dx,w-r+W/2,w-W/2-1),by=y(v)+dy,q=[cx-W/2-(bar?.5:1.5),by-hh-1,cx+W/2+(bar?.5:1.5),by+1];if(q[1]<0||q[3]>H-bt+3||hit(q)||(o.all&&names&&q[2]>w-r+(m?11:17)))return;const sc=k*.35+(bar?0:cross(q)*1.5+(k>5?2:0)+(k>9?9:0)+(sd&&(sd>0)!=(dy<0)?.8:0));if(sc<bs){bs=sc;best=[cx,by,q,k]}});if(!bar&&(!best||best[3]>5))far++;cost+=best?bs:12;
-    if(!best)return;box.push(best[2]);out+=`<text x="${best[0]}" y="${best[1]}" text-anchor="middle" font-size="${zz}" font-weight="800" fill="${bar?(big?Y:'#fff'):s.c}" stroke="#161d25" stroke-width="3.5" paint-order="stroke">${tx}</text>`});box.length=n0;return{out,cost,far}};
+    if(!best)return;box.push(best[2]);out+=`<text x="${best[0]}" y="${best[1]}" text-anchor="middle" font-size="${zz}" font-weight="800" fill="${bar&&!o.hue?(big?Y:'#fff'):v<0&&s.neg||s.c}" stroke="#161d25" stroke-width="3.5" paint-order="stroke">${tx}</text>`});box.length=n0;return{out,cost,far}};
   /* 선 숫자 자리: 점마다 위·아래·옆 후보를 두고, 선이나 남의 점을 덮는 만큼 벌점을 준다. 모든 숫자를 놓고 겹치는 것부터 옮겨 가며 벌점 합이 가장 작은 배치를 고른다 */
   const solve=()=>{const wd=N>24&&S.length>1,g=m?4:7,lim=names?w-r+(m?11:17):w-1,dots=todo.map(([i,v,s])=>[X(i),y(v),s]);
    const L=list.map(([i,v,s])=>{const k=sz([i,v,s]),{W,hh}=k,px=X(i),py=y(v),sd=side(i,v),C=[],sg=segs.filter(e=>e[2]>px-W*1.15-3&&e[0]<px+W*1.15+3),dt=dots.filter(e=>Math.abs(e[0]-px)<W*1.15+5);
@@ -145,8 +146,8 @@ function chart(card,O){const tiny=()=>O.slim||phone(),TOP=()=>O.top?O.top:O.slim
  svg.ondblclick=()=>{grp.a=0;grp.b=n-1;fit()};
  const clr=()=>{tip.style.display='none';svg.querySelector('.cur')?.setAttribute('opacity',0);svg.querySelectorAll('.p[data-f]').forEach(c=>{c.setAttribute('fill',c.dataset.f);delete c.dataset.f})};
  const show=i0=>{clr();const i=o.nm?o.bin(i0):i0;if(i<0||i>=o.x.length)return;const hv=on().filter(s=>s.v[i]!=null&&!dim(s));if(!hv.length)return;const c=svg.querySelector('.cur');c.setAttribute('x',X(i)-M.step/2);c.setAttribute('opacity',.1);
-  svg.querySelectorAll(`.p[data-i="${i}"]`).forEach(c=>{c.dataset.f=c.getAttribute('fill');c.setAttribute('fill',Y)});
-  tip.innerHTML=o.x[i]+(o.fc!=null&&i>=o.fc?' 전망':i===o.part?' 집계 중':'')+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.c}">${s.n} ${s.fc!=null&&i>=s.fc?s.gd?'가이던스 ':'추정 ':''}${(f.tip||f)(s.v[i])}${/\d$/.test(f(s.v[i]))?o.u||'':''}</span>`).join('');tip.style.display='block';
+  svg.querySelectorAll(`.p[data-i="${i}"]`).forEach(c=>{c.dataset.f=c.getAttribute('fill');c.setAttribute('fill',o.hue?'#fff':Y)});
+  tip.innerHTML=o.x[i]+(o.fc!=null&&i>=o.fc?' 전망':i===o.part?' 집계 중':'')+hv.sort((p,q)=>q.v[i]-p.v[i]).map(s=>`<br><span style="color:${s.v[i]<0&&s.neg||s.c}">${s.n} ${s.fc!=null&&i>=s.fc?s.gd?'가이던스 ':'추정 ':''}${(f.tip||f)(s.v[i])}${/\d$/.test(f(s.v[i]))?o.u||'':''}</span>`).join('');tip.style.display='block';
   const R=svg.getBoundingClientRect(),px=X(i)/M.w*R.width,W=tip.offsetWidth;tip.style.top='6px';tip.style.left=Math.max(0,Math.min(R.width-W,px>R.width/2?px-W-14:px+14))+'px'};
  if(O.solo){const set=n=>{if(n===undefined||n==me.solo||on().length<2&&!n)return;me.solo=n;paint()},mv=e=>{const R=svg.getBoundingClientRect(),k=M.w/R.width;set(me.at((e.clientX-R.left)*k,(e.clientY-R.top)*k))};
   svg.addEventListener('pointermove',mv);svg.addEventListener('pointerdown',mv);svg.addEventListener('pointerleave',e=>e.pointerType=='mouse'&&set(null));
