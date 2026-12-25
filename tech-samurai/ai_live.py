@@ -6,6 +6,7 @@ sdk    파이썬 공식 저장소 내려받기 기록(ClickHouse 공개 창고 C
 rent   GPU 세대별 값: 아마존 공식 요금표의 지난 판(17년 10월~)과, 스카이파일럿이 받아 둔 람다 요금표의 깃 기록(23년 1월~)
 gpuw   GPU 종류별 대여료: GetDeploying (CC BY 4.0). 1년만 주므로 쌓아 간다
 arena  LM아레나 글쓰기 순위: 회사별 가장 높은 점수 (CC BY 4.0)
+media  LM아레나 그림·영상 순위: 회사별 가장 높은 점수 (CC BY 4.0)
 grid   미국 에너지정보청: 버지니아 도미니언 구역 전력 수요 (시간별 → 하루 평균 → 달 평균)
 사용: python3 ai_live.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다
 """
@@ -193,6 +194,32 @@ def arena(d):
     d["arena"] = {"x": x, "v": {n: [raw.get(m, {}).get(n) for m in x] for n in LAB}, "raw": raw}
 
 
+ORG = {"openai": "오픈AI", "google": "구글", "meta": "메타", "microsoft-ai": "마이크로소프트", "microsoft": "마이크로소프트", "xai": "xAI", "bytedance": "바이트댄스",
+       "kling": "콰이쇼우", "alibaba": "알리바바", "minimax": "미니맥스", "tencent": "텐센트", "bfl": "블랙포레스트랩스", "reve": "리브", "luma-ai": "루마", "recraft": "리크래프트",
+       "ideogram": "아이디오그램", "skyreel": "스카이릴스", "runway": "런웨이", "baidu": "바이두", "amazon": "아마존", "pixverse": "픽스버스"}
+
+
+def media(d):
+    """그림·영상 만드는 AI. 이번 달 점수가 높은 회사 8곳만 담는다. 앞 4곳을 먼저 보인다"""
+    import pyarrow.parquet as pq
+    out = d.get("media", {})
+    for name, sub, first in (("img", "text_to_image", "2025-01"), ("vid", "text_to_video", "2025-08")):
+        b = get("https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/%s/full-00000-of-00001.parquet" % sub, timeout=240)
+        s = collections.defaultdict(lambda: collections.defaultdict(dict))
+        for q in pq.read_table(io.BytesIO(b)).to_pylist():
+            o, k = str(q["organization"] or "").strip(), str(q["leaderboard_publish_date"])[:10]
+            if q["category"] != "overall" or not o: continue
+            n = ORG.get(o.lower(), o)
+            s[k[:7]][k][n] = max(s[k[:7]][k].get(n, 0), round(float(q["rating"])))
+        fresh(max(k for m in s.values() for k in m), 45, "LM아레나 " + sub)
+        raw, x = dict(out.get(name, {}).get("raw", {})), months(first, max(s))
+        for m in x:
+            if m in s and (m not in raw or m in x[-2:]): raw[m] = s[m][max(s[m])]
+        top = sorted(raw[x[-1]], key=lambda n: -raw[x[-1]][n])[:8]
+        out[name] = {"x": x, "v": {n: [raw.get(m, {}).get(n) for m in x] for n in top}, "raw": raw}
+    d["media"] = out
+
+
 # ---------- 전력 ----------
 def grid(d):
     m = dict(d.get("grid", {}).get("raw", {}))
@@ -262,7 +289,7 @@ def git(d):
 def main():
     raw = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else "{}"
     bad = []
-    for name in sys.argv[1:] or ["sdk", "rent", "gpuw", "arena", "grid", "git"]:
+    for name in sys.argv[1:] or ["sdk", "rent", "gpuw", "arena", "media", "grid", "git"]:
         d = json.loads(raw)
         try:
             globals()[name](d)
