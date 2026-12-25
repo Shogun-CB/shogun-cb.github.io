@@ -38,6 +38,7 @@ tst     어드반테스트 분기 발표 자료, 미국 증권거래위원회 �
 hdd     미국 증권거래위원회 10-Q·10-K: 시게이트 하드디스크 출하 용량(엑사바이트)
 dello   델 투자자 자료실의 실적 발표 자료와 콜 원고: 델 AI 서버 수주잔고·신규 주문·출하
 eme     미국 증권거래위원회 10-Q·10-K, 엠코 실적 발표 자료: 엠코 데이터센터·통신 공사 매출과 수주잔고
+anet    미국 증권거래위원회 공시 원자료(XBRL): 아리스타 이연매출과 구매 약정
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
 metad   미국 증권거래위원회 8-K·10-Q: 메타 광고 매출, 광고 노출 수·평균 단가 증감률
 gads    미국 증권거래위원회 10-Q: 구글 검색 광고 클릭 수·클릭당 단가 증감률, 검색 매출
@@ -2221,9 +2222,28 @@ def eme(d, raw):
     d["emeb"] = keep(d.get("emeb"), table({"수주잔고": G}, 1), "emeb")
 
 
+def anet(d, raw):
+    """아리스타 이연매출(단기+장기)과 구매 약정. 공시 원자료(XBRL)의 분기 말 금액"""
+    G = {}
+    for n, tags in (("이연매출", ("ContractWithCustomerLiability", "DeferredRevenue")), ("구매 약정", ("PurchaseCommitmentRemainingMinimumAmountCommitted",))):
+        s = {}
+        for tag in tags:
+            for z in concept(1596532, tag):
+                # 22년 초까지는 같은 이름에 작은 '기타 계약 부채'도 섞여 있어 가장 큰 것이 이연매출이다
+                if z["end"] >= "2018-03-01": s[cal(z["end"])] = max(s.get(cal(z["end"]), 0), z["val"])
+        miss = [k for k in range(qkey("1Q18"), max(map(qkey, s)) + 1) if k not in set(map(qkey, s))] if s else ["전부"]
+        if miss: raise RuntimeError("아리스타 %s 빠진 분기가 있음 %s" % (n, miss))
+        for q in s:
+            p = next((s[k] for k in s if qkey(k) == qkey(q) - 1), None)
+            if p and not p / 2.5 < s[q] < p * 2.5: raise RuntimeError("아리스타 %s %s 앞 분기와 크게 다름 %s → %s" % (n, q, p, s[q]))
+        G[n] = s
+    if max(map(qkey, G["이연매출"])) != max(map(qkey, G["구매 약정"])): raise RuntimeError("아리스타 두 숫자의 마지막 분기가 다름")
+    d["anet"] = keep(d.get("anet"), table(G), "anet")
+
+
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
@@ -2238,7 +2258,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
