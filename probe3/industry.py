@@ -71,7 +71,7 @@ seg     미국 증권거래위원회 공시 원자료(XBRL): 데이터센터 매
 지난 달까지 다 받아 둔 느린 자료(us·tw·plant)의 원본 합계는 industry_raw.json 에 쌓는다.
 사용: python3 industry.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다. 새 숫자가 제때 안 나오면 실패로 남긴다
 """
-import collections, concurrent.futures, csv, datetime, html, io, json, os, re, statistics, sys, tarfile, time, urllib.error, urllib.parse, urllib.request, zipfile
+import calendar, collections, concurrent.futures, csv, datetime, html, io, json, os, re, statistics, sys, tarfile, time, urllib.error, urllib.parse, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -1518,6 +1518,36 @@ def webs(d, raw):
     d["webs"] = {"x": x, "v": {n: [None if dip(v, i) else a for i, a in enumerate(v)] for n, v in t.items()}}
 
 
+VGW = {"anthropic": "앤트로픽", "openai": "오픈AI", "google": "구글", "zai": "지푸", "moonshotai": "문샷", "deepseek": "딥시크", "spacexai": "xAI"}
+
+
+def spend(d, raw):
+    """버셀 AI 게이트웨이를 거친 AI 사용액의 회사별 비중. 금액 없이 하루 비중만 공개해 날마다의 비중을 달별로 평균한다. 맨 끝 날은 덜 모였을 수 있어 뺀다"""
+    R, day = raw.setdefault("spend", {}), {}
+    j = json.loads(get("https://vercel.com/api/ai/leaderboard-export?dataset=labs&modality=all&from=2025-10-01", timeout=180))
+    if j["license"] != "CC-BY-4.0": raise RuntimeError("AI 사용액 비중: 이용 조건이 바뀜 " + j["license"])
+    for r in j["rows"]:
+        if r["metric"] == "spend" and r["modality"] == "all": day.setdefault(r["date"], {})[r["name"]] = r["share_percent"]
+    del day[max(day)]
+    end, by = max(day), collections.defaultdict(list)
+    if end < (NOW - datetime.timedelta(days=5)).strftime("%Y-%m-%d"): raise RuntimeError("AI 사용액 비중: 새 날짜가 안 나옴 " + end)
+    for k, v in sorted(day.items()):
+        if abs(sum(v.values()) - 100) > 1: raise RuntimeError("AI 사용액 비중 %s: 더해서 100%%가 안 됨" % k)
+        by[k[:7]].append(v)
+    for m, a in by.items():
+        if m == end[:7] and int(end[8:]) < 7: continue               # 새 달은 이레가 모인 뒤부터
+        full = calendar.monthrange(int(m[:4]), int(m[5:]))[1] if m < end[:7] else int(end[8:])
+        if len(a) != full:
+            if m in R: continue
+            raise RuntimeError("AI 사용액 비중 %s: 하루가 빠짐 %d/%d" % (m, len(a), full))
+        R[m] = {n: round(sum(v.get(k, 0) for v in a) / full, 2) for k, n in VGW.items()}
+        big = {k: round(z) for k in {k for v in a for k in v} - set(VGW) for z in [sum(v.get(k, 0) for v in a) / full] if z >= 5}
+        if big: raise RuntimeError("AI 사용액 비중 %s: 차트에 없는 회사가 커짐 %s" % (m, big))
+    x = sorted(R)
+    if any(min(R[m][n] for n in ("앤트로픽", "오픈AI", "구글")) <= 0 for m in x): raise RuntimeError("AI 사용액 비중: 회사 이름이 바뀜")
+    d["spend"] = {"x": x, "v": {n: [R[m][n] for m in x] for n in VGW.values()}, "end": end}
+
+
 FED = "https://www.federalreserve.gov/monetarypolicy/"
 FEDD = ["Boston", "New York", "Philadelphia", "Cleveland", "Richmond", "Atlanta", "Chicago", "St. Louis", "Minneapolis", "Kansas City", "Dallas", "San Francisco"]
 FEDW = {"데이터센터": r"(?i:data[\s-]*cent(?:er|re)s?)\b", "AI": r"\bA\.?I\b|\b(?i:artificial[\s-]+intelligence)\b"}
@@ -2775,7 +2805,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "spend", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
