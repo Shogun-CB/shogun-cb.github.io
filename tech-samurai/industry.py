@@ -43,7 +43,7 @@ aph     미국 증권거래위원회 공시: 암페놀 신규 주문과 매출 (
 cls     미국 증권거래위원회: 셀레스티카 네트워크·서버 장비(CCS 부문) 매출
 cien    미국 증권거래위원회: 시에나 수주잔고
 rli     에포크 AI 벤치마크 묶음의 Remote Labor Index: 프리랜서 일감을 AI 가 끝낸 비율, 회사별 최고
-aei     앤트로픽 경제 지수(허깅페이스)와 오픈AI 시그널스: 클로드에 맡긴 일의 크기·직종, 업무 비중
+aei     앤트로픽 경제 지수(허깅페이스): 클로드에 맡긴 일의 크기와 직종
 mcp     공식 MCP 레지스트리: 처음 MCP 서버를 올린 사이트 수(한 달에 한 번만 받음)
 expl    미국 사이버보안청 vulnrichment 와 PoC-in-GitHub: 공격 코드가 공개된 취약점
 anet    미국 증권거래위원회 공시 원자료(XBRL): 아리스타 이연매출과 구매 약정
@@ -1707,7 +1707,7 @@ def epoch(d, raw):
         if k and not r["subfield"] and int(r["examined"]) >= 200: s[k][r["period"]] = 100 * int(r["acknowledged"]) / int(r["examined"])
     x = span("2023-01", min(max(v) for v in s.values()))
     d["paper"] = keep(d.get("paper"), {"x": x, "v": {n: [None if m not in s[n] else round(s[n][m], 1) for m in x] for n in N.values()}}, "paper")
-    s = collections.defaultdict(dict)                            # 그중 연구 자체(증명·아이디어·실험 설계)에 AI 를 썼다고 밝힌 논문
+    s = collections.defaultdict(dict)                            # 그중 연구 내용 자체에 AI 를 썼다고 밝힌 논문
     for r in rd(get(EP + "ai_research_use_cases_monthly.csv")):
         k = N.get((r["source"], r["field"]))
         if k and not r["subfield"] and r["use_case"] == "research" and int(r["examined"]) >= 200: s[k][r["period"]] = 100 * int(r["acknowledged"]) / int(r["examined"])
@@ -1784,7 +1784,7 @@ SOC = {"Computer and Mathematical": "컴퓨터·수학", "Educational Instructio
 
 
 def aei(d, raw):
-    """클로드에 맡기는 일(앤트로픽 경제 지수, CC BY)과 챗GPT 업무 비중(오픈AI 시그널스, CC BY 4.0). 클로드 파일은 2GB라 새 판이 나왔을 때만 줄 단위로 훑는다"""
+    """클로드에 맡기는 일(앤트로픽 경제 지수, CC BY). 파일이 2GB라 새 판이 나왔을 때만 줄 단위로 훑는다"""
     H = "https://huggingface.co/"
     j = json.loads(get(H + "api/datasets/Anthropic/EconomicIndex"))
     F = [f["rfilename"] for f in j["siblings"]]
@@ -1798,21 +1798,17 @@ def aei(d, raw):
             for l in t:
                 if ",GLOBAL,global,overall," in l:
                     c = l.split(",")
-                    if c[6] in ("human_only_time_mean", "use_case_work_pct"): S[c[6] + "|" + n][c[0][:7]] = float(c[7])
+                    if c[6] == "human_only_time_mean": S[c[6] + "|" + n][c[0][:7]] = float(c[7])
                 elif f == "claude_ai" and ",GLOBAL,global,soc_occupation,1,pct," in l:
                     c = next(csv.reader([l]))
                     if c[8] in SOC: S["soc|" + SOC[c[8]]][c[0][:7]] = float(c[7])
-        if len(S) != 4 + len(SOC): raise RuntimeError("항목이 빠짐 %s" % sorted(S))
+        if len(S) != 2 + len(SOC): raise RuntimeError("항목이 빠짐 %s" % sorted(S))
         raw["aei"] = {"sha": j["sha"], "v": S}
     S = raw["aei"]["v"]
-    z = zipfile.ZipFile(io.BytesIO(get("https://cdn.openai.com/signals/data-download-csv.zip", timeout=120)))
-    f = [n for n in z.namelist() if n.endswith("/share_of_messages_by_work_related_month.csv")][0]
-    G = {r["month"][:7]: 100 * float(r["share_of_messages"]) for r in csv.DictReader(io.StringIO(z.read(f).decode("utf-8"))) if r["work_related"] == "1"}
     def put(k, src, a, nd):
         x = span(a, max(m for v in src.values() for m in v))
         d[k] = keep(d.get(k), {"x": x, "v": {n: [None if m not in v else round(v[m], nd) for m in x] for n, v in src.items()}}, k)
     put("aeih", {n: S["human_only_time_mean|" + n] for n in ("클로드 채팅", "클로드 코드")}, "2024-04", 1)
-    put("aeiw", {"클로드": S["use_case_work_pct|클로드 채팅"], "챗GPT": G}, "2024-04", 1)
     put("aeis", {n: S["soc|" + n] for n in SOC.values()}, "2024-04", 1)
 
 
@@ -1873,7 +1869,7 @@ def expl(d, raw):
     for i, j in tarred("nomi-sec/PoC-in-GitHub", "master", r"/(CVE-\d+-\d+)\.json$"):
         for r in j:
             t = r["created_at"][:10]; R.append((i, t, r["owner"]["login"])); own[t[:7], r["owner"]["login"]] += 1
-    for i, t, o in R:                                            # 한 달에 30개 넘게 쏟아 내는 계정은 빈 저장소가 많아 뺀다
+    for i, t, o in R:                                            # 한 달에 30개 이상 쏟아 내는 계정은 빈 저장소가 많아 뺀다
         if own[t[:7], o] < 30: first[i] = min(t, first.get(i, "9"))
     D = datetime.date.fromisoformat
     for i, t in first.items():
@@ -2590,7 +2586,7 @@ def besi(d, raw):
 
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeiw": 4, "aeis": 4, "mcp": 2, "expl": 3, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 

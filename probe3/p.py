@@ -146,11 +146,12 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import csv,collections,statistics as S,datetime as D
-    b=I.get("https://patchwindow.com/data/cves.csv",headers={"User-Agent":"tech-samurai"},tries=1) if 0 else __import__("urllib.request").request.urlopen(__import__("urllib.request").request.Request("https://patchwindow.com/data/cves.csv",headers={"User-Agent":"tech-samurai"}),timeout=60).read()
-    R=list(csv.DictReader(io.StringIO(b.decode("utf-8-sig")))); print("|",len(R),R[0]); print("|",R[-1])
-    print("|",[k for k in R[0]])
-    for r in R[::150]: print("|",list(r.values())[:14])
-    k=[c for c in R[0]]
-    print("|",collections.Counter(str(r.get("confidence") or r.get("Confidence")) for r in R).most_common(8))
+    sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); import industry as I
+    for k in ("RPSGENAIUSAGESHAREWORK","RPSGENAIUSAGESHAREALL","RPSGENAIUSAGESHARE","RPSGENAIUSAGESHAREOVERALL","RPSGENAIUSAGESHARENONWORK","RPSGENAIASSISTWRKHRSALL"):
+        try: print("|",k,I.get("https://fred.stlouisfed.org/graph/fredgraph.csv?id="+k,tries=1).decode().replace("\n"," ; "))
+        except Exception as e: print("| ERR",k,str(e)[:80])
+    for u in ("https://fred.stlouisfed.org/release/tables?rid=1097","https://fred.stlouisfed.org/tags/series?t=artificial+intelligence","https://fred.stlouisfed.org/searchresults/?st=generative%20artificial%20intelligence","https://patchwindow.com/data/cves.csv"):
+        try:
+            b=I.get(u,tries=1).decode("utf-8","replace"); print("|",u,len(b),sorted(set(re.findall(r"RPSGENAI\w+",b)))[:60], re.findall(r"Copyright\w*:[^<]{0,40}",b)[:4])
+        except Exception as e: print("| ERR",u,str(e)[:80])
 globals()[sys.argv[1]]()
