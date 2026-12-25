@@ -1,8 +1,8 @@
-"""키차트사무라이 — 회사 하나를 차트 세 장으로.
+"""키차트사무라이 — 회사마다 주가를 움직이는 것만 차트 몇 장으로.
 
 실적·사업부·수주·주가는 어닝사무라이가 이미 모아 사이트에 올려 둔 것을 그대로 읽는다(새로 긁지 않는다, 키 없음).
-재고만 여기서 받는다: 미국 = SEC, 일본 = TDnet 결산단신 첨부 재무상태표(완제품).
-회사 추가는 companies.json 에 한 줄.
+재고와 설비투자만 여기서 받는다: 미국 = SEC, 일본 = TDnet 결산단신 첨부 재무상태표(완제품).
+회사 추가는 companies.json 에 한 줄, 깊은 화면은 deep/회사.json.
 """
 import io
 import json
@@ -186,56 +186,95 @@ def per_next(a, px, today):
     return px[1] / eps if eps and px else a["m"] / ni if ni and a.get("m") else None
 
 
-def deep(c, out, pts, d, inv, px, today):
-    """사람이 정리한 설명·연 1회 자료에, 매일 받는 숫자를 얹는다. N = 오늘이 든 분기까지."""
+CAPEX = {"마이크로소프트": (789019, "PaymentsToAcquirePropertyPlantAndEquipment"), "알파벳": (1652044, "PaymentsToAcquirePropertyPlantAndEquipment"),
+         "아마존": (1018724, "PaymentsToAcquireProductiveAssets"), "메타": (1326801, "PaymentsToAcquirePropertyPlantAndEquipment"),
+         "마이크론": (723125, "PaymentsToAcquirePropertyPlantAndEquipment")}
+
+
+def capex_us(cik, tag):
+    """현금흐름표 설비투자. 분기 값이 따로 없으면 누계끼리 뺀다."""
+    rows = json.loads(get(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/us-gaap/{tag}.json"))["units"]["USD"]
+    cum = {(r["start"], r["end"]): r["val"] for r in sorted(rows, key=lambda r: r["filed"]) if r["end"] > "2017-06"}
+    days = lambda a, b: (date.fromisoformat(b) - date.fromisoformat(a)).days
+    got = {}
+    for (s, e), v in cum.items():
+        if days(s, e) < 100:
+            got[ql(end_q(e))] = v
+        else:
+            prev = [x for (s2, e2), x in cum.items() if s2 == s and 80 < days(e2, e) < 100]
+            if prev and days(s, e) < 380:
+                got.setdefault(ql(end_q(e)), v - prev[0])
+    return {q: v for q, v in got.items() if qn(q) >= 0}
+
+
+def deep(c, out, pts, d, inv, px, capex, today):
+    """사람이 정리한 설명·공시에서 옮긴 숫자(s)에, 매일 받는 숫자(auto)를 얹는다. N = 오늘이 든 분기까지."""
     o = json.loads((HERE / f"deep/{c['k'].replace(':', '-')}.json").read_text(encoding="utf-8"))
-    k, n, s = c["k"], out["n"], o["s"]
+    k, n = c["k"], out["n"]
     N = max(n, qn(f"{(int(today[5:7]) - 1) // 3 + 1}Q{today[2:4]}") + 1)
     arr = lambda m: [m.get(ql(i)) for i in range(N)]
     rat = lambda a, b, m=100: [x / y * m if x is not None and y else None for x, y in zip(a, b)]
     yoy = lambda a: [(a[i] / a[i - 4] - 1) * 100 if i > 3 and a[i] is not None and (a[i - 4] or 0) > 0 else None for i in range(N)]
-    fyk = ("newn", "newr", "gv", "gr")
-    S = {x: v if x in fyk else arr(v) for x, v in s.items()}
-    fixed = S.get("op", [None] * N)            # 회사가 나중에 정정한 분기는 정정값이 먼저
-    S["rev"], S["op"] = line(pts, 1, N), [a if a is not None else b for a, b in zip(fixed, line(pts, 2, N))]
-    ytd = inv.get("cost_ytd", {}).get(k, {})
-    for q in sorted(ytd, key=qn):
-        i = qn(q)
-        before = [S["cogs"][i - j] for j in range(1, (i - o["fyq"]) % 4 + 1)]
-        if S["cogs"][i] is None and None not in before:
-            S["cogs"][i] = ytd[q] - sum(before)
-    S["inv"] = arr(inv[k])
-    S["revy"], S["opm"], S["invm"], S["cr"] = yoy(S["rev"]), rat(S["op"], S["rev"]), rat(S["inv"], S["cogs"], 3), rat(S["cogs"], S["rev"])
-    S["gm"], S["refay"] = [None if v is None else 100 - v for v in S["cr"]], yoy(S["refa"])
-    g = d["seg"][k]
-    S["glo"] = line(g["pts"], g["names"].index("글로벌 사업") + 1, N)
-    S["glosh"] = rat(S["glo"], S["rev"])
-    fx = d["fx"]["JPY"]
-    S["fxq"] = [fx.get(f"{2018 + i // 4}-{i % 4 * 3 + 3:02d}") for i in range(N)]
-    if out.get("px"):
-        S["px"][N - 1] = out["px"]["p"]
-        S["per"][N - 1] = out["px"]["p"] / o["eps"]
-    # 같은 유형 회사: 전부 어닝사무라이 값
-    o["cmp"], o["val"] = {}, []
+    ttm = lambda a: [sum(a[i - 3:i + 1]) if i > 2 and None not in a[i - 3:i + 1] else None for i in range(N)]
     end = lambda a: next((v for v in reversed(a) if v is not None), None)
-    for name, pk, home, _ in o["peers"]:
-        if home:
-            r, p = (line(d["fin"][pk]["points"], i, N) for i in (1, 2))
-            z = d["geo"][pk]
-            h = line(z["pts"], z["names"].index(home) + 1, N)
-            ov = [100 - v if v is not None else None for v in rat(h, r)]
-        else:
-            r, p, ov = S["rev"], S["op"], S["glosh"]
-        v = o["cmp"][name] = {"_ov": ov, "_ry": yoy(r), "_om": rat(p, r)}
-        o["val"].append([name, *map(end, v.values()), per_next(d["ann"].get(pk), px.get(pk), today)])
-    o["search"] = [[x, arr(v)] for x, v in o["search"]]
-    o["cats"] = [[x, arr(v)] for x, v in o["cats"]]
-    o["s"], o["N"] = S, N
+    S = {x: v if qn(next(iter(v))) is None else arr(v) for x, v in o["s"].items()}      # 분기가 아닌 시점 이름은 그대로 둔다
+    mix = lambda a, b: [x if x is not None else y for x, y in zip(a or [None] * N, b)]   # 옮겨 적은 값(정정·재분류)이 먼저
+
+    def table(kind, name):
+        z = d[kind][k]
+        return line(z["pts"], next(i for i, x in enumerate(z["names"]) if x == name or x.startswith(name + "(")) + 1, N)
+
+    def gm():
+        a, g = [None] * N, d["fin"][k]["gpm"]                 # 글자 하나 = 0.5%p 단위
+        for i, ch in enumerate(g[1], qn(g[0])):
+            if ch != "." and 0 <= i < N:
+                a[i] = (ord(ch) - 0x400) / 2
+        return a
+
+    def cogs():                                             # 새 결산단신에서 받은 누계 원가 - 앞 분기들
+        a, ytd = S["cogs"], inv.get("cost_ytd", {}).get(k, {})
+        for q in sorted(ytd, key=qn):
+            i = qn(q)
+            before = [a[i - x] for x in range(1, (i - o["fyq"]) % 4 + 1)]
+            if a[i] is None and None not in before:
+                a[i] = ytd[q] - sum(before)
+        return a
+
+    do = {"rev": lambda: line(pts, 1, N), "op": lambda: line(pts, 2, N), "gm": gm, "cogs": cogs, "inv": lambda: arr(inv[k]),
+          "seg": lambda x: table("seg", x), "geo": lambda x: table("geo", x), "sop": lambda x: table("sop", x), "ord": lambda x: table("ord", x),
+          "capex": lambda x: arr(capex[x]), "yoy": lambda x: yoy(S[x]), "ttm": lambda x: ttm(S[x]), "rat": lambda a, b, m=100: rat(S[a], S[b], m),
+          "sum": lambda *x: [sum(v) if None not in (v := [S[y][i] for y in x]) else None for i in range(N)],
+          "less": lambda a, b: [x - y if x is not None and y is not None else None for x, y in zip(S[a], S[b])]}
+    auto = {"rev": ["rev"], "op": ["op"], "revy": ["yoy", "rev"], "opm": ["rat", "op", "rev"], **o.pop("auto")}
+    for x, (f, *a) in auto.items():
+        S[x] = mix(S.get(x), do[f](*a))
+    if out["cur"] != "USD":
+        fx = d["fx"][out["cur"]]
+        S["fxq"] = [fx.get(f"{2018 + i // 4}-{i % 4 * 3 + 3:02d}") for i in range(N)]
+    # PER: 미국은 최근 네 분기 실제 EPS, 일본은 회사 예상 순이익 ÷ 주식 수
+    a, e4 = d["ann"].get(k) or {}, ((d["fin"][k].get("eps") or {}).get("done") or [])[-4:]
+    fc = d["fcst"].get(k) or {}
+    eps = sum(e["actual"] for e in e4) if len(e4) == 4 else fc["ni"] / (a["m"] / a["p"]) if fc.get("ni") and a.get("p") else o.get("eps")
+    if out.get("px") and "px" in S:
+        S["px"][N - 1] = out["px"]["p"]
+        if "per" in S:
+            S["per"][N - 1] = out["px"]["p"] / eps
+        if "psr" in S:
+            S["psr"][N - 1] = out["px"]["cap"] / end(ttm(S["rev"]))
+    # 같은 유형 회사 표: 전부 어닝사무라이 값
+    o["val"] = []
+    for name, pk, _ in o.get("peers", []):
+        r, p = (line(d["fin"][pk]["points"], i, N) for i in (1, 2))
+        o["val"].append([name, end(yoy(r)), end(rat(p, r)), per_next(d["ann"].get(pk), px.get(pk), today)])
+    used = set(re.findall(r'"(\w+)"|\{(\w+)\|', json.dumps([o["sections"], o.get("stacks")])))
+    used = {x for t in used for x in t}
+    used |= {x + "y" for x in used} | set(re.findall(r"\{(\w+)\|", json.dumps(o))) | {"rev", "fxq"}
+    o["s"], o["N"] = {x: v for x, v in S.items() if x in used}, N
     return json.loads(json.dumps(o), parse_float=lambda v: round(float(v), 2))
 
 
 # ── 회사 하나 ──────────────────────────────────────────────────
-def company(c, d, px, inv, names, today):
+def company(c, d, px, inv, names, capex, today):
     k = c["k"]
     fin = d["fin"][k]
     pts = [p for p in fin["points"] if qn(p[0]) is not None and p[1] is not None]
@@ -279,7 +318,7 @@ def company(c, d, px, inv, names, today):
     if nxt:
         out["next"] = min(nxt)
     if (HERE / f"deep/{k.replace(':', '-')}.json").exists():
-        out["deep"] = deep(c, out, pts, d, inv, px, today)
+        out["deep"] = deep(c, out, pts, d, inv, px, capex, today)
     return out
 
 
@@ -304,11 +343,17 @@ def main():
         inv_jp(inv, {c["k"][3:] for c in cfg if c["third"] == "inv" and c["k"].startswith("jp:")})
     except Exception as e:
         print("! 재고(TDnet)", e)
+    capex = read_json("data/capex.json", {})
+    for x, a in CAPEX.items():
+        try:
+            capex.setdefault(x, {}).update(capex_us(*a))
+        except Exception as e:
+            print("! 설비투자(SEC)", x, e)
     prev = {c["k"]: c for c in read_json("data/site.json", {}).get("cos", [])}
     cos, bad = [], 0
     for c in cfg:
         try:
-            o = company(c, d, px, inv, names, today)
+            o = company(c, d, px, inv, names, capex, today)
             if c["k"] in prev and prev[c["k"]]["n"] > o["n"]:
                 raise ValueError("분기가 지난번보다 줄었음")
         except Exception as e:                          # 한 회사가 깨져도 나머지는 갱신, 그 회사는 지난번 화면 그대로
@@ -322,6 +367,7 @@ def main():
     dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     site = dump({"day": today, "cos": cos})
     (HERE / "data/inv.json").write_text(json.dumps(inv, ensure_ascii=False, indent=0), encoding="utf-8")
+    (HERE / "data/capex.json").write_text(json.dumps(capex, ensure_ascii=False, indent=0), encoding="utf-8")
     (HERE / "data/site.json").write_text(site, encoding="utf-8")
     t = (HERE / "template.html").read_text(encoding="utf-8")
     (HERE / "index.html").write_text(t.replace("__DATA__", site.replace("</", "<\\/")), encoding="utf-8")
