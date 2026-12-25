@@ -1,0 +1,2 @@
+::warning::besi 갱신 실패 (기존 값 유지): RuntimeError("베시 빠진 분기가 있음 ['4Q20']")
+::error::besi 갱신 실패 (기존 값 유지): RuntimeError("베시 빠진 분기가 있음 ['4Q20']")
