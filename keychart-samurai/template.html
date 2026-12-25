@@ -14,7 +14,7 @@ header{border-bottom:1px solid var(--ln)}header>div{max-width:1060px;margin:auto
 .day{font-size:16px;white-space:nowrap}
 main{max-width:1060px;margin:auto;padding:26px 20px 40px}
 /* 목록 */
-.list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.sec:first-child{margin-top:0}.list{margin-top:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .card{display:block;background:#161d25;border:1px solid var(--ln);padding:18px 20px 14px}.card:hover{border-color:var(--yel)}
 .card b{font-size:20px;font-weight:800;color:var(--yel)}.card small{font-size:16px;margin-left:8px}
 .card p{margin:2px 0 10px;font-size:24px;font-weight:800;line-height:1.35;word-break:keep-all}
@@ -143,7 +143,7 @@ function driver(P){const L=P[0][1].length;let e=L-1;while(e>0&&P.every(p=>N0(p[1
  const d=live.map(p=>[p[0],p[1][e]-p[1][e-4]]),t=P.reduce((s,p)=>s+(p[1][e]||0)-(p[1][e-4]||0),0),top=d.reduce((a,b)=>(t>0?b[1]>a[1]:b[1]<a[1])?b:a),sh=Math.round(top[1]/t*100);
  if(t<=0)return`가장 많이 줄어든 곳은 ${top[0]}`+at;
  return(sh>100?`${j(top[0],'이','가')} 성장을 이끌고, 나머지는 합쳐서 줄어듦`:`늘어난 매출의 ${sh}%가 ${top[0]}`)+at}
-function list(){document.title='Keychart Samurai · 키차트사무라이';M.innerHTML=`<div class="list">${D.cos.map(c=>`<a class="card" href="#${c.k.replace(':','-')}"><b>${c.name}</b><small>${c.desc}</small><p>${c.deep?c.deep.what:verdict(c)}</p>${mini(c)}</a>`).join('')}</div>`}
+function list(){document.title='Keychart Samurai · 키차트사무라이';M.innerHTML=[['us','미국'],['jp','일본'],['hk','홍콩']].map(([m,nm])=>{const L=D.cos.filter(c=>c.k.slice(0,2)==m);return L.length?`<div class="sec">${nm}</div><div class="list">${L.map(c=>`<a class="card" href="#${c.k.replace(':','-')}"><b>${c.name}</b><small>${c.desc}</small><p>${c.deep?c.deep.what:verdict(c)}</p>${mini(c)}</a>`).join('')}</div>`:''}).join('')}
 let usd=false;
 function page(c){YR=c.half?2:4;const at=D.cos.indexOf(c),go=k=>D.cos[(at+k+D.cos.length)%D.cos.length],h=x=>'#'+x.k.replace(':','-');document.title=c.name+' · 키차트사무라이';
  const fx=usd&&c.fx,cv=S=>fx?S.map((v,i)=>N0(v)||!fx[i]?null:v/fx[i]):S;

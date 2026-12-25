@@ -1,11 +1,15 @@
 [
- {"k": "jp:7806", "by": "seg", "names": {"다이렉트 마케팅": "온라인·통신판매", "리테일 스토어": "매장·양판점", "프로페셔널 사업": "미용실"}, "third": "inv", "desc": "리파 드라이어·식스패드"},
- {"k": "jp:7936", "by": "seg", "third": "opi", "desc": "러닝화"},
- {"k": "jp:8136", "by": "geo", "third": "opi", "desc": "헬로키티 캐릭터"},
- {"k": "jp:7011", "by": "seg", "third": "ord", "desc": "발전 설비·방산"},
  {"k": "us:NVDA", "by": "seg", "third": "inv", "cik": 1045810, "desc": "AI 반도체"},
  {"k": "us:MU", "by": "seg", "third": "inv", "cik": 723125, "desc": "메모리 반도체", "names": {"CMBU 사업부": "클라우드용", "CDBU 사업부": "데이터센터용", "MCBU": "모바일·PC용", "AEBU": "차량·산업용"}},
  {"k": "us:GEV", "by": "seg", "third": "ord", "desc": "가스터빈·전력망"},
  {"k": "us:PLTR", "by": "seg", "third": "opi", "desc": "데이터 분석 소프트웨어"},
- {"k": "us:LLY", "by": "seg", "third": "opi", "desc": "비만약·당뇨약"}
+ {"k": "us:LLY", "by": "seg", "third": "opi", "desc": "비만약·당뇨약"},
+ {"k": "us:AVGO", "by": "seg", "third": "opi", "desc": "맞춤 AI칩·기업용 소프트웨어", "names": {"반도체 솔루션": "반도체", "인프라 소프트웨어": "소프트웨어(브이엠웨어)"}},
+ {"k": "us:ANET", "by": "seg", "third": "opi", "desc": "데이터센터 네트워크 장비"},
+ {"k": "us:DELL", "by": "seg", "third": "opi", "desc": "AI 서버·PC", "names": {"인프라 솔루션 그룹": "서버·저장장치", "클라이언트 솔루션": "PC"}},
+ {"k": "us:SNDK", "by": "seg", "third": "opi", "desc": "낸드 저장장치", "names": {"엣지": "PC·스마트폰용", "데이터센터": "데이터센터용", "소비자 사업": "일반 소비자용"}},
+ {"k": "jp:7806", "by": "seg", "names": {"다이렉트 마케팅": "온라인·통신판매", "리테일 스토어": "매장·양판점", "프로페셔널 사업": "미용실"}, "third": "inv", "desc": "리파 드라이어·식스패드"},
+ {"k": "jp:7936", "by": "seg", "third": "opi", "desc": "러닝화"},
+ {"k": "jp:8136", "by": "geo", "third": "opi", "desc": "헬로키티 캐릭터"},
+ {"k": "jp:7011", "by": "seg", "third": "ord", "desc": "발전 설비·방산"}
 ]
