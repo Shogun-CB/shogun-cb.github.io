@@ -148,26 +148,20 @@ def ord():
 def jp():
     import pypdf,collections
     from pypdf.generic import ContentStream
-    b=get("https://emcorgroup.com/investor-relations/presentations",t=40).decode("utf8","replace")
-    L=[u for u in dict.fromkeys(re.findall(r'href="([^"]+\.pdf)"',b)) if re.search(r"\dQ\d\d_Earnings",u)]
-    for u in [L[0],L[3],L[6]]:
-        R=pypdf.PdfReader(io.BytesIO(get(u,t=60)))
-        for i,p in enumerate(R.pages):
-            t=re.sub(r"\s+"," ",p.extract_text() or "")
-            if "By Market Sector" not in t or "By Segment" not in t: continue
-            print("#####",u.split("/")[-1],i+1)
-            X=p["/Resources"].get("/XObject",{})
-            for k,x in X.items():
-                x=x.get_object();print(k,x.get("/Subtype"),x.get("/Width"),x.get("/Height"),x.get("/BBox"),x.get("/Matrix"),x.get("/Filter"))
-            ops=ContentStream(p.get_contents(),R).operations
-            print(len(ops),collections.Counter(o.decode() if isinstance(o,bytes) else o for _,o in ops).most_common(30))
-            # 색이 바뀌는 곳과 채우기 앞뒤
-            out=[]
-            for a,o in ops:
-                o=o.decode() if isinstance(o,bytes) else o
-                if o in("BT","ET","Tj","TJ","Tf","Td","Tm","Tc","Tw","BDC","EMC","MP","Tr","gs"): continue
-                out.append(" ".join(str(z)[:9] for z in a)+" "+o)
-            s=" ; ".join(out)
-            print(s[:5200])
-            break
+    R=pypdf.PdfReader(io.BytesIO(get("https://emcorgroup.com/application/files/2817/5390/7471/2Q25_Earnings_Presentation_FINAL.pdf",t=60)))
+    p=R.pages[4]
+    for k,x in p["/Resources"].get("/XObject",{}).items():
+        x=x.get_object();print(k,x.get("/Subtype"),x.get("/Width"),x.get("/Height"),x.get("/BBox"),x.get("/Matrix"),x.get("/Filter"))
+        if x.get("/Subtype")=="/Image" and x.get("/Width")>300:
+            d=x._data;print("img bytes",len(d))
+    out=[]
+    for a,o in ContentStream(p.get_contents(),R).operations:
+        o=o.decode() if isinstance(o,bytes) else o
+        if o in("BT","ET","Tj","TJ","Tf","Td","TD","T*","Tm","Tc","Tw","BDC","EMC","BMC","MP","Tr","gs"): continue
+        out.append(" ".join(str(z)[:7] for z in a)+" "+o)
+    s=" ; ".join(out)
+    print(len(s)); i=s.find("Do"); 
+    print([m.start() for m in re.finditer(r" Do ",s)], [s[max(0,m.start()-200):m.start()+5] for m in re.finditer(r" Do ",s)])
+    c=collections.Counter(re.findall(r"([\d. ]+ rg) ;",s));print(c)
+    print(s[9000:15000])
 globals()[sys.argv[1]]()
