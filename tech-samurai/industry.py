@@ -45,6 +45,7 @@ cien    미국 증권거래위원회: 시에나 수주잔고
 rli     에포크 AI 벤치마크 묶음의 Remote Labor Index: 프리랜서 일감을 AI 가 끝낸 비율, 회사별 최고
 aei     앤트로픽 경제 지수(허깅페이스): 클로드에 맡긴 일의 크기와 직종
 mcp     공식 MCP 레지스트리: 처음 MCP 서버를 올린 사이트 수(한 달에 한 번만 받음)
+rps     세인트루이스 연준 자료실: 미국인 생성형 AI 사용 설문(업무·개인·전체)
 expl    미국 사이버보안청 vulnrichment 와 PoC-in-GitHub: 공격 코드가 공개된 취약점
 anet    미국 증권거래위원회 공시 원자료(XBRL): 아리스타 이연매출과 구매 약정
 besi    베시 홈페이지 분기 발표문: 반도체 패키징(본딩) 장비 신규 수주
@@ -1447,6 +1448,15 @@ def fred(d, raw):
     d["bea"] = keep(d.get("bea"), table({"서버·컴퓨터 같은 장비": {k: v - b[k] for k, v in a.items() if k in b}, "소프트웨어": b}, 1), "bea")
 
 
+def rps(d, raw):
+    """미국인 생성형 AI 사용 설문(Real-Time Population Survey, 석 달마다). 연구자들이 세인트루이스 연준 자료실에 올린 것을 받는다(출처 표시 조건)"""
+    s = {}
+    for n, i in {"개인 용도": "NONWORK", "전체": "ALL", "업무": "WORK"}.items():
+        r = [ln.split(",") for ln in get("https://fred.stlouisfed.org/graph/fredgraph.csv?id=RPSGENAIUSAGESHARE" + i).decode().splitlines()[1:]]
+        s[n] = {"%dQ%s" % ((int(a[5:7]) + 2) // 3, a[2:4]): float(b) for a, b in r if b not in ("", ".")}
+    d["rps"] = keep(d.get("rps"), table(s, 1, "3Q24", 1), "rps")
+
+
 def copper(d, raw):
     import openpyxl
     t = get("https://www.worldbank.org/en/research/commodity-markets").decode("utf-8", "replace")
@@ -2586,7 +2596,7 @@ def besi(d, raw):
 
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
@@ -2600,7 +2610,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
