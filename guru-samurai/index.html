@@ -340,7 +340,11 @@ function fund(p,f){const s=sec(p,f.n,[f.o,f.w].filter((x,i,a)=>x!=f.n&&(!i||x!=a
  let z=n;while(z>1&&v.ret[z-1]==null)z--;let a=z;while(a>1&&v.ret[a-1]!=null)a--;if(z-a>=4){const u=[100],m=[100];for(let i=a;i<z;i++){u.push(u.at(-1)*(1+v.ret[i]/100));m.push(m.at(-1)*(1+v.spy[i]/100))}
   const X=q.slice(a-1,z),ok=X.map((x,i)=>!phone()||X.length<=13||!i||i==X.length-1||x[0]=='4'),cut=L=>L.filter((_,i)=>ok[i]);
   card(s,`${N} 공시한 종목을 그대로 들고 갔다면`,`단위: ${q[a-1]} 말 = 100`,SEC,{x:cut(X),h:420,hm:400,def:40,defm:40,whole:1,f:int,s:[{n:f.n,c:Y,v:cut(u)},{n:'S&P 500',c:B,v:cut(m)}]})}
- if(n>1){const[u,k]=usd([v.tot]);card(s,`${N} 보유 주식 총액`,'단위: '+u,SEC,{x:q,bar:1,all:1,def:40,defm:14,h:330,hm:290,u:' '+u,wide:u=='mil USD'?1:0,s:[{n:'총액',c:B,v:v.tot.map(x=>x==null?null:x/k)}]});
+ if(n>1){const[u,k]=Math.max(...v.tot)>=9950?['bil USD',1e3]:usd([v.tot]);card(s,`${N} 보유 주식 총액`,'단위: '+u,SEC,{x:q,bar:1,all:1,def:40,defm:14,grp:'tot'+f.id,h:330,hm:290,u:' '+u,wide:u=='mil USD'?1:0,s:[{n:'총액',c:B,v:v.tot.map(x=>x==null?null:x/k)}]});
+  /* 총액이 변한 것을 나눈다. 앞 분기 총액 × 그 종목들의 수익률이 평가손익, 나머지가 순매수. 공시가 끊기지 않은 마지막 구간만 쌓는다 */
+  let e=n-1;while(e>0&&v.ret[e]==null)e--;let b=e;while(b>0&&v.ret[b]!=null&&v.tot[b]!=null&&v.tot[b-1]!=null)b--;
+  if(e-b>=4){const G=q.map(()=>null),M=[...G];G[b]=M[b]=0;for(let i=b+1;i<=e;i++){const g=v.tot[i-1]*v.ret[i]/100/k;G[i]=G[i-1]+g;M[i]=M[i-1]+(v.tot[i]-v.tot[i-1])/k-g}
+   card(s,`${N} 누적 평가손익과 순매수`,'단위: '+u,SEC,{x:q,def:40,defm:14,grp:'tot'+f.id,h:400,hm:400,whole:1,zero:1,wide:u=='mil USD'?1:0,u:' '+u,f:x=>{x=Math.abs(x)<9.95?+x.toFixed(1):Math.round(x);return(x>0?'+':'')+(x||0)},s:[{n:'평가손익',c:Y,v:G},{n:'순매수',c:B,v:M}]})}
   for(const[k,m]of[['call','콜옵션'],['put','풋옵션']])if(v[k].slice(phone()?-14:-40).some(x=>x>0)){const[u,d]=usd([v[k]]);card(s,`${N} ${m}`,'단위: '+u,SEC,{x:q,bar:1,all:1,def:40,defm:14,h:300,hm:270,u:' '+u,wide:u=='mil USD'?1:0,s:[{n:m,c:k=='call'?O:P,v:v[k].map(x=>x?x/d:null)}]})}}
  notes(p,f,v)}).catch(fail(s))}
 
@@ -383,6 +387,8 @@ const notes=(p,f,v)=>foot(p,[...(v?[['제출',`${v.q.at(-1)} 보유분은 ${v.da
  ...(v&&v.h&&qk(v.h.q[0])<qk('1Q18')?[['1Q18 앞','옛 공시를 종목 번호로 이어 붙인 것. 합병이나 인수로 주식이 바뀐 것도 산 것이나 판 것으로 나올 수 있음. 선이 끊긴 곳은 그 분기 공시가 없거나 읽을 수 없는 곳']]:[]),
  ['신규매수','앞 분기에 없던 종목. 그 분기에 상장한 종목은 상장 전부터 들고 있던 주식도 이때 처음 공시에 나와서 여기 들어감'],
  ['합병·상폐 등','인수되거나 상장폐지돼 사라진 종목과, 들고 있던 회사가 합쳐지거나 쪼개지면서 받은 주식, 우선주나 전환사채가 바뀐 주식, 상장 전부터 들고 있다가 나중에야 공시에 나온 주식. 산 것으로 세지 않음'],
+ ['평가손익','앞 분기말에 들고 있던 종목이 이번 분기말까지 오르내린 금액. 그래프의 첫 분기를 0으로 놓고 쌓음'],
+ ['순매수','산 금액에서 판 금액을 뺀 것. 총액이 변한 것에서 평가손익을 빼고 셈. 고객이 맡긴 돈인지 현금으로 두던 돈인지는 13F로 알 수 없고, 같이 적어 내는 회사가 늘거나 들고 있던 회사가 상장한 것, 분기 안에 사고판 손익도 여기 들어감'],
  ['보유 기간','최근 3년 동안 분기마다 포트폴리오의 몇 %를 갈아탔는지에서 거꾸로 셈. 분기에 25%씩 갈아타면 1년. 공시를 낸 기간보다 길게는 안 셈. 짧을수록 공시가 나올 때 이미 바뀌었을 수 있음'],
  ['수익','분기말에 공시한 종목을 다음 분기말까지 그대로 들고 갔다고 보고 셈. 배당, 공매도, 옵션, 분기 안 매매는 안 들어가서 펀드의 실제 성적과 다름'],
  ...(v&&[...v.call,...v.put].some(x=>x>0)?[['옵션','계약이 걸린 주식 전체 금액이라 실제 넣은 돈보다 큼']]:[]),
