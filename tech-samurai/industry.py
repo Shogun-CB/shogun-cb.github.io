@@ -1672,7 +1672,7 @@ def layoff(d, raw):
     d["layoff"] = keep(d.get("layoff"), {"x": x, "v": {"AI": [M[m] for m in x], "전체": [R[m]["t"] for m in x]}}, "layoff")
 
 
-SEVCO = {"마이크로소프트": "Microsoft", "구글": "Google", "오라클": "Oracle", "아파치": "Apache", "IBM": "IBM", "모질라": "Mozilla", "레드햇": "Red Hat", "어도비": "Adobe", "시스코": "Cisco", "엔비디아": "NVIDIA", "애플": "Apple"}
+SEVCO = {"마이크로소프트": "Microsoft", "구글": "Google", "오라클": "Oracle", "IBM": "IBM", "모질라": "Mozilla", "레드햇": "Red Hat", "어도비": "Adobe", "시스코": "Cisco", "애플": "Apple"}
 
 
 def sevco(d, raw):
@@ -1681,9 +1681,9 @@ def sevco(d, raw):
     C, back = collections.Counter(), {b: a for a, b in SEVCO.items()}
     for r in csv.DictReader(io.StringIO(get("https://epoch.ai/data/cve/cve_monthly_by_cna.csv").decode("utf-8-sig"))):
         if r["cna"] in back: C[back[r["cna"]], r["month"], {"CRITICAL": "S", "HIGH": "S", "UNKNOWN": "U"}.get(r["severity"], "O")] += int(r["count"])
-    x = span("2024-01", max(k[1] for k in C))
+    x = span("2024-01", min(max(k[1] for k in C), add_m(THIS, -1)))      # 다 끝난 달까지만
     for n in SEVCO:
-        m = [k for k in x if k < THIS][-6:]
+        m = x[-6:]
         a, u = sum(C[n, k, q] for k in m for q in "SOU"), sum(C[n, k, "U"] for k in m)
         if a < 20 or u > a * .1: raise RuntimeError("심각한 취약점 %s: 최근 여섯 달 %d건 중 점수 없음 %d건" % (n, a, u))
     d["sevco"] = keep(d.get("sevco"), {"x": x, "v": {n: [C[n, k, "S"] for k in x] for n in SEVCO}}, "sevco")
