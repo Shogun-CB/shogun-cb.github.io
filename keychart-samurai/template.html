@@ -30,11 +30,28 @@ h2 small{white-space:nowrap}
 h2{font-size:29px;line-height:1.3;font-weight:800;margin:0 0 6px;word-break:keep-all}
 .lg{display:flex;flex-wrap:wrap;gap:4px 18px;margin:4px 0}.lg button{font-size:18px;font-weight:700;padding:4px 0}
 .lg i{display:inline-block;width:15px;height:15px;margin-right:7px;vertical-align:-1px}.lg [aria-pressed=false]{opacity:.3}
-svg{display:block;width:100%;height:auto;font-family:inherit;user-select:none;-webkit-user-select:none}
+svg .ln{paint-order:stroke;stroke:#161d25;stroke-width:4px;stroke-linejoin:round}svg{display:block;width:100%;height:auto;font-family:inherit;user-select:none;-webkit-user-select:none}
 .ax{cursor:ew-resize;touch-action:none}.src{text-align:right;font-size:14px}
 footer{margin-top:20px;font-size:15px;line-height:1.7;word-break:keep-all}
 #tip{position:fixed;pointer-events:none;background:#0f1419;border:1px solid var(--yel);padding:8px 12px;font-size:16px;font-weight:700;line-height:1.5;display:none;z-index:9;white-space:nowrap}
-@media(max-width:600px){header>div{padding:10px}.brand{font-size:20px;gap:8px}.brand img{width:36px;height:36px}.day{font-size:13px}main{padding:16px 10px 30px}
+/* 깊은 화면 */
+.sec{font-size:34px;font-weight:800;margin:46px 0 0;padding-bottom:6px;border-bottom:3px solid var(--yel)}
+.now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin-top:14px;font-weight:700}
+.now div{display:grid;grid-template-columns:104px 108px 1fr;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:18px;line-height:1.35;word-break:keep-all}
+.g{color:#7ED0A2}.b{color:#FF8A5B}.m{color:#FFCB05}.now b{font-size:20px}
+.ph{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:8px 0 10px}.ph img{display:block;width:100%;aspect-ratio:1/1.15;object-fit:cover}
+.ph p{margin:8px 0 0;font-size:18px;font-weight:800;line-height:1.3;word-break:keep-all}.ph b{display:block;font-size:26px;line-height:1.25}.ph span{font-size:18px;font-weight:700;color:#7ED0A2}
+.st{display:grid;grid-template-columns:1fr 400px;gap:20px;align-items:center;border:3px solid;padding:14px 16px 14px 22px}.st h3{margin:0 0 4px;font-size:26px;font-weight:800;line-height:1.3}.st p{margin:0;font-size:19px;font-weight:700;line-height:1.5;word-break:keep-all}
+.st div:last-child{display:flex;gap:10px}.st img{flex:1;width:0;height:165px;object-fit:cover}
+.ar{text-align:center;font-size:19px;font-weight:800;color:var(--yel);padding:7px 0;line-height:1.35;word-break:keep-all}
+table{width:100%;border-collapse:collapse;font-size:19px;font-weight:700;margin:4px 0 10px}th{font-size:17px;font-weight:700;color:var(--yel);text-align:left;padding:7px 8px;border-bottom:2px solid #3a4a57}td{padding:10px 8px;border-bottom:1px solid var(--ln);line-height:1.35;word-break:keep-all}td:first-child{white-space:nowrap}td.c{white-space:nowrap}
+.tb{display:flex;border:1px solid #3a4a57;width:max-content;max-width:100%;margin:6px 0}.tb button{padding:5px 16px;font-size:17px;font-weight:700}.tb [aria-pressed=true]{background:var(--yel);color:#0f1419}
+.end{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.end div{background:#161d25;border:1px solid var(--ln);padding:16px 18px}.end h3{margin:0 0 6px;font-size:24px;font-weight:800}.end p{margin:0;padding:8px 0;border-top:1px solid var(--ln);font-size:18px;font-weight:700;line-height:1.45;word-break:keep-all}
+@media(max-width:600px){.sec{font-size:25px;margin-top:32px}.now{grid-template-columns:minmax(0,1fr)}.now div{grid-template-columns:76px 76px 1fr;font-size:15px;gap:8px;padding:7px 0}.now b{font-size:16px}
+.ph{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}.ph p{font-size:15px;min-height:39px}.ph b{font-size:20px}.ph span{font-size:15px}
+.st{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.st h3{font-size:22px}.st p{font-size:15.5px}.st img{height:130px}.ar{font-size:15px}
+table{font-size:14.5px}th{font-size:13.5px;padding:5px 4px}td{padding:8px 4px}.tb button{padding:5px 10px;font-size:14px}.end{grid-template-columns:minmax(0,1fr);gap:10px}.end h3{font-size:20px}.end p{font-size:15.5px}
+header>div{padding:10px}.brand{font-size:20px;gap:8px}.brand img{width:36px;height:36px}.day{font-size:13px}main{padding:16px 10px 30px}
 .list{grid-template-columns:minmax(0,1fr);gap:10px}.card{padding:13px 12px 10px}.card p{font-size:20px}.card b{font-size:17px}.card small{font-size:14px}
 .nav{font-size:15px}h1{font-size:28px}.co{font-size:15px}.line{font-size:15px;gap:4px 14px}.cu button{padding:4px 11px;font-size:14px}section{padding:14px 10px 8px}h2{font-size:21px}.q{font-size:15px}.lg{gap:2px 14px}.lg button{font-size:15px}footer{font-size:13px}}
 </style></head><body>
@@ -44,10 +61,10 @@ footer{margin-top:20px;font-size:15px;line-height:1.7;word-break:keep-all}
 <script>{
 const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),tip=$('tip'),M=$('m'),mob=()=>innerWidth<=600;
 $('day').textContent=D.day.replaceAll('-','.')+' 갱신';
-const ql=i=>i%4+1+'Q'+(18+(i>>2)),N0=v=>v==null,pc=v=>(v<0?'−':'')+Math.abs(Math.round(v)).toLocaleString();
+const ql=i=>i%4+1+'Q'+(18+(i>>2)),N0=v=>v==null,pc=v=>(Math.round(v)<0?'−':'')+Math.abs(Math.round(v)).toLocaleString();
 const f=(v,d=1)=>{const a=Math.abs(v);return(v<0?'−':'')+(a>=9.95?Math.round(a).toLocaleString():a.toFixed(d))};
 /* 막대 위 글자: 칸 폭에 맞춘 크기 */
-const fit=(sz,sw,L)=>Math.min(sz,sw*1.08/(Math.max(1,...L.map(t=>t.length))*.56));
+const fit=(sz,sw,L)=>Math.min(sz,sw*(L.some(t=>t.includes(','))?.94:1.03)/(Math.max(1,...L.map(t=>t.length))*.56));
 const yoyOf=S=>S.map((v,i)=>!N0(v)&&S[i-4]>0?(v/S[i-4]-1)*100:null);
 const COL=['#FFCB05','#ED7D31','#5B9BD5','#6FB59A','#B58BD9','#E58A9B'],GRAY='#A9B4BF',OLD='#5d6b78';
 const T3={inv:['재고','재고 ÷ 분기 매출 (%)'],ord:['수주잔고','수주잔고 ÷ 최근 1년 매출 (배)'],opi:['영업이익','영업이익률 (%)']};
@@ -66,15 +83,15 @@ function verdict(c){const{ry,xy,e}=calc(c),a=ry[e],b=xy[e],nm=T3[c.third][0],P=x
 const mul=b=>{const m=1+b/100;return m<9.95?(m.toFixed(1).replace('.0',''))+'배로':Math.round(m)+'배로'};
 /* 단위: 천을 넘으면 위 단위로 */
 function unit(V,c,usd){const mx=Math.max(...V.filter(v=>!N0(v)).map(Math.abs)),k=mx>=1e12?[1e12,'tril']:mx>=1e9?[1e9,'bil']:[1e6,'mil'];return[k[0],k[1]+' '+(usd?'USD':c.cur),k[0]>1e6&&mx<9.95*k[0]?2:1]}
-const T=(x,y,s,sz,c='#fff',a='middle',w=800)=>`<text x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${c}" text-anchor="${a}">${s}</text>`;
+const T=(x,y,s,sz,c='#fff',a='middle',w=800,k='')=>`<text${k} x="${x}" y="${y}" font-size="${sz}" font-weight="${w}" fill="${c}" text-anchor="${a}">${s}</text>`;
 function mini(c){const S=c.rev.slice(-16),mx=Math.max(...S),w=440/S.length;return`<svg viewBox="0 0 440 74" aria-hidden="true">${S.map((v,i)=>v>0?`<rect x="${i*w+2}" y="${74-v/mx*72}" width="${w-4}" height="${v/mx*72}" fill="${i==S.length-1?'#FFCB05':'#5B9BD5'}"/>`:'').join('')}</svg>`}
 let redraw=[];
-function mount(id,N,draw){
+function mount(id,N,draw,a0=0,lab=ql,mq=16){
  const el=$(id);let hist=[],r=null;
- const cur=()=>r||[mob()?Math.max(0,N-16):0,N-1],clear=s=>s.querySelectorAll('.hl').forEach(h=>h.dataset.st?h.setAttribute('stroke','#0f1419'):h.setAttribute('fill',h.dataset.f));
+ const cur=()=>r||[mob()?Math.max(a0,N-mq):a0,N-1],clear=s=>s.querySelectorAll('.hl').forEach(h=>h.dataset.st?h.setAttribute('stroke','#0f1419'):h.setAttribute('fill',h.dataset.f));
  function go(){const[a,b]=cur(),W=mob()?420:880,g=draw(a,b,W),n=b-a+1,sw=(W-20)/n,vert=sw<44;let ax='',hit='';
   for(let i=a;i<=b;i++){const x=10+(i-a+.5)*sw;
-   ax+=vert?`<text transform="translate(${x+5},${g.h+8}) rotate(-90)" font-size="${mob()?13:15}" font-weight="700" fill="#fff" text-anchor="end">${ql(i)}</text>`:T(x,g.h+22,ql(i),mob()?13:16,'#fff','middle',700);
+   ax+=vert?`<text transform="translate(${x+5},${g.h+8}) rotate(-90)" font-size="${mob()?13:15}" font-weight="700" fill="#fff" text-anchor="end">${lab(i)}</text>`:T(x,g.h+22,lab(i),mob()?13:16,'#fff','middle',700);
    hit+=`<rect data-i="${i}" x="${10+(i-a)*sw}" y="0" width="${sw}" height="${g.h}" fill="transparent"/>`}
   const H=g.h+(vert?52:34);
   el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g.s}${hit}<rect class="sel" y="${g.h}" height="${H-g.h}" width="0" fill="#FFCB05" opacity=".3"/>${ax}<rect class="ax" x="0" y="${g.h}" width="${W}" height="${H-g.h}" fill="transparent"/></svg>`;
@@ -82,27 +99,28 @@ function mount(id,N,draw){
   const axr=svg.querySelector('.ax'),sel=svg.querySelector('.sel');let s0=null;
   axr.onpointerdown=e=>{s0=xOf(e);axr.setPointerCapture(e.pointerId)};
   axr.onpointermove=e=>{if(s0==null)return;const x=xOf(e);sel.setAttribute('x',Math.min(s0,x));sel.setAttribute('width',Math.abs(x-s0))};
-  axr.onpointerup=e=>{const x=xOf(e),s=s0;s0=null;sel.setAttribute('width',0);if(s==null)return;if(x-s>12){const A=idx(s),B=idx(x);if(B-A>=2){hist.push(r);r=[A,B];go()}}else if(s-x>12){r=hist.length?hist.pop():[0,N-1];go()}};
+  axr.onpointerup=e=>{const x=xOf(e),s=s0;s0=null;sel.setAttribute('width',0);if(s==null)return;if(x-s>12){const A=idx(s),B=idx(x);if(B-A>=2){hist.push(r);r=[A,B];go()}}else if(s-x>12){r=hist.length?hist.pop():[a0,N-1];go()}};
   axr.onpointercancel=()=>{s0=null;sel.setAttribute('width',0)};
-  axr.ondblclick=()=>{hist=[];r=[0,N-1];go()};
+  axr.ondblclick=()=>{hist=[];r=[a0,N-1];go()};
   svg.onpointermove=e=>{const i=e.target.dataset?.i;clear(svg);if(i==null){tip.style.display='none';return}
    svg.querySelectorAll(`.hl[data-k="${i}"]`).forEach(h=>h.dataset.st?h.setAttribute('stroke','#fff'):h.setAttribute('fill','#FFCB05'));
    tip.innerHTML=g.tip(+i);tip.style.display='block';const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(innerWidth-w-8,e.clientX+14))+'px';tip.style.top=Math.max(8,e.clientY-tip.offsetHeight-12)+'px'};
   svg.onpointerleave=()=>{tip.style.display='none';clear(svg)}}
  go();redraw.push(()=>{r=null;hist=[];go()});return go}
 /* 위 막대 + 아래 꺾은선 */
-function duo(V,R,name,u,rn,one,NQ){const rf=one?(v=>v.toFixed(1)):pc;return(a,b,W)=>{
+function duo(V,R,name,u,rn,one,NQ,lab=ql,ev){const rf=one?(v=>v.toFixed(1)):pc;return(a,b,W)=>{
  const m=W<500,n=b-a+1,sw=(W-20)/n,h1=m?190:235,y2=h1+(m?36:44),h2=m?104:124,sz=n>30?(m?9:13):n>22?(m?11:15):m?13:18,VV=V.slice(a,b+1).filter(v=>!N0(v)),bz=fit(sz,sw,VV.filter(v=>v>=0).map(v=>f(v/u[0],u[2]))),RR=R.slice(a,b+1).filter(v=>!N0(v));
- const mx=Math.max(0,...VV)||1,mn=Math.min(0,...VV),top=sz+8,bot=mn<0?sz+6:0,k=(h1-top-bot)/(mx-mn),z=h1-bot+mn*k;
+ const mx=Math.max(0,...VV)||1,mn=Math.min(0,...VV),top=sz+8+(ev?sz+8:0),bot=mn<0?sz+6:0,k=(h1-top-bot)/(mx-mn),z=h1-bot+mn*k;
  let lo=Math.min(...RR),hi=Math.max(...RR);if(!one){lo=Math.max(lo,-100);hi=Math.min(hi,500)}if(hi-lo<1e-9)hi=lo+1;
  const yy=v=>y2+h2-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*(h2-sz*2-18)-sz-6;let s='',path='',pts='',pen=false;
  for(let i=a;i<=b;i++){const x=10+(i-a+.5)*sw,v=V[i],last=i==NQ-1;
   if(!N0(v)){const h=Math.abs(v)*k,c=last?'#FFCB05':'#5B9BD5';s+=`<rect class="hl" data-k="${i}" data-f="${c}" x="${x-sw*.39}" y="${v<0?z:z-h}" width="${sw*.78}" height="${h}" fill="${c}"/>`+T(x,v<0?z+h+bz:z-h-5,f(v/u[0],u[2]),v<0?fit(bz,sw,[f(v/u[0],u[2])]):bz,last?'#FFCB05':'#fff')}
+  if(ev&&ev[lab(i)]&&!N0(v))s+=`<line x1="${x}" x2="${x}" y1="${sz+8}" y2="${z-v*k-bz-8}" stroke="#ED7D31" stroke-width="1.5" stroke-dasharray="4 3"/>`+T(x,sz+2,ev[lab(i)],Math.max(sz,14),'#ED7D31');
   const p=R[i];if(!N0(p)){const y=yy(p),pv=R[i-1],nx=R[i+1],dn=!N0(pv)&&!N0(nx)&&p<pv&&p<nx,c=last?'#FFCB05':'#ED7D31';path+=(pen?'L':'M')+x+' '+y;pen=true;
-   pts+=`<circle class="hl" data-k="${i}" data-f="${c}" cx="${x}" cy="${y}" r="${m?3:4}" fill="${c}"/>`+T(x,dn?y+sz+4:y-8,rf(p),sz,c)}else pen=false}
+   pts+=`<circle class="hl" data-k="${i}" data-f="${c}" cx="${x}" cy="${y}" r="${m?3:4}" fill="${c}"/>`+T(x,dn?y+sz+4:y-8,rf(p),sz,c,'middle',800,' class="ln"')}else pen=false}
  s+=`<line x1="10" x2="${W-10}" y1="${z}" y2="${z}" stroke="#3a4a57"/>`+T(10,y2-6,rn,m?14:18,'#ED7D31','start')+`<path d="${path}" fill="none" stroke="#ED7D31" stroke-width="2.5"/>`+pts;
  const un=rn.match(/\((.+)\)/)[1];
- return{s,h:y2+h2+4,tip:i=>`${ql(i)}<br>${name} ${N0(V[i])?'—':f(V[i]/u[0],u[2])+' '+u[1]}<br>${rn.replace(/ \(.+\)/,'')} ${N0(R[i])?'—':rf(R[i])+un}`}}}
+ return{s,h:y2+h2+4,tip:i=>`${lab(i)}<br>${name} ${N0(V[i])?'—':f(V[i]/u[0],u[2])+' '+u[1]}<br>${rn.replace(/ \(.+\)/,'')} ${N0(R[i])?'—':rf(R[i])+un}`}}}
 function stack(P,off,u,NQ){return(a,b,W)=>{const m=W<500,n=b-a+1,sw=(W-20)/n,h=m?290:370,sz=n>30?(m?9:13):n>22?(m?11:15):m?13:18,A=P.filter(p=>!off.has(p[0]));let s='';
  const tot=i=>{const v=A.map(p=>p[1][i]).filter(v=>!N0(v));return v.length?v.reduce((t,x)=>t+x,0):null};let mx=0;for(let i=a;i<=b;i++)mx=Math.max(mx,A.reduce((t,p)=>t+Math.max(0,p[1][i]||0),0));mx=mx||1;const TT=[];for(let i=a;i<=b;i++)if(!N0(tot(i)))TT.push(f(tot(i)/u[0],u[2]));const bz=fit(sz,sw,TT);
  for(let i=a;i<=b;i++){const x=10+(i-a+.5)*sw;let y=h;for(const p of A){const v=p[1][i];if(!(v>0))continue;const k=v/mx*(h-sz-10);y-=k;
@@ -110,6 +128,20 @@ function stack(P,off,u,NQ){return(a,b,W)=>{const m=W<500,n=b-a+1,sw=(W-20)/n,h=m
   const t=f(v/u[0]),z=Math.min(m?12:16,k-2,sw*.86/(t.length*.6));if(z>=(m?9:11))s+=T(x,y+k/2+z*.36,t,z,p[2]==OLD?'#fff':'#0f1419','middle',700)}
   const t=tot(i);if(!N0(t))s+=T(x,y-6,f(t/u[0],u[2]),bz)}
  return{s,h,tip:i=>ql(i)+A.filter(p=>!N0(p[1][i])).map(p=>`<br><span style="color:${p[2]}">■</span> ${p[0]} ${f(p[1][i]/u[0],u[2])}`).join('')+`<br>합계 ${N0(tot(i))?'—':f(tot(i)/u[0],u[2])+' '+u[1]}`}}}
+/* 여러 줄: 같은 시간축, 줄마다 이름과 값. 눈금 간격은 모두 같음(own이면 줄마다 따로) */
+function bands(L,u,own){return(a,b,W)=>{const m=W<500,n=b-a+1,sw=(W-20)/n,sz=n>30?(m?9:13):n>22?(m?11:14):m?13:17,pad=sz*2+(m?28:40),R=L.map(l=>{const v=l[1].slice(a,b+1).filter(v=>!N0(v));return v.length?[Math.min(...v),Math.max(...v)]:[0,1]});
+ const tot=R.reduce((t,r)=>t+r[1]-r[0],0)||1,H=m?250:300;let s='',y=0;
+ L.forEach(([nm,V,c],q)=>{const[lo,hi]=R[q],bh=own?H/L.length:Math.max(m?14:18,(hi-lo)/tot*H),k=own?bh/((hi-lo)||1):Math.min(H/tot,bh/((hi-lo)||1)),yb=y+pad-sz+bh,Y=v=>yb-(v-lo)*k;let p='',t='',pen=false;
+  if(q)s+=`<line x1="10" x2="${W-10}" y1="${y+3}" y2="${y+3}" stroke="#2a3540"/>`;s+=T(10,y+(m?20:25),nm,m?15:19,c,'start');
+  if(lo<0&&hi>0)s+=`<line x1="10" x2="${W-10}" y1="${Y(0)}" y2="${Y(0)}" stroke="#4a5b69" stroke-dasharray="3 4"/>`;
+  for(let i=a;i<=b;i++){const v=V[i];if(N0(v)){pen=false;continue}const x=10+(i-a+.5)*sw,yv=Y(v),pv=V[i-1],nx=V[i+1],dn=!N0(pv)&&!N0(nx)&&v<pv&&v<nx;p+=(pen?'L':'M')+x+' '+yv;pen=true;t+=`<circle class="hl" data-k="${i}" data-f="${c}" cx="${x}" cy="${yv}" r="${m?3:4}" fill="${c}"/>`+T(x,dn?yv+sz+4:yv-7,pc(v),sz,c,'middle',800,' class="ln"')}
+  s+=`<path d="${p}" fill="none" stroke="${c}" stroke-width="2.5"/>`+t;y=yb+sz+8});
+ return{s,h:y+2,tip:i=>ql(i)+L.map(l=>`<br><span style="color:${l[2]}">■</span> ${l[0]} ${N0(l[1][i])?'—':pc(l[1][i])+u}`).join('')}}}
+/* 막대 두 개씩: 목표와 실제 */
+function pair(A,B,na,nb,u,lab){return(a,b,W)=>{const m=W<500,n=b-a+1,sw=(W-20)/n,h=m?250:300,sz=m?11:17,V=[...A,...B].filter(v=>!N0(v)),mx=Math.max(...V),mn=Math.min(0,...V),k=(h-sz*2-22)/(mx-mn),z=sz+10+mx*k;let s='';
+ for(let i=a;i<=b;i++)[[A[i],'#5B9BD5'],[B[i],'#FFCB05']].forEach(([v,c],j)=>{if(N0(v))return;const w=sw*.42,x=10+(i-a+.5)*sw+(j-1)*w,H=Math.abs(v)*k,t=f(v/u[0],1);s+=`<rect class="hl" data-k="${i}" data-f="${c}" x="${x}" y="${v<0?z:z-H}" width="${w-2}" height="${H}" fill="${c}"/>`+T(x+w/2-1,v<0?z+H+sz+2:z-H-5,t,Math.min(sz,w*1.3/(t.length*.56)),c)});
+ s+=`<line x1="10" x2="${W-10}" y1="${z}" y2="${z}" stroke="#3a4a57"/>`;
+ return{s,h,tip:i=>`${lab(i)}<br>${na} ${N0(A[i])?'—':f(A[i]/u[0])+' '+u[1]}<br>${nb} ${N0(B[i])?'—':f(B[i]/u[0])+' '+u[1]}`}}}
 /* 늘어난 매출이 어디서 왔나 */
 function driver(P){const L=P[0][1].length;let e=L-1;while(e>0&&P.every(p=>N0(p[1][e])))e--;
  const live=P.filter(p=>!N0(p[1][e])),big=live.reduce((a,b)=>b[1][e]>a[1][e]?b:a),all=live.reduce((t,p)=>t+p[1][e],0),at=e<L-1?` (${ql(e)})`:'';
@@ -125,18 +157,46 @@ function page(c){const at=D.cos.indexOf(c),go=k=>D.cos[(at+k+D.cos.length)%D.cos
  let ci=0;const P=C.seg.map(s=>[s[0],s[1],s[0]=='옛 구분'?OLD:s[0]=='기타'?GRAY:COL[ci++]]);
  const rf=c.third=='ord'?v=>v.toFixed(1)+'배':v=>pc(v)+'%',ago=R[e-4],h3={inv:'재고가 분기 매출의 ',ord:'수주잔고가 최근 1년 매출의 ',opi:'영업이익률 '}[c.third]+rf(R[e])+(N0(ago)?'':`, 1년 전엔 ${rf(ago)}`);
  const u1=unit(C.rev,c,fx),u2=unit(P.flatMap(q=>q[1]).concat(C.rev),c,fx),u3=unit(C.x,c,fx),sg=v=>(v>0?'+':'')+pc(v)+'%',cap=p&&p.cap?(fx?p.cap/fx[n-1]:p.cap):0,cs=cap?cap>=1e12?f(cap/1e12)+' tril':f(cap/1e9)+' bil':'';
+ const dp=c.deep?deepPage(c,C,P):null;
  M.innerHTML=`<nav class="nav"><a href="#">전체 회사</a><span><a href="${h(go(-1))}">‹ ${go(-1).name}</a><a href="${h(go(1))}">${go(1).name} ›</a></span></nav>
-<div class="co">${c.name} · ${{jp:'일본',us:'미국',hk:'홍콩'}[c.k.slice(0,2)]} ${c.k.slice(3)} · ${c.desc}</div><h1>${verdict(C)}</h1>
-<div class="line">${p?`<span>주가 ${p.p.toLocaleString(undefined,{maximumFractionDigits:p.p<100?1:0})}${cu}</span>${cs?`<span>시총 ${cs} ${fx?'USD':c.cur}</span>`:''}<span>52주 고점 대비 −${Math.round(p.hi)}%</span>${p.eps>0?`<span>PER ${Math.round(p.p/p.eps)}배</span>`:''}`:''}${c.next?`<span>다음 실적 ${+c.next.slice(5,7)}월 ${+c.next.slice(8)}일</span>`:''}
+<div class="co">${c.name} · ${{jp:'일본',us:'미국',hk:'홍콩'}[c.k.slice(0,2)]} ${c.k.slice(3)} · ${c.desc}</div><h1>${c.deep?c.deep.what:verdict(C)}</h1>
+<div class="line">${p?`<span>주가 ${p.p.toLocaleString(undefined,{maximumFractionDigits:p.p<100?1:0})}${cu}</span>${cs?`<span>시총 ${cs} ${fx?'USD':c.cur}</span>`:''}<span>52주 고점 대비 −${Math.round(p.hi)}%</span>${p.eps>0&&!c.deep?`<span>PER ${Math.round(p.p/p.eps)}배</span>`:''}`:''}${c.next?`<span>다음 실적 ${+c.next.slice(5,7)}월 ${+c.next.slice(8)}일</span>`:''}
 ${c.fx?`<div class="cu"><button aria-pressed="${!usd}">${c.cur}</button><button aria-pressed="${usd}">USD</button></div>`:''}</div>
-<section><div class="q">얼마나 크나</div><h2>${N0(ry[n-1])?'매출':`매출 YoY ${sg(ry[n-1])}${N0(ry[n-2])?'':`, 직전 분기엔 ${sg(ry[n-2])}`}`} <small>(${u1[1]})</small></h2><div id="c1"></div></section>
+${dp?dp[0]:`<section><div class="q">얼마나 크나</div><h2>${N0(ry[n-1])?'매출':`매출 YoY ${sg(ry[n-1])}${N0(ry[n-2])?'':`, 직전 분기엔 ${sg(ry[n-2])}`}`} <small>(${u1[1]})</small></h2><div id="c1"></div></section>
 <section><div class="q">뭐가 끌고 가나</div><h2>${driver(P)} <small>(${u2[1]})</small></h2><div class="lg" id="l2"></div><div id="c2"></div></section>
-<section><div class="q">${c.third=='opi'?'얼마나 남기나':c.third=='ord'?'앞으로 할 일은 얼마나 쌓였나':'재고는 쌓이나'}</div><h2>${h3} <small>(${u3[1]})</small></h2><div id="c3"></div></section>
-<footer>자료: ${c.k[0]=='u'?'회사 SEC 공시':'회사 결산단신·공시'}, 어닝사무라이 집계. 분기는 실제 달력 기준(1Q26 = 2026년 1~3월에 가장 가까운 분기).<br>YoY·비율·PER은 자체 계산.${p?` PER은 ${p.fy} 결산 예상 이익 기준, 주가는 ${p.d.replaceAll('-','.')} 종가.`:''}${c.fx?' USD는 분기별 환율로 환산.':''}${c.k=='jp:7806'?' 재고는 완제품만.':''} 투자 권유 아님.</footer>`;
+<section><div class="q">${c.third=='opi'?'얼마나 남기나':c.third=='ord'?'앞으로 할 일은 얼마나 쌓였나':'재고는 쌓이나'}</div><h2>${h3} <small>(${u3[1]})</small></h2><div id="c3"></div></section>`}
+<footer>자료: ${c.k[0]=='u'?'회사 SEC 공시':'회사 결산단신·공시'}, 어닝사무라이 집계. 분기는 실제 달력 기준(1Q26 = 2026년 1~3월에 가장 가까운 분기).<br>YoY·비율·PER은 자체 계산.${p?` PER은 ${p.fy} 결산 예상 이익 기준, 주가는 ${p.d.replaceAll('-','.')} 종가.`:''}${c.fx?' USD는 분기별 환율로 환산.':''}${c.k=='jp:7806'?' 재고는 완제품만.':''}${c.deep?'<br>'+c.deep.foot+'<br>제품·매장 사진과 연간 자료: 회사 사업계획 자료. 판정 기준일 '+c.deep.judged+'.':''} 투자 권유 아님.</footer>`;
  redraw=[];const off=new Set();
+ if(dp)dp[1].forEach(r=>r());else{
  mount('c1',n,duo(C.rev,ry,'매출',u1,'YoY (%)',0,n));const g2=mount('c2',n,stack(P,off,u2,n));mount('c3',n,duo(C.x,R,X[0],u3,X[1],c.third=='ord',n));
- P.forEach(q=>{const b=document.createElement('button');b.innerHTML=`<i style="background:${q[2]}"></i>${q[0]}`;b.setAttribute('aria-pressed',true);b.onclick=()=>{off.has(q[0])?off.delete(q[0]):off.add(q[0]);b.setAttribute('aria-pressed',!off.has(q[0]));g2()};$('l2').append(b)});
+ legend('l2',P,off,g2)}
  M.querySelectorAll('.cu button').forEach((b,i)=>b.onclick=()=>{usd=!!i;page(c)})}
+/* 깊은 화면: deep/회사.json 의 순서대로 */
+function deepPage(c,C,P){const o=c.deep,S=o.s,N=o.N,fx=usd?S.fxq:null,cv=V=>fx?V.map((v,i)=>N0(v)||!fx[i]?null:v/fx[i]):V;
+ const li=V=>{let i=V.length-1;while(i>0&&N0(V[i]))i--;return i},sg=v=>{const r=Math.round(v);return(r>0?'+':'')+pc(r)+'%'};
+ const X=h=>h.replace(/\{(\w+)\|(\w+)\}/g,(_,k,w)=>{const V=S[k],i=li(V),v=V[i];return w=='y'||w=='s'?sg(w=='y'&&S[k+'y']?S[k+'y'][li(S[k+'y'])]:v):w=='p'?pc(v)+'%':w=='p4'?pc(V[i-4])+'%':w=='avg'?f(V.filter(x=>!N0(x)).reduce((a,b)=>a+b)/V.filter(x=>!N0(x)).length):f(v)});
+ const uu=V=>unit(V,c,fx),first=(...L)=>Math.max(0,Math.min(...L.map(V=>V.findIndex(v=>!N0(v))).filter(i=>i>=0))),CL={높음:'b','매우 높음':'b',중간:'m',낮음:'g'};
+ let H=`<div class="now">${o.now.map(r=>`<div>${r[0]}<b class="${{good:'g',bad:'b',mid:'m'}[r[2]]}">${r[1]}</b><span>${X(r[3])}</span></div>`).join('')}</div>`,id=0;const run=[];
+ for(const[sn,B]of o.sections){H+=`<div class="sec">${sn}</div>`;for(const b of B){const k='d'+id++;let un='',body='';
+  const box=()=>`<div id="${k}"></div>`,lg=`<div class="lg" id="${k}l"></div>`;
+  if(b.t=='photos')body=`<div class="ph">${b.L.map(p=>`<div><img src="img/${c.k.slice(3)}-${p[0]}.jpg" alt="${p[1]}" loading="lazy"><p>${p[1]}</p><b>${p[2]}</b><span>YoY ${p[3]}</span></div>`).join('')}</div>`;
+  if(b.t=='flow')body=b.L.map(s=>`<div class="st" style="border-color:${s[0]}"><div><h3 style="color:${s[0]}">${s[1]}</h3><p>${s[2]}<br>${s[3]}</p></div><div>${s[4].map(q=>`<img src="img/${c.k.slice(3)}-${q}.jpg" alt="" loading="lazy">`).join('')}</div></div>${s[5]?`<div class="ar">▼ ${s[5]}</div>`:''}`).join('')+'<div style="height:8px"></div>';
+  if(b.t=='table')body=`<table><tr>${b.H.map(x=>`<th>${x}</th>`).join('')}</tr>${b.R.map(r=>`<tr>${r.map((x,i)=>`<td class="${i==b.c?'c '+CL[x]:''}">${x}</td>`).join('')}</tr>`).join('')}</table>`;
+  if(b.t=='duo'){let V=S[b.V],R=S[b.R],n=N,lab=ql,a0;
+   if(b.fy){const ks=Object.keys(V);R=ks.map(q=>R[q]??null);V=ks.map(q=>V[q]);n=ks.length;lab=i=>ks[i];a0=0}else{if(b.m)V=cv(V);n=Math.max(li(V),li(R))+1;a0=first(V,R)}
+   const u=b.unit?[b.unit[1],b.unit[0],0]:b.cnt?[1,'개',0]:uu(V);if(b.m)un=u[1];else if(b.unit)un=b.unit[0];body=box();run.push(()=>mount(k,n,duo(V,R,b.a,u,b.b,b.one,n,lab,b.ev),a0,lab,b.unit?11:16))}
+  if(b.t=='stack'){const Q=b.S=='seg'?P:o.cats.map((s,i)=>[s[0],cv(s[1]),['#FFCB05','#6FB59A','#5B9BD5','#B58BD9','#ED7D31','#E58A9B'][i]]),n=Math.max(...Q.map(q=>li(q[1])))+1,u=uu(Q.flatMap(q=>q[1]).concat(cv(S.rev))),off=new Set();un=u[1];body=lg+box();
+   run.push(()=>legend(k+'l',Q,off,mount(k,n,stack(Q,off,u,n),first(...Q.map(q=>q[1])))))}
+  if(b.t=='bands'){const Q=b.L=='search'?o.search.map((s,i)=>[s[0],s[1],['#FFCB05','#E58A9B','#6FB59A','#5B9BD5','#B58BD9'][i]]):b.L.map(l=>[l[0],S[l[1]],l[2]]),n=Math.max(...Q.map(q=>li(q[1])))+1;if(b.u)un=b.u;body=box();run.push(()=>mount(k,n,bands(Q,b.u,b.own),first(...Q.map(q=>q[1]))))}
+  if(b.t=='tab'){un='%';body=`<div class="tb" id="${k}t">${b.L.map((l,i)=>`<button aria-pressed="${!i}">${l[0]}</button>`).join('')}</div>`+box();
+   const show=q=>{const Q=o.peers.map(p=>[p[0],o.cmp[p[0]][b.L[q][1]],p[3]]),n=Math.max(...Q.map(x=>li(x[1])))+1;mount(k,n,bands(Q,'%'),q==2?Math.max(0,n-18):first(Q[1][1]))};
+   run.push(()=>{show(0);$(k+'t').querySelectorAll('button').forEach((e,i,A)=>e.onclick=()=>{A.forEach(x=>x.setAttribute('aria-pressed',x==e));show(i)})})}
+  if(b.t=='pair'){const ks=Object.keys(S[b.A]),fq=i=>fx?S.fxq[Math.min(S.fxq.length-1,(+ks[i].slice(2)-18)*4+2)]:1,A=ks.map((q,i)=>S[b.A][q]/fq(i)),Z=ks.map((q,i)=>S[b.B][q]==null?null:S[b.B][q]/fq(i)),u=uu([...A,...Z]);un=u[1];
+   body=`<div class="lg"><button><i style="background:#5B9BD5"></i>${b.a}</button><button><i style="background:#FFCB05"></i>${b.b}</button></div>`+box();run.push(()=>mount(k,ks.length,pair(A,Z,b.a,b.b,u,i=>ks[i]),0,i=>ks[i]))}
+  H+=`<section><h2>${X(b.h)}${un?` <small>(${un})</small>`:''}</h2>${body}</section>`}}
+ H+=`<div class="sec">결론</div><div class="end">${o.end.map((e,i)=>`<div><h3 class="${'gbm'[i]}">${e[0]}</h3>${e[1].map(x=>`<p>${x}</p>`).join('')}</div>`).join('')}</div>`;
+ return[H,run]}
+function legend(id,Q,off,g){Q.forEach(q=>{const b=document.createElement('button');b.innerHTML=`<i style="background:${q[2]}"></i>${q[0]}`;b.setAttribute('aria-pressed',true);b.onclick=()=>{off.has(q[0])?off.delete(q[0]):off.add(q[0]);b.setAttribute('aria-pressed',!off.has(q[0]));g()};$(id).append(b)})}
 function route(){tip.style.display='none';redraw=[];const k=location.hash.slice(1).replace('-',':'),c=D.cos.find(x=>x.k==k);c?page(c):list();scrollTo(0,0)}
 let was=mob();addEventListener('resize',()=>{if(was!=mob()){was=mob();redraw.forEach(g=>g())}});addEventListener('hashchange',route);route();
 }</script></body></html>

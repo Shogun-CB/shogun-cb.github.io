@@ -1,5 +1,5 @@
 name: 키차트사무라이
-# 어닝사무라이가 모은 실적·사업부·수주·주가와, 공시에서 받은 재고로 회사별 차트 세 장을 다시 만든다. 키 없음
+# 어닝사무라이가 모은 실적·사업부·수주·주가와, 공시에서 받은 재고로 회사별 키차트를 다시 만든다. 키 없음
 on:
   schedule:
     - cron: "52 8 * * 1-5"      # 17:52 KST. 일본 장 마감 뒤
@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["keychart-samurai/build.py", "keychart-samurai/template.html", "keychart-samurai/companies.json", ".github/workflows/keychart-samurai.yml"]
+    paths: ["keychart-samurai/build.py", "keychart-samurai/template.html", "keychart-samurai/companies.json", "keychart-samurai/deep/**", ".github/workflows/keychart-samurai.yml"]
 permissions:
   contents: write
 concurrency:
