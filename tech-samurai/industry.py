@@ -40,6 +40,7 @@ dello   델 투자자 자료실의 실적 발표 자료와 콜 원고: 델 AI �
 eme     미국 증권거래위원회 10-Q·10-K, 엠코 실적 발표 자료: 엠코 데이터센터·통신 공사 매출과 수주잔고
 fix     미국 증권거래위원회 공시: 컴포트시스템즈 수주잔고와 테크 고객 매출
 aph     미국 증권거래위원회 공시: 암페놀 신규 주문과 매출 (1Q26 앞의 주문은 어닝콜)
+cls     미국 증권거래위원회: 셀레스티카 네트워크·서버 장비(CCS 부문) 매출
 anet    미국 증권거래위원회 공시 원자료(XBRL): 아리스타 이연매출과 구매 약정
 besi    베시 홈페이지 분기 발표문: 반도체 패키징(본딩) 장비 신규 수주
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
@@ -2312,6 +2313,65 @@ def aph(d, raw):
     d["aph"] = keep(d.get("aph"), table({"신규 주문": {q: v[0] for q, v in O.items()}, "매출": {q: R[q] for q in O}}, 1), "aph")
 
 
+def cls(d, raw):
+    """셀레스티카 CCS 부문(네트워크·서버 장비) 매출. 1Q24부터 분기·연간 보고서에 네트워크와 서버·스토리지를 나눈 금액이 있고,
+    그 전은 부문 금액만 있어 회사가 밝힌 비중(전체 매출의 %)을 곱해 어림한다. 4분기는 연간에서 앞 세 분기를 뺀다"""
+    from live import filing
+    cik, c = 1030894, raw.setdefault("cls", {})
+    old, Q, Y, pr = c.setdefault("old", {}), c.setdefault("q", {}), c.setdefault("y", {}), c.setdefault("pr", {})
+    n = lambda a: float(a.replace(",", ""))
+    N, P = r"([\d,.]+)", r" ?\d+ ?%"
+    for f, day, rep, acc, doc, items in sec_docs(cik, ("6-K", "8-K", "10-Q", "10-K")):
+        if day < "2018-04" or f == "8-K" and "2.02" not in items or f == "6-K" and (day > "2024-02" or not re.search("prfs|pressrelease", doc)) or f == "10-Q" and rep < "2025": continue
+        if f == "10-K" and rep < "2024": continue
+        q = cal(rep) if f[:2] == "10" else cal((datetime.date.fromisoformat(day).replace(day=1) - datetime.timedelta(days=1)).isoformat())
+        if q in {"6-K": old, "8-K": pr, "10-Q": Q}.get(f, {}) or f == "10-K" and "20" + q[2:] in Y: continue
+        t = re.sub(r"[\s\u200b\xa0]+", " ", flat(filing(cik, acc))); time.sleep(.2)
+        if f == "6-K":                                          # 작년, 올해 차례
+            a = t.find("Revenue by segment")
+            m = re.compile(r"CCS " + N + P + " " + N + P + r".{0,260}?Total \$ ?" + N + r" \$ ?" + N).search(t, max(a, 0))
+            z = [re.search(k + r"(?: end market revenue as a % of total revenue)? (\d+) ?% (\d+) ?%", t) for k in ("Communications", "Enterprise")]
+            if a < 0 or not m or None in z: raise RuntimeError("셀레스티카 %s 발표문에서 부문 매출을 못 찾음" % q)
+            old[q] = [n(m[2]), n(m[4]), int(z[0][2]), int(z[1][2])]
+            if abs(old[q][0] / old[q][1] * 100 - old[q][2] - old[q][3]) > 1.6: raise RuntimeError("셀레스티카 %s 비중의 합이 부문 매출과 안 맞음 %s" % (q, old[q]))
+        elif f == "8-K":
+            m = re.search(r"CCS segment revenue(?::| of) \$ ?([\d.]+) (billion|million),? (?:increased|decreased) (\d+)%", t)
+            if not m: raise RuntimeError("셀레스티카 %s 보도자료에서 부문 매출을 못 찾음" % q)
+            pr[q] = n(m[1]) * (1000 if m[2] == "billion" else 1)
+        else:                                                   # 올해, 작년 차례
+            k = 2 if f == "10-Q" else 3
+            row = lambda s: r" \$ ?".join([""] + [N + P] * k) if s else " " + " ".join([N + P] * k)
+            more = r"(?: \$ ?[\d,.]+" + P + r"){0,2}"          # 2·3분기 보고서의 누적 두 칸
+            m = re.search(r"(?:Communications|Networking)" + row(1) + more + r" (?:Enterprise|Compute (?:&|and) Storage)" + row(0) + r"(?: [\d,.]+" + P + r"){0,2}" + row(1), t)
+            y = "20" + q[2:]
+            if not m or not re.search((r"Three months ended \w+ \d+ " if k == 2 else r"Year ended December 31 ") + r"(?:Nine|Six)?(?: months ended \w+ \d+ )?" + y + " " + str(int(y) - 1), t[max(0, m.start() - 260):m.start()]):
+                raise RuntimeError("셀레스티카 %s %s에서 부문 표를 못 찾음" % (q, f))
+            g = [n(v) for v in m.groups()]
+            for i in range(2):
+                v = [g[i], g[k + i], g[2 * k + i]]
+                if abs(v[0] + v[1] - v[2]) > .25: raise RuntimeError("셀레스티카 %s 네트워크와 서버를 더한 값이 부문과 다름 %s" % (q, v))
+                if k == 2: Q[q[:2] + "%02d" % (int(q[2:]) - i)] = v
+                else: Y[str(int(y) - i)] = v
+        print("셀레스티카", f, q, flush=True)
+    G = {q: list(v) for q, v in Q.items()}
+    for y, v in Y.items():
+        k = [Q.get("%dQ%s" % (i, y[2:])) for i in (1, 2, 3)]
+        if None not in k: G["4Q" + y[2:]] = [a - sum(b) for a, b in zip(v, zip(*k))]
+    for q, (a, tot, x, z) in old.items():
+        if q not in G: G[q] = [tot * x / 100, tot * z / 100, a]
+    if "2023" in Y:                                             # 어림한 23년 네 분기의 합을 회사가 밝힌 연간 금액과 맞춰 본다
+        for i in range(3):
+            e = sum(G["%dQ23" % j][i] for j in (1, 2, 3, 4)) / Y["2023"][i] - 1
+            print("셀레스티카 23년 어림 오차 %.1f%%" % (e * 100), flush=True)
+            if abs(e) > .02: raise RuntimeError("셀레스티카 23년 어림이 연간 금액과 다름")
+    for q, v in pr.items():
+        if q not in G: G[q] = [None, None, v]                   # 연간 보고서가 나오기 전 한 달은 보도자료의 부문 합계만
+        elif abs(G[q][2] - v) > 6: raise RuntimeError("셀레스티카 %s 보도자료와 보고서의 부문 매출이 다름 %s %s" % (q, G[q], v))
+    miss = [k for k in range(qkey("1Q18"), max(map(qkey, G)) + 1) if k not in set(map(qkey, G))]
+    if miss: raise RuntimeError("셀레스티카 빠진 분기가 있음 %s" % miss)
+    d["cls"] = keep(d.get("cls"), table({k: {q: v[i] for q, v in G.items()} for k, i in (("전체", 2), ("네트워크 장비", 0), ("서버·스토리지", 1))}, 1), "cls")
+
+
 def anet(d, raw):
     """아리스타 이연매출(단기+장기)과 구매 약정. 공시 원자료(XBRL)의 분기 말 금액"""
     G = {}
@@ -2392,7 +2452,7 @@ def besi(d, raw):
 
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
@@ -2407,7 +2467,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
