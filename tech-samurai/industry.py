@@ -37,6 +37,7 @@ util    미국 증권거래위원회 6-K, 홍콩거래소 분기 실적 공시: 
 tst     어드반테스트 분기 발표 자료, 미국 증권거래위원회 공시 원자료(XBRL): 어드반테스트·테라다인 테스트 장비 매출(SoC용·메모리용)
 hdd     미국 증권거래위원회 10-Q·10-K: 시게이트 하드디스크 출하 용량(엑사바이트)
 dello   델 투자자 자료실의 실적 발표 자료와 콜 원고: 델 AI 서버 수주잔고·신규 주문·출하
+eme     미국 증권거래위원회 10-Q·10-K, 엠코 실적 발표 자료: 엠코 데이터센터·통신 공사 매출과 수주잔고
 cloudm  미국 증권거래위원회 8-K: AWS·구글 클라우드 부문 매출과 영업이익
 metad   미국 증권거래위원회 8-K·10-Q: 메타 광고 매출, 광고 노출 수·평균 단가 증감률
 gads    미국 증권거래위원회 10-Q: 구글 검색 광고 클릭 수·클릭당 단가 증감률, 검색 매출
@@ -2135,9 +2136,93 @@ def dello(d, raw):
     d["dello"] = keep(d.get("dello"), t, "dello")
 
 
+EME_IR = "https://emcorgroup.com/investor-relations/presentations"
+
+
+def eme_bars(pdf):
+    """실적 발표 자료의 '분야별 수주잔고' 쌓은 막대에서 데이터센터·통신 조각을 읽는다 → {분기: mil USD}.
+    숫자가 막대 꼭대기(전체)에만 적혀 있어, 전체 금액에 조각 높이 비율을 곱한다. 조각은 아래에서 둘째다(범례 순서)"""
+    import pypdf
+    from pypdf.generic import ContentStream
+    R = pypdf.PdfReader(io.BytesIO(pdf))
+    for p in R.pages:
+        t = re.sub(r"\s+", " ", p.extract_text() or "")
+        if "By Market Sector" not in t or "By Segment" not in t: continue
+        days = [d for d in re.findall(r"\b(\d{1,2}/\d{1,2}/\d{2,4})\b", t)]
+        days = sorted({"20%s-%02d" % (d.split("/")[2][-2:], int(d.split("/")[0])) for d in days})
+        tot = sorted({int(z.replace(",", "")) for z in re.findall(r"\$(\d{1,2},\d{3})\b", t)} - set(range(0, 99000, 500)))
+        C, cur, P = collections.defaultdict(set), [], []
+        for a, o in ContentStream(p.get_contents(), R).operations:
+            o = o.decode() if isinstance(o, bytes) else o
+            if o == "re":
+                x, y, w, h = map(float, a); P.append((x, min(y, y + h), w, abs(h)))
+            elif o == "m": cur = [tuple(map(float, a))]
+            elif o == "l": cur.append(tuple(map(float, a)))
+            elif o == "h" and len(cur) >= 4:
+                X, Y = [z[0] for z in cur], [z[1] for z in cur]; P.append((min(X), min(Y), max(X) - min(X), max(Y) - min(Y))); cur = []
+            elif o in ("f", "F", "f*", "B", "B*", "b", "b*"):
+                for x, y, w, h in P:
+                    if 40 < w < 75 and h > .4: C[round(x)].add((round(y, 1), round(h, 2)))
+                P = []
+            elif o in ("n", "S", "s"): P = []
+        S = {x: sorted(c) for x, c in C.items() if len(c) == 10}       # 분야 열 개로 쌓은 막대만
+        H = {x: c[-1][0] + c[-1][1] - c[0][0] for x, c in S.items()}
+        cols = sorted(S)
+        print("엠코 막대", days, tot, [(x, round(H[x], 1), S[x][1]) for x in cols], {x: len(c) for x, c in C.items()}, flush=True)
+        if len(cols) != len(days) or len(tot) != len(days): return None
+        by = dict(zip(sorted(cols, key=H.get), tot))                   # 높은 막대가 큰 금액이다
+        k = [by[x] / H[x] for x in cols]
+        if max(k) / min(k) > 1.012: raise RuntimeError("엠코 막대 높이와 금액이 안 맞음 %s" % k)
+        return {cal(z + "-28"): round(S[x][1][1] / H[x] * by[x]) for z, x in zip(days, cols)}
+    return None
+
+
+def eme(d, raw):
+    """엠코(전기·기계설비 공사 회사) 네트워크·통신 분야 매출(10-Q·10-K 표의 전기 + 기계설비)과 수주잔고(회사 발표 자료 그래프)"""
+    import logging
+    from live import filing
+    logging.getLogger("pypdf").setLevel(logging.CRITICAL)
+    A = raw.setdefault("eme", {})
+    for f, day, rep, acc, doc, _ in sec_docs(105634, ("10-Q", "10-K")):
+        if rep < "2023-03" or rep[:7] in A: continue
+        t = flat(filing(105634, acc)); time.sleep(.3)
+        v = [re.search(n + r" construction and facilities services: Network and communications market sector \$ ?([\d,]+) \d+ ?% \$ ?([\d,]+) \d+ ?%", t) for n in ("electrical", "mechanical")]
+        if not all(v): raise RuntimeError("엠코 %s 분야별 매출 표를 못 찾음" % rep)
+        A[rep[:7]] = [[int(m[i].replace(",", "")) for m in v] for i in (1, 2)]
+        print("엠코", f, rep, A[rep[:7]], flush=True)
+    Q, Y = {}, {}
+    for r in sorted(A):
+        y, m = int(r[:4]), int(r[5:])
+        for i, yy in ((1, y - 1), (0, y)):
+            if m == 12: Y[yy] = A[r][i]
+            elif i == 0 or "%dQ%02d" % (m // 3, yy % 100) not in Q: Q["%dQ%02d" % (m // 3, yy % 100)] = A[r][i]
+    for y, v in Y.items():
+        z = [Q.get("%dQ%02d" % (k, y % 100)) for k in (1, 2, 3)]
+        if all(z): Q["4Q%02d" % (y % 100)] = [v[i] - sum(q[i] for q in z) for i in (0, 1)]
+    if any(min(v) <= 0 for v in Q.values()): raise RuntimeError("엠코 분기 매출이 이상함 %s" % Q)
+    d["eme"] = keep(d.get("eme"), table({"전체": {q: sum(v) for q, v in Q.items()}, "전기 공사": {q: v[0] for q, v in Q.items()}, "기계설비 공사": {q: v[1] for q, v in Q.items()}}, 1e3), "eme")
+
+    B = raw.setdefault("emeb", {})
+    b = get(EME_IR, timeout=60).decode("utf-8", "replace")
+    L = {m[1]: u for u in re.findall(r'href="([^"]+\.pdf)"', b) for m in [re.search(r"/(\dQ\d\d)_Earnings", u)] if m}
+    for q in sorted(L, key=qkey):
+        if q in B: continue
+        v = eme_bars(get(L[q], timeout=60))
+        if not v or q not in v: raise RuntimeError("엠코 %s 발표 자료에서 분야별 수주잔고 막대를 못 읽음 %s" % (q, v))
+        B[q] = v
+    if not B: raise RuntimeError("엠코 발표 자료가 없음")
+    G = {}
+    for q in sorted(B, key=qkey):
+        for z, n in B[q].items():
+            if z in G and abs(G[z] / n - 1) > .03: raise RuntimeError("엠코 %s 수주잔고가 자료마다 다름 %s %s" % (z, G[z], n))
+            if z not in G or z == q: G[z] = n
+    print("엠코 수주잔고", G, flush=True)
+    d["emeb"] = keep(d.get("emeb"), table({"수주잔고": G}, 1), "emeb")
+
+
 LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "ms": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
@@ -2152,7 +2237,7 @@ def stale(d):
 
 
 JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "ms", "gov", "debt", "elecp",
-        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
+        "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
 def main():
