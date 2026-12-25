@@ -22,8 +22,7 @@ main{max-width:1060px;margin:auto;padding:26px 20px 40px}
 .nav{display:flex;justify-content:space-between;font-size:17px;font-weight:700;margin-bottom:14px}.nav span{display:flex;gap:22px}.nav a:hover{color:var(--yel)}
 .co{font-size:20px;font-weight:700;color:var(--yel)}
 h1{font-size:44px;line-height:1.22;font-weight:800;margin:4px 0 12px;word-break:keep-all}
-.line{display:flex;flex-wrap:wrap;align-items:center;gap:6px 26px;font-size:19px;font-weight:700;padding-bottom:18px;border-bottom:3px solid var(--yel)}
-.cu{display:flex;margin-left:auto;border:1px solid #3a4a57}.cu button{padding:5px 15px;font-size:17px;font-weight:700}.cu button[aria-pressed=true]{background:var(--yel);color:#0f1419}
+.cu{display:flex;width:max-content;margin:0 0 0 auto;border:1px solid #3a4a57}.cu button{padding:5px 15px;font-size:17px;font-weight:700}.cu button[aria-pressed=true]{background:var(--yel);color:#0f1419}
 section{background:#161d25;border:1px solid var(--ln);margin-top:18px;padding:20px 22px 12px}
 .q{font-size:18px;font-weight:700;color:var(--yel)}
 h2 small{white-space:nowrap}
@@ -36,9 +35,7 @@ footer{margin-top:20px;font-size:15px;line-height:1.7;word-break:keep-all}
 #tip{position:fixed;pointer-events:none;background:#0f1419;border:1px solid var(--yel);padding:8px 12px;font-size:16px;font-weight:700;line-height:1.5;display:none;z-index:9;white-space:nowrap}
 /* 깊은 화면 */
 .sec{font-size:34px;font-weight:800;margin:46px 0 0;padding-bottom:6px;border-bottom:3px solid var(--yel)}
-.now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 34px;margin-top:14px;font-weight:700}
-.now div{display:grid;grid-template-columns:104px 108px 1fr;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--ln);font-size:18px;line-height:1.35;word-break:keep-all}
-.g{color:#7ED0A2}.b{color:#FF8A5B}.m{color:#FFCB05}.now b{font-size:20px}
+.g{color:#7ED0A2}.b{color:#FF8A5B}.m{color:#FFCB05}
 .ph{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin:8px 0 10px}.ph img{display:block;width:100%;aspect-ratio:1/1.15;object-fit:cover}
 .ph p{margin:8px 0 0;font-size:18px;font-weight:800;line-height:1.3;word-break:keep-all}.ph b{display:block;font-size:26px;line-height:1.25}.ph span{font-size:18px;font-weight:700;color:#7ED0A2}
 .st{display:grid;grid-template-columns:1fr 400px;gap:20px;align-items:center;border:3px solid;padding:14px 16px 14px 22px}.st h3{margin:0 0 4px;font-size:26px;font-weight:800;line-height:1.3}.st p{margin:0;font-size:19px;font-weight:700;line-height:1.5;word-break:keep-all}
@@ -47,13 +44,12 @@ footer{margin-top:20px;font-size:15px;line-height:1.7;word-break:keep-all}
 table{width:100%;border-collapse:collapse;font-size:19px;font-weight:700;margin:4px 0 10px}th{font-size:17px;font-weight:700;color:var(--yel);text-align:left;padding:7px 8px;border-bottom:2px solid #3a4a57}td{padding:10px 8px;border-bottom:1px solid var(--ln);line-height:1.35;word-break:keep-all}td:first-child{white-space:nowrap}td.c{white-space:nowrap}
 .tb{display:flex;border:1px solid #3a4a57;width:max-content;max-width:100%;margin:6px 0}.tb button{padding:5px 16px;font-size:17px;font-weight:700}.tb [aria-pressed=true]{background:var(--yel);color:#0f1419}
 .end{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:18px}.end div{background:#161d25;border:1px solid var(--ln);padding:16px 18px}.end h3{margin:0 0 6px;font-size:24px;font-weight:800}.end p{margin:0;padding:8px 0;border-top:1px solid var(--ln);font-size:18px;font-weight:700;line-height:1.45;word-break:keep-all}
-@media(max-width:600px){.sec{font-size:25px;margin-top:32px}.now{grid-template-columns:minmax(0,1fr)}.now div{grid-template-columns:76px 76px 1fr;font-size:15px;gap:8px;padding:7px 0}.now b{font-size:16px}
-.ph{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}.ph p{font-size:15px;min-height:39px}.ph b{font-size:20px}.ph span{font-size:15px}
+@media(max-width:600px){.sec{font-size:25px;margin-top:32px}.ph{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px}.ph p{font-size:15px;min-height:39px}.ph b{font-size:20px}.ph span{font-size:15px}
 .st{grid-template-columns:minmax(0,1fr);gap:10px;padding:12px}.st h3{font-size:22px}.st p{font-size:15.5px}.st img{height:130px}.ar{font-size:15px}
 table{font-size:14.5px}th{font-size:13.5px;padding:5px 4px}td{padding:8px 4px}.tb button{padding:5px 10px;font-size:14px}.end{grid-template-columns:minmax(0,1fr);gap:10px}.end h3{font-size:20px}.end p{font-size:15.5px}
 header>div{padding:10px}.brand{font-size:20px;gap:8px}.brand img{width:36px;height:36px}.day{font-size:13px}main{padding:16px 10px 30px}
 .list{grid-template-columns:minmax(0,1fr);gap:10px}.card{padding:13px 12px 10px}.card p{font-size:20px}.card b{font-size:17px}.card small{font-size:14px}
-.nav{font-size:15px}h1{font-size:28px}.co{font-size:15px}.line{font-size:15px;gap:4px 14px}.cu button{padding:4px 11px;font-size:14px}section{padding:14px 10px 8px}h2{font-size:21px}.q{font-size:15px}.lg{gap:2px 14px}.lg button{font-size:15px}footer{font-size:13px}}
+.nav{font-size:15px}h1{font-size:28px}.co{font-size:15px}.cu button{padding:4px 11px;font-size:14px}section{padding:14px 10px 8px}h2{font-size:21px}.q{font-size:15px}.lg{gap:2px 14px}.lg button{font-size:15px}footer{font-size:13px}}
 </style></head><body>
 <header><div><a class="brand" href="#"><img src="samurai-icon.png" alt=""><span>키차트<em>사무라이</em></span></a><span class="day" id="day"></span></div></header>
 <main id="m"></main><div id="tip"></div>
@@ -160,8 +156,7 @@ function page(c){const at=D.cos.indexOf(c),go=k=>D.cos[(at+k+D.cos.length)%D.cos
  const dp=c.deep?deepPage(c,C,P):null;
  M.innerHTML=`<nav class="nav"><a href="#">전체 회사</a><span><a href="${h(go(-1))}">‹ ${go(-1).name}</a><a href="${h(go(1))}">${go(1).name} ›</a></span></nav>
 <div class="co">${c.name} · ${{jp:'일본',us:'미국',hk:'홍콩'}[c.k.slice(0,2)]} ${c.k.slice(3)} · ${c.desc}</div><h1>${c.deep?c.deep.what:verdict(C)}</h1>
-<div class="line">${p?`<span>주가 ${p.p.toLocaleString(undefined,{maximumFractionDigits:p.p<100?1:0})}${cu}</span>${cs?`<span>시총 ${cs} ${fx?'USD':c.cur}</span>`:''}<span>52주 고점 대비 −${Math.round(p.hi)}%</span>${p.eps>0&&!c.deep?`<span>PER ${Math.round(p.p/p.eps)}배</span>`:''}`:''}${c.next?`<span>다음 실적 ${+c.next.slice(5,7)}월 ${+c.next.slice(8)}일</span>`:''}
-${c.fx?`<div class="cu"><button aria-pressed="${!usd}">${c.cur}</button><button aria-pressed="${usd}">USD</button></div>`:''}</div>
+${c.fx?`<div class="cu"><button aria-pressed="${!usd}">${c.cur}</button><button aria-pressed="${usd}">USD</button></div>`:''}
 ${dp?dp[0]:`<section><div class="q">얼마나 크나</div><h2>${N0(ry[n-1])?'매출':`매출 YoY ${sg(ry[n-1])}${N0(ry[n-2])?'':`, 직전 분기엔 ${sg(ry[n-2])}`}`} <small>(${u1[1]})</small></h2><div id="c1"></div></section>
 <section><div class="q">뭐가 끌고 가나</div><h2>${driver(P)} <small>(${u2[1]})</small></h2><div class="lg" id="l2"></div><div id="c2"></div></section>
 <section><div class="q">${c.third=='opi'?'얼마나 남기나':c.third=='ord'?'앞으로 할 일은 얼마나 쌓였나':'재고는 쌓이나'}</div><h2>${h3} <small>(${u3[1]})</small></h2><div id="c3"></div></section>`}
@@ -176,7 +171,7 @@ function deepPage(c,C,P){const o=c.deep,S=o.s,N=o.N,fx=usd?S.fxq:null,cv=V=>fx?V
  const li=V=>{let i=V.length-1;while(i>0&&N0(V[i]))i--;return i},sg=v=>{const r=Math.round(v);return(r>0?'+':'')+pc(r)+'%'};
  const X=h=>h.replace(/\{(\w+)\|(\w+)\}/g,(_,k,w)=>{const V=S[k],i=li(V),v=V[i];return w=='y'||w=='s'?sg(w=='y'&&S[k+'y']?S[k+'y'][li(S[k+'y'])]:v):w=='p'?pc(v)+'%':w=='p4'?pc(V[i-4])+'%':w=='avg'?f(V.filter(x=>!N0(x)).reduce((a,b)=>a+b)/V.filter(x=>!N0(x)).length):f(v)});
  const uu=V=>unit(V,c,fx),first=(...L)=>Math.max(0,Math.min(...L.map(V=>V.findIndex(v=>!N0(v))).filter(i=>i>=0))),CL={높음:'b','매우 높음':'b',중간:'m',낮음:'g',전진:'g',후퇴:'b',보류:'m',좋음:'g',나쁨:'b'};
- let H=`<div class="now">${o.now.map(r=>`<div>${r[0]}<b class="${{good:'g',bad:'b',mid:'m'}[r[2]]}">${r[1]}</b><span>${X(r[3])}</span></div>`).join('')}</div>`,id=0;const run=[];
+ let H='',id=0;const run=[];
  for(const[sn,B]of o.sections){H+=`<div class="sec">${sn}</div>`;for(const b of B){const k='d'+id++;let un='',body='';
   const box=()=>`<div id="${k}"></div>`,lg=`<div class="lg" id="${k}l"></div>`;
   if(b.t=='photos')body=`<div class="ph">${b.L.map(p=>`<div><img src="img/${c.k.slice(3)}-${p[0]}.jpg" alt="${p[1]}" loading="lazy"><p>${p[1]}</p><b>${X(p[2]||'')}</b>${p[3]?`<span>YoY ${X(p[3])}</span>`:''}</div>`).join('')}</div>`;
