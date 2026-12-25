@@ -105,7 +105,7 @@ function mount(id,N,draw,a0=0,lab=ql,mq=16){
 function duo(V,R,name,u,rn,one,NQ,lab=ql,ev){const rf=one?(v=>v.toFixed(1)):pc;return(a,b,W)=>{
  const m=W<500,n=b-a+1,sw=(W-20)/n,h1=m?190:235,y2=h1+(m?36:44),h2=m?104:124,sz=n>30?(m?9:13):n>22?(m?11:15):m?13:18,VV=V.slice(a,b+1).filter(v=>!N0(v)),bz=fit(sz,sw,VV.filter(v=>v>=0).map(v=>f(v/u[0],u[2]))),RR=R.slice(a,b+1).filter(v=>!N0(v));
  const mx=Math.max(0,...VV)||1,mn=Math.min(0,...VV),top=sz+8+(ev?sz+8:0),bot=mn<0?sz+6:0,k=(h1-top-bot)/(mx-mn),z=h1-bot+mn*k;
- let lo=Math.min(...RR),hi=Math.max(...RR);if(!one){lo=Math.max(lo,-100);hi=Math.min(hi,500)}if(hi-lo<1e-9)hi=lo+1;
+ let lo=Math.min(...RR),hi=Math.max(...RR);if(!one&&rn.includes('%')){lo=Math.max(lo,-100);hi=Math.min(hi,500)}if(hi-lo<1e-9)hi=lo+1;
  const yy=v=>y2+h2-(Math.min(hi,Math.max(lo,v))-lo)/(hi-lo)*(h2-sz*2-18)-sz-6;let s='',path='',pts='',pen=false;
  for(let i=a;i<=b;i++){const x=10+(i-a+.5)*sw,v=V[i],last=i==NQ-1;
   if(!N0(v)){const h=Math.abs(v)*k,c=last?'#FFCB05':'#5B9BD5';s+=`<rect class="hl" data-k="${i}" data-f="${c}" x="${x-sw*.39}" y="${v<0?z:z-h}" width="${sw*.78}" height="${h}" fill="${c}"/>`+T(x,v<0?z+h+bz:z-h-5,f(v/u[0],u[2]),v<0?fit(bz,sw,[f(v/u[0],u[2])]):bz,last?'#FFCB05':'#fff')}
