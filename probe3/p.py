@@ -146,12 +146,39 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); import industry as I
-    for k in ("RPSGENAIUSAGESHAREWORK","RPSGENAIUSAGESHAREALL","RPSGENAIUSAGESHARE","RPSGENAIUSAGESHAREOVERALL","RPSGENAIUSAGESHARENONWORK","RPSGENAIASSISTWRKHRSALL"):
-        try: print("|",k,I.get("https://fred.stlouisfed.org/graph/fredgraph.csv?id="+k,tries=1).decode().replace("\n"," ; "))
-        except Exception as e: print("| ERR",k,str(e)[:80])
-    for u in ("https://fred.stlouisfed.org/release/tables?rid=1097","https://fred.stlouisfed.org/tags/series?t=artificial+intelligence","https://fred.stlouisfed.org/searchresults/?st=generative%20artificial%20intelligence","https://patchwindow.com/data/cves.csv"):
-        try:
-            b=I.get(u,tries=1).decode("utf-8","replace"); print("|",u,len(b),sorted(set(re.findall(r"RPSGENAI\w+",b)))[:60], re.findall(r"Copyright\w*:[^<]{0,40}",b)[:4])
-        except Exception as e: print("| ERR",u,str(e)[:80])
+    import io, re, json, csv, zipfile, collections, urllib.request
+    def g(u, t=300): return urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=t).read()
+    e = list(csv.DictReader(io.StringIO(g("https://epoch.ai/data/cve/cve_monthly_by_cna.csv").decode())))
+    print("EPOCH", len(e), sorted({r["cna"] for r in e}))
+    E = collections.Counter()
+    for r in e: E[r["cna"], r["month"], r["severity"]] += int(r["count"])
+    cn = sorted({r["cna"] for r in e}); ms = sorted({r["month"] for r in e})
+    for m in ms:
+        if m >= "2024-06": print("E", m, " ".join("%s:%d/%d/%d" % (c[:9], E[c, m, "CRITICAL"] + E[c, m, "HIGH"], sum(E[c, m, s] for s in ("CRITICAL", "HIGH", "MEDIUM", "LOW", "NONE", "UNKNOWN")), E[c, m, "UNKNOWN"]) for c in cn))
+    j = json.loads(g("https://api.github.com/repos/CVEProject/cvelistV5/releases/latest"))
+    u = [a["browser_download_url"] for a in j["assets"] if "all_CVEs" in a["name"]]
+    z = zipfile.ZipFile(io.BytesIO(g(u[0])))
+    if z.namelist()[0].endswith(".zip"): z = zipfile.ZipFile(io.BytesIO(z.read(z.namelist()[0])))
+    A, src, nm = collections.Counter(), collections.Counter(), collections.Counter()
+    def sev(ms):
+        for v in ("cvssV4_0", "cvssV3_1", "cvssV3_0"):
+            for m in ms or []:
+                if v in m and m[v].get("baseScore") is not None: return float(m[v]["baseScore"]), v
+        return None, None
+    for f in z.namelist():
+        if not re.search(r"cves/20(?:2[0-9]|3\d)/.*CVE-.*\.json$", f): continue
+        r = json.loads(z.read(f)); m = r["cveMetadata"]; k = m.get("datePublished", "")[:7]
+        if m["state"] != "PUBLISHED" or k < "2024-06": continue
+        c = r["containers"]; n = m.get("assignerShortName", "?"); s, v = sev(c.get("cna", {}).get("metrics")); w = "cna"
+        if s is None:
+            for a in c.get("adp", []):
+                s, v = sev(a.get("metrics"))
+                if s is not None: w = "adp"; break
+        nm[n] += 1
+        b = "U" if s is None else "HC" if s >= 7 else "ML"
+        A[n, k, b, w if s is not None else "-"] += 1; src[k, b, w if s is not None else "-", v] += 1
+    print("TOP", nm.most_common(45))
+    big = ["microsoft", "Chrome", "google_android", "apple", "adobe", "oracle", "cisco", "ibm", "redhat", "Linux", "mozilla", "apache", "vmware", "nvidia", "qualcomm", "intel", "sap", "samsung.mobile", "AMD", "GitHub_M", "AMZN"]
+    for k in sorted({q[1] for q in A}): print("M", k, " ".join("%s:%s" % (n, "/".join(str(A[n, k, b, w]) for b, w in (("HC", "cna"), ("HC", "adp"), ("ML", "cna"), ("ML", "adp"), ("U", "-")))) for n in big), "ALL", {"%s-%s" % (b, w): sum(v for q, v in A.items() if q[1] == k and q[2] == b and q[3] == w) for b, w in (("HC", "cna"), ("HC", "adp"), ("ML", "cna"), ("ML", "adp"), ("U", "-"))})
+    for k in sorted({q[0] for q in src}): print("V", k, {"%s-%s" % (q[1], q[3]): v for q, v in src.items() if q[0] == k})
 globals()[sys.argv[1]]()
