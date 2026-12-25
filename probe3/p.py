@@ -152,12 +152,11 @@ def jp():
         with urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=t) as z: return z.read()
     def tx(b): 
         x=re.sub(r"(?s)<(script|style).*?</\1>"," ",b.decode("utf8","replace") if isinstance(b,bytes) else b); return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>"," ",x)))
-    print("start")
-    t=tx(g("https://www.besi.com/disclaimer/"));i=t.lower().rfind("disclaimer");print("#### besi",len(t));print(t[-4200:])
-    t=tx(g("https://www.disco.co.jp/eg/lg/copyright.html"));print("#### disco cr",len(t));print(t[600:7000])
+    P=lambda t:[print("|",t[i:i+500]) for i in range(0,len(t),500)]
+    t=tx(g("https://www.besi.com/disclaimer/"));i=t.lower().rfind("disclaimer");print("#### besi",len(t));P(t[600:])
+    t=tx(g("https://www.disco.co.jp/eg/lg/copyright.html"));print("#### disco cr",len(t));P(t[1000:11500])
     for u in ("https://www.disco.co.jp/eg/ir/lg/index.html",):
-        try: print("#### disco ir",tx(g(u))[-2500:])
+        try: P(tx(g(u))[1200:])
         except Exception as e: print("E",u,repr(e)[:100])
-    b=g("https://www.disco.co.jp/eg/ir/library/flash.html").decode("utf8","replace");i=b.find("2nd quarter");print("FL",b[i-1500:i+800])
-    b=g("https://www.disco.co.jp/eg/ir/news/topics/index.html?id=202610061").decode("utf8","replace");print("TOPIC",len(b),tx(b)[:1800]);print(re.findall(r'(?:href|src)="([^"]+)"',b)[-25:])
+    P(g("https://www.disco.co.jp/jp/ir/js/getPdf.js").decode("utf8","replace").replace("\n"," "))
 globals()[sys.argv[1]]()
