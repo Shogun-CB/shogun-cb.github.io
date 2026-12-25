@@ -153,5 +153,5 @@ def jp():
         b=S.get(g,headers=S.BR); 
         try: im=Image.open(io.BytesIO(b)); print("IM",g,len(b),im.size,im.format)
         except Exception as e: print("IM",g,len(b),b[:40],e); continue
-        if re.search("Picture[23]",g): print("B64",g.split("/")[-1],base64.b64encode(b).decode())
+        if re.search("Picture[34]",g): print("B64",g.split("/")[-1],base64.b64encode(b).decode())
 globals()[sys.argv[1]]()
