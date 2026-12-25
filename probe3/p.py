@@ -147,15 +147,11 @@ def ord():
         except Exception as e: print("@@ERR",n,e)
 def jp():
     sys_=__import__("sys"); sys_.path.insert(0,"tech-samurai"); from live import filing; import industry as I
-    S=lambda t,p,a=150,b=450,n=3:[print("  |",t[max(0,m.start()-a):m.start()+b][i:i+480]) for m in list(re.finditer(p,t))[:n] for i in range(0,a+b,480)]
-    D=I.sec_docs(1035983,("8-K","10-Q","10-K"))
-    for x in D:
-        if x[0]=="8-K" and "2.02" in x[5] and x[1]>="2018":
-            t=I.flat(filing(1035983,x[3])); m=re.search(r"Backlog as of (\w+ \d+, \d{4}) was \$ ?([\d.,]+) (\w+) as compared to \$ ?([\d.,]+) (\w+) as of (\w+ \d+, \d{4}) and \$ ?([\d.,]+) (\w+)",t)
-            print(x[1],m.groups() if m else [t[k.start()-60:k.start()+200] for k in list(re.finditer("(?i)backlog",t))[:2]]);time.sleep(.15)
-    for x in [y for y in D if y[0]!="8-K" and y[2] in("2018-03-31","2018-12-31","2020-06-30","2022-12-31","2024-09-30","2026-09-30")]:
-        t=I.flat(filing(1035983,x[3])); print("==",x[:3])
-        for m in list(re.finditer(r"Technology[\s\u200b]+\$",t))[:4]: print("  |",t[m.start()-60:m.start()+230])
-    A=I.sec_docs(1973239,("6-K",))
-    t=I.flat(filing(1973239,[y for y in A if y[1]=="2026-11-04"][0][3])); print("ARM",len(t)); S(t,r"(?i)annualized contract value",100,400,3); S(t,r"(?i)royalty revenue",60,500,4); S(t,r"(?i)data ?cent(?:er|re)",80,300,4); S(t,r"(?i)smartphone",150,250,4)
+    D=I.sec_docs(1035983,("10-Q","10-K"))
+    for y in D:
+        if y[2]<"2018" or y[2] not in("2018-03-31","2018-12-31","2019-03-31","2020-06-30","2021-12-31","2022-03-31","2022-12-31","2023-03-31","2023-12-31","2024-12-31","2025-12-31","2026-03-31"): continue
+        t=re.sub(r"[\s\u200b]+"," ",I.flat(filing(1035983,y[3])).replace("\u2011","-")); print("==",y[:3])
+        for m in list(re.finditer(r"(?i)Revenue by (?:Type of Customer|Customer Type|Customer)|Technology \$? ?[\d,]{5,}",t))[:3]: print("  |",t[m.start()-30:m.start()+330])
+        for m in list(re.finditer(r"(?i)technology (?:customers|sector|vertical)[^.]{0,200}(?:data center|chip)",t))[:1]: print("  T",t[m.start()-200:m.start()+250])
+        time.sleep(.15)
 globals()[sys.argv[1]]()
