@@ -2282,7 +2282,7 @@ def besi(d, raw):
     nm = {qkey("%dQ%02d" % (a, b)): "%dQ%02d" % (a, b) for b in range(17, 60) for a in (1, 2, 3, 4)}
     for turn in (1, 2):
         for k in ks:
-            q, y = nm[k], nm[k][1:]
+            q, y = nm[k], nm[k][2:]
             sums = [one.get("%dQ%s" % (i, y)) for i in range(1, int(q[0]) + 1)]
             if None not in sums: cum.setdefault(q, round(sum(sums), 1))
             a, b = cum.get(q), cum.get(nm[k - 1]) if q[0] != "1" else 0
@@ -2297,7 +2297,7 @@ def besi(d, raw):
         r = [abs(one[q] / one[nm[j]] - 1) * 100 for j in (k - 1, k - 4) if nm[j] in one]
         if q not in c: r = [abs(one[nm[k + 1]] / one[q] - 1) * 100]
         if r and not any(abs(a - b) < .25 for a in r for b in p): raise RuntimeError("베시 %s 수주 %s가 회사가 적은 증감률과 안 맞음 %s %s" % (q, one[q], r, p))
-        if q in cum and abs(cum[q] - sum(one["%dQ%s" % (i, q[1:])] for i in range(1, int(q[0]) + 1))) > .35: raise RuntimeError("베시 %s 누적 수주가 안 맞음" % q)
+        if q in cum and abs(cum[q] - sum(one["%dQ%s" % (i, q[2:])] for i in range(1, int(q[0]) + 1))) > .35: raise RuntimeError("베시 %s 누적 수주가 안 맞음" % q)
     d["besi"] = keep(d.get("besi"), {"x": [nm[k] for k in ks], "v": {"베시 신규 수주": [one[nm[k]] for k in ks]}}, "besi")
 
 
