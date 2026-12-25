@@ -122,9 +122,9 @@ function trend(p){
  const cut=k=>{const x=[],at=[];for(let i=0;i<n;i++){const[y,m]=ym(i),t=Math.ceil(m/k)+(k==3?'Q':'H')+String(y).slice(2);if(x.at(-1)==t)at[at.length-1]=i;else x.push(t),at.push(i)}return[x,at]};
  const rate=(e,i)=>e.t[i]>=10?e.h[i]/e.t[i]*100:null,E=Object.entries(I.s).filter(([k,[,t]])=>k!='서비스·기타'&&t.at(-1)>=15).map(([k,[h,t]])=>({k,h,t})).sort((a,b)=>rate(b,n-1)-rate(a,n-1));
  const m=phone(),[x,at]=cut(m?6:3),all=at.map(i=>{const q=Object.values(I.s);return q.reduce((a,b)=>a+b[0][i],0)/q.reduce((a,b)=>a+b[1][i],0)*100}),S=E.map(e=>({n:e.k,v:at.map(i=>rate(e,i))}));
- /* 왼쪽 목록에서 업종을 누르면 그 업종만, 묶음 이름을 누르면 그 묶음의 업종을 작은 차트로 나란히 보여 준다. 아래 두 묶음은 접어 두고 누르면 편다. 마우스를 올리면 미리 보여 준다. 묶음은 지금 값과 최고치로 매달 다시 나눈다 */
- const aq=cut(3)[1];S.forEach((s,i)=>{s.p=s.v.at(-1);s.pk=Math.max(...aq.map(q=>rate(E[i],q)))}); /* 최고치는 폰에서도 분기로 재서 묶음이 PC 와 같게 */
- const G=[['지금 핫한',Y,s=>s.p>=44.5],['괜찮은','#7FC97F',s=>s.p>=29.5&&s.p<44.5],['한때 핫했던',O,s=>s.p<29.5&&s.pk>=49.5],['애매',B,s=>s.pk<49.5&&s.p<29.5&&s.p>=14.5],['별로','#8D99A6',s=>s.pk<49.5&&s.p<14.5]].map(([t,c,f])=>({t,c,L:S.filter(f),shut:/^(애매|별로)/.test(t)})).filter(g=>g.L.length);
+ /* 왼쪽 목록에서 업종을 누르면 그 업종만, 묶음 이름을 누르면 그 묶음의 업종을 작은 차트로 나란히 보여 준다. 아래 두 묶음은 접어 두고 누르면 편다. 마우스를 올리면 미리 보여 준다. 묶음은 지금 값, 1년 새 오른 폭, 최고치로 매달 다시 나눈다 */
+ const aq=cut(3)[1];S.forEach((s,i)=>{s.p=s.v.at(-1);s.pk=Math.max(...aq.map(q=>rate(E[i],q)));s.up=s.p>=19.5&&s.p-(rate(E[i],n-13)??s.p)>=5}); /* 최고치는 폰에서도 분기로 재서 묶음이 PC 와 같게 */
+ const G=[['지금 핫한',Y,s=>s.p>=44.5],['괜찮은','#7FC97F',s=>s.p<44.5&&(s.p>=29.5||s.up)],['한때 핫했던',O,s=>s.p<29.5&&!s.up&&s.pk>=49.5],['애매',B,s=>s.pk<49.5&&!s.up&&s.p<29.5&&s.p>=14.5],['별로','#8D99A6',s=>s.pk<49.5&&s.p<14.5]].map(([t,c,f])=>({t,c,L:S.filter(f),shut:/^(애매|별로)/.test(t)})).filter(g=>g.L.length);
  const w=$('<div class="trend"><div class="card pk"></div><div class="big"></div></div>'),lst=w.firstChild,bigc=w.lastChild;p.append(w);
  const spark=s=>`<svg viewBox="0 0 100 22"><polyline points="${s.v.map((v,i)=>v==null?'':(2+i*96/(s.v.length-1)).toFixed(1)+','+(21-Math.min(v,80)*.25).toFixed(1)).join(' ')}" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>`;
  const C=[Y,O,'#B58BE0',B,'#7FC97F','#E8799A','#4FC1C9','#D3AC55','#9AD0F5','#C9A58A','#A3B18A','#8D99A6'],B1=[];let cur,now,t0;
@@ -153,7 +153,7 @@ function trend(p){
  g.onpointermove=q=>{const d=q.target.dataset;if(d.i==null)return g.onpointerleave();const e=E[d.i],i=A2[d.j],R=g.getBoundingClientRect(),k=R.width/W,px=(l+cw*(+d.j+.5))*k,[Y1,M1]=ym(i);tip.innerHTML=`${e.k}<br>${String(Y1).slice(2)}년 ${M1}월 ${Math.round(rate(e,i))}%<br>${num(e.h[i])}곳 / 총 ${num(e.t[i])}곳`;tip.style.display='block';tip.style.left=(px>R.width/2?px-tip.offsetWidth-cw*k:px+cw*k)+'px';tip.style.top=Math.min((hd+d.i*rh)*k,R.height-tip.offsetHeight)+'px'};
  g.onpointerleave=()=>tip.style.display='none';
  const[Y9,M9]=ym(n-1);
- foot(p,[['비율','업종 전체 회사 가운데 국민연금 가입자가 1년 전보다 10% 이상 늘어난 회사를 채용 활발한 회사로 봄. 상장사와 비상장사를 합침'],['묶음','지금 45% 이상이면 지금 핫한, 30% 이상이면 괜찮은, 지금은 30%가 안 되지만 최고 50% 이상이었으면 한때 핫했던 업종. 나머지는 15% 이상이면 애매, 아래면 별로'],['회사 수','상장 50명, 비상장 100명 이상이고 1년 전에도 있던 회사. 용역·파견 비상장사는 300명 이상. 한 달 새 크게 뛰거나 준 회사는 합병·분할일 때가 많아 뺌'],['표본',`회사가 50곳이 안 되는 업종은 한두 곳에 크게 흔들림. 15곳이 안 되는 업종은 뺌`],['날짜',`${m?'반기마다 마지막 달 값':'분기마다 마지막 달 값. 작은 차트의 숫자는 해마다 같은 분기'}. 최신은 ${String(Y9).slice(2)}년 ${M9}월`],['참고','지금 남아 있는 회사로 지난 비율을 계산해, 그사이 문 닫은 회사는 빠짐. 업종은 지금 하는 일 기준'],['출처',`<a href="https://www.data.go.kr/data/15083277/fileData.do">국민연금공단 가입 사업장 내역</a>`]])}
+ foot(p,[['비율','업종 전체 회사 가운데 국민연금 가입자가 1년 전보다 10% 이상 늘어난 회사를 채용 활발한 회사로 봄. 상장사와 비상장사를 합침'],['묶음','45% 이상이면 지금 핫한. 30% 이상이거나, 20% 이상이면서 1년 새 5%p 이상 올랐으면 괜찮은. 그 밖에 최고 50% 이상이었으면 한때 핫했던. 나머지는 15% 이상이면 애매, 아래면 별로'],['회사 수','상장 50명, 비상장 100명 이상이고 1년 전에도 있던 회사. 용역·파견 비상장사는 300명 이상. 한 달 새 크게 뛰거나 준 회사는 합병·분할일 때가 많아 뺌'],['표본',`회사가 50곳이 안 되는 업종은 한두 곳에 크게 흔들림. 15곳이 안 되는 업종은 뺌`],['날짜',`${m?'반기마다 마지막 달 값':'분기마다 마지막 달 값. 작은 차트의 숫자는 해마다 같은 분기'}. 최신은 ${String(Y9).slice(2)}년 ${M9}월`],['참고','지금 남아 있는 회사로 지난 비율을 계산해, 그사이 문 닫은 회사는 빠짐. 업종은 지금 하는 일 기준'],['출처',`<a href="https://www.data.go.kr/data/15083277/fileData.do">국민연금공단 가입 사업장 내역</a>`]])}
 const low=t=>t.toLowerCase().replace(/[\s()]/g,'');
 
 /* 실적: fin.json 은 백만 원, 화면은 억 원(분기든 한 해든 10조 원이 넘는 회사는 조 원). 상장사는 분기와 연간을 바꿔 보고, 비상장사는 연간만 */
