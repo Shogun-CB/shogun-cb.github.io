@@ -1,0 +1,26 @@
+PG['jp:9697']=A=>{const{S,o,c,N,X}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`,who=L=>`</section><section><h2>경쟁사 소개</h2><div class="who">${L.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`,nt=t=>`<div class="nt">${t}</div>`;
+ /* 연도 선: 값은 겹치면 빼고, 선 끝에 이름 */
+ const lines=(L,q)=>A.put(W=>{const m=W<500,z=m?12:16,h=m?q.hm||330:q.h||370,r=m?q.rm||116:q.r||200,tf=q.sq?Math.sqrt:v=>v,x=v=>(m?12:24)+(v-q.x0)/(q.x1-q.x0)*(W-r-(m?24:48)),V=L.flatMap(l=>l[1].map(p=>p[1])),ax=q.ax?(m?18:24):0,y0=sc(tf(q.lo??0),tf(Math.max(...V)),28,h-32-ax),Y=v=>y0(tf(v)),F=q.f||(v=>f(v)),B=[];let s='';for(const t of q.t)s+=HL(x(t[0]),8,x(t[0]),h-28-ax,'#24303b')+(m&&t[2]?'':T(Math.max(tw0(t[1],m?12:16)/2+1,x(t[0])),h-8-ax,t[1],m?12:16,'#fff','middle',700));if(ax)s+=T((W-r)/2,h-5,q.ax,m?12:16,'#fff','middle',700);
+  const bt=h-46-ax,E=L.map(l=>[Y(l[1].at(-1)[1])-2,l]).sort((a,b)=>a[0]-b[0]),gp=z*2+(m?9:11);const ex=l=>x(l[1].at(-1)[0]);for(let i=1;i<E.length;i++)for(let j=0;j<i;j++)if(!q.nl||Math.abs(ex(E[i][1])-ex(E[j][1]))<(m?88:150))E[i][0]=Math.max(E[i][0],E[j][0]+gp);if(!q.nl&&E.at(-1)[0]>bt)for(let i=E.length-1;i>=0;i--)E[i][0]=Math.min(E[i][0],i==E.length-1?bt:E[i+1][0]-gp);
+  for(const[ey,l]of E){const w=tw0(l[0],z+1),a=x(l[1].at(-1)[0])+8;B.push([a,ey-z-1,a+w+4,ey+z+9])}
+  for(const l of [...L].reverse())s+=PT(l[1].map((p,i)=>(i?'L':'M')+x(p[0])+' '+Y(p[1])).join(''),l[2],l[2]==YL?(m?4:5):3)+l[1].map(p=>`<circle cx="${x(p[0])}" cy="${Y(p[1])}" r="${m?3:4.5}" fill="${l[2]}"${dt(l[0]+'<br>'+(q.lab?q.lab(p[0]):p[0])+' '+F(p[1])+' '+(q.u||''))}/>`).join('');
+  for(const l of q.nl?[]:L)l[1].slice(0,-1).forEach(p=>{const t=F(p[1]),w=tw0(t,z)/2,cx=Math.max(w+2,x(p[0]));for(const cy of [Y(p[1])-(m?7:9),Y(p[1])+z+(m?4:6)]){const b=[cx-w-2,cy-z,cx+w+2,cy+3];if(B.some(e=>b[0]<e[2]&&e[0]<b[2]&&b[1]<e[3]&&e[1]<b[3])||cy>h-30-ax)continue;if(L.some(k=>k!=l&&k[1].some(e=>Math.abs(x(e[0])-cx)<w+3&&Y(e[1])>cy-z-2&&Y(e[1])<cy+3)))continue;B.push(b);s+=T(cx,cy,t,z,l[2],'middle',800,' class="ln"');break}});
+  for(const[ey,l]of E){const x0=x(l[1].at(-1)[0])+(m?8:12),zz=Math.min(z+1,(W-x0-2)/tw0(l[0],1));s+=T(x0,ey,l[0],zz,l[2],'start',800,' class="ln"')+T(x0,ey+z+(m?5:6),F(l[1].at(-1)[1]),z+(m?3:5),l[2],'start',800,' class="ln"')}
+  return{s,h}});
+ const O=S.oldt,TT=S.tott,e=A.li(TT);
+ /* 옛 게임 층 위에 신작, 맨 위 회사 목표 */
+ const lay=A.qt({n:e+1,a0:TT.findIndex(v=>!N0(v)),draw:(a,b,W)=>{const g=grd(W,a,b),m=g.m,h=m?340:390,Y=sc(0,10600,m?16:20,h-6),z=m?12.5:18,ar=(U,L)=>{let d='';for(let i=a;i<=b;i++)d+=(d?'L':'M')+g.x(i)+' '+Y(U(i));for(let i=b;i>=a;i--)d+='L'+g.x(i)+' '+Y(L(i));return d+'Z'};
+  let s=PT(ar(i=>O[i],()=>0),'none',0,YL,.8)+PT(ar(i=>TT[i],i=>O[i]),'none',0,BL,.75)+HL(10,Y(1e4),W-10,Y(1e4),'#fff',2.5,'8 6')+T(12,Y(1e4)+(m?19:28),'회사 목표, 1년 1억 개',m?15:22,'#fff','start');
+  for(let i=a;i<=b;i++){const k=(b-i)%(m?3:2)==0,l=i==b;s+=`<rect class="hl" data-st="1" data-k="${i}" x="${g.x(i)-g.sw/2}" y="${Y(TT[i])}" width="${g.sw}" height="${Y(0)-Y(TT[i])}" fill="transparent"/>`;if(k){const an=l?'end':i==a?'start':'middle',x=g.x(i)+(l?-4:i==a?4:0);s+=T(x+(l?4:0),Y(TT[i])-(m?8:11),pc(TT[i]),l?z+4:z,'#fff',an)+T(x,Y(O[i])+z+(l?(m?16:24):m?8:12),pc(O[i]),l?z+4:z,INK,an)}}
+  s+=T(g.x(a)+(m?10:20),Y(O[a]*.35),'옛 게임',m?21:34,INK,'start')+T(g.x(a)+(m?10:20),Y((O[a]+TT[a])/2)+(m?0:2),'신작',m?14:21,INK,'start');
+  return{s,h,tip:i=>ql(i)+' 최근 1년'+row('전체',pc(TT[i])+'만 개')+row('신작',pc(TT[i]-O[i])+'만 개',BL)+row('옛 게임',pc(O[i])+'만 개',YL)}}});
+ const Z=(a,...v)=>v.map((q,i)=>[a+i,q]),riv=lines([['캡콤',Z(2017,13.7,16,18.1,22.8,34.6,42.9,50.8,57.1,65.8,75.3),YL],['스퀘어에닉스',Z(2017,31.3,38.2,24.5,32.8,47.2,59.3,44.3,32.6,40.6,54.7),OR],['코에이테크모',Z(2017,8.8,11.7,12.1,14.1,24.4,34.5,39.1,28.5,32.1,37.2),BL]],{x0:2017,x1:2026,u:'bil JPY',t:Z(2017,...Array(10).fill(0)).map((q,i)=>[q[0],q[0],i%3]),h:380,hm:340,r:130,rm:80});
+ const qi=k=>(+k.slice(2)-16)*4+ +k[0]-1,G=[['몬스터헌터 월드',BL],['바이오하자드 RE:2',GN],['몬스터헌터 라이즈',PU],['바이오하자드7',YL],['바이오하자드 RE:4',OR],['몬스터헌터 와일즈','#C9D3DC']].map(([n,c])=>{const t=o.hx.titles[n],r=(+t.rel.slice(2,4)-16)*4+Math.ceil(+t.rel.slice(5)/3)-1;return[n,Object.entries(t.v).map(([k,v])=>[(qi(k)-r+1)/4,v]).filter(p=>p[0]>=0).sort((a,b)=>a[0]-b[0]),c]}),games=lines(G,{x0:0,x1:10,nl:1,u:'만 개',f:v=>pc(v),lab:v=>'출시 '+f(v)+'년 뒤',t:[...Array(11)].map((_,i)=>[i,i?i+'년':'출시',i%2]),h:400,hm:350,r:110,rm:62});
+ return sec('개발비 회수 뒤에도 8년째 판매',A.old('biz','대작 게임을 만들고 해마다 값을 내려 오래 파는 회사'))
+ +sec('매출 대부분이 집에서 하는 게임',A.old('brk'))
+ +sec(`4Q22 뒤 옛 게임 판매 ${f(O[e]/O[e-15])}배, 바닥이 상승`,A.key('게임 판매량, 옛 게임과 신작, 최근 1년 합계','만 개',lay,'옛 게임이 꺾이면 신작 없는 해의 이익 근거가 사라짐'))
+ +sec('9년 된 바이오하자드 7도 해마다 100만 개',box('게임별 누적 판매, 출시 뒤 지난 햇수','만 개',games))
+ +sec('경쟁사 이익은 출렁, 캡콤만 9년 연속 증가',box('일본 게임사 영업이익, 3월 결산','bil JPY',riv+who([['스퀘어에닉스',OR,'일본, 파이널 판타지·드래곤 퀘스트','26년 3월 결산 매출 298 bil JPY, 캡콤의 1.5배','대작 역할 게임으로 같은 연말 자리를 다툼'],['코에이테크모',BL,'일본, 삼국지·진삼국무쌍·인왕','26년 3월 결산 매출 88 bil JPY, 캡콤의 절반','칼싸움 액션 게임에서 귀무자와 경쟁'],['테이크투',PU,'미국, GTA와 농구 게임 NBA 2K','26년 3월 결산 매출 6.7 bil USD, 캡콤의 5배','GTA 6이 게임 이용자의 시간과 지출을 흡수']])))
+ +sec('와일즈 스위치2판이 나온 4Q26',A.old('now'))
+ +sec('10년 영업이익 15배, PER은 14~55배 왕복',A.old('price','주가·영업이익·PER'))
+ +A.why()};
