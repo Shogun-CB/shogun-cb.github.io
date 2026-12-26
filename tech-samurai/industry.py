@@ -1548,6 +1548,21 @@ def aispend(d, raw):
     d["spend"] = {"x": x, "v": {n: [R[m][n] for m in x] for n in VGW.values()}, "end": end}
 
 
+def startup(d, raw):
+    """미국 인구조사국 창업 신청(BFS) 중 정보업(NAICS 51). 달마다, 계절조정. 지난 값도 매달 조금씩 고쳐지고 2022년 업종 분류로 옛 값까지 맞춰져 있어 통째로 다시 받는다"""
+    R = list(csv.DictReader(io.StringIO(get("https://www.census.gov/econ/bfs/csv/bfs_monthly.csv", timeout=120).decode("utf-8-sig"))))
+    MON = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+    def ser(sec, name):
+        v = {"%s-%02d" % (r["year"], i + 1): int(float(r[m])) for r in R if (r["sa"], r["naics_sector"], r["series"], r["geo"]) == ("A", sec, name, "US") for i, m in enumerate(MON) if re.fullmatch(r"[\d.]+", r[m] or "")}
+        if not v: raise RuntimeError("창업 신청: %s %s 줄이 없음" % (sec, name))
+        return v
+    o = {"전체": ser("NAICS51", "BA_BA"), "채용 계획": ser("NAICS51", "BA_WBA"), "모든 업종": ser("TOTAL", "BA_BA")}
+    x = span("2018-01", max(o["전체"]))
+    if any(m not in v for v in o.values() for m in x): raise RuntimeError("창업 신청: 빠진 달이 있음")
+    if not all(3000 < o["전체"][m] < 60000 and o["채용 계획"][m] < o["전체"][m] < o["모든 업종"][m] / 5 for m in x): raise RuntimeError("창업 신청: 값이 이상함")
+    d["startup"] = {"x": x, "v": {n: [v[m] for m in x] for n, v in o.items()}}
+
+
 FED = "https://www.federalreserve.gov/monetarypolicy/"
 FEDD = ["Boston", "New York", "Philadelphia", "Cleveland", "Richmond", "Atlanta", "Chicago", "St. Louis", "Minneapolis", "Kansas City", "Dallas", "San Francisco"]
 FEDW = {"데이터센터": r"(?i:data[\s-]*cent(?:er|re)s?)\b", "AI": r"\bA\.?I\b|\b(?i:artificial[\s-]+intelligence)\b"}
@@ -2788,7 +2803,7 @@ def besi(d, raw):
     d["besi"] = keep(d.get("besi"), {"x": [nm[k] for k in ks], "v": {"베시 신규 수주": [one[nm[k]] for k in ks]}}, "besi")
 
 
-LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
+LAG = {"flash": 1, "startup": 2, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "bics": 5, "mlp": 5, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
@@ -2805,7 +2820,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "aispend", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "aispend", "startup", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
