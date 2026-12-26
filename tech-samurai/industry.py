@@ -46,6 +46,8 @@ rli     에포크 AI 벤치마크 묶음의 Remote Labor Index: 프리랜서 일
 aei     앤트로픽 경제 지수(허깅페이스): 클로드에 맡긴 일의 크기와 직종
 mcp     공식 MCP 레지스트리: 처음 MCP 서버를 올린 사이트 수(한 달에 한 번만 받음)
 rps     세인트루이스 연준 자료실: 미국인 생성형 AI 사용 설문(업무·전체)
+webs    HTTP Archive: 쇼피파이·버셀·윅스 같은 서비스로 만든 웹사이트 수(폰 조사, 매달)
+beige   미국 연준 베이지북: 데이터센터·AI를 말한 지역 수(12곳 중, 1년에 8번)
 bics    영국 통계청 기업 조사(BICS): 직원 수별 AI 사용 기업 비중(석 달마다)
 mlp     MLCommons 저장소: AI 칩 1장당 추론 속도(엔비디아·AMD, 반년마다)
 expl    미국 사이버보안청 vulnrichment 와 PoC-in-GitHub: 공격 코드가 공개된 취약점
@@ -69,7 +71,7 @@ seg     미국 증권거래위원회 공시 원자료(XBRL): 데이터센터 매
 지난 달까지 다 받아 둔 느린 자료(us·tw·plant)의 원본 합계는 industry_raw.json 에 쌓는다.
 사용: python3 industry.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다. 새 숫자가 제때 안 나오면 실패로 남긴다
 """
-import collections, concurrent.futures, csv, datetime, html, io, json, os, re, statistics, sys, tarfile, time, urllib.error, urllib.parse, urllib.request, zipfile
+import calendar, collections, concurrent.futures, csv, datetime, html, io, json, os, re, statistics, sys, tarfile, time, urllib.error, urllib.parse, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -1492,6 +1494,180 @@ def bics(d, raw):
     R["wave"] = L[0][0]
 
 
+WEBS = {"Shopify": "쇼피파이", "Vercel": "버셀", "Wix": "윅스", "Squarespace": "스퀘어스페이스", "Webflow": "웹플로", "Netlify": "네틀리파이", "WordPress": "워드프레스"}
+
+
+def webs(d, raw):
+    """서비스별 웹사이트 수. HTTP Archive 가 크롬 이용자가 찾은 사이트를 매달 열어 보고 무엇으로 만들었는지 가린다. PC 조사와 겹치므로 폰 조사만 쓴다.
+    22년 8월에 조사 대상이 크게 늘어 9월부터. 한 달만 푹 꺼졌다 돌아온 값(24년 8월 쇼피파이·윅스)은 못 알아본 것이라 비운다. 지난 값은 얼려 둔다"""
+    R, o = raw.setdefault("webs", {}), {}
+    for q, n in {"ALL": "전체", **WEBS}.items():
+        j = json.loads(get("https://cdn.httparchive.org/v1/adoption?technology=%s&geo=ALL&rank=ALL&start=2022-09-01" % q))
+        o[n] = {r["date"][:7]: r["adoption"]["mobile"] for r in j if r["adoption"].get("mobile")}
+    end = min(max(v) for v in o.values())
+    if end < add_m(THIS, -2): raise RuntimeError("웹사이트 조사: 새 달이 안 나옴 " + end)
+    x = span("2022-09", end)
+    for n, v in o.items():
+        f = R.setdefault(n, {})
+        for m in x[:-1]: f.setdefault(m, v[m])
+        f[end] = v[end]
+        a, b = (f[m] / R["전체"][m] for m in x[-2:])
+        if n != "전체" and not .8 < b / a < 1.25: raise RuntimeError("웹사이트 조사: %s 비중이 한 달에 %.0f%% 바뀜. 알아보는 규칙이 바뀌었는지 볼 것" % (n, 100 * (b / a - 1)))
+    dip = lambda v, i: 0 < i < len(v) - 1 and v[i] < .92 * min(v[i - 1], v[i + 1])
+    t = {n: [R[n][m] for m in x] for n in o}
+    d["webs"] = {"x": x, "v": {n: [None if dip(v, i) else a for i, a in enumerate(v)] for n, v in t.items()}}
+
+
+VGW = {"anthropic": "앤트로픽", "openai": "오픈AI", "google": "구글", "zai": "지푸", "moonshotai": "문샷", "deepseek": "딥시크", "spacexai": "xAI"}
+
+
+def aispend(d, raw):
+    """버셀 AI 게이트웨이를 거친 AI 사용액의 회사별 비중. 금액 없이 하루 비중만 공개해 날마다의 비중을 달별로 평균한다. 맨 끝 날은 덜 모였을 수 있어 뺀다"""
+    R, day = raw.setdefault("spend", {}), {}
+    j = json.loads(get("https://vercel.com/api/ai/leaderboard-export?dataset=labs&modality=all&from=2025-10-01", timeout=180))
+    if j["license"] != "CC-BY-4.0": raise RuntimeError("AI 사용액 비중: 이용 조건이 바뀜 " + j["license"])
+    for r in j["rows"]:
+        if r["metric"] == "spend" and r["modality"] == "all": day.setdefault(r["date"], {})[r["name"]] = r["share_percent"]
+    del day[max(day)]
+    end, by = max(day), collections.defaultdict(list)
+    if end < (NOW - datetime.timedelta(days=5)).strftime("%Y-%m-%d"): raise RuntimeError("AI 사용액 비중: 새 날짜가 안 나옴 " + end)
+    for k, v in sorted(day.items()):
+        if abs(sum(v.values()) - 100) > 1: raise RuntimeError("AI 사용액 비중 %s: 더해서 100%%가 안 됨" % k)
+        by[k[:7]].append(v)
+    for m, a in by.items():
+        if m == end[:7] and int(end[8:]) < 7: continue               # 새 달은 이레가 모인 뒤부터
+        full = calendar.monthrange(int(m[:4]), int(m[5:]))[1] if m < end[:7] else int(end[8:])
+        if len(a) != full:
+            if m in R: continue
+            raise RuntimeError("AI 사용액 비중 %s: 하루가 빠짐 %d/%d" % (m, len(a), full))
+        R[m] = {n: round(sum(v.get(k, 0) for v in a) / full, 2) for k, n in VGW.items()}
+        big = {k: round(z) for k in {k for v in a for k in v} - set(VGW) for z in [sum(v.get(k, 0) for v in a) / full] if z >= 5}
+        if big: raise RuntimeError("AI 사용액 비중 %s: 차트에 없는 회사가 커짐 %s" % (m, big))
+    x = sorted(R)
+    if any(min(R[m][n] for n in ("앤트로픽", "오픈AI", "구글")) <= 0 for m in x): raise RuntimeError("AI 사용액 비중: 회사 이름이 바뀜")
+    d["spend"] = {"x": x, "v": {n: [R[m][n] for m in x] for n in VGW.values()}, "end": end}
+
+
+def startup(d, raw):
+    """미국 인구조사국 창업 신청(BFS) 중 정보업(NAICS 51). 달마다, 계절조정. 지난 값도 매달 조금씩 고쳐지고 2022년 업종 분류로 옛 값까지 맞춰져 있어 통째로 다시 받는다"""
+    R = list(csv.DictReader(io.StringIO(get("https://www.census.gov/econ/bfs/csv/bfs_monthly.csv", timeout=120).decode("utf-8-sig"))))
+    MON = "jan feb mar apr may jun jul aug sep oct nov dec".split()
+    def ser(sec, name):
+        v = {"%s-%02d" % (r["year"], i + 1): int(float(r[m])) for r in R if (r["sa"], r["naics_sector"], r["series"], r["geo"]) == ("A", sec, name, "US") for i, m in enumerate(MON) if re.fullmatch(r"[\d.]+", r[m] or "")}
+        if not v: raise RuntimeError("창업 신청: %s %s 줄이 없음" % (sec, name))
+        return v
+    o = {"전체": ser("NAICS51", "BA_BA"), "채용 계획": ser("NAICS51", "BA_WBA"), "모든 업종": ser("TOTAL", "BA_BA")}
+    x = span("2018-01", max(o["전체"]))
+    if any(m not in v for v in o.values() for m in x): raise RuntimeError("창업 신청: 빠진 달이 있음")
+    if not all(3000 < o["전체"][m] < 60000 and o["채용 계획"][m] < o["전체"][m] < o["모든 업종"][m] / 5 for m in x): raise RuntimeError("창업 신청: 값이 이상함")
+    d["startup"] = {"x": x, "v": {n: [v[m] for m in x] for n, v in o.items()}}
+
+
+def repos(d, raw):
+    """깃허브에 달마다 새로 생긴 공개 저장소(포크 제외). 검색이 돌려주는 건수라 지금 남아 있는 것만 센다. 최근 14달은 매일, 그 전은 달이 바뀔 때마다 다시 세어 전 기간의 센 때를 맞춘다.
+    검색의 size:0(빈 저장소)은 26년 7월 말부터 코드가 든 저장소에도 붙어 있어 쓰면 안 된다"""
+    H = {"Accept": "application/vnd.github+json", **({"Authorization": "Bearer " + os.environ["GH_TOKEN"]} if os.environ.get("GH_TOKEN") else {})}
+    R = raw.setdefault("repos", {})
+    end = (NOW - datetime.timedelta(hours=33)).date()                                        # 깃허브는 세계 표준시. 다 끝난 날까지만
+    x = span("2018-01", end.strftime("%Y-%m"))
+    for m in x:
+        y, k = int(m[:4]), int(m[5:])
+        to = min(end, datetime.date(y, k, calendar.monthrange(y, k)[1])).isoformat()
+        if R.get(m, {}).get("to") == to and (m not in x[-14:] and R[m]["at"][:7] == THIS): continue
+        q = urllib.parse.urlencode({"per_page": 1, "q": "created:%s-01..%s" % (m, to)})
+        for i in range(6):
+            time.sleep(2.2 if len(H) > 1 else 6.5)
+            try: j = json.loads(get("https://api.github.com/search/repositories?" + q, None, H, timeout=60, tries=1))
+            except RuntimeError:                                                             # 1분 30번을 넘기면 잠깐 막힘
+                if i == 5: raise
+                time.sleep(60); continue
+            if not j["incomplete_results"]: break
+        else: raise RuntimeError("깃허브 새 저장소 %s: 다 못 셈" % m)
+        R[m] = {"to": to, "n": j["total_count"], "at": NOW.strftime("%Y-%m-%d")}
+    if end.day < 5: x.pop()                                                                  # 달이 막 바뀌면 며칠 모일 때까지 기다린다
+    v = [round(R[m]["n"] / int(R[m]["to"][8:])) for m in x]
+    if not all(20000 < a < 3000000 for a in v) or any(b < a / 2 for a, b in zip(v, v[1:])): raise RuntimeError("깃허브 새 저장소: 값이 이상함 %s" % v[-14:])
+    d["repos"] = {"x": x, "v": {"새 저장소": v}, "to": R[x[-1]]["to"]}
+
+
+LDA = "https://lda.gov/api/v1/filings/"
+LDAQ = 'AI OR "artificial intelligence" OR "data center" OR "data centers" OR datacenter OR datacenters'
+LDAW = {"데이터센터": r"(?i:data[\s-]*cent(?:er|re)s?)\b", "AI": r"\bA\.?I\b(?!/AN)|(?i:artificial\s+intelligence)"}      # AI/AN 은 미국 원주민
+
+
+def lda_page(q, n):
+    """미국 상원 로비 공개 자료 한 쪽(25줄). 열쇠 없이는 1분에 15번까지라 천천히 받는다"""
+    u = LDA + "?" + urllib.parse.urlencode({"filing_year": "20" + q[2:], "filing_type": "Q" + q[0], "filing_specific_lobbying_issues": LDAQ, "ordering": "-dt_posted", "page_size": 25, "page": n})
+    for i in range(4):
+        time.sleep(4.2)
+        try: return json.loads(get(u, timeout=60, tries=1))
+        except Exception as e:
+            if i == 3 or getattr(e, "code", 0) in (400, 401, 403, 404): raise
+            time.sleep(60)
+
+
+def lobby(d, raw):
+    """로비 분기 보고서 원본(Q1~Q4) 가운데 구체적 로비 내용에 데이터센터·AI를 적은 건수. 고친 신고(1A 등)와 종료 신고는 안 센다.
+    검색 결과는 한 신고가 맞는 항목 수만큼 되풀이돼 나와(count 를 그대로 쓰면 부풀려짐) 신고 번호로 한 번만 센다. 최근 네 분기는 늦게 낸 신고가 있으면 더 받는다"""
+    R = raw.setdefault("lobby", {})
+    t = NOW - datetime.timedelta(days=23)                                                   # 신고 기한은 분기가 끝난 다음 달 20일
+    y, k = (t.year, (t.month - 1) // 3) if t.month > 3 else (t.year - 1, 4)
+    Q = ["%dQ%02d" % (b, a - 2000) for a in range(2018, y + 1) for b in range(1, 5) if (a, b) <= (y, k)]
+    for q in Q:
+        o = R.get(q)
+        if o and q not in Q[-4:]: o.pop("ids", None); continue
+        p = lda_page(q, 1)
+        if o and o["rows"] == p["count"] and "ids" in o: continue
+        ids = dict(o["ids"]) if o and "ids" in o and p["count"] > o["rows"] else {}
+        full, got, n = not ids, 0, 1
+        while True:
+            new = 0
+            for r in p["results"]:
+                got += 1
+                if r["filing_type"] != "Q" + q[0] or str(r["filing_year"]) != "20" + q[2:]: raise RuntimeError("로비 신고 %s: 다른 신고가 섞임" % q)
+                if r["filing_uuid"][:13] in ids: continue
+                s = " ".join(a["description"] or "" for a in r["lobbying_activities"])
+                ids[r["filing_uuid"][:13]] = "".join(str(int(bool(re.search(w, s)))) for w in LDAW.values()); new += 1
+            if not p["next"] or (not full and not new): break
+            n += 1; p = lda_page(q, n)
+        if full and abs(got - p["count"]) > 2: raise RuntimeError("로비 신고 %s: %d줄 가운데 %d줄만 받음" % (q, p["count"], got))
+        R[q] = {"rows": p["count"], "n": [sum(v[i] == "1" for v in ids.values()) for i in range(len(LDAW))], "ids": ids}
+        print("로비", q, p["count"], len(ids), R[q]["n"], flush=True)
+    if any(q not in R or min(R[q]["n"]) < 1 for q in Q) or R[Q[-1]]["n"][1] < 300: raise RuntimeError("로비 신고: 값이 이상함 %s" % R[Q[-1]]["n"])
+    d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
+
+
+FED = "https://www.federalreserve.gov/monetarypolicy/"
+FEDD = ["Boston", "New York", "Philadelphia", "Cleveland", "Richmond", "Atlanta", "Chicago", "St. Louis", "Minneapolis", "Kansas City", "Dallas", "San Francisco"]
+FEDW = {"데이터센터": r"(?i:data[\s-]*cent(?:er|re)s?)\b", "AI": r"\bA\.?I\b|\b(?i:artificial[\s-]+intelligence)\b"}
+
+
+def beige(d, raw):
+    """베이지북 지역별 본문에 데이터센터·AI라는 말이 한 번이라도 나오는 지역을 센다. 전국 요약은 안 센다. 24년부터는 지역마다 한 쪽, 그 전은 한 쪽에 다 있다. 읽은 회차는 다시 안 읽는다"""
+    R = raw.setdefault("beige", {})
+    text = lambda h: re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", h)))
+    y, p = NOW.year, re.compile(r'beigebook(20\d{4,6})(?:-summary)?\.htm"(?:(?!</tr>|beigebook20\d{4}).){0,300}?beigebook_(20\d{6})\.pdf', re.S | re.I)
+    for u in ["beigebook%d.htm" % k for k in range(2018, y) if sum(z[:4] == str(k) for z in R) < 8] + ["publications/beige-book-default.htm"]:
+        for m, day in p.findall(get(FED + u).decode("utf-8", "replace")):
+            k = day[:4] + "-" + day[4:6]                         # 주소의 달이 실제 발표한 달보다 이른 때가 있어 발표일로 적는다
+            if k in R or k < "2018-01": continue
+            if k >= "2024-01":
+                t = {}
+                for b in FEDD:
+                    h = get(FED + "beigebook%s-%s.htm" % (m, b.lower().replace(". ", "-").replace(" ", "-"))).decode("utf-8", "replace")
+                    t[b] = text(h[h.index('id="article"'):])
+            else:
+                c = re.split(r"<h4>\s*(?:Federal Reserve Bank of\s+)*", get(FED + "beigebook%s.htm" % m).decode("utf-8", "replace"))[1:]
+                t = {b: next((text(z) for z in c if z.startswith(b)), "") for b in FEDD}
+            short = [b for b, z in t.items() if len(z) < 3000]
+            if short: raise RuntimeError("베이지북 %s: 본문을 못 읽은 지역 %s" % (k, short))
+            R[k] = {n: [b for b in FEDD if re.search(w, t[b])] for n, w in FEDW.items()}
+    x = sorted(R)
+    n = collections.Counter(k[:4] for k in x)
+    if any(n[str(k)] != 8 for k in range(2018, y)) or x[-1] < add_m(THIS, -2): raise RuntimeError("베이지북 회차가 빠짐 %s %s" % (dict(n), x[-1]))
+    d["beige"] = {"x": x, "v": {n: [len(R[m][n]) for m in x] for n in FEDW}}
+
+
 MLP = "https://raw.githubusercontent.com/mlcommons/inference_results_%s/main/"
 # 2H24(v4.1)는 요약 파일이 없어 원본 기록에서 읽는다. 결과 38개를 다 견줘 4장 이상 시판 시스템 가운데 가장 빠른 것을 골라 둠(회사, 시스템, 결과 번호)
 MLP41 = {"엔비디아": ("NVIDIA", "H200-SXM-141GB-CTSx8_TRT", "4.1-0046"), "AMD": ("AMD", "8xMI300X_2xEPYC-9374F", "4.1-0002")}
@@ -2701,7 +2877,7 @@ def besi(d, raw):
     d["besi"] = keep(d.get("besi"), {"x": [nm[k] for k in ks], "v": {"베시 신규 수주": [one[nm[k]] for k in ks]}}, "besi")
 
 
-LAG = {"flash": 1, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
+LAG = {"flash": 1, "repos": 1, "lobby": 5, "startup": 2, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "bics": 5, "mlp": 5, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
@@ -2718,7 +2894,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "lobby", "repos", "aispend", "startup", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 

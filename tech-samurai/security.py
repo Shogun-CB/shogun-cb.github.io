@@ -270,6 +270,8 @@ def taiwan(d):
 KR = [("1H22", 473, None), ("2H22", 669, None), ("1H23", 664, 134), ("2H23", 613, 124), ("1H24", 899, 92), ("2H24", 988, 103), ("1H25", 1034, 82), ("2H25", 1349, 192), ("1H26", 1236, 145)]
 # 분기, 낸 몸값 평균, 중간값 (달러, 코브웨어 분기 보고서)
 # 코브웨어 분기 보고서 원문 값(달러): 분기, 평균, 중간값. 19년 3분기까지는 중간값을 밝히지 않았다
+# 코브웨어 사이트는 약관이 자동 수집을 막으므로 열지 않는다. 같은 보고서가 모회사 빔의 블로그에 올라온다
+VEEAM = "https://www.veeam.com/blog/cyber-extortion-payment-trends-q%d-%d.html"
 COV = [("4Q18", 6733, None), ("1Q19", 12762, None), ("2Q19", 36295, None), ("3Q19", 41198, None),
        ("4Q19", 84116, 41179), ("1Q20", 111605, 44021), ("2Q20", 178254, 108597), ("3Q20", 233817, 110532),
        ("4Q20", 154108, 49450), ("1Q21", 220298, 78398), ("2Q21", 136576, 47008), ("3Q21", 139739, 71674),
@@ -560,10 +562,7 @@ def cov(d):
             # "Average Ransom Payment $1,025,278" 처럼 바로 붙은 것을 먼저, 없으면 문장에서
             f = [next(filter(None, (re.search(r"%s (?:ransom )?payment[^$]{0,%d}\$([\d,]{6,})" % (w, n), t, re.I) for n in (4, 80))), None) for w in ("average", "median")]
             return all(f) and tuple(int(g[1].replace(",", "")) for g in f)
-        raw = get("https://coveware.com/ransomware-blog/", headers=BR, timeout=40, tries=2).decode("utf-8", "replace")
-        e = "%d/%02d" % (y + q // 4, q * 3 % 12 + 1)
-        posts = sorted({u for u in re.findall(r'href="(https://coveware\.com/20\d\d/\d\d/[^"#?]+)"', raw) if u[21:28] >= e})
-        r = first("cov", ["https://www.veeam.com/blog/cyber-extortion-payment-trends-q%d-%d.html" % (q, y)] + posts[:6], read)
+        r = first("cov", [VEEAM % (q, y)], read)
         if not r:
             wait("cov", k, 130); break
         if not 1e4 < r[1] < r[0] < 2e7:
@@ -584,10 +583,11 @@ def paysvg(t):
 
 def paybmp(b, old):
     """사진 그림: 파란 칸(안 냄)과 붉은 칸(냄) 사이 선의 높이를 분기마다 잰다.
-    old 는 이미 가진 지난 분기 값. 그 값에 맞춰 눈금을 잡고, 지난 값이 모두 맞을 때만 새 분기 값을 돌려준다"""
+    old 는 이미 가진 지난 분기 값. 그 값에 맞춰 눈금을 잡고, 지난 값이 모두 맞을 때만 새 분기 값을 돌려준다.
+    1%p 안에서 어긋날 수 있다(지난 보고서 그림 10장으로 시험). 다음에 글자 그림이 나오면 그 값으로 바로잡힌다"""
     from PIL import Image
     im = Image.open(io.BytesIO(b)).convert("RGB"); w, h = im.size; p = im.load(); n = len(old) + 1
-    if w < 1200 or not 2.2 < w / h < 2.6:
+    if w < 600 or not 2.2 < w / h < 2.6:
         return None
     pink = lambda c: c[0] > 225 and 170 < c[1] < 215 and 165 < c[2] < 210
     blue = lambda c: 180 < c[0] < 212 and 200 < c[1] < 228 and c[2] > 230
@@ -597,20 +597,29 @@ def paybmp(b, old):
         return None
     l, r = xs[0], xs[-1]
     ys = [y for y in range(h) if sum(on(p[x, y]) for x in range(l, r, 7)) > (r - l) / 7 * .5]
-    o = []
-    for i in range(n):
-        x = min(r - 1, max(l + 1, round(l + (r - l) * i / (n - 1))))
+
+    def line(x):
         z = max((y for y in ys if blue(p[x, y])), default=None)
         f = z and next((y for y in range(z, ys[-1] + 1) if pink(p[x, y])), None)
         if not f:
             return None
         g = [(y, max(0, p[x, y][0] - p[x, y][2] - 60)) for y in range(z - 1, f + 2)]
         q = sum(k for _, k in g)
-        o.append(sum(y * k for y, k in g) / q if q else (z + f) / 2)
+        return sum(y * k for y, k in g) / q if q else (z + f) / 2
+
+    st, o = (r - l) / (n - 1), []
+    for i in range(n):                        # 앞 분기에서 오는 선분을 여러 곳에서 재어 그 분기 자리까지 잇는다
+        c = l + st * i; j = l + st * (i - 1 if i else 1)
+        m = [(x, line(x)) for x in range(int(min(c, j) + st * .15), int(max(c, j) - st * .1) + 1)]
+        m = [k for k in m if k[1] is not None]
+        if len(m) < 5:
+            return None
+        u, v = sum(x for x, _ in m) / len(m), sum(y for _, y in m) / len(m)
+        o.append(v + sum((x - u) * (y - v) for x, y in m) / sum((x - u) ** 2 for x, _ in m) * (c - u))
     u, v = sum(o[:-1]) / (n - 1), sum(old) / (n - 1)
     a = sum((y - u) * (k - v) for y, k in zip(o, old)) / (sum((y - u) ** 2 for y in o[:-1]) or 1)
     e = [v + a * (y - u) for y in o]
-    if a >= 0 or max(abs(y - k) for y, k in zip(e, old)) > .8 or not 0 <= e[-1] <= 100:
+    if a >= 0 or max(abs(y - k) for y, k in zip(e, old)) > 1.3 or not 0 <= e[-1] <= 100:
         return None
     return round(e[-1])
 
@@ -619,53 +628,40 @@ def covpay(d):
     """코브웨어가 맡은 사건 가운데 몸값을 낸 비중. 보고서 그림 두 장(전체, 자료만 훔친 사건)에서 읽는다"""
     import re
     o = d.get("covpay") or {}
-
-    def pull(u):
-        if "coveware.com" in u:
-            time.sleep(10)                    # 코브웨어 robots.txt 의 접속 간격
-        return get(u, headers=BR, timeout=40, tries=1 if "/uploads/" in u else 2)
-
     while True:
         k = nxt(o["x"][-1]) if o else "3Q26"
         if days(k) <= 0:
             break
-        q, y = int(k[0]), 2000 + int(k[2:]); e = "%d/%02d" % (y + q // 4, q * 3 % 12 + 1)
-        raw = pull("https://coveware.com/ransomware-blog/").decode("utf-8", "replace")
-        posts = sorted({u for u in re.findall(r'href="(https://coveware\.com/20\d\d/\d\d/[^"#?]+)"', raw) if u[21:28] >= e})
-        new, seen = {}, set()
-        for u in ["https://www.veeam.com/blog/cyber-extortion-payment-trends-q%d-%d.html" % (q, y)] + posts[:6]:
-            try:
-                t = pull(u).decode("utf-8", "replace")
-            except Exception as x:
-                print("covpay", u, str(x)[:80]); continue
-            for g in dict.fromkeys(re.findall(r'src="(https://(?:www\.veeam|img\.veeam|coveware)\.com/[^"\s]*/uploads/[^"\s]+\.(?:svg|png|jpe?g|webp))"', t)):
-                g = re.sub(r"-\d+x\d+(?=\.\w+$)", "", g)      # 줄인 그림 말고 원래 크기
-                if g in seen or len(new) == 2:
-                    continue
-                seen.add(g)
-                try:
-                    b = pull(g)
-                    if g.endswith(".svg"):
-                        s = b.decode("utf-8", "replace"); r = "Payment Resolution Rates" in s and paysvg(s)
-                        if r and r[0][-1] == k:
-                            new["dxf" if "DXF" in s else "all"] = r
-                    elif o:
-                        for m in ("all", "dxf"):
-                            v = [c for c in o[m] if c is not None]
-                            r = m not in new and paybmp(b, v)
-                            if r:
-                                new[m] = (o["x"][-len(v):] + [k], v + [r]); break
-                except Exception as x:
-                    print("covpay", g, str(x)[:80])
+        q, y = int(k[0]), 2000 + int(k[2:]); new, est = {}, False
+        try:
+            t = get(VEEAM % (q, y), headers=BR, timeout=40, tries=2).decode("utf-8", "replace")
+        except Exception as x:
+            print("covpay", str(x)[:80]); t = ""
+        for g in dict.fromkeys(re.findall(r'src="(https://(?:www|img)\.veeam\.com/blog/[^"\s]*/uploads/[^"\s]+\.(?:svg|png|jpe?g|webp))"', t)):
             if len(new) == 2:
-                print("covpay", k, {m: r[1][-1] for m, r in new.items()}, u); break
+                break
+            try:
+                b = get(re.sub(r"-\d+x\d+(?=\.\w+$)", "", g), headers=BR, timeout=25, tries=2)      # 줄인 그림 말고 원래 크기
+                if g.endswith(".svg"):
+                    s = b.decode("utf-8", "replace"); r = "Payment Resolution Rates" in s and paysvg(s)
+                    if r and r[0][-1] == k:
+                        new["dxf" if "DXF" in s else "all"] = r
+                elif o:
+                    for m in ("all", "dxf"):
+                        v = [c for c in o[m] if c is not None]
+                        r = m not in new and paybmp(b, v)
+                        if r:
+                            new[m] = (o["x"][-len(v):] + [k], v + [r]); est = True; break
+            except Exception as x:
+                print("covpay", g, str(x)[:80])
         if len(new) < 2:
             wait("covpay", k, 130); break
         x = new["all"][0]
         if o and max(abs(a - b) for a, b in zip(new["all"][1], o["all"])) > 5:
             raise RuntimeError("지난 값이 크게 바뀜")
         z = dict(zip(*new["dxf"]))
-        o = {"x": x, "all": new["all"][1], "dxf": [z.get(c) for c in x]}
+        o = {"x": x, "all": new["all"][1], "dxf": [z.get(c) for c in x], "est": o.get("est", []) + [k] if est else []}
+        print("covpay", k, o["all"][-1], o["dxf"][-1], "그림에서 잼" if est else "글자")
     d["covpay"] = o
 
 

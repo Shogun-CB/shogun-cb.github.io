@@ -223,32 +223,9 @@ def lobby(d, raw):
     d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
 
 def jp():
-    import random,calendar,threading
-    H={"Accept":"application/vnd.github+json","Authorization":"Bearer "+os.environ["GH_TOKEN"]}
-    def get(u,h={}):
-        for i in range(3):
-            try: return urllib.request.urlopen(urllib.request.Request(u,headers={**UA,**h}),timeout=60).read()
-            except urllib.error.HTTPError: raise
-            except Exception:
-                if i==2: raise
-    def s(q,n=1):
-        for i in range(5):
-            time.sleep(2.1)
-            try: return json.loads(get("https://api.github.com/search/repositories?per_page=%d&q="%n+urllib.parse.quote(q),h=H))
-            except urllib.error.HTTPError as e: print("  h",e.code,flush=True);time.sleep(30)
-    for a,b in (("2025-11","2025-11"),("2026-06","2026-06"),("2026-11","2026-11")):
-        for t in ("05T09:00","18T17:00"):
-            j=s("size:0 created:%s-%s:00Z..%s-%s:30Z"%(a,t,b,t),40);c=collections.Counter()
-            ex=[]
-            for r in j["items"][:25]:
-                try: x=json.loads(get(r["url"]+"/contents/",h=H));c["files" if x else "none"]+=1
-                except urllib.error.HTTPError as e: c[e.code]+=1
-                ex.append((r["full_name"][:40],r["size"],r["pushed_at"][8:16]==r["created_at"][8:16],(r["description"] or "")[:30]))
-            print("@@S",a,t,j["total_count"],dict(c),len({r["owner"]["login"] for r in j["items"]}),ex[:14],flush=True)
-    for y in range(2026,2022,-1):
-        for m in range(12,0,-1):
-            a="%d-%02d"%(y,m);r="created:%s-01..%s-%02d "%(a,a,calendar.monthrange(y,m)[1])
-            print("@@",a,[s(r+q)["total_count"] for q in ("size:0","size:>10","fork:only")],flush=True)
+    sys.path.insert(0,"tech-samurai");import industry as I
+    d,raw={},{};t=time.time();I.repos(d,raw);print("@@SEC",round(time.time()-t))
+    print("@@D",json.dumps(d,ensure_ascii=False));print("@@R",json.dumps(raw))
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
