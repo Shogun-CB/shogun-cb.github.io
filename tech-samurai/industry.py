@@ -1599,22 +1599,24 @@ def cnpower(d, raw):
     for u in dict.fromkeys(urls):
         m, a, dc, only = nea(u)
         if m in R: continue
-        jan = m[5:] == "02"
+        jan, prev = m[5:] == "02", R.get(U.add_m(m, -1), {})
         if not a or not (15000 if jan else 6500) < a[0][0] < (22000 if jan else 14000):
-            if m[5:] != "12": raise RuntimeError("중국 전기: 전체 값을 못 읽음 %s %s" % (u, a))
+            if m[5:] != "12" or not dc: print("중국 전기: 건너뜀", u, a); continue
             a = [(None, None)]
+        if list(a[0]) == list(prev.get("all") or []): continue                 # 지난달 발표를 다시 실은 글
         r = {"all": a[0], "u": u}
         if len(dc) == 2: r["dc"], r["cum"] = dc
         elif len(dc) == 1 and dc[0][0] < 250 and not jan: r["dc"] = dc[0]
         elif len(dc) == 1: r["cum"] = dc[0]
         if only: r["dc"] = (None, only)
-        prev = R.get(U.add_m(m, -1), {}).get("cum")
-        if "cum" in r and prev:
-            v = r["cum"][0] - prev[0]
+        if "cum" in r and "cum" in prev:
+            v = r["cum"][0] - prev["cum"][0]
             if "dc" not in r: r["dc"] = (v, None)
             elif abs(v - r["dc"][0]) > 3: raise RuntimeError("중국 전기: 누계와 한 달 값이 안 맞음 %s" % u)
         if m >= "2026-02" and m[5:] != "12" and "dc" not in r: raise RuntimeError("중국 전기: 데이터 서비스업 값이 없음 " + u)
         R[m] = r
+    due = add_m(THIS, -1)
+    if NOW.day >= 28 and due[5:] not in ("12", "01") and due not in R: raise RuntimeError("중국 전기: %s 발표 글을 못 찾음" % due)
     use, yo = {}, {}
     for m, r in R.items():
         v, g = r.get("dc") or (None, None)

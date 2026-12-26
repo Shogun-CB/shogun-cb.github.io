@@ -223,14 +223,10 @@ def lobby(d, raw):
     d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
 
 def jp():
-    import sys,json,os;sys.path.insert(0,"tech-samurai");os.chdir(os.environ.get("GITHUB_WORKSPACE","."));sys.path.insert(0,os.path.abspath("tech-samurai"))
+    import sys,json,os;sys.path.insert(0,os.path.abspath("tech-samurai"));os.chdir("tech-samurai")
     import industry as A
-    d,raw={},{};
-    for u in A.NEA:
-        try: print(u[:8] if u[0]!="h" else "xbj",A.nea(u if u[0]=="h" else "https://www.nea.gov.cn/"+u+"/c.html"))
-        except Exception as e: print("ERR",u,repr(e)[:200])
-    A.cnpower(d,raw); print("JSON"+json.dumps([d,raw],ensure_ascii=False))
-    e=json.dumps(d);A.cnpower(d,raw);print("again",e==json.dumps(d))
+    d,raw={},{};A.cnpower(d,raw);print("JSON"+json.dumps([d,raw["cnpower"]],ensure_ascii=False,separators=(",",":")))
+    del raw["cnpower"]["2026-11"];e=json.dumps(d);A.cnpower(d,raw);print("again",e==json.dumps(d))
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
