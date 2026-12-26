@@ -145,10 +145,23 @@ def ord():
                     b=g(urllib.parse.quote(u,safe=":/"));t=b.decode("utf-8-sig","replace");L=t.splitlines();print("  len",len(b),len(L));print("\n".join("   "+x[:900] for x in L[:4]+L[-14:]))
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
+import urllib.request,re
+UA={'User-Agent':'Mozilla/5.0 (compatible; industry-data/1.0)'}
+def g(u,m='GET'):
+    r=urllib.request.Request(u,headers=UA,method=m)
+    return urllib.request.urlopen(r,timeout=25)
 def jp():
-    import json
-    sys.path.insert(0,"probe3"); import industry as A
-    d={}; A.startup(d,{}); print("OUT",json.dumps(d["startup"],ensure_ascii=False,separators=(",",":")))
+    for u in ['https://apwg.org/robots.txt','https://docs.apwg.org/robots.txt']:
+        try: print(u, g(u).read()[:500])
+        except Exception as e: print(u,e)
+    for y in range(2021,2027):
+        for q in range(1,5):
+            if (y,q)>(2026,3): break
+            for u in [f'https://docs.apwg.org/reports/apwg_trends_report_q{q}_{y}.pdf']:
+                try:
+                    r=g(u); b=r.read(); 
+                    print(y,q,r.status,r.headers.get('Last-Modified'),len(b), re.findall(rb'/(?:CreationDate|ModDate) ?\(([^)]*)\)',b)[:2])
+                except Exception as e: print(y,q,e)
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
