@@ -1563,6 +1563,53 @@ def startup(d, raw):
     d["startup"] = {"x": x, "v": {n: [v[m] for m in x] for n, v in o.items()}}
 
 
+LDA = "https://lda.gov/api/v1/filings/"
+LDAQ = 'AI OR "artificial intelligence" OR "data center" OR "data centers" OR datacenter OR datacenters'
+LDAW = {"데이터센터": r"(?i:data[\s-]*cent(?:er|re)s?)\b", "AI": r"\bA\.?I\b(?!/AN)|(?i:artificial\s+intelligence)"}      # AI/AN 은 미국 원주민
+
+
+def lda_page(q, n):
+    """미국 상원 로비 공개 자료 한 쪽(25줄). 열쇠 없이는 1분에 15번까지라 천천히 받는다"""
+    u = LDA + "?" + urllib.parse.urlencode({"filing_year": "20" + q[2:], "filing_type": "Q" + q[0], "filing_specific_lobbying_issues": LDAQ, "ordering": "-dt_posted", "page_size": 25, "page": n})
+    for i in range(4):
+        time.sleep(4.2)
+        try: return json.loads(get(u, timeout=60, tries=1))
+        except Exception as e:
+            if i == 3 or getattr(e, "code", 0) in (400, 401, 403, 404): raise
+            time.sleep(60)
+
+
+def lobby(d, raw):
+    """로비 분기 보고서 원본(Q1~Q4) 가운데 구체적 로비 내용에 데이터센터·AI를 적은 건수. 고친 신고(1A 등)와 종료 신고는 안 센다.
+    검색 결과는 한 신고가 맞는 항목 수만큼 되풀이돼 나와(count 를 그대로 쓰면 부풀려짐) 신고 번호로 한 번만 센다. 최근 네 분기는 늦게 낸 신고가 있으면 더 받는다"""
+    R = raw.setdefault("lobby", {})
+    t = NOW - datetime.timedelta(days=23)                                                   # 신고 기한은 분기가 끝난 다음 달 20일
+    y, k = (t.year, (t.month - 1) // 3) if t.month > 3 else (t.year - 1, 4)
+    Q = ["%dQ%02d" % (b, a - 2000) for a in range(2018, y + 1) for b in range(1, 5) if (a, b) <= (y, k)]
+    for q in Q:
+        o = R.get(q)
+        if o and q not in Q[-4:]: o.pop("ids", None); continue
+        p = lda_page(q, 1)
+        if o and o["rows"] == p["count"] and "ids" in o: continue
+        ids = dict(o["ids"]) if o and "ids" in o and p["count"] > o["rows"] else {}
+        full, got, n = not ids, 0, 1
+        while True:
+            new = 0
+            for r in p["results"]:
+                got += 1
+                if r["filing_type"] != "Q" + q[0] or str(r["filing_year"]) != "20" + q[2:]: raise RuntimeError("로비 신고 %s: 다른 신고가 섞임" % q)
+                if r["filing_uuid"][:13] in ids: continue
+                s = " ".join(a["description"] or "" for a in r["lobbying_activities"])
+                ids[r["filing_uuid"][:13]] = "".join(str(int(bool(re.search(w, s)))) for w in LDAW.values()); new += 1
+            if not p["next"] or (not full and not new): break
+            n += 1; p = lda_page(q, n)
+        if full and abs(got - p["count"]) > 2: raise RuntimeError("로비 신고 %s: %d줄 가운데 %d줄만 받음" % (q, p["count"], got))
+        R[q] = {"rows": p["count"], "n": [sum(v[i] == "1" for v in ids.values()) for i in range(len(LDAW))], "ids": ids}
+        print("로비", q, p["count"], len(ids), R[q]["n"], flush=True)
+    if any(q not in R or min(R[q]["n"]) < 1 for q in Q) or R[Q[-1]]["n"][1] < 300: raise RuntimeError("로비 신고: 값이 이상함 %s" % R[Q[-1]]["n"])
+    d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
+
+
 FED = "https://www.federalreserve.gov/monetarypolicy/"
 FEDD = ["Boston", "New York", "Philadelphia", "Cleveland", "Richmond", "Atlanta", "Chicago", "St. Louis", "Minneapolis", "Kansas City", "Dallas", "San Francisco"]
 FEDW = {"데이터센터": r"(?i:data[\s-]*cent(?:er|re)s?)\b", "AI": r"\bA\.?I\b|\b(?i:artificial[\s-]+intelligence)\b"}
@@ -2803,7 +2850,7 @@ def besi(d, raw):
     d["besi"] = keep(d.get("besi"), {"x": [nm[k] for k in ks], "v": {"베시 신규 수주": [one[nm[k]] for k in ks]}}, "besi")
 
 
-LAG = {"flash": 1, "startup": 2, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
+LAG = {"flash": 1, "lobby": 5, "startup": 2, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "bics": 5, "mlp": 5, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
@@ -2820,7 +2867,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "aispend", "startup", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "lobby", "aispend", "startup", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
