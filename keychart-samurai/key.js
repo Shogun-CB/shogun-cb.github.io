@@ -344,6 +344,93 @@ KEY['jp:7747']=({S,u,cv})=>{const L=[['중국','cn',YL],['미국','us',BL],['유
    for(const[i,n]of EV[l[1]]||[])if(i>=a&&i<=b)t+=`<path d="M${X(i)} ${y+(m?17:20)}V${c-h(i)-(l[1]=='us'?(m?17:22):2)}" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/>`+T(X(i),y+(m?14:17),n,m?11.5:15,'#fff',m?'middle':'middle');
    y+=gap+H});
   return{s:s+t,h:y+(m?6:10),tip:i=>ql(i)+' 매출 ('+U[1]+')'+L.map(l=>row(l[0],N0(l[3][i])?'—':f(l[3][i]/U[0])+(i>=YR&&l[3][i-YR]?' <small>'+pct((l[3][i]/l[3][i-YR]-1)*100)+'</small>':''),l[2])).join('')}}}};
+//@us:CASY
+/* 케이시스: 땅 위는 매장(식료품 + 피자, 지붕), 땅 아래는 휘발유 탱크. 높이·깊이 = 분기 매출총이익, 탱크 밑 숫자 = 갤런당 센트 */
+KEY['us:CASY']=({S,u})=>{const P=S.gp,G=S.gg,F=S.gf,C=S.cpg,A=add(P,G),e=end(F),U=u(A),ta=t4(A),tf=t4(F),a0=Math.max(0,F.findIndex(v=>!N0(v))),b0=ta.findIndex(v=>!N0(v)),L=[['피자·음료',P,YL],['식료품·잡화',G,BL],['휘발유',F,OR]];
+ return{h:`매장 안 이익 ${f(ta[e]/ta[b0])}배, 휘발유 이익은 ${f(tf[e]/tf[b0])}배. 1갤런 마진이 ${pc(C[b0])}센트에서 ${pc(C[e])}센트로`,u:'분기 매출총이익, '+U[1],lg:L.map(l=>[l[0],l[2]]),a0,draw(a,b,W,off){const g=grd(W,a,b),m=g.m,on=L.filter(l=>!off.has(l[0])),V=on.filter(l=>l[2]!=OR),fu=!off.has('휘발유'),tot=add(P,G).map((_,i)=>V.reduce((t,l)=>t+(l[1][i]||0),0)),mx=Math.max(1,...cut(tot,g)),mf=fu?Math.max(...cut(F,g)):0,px=(m?300:360)/(mx+mf),gy=(m?34:44)+mx*px,w=g.sw*.84;let s='',t='';
+  for(let i=a;i<=b;i++){if(N0(F[i]))continue;const x=g.x(i),q=v=>f(v/U[0]);let y=gy;for(const l of [...V].reverse()){const H=l[1][i]*px;y-=H;s+=HB(i,x-w/2,y,w,H,l[2]);const tt=q(l[1][i]);if(H>16)t+=T(x,y+H/2+5,tt,szq(g,i,tt,w,14),INK)}
+   if(V.length){s+=`<path d="M${x-g.sw*.49} ${y+.5}L${x} ${y-(m?6:9)}L${x+g.sw*.49} ${y+.5}Z" fill="#c8202f"/>`}
+   if(fu){const H=F[i]*px,r=Math.min(w/2,m?4:9);s+=`<path class="hl" data-k="${i}" data-f="${OR}" fill="${OR}" d="M${x-w/2} ${gy+5}H${x+w/2}V${gy+5+H-r}Q${x+w/2} ${gy+5+H} ${x+w/2-r} ${gy+5+H}H${x-w/2+r}Q${x-w/2} ${gy+5+H} ${x-w/2} ${gy+5+H-r}Z"/>`;const tt=q(F[i]);if(H>18)t+=T(x,gy+5+H/2+5,tt,szq(g,i,tt,w,14),INK)}}
+  let h=gy+5+mf*px;s+=HL(10,gy+2.5,W-10,gy+2.5,'#c9d2da',4);if(fu){const y0=h+(m?22:30);t+=T(10,y0,'휘발유 1갤런당 마진 (센트)',m?14:18,OR,'start');const Y=sc(Math.min(...cut(C,g)),Math.max(...cut(C,g)),y0+26,y0+(m?88:104)),l=ln(C,Y,OR,g,v=>pc(v));s+=l.s;t+=l.l;h=y0+(m?98:116)}
+  return{s:s+t,h,tip:i=>ql(i)+' 매출총이익 ('+U[1]+')'+L.map(l=>row(l[0],N0(l[1][i])?'—':f(l[1][i]/U[0]),l[2])).join('')+`<br>1갤런당 ${N0(C[i])?'—':pc(C[i])}센트`}}}};
+//@us:EAT
+/* 브링커: 칠리스 손님 수 YoY 를 고추 모양으로. 위로 자라면 손님 증가, 아래로 처지면 감소. 파란 선은 가격+메뉴 구성으로 오른 몫 */
+KEY['us:EAT']=({S,o})=>{const F=S.trf,P=S.prc.map((v,i)=>N0(v)?null:v+S.mix[i]),e=end(F),CP=24,n0=v=>(v>0?'+':v<0?'−':'')+pc(Math.abs(v)),sg=v=>(v>0?'+':v<0?'−':'')+pc(Math.abs(v))+'%';
+ return{h:`${ql(e)} 칠리스 손님 ${sg(F[e])}, 기존점 매출 ${sg(S.cmp[e])}`,u:'기존점 YoY, %',lg:[['손님 증가',YL],['손님 감소',OR],['가격·메뉴 구성',BL]],a0:Math.max(0,F.findIndex(v=>!N0(v))),draw(a,b,W,off){const g=grd(W,a,b),m=g.m,c=v=>Math.max(-CP+13,Math.min(CP,v)),lo=Math.min(-3,...cut(F,g).map(c),...cut(P,g).map(c)),hi=Math.max(6,...cut(F,g).map(c),...cut(P,g).map(c)),top=m?74:92,h=m?350:430,Y=sc(lo,hi,top,h-24),z=Y(0),w=Math.min(g.sw*.8,m?30:34);let s='',t='';
+  for(let i=a;i<=b;i++){const v=F[i];if(N0(v))continue;const up=v>=0,nm=up?'손님 증가':'손님 감소',x=g.x(i),k=up?-1:1,y=Y(c(v)),H=Math.max(3,Math.abs(y-z)),col=up?YL:OR,sh=Math.min(5,H*.4);if(off.has(nm))continue;
+   s+=`<path class="hl" data-k="${i}" data-f="${col}" fill="${col}" d="M${x-w/2} ${z+k*sh}Q${x} ${z-k*1} ${x+w/2} ${z+k*sh}C${x+w*.52} ${z+k*H*.55} ${x+w*.32} ${z+k*H*.86} ${x+w*.2} ${z+k*H}C${x-w*.12} ${z+k*H*.9} ${x-w*.5} ${z+k*H*.6} ${x-w/2} ${z+k*sh}Z"/><path d="M${x-w*.46} ${z+k*(sh+1)}Q${x} ${z-k*2} ${x+w*.46} ${z+k*(sh+1)}" fill="none" stroke="${GN}" stroke-width="${m?2.5:4}" stroke-linecap="round"/>`;
+   if(Math.abs(c(v)-v)>.1)s+=`<path d="M${x-w*.6} ${z+k*H*.62}l${w*.4} -4l${w*.4} 8l${w*.4} -4" fill="none" stroke="${BG}" stroke-width="4"/>`;
+   const tt=n0(v).replace(/^[+−]0$/,'0');if(m&&g.sw<15){if(i==b||peak(F,i,g)&&Math.abs(v)>5)t+=T(x,up?y-5:y+13,tt,i==b?14:11.5,col)}else t+=T(x,up?y-6:y+17,tt,Math.min(16,Math.max(m?9.5:12.5,g.sw*.5)),col)}
+  s+=HL(10,z,W-10,z,'#5b6b78',1.5);if(!off.has('가격·메뉴 구성'))s+=ln(P.map(v=>N0(v)?null:c(v)),Y,BL,g,v=>pc(v),{nolab:1,w:m?2.5:3}).s;
+  (o.hx.ev||[]).forEach(([q,n],j)=>{const i=qi(q);if(i<a||i>b)return;const y=j%2?(m?18:24):(m?38:50),x=g.x(i),end=i>b-6;s+=HL(x,y+7,x,Math.min(Y(c(Math.max(F[i],0))),z)-(m?18:24),'#8A97A3',1.3,'3 3');t+=T(end?W-4:x,y,n,m?13:17,'#fff',end?'end':i<a+3?'start':'middle')});
+  return{s:s+t,h,tip:i=>ql(i)+` 칠리스 기존점<br>매출 ${N0(S.cmp[i])?'—':sg(S.cmp[i])}`+row('손님',N0(F[i])?'—':sg(F[i]),F[i]<0?OR:YL)+row('가격',N0(S.prc[i])?'—':sg(S.prc[i]),BL)+row('메뉴 구성',N0(S.mix[i])?'—':sg(S.mix[i]),'')}}}};
+//@us:LTH
+/* 라이프타임: 해마다 클럽 건물 한 채. 바닥 너비 = 회원 수, 높이 = 회원 한 명이 한 해 쓰는 돈 (한 층 500달러) */
+KEY['us:LTH']=({S,o})=>{const Y=o.hx.yr,e=end(S.arm),P=yrs(Y).map(y=>[y,...Y[y]]).concat([['최근 1년',S.mem[e],[0,1,2,3].reduce((a,j)=>a+S.arm[e-j],0)]]),L=P.at(-1),B=P.find(p=>p[0]=='2019'),man=v=>pc(v/1e4)+'만',won=v=>pc(v).replace(/\B(?=(\d{3})+$)/g,',');
+ return{h:`회원은 2019년과 비슷한 ${man(L[1])} 명, 한 명이 쓰는 돈은 ${f(L[2]/B[2])}배`,u:'한 해, 달러',still(W){const m=W<500,n=P.length,sw=(W-(m?6:20))/n,mx=Math.max(...P.map(p=>p[1])),fl=m?34:44,top=m?30:44,H=top+L[2]/500*fl,x0=m?3:10;let s='';
+  P.forEach(([y,c,v],j)=>{const w=sw*(m?.92:.88)*c/mx,x=x0+(j+.5)*sw,h=v/500*fl,t=H-h,q=y=='2020'||y=='2021',C=j==n-1?YL:q?OR:BL,D=j==n-1?'#8a6d00':q?'#8f4517':'#2f5f8c',nc=Math.max(2,Math.round(w/(m?9:17))),cw=w/nc;
+   s+=R(x-w/2,t,w,h,C)+R(x-w/2-2,t-3,w+4,m?3:5,C);
+   for(let b=H-fl;b>t-fl;b-=fl)for(let i=0;i<nc;i++){const yy=Math.max(b+fl*.28,t+4),hh=b+fl*.74-yy;if(hh>3&&!(b==H-fl&&Math.abs(i-(nc-1)/2)<=.5))s+=R(x-w/2+i*cw+cw*.2,yy,cw*.6,hh,D)}
+   s+=R(x-(m?5:9),H-fl*.62,m?10:18,fl*.62,INK)+R(x-sw/2,t-20,sw,h+20,'transparent',dt(`${y}<br>회원 ${man(c)} 명<br>한 명이 한 해 ${won(v)}달러`));
+   s+=T(x,t-(m?7:11),won(v),m?13.5:20,C)+T(x,H+(m?17:26),y=='최근 1년'?(m?'최근':'최근 1년'):m?"'"+y.slice(2):y,m?13:18,'#fff','middle',700)+T(x,H+(m?34:50),man(c),m?13:18,GR=='x'?GR:'#fff')});
+  return{s:s+HL(0,H,W,H,'#5b6975',2)+T(W/2,H+(m?54:78),'위 숫자: 한 명이 쓴 돈, 아래 숫자와 건물 너비: 회원 수',m?12.5:16,'#c3ccd4','middle',700),h:H+(m?62:88)}}}};
+
+//@us:VIK
+/* 바이킹: 시즌마다 배 한 척. 배 길이 = 좌석 수, 창문 하나 = 좌석 1%, 언제까지 팔렸는지 색으로 */
+KEY['us:VIK']=({o})=>{const K=o.hx.bk,ys=yrs(K),l=ys.at(-1),B=K[l],G=[['전년 5월까지',BL],['8월까지',GN],['11월까지',YL],['그해 2월까지',PU],['5월까지',OR],['8월까지 ',GR]],A=K[ys.at(-2)];
+ return{h:`${l}년 좌석 ${pct(B.s.at(-1))} 판매, 배를 ${pct((B.c/A.c-1)*100)} 늘리고도 예년과 비슷`,u:'창문 하나 = 좌석 1%, 요금은 11월까지 판매분',lg:G.map(g=>[g[0].trim()=='8월까지'&&g[1]==GR?'그해 8월까지':g[0],g[1]]),still(W,off){const m=W<500,mx=Math.max(...ys.map(y=>K[y].c)),L=W-(m?4:20),x0=m?2:10,rh=m?13:19,dk=5,hl=m?24:36,gap=m?44:62,nm=G.map((g,i)=>i==5?'그해 8월까지':g[0]);let s='',y=0;
+  ys.forEach((q,j)=>{const k=K[q],w=L*k.c/mx,cab=w*.86,cw=cab/20,yt=y+(m?30:42),b=yt+dk*rh,on=j==ys.length-1;
+   s+=T(x0,y+(m?17:25),`${q}년 시즌`,m?16:23,on?YL:'#fff','start')+T(x0+w,y+(m?17:25),`하루 ${pc(k.p)}달러 +${k.y}%`,m?14.5:21,on?YL:'#fff','end');
+   s+=R(x0+cab*.06,yt-(m?5:8),cab*.8,m?5:8,'#4a5b69')+R(x0,yt,cab+cw*.35,dk*rh+2,'#2a3540');
+   for(let i=0;i<100;i++){const c=Math.floor(i/dk),r=i%dk,z=k.s.findIndex(v=>i<v),C=z<0||off.has(nm[z])?null:G[z][1];s+=`<rect x="${(x0+cw*.22+c*cw).toFixed(1)}" y="${(b-(r+1)*rh+rh*.14).toFixed(1)}" width="${(cw*.8).toFixed(1)}" height="${(rh*.74).toFixed(1)}" rx="2" fill="${C||'#161d25'}"${C?'':' stroke="#4a5b69" stroke-width="1"'}${dt(z<0?`${q}년 시즌<br>아직 안 팔린 좌석 ${pct(100-k.s.at(-1))}`:`${q}년 시즌<br>${nm[z]} ${pct(k.s[z])} 판매`)}/>`}
+   s+=`<path d="M${x0} ${b+2}H${x0+w}C${x0+w-w*.03} ${b+hl*.55} ${x0+w-w*.07} ${b+hl} ${x0+w-w*.11} ${b+hl}H${x0+w*.03}Q${x0} ${b+hl} ${x0} ${b+2}Z" fill="${on?'#8a6d00':'#33424f'}"/>`;
+   k.s.forEach((v,z)=>{if(z>2&&z<k.s.length-1)return;const lo=z==k.s.length-1&&z>2,X=x0+cw*.22+cw*v/dk;s+=T(lo?Math.min(X,x0+cab):X-2,b+hl*.68,pc(v)+'%',m?13:19,'#fff','end')});
+   y=b+hl+(j<ys.length-1?(m?14:22):4)});
+  return{s,h:y}}}};
+//@jp:7552
+/* 하피넷: 캡슐 하나 = 1 bil JPY, 분기마다 쌓아 올림. 아래는 어뮤즈먼트 이익률 */
+KEY['jp:7552']=({S,u,cy})=>{const C=S.cap,D=S.card,M=S.amo.map((v,i)=>N0(v)||!S.amu[i]?null:v/S.amu[i]*100),U=u(C),e=end(C),k=C[e]/C[e-20];
+ return{h:`캡슐토이 분기 매출 ${f(C[e]/U[0])} ${U[1]}, 5년 새 ${pc(k)}배`,u:'캡슐 하나 = '+(f(cy(ql(e),1e9)/U[0])+'').replace(/\.0$/,'')+' '+U[1],lg:[['캡슐토이 매출',YL],['캡슐토이·카드 게임기 영업이익률',OR]],a0:Math.max(0,C.findIndex(v=>!N0(v))),draw(a,b,W,off){const g=grd(W,a,b),m=g.m,mx=Math.max(...cut(C,g)),one=cy(ql(e),1e9),n=mx/one,d=Math.min(g.sw*.84,(m?230:400)/n,m?16:26),top=m?26:34,bot=top+n*d,col=[YL,'#F2A93B','#e0b200'];let s='',t='';
+  const cap=(x,y,r,c,o)=>`<g opacity="${o}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r.toFixed(1)}" fill="#dfe8ee"/><path d="M${(x-r).toFixed(1)} ${y.toFixed(1)}A${r.toFixed(1)} ${r.toFixed(1)} 0 0 0 ${(x+r).toFixed(1)} ${y.toFixed(1)}Z" fill="${c}"/>${m?'':`<path d="M${(x-r).toFixed(1)} ${y.toFixed(1)}H${(x+r).toFixed(1)}" stroke="${INK}" stroke-width="1.4"/>`}</g>`;
+  if(!off.has('캡슐토이 매출'))for(let i=a;i<=b;i++){const v=C[i];if(N0(v))continue;const x=g.x(i),q=v/one,F=Math.floor(q),r=q-F;for(let j=0;j<F;j++)s+=cap(x,bot-(j+.5)*d,d*.46,col[(i+j)%3],1);if(r>.15)s+=cap(x,bot-(F+.5)*d,d*.46,col[(i+F)%3],.25+r*.45);const tt=f(v/U[0]);if(m||!/\./.test(tt)||(e-i)%2==0)t+=T(x,bot-(F+(r>.15?1:0))*d-(m?4:6),tt,i==e?(m?14:19):szq(g,i,tt,g.sw,14),i==e?YL:'#fff');s+=`<rect class="hl" data-k="${i}" data-f="transparent" x="${x-g.sw/2}" y="${bot-q*d}" width="${g.sw}" height="${q*d}" fill="transparent"/>`}
+  s+=HL(10,bot+1,W-10,bot+1,'#4a5b69',2);let y=bot+(m?24:34);const H=m?86:104;if(!off.has('캡슐토이·카드 게임기 영업이익률')){const V=cut(M,g),L=ln(M,sc(Math.min(0,...V),Math.max(...V),y+28,y+H-10),OR,g,pct,{sz:m?10.5:12.5});t+=T(10,y,'캡슐토이·카드 게임기 영업이익률',m?14:19,OR,'start');s+=L.s+L.l;y+=H}
+  return{s:s+t,h:y,tip:i=>ql(i)+row('캡슐토이 매출',N0(C[i])?'—':f(C[i]/U[0])+' '+U[1]+(i>=YR&&C[i-YR]?', YoY '+pct((C[i]/C[i-YR]-1)*100):''),YL)+row('카드 게임기 매출',N0(D[i])?'—':f(D[i]/U[0])+' '+U[1],BL)+row('영업이익률',N0(M[i])?'—':pct(M[i]),OR)}}}};
+
+//@jp:7716
+/* 나카니시: 분기마다 드릴 날 하나. 날 끝 높이 = 영업이익률. 아래는 디시아이 영업이익 */
+KEY['jp:7716']=({S,u,o,cv})=>{const M=S.opm,D=cv(S.dco),U=u(cv(S.rev)),e=end(M),q=qi('4Q23'),tr=qi('3Q26'),lo=M.slice(q,tr).reduce((x,y)=>x+y,0)/(tr-q),v0=M.slice(qi('1Q21'),qi('1Q23')).reduce((x,y)=>x+y,0)/8,K=[['인수 전',YL],['디시아이 인수 뒤',BL],['관세 환급 낀 분기',OR]],kd=i=>i==tr?2:i>=q?1:0;
+ return{h:`영업이익률 ${pct(v0)}에서 ${pct(lo)}로 낮아진 뒤 ${pct(M[e])}`,u:'드릴 날 하나 = 한 분기',lg:K,draw(a,b,W,off){const g=grd(W,a,b),m=g.m,top=m?46:58,bot=top+(m?210:300),Y=sc(0,Math.max(...cut(M,g)),top,bot),w=Math.min(g.sw*.74,m?14:30),hh=m?22:44;let s='',t='';
+  if(q>a&&q<=b){const x=g.x(q)-g.sw/2;s+=HL(x,m?14:18,x,bot,'#dfe5ea',1.6,'4 4');t+=T(x-6,m?16:24,'2023년 8월 디시아이 완전 인수',m?12:17,'#fff','end')}
+  for(let i=a;i<=b;i++){const v=M[i];if(N0(v))continue;const j=kd(i),c=K[j][1];if(off.has(K[j][0]))continue;const x=g.x(i),y=Y(v),sh=w*.32;
+   s+=R(x-sh/2,y+hh*.8,sh,bot-y-hh*.8,'#93a3b0')+`<path class="hl" data-k="${i}" data-f="${c}" d="M${x-sh*.6} ${y}H${x+sh*.6}L${x+w/2} ${y+hh*.72}L${x+w*.36} ${y+hh}H${x-w*.36}L${x-w/2} ${y+hh*.72}Z" fill="${c}"/>`+(m?'':`<path d="M${x-w*.3} ${y+hh*.42}L${x+w*.22} ${y+hh*.2}M${x-w*.4} ${y+hh*.72}L${x+w*.34} ${y+hh*.42}M${x-w*.25} ${y+hh*.96}L${x+w*.42} ${y+hh*.68}" stroke="${INK}" stroke-width="1.6" opacity=".55"/>`);
+   const tt=pct(v);t+=T(x,y-(m?4:7),tt,i==e?(m?14:18):szq(g,i,tt,g.sw*1.05,14),i==e?c:'#fff')}
+  s+=HL(10,bot,W-10,bot,'#4a5b69',3);let y=bot+(m?30:42);const V=cut(D,g);if(V.length){const H=m?92:120,Z=sc(Math.min(0,...V),Math.max(...V),y+(m?26:20),y+H-(m?16:20)),x0=g.x(Math.max(a,qi('1Q24')))-g.sw*.8;t+=T(W<500?10:x0-10,m?y:y+H*.42,'디시아이 영업이익',m?14:20,BL,m?'start':'end')+(m?'':T(x0-10,y+H*.42+26,U[1],17,'#fff','end'));for(let i=a;i<=b;i++){const v=D[i];if(N0(v))continue;const yy0=Math.min(Z(v),Z(0)),h=Math.max(1.5,Math.abs(Z(v)-Z(0)));s+=HB(i,g.x(i)-g.sw*.38,yy0,g.sw*.76,h,v<0?'#e25b5b':i==tr?OR:BL);const tt=f(v/U[0]);if(m?i==e||i%4==1:Math.abs(v)>Math.max(...V)*.125)t+=T(g.x(i),v<0?yy0+h+(m?12:15):yy0-5,tt,m?10.5:13.5,'#fff')}
+   if(!off.has('디시아이 인수 뒤')){s+=HL(m?10:x0,Z(0),W-10,Z(0),'#4a5b69')}y+=H}
+  return{s:s+t,h:y,tip:i=>ql(i)+` 영업이익률 ${N0(M[i])?'—':pct(M[i])}`+(N0(D[i])?'':row('디시아이 영업이익',f(D[i]/U[0])+' '+U[1],BL))+(i==tr?'<br>미국 관세 환급이 들어 있음':'')+(i==qi('4Q25')?'<br>디시아이 인수 웃돈 14 bil JPY 손실 처리':'')}}}};
+//@us:CDNA
+/* 케어디엑스: 분기마다 채혈관 하나. 찬 높이가 검사 건수, 색이 메디케어 규정 시기, 보라는 인수한 종양 검사 */
+KEY['us:CDNA']=({S,o})=>{const V=S.tst,O=S.onc,e=end(V),[l0,l1]=o.hx.lim.map(qi),RD='#d8504a',N=['청구 제한 전','메디케어 청구 제한','새 규정 확정 뒤','인수한 종양 검사'],C=[BL,RD,YL,PU],tr=i=>V[i]-(O[i]||0),pk=Math.max(...V.slice(0,l0).filter(v=>!N0(v))),m1=v=>(v/1e4).toFixed(1),ce=i=>i<l0?0:i<=l1?1:2;return{h:`이식 검사 분기 ${m1(tr(e))}만 건, 메디케어 제한 전 최고보다 ${pct((tr(e)/pk-1)*100)} 많음`,u:'만 건',lg:N.map((n,i)=>[n,C[i]]),a0:V.findIndex(v=>!N0(v)),draw(a,b,W,off){const g=grd(W,a,b),m=g.m,top=m?38:46,h=m?270:340,w=Math.min(g.sw*.8,54),r=w/2,mx=Math.max(...cut(V,g))*1.13,H=v=>v/mx*(h-top-8);let lb='',s='<defs>';const tube=(x,y0)=>`M${x-r} ${y0}V${h-r}A${r} ${r} 0 0 0 ${x+r} ${h-r}V${y0}Z`;
+ for(let i=a;i<=b;i++)if(!N0(V[i]))s+=`<clipPath id="cdq${W}_${i}"><path d="${tube(g.x(i),top)}"/></clipPath>`;s+='</defs>';
+ for(let i=a;i<=b;i++){if(N0(V[i]))continue;const x=g.x(i),k=ce(i),t=tr(i),p=O[i]||0,y=h-H(t),y2=y-H(p),on=off.has(N[k])?0:1,op=off.has(N[3])?0:1;
+  s+=`<path d="${tube(x,top)}" fill="#1f2933"/><g clip-path="url(#cdq${W}_${i})">${on?HB(i,x-r,y,w,H(t),C[k]):''}${p&&op?HB(i,x-r,y2,w,H(p),PU):''}</g>`+R(x-r-(m?.5:2),top-(m?5:7),w+(m?1:4),m?6:9,'#8A97A3');
+  if(on||op){const T1=m1(V[i]),yy1=(p&&op?y2:y)-5,z=szq(g,i,T1,w*1.15,16);if(z)lb+=T(x,yy1,T1,z,i==e?YL:'#fff')}
+  if(p&&op&&!m&&w>18)s+=T(x,y-H(p)/2+5,m1(p),sz1(m1(p),w*.95,15),INK);if(p&&on&&!m&&w>18)s+=T(x,y+17,m1(t),sz1(m1(t),w*.95,15),INK)}
+ const mk=(i,t,c,an)=>{if(i<a||i>b)return;const x=g.x(i)-g.sw/2;s+=HL(x,m?20:24,x,top-(m?6:8),c,3)+T(x+(an=='end'?4:5),m?15:19,t,m?12.5:17,c,an)};mk(l0,m?"'23.3 청구 제한":'2023년 3월 청구 제한',RD,m?'end':'end');mk(l1+1,m?"'26.7 규정 확정":'2026년 7월 규정 확정',YL,'end');
+ return{s:s+lb,h:h+4,tip:i=>N0(V[i])?ql(i):ql(i)+row('이식 검사',m1(tr(i))+'만 건',C[ce(i)])+(O[i]?row('종양 검사',m1(O[i])+'만 건',PU):'')+(N0(V[i-4])?'':`<br>1년 새 ${V[i]>=V[i-4]?'+':'−'}${pct(Math.abs(V[i]/V[i-4]-1)*100)}`)}}}};
+//@us:EXEL
+/* 엑셀리시스: 새 암 승인 때의 매출 높이를 바닥으로 삼아, 그 뒤 늘어난 매출을 다른 색으로 쌓음. 오른쪽 빈 칸이 제네릭까지 남은 시간 */
+KEY['us:EXEL']=({S,o})=>{const V=S.pro,e=end(V),A=o.hx.ap,NX=o.hx.nx,C=[BL,GN,PU,YL],cap=A.map((q,i)=>i+1<A.length?V[qi(A[i+1][2])]:1/0),lo=A.map((q,i)=>i?cap[i-1]:0),nm=i=>A[i][0],mil=v=>f(v/1e6),left=NX[1][0]-(2016+(e+1)/4);return{h:`암을 넓힐 때마다 커진 미국 매출, 제네릭까지 ${left.toFixed(1)}년`,u:'mil USD',lg:A.map((q,i)=>[(i?nm(i)+' 승인 뒤 늘어난 매출':'간암 승인 전 매출'),C[i]]),still(W,off){const m=W<500,top=m?70:80,h=m?318:404,X=y=>(y-2016)/(2031.2-2016)*W,bw=W/15.2/4,mx=V[e]*1.02,Y=v=>h-v/mx*(h-top),lg=i=>i?nm(i)+' 승인 뒤 늘어난 매출':'간암 승인 전 매출';let s='';
+ const nx=X(2016+(e+1)/4),gx=X(NX[1][0]);s+=R(nx,top,gx-nx,h-top,'#1f2933')+R(gx,top,W-gx,h-top,'#3b2226');
+ V.forEach((v,i)=>{if(N0(v)||i>e)return;A.forEach((q,j)=>{const x=X(2016+i/4),a=lo[j],z=Math.min(v,cap[j]);if(z>a&&!off.has(lg(j)))s+=R(x,Y(z),bw-(m?.7:1.5),Y(a)-Y(z),C[j],dt(`${ql(i)} 미국 판매 ${mil(v)} mil USD<br>${lg(j)} ${mil(z-a)}`))})});
+ A.forEach((q,j)=>{if(off.has(lg(j)))return;const t=Math.min(V[e],cap[j]),a=lo[j],y=(Y(t)+Y(a))/2;s+=T(X(NX[0][0])+(m?4:9),y+(m?5:7),(j?'+':'')+mil(t-a),m?15:23,C[j],'start');
+  if(j){const lf=(m?30:44)+(j==2?(m?26:48):0),x=X(2016+(qi(q[2])+1)/4),yy2=Y(cap[j-1]);s+=HL(x,yy2-lf,x,yy2,'#fff',2)+T(x-(m?3:6),yy2-lf+(m?10:14),nm(j)=='1차 신장암·갑상선암'&&m?'1차 신장암':nm(j),m?12.5:18,'#fff','end')+T(x-(m?3:6),yy2-lf+(m?23:34),"20"+q[1].slice(2,4)+'년',m?12:16,'#fff','end')}
+  else s+=T(m?4:X(2016.3),Y(V[qi('1Q18')])-(m?26:36),nm(0),m?12.5:18,'#fff','start')+T(m?4:X(2016.3),Y(V[qi('1Q18')])-(m?12:14),'2016년',m?12:16,'#fff','start')});
+ s+=T(nx-(m?22:0),m?26:32,mil(V[e]),m?21:32,YL,'end')+T(nx-(m?22:0),m?42:53,ql(e),m?13:18,'#fff','end');
+ NX.forEach(([t,d,n],i)=>{const x=X(t),c=i?OR:'#fff';s+=HL(x,i?top-6:(m?20:60),x,h,c,2,'5 4')});
+ s+=m?T(W-1,14,"'27.3 잔잘린티닙 결정",13,'#fff','end'):T(X(NX[0][0])-2,36,NX[0][1],17,'#fff','start')+T(X(NX[0][0])-2,56,NX[0][2],17,'#fff','start');
+ s+=T(W-2,m?36:36,NX[1][1],m?13:17,OR,'end')+T(W-2,m?52:58,NX[1][2],m?14:19,OR,'end');
+ s+=HL(0,h,W,h);for(let y=2016;y<=2030;y+=2)s+=T(Math.max(m?16:20,X(y+.5)),h+(m?18:24),m?"'"+(y-2000):y,m?13:17,'#fff');
+ return{s,h:h+(m?22:30)}}}};
 /* 실적 한 장: 매출 막대 안에 영업이익, 아래로 매출 YoY 와 영업이익률 */
 const FIN=(R,O,Y,M,u,nm)=>(a,b,W)=>{const g=grd(W,a,b),h=g.m?230:300,lo=Math.min(0,...cut(O,g)),Z=sc(lo,Math.max(...cut(R,g)),24,lo<0?h-16:h);let s='',lb='';for(let i=a;i<=b;i++){const v=R[i],o=O[i],x=g.x(i),w=g.sw;if(!N0(v)){const t=f(v/u[0]);s+=HB(i,x-w*.46,Z(v),w*.92,Z(0)-Z(v),'#3f6f9f');if(+t)lb+=T(x,Z(v)-5,t,szq(g,i,t,w*.88,15))}if(!N0(o)){const y=Math.min(Z(o),Z(0)),H=Math.abs(Z(o)-Z(0));s+=HB(i,x-w*.3,y,w*.6,H,o<0?OR:YL)}}
  s+=lb+HL(10,Z(0),W-10,Z(0));let y=h+(g.m?22:32);const r=(n,V,c)=>{const rh=g.m?74:92,cl=v=>Math.max(-100,Math.min(200,v)),q0=sc(cl(Math.min(...cut(V,g))),cl(Math.max(...cut(V,g))),y+26,y+rh-14),q=ln(V,v=>q0(cl(v)),c,g,pct,{sz:g.m?10.5:12});s+=T(10,y,n,g.m?14:19,c,'start')+q.s+q.l;y+=rh+(g.m?22:30)};r('매출 YoY',Y,BL);r(nm+'률',M,YL);
