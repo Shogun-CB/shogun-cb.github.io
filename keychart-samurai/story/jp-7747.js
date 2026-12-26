@@ -1,0 +1,22 @@
+PG['jp:7747']=A=>{
+const{S,c,o}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`,who=L=>`<div class="who">${L.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i>${w.slice(3).map(p=>`<p>${p}</p>`).join('')}</div>`).join('')}</div>`,nt=t=>`<div class="nt">${t}</div>`,num=(v,n=0)=>(+v).toLocaleString('en-US',{maximumFractionDigits:n});
+ /* 키차트: 나라별 최근 1년 매출. 큰 나라가 위로 올라가는 띠 */
+ const K=[['일본','jp',BL],['미국','us',YL],['유럽','eu',PU],['중국','cn',OR],['그 밖','ot',GR]].map(k=>[k[0],t4(A.cv(S[k[1]])),k[2]]),U=A.u(K[3][1]),e=A.li(K[0][1]),a0=e-36,I=[];for(let i=a0;i<=e;i+=4)I.push(i);
+ const fm=v=>num(v/U[0],v/U[0]<10?1:0);
+ const riv=A.put(W=>{const m=W<500,h=m?300:350,rm=m?66:120,x=i=>(i-a0)/(e-a0)*(W-rm),tot=i=>K.reduce((t,k)=>t+k[1][i],0),top=6,bot=h-(m?26:34),gp=m?3:5,k=(bot-top-gp*4)/tot(e),P=K.map(()=>({}));I.forEach(i=>{let y=bot-(bot-top-tot(i)*k-gp*4)/2;[...K.keys()].sort((p,q)=>K[p][1][i]-K[q][1][i]).forEach(q=>{const w=K[q][1][i]*k;P[q][i]=[y-w,y];y-=w+gp})});let s='';
+  K.forEach((q,j)=>{let u='',d='';const cv=(i,z)=>{const X=x(i),Y=P[j][i][z];return[X,Y]};I.forEach((i,n)=>{const[X,Y]=cv(i,0);if(!n)u='M'+X+' '+Y;else{const[p,r]=cv(i-4,0),c=(X+p)/2;u+='C'+c+' '+r+' '+c+' '+Y+' '+X+' '+Y}});[...I].reverse().forEach((i,n)=>{const[X,Y]=cv(i,1);if(!n)d='L'+X+' '+Y;else{const[p,r]=cv(i+4,1),c=(X+p)/2;d+='C'+c+' '+r+' '+c+' '+Y+' '+X+' '+Y}});s+=PT(u+d+'Z','none',0,q[2]).replace('<path','<path'+dt(q[0]+' 최근 1년 매출<br>'+ql(e)+' '+fm(q[1][e])+' '+U[1]))});
+  K.forEach((q,j)=>{for(let y=0;y<9;y+=m?2:1){const i=a0+y*4,p=P[j][i];const w=p[1]-p[0],z=Math.min(m?12:18,w*.9);if(z>=8)s+=T(x(i)+(y?0:4),(p[0]+p[1])/2+z*.36,fm(q[1][i]),z,INK,y?'middle':'start')}const p=P[j][e],c=(p[0]+p[1])/2;s+=T(x(e)+(m?6:10),c-(m?1:2),q[0],m?13:19,q[2],'start')+T(x(e)+(m?6:10),c+(m?14:20),fm(q[1][e]),m?14:21,q[2],'start')});
+  for(let y=0;y<10;y+=m?2:1){const i=a0+y*4;s+=T(x(i)+(y?(y==9?-10:0):0),h-4,ql(i),m?12:17,'#fff',y?'middle':'start',700)}return{s,h}});
+ /* 연구비와 영업이익: 가운데 선 위아래 */
+ const OP=t4(A.cv(S.op)),DV=t4(A.cv(S.dev)),V=A.u(OP),e2=A.li(OP),fly=A.qt({n:e2+1,a0:qi('4Q16'),lg:[],draw:(a,b,W,off)=>{const g=grd(W,a,b),h=g.m?280:330,mx=Math.max(...cut(OP,g)),md=Math.max(...cut(DV,g)),top=g.m?24:34,k=(h-top-(g.m?26:34))/(mx+md),y0=top+mx*k,z=fit(g.m?12:17,g.sw,['44']);let s='';for(let i=a;i<=b;i++){const x=g.x(i),w=g.sw*.82,o1=OP[i]*k,d1=DV[i]*k;s+=HB(i,x-w/2,y0-1.5-o1,w,o1,YL)+HB(i,x-w/2,y0+1.5,w,d1,BL);if((b-i)%(g.sw<18?2:1)==0)s+=T(x,y0-o1-7,num(OP[i]/V[0]),z<11?11:z,YL)+T(x,y0+d1+z+4,num(DV[i]/V[0]),z<11?11:z,BL)}s+=T(12,top+(g.m?8:12),'영업이익',g.m?15:23,YL,'start')+T(12,h-2,'연구비',g.m?15:23,BL,'start');return{s,h,tip:i=>ql(i)+' 최근 1년'+row('영업이익',num(OP[i]/V[0],1)+' '+V[1],YL)+row('연구비',num(DV[i]/V[0],1)+' '+V[1],BL)}}});
+ /* 상대 회사 심장혈관 매출을 100 으로 둔 칸에 아사히 매출을 채움 */
+ const RV=S.rev,ab=[2892,2929,2850,2339,2654,2483,2681,2837,2995].map((v,j)=>{let t=0;for(let q=0;q<4;q++){const i=(1+j)*4+q;t+=RV[i]/S.fxq[i]}return[2017+j,t/1e6/v*100]}),te=[324,328.5,350.6,328.5,397.1,480.6,555.7,624.4,676.4].map((v,j)=>{let t=0;for(let q=0;q<4;q++)t+=RV[(1+j)*4+1+q];return[2018+j,t/1e9/v*100]});
+ const jar=A.put(W=>{const m=W<500,gp=m?20:44,w=(W-gp)/2,h=m?230:300,top=m?34:46,b=h-(m?24:32),H=b-top;let s='';[[ab,'애보트 혈관 사업',GN,0],[te,'테루모 심장혈관',PU,w+gp]].forEach(([L,n,c,x0])=>{const sw=w/9;s+=T(x0,m?18:26,n+' = 100',m?14:22,c,'start');L.forEach(([y,v],i)=>{const x=x0+i*sw+1.5,ww=sw-3,q=H*v/40;s+=R(x,top,ww,H,'#25303a')+R(x,b-q,ww,q,YL,dt(y+'<br>'+n+'의 '+pc(v)+'%'))+T(x+ww/2,b-q-(m?6:9),pc(v),m?13:21,YL)+T(x+ww/2,h-4,m?"'"+(y-2000):"'"+(y-2000),m?11.5:17,'#fff','middle',700)})});return{s,h}});
+ return sec('막힌 심장혈관을 처음 지나가는 철사',A.old('biz','막힌 심장혈관을 뚫는 가는 철사 회사'))
+ +sec('심장이 65%, 뇌와 다리 혈관이 뒤따름',A.old('brk'))
+ +sec('9년 만에 꼴찌에서 최대 시장이 된 중국',A.key('나라별 의료기기 매출, 최근 1년',U[1],riv+nt('위에 있는 띠일수록 큰 시장, 두께 = 매출'),'중국 값 인하가 철사까지 오면 맨 위 띠부터 축소'))
+ +sec('연구비 2.4배로 늘리고 이익은 4.9배',box('영업이익과 연구비, 최근 1년',V[1],fly))
+ +sec('큰 경쟁사보다 빠르게 커진 몸집',box('경쟁사 혈관 매출 대비 아사히인텍 전체 매출','%',jar+nt('칸 높이는 40%까지. 애보트는 달러 연간, 테루모는 엔 3월 결산 기준'))+box('같은 시술에 재료를 파는 회사','',who([['애보트',GN,'미국 의료기기·진단 회사','혈관 사업 2025년 매출 3.0 bil USD','2018년까지 미국에서 아사히 철사를 대신 팔던 곳, 지금은 자기 철사와 스텐트를 함께 판매'],['테루모',PU,'일본 의료기기 회사','심장혈관 매출 676 bil JPY (2026년 3월 결산)','손목 시술 기구 강자, 일본에서 철사로 맞붙음']])))
+ +sec('4Q26 예상 15%, 엔저 덕은 축소',A.old('now','매출 YoY와 4Q26 증권사 예상'))
+ +sec('이익 전망 상향마다 오른 주가',A.old('price','주가·영업이익·PER'))
+ +A.why()};
