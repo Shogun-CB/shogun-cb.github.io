@@ -443,8 +443,9 @@ def lanes(k, e, b, d, today):
     for i in sorted(eps):                                    # 분기가 끝나고 약 40일 뒤부터 시장이 아는 숫자
         y, m = 2000 + B0 + i // YR, (i % YR + 1) * 12 // YR
         L.append([(date(y + m // 12, m % 12 + 1, 1) + timedelta(days=39)).isoformat(), float(f"{eps[i]:.4g}")])
-    if L and L[-1][0] > today:
-        L[-1][0] = today
+    last = (date.fromisoformat(e["w0"]) + timedelta(days=7 * (len(e["w"]) - 1))).isoformat()
+    if L and L[-1][0] > last:                                # 막 발표한 분기는 이번 주부터
+        L[-1][0] = last
     W, j = [], 0
     for n, p in enumerate(e["w"]):
         day = (date.fromisoformat(e["w0"]) + timedelta(days=7 * n + 4)).isoformat()
@@ -453,6 +454,23 @@ def lanes(k, e, b, d, today):
         ok = p and L and L[j][0] <= day and (date.fromisoformat(day) - date.fromisoformat(L[j][0])).days < 220 * 4 / YR and L[j][1] > 0
         W.append(float(f"{p / L[j][1]:.3g}") if ok else None)
     return kind, L, W
+
+
+def op_lane(k, o, d, b, last):
+    """최근 1년 영업이익: [[시장이 아는 날, 그 나라 돈, 달러 환율]]. 앞쪽 분기는 eps.json 의 op(SEC)·op1y(연간)에서 채운다."""
+    lab = lambda i: ql(i) if i >= 0 else f"{i % YR + 1}{'Q' if YR == 4 else 'H'}{B0 + i // YR}"
+    V, old, one = o["s"]["op"], b.get("op", {}), b.get("op1y", {})
+    at = lambda i: V[i] if 0 <= i < len(V) and V[i] is not None else old.get(lab(i))
+    cur = d["fin"][k]["cur"]
+    fx, L = d["fx"].get(cur) if cur != "USD" else None, []
+    for i in range(-1, len(V)):
+        v = [at(i - x) for x in range(YR)]
+        s = one.get(lab(i)) if None in v else sum(v)
+        if s is not None:
+            y, m = 2000 + B0 + i // YR, (i % YR + 1) * 12 // YR
+            day = (date(y + m // 12, m % 12 + 1, 1) + timedelta(days=39)).isoformat()
+            L.append([min(day, last), float(f"{s:.4g}")] + ([fx.get(fxm(i)) or fx[max(fx)]] if fx else []))
+    return L
 
 
 def market(k, o, d, dates, px, est, eps, today):
@@ -472,6 +490,13 @@ def market(k, o, d, dates, px, est, eps, today):
             p, q, x, y = near(e["w"], a), near(e["w"], b), near(W, a), near(W, b)
             pc = lambda u, v: round((v / u - 1) * 100) if u and v else None
             out["wv"].append([a, b, pc(p, q), pc(p / x, q / y) if x and y else None, pc(x, y)])
+        if op := op_lane(k, o, d, eps.get(k) or {}, (date.fromisoformat(e["w0"]) + timedelta(days=7 * (len(e["w"]) - 1))).isoformat()):  # 화면의 이익 줄은 영업이익. PER 은 순이익, PSR 은 매출 기준 그대로
+            out["op"] = O = op
+            when = lambda i: (date.fromisoformat(e["w0"]) + timedelta(days=7 * i + 4)).isoformat()
+            val = lambda i: next((x[1] for x in reversed(O) if x[0] <= when(i)), None)
+            for w in out["wv"] if kind == "eps" else []:
+                x, y = val(w[0]), val(w[1])
+                w[3] = round((y / x - 1) * 100) if x and y and x > 0 and y > 0 else None
         v = [x for x in W if x]
         if len(v) > 100:
             out["pos"] = [v[-1], sorted(v)[len(v) // 2], round(sum(x <= v[-1] for x in v) / len(v) * 100)]
