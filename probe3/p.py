@@ -223,21 +223,22 @@ def lobby(d, raw):
     d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
 
 def jp():
-    import urllib.request,re
+    import urllib.request,re,json
     U="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
     def G(u):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":U}),timeout=15).read().decode("utf8","replace")
         except Exception as e: return "ERR"+repr(e)[:100]
-    print(re.sub(r"\s+"," ",G("http://www.nea.gov.cn/2015nyj/xinban/bottom.js"))[:2500])
-    seen={}
-    for u in ["https://www.nea.gov.cn/xwfb/index.htm","https://www.nea.gov.cn/xwzx/nyyw.htm","https://www.nea.gov.cn/news/jwzdt.htm","https://www.nea.gov.cn/sjzz/ghs/index.htm","https://www.nea.gov.cn/sjzz/dls/index.htm","https://www.nea.gov.cn/sjzz/zhs/index.htm","https://www.nea.gov.cn/wzdt/index.htm","https://www.nea.gov.cn/xwfb/index_2.htm","https://www.nea.gov.cn/xwzx/nyyw_2.htm","https://www.nea.gov.cn/webroot2014/index.htm","https://www.nea.gov.cn/lxwm/index.htm"]:
-        b=G(u); L=re.findall(r'(20\d{6}/[0-9a-f]{32})/c\.html"[^>]*>([^<]{4,})<',b)
-        print(u,len(b),len(L),min([x[0][:8] for x in L] or ["-"]),re.findall(r'[^"\' ]*(?:json|datasource)[^"\' >]*',b)[:6],b[:60] if b[:3]=="ERR" else "")
-        for p,t in L:
-            if "用电" in t: seen[p]=t
-    b=G("https://www.nea.gov.cn/xwfb/index.htm"); print(re.sub(r"\s+"," ",b[-1500:]))
-    for p,t in sorted(seen.items()): print(p,t)
-    b=G("https://www.nea.gov.cn/20260121/715f79826488476a9162da7c8bd77c80/c.html"); print(re.sub(r"\s+","",re.sub(r"<[^>]+>"," ",b))[-1500:])
+    for u in ["https://www.nea.gov.cn/xwfb/ds_c583b2bf6d3b4ae6a67bc08d61f5ad96.json","https://www.nea.gov.cn/xwzx/ds_8f41612499e841a1ad842dbe19f9149f.json"]:
+        b=G(u); print(u,len(b),b[:200].replace("\n"," "))
+        try:
+            L=json.loads(b)["datasource"]; print(len(L),L[-1]["publishTime"],L[0].keys())
+            for x in L:
+                if "用电" in x["showTitle"] and "20250" < x["publishTime"][:5]+"0": print("  ",x["publishTime"][:10],re.sub("<[^>]+>","",x["showTitle"]),x["publishUrl"])
+        except Exception as e: print("J",repr(e)[:200])
+    for p in "20260519/fdecbf091d654d53a9db438cdc356a5c 20260715/ca1da417932c4fbfa26c0006f272d691 20260730/dfc95991857e48379d1c2493dedf5b0a".split():
+        b=G("https://www.nea.gov.cn/%s/c.html"%p); t=re.sub(r"\s+","",re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<(script|style).*?</\1>","",b)))
+        print("==",p[:8]); [print("  ",s[-300:]) for s in re.split("[。；]",t) if "互联网" in s or "数据服务" in s]
+    b=G("http://www.nea.gov.cn/2016/2016bottom.htm"); print(re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",b))[-600:],re.findall(r'href="([^"]+)"',b))
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
