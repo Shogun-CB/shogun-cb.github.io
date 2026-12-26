@@ -223,16 +223,44 @@ def lobby(d, raw):
     d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
 
 def jp():
-    d,raw={},{}
-    global lobby_dump
-    try: lobby(d,raw)
-    except BaseException as e: print('STOP',repr(e))
-    for q,o in raw.get('lobby',{}).items():
-        ids=o.pop('ids',{}); 
-        if q in list(raw['lobby'])[-4:]: o['ids']=ids
-    import gzip,base64
-    b=base64.b64encode(gzip.compress(json.dumps(raw).encode())).decode()
-    for i in range(0,len(b),4000): print('B64',b[i:i+4000])
+    import random,threading,calendar
+    H={"Accept":"application/vnd.github+json","Authorization":"Bearer "+os.environ["GH_TOKEN"]}
+    def s(q,n=1):
+        for i in range(5):
+            time.sleep(2.1)
+            try:
+                j=json.loads(get("https://api.github.com/search/repositories?per_page=%d&q="%n+urllib.parse.quote(q),h=H));return j
+            except urllib.error.HTTPError as e:
+                print("  h",e.code,flush=True);time.sleep(30)
+    def S():
+        for y in range(2018,2027):
+            for m in ((1,7,11) if y<2024 else range(1,13)):
+                a="%d-%02d"%(y,m);j=s("created:%s-01T00:00:00Z..%s-01T00:00:%02dZ"%(a,a,59 if y<2025 else 20),30)
+                ids=sorted(i["id"] for i in j["items"]) if j else []
+                c=s("created:%s-01..%s-%02d"%(a,a,calendar.monthrange(y,m)[1]))
+                print("@@",a,c["total_count"],c["incomplete_results"],len(ids),ids[:1],ids[len(ids)//2:len(ids)//2+1],ids[-1:],flush=True)
+        for a in ("2023-11","2024-11","2025-11","2026-11"):
+            r="created:%s-01..%s-30 "%(a,a)
+            print("@@Q",a,{q:s(r+q)["total_count"] for q in ("size:0","size:>100","stars:>0","fork:only")},flush=True)
+    def A(k):
+        import gzip
+        try:
+            b=urllib.request.urlopen(urllib.request.Request("https://data.gharchive.org/%s.json.gz"%k,headers=UA),timeout=100)
+            n=0;ids={}
+            for l in gzip.open(b):
+                n+=1
+                if b'"CreateEvent"' in l and b'"ref_type":"repository"' in l:
+                    e=json.loads(l);ids[e["repo"]["id"]]=(e["repo"]["name"],e["created_at"])
+            L=list(ids.items());random.seed(1);random.shuffle(L);L=L[:150];ok=0
+            for i,_ in L:
+                try: get("https://api.github.com/repositories/%d"%i,h=H);ok+=1
+                except urllib.error.HTTPError as e:
+                    if e.code not in(404,451,403): raise
+            own=collections.Counter(v[0].split("/")[0] for v in ids.values())
+            print("@@A",k,"events",n,"newrepo",len(ids),"alive",ok,len(L),"owners",len(own),own.most_common(5),[v[0] for _,v in L[:12]],flush=True)
+        except Exception as e: print("@@A",k,repr(e)[:200],flush=True)
+    t=[threading.Thread(target=S)]+[threading.Thread(target=A,args=(k,)) for k in ("2023-11-15-15","2024-11-13-15","2025-11-12-15","2026-11-11-15")]
+    [x.start() for x in t];[x.join() for x in t]
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
