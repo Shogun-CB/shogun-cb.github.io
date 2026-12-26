@@ -565,6 +565,8 @@ def company(c, d, px, inv, names, capex, today, old=None):
         if (HERE / f"eye/{k.replace(':', '-')}.json").exists():   # 시장의 질문·기대·대화
             out["deep"]["eye"] = e = json.loads((HERE / f"eye/{k.replace(':', '-')}.json").read_text(encoding="utf-8"))
             out["deep"]["mkt"].update({x: e.pop(x) for x in ("n", "h", "path") if x in e})
+        if (HERE / f"base/{k.replace(':', '-')}.json").exists():   # 사업의 핵심·경쟁·성장 방향
+            out["deep"]["base"] = json.loads((HERE / f"base/{k.replace(':', '-')}.json").read_text(encoding="utf-8"))
     return out
 
 
