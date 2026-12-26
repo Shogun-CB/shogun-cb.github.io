@@ -165,22 +165,31 @@ def g(p,**q):
     u=B+p+('?'+urllib.parse.urlencode(q) if q else '')
     r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; industry-data/1.0)','Accept':'application/json'})
     return json.loads(urllib.request.urlopen(r,timeout=40).read())
+import urllib.request,urllib.parse,json,time,collections,re
+B='https://lda.gov/api/v1/'
+def g(p,**q):
+    time.sleep(4.1)
+    u=B+p+('?'+urllib.parse.urlencode(q) if q else '')
+    r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; industry-data/1.0)','Accept':'application/json'})
+    return json.loads(urllib.request.urlopen(r,timeout=40).read())
 def jp():
-    t=g('constants/filing/filingtypes/'); print([(x['value'],x['name']) for x in t])
-    f=lambda s,ty='Q3',y=2026: g('filings/',filing_year=y,filing_type=ty,filing_specific_lobbying_issues=s)
-    for s in ['"data center"','"data centers"','"data center" OR "data centers"','datacenter OR datacenters','"data center" OR "data centers" OR datacenter OR datacenters','"artificial intelligence"','"data center" OR "data centers" OR "artificial intelligence"']:
-        print(s, f(s)['count'])
-    for ty in ['3A','3T','Q3Y']:
-        try: print(ty, f('"data center" OR "data centers"',ty)['count'])
-        except Exception as e: print(ty,e)
-    d=f('"data center" OR "data centers"')
-    print(list(d['results'][0]))
-    for r in d['results'][:12]:
-        z=[a['description'] or '' for a in r['lobbying_activities']]
-        h=[x for x in z if 'data' in x.lower()]
-        import re
-        s=' | '.join(h); m=re.search(r'data[\s-]*cent',s,re.I)
-        print(r['registrant']['name'],'/',r['client']['name'],r['filing_type'],r['dt_posted'][:10],'::',s[max(0,m.start()-60):m.end()+60] if m else 'NO MATCH '+s[:150])
+    S='"data center" OR "data centers" OR datacenter OR datacenters'
+    f=lambda s,n=1,y=2026,ty='Q3',**k: g('filings/',filing_year=y,filing_type=ty,filing_specific_lobbying_issues=s,page=n,page_size=25,**k)
+    print('AI', f('AI')['count'], 'AI or', f('AI OR "artificial intelligence"')['count'], '2018', f('"artificial intelligence"',y=2018)['count'], f('AI OR "artificial intelligence"',y=2018)['count'])
+    R=[];n=1
+    while 1:
+        d=f(S,n); R+=d['results']
+        if not d['next']: break
+        n+=1
+    c=collections.Counter(r['filing_uuid'] for r in R)
+    print('rows',len(R),'count',d['count'],'uuid',len(c),collections.Counter(c.values()))
+    U={r['filing_uuid']:r for r in R}
+    def t(r): return ' '.join((a['description'] or '') for a in r['lobbying_activities'])
+    ok=[r for r in U.values() if re.search(r'data[\s-]*cent(er|re)',t(r),re.I)]
+    print('regex',len(ok),'clients',len({r['client']['name'] for r in ok}),'pairs',len({(r['registrant']['id'],r['client']['id']) for r in ok}))
+    print([ (r['client']['name'],t(r)[:200]) for r in U.values() if r not in ok][:4])
+    print(collections.Counter(r['client']['name'] for r in ok).most_common(12))
+    d=f(S,1,ordering='-dt_posted'); print([x['dt_posted'][:10] for x in d['results']][:8])
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
