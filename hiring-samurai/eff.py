@@ -1,4 +1,4 @@
-"""하이어링사무라이 '생산성' 탭: 직원은 줄었는데 매출과 영업이익은 늘어난 회사 → eff.json
+"""하이어링사무라이 '채용·실적' 탭: 매출과 영업이익이 늘어난 회사 가운데 직원도 늘어난 곳과 줄어든 곳 → eff.json
 
   python3 eff.py krx <폴더>    bio-samurai/dart.mjs 가 받은 상장사 손익계산서 묶음(3Q26.zip …)을 읽어 raw/krx.json.gz 에 더한다
   python3 eff.py audit [분]    비상장사 감사보고서를 DART 에서 읽어 raw/audit.json.gz 에 더한다. 정한 분이 지나면 멈추고 다음에 이어서 한다
@@ -15,7 +15,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RAW = os.path.join(HERE, "raw")
 KRX, AUD, OUT = os.path.join(RAW, "krx.json.gz"), os.path.join(RAW, "audit.json.gz"), os.path.join(HERE, "eff.json")
 WEB = "https://dart.fss.or.kr/"
-DOWN, UP, TOP = 95, 105, 2         # 직원은 1년 전의 95% 이하, 매출은 105% 이상. 두 배 넘게 뛴 매출은 합병·분양 때문일 때가 많아 뺀다
+DOWN, UP, TOP = 95, 105, 2         # 직원은 1년 전의 95% 이하 또는 105% 이상, 매출은 105% 이상. 두 배 넘게 뛴 매출은 합병·분양 때문일 때가 많아 뺀다
 SKIP = {"지주회사", "은행·카드", "보험", "증권·자산운용", "금융 기타", "부동산", "서비스·기타", "기타 IT"}
 HOLD = re.compile(r"홀딩스$|지주$|지주회사$")
 START = 2016 * 4 + 3               # 4Q16. 해×4+분기−1
@@ -162,6 +162,18 @@ def shrunk(v, m):
     return len(w) == 13 and w[0] and w[12] and w[12] >= 50 and w[0] * 100 <= w[12] * DOWN and smooth(w)
 
 
+def rose(v, m):
+    w = v[m:m + 13]
+    return len(w) == 13 and w[0] and w[12] and w[12] >= 50 and w[0] * 100 >= w[12] * UP and smooth(w)
+
+
+def turn(v, m):
+    """m 달 전 기준 1년 새 직원이 늘었으면 1, 줄었으면 -1. 지금까지도 그대로여야 한다. 아니면 0"""
+    if not v[0]:
+        return 0
+    return 1 if rose(v, m) and v[0] * 100 >= v[m + 12] * UP else -1 if shrunk(v, m) and v[0] * 100 <= v[m + 12] * DOWN else 0
+
+
 def firms():
     k, L = nps.knows(), nps.listing()
     to, P = nps.load()
@@ -202,7 +214,7 @@ def audit(limit=60):
     for c, (nm, Y) in S["doc"].items():
         e = max(Y)
         m = T - (int(e[:4]) * 12 + int(e[5:]) - 1)
-        if Y[e] not in done and any(m >= 0 and shrunk(p["v"], m) for p in U[key(nm)]):
+        if Y[e] not in done and any(m >= 0 and (shrunk(p["v"], m) or rose(p["v"], m)) for p in U[key(nm)]):
             todo.append((c, e, Y[e]))
     print("읽을 감사보고서", len(todo), flush=True)
     pull(S, todo, left)
@@ -276,7 +288,8 @@ def build():
         if not r or p["code"] in k.get("skip", []) or HOLD.search(r["Name"]):
             continue
         s = nps.fine(p, r, k, TH)
-        if s in SKIP or not shrunk(p["v"], m) or p["v"][0] > p["v"][m + 12] * DOWN / 100:
+        t = turn(p["v"], m)
+        if s in SKIP or not t:
             continue
         g = lambda q: K.get(f"{q // 4}_{q % 4 + 1}", {}).get(p["code"])
         def ttm(q):                         # 최근 네 분기 합
@@ -285,7 +298,7 @@ def build():
         a, b = ttm(end), ttm(end - 4)
         if a and b and grew(a, b):
             V = [ttm(q) if q <= end else None for q in Q]
-            out.append(row(p, s, say(p, r), [v and v[0] for v in V], [v and v[1] for v in V], c=p["code"]))
+            out.append(row(p, s, say(p, r), [v and v[0] for v in V], [v and v[1] for v in V], u=t, c=p["code"]))
     N = len(out)
     U = collections.defaultdict(list)
     for p in P:
@@ -302,19 +315,20 @@ def build():
             continue
         p = L[0]
         s = nps.fine(p, None, k, TH)
-        if s in SKIP or HOLD.search(A["doc"][c][0]) or not shrunk(p["v"], mm) or p["v"][0] is None or p["v"][0] > p["v"][mm + 12] * DOWN / 100:
+        t = turn(p["v"], mm)
+        if s in SKIP or HOLD.search(A["doc"][c][0]) or not t:
             continue
         r, o = [None] * len(Q), [None] * len(Q)
         for e, v in F.items():
             i = int(e[:4]) * 4 + (int(e[5:]) - 1) // 3 - START
             if 0 <= i < len(Q):
                 r[i], o[i] = v
-        out.append(row(p, s, say(p, None), r, o, d=c))
+        out.append(row(p, s, say(p, None), r, o, u=t, d=c))
     had = json.load(open(OUT, encoding="utf-8"))["co"] if os.path.exists(OUT) else []
     if len(out) < len(had) * .4:
         sys.exit(f"회사가 {len(had)}곳에서 {len(out)}곳으로 줄어 올리지 않음")
     json.dump({"from": "4Q16", "to": nps_ym(T), "end": f"{end % 4 + 1}Q{end // 4 % 100:02d}", "co": out}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    print("상장", N, "비상장", len(out) - N, "마지막 분기", end // 4, end % 4 + 1)
+    print("상장", N, "비상장", len(out) - N, "직원 늘린 곳", sum(c["u"] > 0 for c in out), "마지막 분기", end // 4, end % 4 + 1)
 
 
 nps_ym = lambda t: f"{t // 12}-{t % 12 + 1:02d}"
