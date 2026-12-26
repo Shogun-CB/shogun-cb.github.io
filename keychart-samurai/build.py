@@ -524,7 +524,7 @@ def company(c, d, px, inv, names, capex, today, old=None):
     pts = [p for p in fin["points"] if qn(p[0]) is not None and p[1] is not None]
     n = max(qn(p[0]) for p in pts) + 1
     out = {"k": k, "name": c.get("name") or names[k][0], "desc": c.get("desc") or d["descKo"].get(k, ""), "cur": fin["cur"], "n": n,
-           "rev": line(pts, 1, n), "third": c["third"], "g": c["g"], **({"ai": 1} if c.get("ai") else {}), **({"half": 1} if c.get("half") else {})}
+           "rev": line(pts, 1, n), "third": c["third"], "g": c["g"], "img": c["img"], **({"ai": 1} if c.get("ai") else {}), **({"half": 1} if c.get("half") else {})}
     if c["by"] == "deep":                # 분기 자료가 어닝사무라이에 없으면 deep/회사.json 의 stacks["seg"]·s 에서 읽는다
         o = json.loads((HERE / f"deep/{k.replace(':', '-')}.json").read_text(encoding="utf-8"))
         L = [(x[0], o["s"][x[1]]) for x in o["stacks"]["seg"]]
