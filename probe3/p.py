@@ -172,24 +172,67 @@ def g(p,**q):
     u=B+p+('?'+urllib.parse.urlencode(q) if q else '')
     r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; industry-data/1.0)','Accept':'application/json'})
     return json.loads(urllib.request.urlopen(r,timeout=40).read())
+import urllib.request,urllib.parse,json,time,re,datetime
+NOW=datetime.datetime.now(datetime.timezone(datetime.timedelta(hours=9)))
+def get(u,timeout=60,tries=1):
+    return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; industry-data/1.0)','Accept':'application/json'}),timeout=timeout).read()
+LDA = "https://lda.gov/api/v1/filings/"
+LDAQ = 'AI OR "artificial intelligence" OR "data center" OR "data centers" OR datacenter OR datacenters'
+LDAW = {"데이터센터": r"(?i:data[\s-]*cent(?:er|re)s?)\b", "AI": r"\bA\.?I\b(?!/AN)|(?i:artificial\s+intelligence)"}      # AI/AN 은 미국 원주민
+
+
+def lda_page(q, n):
+    """미국 상원 로비 공개 자료 한 쪽(25줄). 열쇠 없이는 1분에 15번까지라 천천히 받는다"""
+    u = LDA + "?" + urllib.parse.urlencode({"filing_year": "20" + q[2:], "filing_type": "Q" + q[0], "filing_specific_lobbying_issues": LDAQ, "ordering": "-dt_posted", "page_size": 25, "page": n})
+    for i in range(4):
+        time.sleep(4.2)
+        try: return json.loads(get(u, timeout=60, tries=1))
+        except Exception as e:
+            if i == 3 or getattr(e, "code", 0) in (400, 401, 403, 404): raise
+            time.sleep(60)
+
+
+def lobby(d, raw):
+    """로비 분기 보고서 원본(Q1~Q4) 가운데 구체적 로비 내용에 데이터센터·AI를 적은 건수. 고친 신고(1A 등)와 종료 신고는 안 센다.
+    검색 결과는 한 신고가 맞는 항목 수만큼 되풀이돼 나와(count 를 그대로 쓰면 부풀려짐) 신고 번호로 한 번만 센다. 최근 네 분기는 늦게 낸 신고가 있으면 더 받는다"""
+    R = raw.setdefault("lobby", {})
+    t = NOW - datetime.timedelta(days=23)                                                   # 신고 기한은 분기가 끝난 다음 달 20일
+    y, k = (t.year, (t.month - 1) // 3) if t.month > 3 else (t.year - 1, 4)
+    Q = ["%dQ%02d" % (b, a - 2000) for a in range(2018, y + 1) for b in range(1, 5) if (a, b) <= (y, k)]
+    for q in Q:
+        o = R.get(q)
+        if o and q not in Q[-4:]: o.pop("ids", None); continue
+        p = lda_page(q, 1)
+        if o and o["rows"] == p["count"] and "ids" in o: continue
+        ids = dict(o["ids"]) if o and "ids" in o and p["count"] > o["rows"] else {}
+        full, got, n = not ids, 0, 1
+        while True:
+            new = 0
+            for r in p["results"]:
+                got += 1
+                if r["filing_type"] != "Q" + q[0] or str(r["filing_year"]) != "20" + q[2:]: raise RuntimeError("로비 신고 %s: 다른 신고가 섞임" % q)
+                if r["filing_uuid"][:13] in ids: continue
+                s = " ".join(a["description"] or "" for a in r["lobbying_activities"])
+                ids[r["filing_uuid"][:13]] = "".join(str(int(bool(re.search(w, s)))) for w in LDAW.values()); new += 1
+            if not p["next"] or (not full and not new): break
+            n += 1; p = lda_page(q, n)
+        if full and abs(got - p["count"]) > 2: raise RuntimeError("로비 신고 %s: %d줄 가운데 %d줄만 받음" % (q, p["count"], got))
+        R[q] = {"rows": p["count"], "n": [sum(v[i] == "1" for v in ids.values()) for i in range(len(LDAW))], "ids": ids}
+        print("로비", q, p["count"], len(ids), R[q]["n"], flush=True)
+    if any(q not in R or min(R[q]["n"]) < 1 for q in Q) or R[Q[-1]]["n"][1] < 300: raise RuntimeError("로비 신고: 값이 이상함 %s" % R[Q[-1]]["n"])
+    d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
+
 def jp():
-    S='"data center" OR "data centers" OR datacenter OR datacenters'
-    f=lambda s,n=1,y=2026,ty='Q3',**k: g('filings/',filing_year=y,filing_type=ty,filing_specific_lobbying_issues=s,page=n,page_size=25,**k)
-    print('AI', f('AI')['count'], 'AI or', f('AI OR "artificial intelligence"')['count'], '2018', f('"artificial intelligence"',y=2018)['count'], f('AI OR "artificial intelligence"',y=2018)['count'])
-    R=[];n=1
-    while 1:
-        d=f(S,n); R+=d['results']
-        if not d['next']: break
-        n+=1
-    c=collections.Counter(r['filing_uuid'] for r in R)
-    print('rows',len(R),'count',d['count'],'uuid',len(c),collections.Counter(c.values()))
-    U={r['filing_uuid']:r for r in R}
-    def t(r): return ' '.join((a['description'] or '') for a in r['lobbying_activities'])
-    ok=[r for r in U.values() if re.search(r'data[\s-]*cent(er|re)',t(r),re.I)]
-    print('regex',len(ok),'clients',len({r['client']['name'] for r in ok}),'pairs',len({(r['registrant']['id'],r['client']['id']) for r in ok}))
-    print([ (r['client']['name'],t(r)[:200]) for r in U.values() if r not in ok][:4])
-    print(collections.Counter(r['client']['name'] for r in ok).most_common(12))
-    d=f(S,1,ordering='-dt_posted'); print([x['dt_posted'][:10] for x in d['results']][:8])
+    d,raw={},{}
+    global lobby_dump
+    try: lobby(d,raw)
+    except BaseException as e: print('STOP',repr(e))
+    for q,o in raw.get('lobby',{}).items():
+        ids=o.pop('ids',{}); 
+        if q in list(raw['lobby'])[-4:]: o['ids']=ids
+    import gzip,base64
+    b=base64.b64encode(gzip.compress(json.dumps(raw).encode())).decode()
+    for i in range(0,len(b),4000): print('B64',b[i:i+4000])
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
