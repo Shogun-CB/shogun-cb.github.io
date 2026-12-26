@@ -228,15 +228,16 @@ def jp():
     def G(u):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":U}),timeout=15).read().decode("utf8","replace")
         except Exception as e: return "ERR"+repr(e)[:100]
-    P="""20260121/715f79826488476a9162da7c8bd77c80 20260920/bd277235282140f4b43e9e0f5f0af3d9 20251224/0892ea6c029f43599745d0d3a5b9efaa 20261023/b1ac9a8faea04deebf4c43a7dcfeef61 20260924/9b291b0f1f524078855c63061fe5ced9 20260317/9d1ddd561f854bf096f88edc1bbf9a1d 20260828/5c44a0b92d9c434e949c59cb9a64b7d0 20250727/89441b9c8e034d1da154f7c248174b9f 20261123/c7b24ed8e9f84139bfdb5dc4a37325e2 20260420/a86eed5481c74c7ca25b969779db2e1d 20261219/e8a65c880f0d4788b346a5f23eb93fe9 20261225/185fea4d9d8c4bf097cb599e3adedfe6""".split()
-    for p in P:
-        b=G("https://www.nea.gov.cn/%s/c.html"%p); t=re.sub(r"\s+","",re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<(script|style).*?</\1>","",b)))
-        print("==",p[:8],len(b),re.findall(r"<title>([^<]*)",b)[:1])
-        for s in re.split("[。；]",t):
-            if "互联网" in s or "数据服务" in s: print("   ",s[-260:])
-    b=G("https://www.nea.gov.cn/")
-    print(sorted(set(re.findall(r'href="([^"]*index[^"]*)"',b)))[:60]); print(re.findall(r'[^"\']*\.json[^"\']*',b)[:20]); print(re.findall(r'src="([^"]*\.js[^"]*)"',b)[:20])
-    b=G("https://www.nea.gov.cn/xwzx/index.htm"); print(re.findall(r'[^"\' ]*json[^"\' ]*',b)[:20],re.findall(r'(?:src|href)="([^"]*)"',b)[:80]); print(re.sub(r"\s+"," ",b[-1500:]))
+    print(re.sub(r"\s+"," ",G("http://www.nea.gov.cn/2015nyj/xinban/bottom.js"))[:2500])
+    seen={}
+    for u in ["https://www.nea.gov.cn/xwfb/index.htm","https://www.nea.gov.cn/xwzx/nyyw.htm","https://www.nea.gov.cn/news/jwzdt.htm","https://www.nea.gov.cn/sjzz/ghs/index.htm","https://www.nea.gov.cn/sjzz/dls/index.htm","https://www.nea.gov.cn/sjzz/zhs/index.htm","https://www.nea.gov.cn/wzdt/index.htm","https://www.nea.gov.cn/xwfb/index_2.htm","https://www.nea.gov.cn/xwzx/nyyw_2.htm","https://www.nea.gov.cn/webroot2014/index.htm","https://www.nea.gov.cn/lxwm/index.htm"]:
+        b=G(u); L=re.findall(r'(20\d{6}/[0-9a-f]{32})/c\.html"[^>]*>([^<]{4,})<',b)
+        print(u,len(b),len(L),min([x[0][:8] for x in L] or ["-"]),re.findall(r'[^"\' ]*(?:json|datasource)[^"\' >]*',b)[:6],b[:60] if b[:3]=="ERR" else "")
+        for p,t in L:
+            if "用电" in t: seen[p]=t
+    b=G("https://www.nea.gov.cn/xwfb/index.htm"); print(re.sub(r"\s+"," ",b[-1500:]))
+    for p,t in sorted(seen.items()): print(p,t)
+    b=G("https://www.nea.gov.cn/20260121/715f79826488476a9162da7c8bd77c80/c.html"); print(re.sub(r"\s+","",re.sub(r"<[^>]+>"," ",b))[-1500:])
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
