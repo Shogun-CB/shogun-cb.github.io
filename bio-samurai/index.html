@@ -7,7 +7,11 @@
 <link rel="stylesheet" href="../common/samurai.css?v=1225">
 <style>
 /* 증가율 색: 늘면 빨강, 줄면 파랑, 진할수록 크게 */
-.u2{background:#A8202A}.u1{background:#E04A50}.u0{background:#33404c}.d1{background:#3f86c4}.d2{background:#1c4f7c}
+.u4{background:#FFCB05;fill:#FFCB05}.u3{background:#F27A2A;fill:#F27A2A}.u2{background:#D42F3C;fill:#D42F3C}.u1{background:#74303A;fill:#74303A}.u0{background:#36424D;fill:#36424D}.d1{background:#24507F;fill:#24507F}.d2{background:#2F8CF0;fill:#2F8CF0}.d3{background:#8AD4FF;fill:#8AD4FF}td.u4,td.d3,span.u4,span.d3{color:#0f1419}
+/* 한눈에 핵심 지표 */
+.pick{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-bottom:16px}.pick button{font:800 16px/1.25 '42dot Sans',sans-serif;color:#fff;background:#1b232c;border:2px solid #1b232c;padding:8px 6px 6px;cursor:pointer;text-align:left;display:flex;flex-direction:column;justify-content:space-between;word-break:keep-all}.pick button:hover{border-color:#4a5865}.pick button.on{border-color:#FFCB05}.pick svg{display:block;width:100%}.look h2 a{color:inherit;text-decoration:none}.look h2 a:hover{color:#FFCB05}
+@media(min-width:601px) and (max-width:1000px){.pick button{font-size:13.5px}}
+@media(max-width:600px){.pick{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-bottom:12px}.pick button{font-size:13px;letter-spacing:-.4px;padding:6px 5px 4px}}
 .grp:first-child{margin-top:12px}.grp h3 small{font-size:24px;font-weight:700;margin-left:8px}
 .ht thead th{font-size:19px}.ht tbody th{font-size:18px}.ht tbody th a{color:inherit;text-decoration:none}.ht tbody th a:hover{color:#FFCB05}.ht td{font-size:19px;height:33px}.ht .k{background:#1b232c}.ht tr.st>*{border-top:9px solid transparent;background-clip:padding-box}.ht tr.st td{height:42px}
 .ht thead th:nth-child(-n+2){text-align:left}body{text-wrap:pretty}h2,h3,.src,.foot{word-break:keep-all}.ht col.g{width:84px}.ht col.i{width:212px}
@@ -53,7 +57,8 @@
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Bio Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
 <script src="../common/samurai.js?v=1242"></script>
-<script src="map.js?v=1240"></script>
+<script src="map.js?v=1243"></script>
+<script src="home.js?v=1243"></script>
 <script src="tabs.js?v=1241"></script>
 <script>
 HW=.856;NEAR=1;let D,X,SITE;const US='미국 증권거래위원회 공시',CNs='중국 거래소 공시',HK='홍콩 거래소 공시',KRs='금융감독원 공시';
@@ -84,7 +89,7 @@ function flowT(p){const s=sec(p,'돈이 흐르는 길'),ns=[...FLOW.mid,...FLOW.
   say(s,['유통','약을 병원과 약국에 나르는 회사. 매출은 크지만 '+w('유통')],['제약사','특허가 있는 동안 혼자 팔아서 '+w('제약사')],['생산','항체 약과 비만약 원료 주문이 몰려 '+w('생산')],['AI 신약',`회사 지도에 있는 ${D.pool.find(r=>r[0]=='AI 신약')?.[1]}곳을 더하면 버는 돈의 ${one(1-M['AI 신약']/100)}배를 씀`],['포함된 것','존슨앤드존슨의 의료기기, CVS의 보험, 머크 KGaA의 반도체 소재 매출도 들어 있음'])}}
 function atlasT(p){const s=sec(p,'회사 지도'),h=D.map.flatMap(r=>r.slice(1).flat()).filter(e=>e[1][1]=='H');
  atlas(s,D.map,`자료: 회사 공시. 회사마다 가장 최근에 발표한 분기. ${h.map(e=>e[0]).join('·')}는 반기`);
- say(s,['순서','위에서 아래로 신약이 나오는 순서'],['색','빨강이 진할수록 매출이 빨리 늘고, 파랑이 진할수록 빨리 줄어듦'],...[[['워터스'],'26년 2월 비디의 바이오·진단 사업을 합쳐 매출이 두 배로 뜀'],[['리커전','인실리코'],'계약금이나 개발 단계를 넘을 때 받는 돈이 한꺼번에 잡혀 몇 배로 뜀'],[['에이비엘바이오'],'1년 전 매출이 아주 적어 계약금 한 번에 몇 배로 뜀']].map(([n,t])=>[n.filter(k=>D.map.some(r=>r.slice(1).flat().some(c=>c[0]==k&&c[2]>80))).join('·'),t]).filter(e=>e[0]));
+ say(s,['순서','위에서 아래로 신약이 나오는 순서'],['색','매출이 빨리 늘수록 빨강, 주황, 노랑 순서로 밝고, 빨리 줄수록 밝은 파랑'],...[[['워터스'],'26년 2월 비디의 바이오·진단 사업을 합쳐 매출이 두 배로 뜀'],[['리커전','인실리코'],'계약금이나 개발 단계를 넘을 때 받는 돈이 한꺼번에 잡혀 몇 배로 뜀'],[['에이비엘바이오'],'1년 전 매출이 아주 적어 계약금 한 번에 몇 배로 뜀']].map(([n,t])=>[n.filter(k=>D.map.some(r=>r.slice(1).flat().some(c=>c[0]==k&&c[2]>80))).join('·'),t]).filter(e=>e[0]));
  if(D.idx){const G_=D.idx,Y_=G_.x.map((q,i)=>i).filter(i=>G_.x[i][0]=='4'||i==G_.x.length-1),z=Object.entries(G_.v).map(([n,v])=>[n,v.findLast(e=>e!=null)/100]).sort((a,b)=>b[1]-a[1]),w=e=>`${e[0]} ${one(e[1])}배`;
   card(s,'단계별 매출','단위: 2018년 = 100','회사 공시',{x:Y_.map(i=>G_.x[i][0]=='4'?G_.x[i].slice(2)+'년':'최근 1년'),all:1,f:int,h:440,hm:430,s:z.map(([n])=>({n,c:STC[n],v:Y_.map(i=>G_.v[n][i])}))});
   say(s,['숫자','2018년부터 분기 실적이 이어지는 회사끼리 더한 최근 1년 매출','생산은 우시앱텍, 삼성바이오로직스, 아심켐, 웨스트 네 곳'],[`${2000+ +G_.x.at(-1).slice(2)-2018}년 동안`,z.slice(0,2).map(w).join(', ')+'로 가장 많이 커짐',z.slice(2).map(w).join(', ')],['포함된 것','다른 회사를 사들여 늘어난 매출도 들어 있음'])}
@@ -92,31 +97,16 @@ function atlasT(p){const s=sec(p,'회사 지도'),h=D.map.flatMap(r=>r.slice(1).
   say(s,['숫자','단계마다 회사들의 매출 YoY를 줄 세웠을 때 한가운데 값'],['차트 뜻','어느 단계 매출이 먼저 늘고 먼저 줄어드는지','코로나 특수가 끝나고 투자금이 줄자 실험 도구는 1Q23, 비임상 대행은 4Q23, 생산은 1Q24부터 줄었다가 3Q24에 함께 늘기 시작함'])}}
 function kindT(p){const s=sec(p,'약의 종류'),K_={...D.kind?.v};if(K_.mRNA)K_.RNA=K_.mRNA.map((v,i)=>v+K_['siRNA·ASO'][i]);kinds(s,Object.fromEntries(Object.keys(K_).map(n=>{const a=sum4(K_[n]),b=sum4(K_[n].slice(0,-4)),y=Math.round((a/b-1)*100);return[n,`최근 1년 ${a}건, YoY ${y>0?'+':''}${y}%`]})))}
 function termT(p){terms(sec(p,'용어'))}
-/* 한눈에: 산업 지표(업계 전체의 건수·금액·주가)와 기업 매출은 뜻이 달라 표를 둘로 나눈다. 회사 한 곳의 숫자와 회사 매출을 더한 값은 산업 지표에 넣지 않는다.
-   지표 이름에는 어느 나라의 무엇을 세는지 적고, 숫자는 눌러서 나오는 차트의 YoY 와 같은 값을 쓴다 */
-function home(p){const x=X.slice(innerWidth<=780?-6:-12),I=[],F=[],ser=(xs,v)=>Object.fromEntries(xs.map((q,i)=>[q,v[i]])),row=(R,g,i,h,o)=>R.push([g,i,h,x.map(q=>o[q]??null)]);
- const add=(ok,g,i,h,f)=>{if(ok)row(I,g,i,h,ser(...f()))},y1=v=>yoy(yr4(v),4),all=A=>A.x.map((_,i)=>Object.values(A.v).reduce((a,v)=>a+v[i],0)),q4=(A,n)=>{const h=qavg(A.x,A.v[n]);return[h.x,yoy(h.v,4)]};
- add(D.pipe,'AI 신약','임상 시작한 AI 신약','aipipe',()=>[D.pipe.x,yoy(new1(D.pipe.v['임상 시작']),4)]);
- add(D.ai?.pm,'AI 신약','AI 신약 논문 수','ai',()=>[D.ai.pm.x,D.ai.pm.y]);
- add(D.ai?.dl,'AI 신약','단백질 AI 다운로드','ai',()=>[D.ai.dl.x,D.ai.dl.y]);
- add(D.nih,'실험','미국 정부 연구 과제','tool',()=>[D.nih.x,yoy(D.nih.v['새 연구 과제'],4)]);
- add(D.hire,'실험','미국 연구직 공고 수','use',()=>q4(D.hire,'과학 연구직'));
- add(D.nhp,'비임상','미국 원숭이 수입량','nhp',()=>[D.nhp.x,D.nhp.y]);
- add(D.ct,'임상','신약 임상 등록 수','ct',()=>[D.ct.x,D.ct.y]);
- add(D.cand,'임상','임상 시작한 새 약','cand',()=>[D.cand.x,y1(all(D.cand))]);
- add(D.fda,'승인','FDA 신약 승인 수','fda',()=>[D.fda.x,y1(D.fda.v['전체'])]);
- add(D.imp,'생산','미국 약 수입액','imp',()=>q4(D.imp,'전체'));
- add(D.out,'생산','미국 약 생산량','fab',()=>q4(D.out,'의약품 생산량'));
- add(D.fab,'생산','미국 화학·제약 건설비','fab',()=>q4(D.fab,'화학·제약 공장'));
- add(D.rdall,'제약사','미국 제약 연구개발비','rnd',()=>[D.rdall.x,yoy(all(D.rdall),4)]);
- add(D.dxlab,'진단','미국 검사소 시장 규모','dx',()=>[D.dxlab.x,yoy(D.dxlab.v['진단 검사소'],4)]);
- add(D.aidev,'진단','미국 AI 의료기기 허가','med',()=>[D.aidev.x,yoy(D.aidev.v['전체'],4)]);
- add(D.aitr,'진단','AI 진단·챗봇 시험','use',()=>[D.aitr.x,yoy(D.aitr.v['해 보는 시험'],4)]);
- add(D.fund,'투자금','중소 바이오 주가','stock',()=>[D.fund.x,yoy(D.fund.v['중소 바이오'],4)]);
- add(D.aistk,'투자금',`AI 신약사 ${Object.keys(D.aistk?.c||{}).length}곳 주가`,'aibio',()=>[D.aistk.x,yoy(D.aistk.v['AI 신약 회사'],4)]);
- add(D.fd,'투자금','사모 투자금','fd',()=>[D.fd.x,yoy(D.fd.v,4)]);
- add(D.ipov,'투자금','상장·증자 금액','ipo',()=>[D.ipov.x,y1(all(D.ipov))]);
- add(D.mav,'투자금','인수 금액','ma',()=>[D.mav.x,y1(D.mav.v['인수 금액'])]);
+/* 한눈에: 산업 핵심 지표 여섯 개(home.js)와 기업 매출 표. 지표를 더 늘리지 않는다. 나머지 지표는 각 탭에만 둔다.
+   금액과 개수는 분기마다 튀어 최근 1년을 더한 값으로 그린다 */
+function home(p){const x=X.slice(innerWidth<=780?-6:-12),F=[],ser=(xs,v)=>Object.fromEntries(xs.map((q,i)=>[q,v[i]])),row=(R,g,i,h,o)=>R.push([g,i,h,x.map(q=>o[q]??null)]);
+ const all=A=>A.x.map((_,i)=>Object.values(A.v).reduce((a,v)=>a+v[i],0)),A=[];
+ if(D.fund)A.push(['중소 바이오 주가',`${D.fund.x[D.fund.v['중소 바이오'].findIndex(v=>v!=null)]} = 100`,'stock',D.fund.x,D.fund.v['중소 바이오']]);
+ if(D.ipov)A.push(['상장·증자 금액','bil USD','ipo',D.ipov.x,yr4(all(D.ipov))]);
+ if(D.mav)A.push(['인수 금액','bil USD','ma',D.mav.x,yr4(D.mav.v['인수 금액'])]);
+ if(D.rdall)A.push(['제약 연구개발비','bil USD','rnd',D.rdall.x,yr4(all(D.rdall))]);
+ if(D.cand)A.push(['임상 시작한 새 약','개','cand',D.cand.x,yr4(all(D.cand))]);
+ if(D.pipe)A.push(['임상 시작한 AI 신약','개','aipipe',D.pipe.x,new1(D.pipe.v['임상 시작'])]);
  const co=(g,h,ns)=>ns.forEach(k=>row(F,g,k,h,D.co[k].hf?Object.fromEntries(Object.entries(D.co[k].y).map(([q,v])=>[(q[0]=='1'?'2Q':'4Q')+q.slice(2),v])):D.co[k].y)),fm=(g,h,A,ns)=>A&&ns.forEach(k=>A.y[k]&&row(F,g,k,h,ser(A.x,A.y[k])));
  co('AI 신약','aibio',['리커전','슈뢰딩거','앱셀레라','서타라','엑스탈파이']);
  co('실험','dna',['트위스트']);co('실험','aibio',['깅코']);co('실험','tool',['써모피셔','다나허','애질런트','일루미나','브루커','레비티','바이오테크네','레플리젠','10x지노믹스']);
@@ -125,9 +115,9 @@ function home(p){const x=X.slice(innerWidth<=780?-6:-12),I=[],F=[],ser=(xs,v)=>O
  fm('제약사','pharma',D.f_ph,['일라이릴리','노보노디스크','존슨앤드존슨','머크','애브비','화이자','아스트라제네카','노바티스']);
  if(D.kall)row(F,'국내 제약',`상장사 ${D.kall.n}곳 합`,'kr',ser(D.kall.x,D.kall.v['매출 YoY']));fm('국내 제약','kr',D.f_kr,['셀트리온','유한양행','한미약품','SK바이오팜']);fm('중국 제약','cn',D.f_cnq,['비원메디슨','헝루이제약']);co('진단','dx',['템퍼스','나테라','가던트']);
  const m=phone(),w=innerWidth<=1000,wg=m?46:w?60:80,wi=m?110:w?152:206,z=m?12.5:w?14.5:18,cell=v=>{const r=v==null?null:Math.round(v)+0;return r==null?'<td class="k"></td>':`<td class="${yc(r)}">${r}</td>`};
- const tbl=(t,h,k,R,src)=>{const q=sec(p,t);q.append($(`<div class="card"><h2>${h} <span>(단위: %)</span></h2><div class="key">${[['u2','20 이상'],['u1','5~20'],['u0','-5~5'],['d1','-20~-5'],['d2','-20 이하']].map(([a,t])=>`<span><i class="${a}"></i>${t}</span>`).join('')}</div><table class="ht"><colgroup><col class="g"><col class="i">${x.map(()=>'<col>').join('')}</colgroup><thead><tr><th>분야</th><th>${k}</th>${x.map(q=>`<th>${q}</th>`).join('')}</tr></thead><tbody>${R.map(([g,i,h,v],j)=>`<tr${j&&R[j-1][0]!=g?' class="st"':''}><th style="font-size:${fit(g,wg,z,8)}px">${g}</th><th><a href="#${h}" style="font-size:${fit(i,wi,z,8.5)}px">${i}</a></th>${v.map(cell).join('')}</tr>`).join('')}</tbody></table><div class="src" style="margin-top:8px">자료: ${src}</div></div>`));return q};
- say(tbl('산업 지표','산업 지표 YoY','지표',I,'미국 임상 등록부, 미국 식품의약국, 미국 국립보건원, 미국 통계청, 미국 증권거래위원회, 미국 연방준비제도, 인디드 채용연구소, 파이썬 패키지 저장소'),
-  ['최근 1년','임상 시작한 AI 신약, 임상 시작한 새 약, 미국 정부 연구 과제, FDA 신약 승인 수, 상장·증자 금액, 인수 금액은 분기마다 크게 튀어 최근 1년을 더한 값끼리 견줌'],['투자금','미국에 상장했거나 미국에 투자금을 신고한 바이오 회사 기준']);
+ const tbl=(t,h,k,R,src)=>{const q=sec(p,t);q.append($(`<div class="card"><h2>${h} <span>(단위: %)</span></h2><div class="key">${YK.map(([a,t])=>`<span><i class="${a}"></i>${t}</span>`).join('')}</div><table class="ht"><colgroup><col class="g"><col class="i">${x.map(()=>'<col>').join('')}</colgroup><thead><tr><th>분야</th><th>${k}</th>${x.map(q=>`<th>${q}</th>`).join('')}</tr></thead><tbody>${R.map(([g,i,h,v],j)=>`<tr${j&&R[j-1][0]!=g?' class="st"':''}><th style="font-size:${fit(g,wg,z,8)}px">${g}</th><th><a href="#${h}" style="font-size:${fit(i,wi,z,8.5)}px">${i}</a></th>${v.map(cell).join('')}</tr>`).join('')}</tbody></table><div class="src" style="margin-top:8px">자료: ${src}</div></div>`));return q};
+ const s=sec(p,'산업 핵심 지표');look(s,A,'미국 증권거래위원회, 미국 임상 등록부');
+ say(s,['투자금','미국에 상장했거나 미국에 투자금을 신고한 바이오 회사 기준'],['연구개발비','미국 상장 제약·바이오 회사 기준']);
  tbl('기업 실적','기업 매출 YoY','회사',F,'회사 공시');
  notes(p,['분기','서타라','바이오테크네','반기'])}
 
