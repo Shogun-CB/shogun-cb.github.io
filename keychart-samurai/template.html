@@ -12,10 +12,10 @@ a{color:inherit;text-decoration:none}button{all:unset;box-sizing:border-box;curs
 header{border-bottom:1px solid var(--ln)}header>div{max-width:1060px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .brand{display:flex;align-items:center;gap:12px;font-size:27px;font-weight:800;white-space:nowrap}.brand img{width:48px;height:48px}.brand em{font-style:normal;color:var(--yel)}
 .day{font-size:16px;white-space:nowrap}
-main{max-width:1060px;margin:auto;padding:26px 20px 40px}
+.cd b.ln{font-size:clamp(12.5px,1.2vw,15px);letter-spacing:-.07em;white-space:nowrap}@media(min-width:601px) and (max-width:1100px){.hm{grid-template-columns:repeat(3,minmax(0,1fr))!important}}main{max-width:1060px;margin:auto;padding:26px 20px 40px}main:has(.hm),body:has(.hm) header>div{max-width:1280px}
 /* 목록 */
 .sec:first-child{margin-top:0}
-.hm{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;margin-top:20px;align-items:start}.hm h3{margin:0;font-size:22px;font-weight:800;padding:9px 12px;color:#0f1419;background:var(--c)}.hm h4{font-size:16px;font-weight:800;margin:14px 0 6px;color:var(--c)}
+.hm{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:10px;margin-top:20px;align-items:start}.hm h3{margin:0;white-space:nowrap;font-size:20px;font-weight:800;padding:9px 12px;color:#0f1419;background:var(--c)}.hm h4{font-size:16px;font-weight:800;margin:14px 0 6px;color:var(--c)}
 .cd{display:flex;gap:10px;align-items:center;background:#161d25;border:1px solid var(--ln);margin-bottom:6px;padding:6px;font-size:14.5px;font-weight:700;line-height:1.3;word-break:keep-all;overflow-wrap:anywhere}.cd:hover{border-color:var(--yel)}.cd img{width:54px;height:54px;flex:none;object-fit:cover}.cd b{display:block;font-size:17px;font-weight:800;line-height:1.25}.cd span{min-width:0}
 .pan h3{text-wrap:balance}
 /* 회사 */
@@ -289,7 +289,7 @@ function contrib(P,off,u){const D1=P.map(p=>[p[0],p[1].map((v,i)=>i<YR||N0(v)||N
 function lead(P,w){let e=P[0][1].length-1;while(e>0&&P.every(p=>N0(p[1][e])))e--;const top=q=>{const G=P.filter(p=>!/^(기타|옛 구분|그 밖)/.test(p[0])).map(p=>{let s=0,n=0;for(let i=q-YR+1;i<=q;i++)if(i>=YR&&!N0(p[1][i])&&!N0(p[1][i-YR])){s+=p[1][i]-p[1][i-YR];n++}return[p[0],n==YR?s:null]}).filter(g=>!N0(g[1]));if(!G.length)return;const t=G.reduce((a,b)=>b[1]>a[1]?b:a),up=G.reduce((a,b)=>a+Math.max(0,b[1]),0);return t[1]>0?[t[0],Math.round(t[1]/up*100)]:null},A=top(e-2*YR),B=top(e),nm=x=>x.replace(/\(.*\)/,'');
  return!B?`${w} 증가분`:A&&A[0]!=B[0]?`${w} 증가분, 중심이 ${nm(A[0])} → ${nm(B[0])}`:`${w} 증가분, 최근 1년은 ${B[1]}%가 ${nm(B[0])}`}
 /* 어닝사무라이식: 위는 쌓은 금액, 아래는 항목별 YoY */
-function brk(P,off,u,n0){const Y=P.map(p=>[p[0],p[1].map((v,i)=>i>=YR&&!N0(v)&&p[1][i-YR]>0?(v/p[1][i-YR]-1)*100:null),p[2]]).filter((p,j)=>p[0]!='옛 구분'&&p[0]!='기타'&&!N0(P[j][1][n0-1]));const st=stack(P,off,u,n0);
+function brk(P,off,u,n0){const Y=P.map(p=>[p[0],p[1].map((v,i)=>i>=YR&&!N0(v)&&p[1][i-YR]>0&&v<p[1][i-YR]*21?(v/p[1][i-YR]-1)*100:null),p[2]]).filter((p,j)=>p[0]!='옛 구분'&&p[0]!='기타'&&!N0(P[j][1][n0-1]));const st=stack(P,off,u,n0);
  return(a,b,W)=>{const A=st(a,b,W),L=Y.filter(p=>!off.has(p[0])&&p[1].slice(a,b+1).some(v=>!N0(v))).map(p=>[p[0]+' YoY',p[1],p[2]]);if(!L.length)return A;const B=bands(L,'%',2)(a,b,W),y=A.h+22;
   return{s:A.s+`<line x1="10" x2="${W-10}" y1="${A.h}" y2="${A.h}" stroke="#3a4a57"/><g transform="translate(0,${y})">${B.s}</g>`,h:y+B.h,tip:i=>A.tip(i)+B.tip(i).replace(ql(i),'')}}}
 /* 막대 두 개씩: 목표와 실제 */
@@ -304,9 +304,9 @@ function driver(P){const L=P[0][1].length;let e=L-1;while(e>0&&P.every(p=>N0(p[1
  const d=live.map(p=>[p[0],p[1][e]-p[1][e-4]]),t=P.reduce((s,p)=>s+(p[1][e]||0)-(p[1][e-4]||0),0),top=d.reduce((a,b)=>(t>0?b[1]>a[1]:b[1]<a[1])?b:a),sh=Math.round(top[1]/t*100);
  if(t<=0)return`가장 많이 줄어든 곳은 ${top[0]}`+at;
  return(sh>100?`${j(top[0],'이','가')} 성장을 이끌고, 나머지는 합쳐서 줄어듦`:`늘어난 매출의 ${sh}%가 ${top[0]}`)+at}
-const RG=[['3~4부 초입',0,4,'#7ED0A2'],['5부 중턱',5,5,'#5B9BD5'],['6부 중턱 넘음',6,6,'#FFCB05'],['7~8부 정상 부근',7,8,'#ED7D31'],['9부 꺾이는 중',9,10,'#D9605A']],GP=[['소비','소비·브랜드'],['바이오','바이오·헬스'],['그밖','']];let AI=0;
+const RG=[['3~4부 초입',0,4,'#7ED0A2'],['5부 중턱',5,5,'#5B9BD5'],['6부 중턱 넘음',6,6,'#FFCB05'],['7부 정상 가까움',7,7,'#F2A33A'],['8부 정상 부근',8,8,'#ED7D31'],['9부 꺾이는 중',9,10,'#D9605A']],GP=[['소비','소비·브랜드'],['바이오','바이오·헬스'],['그밖','']];let AI=0;
 const pick=(a,b,g)=>D.cos.filter(c=>c.g==g&&(AI==2||!!c.ai==!!AI)&&c.deep.mkt.n>=a&&c.deep.mkt.n<=b),order=()=>RG.flatMap(([,a,b])=>GP.flatMap(([g])=>pick(a,b,g)));
-function list(){document.title='Keychart Samurai · 키차트사무라이';M.innerHTML=`<div class="tb">${['AI 아님','AI 관련','전체'].map((x,i)=>`<button aria-pressed="${i==AI}">${x}</button>`).join('')}</div><div class="hm" style="--n:${RG.filter(r=>GP.some(g=>pick(r[1],r[2],g[0]).length)).length}">${RG.filter(r=>GP.some(g=>pick(r[1],r[2],g[0]).length)).map(([t,a,b,cl])=>`<div style="--c:${cl}"><h3>${t}</h3>${GP.map(([g,nm])=>{const L=pick(a,b,g);return L.length?`<h4>${nm||['산업·결제·보안','AI·산업','산업·AI'][AI]}</h4>${L.map(c=>`<a class="cd" href="#${c.k.replace(':','-')}"><img src="img/${c.img}.jpg" alt="" loading="lazy"><span><b>${c.name.replace(/\s*\(구.*/,'')}</b>${c.desc}</span></a>`).join('')}`:''}).join('')}</div>`).join('')}</div>`;
+function list(){document.title='Keychart Samurai · 키차트사무라이';M.innerHTML=`<div class="tb">${['AI 아님','AI 관련','전체'].map((x,i)=>`<button aria-pressed="${i==AI}">${x}</button>`).join('')}</div><div class="hm" style="--n:${RG.filter(r=>GP.some(g=>pick(r[1],r[2],g[0]).length)).length}">${RG.filter(r=>GP.some(g=>pick(r[1],r[2],g[0]).length)).map(([t,a,b,cl])=>`<div style="--c:${cl}"><h3>${t}</h3>${GP.map(([g,nm])=>{const L=pick(a,b,g);return L.length?`<h4>${nm||['산업·결제·보안','AI·산업','산업·AI'][AI]}</h4>${L.map(c=>`<a class="cd" href="#${c.k.replace(':','-')}"><img src="img/${c.img}.jpg" alt="" loading="lazy"><span><b${c.name.split(' ')[0].length>8?' class="ln"':''}>${c.name.replace(/\s*\(구.*/,'')}</b>${c.desc}</span></a>`).join('')}`:''}).join('')}</div>`).join('')}</div>`;
  M.querySelectorAll('.tb button').forEach((b,i)=>b.onclick=()=>{AI=i;list()})}
 const paint=G=>{let ci=0;return G.map(s=>[s[0],s[1],s[0]=='옛 구분'?OLD:s[0]=='기타'?GRAY:COL[ci++]])};
 let usd=false;
