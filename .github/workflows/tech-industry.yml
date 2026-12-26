@@ -30,6 +30,7 @@ jobs:
         id: up
         env:
           JOBS: ${{ inputs.jobs }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 -u tech-samurai/industry.py $JOBS
       # 한 곳이 실패해도 나머지에서 받은 것은 올린다
       - name: 올리기

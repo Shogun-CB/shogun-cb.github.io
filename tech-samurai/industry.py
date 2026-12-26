@@ -1563,6 +1563,33 @@ def startup(d, raw):
     d["startup"] = {"x": x, "v": {n: [v[m] for m in x] for n, v in o.items()}}
 
 
+def repos(d, raw):
+    """깃허브에 달마다 새로 생긴 공개 저장소(포크 제외). 검색이 돌려주는 건수라 지금 남아 있는 것만 센다. 최근 14달은 매일, 그 전은 달이 바뀔 때마다 다시 세어 전 기간의 센 때를 맞춘다.
+    검색의 size:0(빈 저장소)은 26년 7월 말부터 코드가 든 저장소에도 붙어 있어 쓰면 안 된다"""
+    H = {"Accept": "application/vnd.github+json", **({"Authorization": "Bearer " + os.environ["GH_TOKEN"]} if os.environ.get("GH_TOKEN") else {})}
+    R = raw.setdefault("repos", {})
+    end = (NOW - datetime.timedelta(hours=33)).date()                                        # 깃허브는 세계 표준시. 다 끝난 날까지만
+    x = span("2018-01", end.strftime("%Y-%m"))
+    for m in x:
+        y, k = int(m[:4]), int(m[5:])
+        to = min(end, datetime.date(y, k, calendar.monthrange(y, k)[1])).isoformat()
+        if R.get(m, {}).get("to") == to and (m not in x[-14:] and R[m]["at"][:7] == THIS): continue
+        q = urllib.parse.urlencode({"per_page": 1, "q": "created:%s-01..%s" % (m, to)})
+        for i in range(6):
+            time.sleep(2.2 if len(H) > 1 else 6.5)
+            try: j = json.loads(get("https://api.github.com/search/repositories?" + q, None, H, timeout=60, tries=1))
+            except RuntimeError:                                                             # 1분 30번을 넘기면 잠깐 막힘
+                if i == 5: raise
+                time.sleep(60); continue
+            if not j["incomplete_results"]: break
+        else: raise RuntimeError("깃허브 새 저장소 %s: 다 못 셈" % m)
+        R[m] = {"to": to, "n": j["total_count"], "at": NOW.strftime("%Y-%m-%d")}
+    if end.day < 5: x.pop()                                                                  # 달이 막 바뀌면 며칠 모일 때까지 기다린다
+    v = [round(R[m]["n"] / int(R[m]["to"][8:])) for m in x]
+    if not all(20000 < a < 3000000 for a in v) or any(b < a / 2 for a, b in zip(v, v[1:])): raise RuntimeError("깃허브 새 저장소: 값이 이상함 %s" % v[-14:])
+    d["repos"] = {"x": x, "v": {"새 저장소": v}, "to": R[x[-1]]["to"]}
+
+
 LDA = "https://lda.gov/api/v1/filings/"
 LDAQ = 'AI OR "artificial intelligence" OR "data center" OR "data centers" OR datacenter OR datacenters'
 LDAW = {"데이터센터": r"(?i:data[\s-]*cent(?:er|re)s?)\b", "AI": r"\bA\.?I\b(?!/AN)|(?i:artificial\s+intelligence)"}      # AI/AN 은 미국 원주민
@@ -2850,7 +2877,7 @@ def besi(d, raw):
     d["besi"] = keep(d.get("besi"), {"x": [nm[k] for k in ks], "v": {"베시 신규 수주": [one[nm[k]] for k in ks]}}, "besi")
 
 
-LAG = {"flash": 1, "lobby": 5, "startup": 2, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
+LAG = {"flash": 1, "repos": 1, "lobby": 5, "startup": 2, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "bics": 5, "mlp": 5, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
@@ -2867,7 +2894,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "lobby", "aispend", "startup", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "lobby", "repos", "aispend", "startup", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
