@@ -267,7 +267,7 @@ function market(o,X,run,cur,oc){const m=o.mkt,k=o.mk||{},g=k.pos,D8=d=>d.slice(2
  if(k.w){const n2=k.kind=='eps'?'PER':'PSR',n1=k.kind=='eps'?'이익':'매출',t0=Date.parse(k.w0);
   H+=`<section style="margin-top:14px"><h2>${X(m.pt)} <small>(${cur})</small></h2><div id="mkb"></div></section>`;run.push(()=>breath('mkb',k,cur,m.wv.map(v=>v.map(X)),oc))}
  const R=k.rx||[],E=k.est?.[1]||[],w=R.filter(r=>r[1]>0).length,dv=E.length>1&&E[0][1]>0?(E.at(-1)[1]/E[0][1]-1)*100:null;
- if(o.eye?E.length>1:R.length>2){const e2=E.length>1;o.side=`<div class="sd">${o.eye?'':`<section><h2>실적 발표 ${R.length}번 중 ${w}번 상승 <small>(%)</small></h2><div id="mkx"></div></section>`}${e2?`<section><h2>${+k.est[0].slice(0,4)}년 ${+k.est[0].slice(5)}월 결산 예상 이익 ${N0(dv)?'':Math.abs(dv)<.5?'제자리':SG(dv)} <small>(주당 ${cur})</small></h2><div id="mke"></div></section>`:''}</div>`;
+ if(o.eye?E.length>1:R.length>2){const e2=E.length>1;o.side=`<div class="sd">${o.eye?'':`<section><h2>실적 발표 ${R.length}번 중 ${w}번 상승 <small>(%)</small></h2><div id="mkx"></div></section>`}${e2?`<section><h2>${+k.est[0].slice(0,4)}년 ${+k.est[0].slice(5)}월 결산 예상 이익 ${N0(dv)?'':Math.abs(dv)<.5?'제자리':SG(dv)} <small>(주당 ${{USD:'달러',JPY:'엔',CNY:'위안',EUR:'유로',TWD:'대만달러',HKD:'홍콩달러'}[oc]||cur})</small></h2><div id="mke"></div></section>`:''}</div>`;
   run.push(()=>{if($('mkx'))still('mkx',reacts(R));if(e2&&$('mke'))still('mke',steps(E))})}
  const td=new Date().toISOString().slice(0,10),dy=(m.days||[]).filter(d=>(d[0].length<10?d[0]+'-31':d[0])>=td).sort((a,b)=>a[0]<b[0]?-1:1);
  if(o.eye){if(dy.length){H+='<section><h2>다가오는 날</h2><div id="dyc"></div></section>';run.push(()=>still('dyc',dayC(dy.slice(0,5).map(d=>[D8(d[0]),X(d[1])]))))}return H}
