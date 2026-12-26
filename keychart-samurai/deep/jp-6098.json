@@ -70,7 +70,7 @@
    [
     {
      "t": "fin",
-     "h": "매출 YoY {rev|y}, 영업이익률 {opm|p}"
+     "h": "매출 YoY {rev|y}, OPM {opm|p}"
     }
    ]
   ],

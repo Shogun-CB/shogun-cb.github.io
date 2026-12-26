@@ -85,7 +85,7 @@ const f=(v,d=1)=>{const a=Math.abs(v);return(v<0?'−':'')+(a>=9.95?Math.round(a
 const fit=(sz,sw,L)=>Math.min(sz,sw*(L.some(t=>t.includes(','))?.94:1.03)/(Math.max(1,...L.map(t=>t.length))*.56));
 const yoyOf=S=>S.map((v,i)=>!N0(v)&&S[i-YR]>0&&v<S[i-YR]*21?(v/S[i-YR]-1)*100:null);
 const COL=['#FFCB05','#ED7D31','#5B9BD5','#6FB59A','#B58BD9','#E58A9B'],GRAY='#A9B4BF',OLD='#5d6b78';
-const T3={inv:['재고','재고 ÷ 분기 매출 (%)'],ord:['수주잔고','수주잔고 ÷ 최근 1년 매출 (배)'],opi:['영업이익','영업이익률 (%)']};
+const T3={inv:['재고','재고 ÷ 분기 매출 (%)'],ord:['수주잔고','수주잔고 ÷ 최근 1년 매출 (배)'],opi:['영업이익','OPM (%)']};
 /* 받침에 맞는 조사 */
 const j=(w,a,b)=>{const c=w.replace(/\(.*?\)/g,'').trim().charCodeAt(w.replace(/\(.*?\)/g,'').trim().length-1)-0xAC00;return w+(c>=0&&c<11172&&c%28?a:b)};
 function calc(c){const n=c.n,rev=c.rev,ry=yoyOf(rev),xy=yoyOf(c.x);
@@ -343,7 +343,7 @@ function page(c){YR=c.half?2:4;if(AI!=2)AI=+!!c.ai;const O=order(),at=O.indexOf(
  const fx=usd&&c.fx,cv=S=>fx?S.map((v,i)=>N0(v)||!fx[i]?null:v/fx[i]):S;
  const C={...c,rev:cv(c.rev),x:cv(c.x),seg:c.seg.map(s=>[s[0],cv(s[1])])},{n,ry,R,e}=calc(C),X=T3[c.third],p=c.px,cu={JPY:'엔',USD:'달러'}[c.cur]||' '+c.cur;
  const P=paint(C.seg);
- const rf=c.third=='ord'?v=>v.toFixed(1)+'배':v=>pc(v)+'%',ago=R[e-4],h3={inv:'재고가 분기 매출의 ',ord:'수주잔고가 최근 1년 매출의 ',opi:'영업이익률 '}[c.third]+rf(R[e])+(N0(ago)?'':`, 1년 전엔 ${rf(ago)}`);
+ const rf=c.third=='ord'?v=>v.toFixed(1)+'배':v=>pc(v)+'%',ago=R[e-4],h3={inv:'재고가 분기 매출의 ',ord:'수주잔고가 최근 1년 매출의 ',opi:'OPM '}[c.third]+rf(R[e])+(N0(ago)?'':`, 1년 전엔 ${rf(ago)}`);
  const u1=unit(C.rev,c,fx),u2=unit(P.flatMap(q=>q[1]).concat(C.rev),c,fx),u3=unit(C.x,c,fx),sg=v=>(v>0?'+':'')+pc(v)+'%',cap=p&&p.cap?(fx?p.cap/fx[n-1]:p.cap):0,cs=cap?cap>=1e12?f(cap/1e12)+' tril':f(cap/1e9)+' bil':'';
  const dp=c.deep?deepPage(c,C,P):null;
  M.innerHTML=`<nav class="nav"><a href="#">전체 회사</a><span><a href="${h(go(-1))}">‹ ${go(-1).name}</a><a href="${h(go(1))}">${go(1).name} ›</a></span></nav>
@@ -371,7 +371,7 @@ function deepPage(c,C,P){const cu={JPY:'엔',USD:'달러'}[c.cur]&&c.k[0]!='h'?{
   if(b.t=='photos')body=`<div class="ph">${b.L.map(p=>`<div><img src="img/${c.k.slice(3)}-${p[0]}.jpg" alt="${p[1]}" loading="lazy"><p>${p[1]}</p><b>${X(p[2]||'')}</b>${p[3]?`<span>YoY ${X(p[3])}</span>`:''}</div>`).join('')}</div>`;
   if(b.t=='biz')body=`<div class="bz">${X(b.html)}</div>`;
   if(b.t=='table')body=`<table><tr>${b.H.map(x=>`<th>${x}</th>`).join('')}</tr>${b.R.map(r=>`<tr>${r.map((x,i)=>`<td class="${i==b.c?'c '+(CL[x]||''):''}">${X(x)}</td>`).join('')}</tr>`).join('')}</table>`;
-  if(b.t=='val')body=`<table><tr>${['회사','매출 YoY','영업이익률','PER'].map(x=>`<th>${x}</th>`).join('')}</tr>${o.val.map((r,i)=>`<tr><td style="color:${o.peers[i][2]}">${r[0]}</td>${r.slice(1).map((v,q)=>`<td>${N0(v)?'—':q==0?sg(v):q==2?pc(v)+'배':pc(v)+'%'}</td>`).join('')}</tr>`).join('')}</table>`;
+  if(b.t=='val')body=`<table><tr>${['회사','매출 YoY','OPM','PER'].map(x=>`<th>${x}</th>`).join('')}</tr>${o.val.map((r,i)=>`<tr><td style="color:${o.peers[i][2]}">${r[0]}</td>${r.slice(1).map((v,q)=>`<td>${N0(v)?'—':q==0?sg(v):q==2?pc(v)+'배':pc(v)+'%'}</td>`).join('')}</tr>`).join('')}</table>`;
   if(b.t=='duo'){let V=S[b.V],R=S[b.R],n=N,lab=ql,a0;
    if(b.fy){const ks=Object.keys(V);R=ks.map(q=>R[q]??null);V=ks.map(q=>V[q]);n=ks.length;lab=i=>ks[i];a0=0}else{if(b.m)V=cv(V);n=Math.max(li(V),li(R))+1;a0=first(V,R)}
    const u=b.unit?[b.unit[1],b.unit[0],0]:b.cnt?[1,'개',0]:uu(V);if(b.m)un=u[1];else if(b.unit)un=b.unit[0];body=box();run.push(()=>mount(k,n,duo(V,R,b.a,u,b.b,b.one,n,lab,b.ev),a0,lab,b.unit?11:16))}
