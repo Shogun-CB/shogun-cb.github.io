@@ -147,7 +147,54 @@ def inv_zip(blob):
     return inv and (*inv, cost)
 
 
-def inv_jp(book, codes):
+def ni_zip(blob):
+    """결산단신 zip -> 분기 끝난 날·몇 번째 분기·누계 순이익(엔)."""
+    z = zipfile.ZipFile(io.BytesIO(blob))
+    end = next((m[1] for n in z.namelist() if (m := re.search(r"/Attachment/.*-(\d{4}-\d\d-\d\d)-\d\d-\d{4}-\d\d-\d\d-ixbrl", n))), None)
+    for n in z.namelist():
+        if end and "/Summary/" in n and n.endswith("ixbrl.htm"):
+            for attrs, num in INV.findall(z.read(n).decode("utf-8", "replace")):
+                a = dict(re.findall(r'([\w:-]+)="([^"]*)"', attrs))
+                q = re.fullmatch(r"Current(?:Year|AccumulatedQ(\d))Duration_(?:Non)?ConsolidatedMember_ResultMember", a.get("contextRef", ""))
+                if q and re.fullmatch(r"tse-ed-t:(ProfitAttributableToOwnersOfParent(IFRS|US)?|NetIncome(US)?)", a.get("name", "")):
+                    return end, int(q[1] or 4), int(num.replace(",", "")) * 10 ** int(a.get("scale") or 0) * (-1 if a.get("sign") == "-" else 1)
+
+
+def add_ni(e, end, nth, ytd):
+    """누계 순이익에서 앞 분기들을 빼 이번 분기 값을 만든다. 앞 분기가 비었으면 그대로 둔다."""
+    i, m = end_q(end), e["ni"]
+    before = [m.get(ql(i - x)) for x in range(1, nth)]
+    if None not in before and ql(i) not in m:
+        m[ql(i)] = ytd - sum(before)
+        print("순이익 새로 받음", ql(i), m[ql(i)])
+
+
+def eps_us(cik, e):
+    """새 분기의 순이익과 희석 주식 수(SEC). 4분기는 연간에서 앞 세 분기를 뺀다. 주식 수가 크게 튀면(분할) 옛 값을 맞춘다."""
+    def rows(tag, unit):
+        u = json.loads(get(f"https://data.sec.gov/api/xbrl/companyconcept/CIK{cik:010d}/us-gaap/{tag}.json"))["units"][unit]
+        return sorted((r for r in u if r["form"][:2] in ("10", "20", "6-", "40") and r["val"]), key=lambda r: r["filed"])
+    days = lambda r: (date.fromisoformat(r["end"]) - date.fromisoformat(r["start"])).days
+    m, top = e["ni"], max(qn(q) for q in e["ni"])
+    nm = (lambda s: ql((int(s[:4]) - 2000 - B0) * 4 + {11: 3, 12: 3, 2: 0, 5: 1, 6: 1, 8: 2, 9: 2}[int(s[5:7])])) if cik == 909832 else (lambda s: ql(end_q(s)))
+    N = [r for r in rows("NetIncomeLoss", "USD") if r["end"] > "2026-06"]
+    for r in N:
+        if days(r) < 120 and qn(nm(r["end"])) > top:
+            m[nm(r["end"])] = r["val"]
+    for r in N:
+        q = qn(nm(r["end"]))
+        if days(r) > 340 and q > top and ql(q) not in m and None not in (v := [m.get(ql(q - x)) for x in (1, 2, 3)]):
+            m[ql(q)] = r["val"] - sum(v)
+    for r in rows("WeightedAverageNumberOfDilutedSharesOutstanding", "shares"):
+        q = qn(nm(r["end"])) if r["end"] > "2026-06" else -1
+        if q > top and ql(q) in m and (days(r) < 120 or ql(q) not in e["sh"]):
+            f = r["val"] / e["sh"][max(e["sh"], key=qn)]
+            if not .6 < f < 1.7:
+                e["sh"] = {a: b * round(f) if f > 1 else b / round(1 / f) for a, b in e["sh"].items()}
+            e["sh"][ql(q)] = r["val"]
+
+
+def inv_jp(book, codes, eps):
     """TDnet 은 한 달쯤만 두므로 지난번에 본 날부터 오늘까지 목록을 훑어 새 결산단신만 연다."""
     today = datetime.now(KST).date()
     since = max(date.fromisoformat(book.get("seen", "2026-11-26")), today - timedelta(days=30))
@@ -164,8 +211,11 @@ def inv_jp(book, codes):
             for r in rows:
                 c = re.search(r'kjCode[^>]*>\s*(\w{4})', r)
                 z = re.search(r'href="([^"]+\.zip)"', r)
-                if c and z and c[1] in codes and "決算短信" in r:
-                    got = inv_zip(get("https://www.release.tdnet.info/inbs/" + z[1], True))
+                if c and z and "決算短信" in r and (c[1] in codes or "jp:" + c[1] in eps):
+                    blob = get("https://www.release.tdnet.info/inbs/" + z[1], True)
+                    if "ni" in eps.get("jp:" + c[1], {}) and (new := ni_zip(blob)):
+                        add_ni(eps["jp:" + c[1]], *new)
+                    got = inv_zip(blob) if c[1] in codes else None
                     if got:
                         book.setdefault("jp:" + c[1], {})[ql(end_q(got[0]))] = got[1]
                         if got[2]:
@@ -300,7 +350,7 @@ def deep(c, out, pts, d, inv, px, capex, today, old=None):
     for name, pk, _ in o.get("peers", []):
         r, p = (line(d["fin"][pk]["points"], i, N) for i in (1, 2))
         o["val"].append([name, end(yoy(r)), end(rat(p, r)), per_next(d["ann"].get(pk), px.get(pk), today, adr(pk))])
-    used = set(re.findall(r'"(\w+)"|\{(\w+)\|', json.dumps([o["sections"], o.get("stacks"), o.get("core")])))
+    used = set(re.findall(r'"(\w+)"|\{(\w+)\|', json.dumps([o["sections"], o.get("stacks"), o.get("core"), o.get("mkt")])))
     used = {x for t in used for x in t}
     js = (HERE / "key.js").read_text(encoding="utf-8").split(f"KEY['{k}']=", 1)[-1].split("\nKEY['", 1)[0]      # 그 회사 핵심 차트가 쓰는 숫자
     used |= set(re.findall(r"\bS\.(\w+)|'(cx\d)'", js) and [x or y for x, y in re.findall(r"\bS\.(\w+)|'(cx\d)'", js)])
@@ -324,6 +374,120 @@ def split(s, n, names):
     if any(v is not None for v in add(old)):
         seg.append(["옛 구분", add(old)])
     return seg
+
+
+# ── 시장의 시선: 주간 주가 10년, 실적 발표 반응, 증권사 예상 이익, 지금 PER 의 위치 ──
+def px_day(book, k, p, e):
+    """어닝사무라이의 어제 종가를 주가 파일에 덧붙인다. 하루에 40% 넘게 뛰었는데 한 달 등락률은 잠잠하면 주식 분할로 보고 옛 값을 맞춘다."""
+    if not p or p[0] <= e["d"][-1][0]:
+        return
+    r = p[1] / e["d"][-1][1]
+    if not .6 < r < 1.7 and abs(p[2] or 0) < 30:
+        e["w"] = [v and float(f"{v * r:.5g}") for v in e["w"]]
+        e["d"] = [[a, float(f"{v * r:.5g}")] for a, v in e["d"]]
+    e["d"].append([p[0], float(f"{p[1]:.5g}")])
+    i = (date.fromisoformat(p[0]) - date.fromisoformat(e["w0"])).days // 7
+    e["w"] += [None] * (i + 1 - len(e["w"]))
+    e["w"][i] = float(f"{p[1]:.5g}")
+
+
+def react(e, days):
+    """실적 발표 전날 종가 -> 발표 다음 거래일 종가 (%). 장전·장후 어느 쪽에 내도 반응이 들어온다."""
+    out, D = [], e["d"]
+    for x in sorted(days):
+        a = next((v for d, v in reversed(D) if d < x), None)
+        b = next((v for d, v in D if d > x), None)
+        if a and b and D[0][0] < x:
+            out.append([x, round((b / a - 1) * 100, 1)])
+    return out
+
+
+def lanes(k, e, b, d, today):
+    """최근 1년 주당순이익(적자가 길었던 회사는 주당매출)과 그것으로 나눈 주간 배수. -> 종류, [[쓸 수 있는 날, 값]], 주간 배수"""
+    b, a, fin = b or {}, d["ann"].get(k) or {}, d["fin"][k]
+    now = a["m"] / a["p"] if a.get("m") and a.get("p") else None
+    if not now and a.get("m") and e:                         # 홍콩은 주식 수 자료에 주가가 없어 시총(위안) ÷ 주가(홍콩달러)로
+        now = a["m"] / (d["fx"]["CNY"][max(d["fx"]["CNY"])] / 7.8) / e["d"][-1][1]
+    ni, sh, t0 = b.get("ni", {}), b.get("sh", {}), b.get("t", {})
+    top = max([qn(q) for q in ni] or [0])
+    def shares(i):                                           # 그 분기 주식 수가 없으면 가장 가까운 분기 것
+        q = min(sh, key=lambda q: abs(qn(q) - i), default=None)
+        return sh[q] if q and abs(qn(q) - i) < 12 else now
+    def ttm(m, i):
+        v = [m.get(ql(i - x)) for x in range(YR)]
+        return None if None in v else sum(v)
+    eps = {}
+    for i in range(-4, top + 1):
+        v = t0.get(ql(i), ttm(ni, i)) if i >= 0 else ttm(ni, i)
+        if v is not None and shares(i):
+            eps[i] = v / shares(i)
+    for q, v in b.get("eps", {}).items():                    # 최근 1년 주당순이익을 바로 적어 둔 회사
+        eps[qn(q)] = v
+    kind = "eps"
+    if b.get("kind") == "sps" or not eps or sum(v > 0 for v in eps.values()) < len(eps) * .55:
+        kind, rev = "sps", {**b.get("rev", {}), **{p[0]: p[1] for p in fin["points"] if p[1] is not None}}
+        cur = b.get("cur") or fin["cur"]
+        px_cur = {"jp": "JPY", "us": "USD", "hk": "HKD"}[k[:2]]
+        def fx(i):
+            if cur == px_cur:
+                return 1
+            r = d["fx"].get(cur) or {"": 1}
+            r = r.get(fxm(i)) or r[max(r)]
+            return r / 7.8 if px_cur == "HKD" else r
+        eps = {}
+        for i in range(-4, max([qn(q) for q in rev if qn(q) is not None] or [0]) + 1):
+            v = ttm(rev, i)
+            if v and shares(i):
+                eps[i] = v / shares(i) / fx(i)
+    L = []
+    for i in sorted(eps):                                    # 분기가 끝나고 약 40일 뒤부터 시장이 아는 숫자
+        y, m = 2000 + B0 + i // YR, (i % YR + 1) * 12 // YR
+        L.append([(date(y + m // 12, m % 12 + 1, 1) + timedelta(days=39)).isoformat(), float(f"{eps[i]:.4g}")])
+    if L and L[-1][0] > today:
+        L[-1][0] = today
+    W, j = [], 0
+    for n, p in enumerate(e["w"]):
+        day = (date.fromisoformat(e["w0"]) + timedelta(days=7 * n + 4)).isoformat()
+        while j + 1 < len(L) and L[j + 1][0] <= day:
+            j += 1
+        ok = p and L and L[j][0] <= day and (date.fromisoformat(day) - date.fromisoformat(L[j][0])).days < 220 * 4 / YR and L[j][1] > 0
+        W.append(float(f"{p / L[j][1]:.3g}") if ok else None)
+    return kind, L, W
+
+
+def market(k, o, d, dates, px, est, eps, today):
+    m, e = o["mkt"], px.get(k)
+    far = lambda a, b: abs((date.fromisoformat(a) - date.fromisoformat(b)).days)
+    done = list(m.pop("rx", []))
+    done += [x for x in dates if x < today and all(far(x, y) > 40 for y in done)]
+    out = {}
+    if e:
+        kind, L, W = lanes(k, e, eps.get(k), d, today)
+        out = {"w0": e["w0"], "w": e["w"], "rx": react(e, done)[-12:], "kind": kind, "e": L, "m": W}
+        wk = lambda s: min(len(e["w"]) - 1, max(0, (date.fromisoformat(s) - date.fromisoformat(e["w0"])).days // 7))
+        P = [wk(v[0]) for v in m["wv"]] + [len(e["w"]) - 1]
+        near = lambda a, i: next((a[j] for x in range(9) for j in (i + x, i - x) if 0 <= j < len(a) and a[j]), None)
+        out["wv"] = []
+        for v, a, b in zip(m["wv"], P, P[1:]):               # 구간마다 주가 = 이익 x 배수
+            p, q, x, y = near(e["w"], a), near(e["w"], b), near(W, a), near(W, b)
+            pc = lambda u, v: round((v / u - 1) * 100) if u and v else None
+            out["wv"].append([a, b, pc(p, q), pc(p / x, q / y) if x and y else None, pc(x, y)])
+        v = [x for x in W if x]
+        if len(v) > 100:
+            out["pos"] = [v[-1], sorted(v)[len(v) // 2], round(sum(x <= v[-1] for x in v) / len(v) * 100)]
+    a = d["ann"].get(k) or {}                                # 다음 결산(1년 앞) 증권사 예상 주당순이익
+    y = next((x for x in a.get("y", []) if x[5]), None)
+    b = est.setdefault(k, {})
+    for v in m.pop("est", []):                               # [결산, {날짜: 값}] 처음 한 번 심어 둔 지난 값
+        b[v[0]] = {**v[1], **b.get(v[0], {})}
+    if y and a.get("n") and a["n"][1]:
+        fy = f"{int(y[0][:4]) + 1}{y[0][4:7]}"
+        h, v = b.setdefault(fy, {}), round(a["n"][1], 3)
+        last = h[max(h)] if h else None
+        if last is None or (abs(v / last - 1) > .002 if last else v):
+            h[a.get("ts") or today] = v
+        out["est"] = [fy, sorted(h.items())]
+    o["mk"] = out
 
 
 # ── 회사 하나 ──────────────────────────────────────────────────
@@ -384,6 +548,7 @@ def main():
         if k in keys:
             names.setdefault(k, [r[2], []])[1].append(r[0])
     inv = read_json("data/inv.json", {})
+    book, est, eps = read_json("data/px.json", {}), read_json("data/est.json", {}), read_json("data/eps.json", {})
     for c in cfg:
         if c["third"] == "inv" and c.get("cik"):
             try:
@@ -391,9 +556,18 @@ def main():
             except Exception as e:                      # 못 받으면 지난번 것으로
                 print("! 재고(SEC)", c["k"], e)
     try:
-        inv_jp(inv, {c["k"][3:] for c in cfg if c["third"] == "inv" and c["k"].startswith("jp:")})
+        inv_jp(inv, {c["k"][3:] for c in cfg if c["third"] == "inv" and c["k"].startswith("jp:")}, eps)
     except Exception as e:
         print("! 재고(TDnet)", e)
+    for k, e in eps.items():                             # 실적은 새로 나왔는데 순이익이 아직 없는 미국 회사만 묻는다
+        p = [q[0] for q in d["fin"].get(k, {}).get("points", []) if qn(q[0]) is not None and q[1] is not None]
+        if e.get("cik") and p and max(map(qn, p)) > max(map(qn, e["ni"])):
+            try:
+                eps_us(e["cik"], e)
+            except Exception as x:
+                print("! 순이익(SEC)", k, x)
+    for k, e in book.items():
+        px_day(book, k, px.get(k), e)
     capex = read_json("data/capex.json", {})
     for x, a in CAPEX.items():
         try:
@@ -405,6 +579,8 @@ def main():
     for c in cfg:
         try:
             o = company(c, d, px, inv, names, capex, today, (prev.get(c["k"]) or {}).get("deep"))
+            if "mkt" in o.get("deep", {}):
+                market(c["k"], o["deep"], d, names[c["k"]][1], book, est, eps, today)
             if c["k"] in prev and prev[c["k"]]["n"] > o["n"]:
                 raise ValueError("분기가 지난번보다 줄었음")
         except Exception as e:                          # 한 회사가 깨져도 나머지는 갱신, 그 회사는 지난번 화면 그대로
@@ -420,6 +596,9 @@ def main():
     dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     site = dump({"day": today, "cos": cos})
     (HERE / "data/inv.json").write_text(json.dumps(inv, ensure_ascii=False, indent=0), encoding="utf-8")
+    (HERE / "data/px.json").write_text(json.dumps(book, separators=(",", ":")), encoding="utf-8")
+    (HERE / "data/eps.json").write_text(json.dumps(eps, separators=(",", ":")), encoding="utf-8")
+    (HERE / "data/est.json").write_text(json.dumps(est, ensure_ascii=False, indent=0), encoding="utf-8")
     (HERE / "data/capex.json").write_text(json.dumps(capex, ensure_ascii=False, indent=0), encoding="utf-8")
     (HERE / "data/site.json").write_text(site, encoding="utf-8")
     t = (HERE / "template.html").read_text(encoding="utf-8")
