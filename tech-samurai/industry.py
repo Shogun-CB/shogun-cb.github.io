@@ -1563,6 +1563,74 @@ def startup(d, raw):
     d["startup"] = {"x": x, "v": {n: [v[m] for m in x] for n, v in o.items()}}
 
 
+# 중국 국가에너지국 전기 사용량 발표 글. 목록에는 최근 글만 있어 옛 글은 주소를 적어 둔다(26년 5월분은 서북감독국에 실린 같은 글)
+NEA = """20250418/b713f0ff6b314575923add3154070fe8 20250520/e4c6d98405d9470d8d16dffe02307500 20250620/3c653e5be5f64d42bfa075868e7804cd 20250721/17447e95efba4071b14cb053e5bd7856
+20250822/3c620cf8bbe041efac6f79eb847437e7 20250923/0ba16226b15041c798deaf8e9fa253f9 20251023/7c306606d6cf403c9e976cfd655e4733 20251121/6f2314de203b4d0b944a4ef3e644aba7 20251224/0892ea6c029f43599745d0d3a5b9efaa
+20260317/9d1ddd561f854bf096f88edc1bbf9a1d 20260420/a86eed5481c74c7ca25b969779db2e1d 20260519/fdecbf091d654d53a9db438cdc356a5c 20260715/ca1da417932c4fbfa26c0006f272d691
+20260828/5c44a0b92d9c434e949c59cb9a64b7d0 20260920/bd277235282140f4b43e9e0f5f0af3d9 20261023/b1ac9a8faea04deebf4c43a7dcfeef61 20261123/c7b24ed8e9f84139bfdb5dc4a37325e2 20261219/e8a65c880f0d4788b346a5f23eb93fe9
+https://xbj.nea.gov.cn/dtyw/hyxx/202606/t20260629_303776.html""".split()
+
+
+def nea(url):
+    """발표 글 하나 → (달, {전체·데이터 서비스업의 월·누계 (억 kWh, YoY)}). 한 글에 한 달 값과 1월부터의 누계가 같이 있어 작은 쪽이 한 달 값이다"""
+    t = get(url).decode("utf-8", "replace")
+    t = re.sub(r"\s|&\w+;", "", re.sub(r"<[^>]+>", "", re.sub(r"(?s)<(script|style).*?</\1>", "", t)))
+    day = re.search(r"/(20\d\d)(\d\d)(\d\d)/|/t(20\d\d)(\d\d)(\d\d)_", url)
+    y, m = [g for g in day.groups() if g][:2]
+    sign = lambda w, v: -float(v) if w == "下降" else float(v)
+    allp = [(float(a), sign(w, b)) for a, w, b in re.findall(r"(?:全社会用电量|电力消费)[^。]{0,20}?([\d.]+)亿千瓦时[，、]同比(增长|下降)([\d.]+)%", t)]
+    dc = [(float(a), float(b)) for a, b in re.findall(r"充换电服务业、互联网数据服务业?用电量[^。]{0,6}?分别为[\d.]+亿(?:千瓦时)?、([\d.]+)亿千瓦时，增速分别达到?[\d.]+%、([\d.]+)%", t)]
+    dc += [(float(a), float(b)) for a, b in re.findall(r"互联网数据服务业?用电量([\d.]+)亿千瓦时、同比增长([\d.]+)%", t)]
+    only = re.search(r"充换电服务业、互联网数据服务业?用电量增速分别达到?[\d.]+%、([\d.]+)%", t)
+    return U.add_m(y + "-" + m, -1), sorted(set(allp)), sorted(set(dc)), float(only[1]) if only and not dc else None
+
+
+def cnpower(d, raw):
+    """중국 인터넷 데이터 서비스업(데이터 처리·저장·클라우드) 전기 사용량. 국가에너지국이 매달 20일 앞뒤에 내는 글을 읽는다. 26년 3월부터 양이 나오고, 25년은 26년 값과 YoY 로 거꾸로 계산한다.
+    1~2월은 묶어서 YoY 만 나와 2월 칸에 놓고 양은 비운다. 12월은 연간 발표에 누계만 있으면 11월까지의 누계를 뺀다"""
+    R, site = raw.setdefault("cnpower", {}), "https://www.nea.gov.cn/"
+    urls = [u if u.startswith("http") else site + u + "/c.html" for u in NEA] if not R else []
+    seen = 0
+    for ds in ("xwfb/ds_c583b2bf6d3b4ae6a67bc08d61f5ad96.json", "xwzx/ds_8f41612499e841a1ad842dbe19f9149f.json"):
+        for a in json.loads(get(site + ds))["datasource"]:
+            seen += 1
+            if re.search("全社会用电量", a["showTitle"]) and U.add_m(a["publishTime"][:7], -1) not in R: urls.append(site + a["publishUrl"].replace("../", ""))
+    if not seen: raise RuntimeError("중국 전기: 발표 목록이 비었음")
+    for u in dict.fromkeys(urls):
+        m, a, dc, only = nea(u)
+        if m in R: continue
+        jan, prev = m[5:] == "02", R.get(U.add_m(m, -1), {})
+        if not a or not (15000 if jan else 6500) < a[0][0] < (22000 if jan else 14000):
+            if m[5:] != "12" or not dc: print("중국 전기: 건너뜀", u, a); continue
+            a = [(None, None)]
+        if list(a[0]) == list(prev.get("all") or []): continue                 # 지난달 발표를 다시 실은 글
+        r = {"all": a[0], "u": u}
+        if len(dc) == 2: r["dc"], r["cum"] = dc
+        elif len(dc) == 1 and dc[0][0] < 250 and not jan: r["dc"] = dc[0]
+        elif len(dc) == 1: r["cum"] = dc[0]
+        if only: r["dc"] = (None, only)
+        if "cum" in r and "cum" in prev:
+            v = r["cum"][0] - prev["cum"][0]
+            if "dc" not in r: r["dc"] = (v, None)
+            elif abs(v - r["dc"][0]) > 3: raise RuntimeError("중국 전기: 누계와 한 달 값이 안 맞음 %s" % u)
+        if m >= "2026-02" and m[5:] != "12" and "dc" not in r: raise RuntimeError("중국 전기: 데이터 서비스업 값이 없음 " + u)
+        R[m] = r
+    due = add_m(THIS, -1)
+    if NOW.day >= 28 and due[5:] not in ("12", "01") and due not in R: raise RuntimeError("중국 전기: %s 발표 글을 못 찾음" % due)
+    use, yo = {}, {}
+    for m, r in R.items():
+        v, g = r.get("dc") or (None, None)
+        if g is not None:
+            if not -30 < g < 150: raise RuntimeError("중국 전기: YoY 가 이상함 %s" % m)
+            yo[m] = g
+        if v is not None:
+            if not 50 < v < 600: raise RuntimeError("중국 전기: 사용량이 이상함 %s" % m)
+            use[m] = v
+            if m[:4] == "2026" and g is not None: use[add_m(m, -12)] = round(v / (1 + g / 100), 1)
+    x = span("2025-03", max(max(use), max(yo)))
+    d["cnpower"] = {"x": x, "v": {"사용량": [use.get(m) for m in x]}, "g": {"데이터 서비스업": [yo.get(m) for m in x], "중국 전체": [(R.get(m, {}).get("all") or [None, None])[1] for m in x]}}
+
+
 def repos(d, raw):
     """깃허브에 달마다 새로 생긴 공개 저장소(포크 제외). 검색이 돌려주는 건수라 지금 남아 있는 것만 센다. 최근 14달은 매일, 그 전은 달이 바뀔 때마다 다시 세어 전 기간의 센 때를 맞춘다.
     검색의 size:0(빈 저장소)은 26년 7월 말부터 코드가 든 저장소에도 붙어 있어 쓰면 안 된다"""
@@ -2877,7 +2945,7 @@ def besi(d, raw):
     d["besi"] = keep(d.get("besi"), {"x": [nm[k] for k in ks], "v": {"베시 신규 수주": [one[nm[k]] for k in ks]}}, "besi")
 
 
-LAG = {"flash": 1, "repos": 1, "lobby": 5, "startup": 2, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
+LAG = {"flash": 1, "cnpower": 4, "repos": 1, "lobby": 5, "startup": 2, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "bics": 5, "mlp": 5, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
@@ -2894,7 +2962,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "lobby", "repos", "aispend", "startup", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "lobby", "repos", "cnpower", "aispend", "startup", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
