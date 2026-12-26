@@ -122,7 +122,7 @@ function labs(L,sz,up){const B=[],wd=(t,z)=>[...t].reduce((s,c)=>s+(c=='%'?.66:c
 function mount(id,N,draw,a0=0,lab=ql,mq=16){
  const el=$(id);if(!el)return;let hist=[],r=null;
  const cur=()=>r||[mob()?Math.max(a0,N-mq):a0,N-1],clear=s=>s.querySelectorAll('.hl').forEach(h=>h.dataset.st?h.setAttribute('stroke','#0f1419'):h.setAttribute('fill',h.dataset.f));
- function go(){const[a,b]=cur(),nr=mob()||el.clientWidth>0&&el.clientWidth<600,W=nr?420:880,g=draw(a,b,W),n=b-a+1,sw=(W-20)/n,vert=sw<44;let ax='',hit='';
+ function go(){const[a,b]=cur(),nr=mob()||el.clientWidth>0&&el.clientWidth<600,W=nr?420:880,g=draw(a,b,W),n=b-a+1,sw=(W-20-(g.R||0))/n,vert=sw<44;let ax='',hit='';
   for(let i=a;i<=b;i++){const x=10+(i-a+.5)*sw;
    hit+=`<rect data-i="${i}" x="${10+(i-a)*sw}" y="0" width="${sw}" height="${g.h}" fill="transparent"/>`;
    if(sw<(nr?14.5:11)&&lab(i)[0]!='1')continue;ax+=vert?`<text transform="translate(${x+5},${g.h+8}) rotate(-90)" font-size="${nr?13:15}" font-weight="700" fill="#fff" text-anchor="end">${lab(i)}</text>`:T(x,g.h+22,lab(i),nr?13:16,'#fff','middle',700);
@@ -339,6 +339,14 @@ function lead(P,w){let e=P[0][1].length-1;while(e>0&&P.every(p=>N0(p[1][e])))e--
  return!B?`${w} 증가분`:A&&A[0]!=B[0]?`${w} 증가분, 중심이 ${nm(A[0])} → ${nm(B[0])}`:`${w} 증가분, 최근 1년은 ${B[1]}%가 ${nm(B[0])}`}
 /* 어닝사무라이식: 위는 쌓은 금액, 아래는 항목별 YoY */
 /* YoY 선을 한 판에 겹침. 드물게 튄 값은 판 끝에 붙이고 실제 숫자를 적음 */
+/* 실적 발표 질의응답에서 주제별로 몇 번 나왔나. 이름과 지금 값은 선 끝에 */
+function askL(K){return(a,b,W)=>{const m=W<500,z=m?13:16,L=K.L,R=m?92:150,sw=(W-20-R)/(b-a+1),x=i=>10+(i-a+.5)*sw,h=m?250:300,V=L.flatMap(l=>l[2].slice(a,b+1).filter(v=>!N0(v))),mx=Math.max(1,...V),y=v=>26+(mx-v)/mx*(h-36);let s=`<line x1="12" x2="${W-R-12}" y1="${y(0)}" y2="${y(0)}" stroke="#6b7a88"/>`;const BX=[],D=[];
+ for(const l of [...L].reverse()){let d='',pen=0;for(let i=a;i<=b;i++){const v=l[2][i];if(N0(v)){pen=0;continue}d+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=1;D.push([x(i),y(v)])}s+=`<path d="${d}" fill="none" stroke="${l[1]}" stroke-width="${l==L[0]?5:3}" stroke-linejoin="round"/>`}
+ for(const l of L)for(let i=b-2;i>=a;i--){const g=l[2],v=g[i];if(N0(v)||v<.15||![-3,-2,-1,1,2,3].every(d=>N0(g[i+d])||g[i+d]<=v)&&i!=a&&!N0(g[i-1]))continue;const t=f(v,1),w=t.length*z*.56,X=Math.max(w/2+3,Math.min(W-R-20,x(i))),Y=y(v)-9,q=[X-w/2,Y-z,X+w/2,Y+3];if(BX.some(o=>q[0]<o[2]+4&&o[0]<q[2]+4&&q[1]<o[3]&&o[1]<q[3])||D.some(d=>d[0]>q[0]&&d[0]<q[2]&&d[1]>q[1]&&d[1]<q[3]))continue;BX.push(q);s+=`<circle cx="${x(i)}" cy="${y(v)}" r="${m?3.5:4.5}" fill="${l[1]}"/>`+T(X,Y,t,z,l[1],'middle',800,' class="ln"')}
+ const E=L.map(l=>[y(l[2][b]??0)+6,l]).sort((p,q)=>p[0]-q[0]),g=m?19:24;for(let i=1;i<E.length;i++)E[i][0]=Math.max(E[i][0],E[i-1][0]+g);for(let i=E.length-1,k=h-2;i>=0;i--){E[i][0]=Math.min(E[i][0],k);k=E[i][0]-g}
+ E.forEach(([Y,l])=>{const t=l[0]+' '+f(l[2][b]??0,1),zz=Math.min(m?14:19,(R-4)/tw0(t,1));s+=`<circle cx="${x(b)}" cy="${y(l[2][b]??0)}" r="5" fill="${l[1]}"/>`+T(x(b)+11,Y,t,zz,l[1],'start')});
+ return{s,h,R,tip:i=>ql(i)+L.map(l=>`<br><span style="color:${l[1]}">●</span> ${l[0]} ${N0(l[2][i])?'—':f(l[2][i],1)}`).join('')}}}
+const askS=(K,run)=>{const n=K.L[0][2].length,a0=K.L[0][2].findIndex(v=>!N0(v));run.push(()=>mount('ask10',n,askL(K),a0,ql,99));return`<section><h2>애널리스트 질문 주제 <small>(질의응답 1만 자당 언급 횟수, 4개 분기 평균)</small></h2><div id="ask10"></div><div class="nt">${K.d}</div></section>`};
 function yoyOne(L){return(a,b,W)=>{const m=W<500,n=b-a+1,sw=(W-20)/n,h=m?215:215,x=i=>10+(i-a+.5)*sw,all=L.flatMap(p=>p[1].slice(a,b+1).filter(v=>!N0(v))).sort((p,q)=>p-q),q=t=>all[Math.round((all.length-1)*t)],sp=Math.max(12,q(.9)-q(.08)),hi=Math.min(all.at(-1),Math.max(q(.9)+sp*.35,...L.map(p=>p[1][b]??-1e9))),lo=Math.max(all[0],q(.08)-sp*.35),t0=m?36:36,y=v=>t0+(hi-Math.max(lo,Math.min(hi,v)))/((hi-lo)||1)*(h-t0-20),z=n>30?(m?11:13):m?12:15,zl=m?15:18;
  let s=T(10,m?17:20,'YoY (%)',m?14:18,'#fff','start');if(lo<0&&hi>0)s+=`<line x1="10" x2="${W-10}" y1="${y(0)}" y2="${y(0)}" stroke="#6b7a88" stroke-dasharray="4 5"/>`;
  const B=[],D=[];for(const p of [...L].reverse()){let d='',pen=0;for(let i=a;i<=b;i++){const v=p[1][i];if(N0(v)){pen=0;continue}d+=(pen?'L':'M')+x(i).toFixed(1)+' '+y(v).toFixed(1);pen=1;D.push([x(i),y(v)])}s+=`<path d="${d}" fill="none" stroke="${p[2]}" stroke-width="${m?2.4:3}" stroke-linejoin="round"/>`;for(let i=a;i<=b;i++)if(!N0(p[1][i]))s+=`<circle class="hl" data-k="${i}" data-f="${p[2]}" cx="${x(i)}" cy="${y(p[1][i])}" r="${m?2.6:3.4}" fill="${p[2]}"/>`}
@@ -419,6 +427,7 @@ function deepPage(c,C,P){const cu={JPY:'엔',USD:'달러'}[c.cur]&&c.k[0]!='h'?{
   const ti=tabs?tabs.indexOf(b):-1;if(ti==0)H+=`<div class="tb" data-tabs>${tabs.map((q,i)=>`<button aria-pressed="${!i}">${q.h.replace(/(과|와) YoY$/,'').replace(/ 매출$/,'')}</button>`).join('')}</div>`;H+=`<section data-p="${b.t}"${ti>=0?' data-tab="'+ti+'"':''}${b.t=="my"?" data-my=1":""}><h2>${X(b.h)}${un?` <small>(${un})</small>`:''}</h2>${body}</section>`}if(half){if(o.side)H+=o.side;H+='</div>'}}
  if(Z)run.push(()=>{const w=M.querySelector('[data-tabs]');if(!w)return;const bs=[...w.children],ss=[...M.querySelectorAll('[data-tab]')],sh=k=>{bs.forEach((b,i)=>b.setAttribute('aria-pressed',i==k));ss.forEach((s,i)=>s.hidden=i!=k)};bs.forEach((b,i)=>b.onclick=()=>sh(i));sh(0)},()=>M.querySelectorAll('.pan svg').forEach(tipOn));
  if(!Z)H+=`<div class="sec">결론</div><div class="end">${o.end.map((e,i)=>`<div><h3 class="${'gbm'[i]}">${e[0]}</h3>${e[1].map(x=>`<p>${X(x)}</p>`).join('')}</div>`).join('')}</div>`;
+ if(o.eye?.ask10&&!PG[c.k]){const i=H.indexOf('</section>',H.indexOf('data-my=1'))+10;H=H.slice(0,i)+'<div class="sec">10년간 달라진 질문</div>'.replace('10년간',Math.round((o.eye.ask10.L[0][2].length-o.eye.ask10.L[0][2].findIndex(v=>!N0(v))+3)/4)+'년간')+askS(o.eye.ask10,run)+H.slice(i)}
  if(PG[c.k])H=story(PG[c.k],H,{c,o,S,N,X,u:uu,cv,li,run,small:q=>small(q,S,cv,uu),cy:(y,v)=>{if(!fx)return v;const i=(+String(y).slice(0,4)-2016)*YR,q=S.fxq.slice(Math.max(0,i),i+YR).filter(v=>v);return v/(q.length?q.reduce((a,b)=>a+b)/q.length:S.fxq.find(v=>v))},cur:c.cur});
  return[H,run]}
 /* A.old(이름,제목) = 이미 있는 차트 가져오기, A.put(그림) = 새로 그린 차트, A.qt({n,a0,lg,draw}) = 날짜 줄을 끌 수 있는 분기 차트 */
@@ -429,6 +438,7 @@ function story(fn,H,A){const t=document.createElement('template');t.innerHTML=H;
  A.key=(h,u,b,say)=>`<section class="kc"><em>키차트</em><h2>${A.X(h)}${u?` <small>(${u})</small>`:''}</h2>${b}${say?`<p>${A.X(say)}</p>`:''}</section>`;
  /* 왜 이 능선인가: 그림 + 근거 시계열 셋 + 오르내릴 조건 + 성장률 */
  A.why=()=>{const e=A.o.eye,w=e.why7,n=A.o.mkt.n,g=Q('.gosp');g&&g.querySelectorAll('p').forEach(p=>p.remove());return`<div class="sec">왜 ${n}부 능선인가</div><section class="wy"><h2>${A.X(w.s)}</h2><div id="mkr"></div><div class="pan tp n${w.r.length}">${w.r.map(q=>tsc(q,A.S,A.cv,A.u,A.X).replace('<div>',`<div style="--c:${q.w>0?'#7ED0A2':'#FF8A5B'}"><em>${q.w>0?'성장 여력':'둔화 근거'}</em>`)).join('')}</div>${n<9?`<p style="--c:#FF8A5B"><i>${n+1}부로</i><b>${A.X(w.up)}</b></p>`:''}<p style="--c:#7ED0A2"><i>${n-1}부로</i><b>${A.X(w.dn)}</b></p></section>${g?g.outerHTML:''}`};
+ A.ask=()=>askS(A.o.eye.ask10,A.run);
  A.put=(d,lg)=>{const k='s'+id++;let off=new Set(),go;A.run.push(()=>{go=still(k,W=>d(W,off));if(lg)legend(k+'l',lg.map(l=>[l[0],0,l[1]]),off,go)});return(lg?`<div class="lg" id="${k}l"></div>`:'')+`<div id="${k}"></div>`};
  A.qt=q=>{const k='s'+id++,off=new Set();A.run.push(()=>{const go=mount(k,q.n||A.c.n,(a,b,W)=>q.draw(a,b,W,off),q.a0||0,q.lab||ql,99);if(q.lg)legend(k+'l',q.lg.map(l=>[l[0],0,l[1]]),off,go)});return(q.lg?`<div class="lg" id="${k}l"></div>`:'')+`<div id="${k}"></div>`};
  return`<div class="pg">${fn(A)}</div>`}
