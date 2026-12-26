@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Keychart Samurai · 키차트사무라이</title><link rel="icon" href="samurai-icon.png">
-<meta name="description" content="키차트사무라이 — 회사 하나를 차트 세 장으로 by CB"><meta name="theme-color" content="#0f1419">
+<title>Keychart Samurai · 키차트 사무라이</title><link rel="icon" href="samurai-icon.png">
+<meta name="description" content="Keychart Samurai — 회사마다 핵심 차트 by CB"><meta name="theme-color" content="#0f1419">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
@@ -66,7 +66,7 @@ header>div{padding:10px}.brand{font-size:20px;gap:8px}.brand img{width:36px;heig
 .pan p.big{font-size:21px;font-weight:800;line-height:1.35}
 @media(max-width:600px){.key{font-size:21px}.ask1{padding:14px 14px 13px}.ask1 b{font-size:28px}.ask1 span{font-size:17px}.bt{grid-template-columns:minmax(0,1fr);gap:8px;padding:14px 12px}.bt h2{font-size:24px}.vd{border-left:0;border-top:1px solid var(--ln);padding:10px 0 0}.vd p b{font-size:30px}.vd strong{font-size:23px}.vd .lp{margin:8px 0 5px}.pc{gap:8px;margin-top:12px;grid-template-columns:minmax(0,1fr)}.pc>div{padding:11px 12px 2px}.pc h3{font-size:21px}.pc p{grid-template-columns:98px 1fr;font-size:16px;padding:10px 0;gap:10px}.pc p>b{font-size:30px}.pc p span b{font-size:19px}.qt div{font-size:19px;padding:11px 13px;width:94%}.qt span{font-size:15px}.pan p.big{font-size:18px}}
 </style></head><body>
-<header><div><a class="brand" href="#"><img src="samurai-icon.png" alt=""><span>키차트<em>사무라이</em></span></a><span class="day" id="day"></span></div></header>
+<header><div><a class="brand" href="#"><img src="samurai-icon.png" alt=""><span>Keychart Samurai<em>.</em></span></a><span class="day" id="day"></span></div></header>
 <main id="m"></main><div id="tip"></div>
 <script id="data" type="application/json">__DATA__</script>
 <script>{
@@ -306,11 +306,11 @@ function driver(P){const L=P[0][1].length;let e=L-1;while(e>0&&P.every(p=>N0(p[1
  return(sh>100?`${j(top[0],'이','가')} 성장을 이끌고, 나머지는 합쳐서 줄어듦`:`늘어난 매출의 ${sh}%가 ${top[0]}`)+at}
 const RG=[['3~4부 초입',0,4,'#7ED0A2'],['5부 중턱',5,5,'#5B9BD5'],['6부 중턱 넘음',6,6,'#FFCB05'],['7부 정상 가까움',7,7,'#F2A33A'],['8부 정상 부근',8,8,'#ED7D31'],['9부 꺾이는 중',9,10,'#D9605A']],GP=[['소비','소비·브랜드'],['바이오','바이오·헬스'],['그밖','']];let AI=0;
 const pick=(a,b,g)=>D.cos.filter(c=>c.g==g&&(AI==2||!!c.ai==!!AI)&&c.deep.mkt.n>=a&&c.deep.mkt.n<=b),order=()=>RG.flatMap(([,a,b])=>GP.flatMap(([g])=>pick(a,b,g)));
-function list(){document.title='Keychart Samurai · 키차트사무라이';M.innerHTML=`<div class="tb">${['AI 아님','AI 관련','전체'].map((x,i)=>`<button aria-pressed="${i==AI}">${x}</button>`).join('')}</div><div class="hm" style="--n:${RG.filter(r=>GP.some(g=>pick(r[1],r[2],g[0]).length)).length}">${RG.filter(r=>GP.some(g=>pick(r[1],r[2],g[0]).length)).map(([t,a,b,cl])=>`<div style="--c:${cl}"><h3>${t}</h3>${GP.map(([g,nm])=>{const L=pick(a,b,g);return L.length?`<h4>${nm||['산업·결제·보안','AI·산업','산업·AI'][AI]}</h4>${L.map(c=>`<a class="cd" href="#${c.k.replace(':','-')}"><img src="img/${c.img}.jpg" alt="" loading="lazy"><span><b${c.name.split(' ')[0].length>8?' class="ln"':''}>${c.name.replace(/\s*\(구.*/,'')}</b>${c.desc}</span></a>`).join('')}`:''}).join('')}</div>`).join('')}</div>`;
+function list(){document.title='Keychart Samurai · 키차트 사무라이';M.innerHTML=`<div class="tb">${['AI 아님','AI 관련','전체'].map((x,i)=>`<button aria-pressed="${i==AI}">${x}</button>`).join('')}</div><div class="hm" style="--n:${RG.filter(r=>GP.some(g=>pick(r[1],r[2],g[0]).length)).length}">${RG.filter(r=>GP.some(g=>pick(r[1],r[2],g[0]).length)).map(([t,a,b,cl])=>`<div style="--c:${cl}"><h3>${t}</h3>${GP.map(([g,nm])=>{const L=pick(a,b,g);return L.length?`<h4>${nm||['산업·결제·보안','AI·산업','산업·AI'][AI]}</h4>${L.map(c=>`<a class="cd" href="#${c.k.replace(':','-')}"><img src="img/${c.img}.jpg" alt="" loading="lazy"><span><b${c.name.split(' ')[0].length>8?' class="ln"':''}>${c.name.replace(/\s*\(구.*/,'')}</b>${c.desc}</span></a>`).join('')}`:''}).join('')}</div>`).join('')}</div>`;
  M.querySelectorAll('.tb button').forEach((b,i)=>b.onclick=()=>{AI=i;list()})}
 const paint=G=>{let ci=0;return G.map(s=>[s[0],s[1],s[0]=='옛 구분'?OLD:s[0]=='기타'?GRAY:COL[ci++]])};
 let usd=false;
-function page(c){YR=c.half?2:4;if(AI!=2)AI=+!!c.ai;const O=order(),at=O.indexOf(c),go=k=>O[(at+k+O.length)%O.length],h=x=>'#'+x.k.replace(':','-');document.title=c.name+' · 키차트사무라이';
+function page(c){YR=c.half?2:4;if(AI!=2)AI=+!!c.ai;const O=order(),at=O.indexOf(c),go=k=>O[(at+k+O.length)%O.length],h=x=>'#'+x.k.replace(':','-');document.title=c.name+" · Keychart Samurai";
  const fx=usd&&c.fx,cv=S=>fx?S.map((v,i)=>N0(v)||!fx[i]?null:v/fx[i]):S;
  const C={...c,rev:cv(c.rev),x:cv(c.x),seg:c.seg.map(s=>[s[0],cv(s[1])])},{n,ry,R,e}=calc(C),X=T3[c.third],p=c.px,cu={JPY:'엔',USD:'달러'}[c.cur]||' '+c.cur;
  const P=paint(C.seg);
