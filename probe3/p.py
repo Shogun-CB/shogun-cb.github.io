@@ -146,12 +146,15 @@ def ord():
                 except Exception as e: print("  ERR",e)
         except Exception as e: print("@@ERR",n,e)
 def jp():
-    import json,time
-    sys.path.insert(0,"probe3"); import industry as A
-    for n in ("aispend","gov","govs"):
-        d={}; r={}; t=time.time()
-        try: A.__dict__[n](d,r); print(n,"ok",round(time.time()-t),{k:(v["x"][-1] if "x" in v else "") for k,v in d.items()})
-        except Exception as e: print(n,"FAIL",repr(e)[:300])
+    import urllib.request
+    r=urllib.request.Request("https://www.census.gov/econ/bfs/csv/bfs_monthly.csv",headers={"User-Agent":"Mozilla/5.0 tech-samurai"})
+    b=urllib.request.urlopen(r,timeout=100).read().decode(); L=b.splitlines(); print(len(L),L[0],L[1])
+    print("LM",urllib.request.urlopen(r,timeout=100).headers.get("Last-Modified"))
+    H=L[0].split(",")
+    import csv
+    for x in csv.DictReader(L):
+        if x["geo"]=="US" and int(x["year"])>=2018: print("D"," ".join(x.values()))
+        elif x["naics_sector"] in("TOTAL","NAICS51","NAICS54") and int(x["year"])>=2025 and x["geo"] not in("NO","SO","MW","WE"): print("S"," ".join(x.values()))
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
