@@ -31,7 +31,6 @@ h2{font-size:29px;line-height:1.3;font-weight:800;margin:0 0 6px;word-break:keep
 .lg i{display:inline-block;width:15px;height:15px;margin-right:7px;vertical-align:-1px}.lg [aria-pressed=false]{opacity:.3}
 svg .ln{paint-order:stroke;stroke:#161d25;stroke-width:4px;stroke-linejoin:round}svg{display:block;width:100%;height:auto;font-family:inherit;user-select:none;-webkit-user-select:none}
 .ax{cursor:ew-resize;touch-action:none}.src{text-align:right;font-size:14px}
-footer{margin-top:20px;font-size:15px;line-height:1.7;word-break:keep-all}
 #tip{position:fixed;pointer-events:none;background:#0f1419;border:1px solid var(--yel);padding:8px 12px;font-size:16px;font-weight:700;line-height:1.5;display:none;z-index:9;white-space:nowrap}
 .mk{display:flex;gap:20px;margin-top:8px;font-size:16px;font-weight:700}.mk i{display:inline-block;width:13px;height:13px;margin-right:6px;vertical-align:-1px}.mk b,.card .mk b{font-size:18px;color:#fff}
 .say{margin:14px 0 0;font-size:24px;font-weight:700;line-height:1.5;word-break:keep-all}.say p{margin:0 0 4px}
@@ -52,7 +51,7 @@ table{width:100%;border-collapse:collapse;font-size:19px;font-weight:700;margin:
 table{font-size:14.5px}th{font-size:13.5px;padding:5px 4px}td{padding:8px 4px}.tb button{padding:5px 10px;font-size:14px}.end{grid-template-columns:minmax(0,1fr);gap:10px}.end h3{font-size:20px}.end p{font-size:15.5px}
 header>div{padding:10px}.brand{font-size:20px;gap:8px}.brand img{width:36px;height:36px}.day{font-size:13px}main{padding:16px 10px 30px}
 .list{grid-template-columns:minmax(0,1fr);gap:10px}.card{padding:13px 12px 10px}.card p{font-size:20px}.card b{font-size:17px}.card small{font-size:14px}
-.nav{font-size:15px}h1{font-size:28px}.co{font-size:15px}.cu button{padding:4px 11px;font-size:14px}section{padding:14px 10px 8px}h2{font-size:21px}.q{font-size:15px}.lg{gap:2px 14px}.lg button{font-size:15px}footer{font-size:13px}}
+.nav{font-size:15px}h1{font-size:28px}.co{font-size:15px}.cu button{padding:4px 11px;font-size:14px}section{padding:14px 10px 8px}h2{font-size:21px}.q{font-size:15px}.lg{gap:2px 14px}.lg button{font-size:15px}}
 </style></head><body>
 <header><div><a class="brand" href="#"><img src="samurai-icon.png" alt=""><span>키차트<em>사무라이</em></span></a><span class="day" id="day"></span></div></header>
 <main id="m"></main><div id="tip"></div>
@@ -202,8 +201,7 @@ function page(c){YR=c.half?2:4;if(AI!=2)AI=+!!c.ai;const O=order(),at=O.indexOf(
 ${c.fx?`<div class="cu"><button aria-pressed="${!usd}">${c.cur}</button><button aria-pressed="${usd}">USD</button></div>`:''}
 ${dp?dp[0]:`<section><div class="q">얼마나 크나</div><h2>${N0(ry[n-1])?'매출':`매출 YoY ${sg(ry[n-1])}${N0(ry[n-2])?'':`, 직전 분기엔 ${sg(ry[n-2])}`}`} <small>(${u1[1]})</small></h2><div id="c1"></div></section>
 <section><div class="q">뭐가 끌고 가나</div><h2>${driver(P)} <small>(${u2[1]})</small></h2><div class="lg" id="l2"></div><div id="c2"></div></section>
-<section><div class="q">${c.third=='opi'?'얼마나 남기나':c.third=='ord'?'앞으로 할 일은 얼마나 쌓였나':'재고는 쌓이나'}</div><h2>${h3} <small>(${u3[1]})</small></h2><div id="c3"></div></section>`}
-<footer>자료: ${c.k[0]=='u'?'회사 SEC 공시':'회사 결산단신·공시'}, 어닝사무라이 집계. ${c.half?'회사가 반기 실적만 발표(1H26 = 2026년 1~6월)':'분기는 실제 달력 기준(1Q26 = 2026년 1~3월에 가장 가까운 분기)'}.<br>YoY·비율·PER은 자체 계산.${p&&!c.deep?` PER은 ${p.fy} 결산 예상 이익 기준, 주가는 ${p.d.replaceAll('-','.')} 기준.`:''}${c.fx?` USD는 ${c.half?'반기':'분기'}별 환율로 환산.`:''}${c.k=='jp:7806'?' 재고는 완제품만.':''}${c.deep?'<br>'+c.deep.foot+'<br>'+(c.deep.foot.includes('사진:')||!JSON.stringify(c.deep.sections).includes('img/')?'':'사진: 회사 공식 자료. ')+'판정 기준일 '+c.deep.judged+'.':''} 투자 권유 아님.</footer>`;
+<section><div class="q">${c.third=='opi'?'얼마나 남기나':c.third=='ord'?'앞으로 할 일은 얼마나 쌓였나':'재고는 쌓이나'}</div><h2>${h3} <small>(${u3[1]})</small></h2><div id="c3"></div></section>`}`;
  redraw=[];const off=new Set();
  if(dp)dp[1].forEach(r=>r());else{
  mount('c1',n,duo(C.rev,ry,'매출',u1,'YoY (%)',0,n));const g2=mount('c2',n,stack(P,off,u2,n));mount('c3',n,duo(C.x,R,X[0],u3,X[1],c.third=='ord',n));
