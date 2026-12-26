@@ -223,9 +223,14 @@ def lobby(d, raw):
     d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
 
 def jp():
-    sys.path.insert(0,"tech-samurai");import industry as I
-    d,raw={},{};t=time.time();I.repos(d,raw);print("@@SEC",round(time.time()-t))
-    print("@@D",json.dumps(d,ensure_ascii=False));print("@@R",json.dumps(raw))
+    import urllib.request,re,ssl
+    U="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
+    for u in ["https://www.nea.gov.cn/","https://www.nea.gov.cn/robots.txt","https://www.nea.gov.cn/sjzz/ghs/index.htm","https://www.nea.gov.cn/xwzx/index.htm","https://www.gov.cn/","https://www.cec.org.cn/","https://www.stats.gov.cn/"]:
+        try:
+            r=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":U}),timeout=15);b=r.read().decode("utf8","replace")
+            print(u,r.status,len(b),re.sub(r"\s+"," ",b[:200]) if "robots" in u else "")
+            for m in re.findall(r'href="([^"]+)"[^>]*>([^<]*(?:用电量|数据|网站声明|版权)[^<]*)<',b)[:25]: print("  ",m)
+        except Exception as e: print(u,"ERR",repr(e)[:150])
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
