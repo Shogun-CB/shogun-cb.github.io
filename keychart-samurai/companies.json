@@ -78,5 +78,10 @@
  {"k": "us:U", "by": "seg", "third": "opi", "img": "U-game", "desc": "게임 엔진·앱 광고", "name": "유니티", "names": {"그로우 솔루션": "게임 광고", "크리에이트 솔루션": "게임 엔진", "오퍼레이트 솔루션": "광고·운영(옛 구분)", "전략적 제휴 및 기타": "제휴(옛 구분)"}, "g": "그밖"},
  {"k": "us:GKOS", "by": "seg", "third": "opi", "name": "글라우코스", "img": "GKOS-eye", "desc": "녹내장·각막 치료", "g": "바이오", "names": {"녹내장": "녹내장(스텐트·아이도즈)", "각막 건강": "각막(에피옥사)", "비 미국": "미국 밖"}},
  {"k": "us:CORT", "by": "seg", "third": "opi", "img": "CORT-lifyorli", "name": "코셉트", "desc": "코르티솔 차단 약", "g": "바이오", "names": {"코르티솔 과다증 치료제": "쿠싱증후군 약", "라이피올리": "라이피올리(난소암)"}},
- {"k": "us:AXGN", "by": "deep", "third": "opi", "name": "액소젠", "img": "AXGN-nerve", "desc": "끊어진 신경 잇기", "g": "바이오"}
+ {"k": "us:AXGN", "by": "deep", "third": "opi", "name": "액소젠", "img": "AXGN-nerve", "desc": "끊어진 신경 잇기", "g": "바이오"},
+{"k":"jp:6532","by":"deep","third":"opi","img":"6532-office","name":"베이커런트","desc":"일본 AI·전략 컨설팅","g":"그밖"},
+{"k":"us:NET","by":"seg","third":"opi","name":"클라우드플레어","img":"NET-server","desc":"웹사이트 보안·전송망","g":"그밖","names":{"직접 판매":"직접 판매","채널 파트너":"협력사 판매"}},
+{"k":"us:DOCN","by":"deep","third":"opi","name":"디지털오션","img":"DOCN-rack","desc":"개발자·AI용 클라우드","g":"그밖","ai":1},
+{"k":"hk:01797","by":"seg","third":"opi","half":1,"name":"둥팡전쉬안","img":"1797-card","desc":"자체상품 파는 방송","g":"소비","names":{"자체상품·라이브커머스":"상품 판매 전체(옛 구분)","상품 판매":"자체상품 판매","서비스·수수료 등":"남의 상품 수수료","기관 고객":"기관 교육"}},
+{"k":"hk:06821","by":"deep","third":"opi","img":"6821-peptide","name":"아심켐","desc":"신약 위탁 생산","g":"바이오"}
 ]
