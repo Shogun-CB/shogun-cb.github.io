@@ -158,20 +158,29 @@ import urllib.request,re,io
 def g(u):
     r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; industry-data/1.0)'})
     return urllib.request.urlopen(r,timeout=25).read()
+import urllib.request,urllib.parse,json,time,collections
+B='https://lda.gov/api/v1/'
+def g(p,**q):
+    time.sleep(4.3)
+    u=B+p+('?'+urllib.parse.urlencode(q) if q else '')
+    r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; industry-data/1.0)','Accept':'application/json'})
+    return json.loads(urllib.request.urlopen(r,timeout=40).read())
 def jp():
-    import pypdf,logging
-    logging.getLogger("pypdf").setLevel(logging.CRITICAL)
-    from concurrent.futures import ThreadPoolExecutor as T
-    L=[(2020,4),(2021,1),(2021,3),(2023,2),(2023,3),(2024,2),(2025,2),(2025,3),(2025,4),(2026,1),(2026,2),(2026,3)]
-    def f(a):
-        y,q=a
-        r=pypdf.PdfReader(io.BytesIO(g(f'https://docs.apwg.org/reports/apwg_trends_report_q{q}_{y}.pdf')))
-        return re.sub(r'\s+',' ',' '.join((p.extract_text() or '') for p in r.pages[:5]))
-    with T(6) as ex:
-        for a,t in zip(L,ex.map(f,L)):
-            i=t.find('Statistical Highlights'); j=t.find('Statistical Highlights',i+30)
-            k=j if j>0 else i
-            print('=====',a); print(t[max(0,k-300):k+2900])
+    t=g('constants/filing/filingtypes/'); print([(x['value'],x['name']) for x in t])
+    f=lambda s,ty='Q3',y=2026: g('filings/',filing_year=y,filing_type=ty,filing_specific_lobbying_issues=s)
+    for s in ['"data center"','"data centers"','"data center" OR "data centers"','datacenter OR datacenters','"data center" OR "data centers" OR datacenter OR datacenters','"artificial intelligence"','"data center" OR "data centers" OR "artificial intelligence"']:
+        print(s, f(s)['count'])
+    for ty in ['3A','3T','Q3Y']:
+        try: print(ty, f('"data center" OR "data centers"',ty)['count'])
+        except Exception as e: print(ty,e)
+    d=f('"data center" OR "data centers"')
+    print(list(d['results'][0]))
+    for r in d['results'][:12]:
+        z=[a['description'] or '' for a in r['lobbying_activities']]
+        h=[x for x in z if 'data' in x.lower()]
+        import re
+        s=' | '.join(h); m=re.search(r'data[\s-]*cent',s,re.I)
+        print(r['registrant']['name'],'/',r['client']['name'],r['filing_type'],r['dt_posted'][:10],'::',s[max(0,m.start()-60):m.end()+60] if m else 'NO MATCH '+s[:150])
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
