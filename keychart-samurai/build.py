@@ -354,7 +354,7 @@ def deep(c, out, pts, d, inv, px, capex, today, old=None):
     used = {x for t in used for x in t}
     js = (HERE / "key.js").read_text(encoding="utf-8").split(f"KEY['{k}']=", 1)[-1].split("\nKEY['", 1)[0]      # 그 회사 핵심 차트가 쓰는 숫자
     used |= set(re.findall(r"\bS\.(\w+)|'(cx\d)'", js) and [x or y for x, y in re.findall(r"\bS\.(\w+)|'(cx\d)'", js)])
-    used |= {x + "y" for x in used} | set(re.findall(r"\{(\w+)\|", json.dumps(o))) | {"rev", "op", "opm", "fxq"}
+    used |= {x + "y" for x in used} | set(re.findall(r"\{(\w+)\|", json.dumps(o))) | {"rev", "op", "opm", "fxq", "px"}
     used |= {x + "y" for x in used}
     o["s"], o["N"] = {x: v for x, v in S.items() if x in used}, N
     return json.loads(json.dumps(o), parse_float=lambda v: round(float(v), 2))
@@ -425,7 +425,7 @@ def lanes(k, e, b, d, today):
         eps[qn(q)] = v
     kind = "eps"
     if b.get("kind") == "sps" or not eps or sum(v > 0 for v in eps.values()) < len(eps) * .55:
-        kind, rev = "sps", {**b.get("rev", {}), **{p[0]: p[1] for p in fin["points"] if p[1] is not None}}
+        kind, rev = "sps", {**{p[0]: p[1] for p in fin["points"] if p[1] is not None}, **b.get("rev", {})}
         cur = b.get("cur") or fin["cur"]
         px_cur = {"jp": "JPY", "us": "USD", "hk": "HKD"}[k[:2]]
         def fx(i):
