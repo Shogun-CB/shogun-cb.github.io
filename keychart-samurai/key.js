@@ -522,6 +522,33 @@ KEY['us:LFST']=({S})=>{const C=S.cl,P=S.rph,e=end(C),I=[];for(let i=e;i>=0&&!N0(
   const gg={...g,sw:m?1:g.sw};s+=T(L,y0,'YoY',m?15:20,'#fff','start')+T(L+(m?44:62),y0,'상담사 수',m?15:20,BL,'start')+T(L+(m?124:176),y0,'한 명당 매출',m?15:20,YL,'start')+HL(L,Z(0),W-L,Z(0),'#5d6b78',1.5,'4 4')+all(ln(S.cly,Z,BL,gg,pct,{dn:1}),ln(S.rphy,Z,YL,gg,pct,{w:4}));
   const yb=y0+h2+(m?58:76);for(let i=a0;i<=e;i++)if((e-i)%4==0)s+=T(Math.min(W-(m?16:24),Math.max(m?16:24,g.x(i))),yb,ql(i),m?12.5:17,'#fff');
   return{s:s+t,h:yb+6}}}};
+//@jp:3563
+/* 스시로: 해마다 해외 매장만큼 길어지는 초밥 레일. 초밥 하나 = 매장 20곳(폰 40곳), 빈 접시 = 회사 계획 */
+KEY['jp:3563']=({o})=>{const H=o.hx,ys=yrs(H.ost),now=H.ost[ys.at(-1)],pl=yrs(H.plan),NM=['중국·대만·홍콩','한국·동남아·미국','나라별 숫자 없음','회사 계획'],C=[YL,BL,'#8A97A3'];
+ return{h:`해외 매장 9년 새 ${H.ost[ys[0]]}곳에서 ${now}곳, ${pl.at(-1)}년 계획은 ${H.plan[pl.at(-1)]}곳`,u:'매년 9월 말',lg:[[NM[0],YL],[NM[1],BL],[NM[2],'#8A97A3'],[NM[3],'#fff']],still(W,off){const m=W<500,per=m?40:20,x0=m?42:84,xe=W-(m?46:100),n=Math.ceil(H.plan[pl.at(-1)]/per),pw=(xe-x0-(m?10:20))/n,rh=m?27:35,gp=m?5:8;let s='',t='',y=2;
+  const dish=(x,y,c)=>{const w=pw*.94,h=Math.min(rh*.8,w*.66),b=y+h*.5;return `<ellipse cx="${x}" cy="${b-h*.1}" rx="${w/2}" ry="${h*.13}" fill="#aebac4"/><rect x="${x-w*.36}" y="${b-h*.5}" width="${w*.72}" height="${h*.38}" rx="${h*.17}" fill="#fff"/><path d="M${x-w*.46} ${b-h*.36}Q${x-w*.42} ${b-h*.92} ${x} ${b-h*.94}Q${x+w*.42} ${b-h*.92} ${x+w*.46} ${b-h*.36}Q${x} ${b-h*.56} ${x-w*.46} ${b-h*.36}Z" fill="${c}"/><path d="M${x-w*.18} ${b-h*.83}L${x-w*.26} ${b-h*.55}M${x+w*.06} ${b-h*.86}L${x-w*.02} ${b-h*.58}M${x+w*.28} ${b-h*.78}L${x+w*.2} ${b-h*.53}" stroke="#fff" stroke-width="${m?.8:1.3}" opacity=".6"/>`};
+  const rail=(len,y,dash)=>`<rect x="${x0}" y="${y}" width="${len}" height="${rh}" rx="${rh/2}" fill="${dash?'none':'#22303c'}" stroke="${dash?'#8A97A3':'#4a5b69'}" stroke-width="${m?1.4:2}"${dash?' stroke-dasharray="6 5"':''}/>`;
+  ys.forEach((k,j)=>{const v=H.ost[k],a=H.cn[k],P=N0(a)?[[2,v]]:[[0,a],[1,v-a]],L=Math.max(rh,v/per*pw+(m?10:20)),last=j==ys.length-1;s+=rail(L,y);let cum=0;const x1=x0+(m?5:10);
+   P.forEach(([c,q])=>{if(!off.has(NM[c]))for(let z=0;z<q-1e-6;){const slot=Math.floor((cum+z)/per+1e-6),room=Math.min((slot+1)*per-(cum+z),q-z),X=x1+(slot+.5)*pw;if(room/per>=.5||v<per)s+=dish(v<per?x0+rh/2:X,y+rh*.5,C[c]);z+=room}cum+=q});
+   s+=`<rect x="${x0}" y="${y}" width="${L}" height="${rh}" fill="transparent"${dt(`${k}년 9월 말<br>해외 매장 ${v}곳${N0(a)?'':`<br>중국·대만·홍콩 ${a}곳<br>한국·동남아·미국 ${v-a}곳`}`)}/>`;
+   t+=T(x0-(m?7:14),y+rh*.5+(m?4.5:7),m?"'"+k.slice(2):k,m?13.5:20,last?YL:'#fff','end')+T(x0+L+(m?5:10),y+rh*.5+(m?5:8),v+(last?'곳':''),last?(m?17:28):(m?13.5:20),last?YL:'#fff','start');y+=rh+gp});
+  if(!off.has(NM[3])){y+=m?4:8;pl.forEach((k,j)=>{const v=H.plan[k],L=v/per*pw+(m?10:20);s+=rail(L,y,1);for(let z=0;z<v/per-.4;z++)s+=`<ellipse cx="${x0+(m?5:10)+(z+.5)*pw}" cy="${y+rh*.55}" rx="${pw*.42}" ry="${rh*.14}" fill="none" stroke="#8A97A3" stroke-width="1.3"/>`;s+=`<rect x="${x0}" y="${y}" width="${L}" height="${rh}" fill="transparent"${dt(`${k}년 9월 말 회사 계획<br>${v}~${v+10}곳`)}/>`;t+=T(x0-(m?7:14),y+rh*.5+(m?4.5:7),m?"'"+k.slice(2):k,m?13.5:20,'#c9d3db','end')+T(x0+L+(m?5:10),y+rh*.5+(m?5:8),v,m?13.5:22,'#fff','start');y+=rh+gp})}
+  t+=T(W-2,m?16:26,`초밥 하나 = 매장 ${per}곳`,m?13:19,'#fff','end');
+  return{s:s+t,h:y}}}};
+
+//@jp:2222
+/* 고토부키스피리츠: 해마다 선물 상자 하나. 상자 넓이 = 매출, 리본 넓이 = 공항 국제선 매출 */
+KEY['jp:2222']=({S,o,u,cv,cy})=>{const H=o.hx,R=cv(S.rev),I=cv(S.itl),e=end(I),ys=yrs(H.air),A=ys.map(y=>[y.slice(0,4)+'년 3월 결산',"'"+y.slice(2,4)+'.3',cy(y,H.sal[y]),N0(H.air[y])?null:cy(y,H.air[y])]),q4=V=>[0,1,2,3].reduce((a,x)=>a+V[e-x],0);A.push([`${ql(e-3)}~${ql(e)}`,'최근 1년',q4(R),q4(I)]);const U=u(A.map(a=>a[2])),sh=a=>a[3]/a[2]*100,L=A.at(-1),i24=A[ys.indexOf('2025.3')],pk=A[ys.indexOf('2020.3')];
+ return{h:`공항 관광객 몫 ${pct(sh(L))}에서 멈춤, 나머지가 키우는 중`,u:'3월 결산, 상자 넓이 = 매출, '+U[1],lg:[['일본 손님 등 나머지',OR],['공항 국제선',YL]],still(W,off){const m=W<500,per=m?4:A.length,rows=Math.ceil(A.length/per),cw=W/per,mx=Math.max(...A.map(a=>a[2])),sd=(m?cw*.84:cw*.9)/Math.sqrt(mx),fz=m?15:20;let s='',t='',y=0;
+  for(let r=0;r<rows;r++){const G=A.slice(r*per,r*per+per),big=Math.max(...G.map(a=>a[2])),h=Math.sqrt(big)*sd,bow=m?15:22,base=y+fz+8+bow+h;
+   G.forEach((a,j)=>{const last=a==L,w=Math.sqrt(a[2])*sd,cx=cw*(j+.5),x=cx-w/2,ty=base-w,rw=N0(a[3])?0:a[3]/a[2]*w,k=Math.min(1.25,Math.max(.75,w/70)),lid=Math.max(4,w*.12);
+    if(!off.has('일본 손님 등 나머지'))s+=`<rect x="${x}" y="${ty}" width="${w}" height="${w}" rx="3" fill="${OR}"/><rect x="${x}" y="${ty+lid}" width="${w}" height="2" fill="#0f1419" opacity=".35"/>`;else s+=`<rect x="${x}" y="${ty}" width="${w}" height="${w}" rx="3" fill="none" stroke="#4a5b69" stroke-width="1.5"/>`;
+    if(!off.has('공항 국제선')&&rw>.6){const b=bow*k*.92,z=Math.max(1.6,Math.min(4,rw*.4));s+=`<rect x="${cx-rw/2}" y="${ty}" width="${rw}" height="${w}" fill="${YL}"/><path d="M${cx} ${ty}C${cx-b*.4} ${ty-b*1.1} ${cx-b*1.3} ${ty-b*.9} ${cx-b} ${ty-b*.2}Q${cx-b*.6} ${ty} ${cx} ${ty}C${cx+b*.4} ${ty-b*1.1} ${cx+b*1.3} ${ty-b*.9} ${cx+b} ${ty-b*.2}Q${cx+b*.6} ${ty} ${cx} ${ty}Z" fill="none" stroke="${YL}" stroke-width="${z}"/>`}
+    s+=`<rect x="${x}" y="${ty-bow}" width="${w}" height="${w+bow}" fill="transparent"${dt(`${a[0]}<br>매출 ${f(a[2]/U[0])} ${U[1]}<br>공항 국제선 ${N0(a[3])?'거의 없음':f(a[3]/U[0])+' '+U[1]+'<br>매출의 '+pct(sh(a))}`)}/>`;
+    t+=T(cx,ty-(rw>.6?bow*k+3:7),f(a[2]/U[0]),last?fz*1.25:fz,last?YL:'#fff')+T(cx,base+fz+6,a[1],m?14:19,last?YL:'#fff')+T(cx,base+fz*2+(m?12:18),N0(a[3])?'0%':pct(sh(a)),last?fz*1.2:fz,YL)});
+   s+=HL(0,base+1,W,base+1,'#4a5b69',2);y=base+fz*2+(m?34:42)}
+  t+=T(0,y+(m?0:6),m?'노란 숫자 = 매출에서 공항 국제선 비중':'노란 숫자 = 매출에서 공항 국제선이 차지하는 비중',m?14:19,YL,'start');
+  return{s:s+t,h:y+(m?8:14)}}}};
 /* 실적 한 장: 매출 막대 안에 영업이익, 아래로 매출 YoY 와 영업이익률 */
 const FIN=(R,O,Y,M,u,nm)=>(a,b,W)=>{const g=grd(W,a,b),h=g.m?230:300,lo=Math.min(0,...cut(O,g)),Z=sc(lo,Math.max(...cut(R,g)),24,lo<0?h-16:h);let s='',lb='';for(let i=a;i<=b;i++){const v=R[i],o=O[i],x=g.x(i),w=g.sw;if(!N0(v)){const t=f(v/u[0]);s+=HB(i,x-w*.46,Z(v),w*.92,Z(0)-Z(v),'#3f6f9f');if(+t)lb+=T(x,Z(v)-5,t,szq(g,i,t,w*.88,15))}if(!N0(o)){const y=Math.min(Z(o),Z(0)),H=Math.abs(Z(o)-Z(0));s+=HB(i,x-w*.3,y,w*.6,H,o<0?OR:YL)}}
  s+=lb+HL(10,Z(0),W-10,Z(0));let y=h+(g.m?22:32);const r=(n,V,c)=>{const rh=g.m?74:92,cl=v=>Math.max(-100,Math.min(200,v)),q0=sc(cl(Math.min(...cut(V,g))),cl(Math.max(...cut(V,g))),y+26,y+rh-14),q=ln(V,v=>q0(cl(v)),c,g,pct,{sz:g.m?10.5:12});s+=T(10,y,n,g.m?14:19,c,'start')+q.s+q.l;y+=rh+(g.m?22:30)};r('매출 YoY',Y,BL);r(nm+'률',M,YL);
