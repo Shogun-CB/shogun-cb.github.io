@@ -187,6 +187,64 @@ KEY['us:HALO']=({S})=>{const L=[['다잘렉스 (혈액암)','다잘렉스',YL,S.
  Q.forEach(q=>{const mr=Math.max(...q[3].slice(a,e+1).map(v=>N0(v)?0:r(v))),h=Math.max(mr*2+(m?8:12),m?34:58)+(m?20:0),cy=y+(m?20:0)+(h-(m?20:0))/2;s+=HL(0,y,W,y,'#2a3540',1.5);if(m)s+=T(0,y+16,q[0],14,q[2],'start');else{const[b,c]=q[0].split(' (');s+=T(0,cy+(c?-3:7),b,21,q[2],'start')+(c?T(0,cy+21,c.replace(')',''),17,'#fff','start',700):'')}
  for(let i=a;i<=e;i++){const v=q[3][i];if(N0(v))continue;const k=r(v),z=f(v/1e6),fs=m?(k>14?13:11.5):(k>28?20:16);s+=`<circle cx="${X(i).toFixed(1)}" cy="${cy.toFixed(1)}" r="${k.toFixed(1)}" fill="${q[2]}" ${i==e?'':'fill-opacity=".72"'} ${dt(`${ql(i)} ${q[1]}<br>${z} mil USD`)}/>`+T(X(i),cy+fs*.36,z,fs,'#0f1419','middle',800)}
  const g=Y(q);if(g!=null)s+=T(W-yx/2,cy+(m?5:8),(g>0?'+':'')+pct(g),m?15:23,q[2],'middle',800);y+=h});return{s,h:y+2}}}};
+//@us:SN
+/* 샤크닌자: 해마다 새로 들어간 제품군(색 칩)과 그해 매출 */
+KEY['us:SN']=({S,o,u})=>{const h=o.hx,N=h.new,Q={};S.rev.forEach((v,i)=>{if(!N0(v))(Q[2016+(i>>2)]??=[]).push(v)});const sv=y=>Q[y]?.length==4?Q[y].reduce((a,b)=>a+b):h.sales[y],A4=t4(S.rev),e=end(A4),ys=yrs(N),l=ys.at(-1),V=y=>sv(y)||(y==l?A4[e]:null),U=u(ys.map(V)),C={c:['청소',BL],k:['부엌',YL],b:['뷰티·공기',GN],o:['야외',OR]},cnt=ys.slice(1).reduce((a,y)=>a+N[y].length,0),y0=ys.find(y=>V(y));
+ return{h:`${y0}년부터 새 제품군 ${cnt}개, 그동안 매출은 ${f(V(l)/V(y0))}배`,u:U[1],lg:Object.values(C),still(W,off){const m=W<500,x1=m?42:92,bw=m?96:230,x2=m?152:366,z=m?12.5:17,ph=m?21:30,wd=t=>[...t].reduce((a,c)=>a+(c>'가'?.92:c==' '?.28:.6),0)*z,mx=Math.max(...ys.map(y=>V(y)||0));let s='',y=4;
+  ys.forEach((k,j)=>{let cx=x2,cy=y+(m?4:6),t='';N[k].forEach(([n,c])=>{if(off.has(C[c][0]))return;const w=wd(n)+(m?10:18);if(cx+w>W-4){cx=x2;cy+=ph+4}t+=`<rect x="${cx}" y="${cy}" width="${w}" height="${ph}" rx="${ph/2}" fill="${C[c][1]}"${dt(`${k}년 새로 들어간 제품군<br>${n}`)}/>`+T_(cx+w/2,cy+ph*.7,n,z);cx+=w+(m?4:7)});const H=Math.max(m?32:44,cy+ph-y+(m?5:7)),v=V(k),q=v?f(v/U[0]):'';if(j)s+=HL(0,y,W,y,'#22303c');s+=T(0,y+H/2+6,m?k.replace('20',"'"):k,m?12.5:19,'#fff','start');
+   if(v)s+=R(x1,y+H*.2,v/mx*bw,H*.6,j==ys.length-1?YL:'#3f6f9f',dt(`${k}${sv(k)?'년':'년 (최근 1년)'}<br>매출 ${q} ${U[1]}`))+T(x1+v/mx*bw+(v/mx>.6?-6:6),y+H/2+(m?5:7),q,m?14:19,v/mx>.6&&j==ys.length-1?INK:'#fff',v/mx>.6?'end':'start');else s+=T(x1,y+H/2+6,m?'':'매출 미공시',15,GR,'start',700);s+=t;y+=H});
+  return{s,h:y+4}}};function T_(x,y,t,z){return`<text x="${x}" y="${y}" font-size="${z}" font-weight="800" fill="${INK}" text-anchor="middle" pointer-events="none">${t}</text>`}};
+
+//@jp:7832
+/* 반다이남코: 캐릭터별 매출을 산줄기처럼 겹쳐 놓음. 누가 주인공이던 해인지 */
+KEY['jp:7832']=({S,o,u})=>{const P=o.hx.ip,N=Object.keys(P),C={'건담':BL,'드래곤볼':OR,'원피스':YL},L=yrs(P['드래곤볼']),l=L.at(-1),U=u(N.flatMap(n=>Object.values(P[n]))),top=k=>N.reduce((a,b)=>(P[b][k]||0)>(P[a][k]||0)?b:a),sm=k=>N.reduce((a,n)=>a+P[n][k],0),k0='2020',ja=w=>w+((w.charCodeAt(w.length-1)-44032)%28&&(w.charCodeAt(w.length-1)-44032)%28!=8?'으로':'로');
+ return{h:`주인공이 ${top(k0)}에서 ${ja(top(l))}. 세 캐릭터 매출은 ${k0}년의 ${f(sm(l)/sm(k0))}배`,u:U[1],lg:N.map(n=>[n,C[n]]),still(W,off){const m=W<500,x0=m?60:122,x1=W-(m?19:58),X=k=>x0+(k==l?L.length-1:k-L[0])*(x1-x0)/(L.length-1),mx=Math.max(...N.flatMap(n=>Object.values(P[n]))),hh=m?150:190,gp=m?112:138,z=m?12:17;let s='',t='',b=hh+38;
+  const V=N.filter(n=>!off.has(n));V.forEach((n,j)=>{const B=b+j*gp,K=L.filter(k=>P[n][k]),Y=k=>B-P[n][k]/mx*hh;
+   K.forEach((k,i)=>{if(!i)return;const q=K[i-1],g=k!=l&&k-q>1;s+=`<path d="M${X(q)} ${B}L${X(q)} ${Y(q)}L${X(k)} ${Y(k)}L${X(k)} ${B}Z" fill="${C[n]}" opacity="${g?.16:.82}"/>`+(g?HL(X(q),Y(q),X(k),Y(k),C[n],2,'5 5'):HL(X(q),Y(q),X(k),Y(k),'#161d25',m?4:6)+HL(X(q),Y(q),X(k),Y(k),C[n],m?2:3))});
+   s+=HL(x0,B,x1,B,C[n],2);K.forEach(k=>{const lead=top(k)==n&&V.length==N.length&&N.every(q=>P[q][k]);s+=`<circle cx="${X(k)}" cy="${Y(k)}" r="${lead?(m?4:7):(m?2.5:4)}" fill="${lead?'#fff':C[n]}"${dt(`${k}${k==l?'':'년 3월 결산'}<br>${n} ${f(P[n][k]/U[0])} ${U[1]}`)}/>`;t+=`<text x="${X(k)}" y="${Y(k)-(m?7:11)}" font-size="${lead?z+(m?1:4):z}" font-weight="800" fill="#fff" stroke="#161d25" stroke-width="${m?3:4}" paint-order="stroke" text-anchor="middle" pointer-events="none">${f(P[n][k]/U[0])}</text>`});
+   t+=`<text x="0" y="${B-(m?3:5)}" font-size="${m?12.5:23}" font-weight="800" fill="#fff" stroke="#161d25" stroke-width="4" paint-order="stroke">${n}</text>`});
+  const H=b+(V.length-1)*gp;L.forEach(k=>{if(m&&k!=l&&((L.at(-2)-k)%2||k==L.at(-2)))return;t+=T(k==l&&m?W:X(k),H+(m?18:24),k==l?'최근 1년':m?k.slice(2)+'년':k+'년',m?12:16,'#dfe5ea',k==l&&m?'end':'middle')});
+  return{s:s+t,h:H+(m?26:34)}}}};
+
+//@jp:4680
+/* 라운드원: 한 해를 선 하나로 겹쳐 그림. 볼링은 10년째 같은 자리, 크레인·오락만 위로 */
+KEY['jp:4680']=({S,o,D,u})=>{const A=S.arc,B=S.bow,U=u([...A,...B]),e=end(A),YC=['#fff','#66747f','#66747f','#66747f','#8a6aa6','#8a6aa6',BL,BL,BL,BL,YL],G=['크레인·오락','볼링'],Q=['4~6월','7~9월','10~12월','1~3월'],yr=i=>Math.floor((i-1)/4),y1=yr(e),y0=y1-10;
+ const r=A[e]/B[e],i0=[...A.keys()].find(i=>!N0(A[i])&&i%4==e%4),r0=A[i0]/B[i0];
+ return{h:`볼링은 제자리, 크레인·오락은 볼링의 ${f(r0)}배에서 ${f(r)}배로`,u:U[1],lg:[],still(W,off){const m=W<500,gap=m?14:46,pw=(W-gap)/2,H=m?330:400,top=m?44:58,bot=H-(m?26:34),mx=Math.max(...A.filter(v=>v)),Y=sc(0,mx,top,bot),z=m?13:19;let s='',t='';
+  [A,B].forEach((V,p)=>{const x0=p*(pw+gap),X=q=>x0+(m?16:26)+q*(pw-(m?34:78))/3;s+=T(x0,m?18:24,G[p],m?17:24,p?BL:YL,'start');s+=HL(x0,bot,x0+pw,bot);Q.forEach((n,q)=>t+=T(X(q),bot+(m?17:25),n,m?10.5:16,'#dfe5ea'));
+   for(let y=y0;y<=y1;y++){let d='',c='';const k=y-y0,cur=y==y1,old=y==y0,cv=y==y1-6||y==y1-5,col=cur?YL:old?'#fff':YC[k];for(let q=0;q<4;q++){const i=y*4+1+q,v=V[i];if(N0(v))continue;d+=(d?'L':'M')+X(q)+' '+Y(v);c+=`<circle cx="${X(q)}" cy="${Y(v)}" r="${cur?(m?5:8):old?(m?3:5):(m?2:3)}" fill="${col}"${dt(`${ql(i)} ${G[p]}<br>${f(v/U[0])} ${U[1]}`)}/>`;
+     if(cur||old)t+=`<text x="${X(q)}" y="${cur?Y(v)-(m?9:15):Y(v)+(m?17:26)}" font-size="${cur?z+(m?2:5):z}" font-weight="800" fill="${col}" stroke="#161d25" stroke-width="4" paint-order="stroke" text-anchor="middle" pointer-events="none">${f(v/U[0])}</text>`}
+    const g=PT(d,col,cur?(m?3.5:6):old?(m?2:3):(m?1.3:2),'none',1)+c;if(cur||old)t=g+t;else s+=g}
+   });
+  const lx=pw+gap+(m?0:0);[['#fff','2016년'],['#66747f','2017~2019년'],['#8a6aa6','2020·2021년 코로나'],[BL,'2022~2025년'],[YL,`2026년`]].forEach(([c,n],j)=>{const y=(m?38:62)+j*(m?17:27);t+=R(lx,y-(m?6:8),m?14:26,m?4:6,c)+T(lx+(m?19:36),y,n,m?12:17,'#fff','start')});
+  return{s:s+t,h:H}}}};
+
+//@us:HAS
+/* 해즈브로: 가로 매출, 세로 이익률, 칸 넓이가 이익. 세 시점을 같은 자로 나란히 */
+KEY['us:HAS']=({S,o,u})=>{const e=Math.min(end(S.wzo),end(S.cpo),end(S.wz)),sm=(k,i)=>[0,1,2,3].reduce((a,j)=>a+S[k][i-j],0),g=i=>({wz:sm('wz',i),wzo:sm('wzo',i),cp:sm('cp',i),cpo:sm('cpo',i)}),L=[['2019년',o.hx.old],['2022년',g(qi('4Q22'))],['최근 4분기',g(e)]],l=L[2][1],U=u([l.wzo,l.cpo]),q0=L[0][1];
+ return{h:l.wz>=l.cp?`매출은 카드 게임이 장난감을 추월, 이익은 ${f(l.wzo/l.cpo)}배`:`매출은 장난감과 비슷, 이익은 카드 게임이 ${f(l.wzo/l.cpo)}배`,u:U[1],lg:[['위저즈(카드·게임)',YL],['장난감·보드게임',BL]],still(W,off){const m=W<500,P=m?[L[0],L[2]]:L,gap=m?14:34,pw=(W-gap*(P.length-1))/P.length,top=m?62:70,H=m?330:410,bot=H-(m?52:60),mx=Math.max(...L.map(([,v])=>v.wz+v.cp)),my=Math.max(...L.map(([,v])=>v.wzo/v.wz))*1.02,kx=(pw-4)/mx,ky=(bot-top)/my;let s='';
+  P.forEach(([n,v],p)=>{const x0=p*(pw+gap),w1=v.wz*kx,w2=v.cp*kx,h1=v.wzo/v.wz*ky,h2=v.cpo/v.cp*ky,big=p==P.length-1;
+   s+=T(x0,m?18:24,n,m?17:24,big?'#fff':'#c9d2d9','start');
+   s+=R(x0,bot-h1,w1,h1,YL,dt(`${n} 위저즈<br>매출 ${f(v.wz/U[0])} · 이익 ${f(v.wzo/U[0])} ${U[1]}`))+R(x0+w1+3,bot-h2,w2,h2,BL,dt(`${n} 장난감<br>매출 ${f(v.cp/U[0])} · 이익 ${f(v.cpo/U[0])} ${U[1]}`))+HL(x0,bot,x0+w1+w2+3,bot);
+   const c1=x0+w1/2,c2=x0+w1+3+w2/2,wide=w1>(m?60:90);
+   s+=wide?T(c1,bot-h1/2-(m?2:4),'이익',m?13:18,INK)+T(c1,bot-h1/2+(m?20:30),f(v.wzo/U[0]),m?22:36,INK):T(x0+w1/2,bot-h1/2+6,f(v.wzo/U[0]),m?14:22,INK);
+   s+=T(wide?c1:x0,bot-h1-(m?7:10),`이익률 ${pct(v.wzo/v.wz*100)}`,m?13:18,YL,wide?'middle':'start');
+   s+=T(c2,bot-h2-(m?26:38),`이익 ${f(v.cpo/U[0])}`,m?16:23,BL)+T(c2,bot-h2-(m?8:12),`이익률 ${pct(v.cpo/v.cp*100)}`,m?13:17,BL);
+   s+=T(wide?c1:x0,bot+(m?19:26),wide&&!m?`매출 ${f(v.wz/U[0])}`:f(v.wz/U[0]),m?14:19,YL,wide?'middle':'start')+T(c2,bot+(m?19:26),m?f(v.cp/U[0]):`매출 ${f(v.cp/U[0])}`,m?14:19,BL)});
+  s+=T(0,H-4,m?'가로가 매출, 세로가 이익률, 넓이가 이익':'가로가 매출, 세로가 이익률, 칸의 넓이가 이익',m?13:17,'#dfe5ea','start');
+  return{s,h:H}}}};
+//@us:FWONK
+/* 포뮬러원: 한 시간 줄 위에 지난 매출과 앞으로 계약된 매출. 먼 5년은 폭 다섯 칸짜리 한 덩어리 */
+KEY['us:FWONK']=({S,o})=>{const h=o.hx,e=qi(h.at),Y0=2000+ +h.at.slice(2),q0=qi('1Q'+h.at.slice(2)),B=v=>f(v/1e3),v=(k,a,b)=>{let t=0;for(let i=a;i<=b;i++)t+=(S[k][i]||0)/1e6;return t},an=y=>{const a=qi('1Q'+String(y).slice(2)),b=Math.min(a+3,e);return[v('f1',a,b),v('mo',a,b)]},ttm=v('f1',e-3,e)+v('mo',e-3,e),fy=Object.keys(h.yr),ny=fy[0];
+ return{h:`${ny}년 치는 계약만 벌써 ${B(h.yr[ny])} bil USD, 최근 1년 매출의 ${pct(h.yr[ny]/ttm*100)}`,u:'bil USD',lg:[['포뮬러원 매출',YL],['모토GP 매출',OR],['계약된 매출',BL],['전해 말 계약분','#fff']],still(W){const m=W<500,y0=m?2022:2018,[b0,b1,bt]=h.blk,n=b1-y0+1,w=(W-4)/n,g=m?3:7,top=m?64:64,bot=m?300:380,H=bot+(m?46:56),mx=Math.max(ttm,...[2025].map(y=>an(y)[0]+an(y)[1]))*1.08,k=(bot-top)/mx,X=y=>2+(y-y0)*w;let s='';
+  s+=`<defs><pattern id="f1h" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="9" height="9" fill="#2c4a68"/><rect width="4.5" height="9" fill="${BL}"/></pattern></defs>`;
+  const L=(y,t)=>T(X(y)+w/2,bot+(m?18:24),m?"'"+String(y).slice(2):y,m?12.5:16,'#fff'),sg=(x,ww,vv,yy,t)=>R(x,yy-vv*k,ww,vv*k,'url(#f1h)',` stroke="${BL}" stroke-width="2"`+dt(t));
+  for(let y=y0;y<=Y0;y++){const[a,c]=an(y),x=X(y)+g/2,ww=w-g;s+=R(x,bot-a*k,ww,a*k,YL,dt(`${y}년${y==Y0?' 9월까지':''}<br>포뮬러원 ${B(a)}${c?`<br>모토GP ${B(c)}`:''}`));if(c)s+=R(x,bot-(a+c)*k,ww,c*k,OR);let tt=a+c;if(y==Y0){s+=sg(x,ww,h.rest,bot-tt*k,`${y}년 남은 석 달<br>계약된 매출 ${B(h.rest)}`);tt+=h.rest}
+   s+=T(x+ww/2,bot-tt*k-8,B(tt),m?14.5:20,y==Y0?BL:YL);if(h.pre[y])s+=HL(x-1,bot-h.pre[y]*k,x+ww+1,bot-h.pre[y]*k,'#10151b',m?6:8)+HL(x-1,bot-h.pre[y]*k,x+ww+1,bot-h.pre[y]*k,'#fff',m?3:4)+T(x+ww/2,bot-h.pre[y]*k+(m?17:22),B(h.pre[y]),m?13:17,INK);s+=L(y)}
+  fy.forEach(y=>{const x=X(+y)+g/2,ww=w-g,vv=h.yr[y];s+=sg(x,ww,vv,bot,`${y}년<br>계약된 매출 ${B(vv)}`)+T(x+ww/2,bot-vv*k-8,B(vv),m?14.5:20,BL)+L(y)});
+  const nb=b1-b0+1,av=bt/nb,x=X(b0)+g/2,ww=w*nb-g;s+=sg(x,ww,av,bot,`${b0}~${b1}년<br>합계 ${B(bt)}, 한 해 평균 ${B(av)}`)+T(x+ww/2,bot-av*k-(m?26:34),m?`5년 합 ${B(bt)}`:`5년 합계 ${B(bt)}`,m?16:22,BL)+T(x+ww/2,bot-av*k-8,`한 해 평균 ${B(av)}`,m?13:17,'#fff')+T(x+ww/2,bot+(m?18:24),m?`'${String(b0).slice(2)}~'${String(b1).slice(2)}`:`${b0}~${b1}`,m?12.5:16,'#fff')+T(x+ww,bot+(m?38:48),`그 뒤 ${B(h.aft)} 더`,m?13:17,BL,'end');
+  const xd=X(Y0+1);s+=HL(xd,m?26:30,xd,bot,'#8A97A3',2,'5 5')+T(xd-6,m?20:22,'지난 매출',m?13:18,YL,'end')+T(xd+6,m?20:22,'앞으로 들어올 돈',m?13:18,BL,'start')+HL(0,bot,W,bot);
+  return{s,h:H}}}};
 /* 실적 한 장: 매출 막대 안에 영업이익, 아래로 매출 YoY 와 영업이익률 */
 const FIN=(R,O,Y,M,u,nm)=>(a,b,W)=>{const g=grd(W,a,b),h=g.m?230:300,lo=Math.min(0,...cut(O,g)),Z=sc(lo,Math.max(...cut(R,g)),24,lo<0?h-16:h);let s='',lb='';for(let i=a;i<=b;i++){const v=R[i],o=O[i],x=g.x(i),w=g.sw;if(!N0(v)){const t=f(v/u[0]);s+=HB(i,x-w*.46,Z(v),w*.92,Z(0)-Z(v),'#3f6f9f');if(+t)lb+=T(x,Z(v)-5,t,szq(g,i,t,w*.88,15))}if(!N0(o)){const y=Math.min(Z(o),Z(0)),H=Math.abs(Z(o)-Z(0));s+=HB(i,x-w*.3,y,w*.6,H,o<0?OR:YL)}}
  s+=lb+HL(10,Z(0),W-10,Z(0));let y=h+(g.m?22:32);const r=(n,V,c)=>{const rh=g.m?74:92,cl=v=>Math.max(-100,Math.min(200,v)),q0=sc(cl(Math.min(...cut(V,g))),cl(Math.max(...cut(V,g))),y+26,y+rh-14),q=ln(V,v=>q0(cl(v)),c,g,pct,{sz:g.m?10.5:12});s+=T(10,y,n,g.m?14:19,c,'start')+q.s+q.l;y+=rh+(g.m?22:30)};r('매출 YoY',Y,BL);r(nm+'률',M,YL);
