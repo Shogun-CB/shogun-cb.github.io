@@ -215,7 +215,7 @@ def capex_us(cik, tag):
     return {q: v for q, v in got.items() if qn(q) >= 0}
 
 
-def deep(c, out, pts, d, inv, px, capex, today):
+def deep(c, out, pts, d, inv, px, capex, today, old=None):
     """사람이 정리한 설명·공시에서 옮긴 숫자(s)에, 매일 받는 숫자(auto)를 얹는다. N = 오늘이 든 분기까지."""
     o = json.loads((HERE / f"deep/{c['k'].replace(':', '-')}.json").read_text(encoding="utf-8"))
     for _, blocks in o["sections"]:                         # 사업 그림은 회사마다 따로 그린 deep/회사.html
@@ -280,6 +280,10 @@ def deep(c, out, pts, d, inv, px, capex, today):
     eps = sum(e["actual"] for e in e4) if len(e4) == 4 else fc["ni"] / (a["m"] / a["p"]) if fc.get("ni") and a.get("p") else o.get("eps")
     if o.get("eps_at") and e4 and e4[-1].get("period") == o["eps_at"]["after"]:      # 새 분기 EPS가 아직 자료에 안 들어온 동안만
         eps = o["eps_at"]["v"]
+    for x in ("px", "per", "psr", "pop"):                    # 분기가 바뀌면 지난 분기 마지막 값을 어제 화면에서 이어받는다
+        for i, v in enumerate(((old or {}).get("s") or {}).get(x) or []):
+            if x in S and i < N - 1 and S[x][i] is None:
+                S[x][i] = v
     if out.get("px") and "px" in S:
         S["px"][N - 1] = out["px"]["p"]
         if "per" in S:
@@ -296,7 +300,7 @@ def deep(c, out, pts, d, inv, px, capex, today):
     for name, pk, _ in o.get("peers", []):
         r, p = (line(d["fin"][pk]["points"], i, N) for i in (1, 2))
         o["val"].append([name, end(yoy(r)), end(rat(p, r)), per_next(d["ann"].get(pk), px.get(pk), today, adr(pk))])
-    used = set(re.findall(r'"(\w+)"|\{(\w+)\|', json.dumps([o["sections"], o.get("stacks")])))
+    used = set(re.findall(r'"(\w+)"|\{(\w+)\|', json.dumps([o["sections"], o.get("stacks"), o.get("core")])))
     used = {x for t in used for x in t}
     js = (HERE / "key.js").read_text(encoding="utf-8").split(f"KEY['{k}']=", 1)[-1].split("\nKEY['", 1)[0]      # 그 회사 핵심 차트가 쓰는 숫자
     used |= set(re.findall(r"\bS\.(\w+)|'(cx\d)'", js) and [x or y for x, y in re.findall(r"\bS\.(\w+)|'(cx\d)'", js)])
@@ -323,7 +327,7 @@ def split(s, n, names):
 
 
 # ── 회사 하나 ──────────────────────────────────────────────────
-def company(c, d, px, inv, names, capex, today):
+def company(c, d, px, inv, names, capex, today, old=None):
     global YR
     YR = 2 if c.get("half") else 4
     k = c["k"]
@@ -331,7 +335,7 @@ def company(c, d, px, inv, names, capex, today):
     pts = [p for p in fin["points"] if qn(p[0]) is not None and p[1] is not None]
     n = max(qn(p[0]) for p in pts) + 1
     out = {"k": k, "name": c.get("name") or names[k][0], "desc": c.get("desc") or d["descKo"].get(k, ""), "cur": fin["cur"], "n": n,
-           "rev": line(pts, 1, n), "third": c["third"], **({"half": 1} if c.get("half") else {})}
+           "rev": line(pts, 1, n), "third": c["third"], "g": c["g"], **({"ai": 1} if c.get("ai") else {}), **({"half": 1} if c.get("half") else {})}
     if c["by"] == "deep":                # 분기 자료가 어닝사무라이에 없으면 deep/회사.json 의 stacks["seg"]·s 에서 읽는다
         o = json.loads((HERE / f"deep/{k.replace(':', '-')}.json").read_text(encoding="utf-8"))
         L = [(x[0], o["s"][x[1]]) for x in o["stacks"]["seg"]]
@@ -365,7 +369,7 @@ def company(c, d, px, inv, names, capex, today):
     if nxt:
         out["next"] = min(nxt)
     if (HERE / f"deep/{k.replace(':', '-')}.json").exists():
-        out["deep"] = deep(c, out, pts, d, inv, px, capex, today)
+        out["deep"] = deep(c, out, pts, d, inv, px, capex, today, old)
     return out
 
 
@@ -400,7 +404,7 @@ def main():
     cos, bad = [], 0
     for c in cfg:
         try:
-            o = company(c, d, px, inv, names, capex, today)
+            o = company(c, d, px, inv, names, capex, today, (prev.get(c["k"]) or {}).get("deep"))
             if c["k"] in prev and prev[c["k"]]["n"] > o["n"]:
                 raise ValueError("분기가 지난번보다 줄었음")
         except Exception as e:                          # 한 회사가 깨져도 나머지는 갱신, 그 회사는 지난번 화면 그대로
