@@ -357,6 +357,9 @@ def deep(c, out, pts, d, inv, px, capex, today, old=None):
     ey = HERE / f"eye/{k.replace(':', '-')}.json"
     if ey.exists():
         used |= set(re.findall(r'"k":\s*"(\w+)"|\{(\w+)\|', ey.read_text(encoding="utf-8")) and [x or y for x, y in re.findall(r'"k":\s*"(\w+)"|\{(\w+)\|', ey.read_text(encoding="utf-8"))])
+    bp = HERE / f"base/{k.replace(':', '-')}.json"
+    if bp.exists():
+        used |= set(re.findall(r'"k":\s*"(\w+)"', bp.read_text(encoding="utf-8")))
     used |= {x + "y" for x in used} | set(re.findall(r"\{(\w+)\|", json.dumps(o))) | {"rev", "op", "opm", "fxq", "px"}
     used |= {x + "y" for x in used}
     o["s"], o["N"] = {x: v for x, v in S.items() if x in used}, N
