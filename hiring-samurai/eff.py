@@ -17,6 +17,9 @@ KRX, AUD, OUT = os.path.join(RAW, "krx.json.gz"), os.path.join(RAW, "audit.json.
 WEB = "https://dart.fss.or.kr/"
 DOWN, UP, TOP = 95, 105, 2         # 직원은 1년 전의 95% 이하 또는 105% 이상, 매출은 105% 이상. 두 배 넘게 뛴 매출은 합병·분양 때문일 때가 많아 뺀다
 SKIP = {"지주회사", "은행·카드", "보험", "증권·자산운용", "금융 기타", "부동산", "서비스·기타", "기타 IT"}
+# 이름이 같은 다른 회사가 있어 themes.json 에 이름으로 못 적는 비상장사의 업종. DART 고유번호로 적는다
+FIX = {"00658649": "건설사", "00407160": "식품", "01152975": "식품", "01501913": "물류·택배·창고", "01587649": "기계", "00891828": "방산·항공우주",
+       "01369098": "반도체 장비", "00837635": "자동차·부품", "00975403": "자동차·부품", "01141049": "건강기능식품"}
 HOLD = re.compile(r"홀딩스$|지주$|지주회사$")
 START = 2016 * 4 + 3               # 4Q16. 해×4+분기−1
 
@@ -299,7 +302,7 @@ def build():
         if a and b and grew(a, b):
             V = [ttm(q) if q <= end else None for q in Q]
             out.append(row(p, s, say(p, r), [v and v[0] for v in V], [v and v[1] for v in V], u=t, c=p["code"]))
-    N = len(out)
+    N, SAME = len(out), {nps.canon(r["Name"]) for r in R.values()}      # 상장사와 이름이 같은 비상장사는 따로 적는다
     U = collections.defaultdict(list)
     for p in P:
         if not p["code"] and p["root"] not in k.get("skip", []):
@@ -314,16 +317,17 @@ def build():
         if len(L) != 1 or mm > 23:          # 사업자번호가 다른 같은 이름은 뺀다
             continue
         p = L[0]
-        s = nps.fine(p, None, k, TH)
+        s = FIX.get(c) or nps.fine(p, None, k, TH)
         t = turn(p["v"], mm)
         if s in SKIP or HOLD.search(A["doc"][c][0]) or not t:
             continue
         r, o = [None] * len(Q), [None] * len(Q)
         for e, v in F.items():
             i = int(e[:4]) * 4 + (int(e[5:]) - 1) // 3 - START
-            if 0 <= i < len(Q):
+            if 0 <= i < len(Q) and v[0] > 0:             # 매출이 아직 없던 해는 비운다
                 r[i], o[i] = v
-        out.append(row(p, s, say(p, None), r, o, u=t, d=c))
+        w = say(p, None)
+        out.append(row(p, s, w + "(비상장)" * (nps.canon(w) in SAME), r, o, u=t, d=c))
     had = json.load(open(OUT, encoding="utf-8"))["co"] if os.path.exists(OUT) else []
     if len(out) < len(had) * .4:
         sys.exit(f"회사가 {len(had)}곳에서 {len(out)}곳으로 줄어 올리지 않음")
