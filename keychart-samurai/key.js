@@ -315,6 +315,35 @@ KEY['us:LYV']=({S,o})=>{const F=S.fan,e=end(F),fy=o.hx.fy,now=[0,1,2,3].reduce((
   const H=cy+(m?34:44);let i=0;c.forEach((q,j)=>{const r=(k0+j)*d;for(let z=0;z<q;z++,i++){const a=Math.PI*(1-(z+.5)/q),g=G.find(g=>i*100+50<g[2]+50)||G.at(-1),X=cx+r*Math.cos(a),Y=cy-r*Math.sin(a),k=off.has(g[0]);s+=`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${(d*.41).toFixed(1)}" fill="${k?'#2a3540':g[1]}"${dt(g[3]=='2020년'?`코로나로 멈춘 2020년<br>팬 ${ek(fy[2020])} 명뿐`:`${g[3]}에 채운 자리<br>팬 ${ek(g[2])} 명`)}/>`}});
   const w=(k0-.75)*d;s+=`<path d="M${cx-w} ${cy+(m?26:34)}L${cx-w*.72} ${cy-w*.42}H${cx+w*.72}L${cx+w} ${cy+(m?26:34)}Z" fill="#2a3540" stroke="#4a5b69" stroke-width="2"/>`+T(cx,cy+(m?8:10),'무대',m?17:28,'#fff');
   return{s,h:H}}}};
+//@jp:7550
+/* 젠쇼: 접시(하마즈시)와 덮밥 그릇(스키야)을 매출만큼 쌓아 올림. 한 장·한 그릇 = 10 bil JPY */
+KEY['jp:7550']=({o,cy,u})=>{const h=o.hx,ys=yrs(h.hama),A=ys.map(y=>cy(y,h.hama[y])),B=ys.map(y=>h.suki[y]?cy(y,h.suki[y]):null),mA=ys.map(y=>h.hamap[y]*1e11/h.hama[y]),mB=ys.map(y=>h.suki[y]?h.sukip[y]*1e11/h.suki[y]:null),U=u([...A,...B]),e=ys.length-1,o1=cy(ys[e],1e10)/U[0],win=ys.findIndex((_,i)=>!N0(B[i])&&A[i]>B[i]);
+ return{h:`하마즈시 매출 10년 새 ${f(A[e]/A[0])}배, ${win>0?ys[win].slice(0,4)+'년에 스키야를 넘음':'스키야 추격'}`,u:'일본 매출, 3월 결산, '+U[1],lg:[['하마즈시',OR],['스키야',YL]],still(W,off){const m=W<500,n=ys.length,sw=(W-(m?0:8))/n,ph=m?8.6:12.4,top=m?34:46,bot=top+28*ph;let s='',t='';
+  const plate=(x,y,w,c,k)=>`<path d="M${x-w/2} ${y-ph*.78}H${x+w/2}L${x+w*.3} ${y-ph*.12}H${x-w*.3}Z" fill="${c}"/>`,bowl=(x,y,w,c)=>`<path d="M${x-w/2} ${y-ph*.86}H${x+w/2}Q${x+w*.42} ${y-ph*.1} ${x+w*.2} ${y-ph*.08}H${x-w*.2}Q${x-w*.42} ${y-ph*.1} ${x-w/2} ${y-ph*.86}Z" fill="${c}"/>`;
+  ys.forEach((y,i)=>{const cx=(m?0:4)+(i+.5)*sw,two=!N0(B[i]),w=sw*(m?.43:.42),show=[[A[i],OR,'하마즈시',plate,mA[i]],[B[i],YL,'스키야',bowl,mB[i]]].filter(q=>!off.has(q[2])&&!N0(q[0]));
+   show.forEach(([v,c,nm,dr,mg],j)=>{const x=two&&show.length==2?cx+(j?1:-1)*sw*.235:cx,k=v/cy(y,1e10),full=Math.floor(k),rest=k-full;for(let q=0;q<full;q++)s+=dr(x,bot-q*ph,w,q%2?c:(c==YL?'#e0b200':'#c9621f'));const H=k*ph;const pt=rest>.1;if(pt)s+=`<g opacity="${.25+rest*.5}">${dr(x,bot-full*ph,w,c)}</g>`;
+    const tt=f(v/U[0]);t+=T(x,bot-(full+(pt?1:0))*ph-(m?3:5),tt,m?(i==e?12.5:10):(i==e?21:16),c);
+    s+=`<rect x="${x-w/2}" y="${bot-H}" width="${w}" height="${H}" fill="transparent"${dt(`${y.slice(0,4)}년 ${+y.slice(5)}월 결산 ${nm}<br>매출 ${tt} ${U[1]}<br>경상이익률 ${pct(mg)}`)}/>`;
+    });
+   t+=T(cx,bot+(m?16:24),m?y.slice(2,4)+'년':y.slice(0,4)+'년',m?10.5:16,'#dfe5ea');
+   if(!off.has('하마즈시'))t+=T(cx,bot+(m?56:76),pct(mA[i]),m?10.5:17,OR);if(two&&!off.has('스키야'))t+=T(cx,bot+(m?74:101),pct(mB[i]),m?10.5:17,YL)});
+  s+=HL(0,bot+1,W,bot+1,'#4a5b69',2);t+=T(m?2:14,bot+(m?38:50),'경상이익률',m?12.5:17,'#fff','start');t+=T(m?2:14,m?16:24,`접시·그릇 하나 = ${f(o1)} ${U[1]}`,m?12.5:18,'#fff','start');
+  return{s:s+t,h:bot+(m?82:110)}}}};
+
+//@jp:7747
+/* 아사히인텍: 나라마다 혈관 하나. 굵기 = 분기 매출, 가운데 철사 */
+KEY['jp:7747']=({S,u,cv})=>{const L=[['중국','cn',YL],['미국','us',BL],['유럽','eu',GN],['일본','jp',OR],['그 밖 나라','ot',PU]].map(l=>[...l,cv(S[l[1]])]),U=u(L[0][3]),e=end(L[0][3]),a0=Math.max(0,L[0][3].findIndex(v=>!N0(v))),r=q=>L[q][3][e]/L[q][3][e-40>=0?e-40:a0],EV={us:[[qi('3Q18'),'직접 판매 시작']],eu:[[qi('1Q21'),'독일 직접 판매']]};
+ return{h:`10년 새 중국 ${f(r(0))}배, 미국 ${f(r(1))}배. 일본은 ${f(r(3))}배`,u:'관 굵기 = 분기 매출, '+U[1],lg:L.map(l=>[l[0],l[2]]),a0,draw(a,b,W,off){const g=grd(W,a,b),m=g.m,V=L.filter(l=>!off.has(l[0])),mx=V.map(l=>Math.max(...cut(l[3],g))),tot=mx.reduce((x,y)=>x+y,0),px=(m?175:270)/tot,gap=m?33:42;let y=4,s='',t='';
+  V.forEach((l,j)=>{const H=mx[j]*px,c=y+gap+H/2,I=[];for(let i=a;i<=b;i++)if(!N0(l[3][i]))I.push(i);if(!I.length){y+=gap;return}
+   const X=i=>g.x(i),h=i=>Math.max(1.5,l[3][i]*px/2),up=I.map(i=>[X(i),c-h(i)]),dn=I.map(i=>[X(i),c+h(i)]).reverse(),x0=X(I[0])-g.sw*.5,x1=X(I.at(-1))+g.sw*.5,cur=P=>P.map((p,q)=>q?`C${(P[q-1][0]+p[0])/2} ${P[q-1][1]} ${(P[q-1][0]+p[0])/2} ${p[1]} ${p[0]} ${p[1]}`:`L${p[0]} ${p[1]}`).join('');
+   s+=`<path d="M${x0} ${up[0][1]}${cur(up)}L${x1} ${up.at(-1)[1]}V${dn[0][1]}${cur(dn)}L${x0} ${dn.at(-1)[1]}Z" fill="${l[2]}" stroke="${l[2]}" stroke-width="${m?2:3}" stroke-linejoin="round"/>`;
+   s+=`<path d="M${x0} ${c}H${x1}" stroke="#0f1419" stroke-width="${m?1.6:2.4}" fill="none"/><path d="M${x1-(m?26:46)} ${c}H${x1-3}" stroke="#fff" stroke-width="${m?4:6}" stroke-dasharray="${m?'1.6 1.2':'2.4 1.6'}"/>`;
+   for(const i of I)s+=`<rect class="hl" data-k="${i}" data-f="transparent" x="${X(i)-g.sw/2}" y="${c-h(i)}" width="${g.sw}" height="${h(i)*2}" fill="transparent"/>`;
+   const st=m?8:4;I.forEach(i=>{const last=i==I.at(-1);if(!last&&(I.at(-1)-i)%st&&g.sw<34)return;const tt=f(l[3][i]/U[0]),z=last?(m?14:20):(m?11:14),hw=tt.length*z*.3;t+=T(Math.min(W-hw-2,Math.max(hw+2,X(i))),c-h(i)-(m?4:6),tt,z,last?l[2]:'#fff')});
+   t+=T(10,y+(m?14:17),l[0],m?14:19,l[2],'start');
+   for(const[i,n]of EV[l[1]]||[])if(i>=a&&i<=b)t+=`<path d="M${X(i)} ${y+(m?17:20)}V${c-h(i)-(l[1]=='us'?(m?17:22):2)}" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/>`+T(X(i),y+(m?14:17),n,m?11.5:15,'#fff',m?'middle':'middle');
+   y+=gap+H});
+  return{s:s+t,h:y+(m?6:10),tip:i=>ql(i)+' 매출 ('+U[1]+')'+L.map(l=>row(l[0],N0(l[3][i])?'—':f(l[3][i]/U[0])+(i>=YR&&l[3][i-YR]?' <small>'+pct((l[3][i]/l[3][i-YR]-1)*100)+'</small>':''),l[2])).join('')}}}};
 /* 실적 한 장: 매출 막대 안에 영업이익, 아래로 매출 YoY 와 영업이익률 */
 const FIN=(R,O,Y,M,u,nm)=>(a,b,W)=>{const g=grd(W,a,b),h=g.m?230:300,lo=Math.min(0,...cut(O,g)),Z=sc(lo,Math.max(...cut(R,g)),24,lo<0?h-16:h);let s='',lb='';for(let i=a;i<=b;i++){const v=R[i],o=O[i],x=g.x(i),w=g.sw;if(!N0(v)){const t=f(v/u[0]);s+=HB(i,x-w*.46,Z(v),w*.92,Z(0)-Z(v),'#3f6f9f');if(+t)lb+=T(x,Z(v)-5,t,szq(g,i,t,w*.88,15))}if(!N0(o)){const y=Math.min(Z(o),Z(0)),H=Math.abs(Z(o)-Z(0));s+=HB(i,x-w*.3,y,w*.6,H,o<0?OR:YL)}}
  s+=lb+HL(10,Z(0),W-10,Z(0));let y=h+(g.m?22:32);const r=(n,V,c)=>{const rh=g.m?74:92,cl=v=>Math.max(-100,Math.min(200,v)),q0=sc(cl(Math.min(...cut(V,g))),cl(Math.max(...cut(V,g))),y+26,y+rh-14),q=ln(V,v=>q0(cl(v)),c,g,pct,{sz:g.m?10.5:12});s+=T(10,y,n,g.m?14:19,c,'start')+q.s+q.l;y+=rh+(g.m?22:30)};r('매출 YoY',Y,BL);r(nm+'률',M,YL);
