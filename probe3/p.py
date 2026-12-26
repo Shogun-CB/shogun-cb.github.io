@@ -223,10 +223,35 @@ def lobby(d, raw):
     d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
 
 def jp():
-    import sys,json,os;sys.path.insert(0,os.path.abspath("tech-samurai"));os.chdir("tech-samurai")
-    import industry as A
-    d,raw={},{};A.cnpower(d,raw);print("JSON"+json.dumps([d,raw["cnpower"]],ensure_ascii=False,separators=(",",":")))
-    del raw["cnpower"]["2026-11"];e=json.dumps(d);A.cnpower(d,raw);print("again",e==json.dumps(d))
+    import json,os,re,time,collections,urllib.request
+    H={"Authorization":"Bearer "+os.environ["GH_TOKEN"],"User-Agent":"tech-samurai","Content-Type":"application/json"}
+    def gq(q,after=None):
+        s='query($q:String!,$a:String){search(query:$q,type:ISSUE,first:50,after:$a){issueCount nodes{... on PullRequest{comments(first:25){nodes{author{login} bodyText}} reviews(first:10){nodes{author{login} state bodyText}}}}}}'
+        for i in range(4):
+            try:
+                j=json.load(urllib.request.urlopen(urllib.request.Request("https://api.github.com/graphql",json.dumps({"query":s,"variables":{"q":q,"a":after}}).encode(),H),timeout=60))
+                if j.get("data") and j["data"].get("search"): return j["data"]["search"]
+                print("ERR",str(j)[:200])
+            except Exception as e: print("EXC",repr(e)[:150])
+            time.sleep(8)
+        return {"issueCount":0,"nodes":[]}
+    B=["coderabbitai","chatgpt-codex-connector","greptile-apps","claude","cursor","gemini-code-assist","devin-ai-integration","copilot-pull-request-reviewer"]
+    for m in ("2025-11","2026-11"):
+        for b in B:
+            c=collections.Counter();n=0;rv=0;pat=collections.Counter()
+            for dy in ("05","12","19","26"):
+                for q in ("commenter:%s[bot]"%b,):
+                    s=gq("is:pr %s created:%s-%sT09:00:00Z..%s-%sT%s:59Z"%(q,m,dy,m,dy,"09:20"))
+                    for x in s["nodes"]:
+                        if not x: continue
+                        n+=1
+                        r=[z for z in x["reviews"]["nodes"] if z["author"] and z["author"]["login"]==b]
+                        k=[z for z in x["comments"]["nodes"] if z["author"] and z["author"]["login"]==b]
+                        if r: rv+=1; continue
+                        t=" ".join((k[0]["bodyText"] if k else "(댓글 못 찾음)").split())
+                        pat[re.sub(r"[0-9a-f]{7,}|\d+","#",t)[:90]]+=1
+            print("==",m,b,"표본",n,"리뷰 있음",rv,"리뷰 없이 댓글만",n-rv)
+            for p,v in pat.most_common(7): print("    ",v,p)
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
