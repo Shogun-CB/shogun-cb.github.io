@@ -76,7 +76,7 @@ let YR=4;const ql=i=>i%YR+1+(YR==4?'Q':'H')+(16+Math.floor(i/YR)),N0=v=>v==null,
 const f=(v,d=1)=>{const a=Math.abs(v);return(v<0?'−':'')+(a>=9.95?Math.round(a).toLocaleString():a.toFixed(d))};
 /* 막대 위 글자: 칸 폭에 맞춘 크기 */
 const fit=(sz,sw,L)=>Math.min(sz,sw*(L.some(t=>t.includes(','))?.94:1.03)/(Math.max(1,...L.map(t=>t.length))*.56));
-const yoyOf=S=>S.map((v,i)=>!N0(v)&&S[i-YR]>0?(v/S[i-YR]-1)*100:null);
+const yoyOf=S=>S.map((v,i)=>!N0(v)&&S[i-YR]>0&&v<S[i-YR]*21?(v/S[i-YR]-1)*100:null);
 const COL=['#FFCB05','#ED7D31','#5B9BD5','#6FB59A','#B58BD9','#E58A9B'],GRAY='#A9B4BF',OLD='#5d6b78';
 const T3={inv:['재고','재고 ÷ 분기 매출 (%)'],ord:['수주잔고','수주잔고 ÷ 최근 1년 매출 (배)'],opi:['영업이익','영업이익률 (%)']};
 /* 받침에 맞는 조사 */

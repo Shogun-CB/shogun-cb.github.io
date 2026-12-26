@@ -286,7 +286,7 @@ def deep(c, out, pts, d, inv, px, capex, today, old=None):
     N = max(n, (int(today[2:4]) - B0) * YR + (int(today[5:7]) - 1) * YR // 12 + 1)
     arr = lambda m: [m.get(ql(i)) for i in range(N)]
     rat = lambda a, b, m=100: [x / y * m if x is not None and y else None for x, y in zip(a, b)]
-    yoy = lambda a: [(a[i] / a[i - YR] - 1) * 100 if i >= YR and a[i] is not None and (a[i - YR] or 0) > 0 else None for i in range(N)]
+    yoy = lambda a: [(a[i] / a[i - YR] - 1) * 100 if i >= YR and a[i] is not None and (a[i - YR] or 0) > 0 and a[i] < a[i - YR] * 21 else None for i in range(N)]
     ttm = lambda a: [sum(a[i - YR + 1:i + 1]) if i >= YR - 1 and None not in a[i - YR + 1:i + 1] else None for i in range(N)]
     end = lambda a: next((v for v in reversed(a) if v is not None), None)
     S = {x: v if qn(next(iter(v))) is None else arr(v) for x, v in o["s"].items()}      # 분기가 아닌 시점 이름은 그대로 둔다

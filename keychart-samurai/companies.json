@@ -66,5 +66,7 @@
  {"k": "jp:6501", "by": "seg", "third": "opi", "img": "6501-grid", "desc": "전력망·철도·디지털", "names": {"모빌리티": "철도", "디지털 시스템 & 서비스": "디지털", "커넥티브 인더스트리": "산업·빌딩 설비"}, "g": "그밖", "ai": 1},
  {"k": "us:GOOG", "by": "seg", "third": "opi", "img": "GOOG-tpu", "desc": "검색·클라우드", "g": "그밖", "ai": 1},
  {"k": "us:AMZN", "by": "seg", "third": "opi", "img": "AMZN-datacenter", "desc": "쇼핑·클라우드", "names": {"아마존 웹 서비스(AWS)": "클라우드(AWS)"}, "g": "그밖", "ai": 1},
- {"k": "us:PLTR", "by": "seg", "third": "opi", "img": "PLTR-gotham", "desc": "데이터 분석 소프트웨어", "g": "그밖", "ai": 1}
+ {"k": "us:PLTR", "by": "seg", "third": "opi", "img": "PLTR-gotham", "desc": "데이터 분석 소프트웨어", "g": "그밖", "ai": 1},
+ {"k": "us:TGTX", "by": "geo", "third": "opi", "img": "TGTX-card", "desc": "다발성경화증 주사", "g": "바이오"},
+ {"k": "us:ARQT", "by": "seg", "third": "opi", "img": "ARQT-card", "desc": "바르는 피부약", "names": {"조리브 크림 0.3": "조리브 크림 0.3%", "조리브 크림 0.15": "조리브 크림 0.15%"}, "g": "바이오"}
 ]

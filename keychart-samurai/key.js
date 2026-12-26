@@ -431,6 +431,46 @@ KEY['us:EXEL']=({S,o})=>{const V=S.pro,e=end(V),A=o.hx.ap,NX=o.hx.nx,C=[BL,GN,PU
  s+=T(W-2,m?36:36,NX[1][1],m?13:17,OR,'end')+T(W-2,m?52:58,NX[1][2],m?14:19,OR,'end');
  s+=HL(0,h,W,h);for(let y=2016;y<=2030;y+=2)s+=T(Math.max(m?16:20,X(y+.5)),h+(m?18:24),m?"'"+(y-2000):y,m?13:17,'#fff');
  return{s,h:h+(m?22:30)}}}};
+//@us:TGTX
+/* TG테라퓨틱스: 해마다 수액 봉지 하나. 안에 찬 약이 그해 미국 매출(분기마다 한 층), 흰 점선은 그해 1월 회사 전망, 주황 눈금은 올려 잡은 전망 */
+KEY['us:TGTX']=({S,o})=>{const V=S.us,G=o.hx.g,e=end(V),y1=2016+(e>>2),ys=[3,2,1,0].map(d=>y1-d),mil=v=>v/1e6,Q=y=>[0,1,2,3].map(q=>{const v=V[(y-2016)*4+q];return N0(v)?null:mil(v)}),sum=y=>Q(y).reduce((a,v)=>a+(v||0),0),g=y=>G[y]||null,last=y=>g(y)?.at(-1)[1],full=y=>!Q(y).some(N0),tot=y=>full(y)?sum(y):Math.max(sum(y),last(y)||0),C=['#2f5f8f','#437fb8','#5B9BD5','#8dbbe4'],CY=['#a88a1c','#cfa80f','#FFCB05','#FFCB05'],yl=ys.filter(y=>g(y)).at(-1),mx=Math.max(...ys.map(tot))*1.04;
+ return{h:g(y1)?`${y1}년 전망, ${pc(g(y1)[0][1])}에서 ${pc(last(y1))}까지 상향`:`${y1}년 지금까지 ${pc(sum(y1))}`,u:'미국 매출, mil USD',lg:[['1월에 낸 회사 전망','#fff'],['올려 잡은 전망',OR],['4분기 회사 전망','#6d5a14']],still(W,off){const m=W<500,H=m?300:380,cw=W/4,bw=m?cw*.76:124,top=m?58:74,fn=m?14:24,bot=top+H,Y=v=>bot-v/mx*(H-(m?26:34));let s='';
+  ys.forEach((y,j)=>{const cx=m?(j+.5)*cw:j*cw+68,x=cx-bw/2,r=m?8:14,id='tgb'+j,now=y==y1,P=now?CY:C,f0=g(y);
+   const sh=`M${x+r*1.6} ${top-(m?9:14)}H${x+bw-r*1.6}Q${x+bw} ${top-(m?9:14)} ${x+bw} ${top+r}V${bot-r*.4}Q${x+bw} ${bot+4} ${x+bw*.8} ${bot+fn*.5}L${cx+(m?5:9)} ${bot+fn}H${cx-(m?5:9)}L${x+bw*.2} ${bot+fn*.5}Q${x} ${bot+4} ${x} ${bot-r*.4}V${top+r}Q${x} ${top-(m?9:14)} ${x+r*1.6} ${top-(m?9:14)}Z`,tb=top-(m?9:14),lc=now?'#a88a1c':'#2f5f8f';
+   s+=`<path d="M${cx} 6V${tb-(m?16:22)}q0 ${m?6:9} ${m?6:8} ${m?6:9}" fill="none" stroke="#8A97A3" stroke-width="${m?2:3}"/><path d="M${cx-bw*.26} ${tb+1}V${tb-(m?16:22)}H${cx+bw*.26}V${tb+1}Z" fill="#33424f" stroke="#c9d2d9" stroke-width="${m?1.5:2}"/><rect x="${cx-bw*.1}" y="${tb-(m?12:16)}" width="${bw*.2}" height="${m?5:8}" rx="${m?2.5:4}" fill="${BG}"/><path d="M${cx} 6V${tb-(m?9:12)}" stroke="#8A97A3" stroke-width="${m?2:3}"/>`;
+   const dc=bot+fn,dh=m?14:24,dw=m?9:15;s+=`<rect x="${cx-dw/2}" y="${dc}" width="${dw}" height="${dh}" rx="3" fill="#24313c" stroke="#c9d2d9" stroke-width="1.5"/><rect x="${cx-dw/2+1.5}" y="${dc+dh*.6}" width="${dw-3}" height="${dh*.34}" fill="${now?YL:BL}"/><circle cx="${cx}" cy="${dc+dh*.32}" r="${m?1.6:2.6}" fill="${now?YL:BL}"/><rect x="${cx-1.5}" y="${dc+dh}" width="3" height="${m?8:12}" fill="${now?YL:BL}"/><defs><clipPath id="${id}"><path d="${sh}"/></clipPath></defs>`;
+   s+=`<g clip-path="url(#${id})">`+R(x,tb,bw,H+40,'#24313c')+R(x,bot,bw,fn+2,lc);let b=0,lb='';
+   Q(y).forEach((v,q)=>{let est=0;if(N0(v)){if(!now||!last(y)||b>=last(y)||q<3)return;v=last(y)-b;est=1}const y0=Y(b+v),h=Y(b)-y0;s+=`<rect x="${x}" y="${y0}" width="${bw}" height="${h}" fill="${est?(off.has('4분기 회사 전망')?'#24313c':'#6d5a14'):P[q]}" stroke="${BG}" stroke-width="1.2"${dt(`${q+1}Q${y%100}${est?' 회사 전망에서 남은 몫':''}<br>미국 매출 ${pc(v)} mil USD`)}/>`;const A0=f0&&!off.has('1월에 낸 회사 전망')?Y(f0[0][1]):-9,hit=A0>y0&&A0<y0+h&&Math.abs(A0-y0-h/2)<(m?10:13),yc=hit?(A0-y0>y0+h-A0?(y0+A0)/2:(A0+y0+h)/2):y0+h/2;if(h>(m?13:17))lb+=T(cx,yc+(m?4:6),m?pc(v):`${q+1}분기 ${pc(v)}`,m?12:17,est?'#fff':(q<2&&!now?'#fff':INK));b+=v});s+='</g>'+lb;
+   for(let k=1;k<9;k++)s+=HL(x,top+H*k/9,x+(m?5:9),top+H*k/9,'#8A97A3',1);
+   s+=`<path d="${sh}" fill="none" stroke="#c9d2d9" stroke-width="${m?2:3}" pointer-events="none"/>`;
+   if(f0){const a=Y(f0[0][1]);
+    if(!off.has('올려 잡은 전망'))f0.slice(1).forEach(([mo,v])=>{s+=`<path d="M${x+bw+(m?1:3)} ${Y(v)}l${m?7:12} ${m?-4:-6}v${m?8:12}Z" fill="${OR}"${dt(`${y}년 ${mo}<br>회사 전망 ${pc(v)} mil USD`)}/>`});
+    if(!off.has('1월에 낸 회사 전망')){s+=HL(x-(m?2:6),a,x+bw+(m?2:14),a,'#fff',m?2:3,'6 4');if(!m)s+=T(x+bw+15,a+22,`1월 ${pc(f0[0][1])}`,16,'#fff','start')}
+    if(!m)s+=T(x+bw+15,Y(tot(y))-12,full(y)?`실제 ${pc(sum(y))}`:`${f0.at(-1)[0]} ${pc(last(y))}`,17,full(y)?'#8dbbe4':YL,'start')}
+   else if(!m)s+=T(x+bw+15,Y(tot(y))+4,`실제 ${pc(sum(y))}`,17,'#8dbbe4','start');
+   const t=bot+(m?56:88);s+=T(cx,t,m?`${y}년`:`${y}년`,m?14:22,now?YL:'#fff');
+   if(m){s+=T(cx,t+20,f0?`1월 ${pc(f0[0][1])}`:'첫 판매',12,'#fff')+T(cx,t+38,`${full(y)||!f0?'실제':f0.at(-1)[0]} ${pc(tot(y))}`,13,now?YL:'#8dbbe4');if(f0)s+=T(cx,t+56,`+${pct((tot(y)/f0[0][1]-1)*100)}`,14,OR)}
+   else s+=T(cx,t+28,f0?`1월 전망보다 +${pct((tot(y)/f0[0][1]-1)*100)}`:'첫 판매 해',17,f0?OR:'#dfe5ea')});
+  return{s:HL(4,6,W-4,6,'#8A97A3',m?4:6)+s,h:bot+(m?118:124)}}}};
+//@us:ARQT
+/* 아르쿠티스: 제품마다 튜브에서 짜낸 크림 띠. 두께가 분기 매출, 구슬은 쓸 수 있는 병·나이가 늘어난 때 */
+KEY['us:ARQT']=({S,o})=>{const s0=qi('4Q25'),c05=S.rev.map((v,i)=>i<s0||[v,S.foam[i],S.c3[i],S.c15[i]].some(N0)?null:v-S.foam[i]-S.c3[i]-S.c15[i]),E=o.hx.ev,L=[['c3','크림 0.3%',S.c3,BL],['foam','폼',S.foam,YL],['c15','크림 0.15%',S.c15,GN],['c05','크림 0.05%',c05,OR]],e=end(S.foam),a=S.c3.findIndex(v=>!N0(v)),mil=v=>v/1e6;
+ return{h:`폼이 매출의 ${pct(S.foam[e]/S.rev[e]*100)}, 2년 만에 가장 큰 제품`,u:'분기 매출, mil USD',lg:L.map(l=>[l[1],l[3]]),still(W,off){const m=W<500,n=e-a+1,l0=m?46:140,sw=(W-l0-(m?28:46))/n,X=i=>l0+(i-a+.5)*sw,k=m?1.02:1.5,A=L.filter(l=>!off.has(l[1]));let s='',y=m?6:8;
+  A.forEach(([id,nm,V,c])=>{const f0=V.findIndex(v=>!N0(v)),pk=Math.max(...val(V).map(mil))*k,ev=E[id]||[],eh=m?(ev.length>1&&id!='c3'?40:24):34,H=Math.max(pk,m?28:44),cy=y+eh+H/2+(m?6:8),th=i=>Math.max(m?3:4,mil(V[i])*k),xs=X(f0)-sw*.5;
+   const nz=m?15:26,tw=m?30:Math.min(96,xs-nz-4),tH=m?26:42;
+   s+=`<path d="M${xs-nz} ${cy-tH/2}V${cy+tH/2}L${xs-nz*.45} ${cy+tH*.2}V${cy-tH*.2}Z" fill="#c9d2d9"/><rect x="${xs-nz*.5}" y="${cy-tH*.17}" width="${nz*.5}" height="${tH*.34}" fill="#8A97A3"/><path d="M${xs-nz-tw} ${cy-tH*.56}L${xs-nz} ${cy-tH/2}V${cy+tH/2}L${xs-nz-tw} ${cy+tH*.56}Z" fill="#fff"/><rect x="${xs-nz-tw}" y="${cy-tH*.56}" width="${m?4:8}" height="${tH*1.12}" fill="#c9d2d9"/><rect x="${xs-nz-(m?5:10)}" y="${cy-tH/2}" width="${m?3:6}" height="${tH}" fill="${c}"/>`;
+   if(!m)s+=T(xs-nz-tw/2-2,cy+6,nm.replace('크림 ',''),18,INK);
+   const I=[];for(let i=f0;i<=end(V);i++)I.push(i);let up=`M${xs} ${cy-(m?3:5)}`,dn='',px=xs,pt=m?3:5;I.forEach(i=>{const x=X(i),t=th(i)/2,mdx=(px+x)/2;up+=`C${mdx} ${cy-pt} ${mdx} ${cy-t} ${x} ${cy-t}`;px=x;pt=t});const xe=X(I.at(-1))+sw*.5,te=th(I.at(-1))/2;up+=`L${xe-4} ${cy-te}Q${xe+(m?12:22)} ${cy-te*.9} ${xe+(m?14:26)} ${cy}Q${xe+(m?12:22)} ${cy+te*.9} ${xe-4} ${cy+te}`;
+   for(let j=I.length-1;j>=0;j--){const i=I[j],x=X(i),t=th(i)/2,p=j?X(I[j-1]):xs,q=j?th(I[j-1])/2:(m?3:5),mdx=(p+x)/2;dn+=(j==I.length-1?`L${x} ${cy+t}`:'')+`C${mdx} ${cy+t} ${mdx} ${cy+q} ${p} ${cy+q}`}
+   s+=`<path d="${up}${dn}Z" fill="${c}"/>`;
+   I.forEach(i=>{const t=th(i),v=pc(mil(V[i])),x=X(i);if(i>I[0]&&t>14)s+=`<path d="M${x-sw/2} ${cy-t*.42}q${m?3:6} ${t*.42} 0 ${t*.84}" fill="none" stroke="#0f1419" stroke-opacity=".28" stroke-width="${m?1.2:2}"/>`;
+    s+=`<rect x="${x-sw/2}" y="${cy-Math.max(t,20)/2}" width="${sw}" height="${Math.max(t,20)}" fill="transparent"${dt(`${ql(i)}<br>${nm} ${v} mil USD`)}/>`;
+    if(m?(i==e||(e-i)%4==0&&t>16):t>22||i==e)s+=t>(m?14:22)?T(x+(i==e&&m?4:0),cy+(m?5:7),v,i==e?(m?16:24):(m?12:16),INK):T(xe+(m?16:30),cy+(m?5:7),v,m?14:20,c,'start')});
+   if(m){const lx=xs-nz-tw;s+=lx>70?T(lx-5,cy+5,nm,13,c,'end'):T(2,cy+tH*.56+14,nm,13,c,'start')}
+   ev.forEach(([q,t],j)=>{const i=qi(q),x=X(i),ty=y+(m?(j%2&&id!='c3'?34:16):20),z=th(i)/2,near=x>W*.7,r=m?4.5:7;s+=HL(x,ty+(m?4:6),x,cy-z,'#fff',1.5)+`<circle cx="${x}" cy="${cy-z}" r="${r}" fill="#fff" stroke="${BG}" stroke-width="2"/>`+T(near?x+(m?8:10):x-(m?6:8),ty,t,m?12:17,'#fff',near?'end':'start')});
+   y=cy+H/2+(m?14:18)});
+  for(let i=a;i<=e;i++)if((i%4==0&&(!m||e-i>1))||i==a&&!m||i==e)s+=T(X(i),y+(m?14:20),m&&i!=e?`'${ql(i).slice(2)}`:ql(i),m?11.5:16,i==e?YL:'#dfe5ea');
+  return{s,h:y+(m?22:30)}}}};
 /* 실적 한 장: 매출 막대 안에 영업이익, 아래로 매출 YoY 와 영업이익률 */
 const FIN=(R,O,Y,M,u,nm)=>(a,b,W)=>{const g=grd(W,a,b),h=g.m?230:300,lo=Math.min(0,...cut(O,g)),Z=sc(lo,Math.max(...cut(R,g)),24,lo<0?h-16:h);let s='',lb='';for(let i=a;i<=b;i++){const v=R[i],o=O[i],x=g.x(i),w=g.sw;if(!N0(v)){const t=f(v/u[0]);s+=HB(i,x-w*.46,Z(v),w*.92,Z(0)-Z(v),'#3f6f9f');if(+t)lb+=T(x,Z(v)-5,t,szq(g,i,t,w*.88,15))}if(!N0(o)){const y=Math.min(Z(o),Z(0)),H=Math.abs(Z(o)-Z(0));s+=HB(i,x-w*.3,y,w*.6,H,o<0?OR:YL)}}
  s+=lb+HL(10,Z(0),W-10,Z(0));let y=h+(g.m?22:32);const r=(n,V,c)=>{const rh=g.m?74:92,cl=v=>Math.max(-100,Math.min(200,v)),q0=sc(cl(Math.min(...cut(V,g))),cl(Math.max(...cut(V,g))),y+26,y+rh-14),q=ln(V,v=>q0(cl(v)),c,g,pct,{sz:g.m?10.5:12});s+=T(10,y,n,g.m?14:19,c,'start')+q.s+q.l;y+=rh+(g.m?22:30)};r('매출 YoY',Y,BL);r(nm+'률',M,YL);
