@@ -150,18 +150,25 @@ UA={'User-Agent':'Mozilla/5.0 (compatible; industry-data/1.0)'}
 def g(u,m='GET'):
     r=urllib.request.Request(u,headers=UA,method=m)
     return urllib.request.urlopen(r,timeout=25)
+import urllib.request,re,io
+def g(u):
+    r=urllib.request.Request(u,headers={'User-Agent':'Mozilla/5.0 (compatible; industry-data/1.0)'})
+    return urllib.request.urlopen(r,timeout=25).read()
 def jp():
-    for u in ['https://apwg.org/robots.txt','https://docs.apwg.org/robots.txt']:
-        try: print(u, g(u).read()[:500])
-        except Exception as e: print(u,e)
-    for y in range(2021,2027):
-        for q in range(1,5):
-            if (y,q)>(2026,3): break
-            for u in [f'https://docs.apwg.org/reports/apwg_trends_report_q{q}_{y}.pdf']:
-                try:
-                    r=g(u); b=r.read(); 
-                    print(y,q,r.status,r.headers.get('Last-Modified'),len(b), re.findall(rb'/(?:CreationDate|ModDate) ?\(([^)]*)\)',b)[:2])
-                except Exception as e: print(y,q,e)
+    import pypdf
+    from concurrent.futures import ThreadPoolExecutor as T
+    L=[(y,q) for y in range(2020,2027) for q in range(1,5) if (2020,4)<=(y,q)<=(2026,3)]
+    def f(a):
+        y,q=a
+        try:
+            r=pypdf.PdfReader(io.BytesIO(g(f'https://docs.apwg.org/reports/apwg_trends_report_q{q}_{y}.pdf')))
+            return re.sub(r'\s+',' ',' '.join((p.extract_text() or '') for p in r.pages[:6]))
+        except Exception as e: return 'ERR '+repr(e)
+    with T(6) as ex:
+        for a,t in zip(L,ex.map(f,L)):
+            print('=====',a,len(t),t[:80] if t[:3]=='ERR' else '')
+            for m in re.finditer(r'[Uu]nique phishing [Ww]eb ?sites',t): print('  U:',t[max(0,m.start()-100):m.end()+130])
+            for m in re.finditer(r'(observed|recorded|saw|total of|rose to|fell to|declined to|there were)[^.]{0,30}\d[\d,]{6,}[^.]{0,120}',t): print('  T:',t[max(0,m.start()-60):m.end()])
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
