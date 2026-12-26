@@ -223,22 +223,14 @@ def lobby(d, raw):
     d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
 
 def jp():
-    import urllib.request,re,json
+    import urllib.request,re
     U="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130 Safari/537.36"
     def G(u):
         try: return urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":U}),timeout=15).read().decode("utf8","replace")
         except Exception as e: return "ERR"+repr(e)[:100]
-    for u in ["https://www.nea.gov.cn/xwfb/ds_c583b2bf6d3b4ae6a67bc08d61f5ad96.json","https://www.nea.gov.cn/xwzx/ds_8f41612499e841a1ad842dbe19f9149f.json"]:
-        b=G(u); print(u,len(b),b[:200].replace("\n"," "))
-        try:
-            L=json.loads(b)["datasource"]; print(len(L),L[-1]["publishTime"],L[0].keys())
-            for x in L:
-                if "用电" in x["showTitle"] and "20250" < x["publishTime"][:5]+"0": print("  ",x["publishTime"][:10],re.sub("<[^>]+>","",x["showTitle"]),x["publishUrl"])
-        except Exception as e: print("J",repr(e)[:200])
-    for p in "20260519/fdecbf091d654d53a9db438cdc356a5c 20260715/ca1da417932c4fbfa26c0006f272d691 20260730/dfc95991857e48379d1c2493dedf5b0a".split():
-        b=G("https://www.nea.gov.cn/%s/c.html"%p); t=re.sub(r"\s+","",re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<(script|style).*?</\1>","",b)))
-        print("==",p[:8]); [print("  ",s[-300:]) for s in re.split("[。；]",t) if "互联网" in s or "数据服务" in s]
-    b=G("http://www.nea.gov.cn/2016/2016bottom.htm"); print(re.sub(r"\s+"," ",re.sub(r"<[^>]+>"," ",b))[-600:],re.findall(r'href="([^"]+)"',b))
+    for u in ['https://www.nea.gov.cn/20250418/b713f0ff6b314575923add3154070fe8/c.html', 'https://www.nea.gov.cn/20250520/e4c6d98405d9470d8d16dffe02307500/c.html', 'https://www.nea.gov.cn/20250620/3c653e5be5f64d42bfa075868e7804cd/c.html', 'https://www.nea.gov.cn/20250721/17447e95efba4071b14cb053e5bd7856/c.html', 'https://www.nea.gov.cn/20250822/3c620cf8bbe041efac6f79eb847437e7/c.html', 'https://www.nea.gov.cn/20250923/0ba16226b15041c798deaf8e9fa253f9/c.html', 'https://www.nea.gov.cn/20251023/7c306606d6cf403c9e976cfd655e4733/c.html', 'https://www.nea.gov.cn/20251121/6f2314de203b4d0b944a4ef3e644aba7/c.html', 'https://www.nea.gov.cn/20251224/0892ea6c029f43599745d0d3a5b9efaa/c.html', 'https://www.nea.gov.cn/20260317/9d1ddd561f854bf096f88edc1bbf9a1d/c.html', 'https://www.nea.gov.cn/20260420/a86eed5481c74c7ca25b969779db2e1d/c.html', 'https://www.nea.gov.cn/20260519/fdecbf091d654d53a9db438cdc356a5c/c.html', 'https://www.nea.gov.cn/20260715/ca1da417932c4fbfa26c0006f272d691/c.html', 'https://www.nea.gov.cn/20260828/5c44a0b92d9c434e949c59cb9a64b7d0/c.html', 'https://www.nea.gov.cn/20260920/bd277235282140f4b43e9e0f5f0af3d9/c.html', 'https://www.nea.gov.cn/20261023/b1ac9a8faea04deebf4c43a7dcfeef61/c.html', 'https://www.nea.gov.cn/20261123/c7b24ed8e9f84139bfdb5dc4a37325e2/c.html', 'https://www.nea.gov.cn/20261219/e8a65c880f0d4788b346a5f23eb93fe9/c.html', 'https://xbj.nea.gov.cn/dtyw/hyxx/202606/t20260629_303776.html']:
+        b=G(u); t=re.sub(r"\s|&emsp;|&nbsp;","",re.sub(r"<[^>]+>"," ",re.sub(r"(?s)<(script|style).*?</\1>","",b)))
+        i=t.find("正文"); print("==",u[23:32],b[:80] if b[:3]=="ERR" else "",t[i:i+620])
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
