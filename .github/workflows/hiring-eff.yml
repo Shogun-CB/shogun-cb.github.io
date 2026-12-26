@@ -1,5 +1,5 @@
-name: 하이어링사무라이 생산성
-# 직원은 줄고 매출·영업이익은 늘어난 회사. 국민연금 새 달이 들어온 뒤(다달이 27일)에 다시 뽑는다. 감사보고서가 몰리는 4월에는 날마다 이어서 읽는다
+name: 하이어링사무라이 채용·실적
+# 매출·영업이익이 늘어난 회사 가운데 직원이 늘어난 곳과 줄어든 곳. 국민연금 새 달이 들어온 뒤(다달이 27일)에 다시 뽑는다. 감사보고서가 몰리는 4월에는 날마다 이어서 읽는다
 on:
   schedule:
     - cron: "41 9 27 * *"        # 18:41 KST
@@ -49,6 +49,6 @@ jobs:
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "하이어링사무라이: 생산성 자료 갱신"
+          git commit -qm "하이어링사무라이: 채용·실적 자료 갱신"
           for i in 1 2 3 4; do git push -q origin HEAD:$GITHUB_REF_NAME && exit 0; git pull -q --rebase origin $GITHUB_REF_NAME; done
           exit 1
