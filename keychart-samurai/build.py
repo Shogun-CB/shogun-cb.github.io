@@ -360,6 +360,9 @@ def deep(c, out, pts, d, inv, px, capex, today, old=None):
     bp = HERE / f"base/{k.replace(':', '-')}.json"
     if bp.exists():
         used |= set(re.findall(r'"k":\s*"(\w+)"', bp.read_text(encoding="utf-8")))
+    sp = HERE / f"story/{k.replace(':', '-')}.js"                 # 회사마다 따로 짠 화면이 쓰는 숫자
+    if sp.exists():
+        used |= set(re.findall(r"\bS\.(\w+)|\{(\w+)\||'(\w+)'", sp.read_text(encoding="utf-8")) and [x for t in re.findall(r"\bS\.(\w+)|\{(\w+)\||'(\w+)'", sp.read_text(encoding="utf-8")) for x in t if x])
     used |= {x + "y" for x in used} | set(re.findall(r"\{(\w+)\|", json.dumps(o))) | {"rev", "op", "opm", "fxq", "px"}
     used |= {x + "y" for x in used}
     o["s"], o["N"] = {x: v for x, v in S.items() if x in used}, N
@@ -638,7 +641,8 @@ def main():
     (HERE / "data/capex.json").write_text(json.dumps(capex, ensure_ascii=False, indent=0), encoding="utf-8")
     (HERE / "data/site.json").write_text(site, encoding="utf-8")
     t = (HERE / "template.html").read_text(encoding="utf-8")
-    (HERE / "index.html").write_text(t.replace("__KEY__", (HERE / "key.js").read_text(encoding="utf-8")).replace("__DATA__", site.replace("</", "<\\/")), encoding="utf-8")
+    st = "\n".join(p.read_text(encoding="utf-8") for p in sorted((HERE / "story").glob("*.js")))
+    (HERE / "index.html").write_text(t.replace("__STORY__", st).replace("__KEY__", (HERE / "key.js").read_text(encoding="utf-8")).replace("__DATA__", site.replace("</", "<\\/")), encoding="utf-8")
     print(f"{len(cos)}개 회사, 실패 {bad}")
 
 
