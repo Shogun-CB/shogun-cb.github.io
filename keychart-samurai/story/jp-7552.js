@@ -19,10 +19,10 @@ PG['jp:7552']=A=>{const{S,o,c,N,X}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,
  const cp=A.cv(S.cap),cd=A.cv(S.card),ep=A.li(cp),V=A.u(cp),fad=A.qt({n:ep+1,a0:3,lg:[['캡슐토이',YL],['카드 게임기',PU]],draw:(a,b,W,off)=>{const g=grd(W,a,b),h=g.m?270:320,P=[[cp,YL,'캡슐토이'],[cd,PU,'카드 게임기']].filter(p=>!off.has(p[2])),y=sc(0,Math.max(1,...P.flatMap(p=>cut(p[0],g))),30,h-8);let s='';for(const p of P){let d=`M${g.x(a)} ${h-8}`;for(let i=a;i<=b;i++)d+=`L${g.x(i)} ${y(p[0][i])}`;s+=`<path d="${d}L${g.x(b)} ${h-8}Z" fill="${p[1]}" opacity=".22"/><path d="${d.replace(/^M[^L]+L/,'M')}" fill="none" stroke="${p[1]}" stroke-width="3.5"/>`;for(let i=a;i<=b;i++){const z=g.m?12:16;s+=`<circle class="hl" data-k="${i}" data-f="${p[1]}" cx="${g.x(i)}" cy="${y(p[0][i])}" r="3.5" fill="${p[1]}"/>`;if((b-i)%(g.m?4:3)==0)s+=T(Math.min(W-16,g.x(i)),y(p[0][i])-(p[1]==PU&&i<a+16?-20:10),f(p[0][i]/V[0],V[2]),i==b?z+5:z,p[1],'middle',800,' class="ln"')}}return{s,h,tip:i=>ql(i)+`<br>캡슐토이 ${f(cp[i]/V[0],V[2])} ${V[1]}<br>카드 게임기 ${f(cd[i]/V[0],V[2])} ${V[1]}`}}});
  return sec('장난감 도매상이 캡슐토이 가게까지',A.old('biz','제조사와 가게 사이의 도매, 캡슐토이만 손님에게 직접 판매'))
  +sec('매출 절반은 장난감, 최고 속도는 캡슐토이',A.old('brk'))
+ +sec('매장당 매출, 2년 주춤하다 다시 증가',A.key('가로 직영점 수, 넓이 캡슐토이 매출','',sat+'<div class="nt">슈퍼·양판점에 놓은 기계 매출 포함</div>','매장당 매출이 줄기 시작하면 포화, 주가의 근거도 사라짐'))
  +sec(`영업이익 중 캡슐토이 ${pc(sh(e-8))}% → ${pc(sh(e))}%`,box('부문별 최근 1년 영업이익',U[1],mix))
- +sec('매장당 매출, 2년 주춤하다 다시 증가',box('가로 직영점 수, 넓이 캡슐토이 매출','',sat+'<div class="nt">슈퍼·양판점에 놓은 기계 매출도 들어 있어, 직영점만 보면 이보다 적음</div>'))
  +sec('6개 체인이 쇼핑몰 자리 쟁탈',box('캡슐토이 전문점 수','곳',ch+`<div class="who">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
  +sec('먼저 식은 카드 게임기, 3년 만에 반토막',box('캡슐토이와 카드 게임기 분기 매출',V[1],fad))
  +sec('4Q26, 68% 성장 다음 분기',A.old('now'))
  +sec('2023년부터 이익과 PER이 함께 상승',A.old('price'))
- +sec('7부 능선',A.old('ridge')+A.old('growth'))};
+ +A.why()};
