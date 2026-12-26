@@ -225,6 +225,12 @@ def lobby(d, raw):
 def jp():
     import random,threading,calendar
     H={"Accept":"application/vnd.github+json","Authorization":"Bearer "+os.environ["GH_TOKEN"]}
+    def get(u,h={}):
+        for i in range(3):
+            try: return urllib.request.urlopen(urllib.request.Request(u,headers={**UA,**h}),timeout=60).read()
+            except urllib.error.HTTPError: raise
+            except Exception:
+                if i==2: raise
     def s(q,n=1):
         for i in range(5):
             time.sleep(2.1)
@@ -246,20 +252,22 @@ def jp():
         import gzip
         try:
             b=urllib.request.urlopen(urllib.request.Request("https://data.gharchive.org/%s.json.gz"%k,headers=UA),timeout=100)
-            n=0;ids={}
+            n=0;ids={};ty=collections.Counter()
             for l in gzip.open(b):
                 n+=1
+                if b'"CreateEvent"' in l:
+                    ty[(re.findall(rb'"ref_type":\s*"(\w+)',l) or [l[:600]])[0]]+=1
                 if b'"CreateEvent"' in l and b'"ref_type":"repository"' in l:
                     e=json.loads(l);ids[e["repo"]["id"]]=(e["repo"]["name"],e["created_at"])
-            L=list(ids.items());random.seed(1);random.shuffle(L);L=L[:150];ok=0
+            L=list(ids.items());random.seed(1);random.shuffle(L);L=L[:120];ok=0
             for i,_ in L:
                 try: get("https://api.github.com/repositories/%d"%i,h=H);ok+=1
                 except urllib.error.HTTPError as e:
                     if e.code not in(404,451,403): raise
             own=collections.Counter(v[0].split("/")[0] for v in ids.values())
-            print("@@A",k,"events",n,"newrepo",len(ids),"alive",ok,len(L),"owners",len(own),own.most_common(5),[v[0] for _,v in L[:12]],flush=True)
+            print("@@A",k,"events",n,ty.most_common(3),"newrepo",len(ids),"alive",ok,len(L),"owners",len(own),own.most_common(5),[v[0] for _,v in L[:12]],flush=True)
         except Exception as e: print("@@A",k,repr(e)[:200],flush=True)
-    t=[threading.Thread(target=S)]+[threading.Thread(target=A,args=(k,)) for k in ("2023-11-15-15","2024-11-13-15","2025-11-12-15","2026-11-11-15")]
+    t=[threading.Thread(target=S)]+[threading.Thread(target=A,args=(k,)) for k in ("2022-11-16-15","2023-11-15-15","2024-11-13-15","2025-06-11-15","2025-09-10-15","2025-11-12-15","2026-06-10-15")]
     [x.start() for x in t];[x.join() for x in t]
 import traceback
 try: globals()[sys.argv[1]]()
