@@ -258,6 +258,63 @@ KEY['us:KNSA']=({S,o})=>{const P=S.pen,N1=o.hx.pat,e=end(P),Y={};P.forEach((v,i)
  [50,100].forEach(v=>{if(v==50)s+=lb(R1-th/2,v,'50%',m?14:20,'#B9C4CE')});
  const ph=m?.62:1.18,hx=cx,hy=cy-(m?84:150);s+=`<path d="M${hx} ${hy+78*ph}C${hx-150*ph} ${hy-10*ph} ${hx-78*ph} ${hy-104*ph} ${hx} ${hy-42*ph}C${hx+78*ph} ${hy-104*ph} ${hx+150*ph} ${hy-10*ph} ${hx} ${hy+78*ph}Z" fill="none" stroke="${YL}" stroke-width="${m?5:9}"/>`+T(hx,hy+(m?10:16),pct(now),m?32:58,YL)+T(cx,cy-(m?14:22),`약 ${tn(N1*now/100)}이 맞는 중`,m?16:24,'#fff');
  s+=T(cx-R1+th/2,cy+(m?18:26),'0%',m?13:18,'#fff')+T(cx+R1-th/2,cy+(m?18:26),'100%',m?13:18,'#fff');return{s,h:cy+(m?26:38)}}}};
+/* 모더나: 가로 연도, 줄마다 인티스메란 시험 하나. 띠 굵기가 환자 수, 동그라미는 결과가 나온 때 */
+KEY['us:MRNA']=({S,o})=>{const L=o.hx.tr,FD=o.hx.fda,C=[BL,OR,YL],N=['결과 대기','중간 기준 통과','효과 확인'],nn=v=>v.toLocaleString('en-US'),d=new Date(),now=d.getFullYear()+d.getMonth()/12+d.getDate()/365,ok=L.filter(l=>l[5]==2).length,wt=L.filter(l=>!l[5]);return{h:`시험 ${L.length}개 중 ${ok}개에서 효과 확인, ${nn(wt.reduce((a,l)=>a+l[2],0))}명은 결과 대기`,u:'인티스메란',lg:[2,1,0].map(i=>[N[i],C[i]]),still(W,off){const m=W<500,x0=m?112:236,rh=m?44:46,top=m?42:50,y0=2019.4,y1=2035,X=v=>x0+(v-y0)/(y1-y0)*(W-x0-4),Q=L.filter(l=>!off.has(N[l[5]])),H=top+Q.length*rh,mx=Math.max(...L.map(l=>l[2]));let s='';
+ for(let y=2020;y<=2034;y+=2)s+=HL(X(y),top,X(y),H,'#2a3540',1)+T(X(y),top-8,m?"'"+(y-2000):y,m?13:16,'#fff');
+ Q.forEach((l,i)=>{const y=top+i*rh,c=y+rh/2,h=Math.max(6,l[2]/mx*rh*.78),k=C[l[5]],a=X(l[3]),e=X(l[4]),n=Math.max(a,Math.min(e,X(now))),tp=dt(`${l[0]} ${l[1]}<br>환자 ${nn(l[2])}명<br>${Math.floor(l[3])}년 시작, ${Math.floor(l[4])}년 1차 종료 예정${l[7]?'<br>'+l[7]:''}`),nw=!i||Q[i-1][0]!=l[0];
+  if(i)s+=HL(0,y,W,y,nw?'#3a4a57':'#232d36',1);
+  s+=m?T(0,c-3,l[0],14,'#fff','start')+T(0,c+13,l[1],11.5,'#fff','start',600):T(0,c+6,l[0],19,'#fff','start')+T(64,c+6,l[1],15,'#fff','start',600);
+  s+=R(a,c-h/2,n-a,h,k,tp)+R(n,c-h/2,e-n,h,k,` opacity=".34"${tp}`);
+  const lb=nn(l[2])+'명',z=m?12:15;if(l[6]){const px=X(l[6]);s+=`<circle cx="${px}" cy="${c}" r="${m?6:8}" fill="${l[5]?'#fff':BG}" stroke="${l[5]?INK:'#fff'}" stroke-width="2.5"${tp}/>`;const rt=m&&l[5]==2?l[7].replace('위험 ',''):l[7],tw=rt.length*z*.8;s+=px+12+tw<W&&l[5]!=2||i==0?T(px+(m?10:13),c-(i==0?h/2+4:0)+(i==0?0:z*.36),rt,z,'#fff','start',800):T(px-(m?9:13),c+z*.36,rt,z,INK,'end',800)}
+  if(l[2]>1000){const f=X(FD);s+=`<rect x="${f-6}" y="${c-6}" width="12" height="12" transform="rotate(45 ${f} ${c})" fill="${INK}" stroke="#fff" stroke-width="2.5"/>`+T(f+14,c+z*.36,m?"승인 결정 '27.6":'2027년 6월 승인 결정',z,'#fff','start')}
+  if(!l[6])s+=h>z+4?T(e-6,c+z*.36,lb,z,'#fff','end',800):T(e+6,c+z*.36,lb,z,'#fff','start',800)});
+ const t=X(now);s+=HL(t,top-2,t,H,'#fff',2,'5 4')+T(t,m?16:20,'오늘',m?14:17,'#fff');return{s,h:H+4}}}};
+/* 가던트헬스: 네모 하나가 한 분기 쉴드. 가로 검사 건수, 세로 한 건 가격, 어두운 아래쪽이 원가라 노란 넓이가 남는 돈 */
+KEY['us:GH']=({S,o})=>{const D=o.hx.sh,K=Object.keys(D).sort((a,b)=>a.slice(2)-b.slice(2)||a[0]-b[0]),v=q=>{const[n,r,c]=D[q];return{q,n,c,p:r/n*1000,g:r-n*c/1000}},A=K.map(v),e=A.at(-1),a0=A[0];return{h:`쉴드 한 건에 남는 돈 ${f(a0.p-a0.c)} → ${f(e.p-e.c)}달러`,u:'넓이 = 매출',lg:[['남는 돈',YL],['검사 원가','#4d6172']],still(W,off){const m=W<500,B=A.slice(m?-5:-7),gp=m?5:8,x0=0,k=(W-gp*(B.length-1))/B.reduce((s,b)=>s+b.n,0),h=m?250:330,top=m?44:52,mx=Math.max(...B.map(b=>b.p)),Y=p=>p/mx*h,z0=top+h;let s='',x=x0;
+ B.forEach(b=>{const w=b.n*k,l=b==e,c=x+w/2,hp=Y(b.p),hc=Y(b.c),tp=dt(`${b.q} 쉴드 ${f(b.n/10)}만 건<br>한 건 가격 ${f(b.p)}달러, 원가 ${f(b.c)}달러<br>남는 돈 ${f(b.g)} mil USD`),z=(t,M)=>Math.max(11,sz1(t,w*.96,M));
+  if(!off.has('검사 원가')){s+=R(x,z0-hc,w,hc,'#4d6172',tp)+T(c,z0-hc/2+6,f(b.c),z(f(b.c),m?17:24),'#fff');if(w>(m?84:100))s+=T(c,z0-hc/2-(m?14:20),'원가(달러)',m?13:16,'#fff','middle',700)}
+  if(!off.has('남는 돈')){const t=f(b.p-b.c);s+=R(x,z0-hp,w,hp-hc,l?YL:'#d8b23a',tp)+T(c,z0-(hp+hc)/2+6,t,z(t,m?19:28),INK);if(w>(m?84:100))s+=T(c,z0-(hp+hc)/2-(m?14:22),'남는 돈(달러)',m?13:16,INK,'middle',700)}
+  const pt=f(b.p),nt=f(b.n/10)+(w>(m?60:70)?'만 건':'만');s+=T(c,z0-hp-8,w>(m?84:100)?'가격 '+pt:pt,z(w>(m?84:100)?'가격 '+pt:pt,m?15:20),l?YL:'#fff')+T(c,z0+(m?20:26),b.q,z(b.q,m?14:18),l?YL:'#fff')+T(c,z0+(m?40:52),nt,z(nt,m?15:20),l?YL:'#fff');x+=w+gp});
+ return{s,h:z0+(m?48:62)}}}};
+//@jp:8050
+/* 세이코: 해마다 손목시계 하나. 시계판 넓이가 시계 매출, 안쪽 금색 원 넓이가 시계 영업이익(같은 자) */
+KEY['jp:8050']=({o})=>{const R0=o.hx.wr,P0=o.hx.wo,Y=yrs(R0),a=Y[0],z=Y.at(-1),x1=v=>f1(v),f1=v=>(v>=9.95?Math.round(v):v.toFixed(1).replace('.0',''))+'';
+ return{h:`시계 매출이 ${f1(R0[z]/R0[a])}배 되는 동안 시계 이익은 ${f1(P0[z]/P0[a])}배`,u:'bil JPY',lg:[['시계 매출','#dfe5ea'],['시계 영업이익',YL]],still(W,off){const m=W<500,n=5,cw=W/n,rm=m?36:76,mx=Math.max(...Y.map(y=>R0[y])),rr=v=>rm*Math.sqrt(v/mx),row0=m?168:282,cy0=m?66:114;let s='';
+  Y.forEach((y,i)=>{const x=cw*(i%n+.5),q=Math.floor(i/n),c=cy0+q*row0,r=rr(R0[y]),p=rr(P0[y]),pl=+y==+o.hx.plan,st=r*.62,L=m?12:24,bz=m?3:6,tip=dt(`${y}년도${pl?' 회사 계획':''}<br>시계 매출 ${f1(R0[y])}<br>시계 영업이익 ${f1(P0[y])}<br>이익률 ${pct(P0[y]/R0[y]*100)}`),dc=pl?'#5B9BD5':'#dfe5ea',dash=pl?' stroke-dasharray="5 4"':'';
+   s+=PT(`M${x-st} ${c-r*.7}L${x-st*.82} ${c-r-L}H${x+st*.82}L${x+st} ${c-r*.7}ZM${x-st} ${c+r*.7}L${x-st*.82} ${c+r+L}H${x+st*.82}L${x+st} ${c+r*.7}Z`,'none',0,'#5b4632')+R(x+r,c-(m?3:6),m?5:10,m?6:12,'#8A97A3',' rx="2"');
+   s+=`<circle cx="${x}" cy="${c}" r="${r}" fill="#24303a" stroke="${dc}" stroke-width="${bz}"${dash}${tip}/>`;
+   for(let k=0;k<12;k++){const t=k*Math.PI/6,a1=r-bz-(m?3:5),a0=a1-(k%3?(m?2:4):(m?4:8));s+=HL(x+a0*Math.sin(t),c-a0*Math.cos(t),x+a1*Math.sin(t),c-a1*Math.cos(t),'#8A97A3',k%3?1:2)}
+   const pc0=c+r-bz-p-(m?3:9);if(!off.has('시계 영업이익'))s+=`<circle cx="${x}" cy="${pc0}" r="${p}" fill="${YL}"${tip}/>`;
+   if(!off.has('시계 매출'))s+=T(x,c-r*.26+(m?4:8),f1(R0[y]),m?15:28,'#fff');
+   const by=c+r+L;s+=T(x,by+(m?16:26),m?"'"+y.slice(2)+(pl?' 계획':''):y+(pl?' 계획':'년도'),m?13:18,pl?BL:'#fff')+T(x,by+(m?33:52),`이익 ${f1(P0[y])}`,m?14:21,YL)});
+  return{s,h:cy0+row0+rm+(m?52:84)}}}};
+//@jp:7867
+/* 다카라토미: 위에서 내려오는 막대는 2016년보다 줄어든 일본 아이 수, 아래서 올라가는 막대는 일본 매출 */
+KEY['jp:7867']=({o,u})=>{const K=o.hx.kid,J=o.hx.jp,Y=yrs(J),a=Y[0],z=Y.at(-1),U=u(Object.values(J)),les=y=>K[a]-K[y];
+ return{h:`일본 아이가 ${Math.round(les(z))}만 명 줄어드는 동안 일본 매출은 ${(J[z]/J[a]).toFixed(1)}배`,u:U[1],lg:[['줄어든 아이 수 (만 명)',OR],['일본 매출',BL]],still(W,off){const m=W<500,n=Y.length,w=(W-4)/n,g=m?4:9,top=m?38:46,bot=m?372:452,H=bot+(m?24:32),k1=(m?120:140)/les(z),k2=(m?170:210)/Math.max(...Object.values(J));let s=T(2,m?18:24,`2016년 아이 ${f(K[a])}만 명`,m?15:20,OR,'start')+HL(0,top,W,top,OR,3);
+  Y.forEach((y,i)=>{const x=2+i*w+g/2,ww=w-g,h1=les(y)*k1,h2=J[y]*k2,last=y==z,tp=dt(`${y}년<br>15세 미만 ${f(K[y])}만 명<br>${last?'최근 1년 ':'그해 4월부터 1년 '}일본 매출 ${f(J[y]/U[0])}`);
+   if(!off.has('줄어든 아이 수 (만 명)')){s+=R(x,top,ww,h1,OR,tp);if(i)s+=T(x+ww/2,top+h1+(m?14:21),'−'+Math.round(les(y)),m?12.5:18,OR)}
+   if(!off.has('일본 매출'))s+=R(x,bot-h2,ww,h2,last?YL:BL,tp)+T(x+ww/2,bot-h2+(m?17:26),f(J[y]/U[0]),m?13:20,INK);
+   s+=T(x+ww/2,bot+(m?17:24),m?"'"+y.slice(2):last?'최근 1년':y,m?12:16,'#fff')});
+  return{s:s+HL(0,bot,W,bot),h:H}}}};
+//@us:FIGS
+/* 피그스: 가로 손님 수, 세로 한 명이 쓴 돈을 분기마다 이은 길. 점선은 둘을 곱한 연 매출이 같은 자리 */
+KEY['us:FIGS']=({S})=>{const X0=S.cu,Y0=S.spc,e=end(X0),I=X0.map((v,i)=>N0(v)||N0(Y0[i])?-1:i).filter(i=>i>=0),A=qi('3Q22'),B=qi('3Q24'),C=i=>i<=A?BL:i<=B?OR:YL,top=X0[e]>=Math.max(...val(X0))&&Y0[e]>=Math.max(...val(Y0));
+ return{h:`활성 고객 ${pc(X0[e])}만 명, 한 명이 1년에 ${pc(Y0[e])}달러${top?'로 둘 다 최대':''}`,u:'한 명당 달러',lg:[['손님이 빠르게 늘던 때',BL],['한 명이 덜 사던 때',OR],['둘 다 느는 때',YL]],still(W,off){const m=W<500,H=m?400:470,l=m?36:56,r=m?14:30,t=m?18:22,b=H-(m?44:54),xm=Math.ceil((X0[e]+14)/50)*50,x=v=>l+(v-40)/(xm-40)*(W-l-r),lo=175,hi=Math.max(...val(Y0))+9,y=v=>b-(v-lo)/(hi-lo)*(b-t);t2=k=>(k==200?'연 매출 ':'')+(k>=1000?k/1000+' bil':k+' mil');let s='';
+  for(let v=180;v<hi;v+=20)s+=HL(l,y(v),W-r,y(v),'#2a3540',1)+T(l-8,y(v)+5,v,m?12.5:16,'#fff','end',700);
+  for(let v=100;v<=xm;v+=100)s+=T(x(v),b+(m?20:26),v+'만',m?13:17,'#fff','middle',700);s+=T(l,H-4,'가로 활성 고객, 세로 한 명이 1년에 쓴 돈',m?13:16,'#dfe5ea','start')+HL(l,b,W-r,b,'#4a5b69',1.5);
+  for(let k=200;k<=1600;k+=200){let d='',L=null,F=null;for(let v=40;v<=xm;v+=2){const z=k*100/v;if(z>hi||z<lo)continue;F??=[x(v),y(z)];d+=(d?'L':'M')+x(v).toFixed(1)+' '+y(z).toFixed(1);L=[x(v),y(z)]}if(!d)continue;s+=`<path d="${d}" fill="none" stroke="#5b6975" stroke-width="1.5" stroke-dasharray="5 6"/>`+(L[1]<b-20?T(W-r,L[1]+(m?20:26),t2(k),m?12:15,'#c9d2d9','end',700):T(L[0]-(m?6:10),b-(m?6:8),t2(k),m?12:15,'#c9d2d9','end',700))}
+  for(let j=1;j<I.length;j++){const p=I[j-1],q=I[j];s+=`<line x1="${x(X0[p]).toFixed(1)}" y1="${y(Y0[p]).toFixed(1)}" x2="${x(X0[q]).toFixed(1)}" y2="${y(Y0[q]).toFixed(1)}" stroke="${C(q)}" stroke-width="${m?4:6}" stroke-linecap="round"/>`}
+  [...I].sort((p,q)=>(p%4==3)-(q%4==3)).forEach(i=>{const yr=i%4==3||i==I[0],R=i==e?(m?8:12):yr?(m?5.5:8):(m?3.5:5);s+=`<circle cx="${x(X0[i]).toFixed(1)}" cy="${y(Y0[i]).toFixed(1)}" r="${R}" fill="${i==e?YL:yr?'#fff':C(i)}" stroke="${BG}" stroke-width="2"${dt(`${ql(i)}<br>활성 고객 ${pc(X0[i])}만 명<br>한 명이 1년에 ${pc(Y0[i])}달러`)}/>`;if(i==e)s+=T(x(X0[i])-(m?12:18),y(Y0[i])+6,ql(i),m?16:24,YL,'end');else if(yr){const Y=2016+(i>>2),right=Y==2019||Y==2020||Y==2022,left=Y==2021||Y==2023;s+=T(x(X0[i])+(right?(m?8:13):left?-(m?8:13):Y>=2025?(m?8:13):0),y(Y0[i])+(right||left||Y>=2025?(m?5:6):(Y==2024?(m?21:30):-(m?10:15)))-(Y==2022?(m?3:5):Y==2023?-(m?9:14):0),m?"'"+String(Y).slice(2):Y+'년',m?13:17,'#fff',right||Y>=2025?'start':left?'end':'middle')}});
+  return{s,h:H}}}};
+//@us:LYV
+/* 라이브네이션: 무대를 둘러싼 반원 객석. 점 하나가 한 해 팬 100만 명, 안쪽 줄부터 채우고 늘어난 해마다 색을 바꿈 */
+KEY['us:LYV']=({S,o})=>{const F=S.fan,e=end(F),fy=o.hx.fy,now=[0,1,2,3].reduce((a,j)=>a+F[e-j],0),ek=v=>v>=1e4?`1억 ${pc(Math.round((v-1e4)/100)*100)}만`:pc(Math.round(v/100)*100)+'만',G=[['2020',OR],['2016',BL],['2019',GN],['2023',PU]].map(([y,c])=>[`${y}년 ${ek(fy[y])} 명`,c,fy[y],y+'년']).concat([[`최근 1년 ${ek(now)} 명`,YL,now,'최근 1년']]);
+ return{h:`한 해 공연에 온 팬 ${ek(now)} 명, 2016년의 ${f(now/fy[2016])}배`,u:'점 하나 100만 명',lg:G.map(g=>[g[0],g[1]]),still(W,off){const m=W<500,n=Math.round(now/100),rows=m?9:8,mx=W/2-(m?4:40);let k0=(n/Math.PI-rows*(rows-1)/2)/rows,d=mx/(k0+rows-.5),cy=mx+(m?6:8),cx=W/2,s='',c=[],left=n;
+  for(let j=0;j<rows;j++){const q=j==rows-1?left:Math.min(left,Math.round(Math.PI*(k0+j)));c.push(q);left-=q}
+  const H=cy+(m?34:44);let i=0;c.forEach((q,j)=>{const r=(k0+j)*d;for(let z=0;z<q;z++,i++){const a=Math.PI*(1-(z+.5)/q),g=G.find(g=>i*100+50<g[2]+50)||G.at(-1),X=cx+r*Math.cos(a),Y=cy-r*Math.sin(a),k=off.has(g[0]);s+=`<circle cx="${X.toFixed(1)}" cy="${Y.toFixed(1)}" r="${(d*.41).toFixed(1)}" fill="${k?'#2a3540':g[1]}"${dt(g[3]=='2020년'?`코로나로 멈춘 2020년<br>팬 ${ek(fy[2020])} 명뿐`:`${g[3]}에 채운 자리<br>팬 ${ek(g[2])} 명`)}/>`}});
+  const w=(k0-.75)*d;s+=`<path d="M${cx-w} ${cy+(m?26:34)}L${cx-w*.72} ${cy-w*.42}H${cx+w*.72}L${cx+w} ${cy+(m?26:34)}Z" fill="#2a3540" stroke="#4a5b69" stroke-width="2"/>`+T(cx,cy+(m?8:10),'무대',m?17:28,'#fff');
+  return{s,h:H}}}};
 /* 실적 한 장: 매출 막대 안에 영업이익, 아래로 매출 YoY 와 영업이익률 */
 const FIN=(R,O,Y,M,u,nm)=>(a,b,W)=>{const g=grd(W,a,b),h=g.m?230:300,lo=Math.min(0,...cut(O,g)),Z=sc(lo,Math.max(...cut(R,g)),24,lo<0?h-16:h);let s='',lb='';for(let i=a;i<=b;i++){const v=R[i],o=O[i],x=g.x(i),w=g.sw;if(!N0(v)){const t=f(v/u[0]);s+=HB(i,x-w*.46,Z(v),w*.92,Z(0)-Z(v),'#3f6f9f');if(+t)lb+=T(x,Z(v)-5,t,szq(g,i,t,w*.88,15))}if(!N0(o)){const y=Math.min(Z(o),Z(0)),H=Math.abs(Z(o)-Z(0));s+=HB(i,x-w*.3,y,w*.6,H,o<0?OR:YL)}}
  s+=lb+HL(10,Z(0),W-10,Z(0));let y=h+(g.m?22:32);const r=(n,V,c)=>{const rh=g.m?74:92,cl=v=>Math.max(-100,Math.min(200,v)),q0=sc(cl(Math.min(...cut(V,g))),cl(Math.max(...cut(V,g))),y+26,y+rh-14),q=ln(V,v=>q0(cl(v)),c,g,pct,{sz:g.m?10.5:12});s+=T(10,y,n,g.m?14:19,c,'start')+q.s+q.l;y+=rh+(g.m?22:30)};r('매출 YoY',Y,BL);r(nm+'률',M,YL);
