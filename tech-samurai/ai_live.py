@@ -10,7 +10,7 @@ media  LM아레나 그림·영상 순위: 회사별 가장 높은 점수 (CC BY 
 grid   미국 에너지정보청: 버지니아 도미니언 구역 전력 수요 (시간별 → 하루 평균 → 달 평균)
 사용: python3 ai_live.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다
 """
-import calendar, collections, concurrent.futures, csv, datetime, io, json, os, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
+import calendar, collections, concurrent.futures, csv, datetime, io, json, os, statistics, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from update import get
@@ -159,6 +159,42 @@ def rent(d):
     d["rent"] = out
 
 
+SPOT = {"A100": "p4d.24xlarge", "H100": "p5.48xlarge", "H200": "p5en.48xlarge", "B200": "p6-b200.48xlarge"}
+SPOTR = ("us-east-1", "us-east-2", "us-west-2")
+
+
+def spot(d):
+    """아마존 GPU 스팟 가격(8장 서버를 장당으로). 스카이파일럿 깃 기록에서 사흘에 하나씩 뽑아, 값을 파는 구역이 늘어도 흔들리지 않게 미국 세 지역만 보고 구역들의 중간값을 달마다 평균한다.
+    26년 4월~7월 중순은 원본 기록이 비어 있어 그대로 비운다. 끝난 달은 받아 둔 값을 쓴다"""
+    raw, all_m = dict(d.get("spot", {}).get("raw", {})), months("2022-12")
+    first = not raw
+    want = all_m if first else all_m[-2:]
+    with tempfile.TemporaryDirectory() as t:
+        g = lambda *a: subprocess.run(["git", *a], cwd=t, capture_output=True, text=True, check=True, timeout=900).stdout
+        g("clone", "-q", "--filter=blob:none", "--no-checkout", *([] if first else ["--shallow-since=" + (D0 - 70 * DAY).isoformat()]), "https://github.com/skypilot-org/skypilot-catalog", ".")
+        pick = {}
+        for l in g("log", "--reverse", "--format=%H %cs", "--", "catalogs/*/aws/vms.csv", "catalogs/*/aws.csv").split("\n"):
+            if l and l.split()[1][:7] in want: pick[iso(l.split()[1]).toordinal() // 3] = l.split()
+
+        def one(q):
+            f = sorted((int(p.split("/")[1][1:]), p) for p in g("ls-tree", "-r", "--name-only", q[0], "catalogs").split() if p.endswith(("/aws/vms.csv", "/aws.csv")))
+            v = collections.defaultdict(list)
+            for r in csv.DictReader(io.StringIO(g("show", q[0] + ":" + f[-1][1]))):
+                if r["InstanceType"] in SPOT.values() and r["Region"] in SPOTR and r["SpotPrice"]: v[r["InstanceType"]].append(float(r["SpotPrice"]) / 8)
+            return q[1], {n: statistics.median(v[i]) for n, i in SPOT.items() if len(v[i]) >= 3}       # 구역이 세 곳은 있어야 쓴다
+        with concurrent.futures.ThreadPoolExecutor(6) as ex: res = list(ex.map(one, pick.values()))
+    if not res: raise RuntimeError("스팟 기록이 없음")
+    fresh(max(k for k, _ in res), 15, "아마존 스팟")
+    box = collections.defaultdict(lambda: collections.defaultdict(list))
+    for k, v in res:
+        for n, p in v.items(): box[k[:7]][n].append(p)
+    for m, v in box.items():
+        if first or m in want: raw[m] = {n: round(sum(p) / len(p), 2) for n, p in v.items() if len(p) >= 2}
+    x = months("2022-12", max(m for m, v in raw.items() if v))
+    if any(n not in raw[x[-1]] or not .2 < raw[x[-1]][n] < 40 for n in SPOT): raise RuntimeError("아마존 스팟: 값이 이상함 %s" % raw[x[-1]])
+    d["spot"] = {"x": x, "v": {n: [raw.get(m, {}).get(n) for m in x] for n in SPOT}, "raw": raw, "to": max(k for k, _ in res)}
+
+
 # ---------- LM아레나 ----------
 LAB = {"앤트로픽": "anthropic", "오픈AI": "openai", "구글": "google", "xAI": "xai", "딥시크": "deepseek", "알리바바": "alibaba"}
 
@@ -289,7 +325,7 @@ def git(d):
 def main():
     raw = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else "{}"
     bad = []
-    for name in sys.argv[1:] or ["sdk", "rent", "gpuw", "arena", "media", "grid", "git"]:
+    for name in sys.argv[1:] or ["sdk", "rent", "spot", "gpuw", "arena", "media", "grid", "git"]:
         d = json.loads(raw)
         try:
             globals()[name](d)
