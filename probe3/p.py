@@ -223,19 +223,18 @@ def lobby(d, raw):
     d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
 
 def jp():
-    import urllib.request,re,urllib.parse as P
+    import urllib.request,json,re
     def g(u):
-        try:
-            r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'tech-samurai-bot'}),timeout=40); return r.status,r.read().decode('utf-8','replace')
-        except Exception as e: return str(e)[:100],''
-    print(g('https://www.cybergym.io/robots.txt'))
-    s,t=g('https://www.cybergym.io/exploitgym/'); print(s,len(t)); src=re.findall(r'src="([^"]+)"',t); print(src[:30]); print(re.findall(r'(?i)[^<>]{0,120}(?:licen[sc]e|terms of|copyright|all rights)[^<>]{0,160}',t)[:8])
-    for m in re.finditer(r'(?i)arg[o0]n|mythos 5|gpt-6',t): print(m.start(), re.sub(r'\s+',' ',t[max(0,m.start()-200):m.start()+350])); 
-    for j in [x for x in src if '.js' in x]:
-        s2,k=g(P.urljoin('https://www.cybergym.io/exploitgym/',j)); print('JS',j,s2,len(k)); 
-        ms=[m.start() for m in re.finditer(r'(?i)argon|mythos|gpt-6',k)]; print(len(ms)); 
-        if ms: print(k[max(0,ms[0]-3000):ms[0]+9000])
-    print(sorted(set(re.findall(r'["\'(]([^"\'()\s]+\.(?:json|csv|yml|yaml))',t)))[:20])
+        try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'tech-samurai-bot'}),timeout=40).read().decode('utf-8','replace')
+        except Exception as e: return 'ERR '+str(e)[:100]
+    t=g('https://www.cybergym.io/assets/data/exploitgym.json'); print(len(t)); 
+    try:
+        j=json.loads(t); print(type(j).__name__, list(j)[:20] if isinstance(j,dict) else len(j)); R=j if isinstance(j,list) else next(v for v in j.values() if isinstance(v,list))
+        if isinstance(j,dict): print({k:v for k,v in j.items() if not isinstance(v,list)})
+        for r in R: print(json.dumps(r,ensure_ascii=False)[:1100])
+    except Exception as e: print(e,t[:3000])
+    h=g('https://www.cybergym.io/'); print(re.findall(r'(?i)[^<>]{0,160}(?:licen[sc]e|terms of|copyright|©|all rights)[^<>]{0,160}',h)[:8]); print(sorted(set(re.findall(r'https://github.com/[^"\'<> ]+',h)))[:20])
+    x=g('https://www.cybergym.io/exploitgym/'); i=x.find('exploitgym.json'); print(x[max(0,i-1500):i+1500]); print(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x[x.find('</main'):]))[:800])
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
