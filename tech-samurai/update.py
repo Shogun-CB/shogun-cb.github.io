@@ -112,6 +112,9 @@ CAPEX = {"아마존": (1018724, ["PaymentsToAcquireProductiveAssets", "PaymentsT
          "구글": (1652044, ["PaymentsToAcquirePropertyPlantAndEquipment"]),
          "메타": (1326801, ["PaymentsToAcquirePropertyPlantAndEquipment", "PaymentsToAcquireProductiveAssets"]),
          "오라클": (1341439, ["PaymentsToAcquirePropertyPlantAndEquipment"])}
+# 스페이스X 는 26년 6월에 상장해 공시가 짧다. 5사 합계와 번 돈 대비 비중에는 넣지 않고 회사별 차트에만 그린다.
+# 아래 다섯 분기는 투자설명서와 2Q26 보도자료에 적힌 값(mil USD)이고, 3Q25 와 3Q26 부터는 공시에서 저절로 받는다
+SPX, SPX0 = 1181412, {"1Q25": 4140, "2Q25": 2825, "4Q25": 6891, "1Q26": 10107, "2Q26": 18369}
 CHIPS = {"엔비디아": 1045810, "브로드컴": 1730168, "마이크론": 723125, "인텔": 50863, "AMD": 2488, "퀄컴": 804328,
          "어플라이드": 6951, "램리서치": 707549, "KLA": 319201}
 REV = ["RevenueFromContractWithCustomerExcludingAssessedTax", "Revenues", "SalesRevenueNet",
@@ -187,6 +190,10 @@ def sec(d):
                 if sum(v is not None for v in s[n]) < have:
                     raise RuntimeError("%s %s: 전보다 값이 줄어듦" % (key, n))
         d[key] = {"x": x, "s": s}
+    v = {**SPX0, **{q: mil(a) for q, a in quarters(SPX, ["PaymentsToAcquirePropertyPlantAndEquipment"]).items() if int(q[2:]) >= 25}}
+    if len(v) < max(7, len(d.get("spx", {}))):
+        raise RuntimeError("스페이스X: 전보다 값이 줄어듦")
+    d["spx"] = {q: v[q] for q in sorted(v, key=lambda q: (q[2:], q))}
     d["ends"] = {n: ENDS[c] for n, c in [(n, c) for n, (c, _) in CAPEX.items()] + list(CHIPS.items())}
 
 

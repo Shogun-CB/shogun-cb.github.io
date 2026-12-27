@@ -240,7 +240,7 @@ def epoch(d):
 
     # 데이터센터: 분기 말에 돌아가는 전력(설비 전체, MW). 오늘 뒤는 에포크의 공사 일정 추정
     own = {q["Name"]: re.split(r"\s*#|,", q["Owner"])[0].strip() for q in rows(E + "data_centers/data_centers.csv")}
-    KO = {"Google": "구글", "Meta": "메타", "Microsoft": "마이크로소프트", "Amazon": "아마존", "Oracle": "오라클", "CoreWeave": "코어위브", "SpaceXAI": "스페이스엑스AI"}
+    KO = {"Google": "구글", "Meta": "메타", "Microsoft": "마이크로소프트", "Amazon": "아마존", "Oracle": "오라클", "CoreWeave": "코어위브", "SpaceXAI": "스페이스X"}
     s = collections.defaultdict(list)
     for q in rows(E + "data_centers/data_center_timelines.csv"):
         if q["Power (MW)"] and q["Date"]: s[q["Data center"]].append((q["Date"], float(q["Power (MW)"])))
