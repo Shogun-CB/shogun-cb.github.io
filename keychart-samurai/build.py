@@ -101,6 +101,9 @@ def fxm(i):                              # 그 분기(반기)의 끝 달
 
 def end_q(day):
     """결산 끝날 -> 그 석 달의 한가운데가 든 달력 분기."""
+    if YR == 2:                          # 반기 회사: 그 반년의 한가운데
+        d = date.fromisoformat(day) - timedelta(days=90)
+        return (d.year - 2000 - B0) * 2 + (d.month > 6)
     d = date.fromisoformat(day) - timedelta(days=45)
     return qn(f"{(d.month - 1) // 3 + 1}Q{d.year % 100:02d}")
 
@@ -554,6 +557,43 @@ def market(k, o, d, dates, px, est, eps, today):
     o["mk"] = out
 
 
+# ── 앞으로 석 분기 매출 전망(증권사 평균) ──
+def ahead(rev, n, q):
+    """[다음, 다다음, 그다음] 분기(반기) 매출 전망. 분기 전망이 없는 칸은 그 해 연간 전망에서 이미 아는 분기를 빼고, YoY 가 고르게 이어지도록 나눈다."""
+    A = {i: v for i, v in enumerate(rev) if v is not None}
+    if n - 1 not in A or n - 1 - YR not in A or A[n - 1 - YR] <= 0:
+        return None
+    Q = [(end_q(x["end"]), x["rev"]) for x in q.get("q", []) if x.get("rev")]
+    if len(Q) == 2 and [i for i, _ in Q] != [n, n + 1]:      # 막 실적을 낸 회사는 날짜가 한 칸 밀려 온다. 순서(다음, 다다음)는 맞음
+        Q = [(n, Q[0][1]), (n + 1, Q[1][1])]
+    for i, v in Q:
+        if n <= i < n + 3:
+            A.setdefault(i, v)
+    Y = [(end_q(y["end"]), y["rev"]) for y in sorted(q.get("y", []), key=lambda y: y["end"]) if y.get("rev")]
+    if Y and Y[0][0] < n:                                    # 끝난 해로 적혀 있는데 실제 합과 다르면 다음 해 전망
+        s = [A.get(i) for i in range(Y[0][0] - YR + 1, Y[0][0] + 1)]
+        if None in s or abs(Y[0][1] / sum(s) - 1) > .04:
+            Y = [(e + YR, v) for e, v in Y]
+    for e, tot in Y:
+        U = [i for i in range(e - YR + 1, e + 1) if i not in A]
+        if not U or U[0] < n or e >= n + 3 + YR:
+            continue
+        p = U[0] - 1
+        if p not in A or A.get(p - YR, 0) <= 0:
+            continue
+        g, left = A[p] / A[p - YR], tot - sum(A[i] for i in range(e - YR + 1, e + 1) if i in A)
+        base = lambda i: A.get(i - YR)
+        if any(not base(i) or base(i) <= 0 for i in U) or left <= 0:
+            continue
+        d = (left - sum(base(i) * g for i in U)) / sum(base(i) * (i - p) for i in U)
+        v = {i: base(i) * (g + d * (i - p)) for i in U}
+        if min(v.values()) <= 0 or len(U) == 1 and not .5 < v[U[0]] / A[p] / max(.2, base(U[0]) / A[p - YR]) * g < 9 * g:
+            continue
+        A.update(v)
+    f = [A.get(i) for i in range(n, n + 3)]
+    return [v and float(f"{v:.5g}") for v in f] if any(f) else None
+
+
 # ── 회사 하나 ──────────────────────────────────────────────────
 def company(c, d, px, inv, names, capex, today, old=None):
     global YR
@@ -573,6 +613,27 @@ def company(c, d, px, inv, names, capex, today, old=None):
     out["seg"] = split(s, n, c.get("names", {}))
     if k in d["geo"] and c["by"] != "geo" and any(0 <= (qn(q[0]) or -1) < n for q in d["geo"][k]["pts"]):   # 반기로만 나온 지역 자료는 분기 축에 못 얹음
         out["geo"] = split(d["geo"][k], n, c.get("names", {}))
+    if c.get("sm"):                      # 지역별·사업별 이익률. "새 이름|옛 이름"은 이어서 한 줄로
+        q, L = d["sop"][k], []
+        if YR == 4 and all("H" in p[0] for p in q["m"]):     # 이익률만 반기로 내는 회사는 반기 끝 분기에
+            q = {**q, "m": [[f"{int(p[0][0]) * 2}Q{p[0][2:]}", *p[1:]] for p in q["m"]]}
+        year = YR == 4 and len([p for p in q["m"] if p[q["names"].index(c["sm"][0].split("|")[0]) + 1] is not None]) > 14 and q["m"] is d["sop"][k]["m"]
+        def lane(x, year):
+            v = [None] * n
+            for r in x.split("|"):
+                j = q["names"].index(r) + 1
+                m, o = line(q["m"], j, n), line(q["pts"], j, n)
+                if year:                 # 계절을 타서 최근 1년 이익 ÷ 최근 1년 매출
+                    g = next((line(z["pts"], z["names"].index(r) + 1, n) for z in (d["seg"].get(k), d["geo"].get(k)) if z and r in z["names"]), [None] * n)
+                    s = [None if a is None else a / b * 100 if b else c for a, b, c in zip(o, m, g)]
+                    m = [sum(o[i - 3:i + 1]) / t * 100 if i > 2 and None not in s[i - 3:i + 1] and (t := sum(s[i - 3:i + 1])) > 0 else None for i in range(n)]
+                v = [a if a is not None else b for a, b in zip(v, m)]
+            return [c.get("names", {}).get(x.split("|")[0], x.split("|")[0]), [None if a is None else round(a, 1) for a in v]]
+        L = [lane(x, year) for x in c["sm"]]
+        if any(l[1][-1] is None for l in L):   # 최근 1년에 빠진 분기가 있으면 분기 값 그대로
+            year, L = False, [lane(x, False) for x in c["sm"]]
+        out["sm"] = {"g": int(L[0][0] in ("일본", "일본 지역", "중국", "미국")), "y": int(year), **({"a": qn(c["sm0"])} if "sm0" in c else {}),
+                     "u": {"매출총이익": "GPM", "조정 EBITDA": "조정 EBITDA 마진", "공헌이익": "공헌이익률"}.get(q.get("b"), "OPM"), "L": L}
     if c["third"] == "opi":
         out["x"] = line(pts, 2, n)
     elif c["third"] == "ord":
@@ -648,11 +709,22 @@ def main():
             capex.setdefault(x, {}).update(capex_us(*a))
         except Exception as e:
             print("! 설비투자(SEC)", x, e)
+    try:
+        nq = json.loads(get(RAW + "nq_cons_auto.json"))["stocks"]
+    except Exception as e:
+        nq = {}
+        print("! 매출 전망", e)
     prev = {c["k"]: c for c in read_json("data/site.json", {}).get("cos", [])}
     cos, bad = [], 0
     for c in cfg:
         try:
             o = company(c, d, px, inv, names, capex, today, (prev.get(c["k"]) or {}).get("deep"))
+            if (q := nq.get(c["k"])) and q.get("cur") == o["cur"]:
+                o["fw"] = ahead(o["rev"], o["n"], q)
+            if not o.get("fw") and (p := prev.get(c["k"]) or {}).get("fw") and p["n"] == o["n"]:
+                o["fw"] = p["fw"]
+            if not o.get("fw"):
+                o.pop("fw", None)
             if "mkt" in o.get("deep", {}):
                 market(c["k"], o["deep"], d, names[c["k"]][1], book, est, eps, today)
             if c["k"] in prev and prev[c["k"]]["n"] > o["n"]:
