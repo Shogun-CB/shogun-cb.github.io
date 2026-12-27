@@ -430,24 +430,43 @@ def lanes(k, e, b, d, today):
         v = t0.get(ql(i), ttm(ni, i)) if i >= 0 else ttm(ni, i)
         if v is not None and shares(i):
             eps[i] = v / shares(i)
+    px_cur = {"jp": "JPY", "us": "USD", "hk": "HKD"}[k[:2]]
+    def fx(i, cur):
+        if cur == px_cur:
+            return 1
+        r = d["fx"].get(cur) or {"": 1}
+        r = r.get(fxm(i)) or r[max(r)]
+        return r / 7.8 if px_cur == "HKD" else r
+    ec = b.get("qcur") or b.get("cur") or px_cur
     for q, v in b.get("eps", {}).items():                    # 최근 1년 주당순이익을 바로 적어 둔 회사
-        eps[qn(q)] = v
+        eps[qn(q)] = v / fx(qn(q), ec)
+    if b.get("q"):                                           # 분기 EPS(시장 예상과 견주는 기준, 일회성 제외)를 적어 둔 회사
+        eps = {i: v / fx(i, ec) for i in range(-4, 400) if (v := ttm(b["q"], i)) is not None and abs(v) > 1e-6}
+        a0 = next((y for y in a.get("y", []) if not y[5] and y[0][5:7] == "12"), None)
+        i0 = (int(a0[0][:4]) - 2000 - B0) * YR + YR - 1 if a0 else None
+        if i0 is not None and i0 > max(eps) and a0[4]:       # 새 결산이 나오면 증권사 집계의 연간 실적으로 잇는다
+            eps[i0] = a0[4] / fx(i0, fin["cur"])
+    # 시장이 보는 대로 PER 이 기본. 지금 최근 1년이 적자이거나 흑자가 반년이 안 된 회사만 매출 배수(PSR)
     kind = "eps"
-    if b.get("kind") == "sps" or not eps or sum(v > 0 for v in eps.values()) < len(eps) * .55:
+    ok = b.get("kind") != "sps" and eps and sum(v > 0 for v in eps.values()) >= len(eps) * .55
+    if not ok and b.get("kind") != "sps" and eps:
+        run = 0
+        for i in sorted(eps, reverse=True):
+            if eps[i] <= 0:
+                break
+            run += 1
+        ok = run >= (3 if YR == 4 else 2)
+    if ok and b.get("q"):                                    # 지금 적자이거나 이익이 0 근처라 배수가 뜻이 없으면 매출로
+        x = eps[max(eps)]
+        ok = x > 0 and e["d"][-1][1] / x < 400
+    if not ok:
         kind, rev = "sps", {**{p[0]: p[1] for p in fin["points"] if p[1] is not None}, **b.get("rev", {})}
         cur = b.get("cur") or fin["cur"]
-        px_cur = {"jp": "JPY", "us": "USD", "hk": "HKD"}[k[:2]]
-        def fx(i):
-            if cur == px_cur:
-                return 1
-            r = d["fx"].get(cur) or {"": 1}
-            r = r.get(fxm(i)) or r[max(r)]
-            return r / 7.8 if px_cur == "HKD" else r
         eps = {}
         for i in range(-4, max([qn(q) for q in rev if qn(q) is not None] or [0]) + 1):
             v = ttm(rev, i)
             if v and shares(i):
-                eps[i] = v / shares(i) / fx(i)
+                eps[i] = v / shares(i) / fx(i, cur)
     L = []
     for i in sorted(eps):                                    # 분기가 끝나고 약 40일 뒤부터 시장이 아는 숫자
         y, m = 2000 + B0 + i // YR, (i % YR + 1) * 12 // YR
@@ -491,6 +510,15 @@ def market(k, o, d, dates, px, est, eps, today):
     if e:
         kind, L, W = lanes(k, e, eps.get(k), d, today)
         out = {"w0": e["w0"], "w": e["w"], "rx": react(e, done)[-12:], "kind": kind, "e": L, "m": W}
+        fc = d["fin"][k]["cur"]                              # 1년 뒤 결산의 예상 이익으로 본 PER
+        r = d["fx"].get(fc) if fc != {"jp": "JPY", "us": "USD", "hk": "HKD"}[k[:2]] else None
+        r = (r[max(r)] if r else 1) / (7.8 if k[:2] == "hk" and fc != "HKD" else 1)
+        v = per_next(d["ann"].get(k), [0, e["d"][-1][1]], today, r)
+        v = v and {"us:TSM": v / 5, "hk:06160": v * d["fx"]["CNY"][max(d["fx"]["CNY"])]}.get(k, v)   # 예탁증서 5주, 위안 기준
+        if (read_json("data/eps.json", {}).get(k) or {}).get("q"):
+            out["adj"] = 1
+        if v and 3 < v < 400:
+            out["f"] = round(v, 1)
         wk = lambda s: min(len(e["w"]) - 1, max(0, (date.fromisoformat(s) - date.fromisoformat(e["w0"])).days // 7))
         P = [wk(v[0]) for v in m["wv"]] + [len(e["w"]) - 1]
         near = lambda a, i: next((a[j] for x in range(9) for j in (i + x, i - x) if 0 <= j < len(a) and a[j]), None)
@@ -574,6 +602,8 @@ def company(c, d, px, inv, names, capex, today, old=None):
         if (HERE / f"eye/{k.replace(':', '-')}.json").exists():   # 시장의 질문·기대·대화
             out["deep"]["eye"] = e = json.loads((HERE / f"eye/{k.replace(':', '-')}.json").read_text(encoding="utf-8"))
             out["deep"]["mkt"].update({x: e.pop(x) for x in ("n", "h", "path") if x in e})
+        if (HERE / f"moat/{k.replace(':', '-')}.json").exists():   # 핵심 경쟁력
+            out["deep"]["moat"] = {x: v for x, v in json.loads((HERE / f"moat/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x != "src"}
         if (HERE / f"base/{k.replace(':', '-')}.json").exists():   # 사업의 핵심·경쟁·성장 방향
             out["deep"]["base"] = json.loads((HERE / f"base/{k.replace(':', '-')}.json").read_text(encoding="utf-8"))
     return out

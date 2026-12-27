@@ -30,5 +30,5 @@ PG['hk:06160']=A=>{const S=A.S,LN=' class="ln"',sec=(t,b)=>`<div class="sec">${t
  +sec('2025년부터 매출 안에서 임상비를 해결',box('매출 100달러당 비용, 분기','달러',co+'<div class="nt">흰 선 100 위는 영업적자</div>'))
  +sec('재고 YoY 52%, 매출 34%보다 빠름',box('분기 매출과 재고, 재고 개월수',A.u(A.cv(vR))[1]+', 막대는 개월수',stk+'<div class="nt">완제품 재고가 9개월 새 249에서 468 mil USD로 증가</div>'))
  +sec('3Q26에 당겨 받은 50 mil, 4Q26은 제자리',A.old('now','4Q26 회사 전망과 증권사 예상'))
- +sec('적자는 끝, PSR은 상장 때의 3분의 1 아래',A.old('price','주가·영업이익·PSR'))
+ +sec('흑자 뒤 이익이 늘며 PER은 33배로',A.old('price','주가·영업이익·PSR'))
  +A.why()};

@@ -31,5 +31,5 @@ PG['us:SNDK']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  +sec('경쟁사도 함께 급증, 낸드값이 원인',box('낸드 매출, 세 회사 분기','bil USD',riv+`<div class="who" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${who.map(w=>`<div style="--c:${w[1]};grid-column:auto"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
  +ibx
  +sec('4Q26 매출 증가율, 네 분기 만에 둔화',A.old('now','분기 매출 YoY와 회사 전망'))
- +sec('이익은 최고, PSR은 26배에서 3.7배로',A.old('price','주가·영업이익·PSR'))
+ +sec('이익 급증에 PER은 76배에서 6배로',A.old('price','주가·영업이익·PSR'))
  +A.why().replace(/(gosp"[^>]*><h2>).*?<\/small>/,'$1매출 YoY, 회사 전체·점선은 예상 <small>(%)</small>')};
