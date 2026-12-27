@@ -223,18 +223,25 @@ def lobby(d, raw):
     d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
 
 def jp():
-    import urllib.request,json,re
-    def g(u):
-        try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'tech-samurai-bot'}),timeout=40).read().decode('utf-8','replace')
-        except Exception as e: return 'ERR '+str(e)[:100]
-    t=g('https://www.cybergym.io/assets/data/exploitgym.json'); print(len(t)); 
+    import urllib.request,json,re,io,zipfile,os
+    def g(u,h={}):
+        try: return urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'tech-samurai-bot',**h}),timeout=60).read()
+        except Exception as e: return ('ERR '+str(e)[:100]).encode()
+    H={'Authorization':'Bearer '+os.environ.get('GH_TOKEN','')}
+    for p in (1,2):
+        r=json.loads(g('https://api.github.com/orgs/sunblaze-ucb/repos?per_page=100&page=%d'%p,H) or b'[]')
+        for x in r if isinstance(r,list) else [r]: 
+            if re.search('gym|site|page|web|github.io',x.get('name','')): print(x.get('name'),(x.get('license')or{}).get('spdx_id'),x.get('homepage'))
+    print(json.loads(g('https://api.github.com/repos/sunblaze-ucb/exploitgym-results',H)).get('license'))
+    z=g('https://epoch.ai/data/benchmark_data.zip'); print(len(z),z[:60])
     try:
-        j=json.loads(t); print(type(j).__name__, list(j)[:20] if isinstance(j,dict) else len(j)); R=j if isinstance(j,list) else next(v for v in j.values() if isinstance(v,list))
-        if isinstance(j,dict): print({k:v for k,v in j.items() if not isinstance(v,list)})
-        for r in R: print(json.dumps(r,ensure_ascii=False)[:1100])
-    except Exception as e: print(e,t[:3000])
-    h=g('https://www.cybergym.io/'); print(re.findall(r'(?i)[^<>]{0,160}(?:licen[sc]e|terms of|copyright|©|all rights)[^<>]{0,160}',h)[:8]); print(sorted(set(re.findall(r'https://github.com/[^"\'<> ]+',h)))[:20])
-    x=g('https://www.cybergym.io/exploitgym/'); i=x.find('exploitgym.json'); print(x[max(0,i-1500):i+1500]); print(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',x[x.find('</main'):]))[:800])
+        z=zipfile.ZipFile(io.BytesIO(z)); n=z.namelist(); print(len(n),[x for x in n if re.search('(?i)exploit|cyber|cyb',x)])
+        for x in n:
+            if re.search('(?i)exploit|cybergym',x): print('##',x); print(z.read(x).decode()[:3500])
+        print([ (i.filename,i.date_time) for i in z.infolist()][:2]); 
+        for x in n:
+            if 'README' in x.upper(): print(z.read(x).decode()[:1200])
+    except Exception as e: print(e)
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
