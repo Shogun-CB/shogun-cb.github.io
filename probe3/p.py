@@ -224,21 +224,13 @@ def lobby(d, raw):
 
 def jp():
     import urllib.request,re
-    U={'User-Agent':'tech-samurai-bot'}
-    def g(u):
-        try:
-            r=urllib.request.urlopen(urllib.request.Request(u,headers=U),timeout=30); return r.status,r.headers.get('content-type'),r.read().decode('utf-8','replace')
-        except Exception as e: return str(e)[:120],'',''
-    for u in('https://results.mlcommons.org/robots.txt','https://results.mlcommons.org/training','https://mlcommons.org/robots.txt','https://mlcommons.org/legal/','https://mlcommons.org/terms-of-service/','https://mlcommons.org/policies/'):
-        s,c,t=g(u); print('##',u,s,c,len(t)); 
-        if 'robots' in u: print(t[:600])
-        elif 'results' in u:
-            js=re.findall(r'(?:src|href)="([^"]+\.(?:js|json)[^"]*)"',t); print(js,t[:500])
-            for j in js[:8]:
-                j2=urllib.request.urljoin(u,j) if hasattr(urllib.request,'urljoin') else __import__('urllib.parse').parse.urljoin(u,j)
-                s,c,k=g(j2); print('  js',j2,s,len(k), sorted(set(re.findall(r'["\'`]([^"\'`\s]{1,90}\.(?:json|csv|parquet)[^"\'`\s]{0,30})["\'`]',k)))[:30], sorted(set(re.findall(r'["\'`](/?(?:api|data)/[^"\'`\s]{1,80})["\'`]',k)))[:30])
-        else:
-            print(re.sub(r'\s+',' ',re.sub(r'<[^>]+>',' ',re.sub(r'(?s)<(script|style).*?</\1>','',t)))[:1500]); print([x for x in set(re.findall(r'href="([^"]+)"',t)) if re.search('legal|terms|polic|privacy',x)][:12])
+    t=urllib.request.urlopen(urllib.request.Request('https://results.mlcommons.org/training',headers={'User-Agent':'tech-samurai-bot'}),timeout=60).read().decode()
+    print(len(t))
+    for k in ('6.1-0125','6.0-0031','4.1-','llama2_70b_lora','Preview','preview'):
+        p=[m.start() for m in re.finditer(re.escape(k),t)]; print('##',k,len(p),p[:3],p[-2:])
+    i=t.find('6.1-0125'); print(t[i-1800:i+1500])
+    s=[m.start() for m in re.finditer('<script',t)]; print(len(s),[ (a,t[a:a+200]) for a in s[-3:]]); print(t[-600:])
+    print(sorted(set(re.findall(r'(?:href|src)="(\./|/|\.\./)([^"]+\.js)"',t)))[:10], re.findall(r'__data\.json|/api/[a-z/_-]+',t)[:10])
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
