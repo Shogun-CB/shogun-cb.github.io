@@ -1816,6 +1816,37 @@ def mlp(d, raw):
                 "r": [[hy(k), k] + [[c, R[k]["r"][c][1], R[k]["r"][c][3], MLPN.get(R[k]["r"][c][2], R[k]["r"][c][2]), R[k]["r"][c][4]] for c in MLP41] for k in ks]}
 
 
+MLT = "https://results.mlcommons.org/training"
+# 회차가 처음 실린 날. 여기 없는 새 회차는 우리가 처음 본 날로 적는다
+MLTD = {"v4.0": "2024-06-12", "v4.1": "2024-11-13", "v5.0": "2025-06-04", "v5.1": "2025-11-12", "v6.0": "2026-06-16", "v6.1": "2026-11-16"}
+MLTN = {**MLPN, "Quanta_Cloud_Technology": "콴타", "QCT": "콴타", "Crusoe": "크루소", "HPE": "HPE", "Lambda": "람다"}
+
+
+def mlt(d, raw):
+    """AI 칩 8개의 학습 시간: MLCommons 의 MLPerf Training 공식 결과표. 페이지 안에 담긴 자료(점수·결과 번호·시판 여부)를 그대로 읽는다.
+    closed 부문·라마2 70B LoRA·칩 8개·시판(온프레미스나 클라우드, preview 와 연구용은 뺌)만 두고 회사별로 가장 빠른 기록을 고른다. 이 시험은 4.0부터 모델·자료·목표가 같아 회차끼리 견줘도 된다(MLCommons 호환표).
+    공식 점수를 옮긴 것이라 자체 계산이 아니다. 사용 규칙(제출 회사·결과 번호·받은 날·상표 문구, 새 회차는 14일 뒤)은 mlp 와 같다"""
+    t = get(MLT, timeout=90).decode(); R = raw.setdefault("mlt", {}); today = NOW.strftime("%Y-%m-%d"); new, seen = {}, {}
+    for z in t.split('{id:"')[1:]:
+        z = z[:4000]; g = lambda k: (lambda a: json.loads(a[1]) if a else None)(re.search(r'[,{]%s:("(?:[^"\\]|\\.)*"|\d*\.?\d+)' % k, z))
+        if g("benchmark") != "llama2_70b_lora" or g("division") != "closed" or g("accelerators") != 8: continue
+        v, a, f, m = g("round"), str(g("availability")).lower(), str(g("acceleratorFamily")), g("minutes")
+        seen[v] = seen.get(v, 0) + 1
+        if not re.match(r"available|on-?prem|cloud", a) or not m or not .1 < m < 200: continue
+        c = "AMD" if f.startswith("AMD ") else "엔비디아" if f.startswith("NVIDIA ") else None
+        if c and m < new.setdefault(v, {}).get(c, [1e9])[0]: new[v][c] = [round(m, 3), f.split(" ", 1)[1].replace("Rubin", "루빈"), g("submitter"), g("publicId"), "클라우드" if "cloud" in a else "온프레미스"]
+    bad = [v for v in set(MLTD) | set(R) if seen.get(v, 0) < 5 or "엔비디아" not in new.get(v, {})]
+    if bad: raise RuntimeError("AI 칩 학습 시간: 결과표에서 못 읽은 회차 " + " ".join(sorted(bad)))
+    for v, b in new.items():
+        if "엔비디아" in b and all(re.fullmatch(r"\d+\.\d+-\d+", str(q[3])) for q in b.values()): R[v] = {"seen": R.get(v, {}).get("seen") or MLTD.get(v, today), "r": b}
+    lim = (NOW - datetime.timedelta(days=14)).strftime("%Y-%m-%d")
+    ks = sorted((k for k in R if R[k]["seen"] <= lim), key=lambda k: tuple(map(int, k[1:].split("."))))
+    hy = lambda k: "%dH%d" % (int(k[-1]) + 1, 20 + int(k[1:].split(".")[0])); C = ("엔비디아", "AMD")
+    col = lambda i: {c: [(R[k]["r"].get(c) or [None] * 5)[i] for k in ks] for c in C}
+    d["mlt"] = {**keep(d.get("mlt"), {"x": [hy(k) for k in ks], "v": col(0)}, "mlt"), "c": col(1), "day": today,
+                "r": [[hy(k), k] + [[c, q[1], MLTN.get(q[2], q[2]), q[3], q[4]] for c in C for q in [R[k]["r"].get(c)] if q] for k in ks]}
+
+
 def copper(d, raw):
     import openpyxl
     t = get("https://www.worldbank.org/en/research/commodity-markets").decode("utf-8", "replace")
@@ -2008,7 +2039,7 @@ PJM = {"DOM": "버지니아", "AEP": "오하이오·인디애나", "CE": "시카
 def night(d, raw):
     """미국 동부 전력망(PJM)의 구역별 새벽 2~5시 수요. 냉난방과 낮 활동을 덜 타는 시간이라 24시간 도는 데이터센터가 잘 보인다.
     그래도 겨울·여름은 튀므로 끝난 365일 평균만 그린다. 구역 전체가 쓴 전기이지 데이터센터만 잰 값이 아니다.
-    2018년 7~9월은 원자료가 비어 10월부터 쓴다. 접속 이름을 브라우저처럼 꾸미면 403 이 온다(원래 이름 그대로 부를 것)"""
+    2018년 7~9월은 원자료가 비어 10월부터 쓴다"""
     R = {k: list(v) for k, v in raw.get("night", {}).items()}
     todo = [(y, h) for y in range(2018, NOW.year + 1) for h in (1, 2) if (2018, 2) <= (y, h) <= (NOW.year, (NOW.month + 5) // 6)]
     if R: todo = todo[-2:]                                      # 지난 반년 치도 고쳐질 수 있어 두 개를 다시 받는다
@@ -3097,7 +3128,7 @@ def oss(d, raw):
 
 LAG = {"flash": 1, "cnpower": 4, "repos": 1, "oss": 1, "night": 1, "lobby": 5, "startup": 2, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
-       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "bics": 5, "mlp": 5, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
+       "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "bics": 5, "mlp": 5, "mlt": 8, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
@@ -3112,7 +3143,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "lobby", "repos", "oss", "cnpower", "aispend", "startup", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "night", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "lobby", "repos", "oss", "cnpower", "aispend", "startup", "bics", "mlp", "mlt", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "night", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 

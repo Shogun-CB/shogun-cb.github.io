@@ -223,14 +223,23 @@ def lobby(d, raw):
     d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
 
 def jp():
-    import urllib.request,re
-    t=urllib.request.urlopen(urllib.request.Request('https://results.mlcommons.org/training',headers={'User-Agent':'tech-samurai-bot'}),timeout=60).read().decode()
-    print(len(t))
-    for k in ('6.1-0125','6.0-0031','4.1-','llama2_70b_lora','Preview','preview'):
-        p=[m.start() for m in re.finditer(re.escape(k),t)]; print('##',k,len(p),p[:3],p[-2:])
-    i=t.find('6.1-0125'); print(t[i-1800:i+1500])
-    s=[m.start() for m in re.finditer('<script',t)]; print(len(s),[ (a,t[a:a+200]) for a in s[-3:]]); print(t[-600:])
-    print(sorted(set(re.findall(r'(?:href|src)="(\./|/|\.\./)([^"]+\.js)"',t)))[:10], re.findall(r'__data\.json|/api/[a-z/_-]+',t)[:10])
+    import subprocess,json
+    s='''
+import sys,json,time;sys.path.insert(0,"tech-samurai")
+import industry as I
+d,raw={},{}
+t=time.time();I.mlt(d,raw);print(round(time.time()-t,1));print(json.dumps(d["mlt"],ensure_ascii=False));print(json.dumps(raw["mlt"],ensure_ascii=False))
+import re
+t=I.get(I.MLT,timeout=90).decode()
+rs=[z[:4000] for z in t.split('{id:"')[1:] if ':llama2_70b_lora"' in z[:60]]
+import collections
+f=lambda k,z:(re.search(k+r':("[^"]*"|[\\\\d.]+)',z) or [0,None])[1]
+print(len(rs),collections.Counter((f("round",z),f("availability",z)) for z in rs if f("accelerators",z)=="8"))
+ids=[q[3] for v in raw["mlt"].values() for q in v["r"].values()]
+for z in rs:
+    if any(z.startswith(i+":") for i in ids): print(f("publicId",z),f("minutes",z),f("submitter",z),f("precisionLinear",z),f("availability",z),f("system",z))
+'''
+    open('/tmp/q.py','w').write(s); r=subprocess.run(['python3','/tmp/q.py'],capture_output=True,text=True); print(r.stdout[:6000]); print(r.stderr[-1500:])
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
