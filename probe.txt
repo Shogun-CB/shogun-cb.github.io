@@ -1,1 +1,9 @@
-Sun Dec 27 11:59:05 KST 2026
+debt 확인 완료 4초
+약정 코어위브 2025-03-31 1Q25 19.9 | that had not yet commenced. The aggregate amount of estimated future undiscounted lease payments associated with such leases is $ 19.9 billion
+약정 코어위브 2025-06-30 2Q25 34.0 | that had not yet commenced. The aggregate amount of estimated future undiscounted lease payments associated with such leases is $ 34.0 billion
+약정 코어위브 2025-09-30 3Q25 39.1 | that had not yet commenced. The aggregate amount of estimated future undiscounted lease payments associated with such leases is $ 39.1 billion
+약정 코어위브 2025-12-31 4Q25 38.5 | that had not yet commenced. The aggregate amount of estimated future undiscounted lease payments associated with such leases is $ 38.5 billion
+약정 코어위브 2026-03-31 1Q26 40.7 | that had not yet commenced. The aggregate amount of estimated future undiscounted lease payments associated with such leases is $ 40.7 billion
+약정 코어위브 2026-06-30 2Q26 35.5 | that had not yet commenced. The aggregate amount of estimated future undiscounted lease payments associated with such leases is $ 35.5 billion
+약정 코어위브 2026-09-30 3Q26 47.4 | that had not yet commenced. The aggregate amount of estimated future undiscounted lease payments associated with such leases is $ 47.4 billion
+lease 확인 완료 5초
