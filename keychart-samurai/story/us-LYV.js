@@ -13,29 +13,40 @@ PG['us:LYV']=A=>{const{S,o,c,N,X}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,b
   if(q.mk)s+=q.mk({x,y,W,h,m,L,r});return{s,h}},q.lg&&q.ser.map(s=>[s.n,s.c])),
  /* 가로축 눈금 */ lx=(lo,hi,a,b)=>v=>a+(v-lo)/(hi-lo)*(b-a),
  /* 연말 값: 4Q 값을 그 해 이름 자리에 */ yt=(a,b,k=1)=>{const R=[];for(let i=a;i<=b;i+=k)R.push([i,i+'']);return R},
- /* 분기 여러 선 */
- qls=q=>{const e=Math.max(...q.ser.map(l=>A.li(l[1]))),pd=Math.ceil((e+1-(q.a0||0))*(q.pd||.2)),P=q.ser;return A.qt({n:e+1+pd,a0:q.a0||0,lab:i=>i>e?'':ql(i),draw:(a,b1,W)=>{const g=grd(W,a,b1),b=Math.min(b1,e),m=g.m,h=m?q.hm||270:q.h||330,V=P.flatMap(l=>l[1].slice(a,b+1).filter(v=>!N0(v))),y=sc(q.lo??Math.min(...V),q.hi??Math.max(...V),m?22:28,h-(m?20:26)),L=LB(W,8,h),F=q.f||pc,u=q.u??'%';let s=q.zero?`<line x1="0" x2="${g.x(b)}" y1="${y(0)}" y2="${y(0)}" stroke="#6b7a88"/>`:'';const J=[];for(const l of P){let d='',pv=null;for(let i=a;i<=b;i++){const v=l[1][i];if(N0(v)){pv=null;continue}const p=[g.x(i),y(v)];d+=(pv?'L':'M')+p.join(' ');pv?L.seg(pv,p):L.pt(...p);pv=p;J.push([(b-i)%2,i,l,v])}s+=`<path d="${d}" fill="none" stroke="${l[2]}" stroke-width="${m?3:4}" stroke-linejoin="round"/>`}
-  const z0=m?13:17;let E=P.filter(l=>!N0(l[1][b])).map(l=>({l,y:y(l[1][b])-2})).sort((p,r)=>p.y-r.y),eh=z0*2+(m?9:13);for(let i=1;i<E.length;i++)E[i].y=Math.max(E[i].y,E[i-1].y+eh);if(E.length&&E.at(-1).y>h-z0*1.4){E.at(-1).y=h-z0*1.4;for(let i=E.length-2;i>=0;i--)E[i].y=Math.min(E[i].y,E[i+1].y-eh)}for(const r of E){const X=g.x(b)+(m?8:13),t=m&&r.l[3]||r.l[0];s+=T(X,r.y,t,Math.min(z0,z0*(W-X-2)/wd(t,z0)),r.l[2],'start')+T(X,r.y+z0+(m?4:6),F(r.l[1][b])+u,z0+(m?3:5),r.l[2],'start')}
-  J.sort((p,r)=>p[0]-r[0]||r[1]-p[1]);for(const[,i,l,v]of J){s+=`<circle class="hl" data-k="${i}" data-f="${l[2]}" cx="${g.x(i)}" cy="${y(v)}" r="${m?3.5:4.5}" fill="${l[2]}"/>`;if(i==b)continue;const t=F(v)+u,z=Math.max(m?10.5:12,fit(m?12:16,g.sw*1.6,[t])),o=P.filter(r=>r!=l).map(r=>r[1][i]).filter(v=>!N0(v)),up=o.length?v>=o[0]:v>=((l[1][i-1]??v)+(l[1][i+1]??v))/2;const U=[[0,-9],[0,-15]],D=[[0,z+6],[0,z+12]];s+=L.put(g.x(i),y(v),t,z,l[2],{at:up?U.concat(D):D.concat(U)})}
-  return{s,h,tip:i=>i>e?'':ql(i)+P.filter(l=>!N0(l[1][i])).map(l=>`<br><span style="color:${l[2]}">●</span> ${l[0]} ${F(l[1][i])}${u}`).join('')}}})},
  rp=(h,o)=>{for(const k in o)h=h.replaceAll('@'+k,o[k]);return h};
-
+ /* 키차트: 같은 분기 축에 막대 칸과 선 칸. P:[{k,h:[큰 화면,폰],t:칸 제목,lo,hi:선 칸 범위(밖의 값은 끝에 세모와 실제 값),L:[[이름,값,색,글자,폰 이름]]}] */
+ const KC=o=>A.qt({n:o.n,a0:o.a0||0,draw:(a,b,W)=>{const m=W<500,z=m?12:15.5,Z=m?13:18,wd=(t,q)=>[...(t+'')].reduce((u,c)=>u+(/[가-힣]/.test(c)?.95:/[.,]/.test(c)?.3:c=='−'?.6:c=='%'?.8:.62),0)*q,nm=l=>m&&l[4]||l[0],R0=Math.ceil(Math.max(...o.P.flatMap(p=>p.L.map(l=>Math.max(wd(nm(l),Z),wd(l[3](l[1][A.li(l[1])]),Z+3))))))+(m?8:16),g=grd(W-R0,a,b);let s='',Y0=0;
+  for(const p of o.P){const h=p.h[+m],top=Y0+(p.t?(m?24:32):4)+z*1.5,bar=p.k=='bar',V=p.L.flatMap(l=>cut(l[1],g)).filter(v=>!N0(v)),cl=v=>Math.max(p.lo??-1e18,Math.min(p.hi??1e18,v)),C=V.map(cl),lo=bar?0:p.nz?Math.min(...C):Math.min(0,...C),hi=Math.max(...C,lo+1e-9),bt=Y0+h-(bar?2:z*1.5),y=sc(lo,hi,top,bt),B=[],E=[],hit=(r,q=2)=>r[0]<0||r[1]<Y0||r[3]>Y0+h+3||B.some(k=>r[0]<k[2]+q&&k[0]<r[2]+q&&r[1]<k[3]&&k[1]<r[3]);
+   if(p.t){s+=T(4,Y0+(m?15:20),p.t,m?14:18,'#fff','start');B.push([0,Y0,wd(p.t,m?14:18)+6,Y0+(m?19:25)])}
+   if(!p.nz)s+=HL(4,y(0),W-R0,y(0),'#4a5b68',1.4);
+   if(bar){const n=p.L.length,w=g.sw*.86/n,X=(i,j)=>g.x(i)-g.sw*.43+j*w;p.L.forEach((l,j)=>{for(let i=a;i<=b;i++)if(!N0(l[1][i]))s+=HB(i,X(i,j),y(l[1][i]),w-(n>1?1:0),Math.max(1,y(0)-y(l[1][i])),l[2])});
+    p.L.forEach((l,j)=>{const I=[];for(let i=b;i>=a;i--)if(!N0(l[1][i]))I.push(i);const q=Math.min(m?14:18,Math.max(m?11:15,(w+(n>1?0:g.sw*.14)-1)/Math.max(...I.map(i=>wd(l[3](l[1][i]),1)))));for(const i of [...I.filter(i=>(b-i)%2==0),...I.filter(i=>(b-i)%2)]){const t=l[3](l[1][i]),k=wd(t,q)*.45,cx=X(i,j)+w/2,Y0b=y(l[1][i])-5,nb=[-1,1].map(d=>l[1][i+d]).map((v,u)=>!N0(v)&&i+u*2-1>=a&&i+u*2-1<=b&&k>g.sw*.57?y(v):1e9),Y1=Math.min(Y0b,...nb.map(v=>v-4)),bx=v=>[cx-k,v-q*.78,cx+k,v],Y=[Y1,Y1-q,Y1-q*1.35].find(v=>v>=Y0b-26&&!hit(bx(v),0));if(Y==null)continue;B.push(bx(Y));s+=T(cx,Y,t,q,l[2],'middle',800,' class="ln"')}if(!N0(l[1][b]))E.push([Math.min(y(l[1][b])+Z,y(0)-Z*.4),nm(l),'',l[2]]);else if(I.length&&n==1)E.push([y(0)-Z*.4,nm(l),'',l[2]])})}
+   else{const sg=[];for(const l of p.L){let d='',on=0;for(let i=a;i<=b;i++){const v=l[1][i];if(N0(v)){on=0;continue}const X=g.x(i),Y=y(cl(v));d+=(on?'L':'M')+X+' '+Y;if(on){const x0=g.x(i-1),y0=y(cl(l[1][i-1])),k=Math.ceil(Math.hypot(X-x0,Y-y0)/4);for(let t=0;t<=k;t++)sg.push([x0+(X-x0)*t/k,y0+(Y-y0)*t/k])}else sg.push([X,Y]);on=1}s+=PT(d,l[2],m?2.8:4)}
+    for(const l of p.L)for(let i=a;i<=b;i++){const v=l[1][i];if(N0(v))continue;const X=g.x(i),Y=y(cl(v)),u=v>cl(v)?-1:v<cl(v)?1:0,e=m?5:7;s+=u?`<path class="hl" data-k="${i}" data-f="${l[2]}" d="M${X-e} ${Y-u*e*.6}L${X+e} ${Y-u*e*.6}L${X} ${Y+u*e}Z" fill="${l[2]}"/>`:`<circle class="hl" data-k="${i}" data-f="${l[2]}" cx="${X}" cy="${Y}" r="${m?2.8:4.3}" fill="${l[2]}"/>`}
+    const J=[];for(const l of p.L)for(let i=b;i>=a;i--)if(!N0(l[1][i])&&i<b)J.push([l[1][i]!=cl(l[1][i])?-1:(b-i)%2,l,i]);J.sort((q,r)=>q[0]-r[0]||r[2]-q[2]);
+    for(const[,l,i]of J){const v=l[1][i],t=l[3](v),X=g.x(i),Y=y(cl(v)),up=p.L.length>1?p.L.every(k=>N0(k[1][i])||k[1][i]<=v):v>=((l[1][i-1]??v)+(l[1][i+1]??v))/2,U=[[0,-9],[0,-14],[0,-20]],D=[[0,z+5],[0,z+10],[0,z+16]],sd=[[9,-7],[-9,-7],[9,z+3],[-9,z+3]];let best=null;for(const[dx,dy]of[...(up?U.concat(D):D.concat(U)),...sd]){const k=wd(t,z)/2,cx=Math.max(k+1,X+dx),r=[cx-k,Y+dy-z*.78,cx+k,Y+dy+1];if(hit(r,1)||r[1]<y(0)&&r[3]>y(0))continue;const c=sg.filter(q=>q[0]>r[0]-1&&q[0]<r[2]+1&&q[1]>r[1]-1&&q[1]<r[3]+1).length;if(!best||c<best[0])best=[c,r,cx,Y+dy];if(!c)break}if(best&&best[0]<5){B.push(best[1]);s+=T(best[2],best[3],t,z,l[2],'middle',800,' class="ln"')}}
+    for(const l of p.L)if(!N0(l[1][b]))E.push([y(cl(l[1][b])),nm(l),l[3](l[1][b])+(p.u||''),l[2]])}
+   E.sort((q,r)=>q[0]-r[0]);const gp=e=>e[2]?Z*2.4:Z*1.25;E.forEach((e,i)=>{e[0]=Math.max(e[0],i?E[i-1][0]+gp(E[i-1]):Y0+Z)});for(let i=E.length-1,mx=Y0+h;i>=0;i--){E[i][0]=Math.min(E[i][0],mx-(E[i][2]?Z*1.3:2));mx=E[i][0]-Z*1.05}
+   const ex=g.x(b)+(bar?g.sw*.45:0)+(m?6:10);for(const e of E)s+=T(ex,e[0],e[1],Z,e[3],'start')+(e[2]?T(ex,e[0]+Z*1.2,e[2],Z+3,e[3],'start'):'');Y0+=h+(m?12:16)}
+  return{s,h:Y0-8,R:R0,tip:i=>ql(i)+o.P.flatMap(p=>p.L.map(l=>N0(l[1][i])?'':row(l[0],l[3](l[1][i])+(p.u||l[5]||''),l[2]))).join('')}}}),MN=v=>pc(v).replace('-','−');
+/* 분기 말 이연매출(재무상태표, 10-K 원값으로 4Q 보정)과 팬 수의 YoY. 전년이 코로나로 공연이 없던 2Q21~4Q22 팬 수는 비움 */
+const df=[...S.df];[[11,1227.797],[15,1391.032],[19,1839.323],[23,2774.792],[27,3134.8],[31,3398.028]].forEach(([i,v])=>df[i]=v*1e6);
+const yy=(V,x)=>V.map((v,i)=>N0(v)||N0(V[i-4])||x&&i>=21&&i<=27?null:(v/V[i-4]-1)*100),dy=yy(df),fy=yy(S.fan,1),
+kc=KC({n:A.li(S.fan)+1,a0:qi('1Q18'),P:[{k:'line',h:[160,175],t:'분기 말 이연매출 YoY',lo:-25,hi:80,u:'%',L:[['이연매출',dy,YL,MN]]},{k:'line',h:[160,175],t:'공연 팬 수 YoY',lo:-25,hi:80,u:'%',L:[['팬 수',fy,BL,MN]]}]});
 /* 팬 1명당 부문별 조정이익 */
 const s4=(V,i)=>V[i]+V[i-1]+V[i-2]+V[i-3],e=A.li(S.fan),per=i=>{const fan=s4(S.fan,i)*1e4,c=S.cpm[i]/100*s4(S.con,i),t=c/S.cis[i]*S.tis[i],a=S.spm[i]/100*s4(S.spo,i);return[t,a,c].map(v=>v/fan)},
 TK=[[7,'2017'],[11,'2018'],[15,'2019'],[31,'2023'],[35,'2024'],[39,'2025'],[e,'최근 1년']].map(([i,n])=>[n,per(i)]),TC=[['티켓 수수료',YL,'티켓'],['광고·후원',BL,'광고'],['콘서트',OR,'콘서트']],
 tix=A.put(W=>{const m=W<500,h=m?340:400,n=TK.length,r=m?56:116,sw=(W-r-4)/n,hi=Math.max(...TK.map(t=>t[1].reduce((a,b)=>a+b))),b0=h-(m?26:32),k=(b0-(m?30:38))/hi;let s='';TK.forEach(([nm,v],i)=>{let y=b0;const X=2+sw*i+sw*.06,w=sw*.88,c=X+w/2,z=m?13:20,tot=v.reduce((a,b)=>a+b,0);for(const j of[2,1,0]){const H=v[j]*k;s+=R(X,y-H+1.5,w,H-3,TC[j][1],` rx="4" data-t="${nm}<br>${TC[j][0]} ${v[j].toFixed(1)}달러"`)+T(c,y-H/2+z*.36,v[j].toFixed(1),z,'#0f1419');if(i==n-1)s+=T(X+w+(m?6:12),y-H/2+5,TC[j][m?2:0],m?13:18,TC[j][1],'start');y-=H;if(j)s+=`<circle cx="${X}" cy="${y}" r="${m?4:7}" fill="#161d25"/><circle cx="${X+w}" cy="${y}" r="${m?4:7}" fill="#161d25"/>`}
  s+=T(c,y-7,f(tot),i==n-1?(m?18:26):(m?14:21),'#fff')+T(c,h-6,m&&nm.length>4?'1년':m?"’"+nm.slice(2):nm,m?12:17,'#fff','middle',700)});return{s,h}}),
-fans=xy({x0:2016,x1:2026,lo:0,hi:19000,h:330,hm:290,r:150,rm:88,f:v=>f(v/1e4,2),u:'억',tk:yt(2016,2026),tx:v=>v+'년',ser:[{n:'2026년 전망',nm:'’26 전망',c:YL,w:6,fill:1,p:[...Object.entries(o.hx.fy).map(([y,v])=>[+y,v]),[2026,18000]]}]}),
-cap=xy({x0:2016,x1:2025,lo:0,hi:1150,h:300,hm:270,r:130,rm:82,f:pc,tk:yt(2016,2025),tx:v=>v+'년',ser:[{n:'투자액',c:OR,w:5,fill:1,p:[174,238,240,324,214,153,347,439,647,1062].map((v,i)=>[2016+i,v])}]}),
 LR=[9687,10788,11548,1861,6268,16681,22749,23156,25202],ER=[1034,1242,1443,257,408,1926,2359,2809,3079],
 idx=xy({x0:2017,x1:2025,lo:0,hi:310,h:270,hm:290,r:180,rm:100,f:pc,tk:yt(2017,2025),tx:v=>v+'년',ser:[{n:'이벤팀',c:GN,p:ER.map((v,i)=>[2017+i,v/1034*100])},{n:'라이브네이션',nm:'라이브',c:YL,w:6,p:LR.map((v,i)=>[2017+i,v/9687*100])}]}),
 R1=s4(S.con,e)/s4(S.fan,e)/1e4,pp=per(e);
 return sec('공연 기획·공연장·티켓을 모두 보유',rp(A.old('biz','가수의 투어를 열고 표까지 파는 세계 1위 공연 회사'),{t:pp[0].toFixed(1),a:pp[1].toFixed(1),c:pp[2].toFixed(1),R:pc(R1),X:pc(R1-pp[2]),p:(pp[2]/R1*100).toFixed(1)}))
 +sec('매출 다섯에 넷은 콘서트',A.old('brk'))
-+sec('정작 이익은 티켓과 광고에서 4분의 3',A.key('팬 1명당 조정이익, 부문별','달러',tix,'법원이 티켓마스터를 떼어 내면 노란 칸이 통째로 이탈'))
-+sec('팬 1억 8천만 명, 새 공연장에 투자 급증',box('연간 공연 팬 수','억 명',fans)+box('연간 설비 투자액','mil USD',cap))
++sec('팬은 19% 증가, 이연매출은 9%로 둔화',A.key('분기 말 이연매출 YoY와 공연 팬 수 YoY','%',kc+'<div class="nt">이연매출 = 표를 미리 팔고 공연 전까지 쌓아 둔 돈. 표 말고 다른 선수금 포함. 2Q21~4Q22 팬 수는 전년 공연이 거의 없어 제외</div>','이연매출의 두 자릿수 복귀 여부가 2027년 팬 수의 단서'))
++sec('정작 이익은 티켓과 광고에서 4분의 3',box('팬 1명당 조정이익, 부문별','달러',tix))
 +sec('독일 이벤팀이 더 빨리 성장',box('연간 매출, 두 회사 비교','2017년 = 100',idx+who([['이벤팀',GN,'독일, 유럽 표 판매 1위이자 공연 기획사','매출 3.1 bil EUR(2025). 유럽·남미 투어와 표 판매에서 겹침'],['에이이지',BL,'미국, 코첼라 축제와 공연장 운영사','미국 대형 공연장 표 판매 9%(2026 재판 증언). 기획·공연장·표 모두 겹침'],['시트긱',PU,'미국, 표 판매와 되팔기 앱','미국 대형 공연장 표 판매 1%(2026 재판 증언). 프로 스포츠 경기장 계약 경쟁']])))
-+sec('4분기는 광고비로 적자, 팬은 12% 증가',A.old('now'))
++sec('4Q26은 광고비로 적자, 매출은 10% 증가 예상',A.old('now'))
 +sec('이익보다 팬 증가를 따라 오른 주가',A.old('price','주가·영업이익·PSR'))
 +A.why()
 };

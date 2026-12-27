@@ -19,12 +19,15 @@ PG['us:GOOG']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  const PL=W=>{const B=[],w=(t,z)=>[...t].reduce((a,c)=>a+(c>='가'?.95:c==' '?.3:c=='.'||c==','?.3:c=='%'?.75:.62),0)*z;return(x,y,t,z,c,an='middle',ds)=>{t+='';const n=w(t,z),X=an=='middle'?Math.max(n/2+2,Math.min(W-n/2-2,x)):x,L=an=='middle'?X-n/2:an=='start'?X:X-n;for(const d of ds||[0,z+16,-z-2,z*2+18]){const q=[L-1,y+d-z*.82,L+n+1,y+d+z*.12];if(q[1]<0||B.some(b=>q[0]<b[2]&&b[0]<q[2]&&q[1]<b[3]&&b[1]<q[3]))continue;B.push(q);return T(X,y+d,t,z,c,an,800,' class="ln"')}return''}};
  /* 분기 차트 오른쪽 빈 자리에 선 이름과 지금 값 두 줄 */
  const XL=(n,x=6)=>({n:n+x,lab:i=>i<n?ql(i):' '}),EN=(g,b,e,P,h=999)=>{if(b<=e||!P.length)return'';const z=g.m?12:17,E=P.map(p=>[p[0]-2,p]).sort((a,c)=>a[0]-c[0]);E[0][0]=Math.max(E[0][0],z);for(let i=1;i<E.length;i++)E[i][0]=Math.max(E[i][0],E[i-1][0]+z*2+9);const over=E.at(-1)[0]+z+6-h;if(over>0)E.forEach(q=>q[0]-=over);return E.map(([y,p])=>T(g.x(e)+g.sw*.5+12,y,p[1],z,p[3],'start')+T(g.x(e)+g.sw*.5+12,y+z+4,p[2],z+2,p[3],'start')).join('')};
- /* 위: AI 대화 이용자, 아래: 검색 광고 YoY. 같은 시간축 */
+ /* AI 대화 앱 이용자 */
  const U=[['챗GPT 주간',GN,[[2023.85,1],[2024.65,2],[2025.15,4],[2025.6,7],[2025.77,8],[2026.15,9],[2026.65,10]]],['제미나이 월간',YL,[[2024.8,.9],[2025.22,3.5],[2025.73,6.5],[2025.97,7.5],[2026.47,9.5],[2026.72,10]]]];
- const key=A.put(W=>{const m=W<500,h1=m?186:212,h=m?352:396,t0=2023,t1=2026.75,x=t=>8+(t-t0)/(t1-t0)*(W-(m?26:36)),y=sc(0,10,m?48:58,h1),y2=sc(0,20,h1+(m?66:76),h-34),p=PL(W),z=m?14:19;let s=T(8,m?18:22,'이용자 (억 명)',m?15:20,'#fff','start')+T(8,h1+(m?36:42),'검색 광고 매출 YoY (%)',m?15:20,'#fff','start')+HL(8,h1,W-8,h1);
-  U.forEach(([n,c,P])=>{s+=PT(P.map((q,i)=>(i?'L':'M')+x(q[0])+' '+y(q[1])).join('')+`L${x(P.at(-1)[0])} ${h1}L${x(P[0][0])} ${h1}Z`,'none',0,c,.2)+PT(P.map((q,i)=>(i?'L':'M')+x(q[0])+' '+y(q[1])).join(''),c,4)+P.map(q=>`<circle cx="${x(q[0])}" cy="${y(q[1])}" r="${m?4:6}" fill="${c}"${dt(`${n}<br>${q[1]}억 명`)}/>`).join('')});
-  p(x(2025.77),y(8)-11,'8',z,GN);U.forEach(([n,c,P],j)=>P.forEach((q,i)=>{if(m&&(i==4&&!j||(i==3||i==4)&&j))return;s+=T(Math.min(W-(m?16:14),x(q[0])+(j?(m?9:12):-(m?9:12))),y(q[1])+(j?(m?16:20):-(m?5:7)),q[1]+(i==P.length-1?'억':''),i==P.length-1?z+2:z,c,'middle',800,' class="ln"')}));s+=T(x(m?2024.1:2024.35),y(m?4.4:4.2),'챗GPT 주간',z,GN,'middle')+T(x(m?2026.1:2026.05),y(m?2:2.6),'제미나이 월간',z,YL,'middle',800,' class="ln"');
-  for(let i=28;i<=42;i++){const v=S.schy[i],w=(x(2023.25)-x(2023))*.8,X=x(2023+(i-28)/4+.125)+(i==42?-2:0),c=i==42?YL:BL;s+=v<0?R(X-w/2,y2(0),w,y2(v)-y2(0),OR):R(X-w/2,y2(v),w,y2(0)-y2(v),c,dt(ql(i)+'<br>검색 광고 YoY '+pct(v)));s+=T(X,v<0?y2(v)+(m?13:17):y2(v)-6,pct(v),fit(m?13:18,w*1.2,['00%']),v<0?OR:c)}for(let t=2023;t<=2026;t++)s+=T(x(t)+(m?16:24),h-5,t,m?14:18,'#fff','middle',700);return{s,h}});
+ const usr=A.put(W=>{const m=W<500,h=m?250:290,t0=2023.6,t1=2026.75,x=t=>8+(t-t0)/(t1-t0)*(W-(m?26:36)),y=sc(0,10,m?26:34,h-(m?26:34)),z=m?14:19;let s=HL(8,y(0),W-8,y(0));
+  U.forEach(([n,c,P])=>{s+=PT(P.map((q,i)=>(i?'L':'M')+x(q[0])+' '+y(q[1])).join('')+`L${x(P.at(-1)[0])} ${y(0)}L${x(P[0][0])} ${y(0)}Z`,'none',0,c,.2)+PT(P.map((q,i)=>(i?'L':'M')+x(q[0])+' '+y(q[1])).join(''),c,4)+P.map(q=>`<circle cx="${x(q[0])}" cy="${y(q[1])}" r="${m?4:6}" fill="${c}"${dt(`${n}<br>${q[1]}억 명`)}/>`).join('')});
+  U.forEach(([n,c,P],j)=>P.forEach((q,i)=>{if(m&&(i==4&&!j||(i==3||i==4)&&j))return;s+=T(Math.min(W-(m?16:14),x(q[0])+(j?(m?9:12):-(m?9:12))),y(q[1])+(j?(m?16:20):-(m?5:7)),q[1]+(i==P.length-1?'억':''),i==P.length-1?z+2:z,c,'middle',800,' class="ln"')}));s+=T(x(m?2024.35:2024.4),y(m?4.4:4.2),'챗GPT 주간',z,GN,'middle')+T(x(m?2026.1:2026.05),y(m?2:2.6),'제미나이 월간',z,YL,'middle',800,' class="ln"');
+  for(let t=2024;t<=2026;t++)s+=T(x(t)+(m?16:24),h-5,t,m?14:18,'#fff','middle',700);return{s,h}});
+ /* 클라우드 매출 YoY 와 수주잔고. YoY 의 4Q19~4Q20 은 회사 공시 분기 매출로 계산 */
+ const cy=S.cldy.map(v=>N0(v)?null:v);[53,52.2,43.2,44.8,46.6].forEach((v,i)=>cy[qi('4Q19')+i]=v);const cb=S.bl.map(v=>N0(v)?null:v/1e9),ke=end(cb),
+ key=PN({n:ke+1,a0:qi('4Q19'),P:[{t:'클라우드 매출 YoY (%)',F:pct,h:[180,165],L:[['매출 YoY',cy,YL]]},{t:'클라우드 수주잔고 (bil USD)',k:'bar',F:pc,h:[175,165],L:[['수주잔고',cb,BL]]}]});
  /* 광고 매출 세 회사 */
  const go=[23,27,31,35,39,42].map(i=>(t4(S.sch)[i]+t4(S.yt)[i])/1e9),me=[117.9,116.6,134.9,164.5,201,241.6],az=[31.2,37.7,46.9,56.2,68.6,77.9],yr=['2021','2022','2023','2024','2025','최근 1년'],sum=go.map((v,i)=>v+me[i]+az[i]);
  const rib=PN({n:6,lab:i=>yr[i],P:[{t:'세 회사 광고 매출 (bil USD)',tt:'매출 ',k:'stack',v:1,F:pc,h:[325,300],L:[['구글',go,YL],['메타',me,BL],['아마존',az,OR]]},{t:'3사 합계 중 구글 비중 (%)',tt:'비중 ',F:pct,h:[120,115],L:[['구글',go.map((v,i)=>v/sum[i]*100),YL]]}]});
@@ -34,9 +37,9 @@ PG['us:GOOG']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  const wh=`<div style="display:grid;gap:2px;margin-top:16px">${W4.map(w=>`<div style="display:flex;flex-wrap:wrap;gap:4px 22px;background:#1b232c;padding:13px 18px;word-break:keep-all"><b style="flex:0 0 210px;color:${w[1]};font-size:22px;line-height:1.3">${w[0]}</b><div style="flex:1 1 260px;font-size:17px;font-weight:600;line-height:1.45"><b style="font-size:18px">${w[2]}</b><br>${w[3]}<br>${w[4]}</div></div>`).join('')}</div>`;
  return sec('검색 화면마다 광고, 그 뒤에는 서버 대여',A.old('biz','무료 검색에 광고를 붙이고, 서버를 빌려주는 회사'))
  +sec('검색은 아직 최대 매출, 클라우드는 두 배',A.old('brk'))
- +sec('챗GPT 10억 명 시대, 검색 광고는 12% 증가',A.key('AI 대화 앱 이용자 수와 구글 검색 광고 매출 YoY','',key,'이용자가 느는데 검색 광고 YoY가 한 자릿수면 잠식 시작'))
- +sec(`3사 광고 매출 중 구글 ${pct(go[0]/(go[0]+me[0]+az[0])*100)} → ${pct(go[5]/(go[5]+me[5]+az[5])*100)}`,box('구글 검색·유튜브, 메타, 아마존 광고 매출과 구글 비중, 연간','',rib)+box('광고와 클라우드 경쟁사','',wh))
+ +sec(`클라우드 YoY ${pct(cy[ke])}, 수주잔고는 1년 새 ${f(cb[ke]/cb[ke-4])}배`,A.key('구글 클라우드 매출 YoY와 수주잔고, 분기','',key,'클라우드 YoY가 50% 아래로 식으면 검색 둔화를 메울 곳이 없음'))
  +sec(`적자였던 클라우드, 1년에 ${pc(y1)} bil 흑자`,box('구글 클라우드 영업이익과 OPM, 분기','',area))
+ +sec(`3사 광고 매출 중 구글 ${pct(go[0]/(go[0]+me[0]+az[0])*100)} → ${pct(go[5]/(go[5]+me[5]+az[5])*100)}`,box('구글 검색·유튜브, 메타, 아마존 광고 매출과 구글 비중, 연간','',rib)+box('AI 대화 앱 이용자 수','억 명',usr)+box('광고와 클라우드 경쟁사','',wh))
  +sec('4Q26, 높아진 기준 위의 검색 10%',A.old('now','4Q26 검색 광고·클라우드 전망'))
  +sec('PER 43배에서 26배로, 이익은 계속 증가',A.old('price','주가·영업이익·PER'))
  +A.why()};

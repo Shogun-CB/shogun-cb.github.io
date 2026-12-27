@@ -23,6 +23,8 @@ PG['us:AMZN']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  const cap=t4(S.cap),ocf=cap.map((v,i)=>N0(v)||N0(S.fct[i])?null:v+S.fct[i]),e=A.li(ocf);
  const gap=A.qt({...XL(e+1),a0:11,draw:(a,b,W,off)=>{const B=b;b=Math.min(b,e);const g=grd(W,a,B),h=g.m?290:345,o1=!off.has('영업활동으로 번 현금'),o2=!off.has('투자비'),V=[...(o1?cut(ocf,g):[]),...(o2?cut(cap,g):[]),1],y=sc(0,Math.max(...V),30,h-10);let s='';if(o1&&o2)g.b=b;for(let i=a;i<b;i++){const p=ocf[i]-cap[i],q=ocf[i+1]-cap[i+1],P=(k)=>[g.x(i)+(g.x(i+1)-g.x(i))*k],X=t=>g.x(i)+g.sw*t,Yo=t=>y(ocf[i]+(ocf[i+1]-ocf[i])*t),Yc=t=>y(cap[i]+(cap[i+1]-cap[i])*t),pol=(t0,t1,c)=>`<path d="M${X(t0)} ${Yo(t0)}L${X(t1)} ${Yo(t1)}L${X(t1)} ${Yc(t1)}L${X(t0)} ${Yc(t0)}Z" fill="${c}" opacity=".38"/>`;if(p*q<0){const t=p/(p-q);s+=pol(0,t,p>0?YL:OR)+pol(t,1,q>0?YL:OR)}else s+=pol(0,1,p+q>0?YL:OR)}
   const L=[];if(o1)L.push(ln(ocf,y,YL,g,v=>pc(v/1e9),{w:4,sz:g.m?12:15}));if(o2)L.push(ln(cap,y,OR,g,v=>pc(v/1e9),{w:4,sz:g.m?12:15}));if(o1&&o2&&a<=27&&b>=42&&!g.m)s+=T(g.x(25),y(82e9),'모자란 현금',18,OR,'middle',800,' class="ln"');return{s:s+(L.length?all(...L):'')+EN(g,B,e,[[y(ocf[e]),'번 현금',pc(ocf[e]/1e9),YL],[y(cap[e]),'투자비',pc(cap[e]/1e9),OR]],h),h,tip:i=>i>e?'':ql(i)+' 최근 1년'+row('번 현금',pc(ocf[i]/1e9)+' bil',YL)+row('투자비',pc(cap[i]/1e9)+' bil',OR)+`<br>${ocf[i]>cap[i]?'남은':'모자란'} 현금 ${f(Math.abs(ocf[i]-cap[i])/1e9)} bil`}}});
+ /* AWS 매출 YoY 와 수주잔고 */
+ const ab=S.bl.map(v=>N0(v)?null:v/1e9),ke=end(ab),aws=PN({n:ke+1,a0:qi('1Q18'),P:[{t:'AWS 매출 YoY (%)',F:pct,h:[180,165],L:[['매출 YoY',S.awsy,YL]]},{t:'AWS 수주잔고 (bil USD)',k:'bar',F:pc,h:[175,165],L:[['수주잔고',ab,BL]]}]});
  /* 클라우드: 매출 비중에서 영업이익 비중까지 */
  const el=A.li(S.awp),jump=PN({n:el+1,a0:8,P:[{F:pct,h:[340,320],L:[['영업이익 중',S.awp,YL],['매출 중',S.aws_s,BL]]}]});
  /* 클라우드 점유율 */
@@ -33,10 +35,10 @@ PG['us:AMZN']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  const shop=PN({n:11,lab:i=>i==10?'최근 1년':2016+i+'',P:[{F:pc,h:[340,310],lo:0,L:[['월마트',wm,BL],['아마존 쇼핑',am,YL]]}]});
  const cards=L=>`<div class="who">${L.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`;
  return sec('판매자와 앱 회사가 함께 내는 이용료',A.old('biz','판매자의 보관·배송을 대신하고, 서버도 빌려주는 회사'))
- +sec('매출 넷 중 셋은 쇼핑, 최고 속도는 AWS',A.old('brk'))
- +sec('번 현금보다 47 bil USD 더 쓴 투자',A.key('영업현금흐름과 투자비, 최근 1년 합계','bil USD',gap,'AWS 성장이 식었는데 틈이 안 좁혀지면 투자의 근거가 사라짐'))
+ +sec('매출 넷 중 셋은 쇼핑, 크기는 월마트의 85%',A.old('brk')+box('월마트 전체 매출과 아마존 쇼핑 매출, 연간','bil USD',shop)+box('쇼핑 경쟁사','',cards([['월마트',BL,'미국 최대 마트. 식품이 매출의 중심','최근 1년 매출 745 bil USD, 온라인 매출 YoY 24%','신선식품 당일 배송과 온라인 광고에서 정면 경쟁']])))
+ +sec(`AWS YoY ${pct(S.awsy[ke])}, 수주잔고는 1년 새 ${f(ab[ke]/ab[ke-4])}배`,A.key('AWS 매출 YoY와 수주잔고, 분기','',aws,'AWS YoY가 25% 아래로 식으면 늘린 투자비의 근거도 약화'))
  +sec('매출 23%로 영업이익 63%를 내는 AWS',box('AWS가 회사 매출·영업이익에서 차지하는 비중, 분기','%',jump+nt('100%를 넘은 분기는 AWS를 뺀 사업이 적자'))+box('클라우드 인프라 점유율, 전 세계, 시너지리서치','%',shr)+box('클라우드 경쟁사 2곳','',cards([['마이크로소프트',BL,'기업용 소프트웨어 1위, 클라우드 애저','3Q26 클라우드 점유율 19%, 애저 매출 YoY 48%','오피스를 쓰는 대기업과 AI 회사의 서버 계약에서 경쟁'],['구글',GN,'검색·유튜브 회사, 자체 AI칩 보유','3Q26 점유율 16%, 5년 전 10%','AI 개발사 계약과 자체 AI칩에서 경쟁']])))
- +sec('월마트의 25%였던 쇼핑, 이제 85%',box('월마트 전체 매출과 아마존 쇼핑 매출, 연간','bil USD',shop)+box('쇼핑 경쟁사','',cards([['월마트',BL,'미국 최대 마트. 식품이 매출의 중심','최근 1년 매출 745 bil USD, 온라인 매출 YoY 24%','신선식품 당일 배송과 온라인 광고에서 정면 경쟁']])))
+ +sec('번 현금보다 47 bil USD 더 쓴 투자',box('영업현금흐름과 투자비, 최근 1년 합계','bil USD',gap))
  +sec('4Q26, 연말 쇼핑과 AWS 40% 확인',A.old('now','4Q26 매출·영업이익 전망'))
  +sec('이익이 늘며 PER 77배에서 22배로',A.old('price','주가·영업이익·PER'))
  +A.why()};

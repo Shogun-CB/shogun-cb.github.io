@@ -13,31 +13,40 @@ PG['us:ABNB']=A=>{const{S,o,c,N,X}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,
   if(q.mk)s+=q.mk({x,y,W,h,m,L,r});return{s,h}},q.lg&&q.ser.map(s=>[s.n,s.c])),
  /* 가로축 눈금 */ lx=(lo,hi,a,b)=>v=>a+(v-lo)/(hi-lo)*(b-a),
  /* 연말 값: 4Q 값을 그 해 이름 자리에 */ yt=(a,b,k=1)=>{const R=[];for(let i=a;i<=b;i+=k)R.push([i,i+'']);return R},
- /* 분기 여러 선 */
- qls=q=>{const e=Math.max(...q.ser.map(l=>A.li(l[1]))),pd=Math.ceil((e+1-(q.a0||0))*(q.pd||.2)),P=q.ser;return A.qt({n:e+1+pd,a0:q.a0||0,lab:i=>i>e?'':ql(i),draw:(a,b1,W)=>{const g=grd(W,a,b1),b=Math.min(b1,e),m=g.m,h=m?q.hm||270:q.h||330,V=P.flatMap(l=>l[1].slice(a,b+1).filter(v=>!N0(v))),y=sc(q.lo??Math.min(...V),q.hi??Math.max(...V),m?22:28,h-(m?20:26)),L=LB(W,8,h),F=q.f||pc,u=q.u??'%';let s=q.zero?`<line x1="0" x2="${g.x(b)}" y1="${y(0)}" y2="${y(0)}" stroke="#6b7a88"/>`:'';const J=[];for(const l of P){let d='',pv=null;for(let i=a;i<=b;i++){const v=l[1][i];if(N0(v)){pv=null;continue}const p=[g.x(i),y(v)];d+=(pv?'L':'M')+p.join(' ');pv?L.seg(pv,p):L.pt(...p);pv=p;J.push([(b-i)%2,i,l,v])}s+=`<path d="${d}" fill="none" stroke="${l[2]}" stroke-width="${m?3:4}" stroke-linejoin="round"/>`}
-  const z0=m?13:17;let E=P.filter(l=>!N0(l[1][b])).map(l=>({l,y:y(l[1][b])-2})).sort((p,r)=>p.y-r.y),eh=z0*2+(m?9:13);for(let i=1;i<E.length;i++)E[i].y=Math.max(E[i].y,E[i-1].y+eh);if(E.length&&E.at(-1).y>h-z0*1.4){E.at(-1).y=h-z0*1.4;for(let i=E.length-2;i>=0;i--)E[i].y=Math.min(E[i].y,E[i+1].y-eh)}for(const r of E){const X=g.x(b)+(m?8:13),t=m&&r.l[3]||r.l[0];s+=T(X,r.y,t,Math.min(z0,z0*(W-X-2)/wd(t,z0)),r.l[2],'start')+T(X,r.y+z0+(m?4:6),F(r.l[1][b])+u,z0+(m?3:5),r.l[2],'start')}
-  J.sort((p,r)=>p[0]-r[0]||r[1]-p[1]);for(const[,i,l,v]of J){s+=`<circle class="hl" data-k="${i}" data-f="${l[2]}" cx="${g.x(i)}" cy="${y(v)}" r="${m?3.5:4.5}" fill="${l[2]}"/>`;if(i==b)continue;const t=F(v)+u,z=Math.max(m?10.5:12,fit(m?12:16,g.sw*1.6,[t])),o=P.filter(r=>r!=l).map(r=>r[1][i]).filter(v=>!N0(v)),up=o.length?v>=o[0]:v>=((l[1][i-1]??v)+(l[1][i+1]??v))/2;const U=[[0,-9],[0,-15]],D=[[0,z+6],[0,z+12]];s+=L.put(g.x(i),y(v),t,z,l[2],{at:up?U.concat(D):D.concat(U)})}
-  return{s,h,tip:i=>i>e?'':ql(i)+P.filter(l=>!N0(l[1][i])).map(l=>`<br><span style="color:${l[2]}">●</span> ${l[0]} ${F(l[1][i])}${u}`).join('')}}})},
  rp=(h,o)=>{for(const k in o)h=h.replaceAll('@'+k,o[k]);return h};
-
+ /* 키차트: 같은 분기 축에 막대 칸과 선 칸. P:[{k,h:[큰 화면,폰],t:칸 제목,lo,hi:선 칸 범위(밖의 값은 끝에 세모와 실제 값),L:[[이름,값,색,글자,폰 이름]]}] */
+ const KC=o=>A.qt({n:o.n,a0:o.a0||0,draw:(a,b,W)=>{const m=W<500,z=m?12:15.5,Z=m?13:18,wd=(t,q)=>[...(t+'')].reduce((u,c)=>u+(/[가-힣]/.test(c)?.95:/[.,]/.test(c)?.3:c=='−'?.6:c=='%'?.8:.62),0)*q,nm=l=>m&&l[4]||l[0],R0=Math.ceil(Math.max(...o.P.flatMap(p=>p.L.map(l=>Math.max(wd(nm(l),Z),wd(l[3](l[1][A.li(l[1])]),Z+3))))))+(m?8:16),g=grd(W-R0,a,b);let s='',Y0=0;
+  for(const p of o.P){const h=p.h[+m],top=Y0+(p.t?(m?24:32):4)+z*1.5,bar=p.k=='bar',V=p.L.flatMap(l=>cut(l[1],g)).filter(v=>!N0(v)),cl=v=>Math.max(p.lo??-1e18,Math.min(p.hi??1e18,v)),C=V.map(cl),lo=bar?0:p.nz?Math.min(...C):Math.min(0,...C),hi=Math.max(...C,lo+1e-9),bt=Y0+h-(bar?2:z*1.5),y=sc(lo,hi,top,bt),B=[],E=[],hit=(r,q=2)=>r[0]<0||r[1]<Y0||r[3]>Y0+h+3||B.some(k=>r[0]<k[2]+q&&k[0]<r[2]+q&&r[1]<k[3]&&k[1]<r[3]);
+   if(p.t){s+=T(4,Y0+(m?15:20),p.t,m?14:18,'#fff','start');B.push([0,Y0,wd(p.t,m?14:18)+6,Y0+(m?19:25)])}
+   if(!p.nz)s+=HL(4,y(0),W-R0,y(0),'#4a5b68',1.4);
+   if(bar){const n=p.L.length,w=g.sw*.86/n,X=(i,j)=>g.x(i)-g.sw*.43+j*w;p.L.forEach((l,j)=>{for(let i=a;i<=b;i++)if(!N0(l[1][i]))s+=HB(i,X(i,j),y(l[1][i]),w-(n>1?1:0),Math.max(1,y(0)-y(l[1][i])),l[2])});
+    p.L.forEach((l,j)=>{const I=[];for(let i=b;i>=a;i--)if(!N0(l[1][i]))I.push(i);const q=Math.min(m?14:18,Math.max(m?11:15,(w+(n>1?0:g.sw*.14)-1)/Math.max(...I.map(i=>wd(l[3](l[1][i]),1)))));for(const i of [...I.filter(i=>(b-i)%2==0),...I.filter(i=>(b-i)%2)]){const t=l[3](l[1][i]),k=wd(t,q)*.45,cx=X(i,j)+w/2,Y0b=y(l[1][i])-5,nb=[-1,1].map(d=>l[1][i+d]).map((v,u)=>!N0(v)&&i+u*2-1>=a&&i+u*2-1<=b&&k>g.sw*.57?y(v):1e9),Y1=Math.min(Y0b,...nb.map(v=>v-4)),bx=v=>[cx-k,v-q*.78,cx+k,v],Y=[Y1,Y1-q,Y1-q*1.35].find(v=>v>=Y0b-26&&!hit(bx(v),0));if(Y==null)continue;B.push(bx(Y));s+=T(cx,Y,t,q,l[2],'middle',800,' class="ln"')}if(!N0(l[1][b]))E.push([Math.min(y(l[1][b])+Z,y(0)-Z*.4),nm(l),'',l[2]]);else if(I.length&&n==1)E.push([y(0)-Z*.4,nm(l),'',l[2]])})}
+   else{const sg=[];for(const l of p.L){let d='',on=0;for(let i=a;i<=b;i++){const v=l[1][i];if(N0(v)){on=0;continue}const X=g.x(i),Y=y(cl(v));d+=(on?'L':'M')+X+' '+Y;if(on){const x0=g.x(i-1),y0=y(cl(l[1][i-1])),k=Math.ceil(Math.hypot(X-x0,Y-y0)/4);for(let t=0;t<=k;t++)sg.push([x0+(X-x0)*t/k,y0+(Y-y0)*t/k])}else sg.push([X,Y]);on=1}s+=PT(d,l[2],m?2.8:4)}
+    for(const l of p.L)for(let i=a;i<=b;i++){const v=l[1][i];if(N0(v))continue;const X=g.x(i),Y=y(cl(v)),u=v>cl(v)?-1:v<cl(v)?1:0,e=m?5:7;s+=u?`<path class="hl" data-k="${i}" data-f="${l[2]}" d="M${X-e} ${Y-u*e*.6}L${X+e} ${Y-u*e*.6}L${X} ${Y+u*e}Z" fill="${l[2]}"/>`:`<circle class="hl" data-k="${i}" data-f="${l[2]}" cx="${X}" cy="${Y}" r="${m?2.8:4.3}" fill="${l[2]}"/>`}
+    const J=[];for(const l of p.L)for(let i=b;i>=a;i--)if(!N0(l[1][i])&&i<b)J.push([l[1][i]!=cl(l[1][i])?-1:(b-i)%2,l,i]);J.sort((q,r)=>q[0]-r[0]||r[2]-q[2]);
+    for(const[,l,i]of J){const v=l[1][i],t=l[3](v),X=g.x(i),Y=y(cl(v)),up=p.L.length>1?p.L.every(k=>N0(k[1][i])||k[1][i]<=v):v>=((l[1][i-1]??v)+(l[1][i+1]??v))/2,U=[[0,-9],[0,-14],[0,-20]],D=[[0,z+5],[0,z+10],[0,z+16]],sd=[[9,-7],[-9,-7],[9,z+3],[-9,z+3]];let best=null;for(const[dx,dy]of[...(up?U.concat(D):D.concat(U)),...sd]){const k=wd(t,z)/2,cx=Math.max(k+1,X+dx),r=[cx-k,Y+dy-z*.78,cx+k,Y+dy+1];if(hit(r,1)||r[1]<y(0)&&r[3]>y(0))continue;const c=sg.filter(q=>q[0]>r[0]-1&&q[0]<r[2]+1&&q[1]>r[1]-1&&q[1]<r[3]+1).length;if(!best||c<best[0])best=[c,r,cx,Y+dy];if(!c)break}if(best&&best[0]<5){B.push(best[1]);s+=T(best[2],best[3],t,z,l[2],'middle',800,' class="ln"')}}
+    for(const l of p.L)if(!N0(l[1][b]))E.push([y(cl(l[1][b])),nm(l),l[3](l[1][b])+(p.u||''),l[2]])}
+   E.sort((q,r)=>q[0]-r[0]);const gp=e=>e[2]?Z*2.4:Z*1.25;E.forEach((e,i)=>{e[0]=Math.max(e[0],i?E[i-1][0]+gp(E[i-1]):Y0+Z)});for(let i=E.length-1,mx=Y0+h;i>=0;i--){E[i][0]=Math.min(E[i][0],mx-(E[i][2]?Z*1.3:2));mx=E[i][0]-Z*1.05}
+   const ex=g.x(b)+(bar?g.sw*.45:0)+(m?6:10);for(const e of E)s+=T(ex,e[0],e[1],Z,e[3],'start')+(e[2]?T(ex,e[0]+Z*1.2,e[2],Z+3,e[3],'start'):'');Y0+=h+(m?12:16)}
+  return{s,h:Y0-8,R:R0,tip:i=>ql(i)+o.P.flatMap(p=>p.L.map(l=>N0(l[1][i])?'':row(l[0],l[3](l[1][i])+(p.u||l[5]||''),l[2]))).join('')}}}),MN=v=>pc(v).replace('-','−');
 const Y0=[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],Y=Y0,bk=[557,673,760,845,355,591,896,1049,1144,1235],ab=Y.map(y=>o.hx.nty[y]),
 nest=A.put(W=>{const m=W<500,H1=m?200:240,rt=m?70:128,x=i=>(m?18:30)+i*(W-rt-(m?18:30))/9,y=sc(0,1235,m?24:32,(m?24:32)+H1),y0=y(0),y1=y0+(m?50:62),H2=m?56:66,q=ab.map((v,i)=>v/bk[i]*100),Y=sc(0,Math.max(...q),y1,y1+H2),h=y1+H2+(m?24:32),z=m?12:17,sw=x(1)-x(0);let s=HL(4,y0,x(9),y0,'#33414d',1);
  for(const[V,c,n,up,wt]of[[bk,BL,'부킹',1,4],[ab,YL,'에어비앤비',0,6]]){s+=PT(V.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(''),c,m?wt*.7:wt);V.forEach((v,i)=>{s+=`<circle cx="${x(i)}" cy="${y(v)}" r="${m?3.5:5}" fill="${c}" data-t="${n} ${Y0[i]}년<br>${pc(v)}백만 박"/>`;if(i<9&&(!m||i%2||c==YL))s+=T(x(i),y(v)-(m?8:11),pc(v),m?11.5:z,c,'middle',800,' class="ln"')});s+=T(x(9)+(m?7:12),y(V[9])-2,n,m?12.5:18,c,'start')+T(x(9)+(m?7:12),y(V[9])+(m?15:21),pc(V[9]),m?15:22,c,'start')}
  s+=T(4,y1-(m?22:28),'부킹 대비 에어비앤비 숙박일',m?13:18,OR,'start');q.forEach((v,i)=>{s+=R(x(i)-sw*.36,Y(v),sw*.72,Y(0)-Y(v),OR,` data-t="${Y0[i]}년<br>부킹 대비 ${pc(v)}%"`)+T(x(i),Y(v)+z+3,pc(v)+'%',m?11:z,'#0f1419')+T(x(i),h-6,m?"’"+(Y0[i]-2000):Y0[i],m?12:16,'#fff','middle',700)});return{s,h}}),
-pn=S.nt.map((v,i)=>N0(v)||!S.gb[i]?null:S.gb[i]/v/1e6),pny=pn.map((v,i)=>i>=28&&!N0(v)&&pn[i-4]?(v/pn[i-4]-1)*100:null),nyq=S.nty.map((v,i)=>i>=28?v:null),
-sea=qls({ser:[['예약 숙박일',nyq,YL],['1박 평균 금액',pny,BL,'1박 금액']],a0:28,zero:1,h:330}),
+/* 1박 평균 금액(ADR) YoY, 회사 주주서한 분기표. 1Q20~3Q26 */
+adr=[...Array(16).fill(null),-3,-3,16,13,35,41,15,20,5,1,5,-1,0,1,3,3,3,2,1,1,-1,3,5,6,9,5,4],
 M=(a,b,y0)=>a.map((v,i)=>[y0+i,v/b[i]*100]),
 mk=xy({x0:2018,x1:2025,lo:12,hi:54,h:380,hm:350,r:300,rm:150,tk:yt(2018,2025),f:pc,u:'%',tx:v=>v+'년',ser:[
  {n:'익스피디아',c:OR,p:M([5721,6060,2527,3499,5428,6107,6846,7349],[11223,12067,5199,8598,11667,12839,13691,14733],2018),d:['미국, 호텔·항공·큰 별장 버보','숙박 4억 1,500만 박(2025)']},
  {n:'부킹',c:BL,p:M([4956,4967,2179,3801,5993,6773,7278,8186],[14527,15066,6796,10958,17090,21365,23739,26917],2018),d:['미국 상장, 세계 1위 호텔 예약','숙박 12억 박 중 집이 36%(2025)']},
  {n:'에어비앤비',c:YL,w:6,p:M([1622,1175,1186,1516,1763,2148,2588],[4805,3378,5992,8399,9917,11102,12241],2019),d:['미국, 개인 집이 중심']}]});
+const kc=KC({n:A.li(S.nt)+1,a0:qi('1Q18'),P:[{k:'line',h:[175,185],t:'예약 숙박일 YoY',lo:-31,hi:42,u:'%',L:[['숙박일',S.nty,YL,MN]]},{k:'line',h:[145,155],t:'1박 평균 금액 YoY',u:'%',L:[['1박 금액',adr,BL,MN]]}]});
 const e=A.li(S.nt),t1=S.gb[e]/S.nt[e]/1e6,tk=S.tk[e]/100,op1=[0,1,2,3].reduce((t,k)=>t+S.op[e-k],0)/[0,1,2,3].reduce((t,k)=>t+S.rev[e-k],0);
 return sec('개인 집을 여행 숙소로 연결',rp(A.old('biz','개인 집을 여행자에게 이어 주고 수수료를 받는 앱'),{T:pc(t1),Hf:pc(t1*(1-tk)),Kf:pc(t1*tk),H:pc(t1*(1-tk)),K:pc(t1*tk),O:(t1*tk*op1).toFixed(0)}))
 +sec('유럽이 북미보다 큰 여름 장사',A.old('brk'))
-+sec('부킹의 43%에서 4년째 멈춘 숙박일',A.key('연간 예약 숙박일, 부킹과 에어비앤비','백만 박',nest,'43%를 다시 넘기면 집 숙박의 영역 확대, 못 넘기면 성숙'))
-+sec('3Q26 숙박일 16% 증가, 최근 3년 중 최고',box('예약 숙박일 YoY와 1박 평균 금액 YoY, 분기','%',sea+'<div class="nt">나중 결제 도입으로 예약 시점이 당겨진 효과 포함</div>'))
++sec('3Q26 숙박일 16% 증가, 최근 3년 중 최고',A.key('예약 숙박일 YoY와 1박 평균 금액 YoY, 분기','%',kc+'<div class="nt">3Q26은 나중 결제로 예약 시점이 당겨진 효과 포함</div>','숙박일 두 자릿수 증가가 이어지면 재가속, 9% 아래면 원위치'))
 +sec('가격 대신 호텔을 묻기 시작',A.ask())
-+sec('광고에 매출 21%, 경쟁사는 30~50%',box('매출 대비 판매·마케팅비, 세 회사 연간','%',mk))
++sec('숙박일은 부킹의 43%, 광고비 비중은 최저',box('연간 예약 숙박일, 부킹과 에어비앤비','백만 박',nest)+box('매출 대비 판매·마케팅비, 세 회사 연간','%',mk))
 +sec('4Q26 매출 16~18% 전망, 숙박일은 둔화',A.old('now'))
 +sec('상장 뒤 5년 제자리, 2026년에 상승',A.old('price','주가·영업이익·PER'))
 +A.why()

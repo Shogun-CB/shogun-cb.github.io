@@ -19,7 +19,7 @@ PG['us:ANET']=A=>{const{S,o}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h
  const H=o.hx,YS=[...Array(11)].map((_,i)=>2015+i),two=y=>(H.ms[y]||0)+(H.meta[y]||0);
  const cell=PN({n:11,lab:i=>YS[i]+'',P:[{k:'stack',v:1,F:pct,h:[340,300],L:[['마이크로소프트',YS.map(y=>H.ms[y]||null),BL],['메타',YS.map(y=>H.meta[y]||null),OR]]}]});
  /* 받아 둔 돈과 사기로 한 부품 */
- const dr=S.dr,pc0=S.pc,e=end(dr),z0=dr.findIndex(v=>!N0(v)),mir=PN({n:e+1,a0:z0,P:[{h:[360,320],lo:0,L:[['이연매출',dr.map(v=>N0(v)?null:v/1e9),GN],['부품 약정',pc0.map(v=>N0(v)?null:v/1e9),PU]]}]});
+ const dr=S.dr,pc0=S.pc,e=end(dr),z0=dr.findIndex(v=>!N0(v)),mir=PN({n:e+1,a0:z0,P:[{h:[340,310],lo:0,L:[['이연매출',dr.map(v=>N0(v)?null:v/1e9),GN],['부품 약정',pc0.map(v=>N0(v)?null:v/1e9),PU]]}]});
  /* 1Q24를 100으로 맞춘 네트워크 매출 */
  const q=qi('1Q24'),pad=V=>{const r=S.rev.map(()=>null);V.forEach((v,i)=>r[q+i]=v);return r},net=D.cos.find(c=>c.k=='us:CSCO').deep.s.net,L=[['엔비디아 네트워크',GN,pad([3171,3668,3127,3024,4957,7252,8187,10980,14800])],['셀레스티카 통신',PU,pad([764,935,1067,1180,1428,1641,1943,2115,2411,2653,3263])],['아리스타',YL,S.rev.map(v=>N0(v)?null:v/1e6)],['시스코 네트워크',BL,net.map(v=>N0(v)?null:v/1e6)]],n=end(S.rev);
  const idx=A.put((W,off)=>{const m=W<500,h=m?350:340,N=n-q,x=i=>(m?16:24)+(i-q)/N*(W-(m?118:200)),K=L.filter(l=>!off.has(l[0])).map(l=>[...l,l[2].map(v=>N0(v)?null:v/l[2][q]),end(l[2])]),mx=Math.max(1.5,...K.map(k=>k[3][k[4]])),ly=v=>Math.log(v),y=sc(Math.log(.8),Math.log(mx),40,h-34),z=m?13:18;let s=T(4,m?14:18,'↑ 1Q24의 몇 배',m?13:17,'#fff','start',700);[1,2,4].forEach(v=>s+=v<=mx?HL(4,y(ly(v)),W-(m?96:166),y(ly(v)),'#3a4855',1,'4 5')+T(4,y(ly(v))-5,v+'배',m?12:15,'#fff','start',700):'');for(let i=q;i<=n;i+=m?4:2)s+=T(x(i),h-6,ql(i),m?12:15,'#fff','middle',700);
@@ -27,8 +27,8 @@ PG['us:ANET']=A=>{const{S,o}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h
  const who=[['엔비디아',GN,'미국, AI 서버 1위','1Q26 네트워크 매출 14.8 bil USD','서버와 연결 장비를 묶음 판매'],['시스코',BL,'미국, 사무실 네트워크 1위',`3Q26 네트워크 매출 ${f(net[end(net)]/1e9)} bil USD`,'클라우드용 스위치로 추격'],['셀레스티카',PU,'캐나다, 전자제품 위탁생산','3Q26 통신 매출 3.3 bil USD','빅테크가 설계한 값싼 스위치 제작']];
  return sec('AI칩끼리 답을 주고받는 길을 제공',A.old('biz','데이터센터 서버를 잇는 스위치 회사'))
  +sec('매출 대부분은 제품, 서비스가 뒤따름',A.old('brk'))
- +sec(`고객 두 곳이 매출의 ${two(2025)}%`,A.key('매출에서 마이크로소프트·메타 비중, 연간','%',cell+`<div class="nt">메타는 10% 미만이라 미공개인 해에는 빠짐</div>`,'둘 중 한 곳이 투자를 미루면 40% 성장 예상도 무너짐'))
- +sec('받아 둔 돈보다 많아진 부품 약정',box('이연매출과 부품 구매 약정, 분기 말 잔액','bil USD',mir+'<div class="nt">이연매출은 돈을 받고 아직 매출로 잡지 않은 금액</div>'))
+ +sec('받아 둔 돈보다 많아진 부품 약정',A.key('이연매출과 부품 구매 약정, 분기 말 잔액','bil USD',mir+'<div class="nt">이연매출은 돈을 받고 아직 매출로 잡지 않은 금액</div>','두 잔액이 함께 줄면 2027년 40% 성장 전망도 흔들림'))
+ +sec(`고객 두 곳이 매출의 ${two(2025)}%`,box('매출에서 마이크로소프트·메타 비중, 연간','%',cell+`<div class="nt">메타는 10% 미만이라 미공개인 해에는 빠짐</div>`))
  +sec(`2년 반 새 아리스타 ${f(S.rev[n]/S.rev[q])}배, 엔비디아 ${f(14800/3171)}배`,box('네트워크 분기 매출, 1Q24 대비 배수','배',idx+`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px">${who.map(w=>`<div style="border-left:6px solid ${w[1]};padding:2px 0 2px 14px;font-size:17px;font-weight:600;line-height:1.5;word-break:keep-all"><b style="color:${w[1]};font-size:21px">${w[0]}</b><div>${w[2]}</div><div>${w[3]}</div><div>${w[4]}</div></div>`).join('')}</div>`))
  +sec('4Q26 회사 전망도 59% 증가',A.old('now','분기 매출 YoY와 회사 전망'))
  +sec('이익과 주가가 나란히 상승, PER은 63배',A.old('price','주가·영업이익·PER'))
