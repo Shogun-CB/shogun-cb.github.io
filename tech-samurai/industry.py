@@ -78,6 +78,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import update as U
 from update import get
+from world import level, refused
 
 DATA, RAW = os.path.join(HERE, "industry.json"), os.path.join(HERE, "industry_raw.json")
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -3132,9 +3133,10 @@ LAG = {"flash": 1, "cnpower": 4, "repos": 1, "oss": 1, "night": 1, "lobby": 5, "
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
 
 
-def stale(d):
+def stale(d, keys=None):
     out = []
     for k, n in LAG.items():
+        if keys is not None and k not in keys: continue
         if k not in d: out.append(k + " 없음"); continue
         x = (d[k]["반도체"] if k == "flash" else d[k])["x"][-1]
         if "Q" in x: x = "20%s-%02d" % (x[2:], int(x[0]) * 3)
@@ -3150,7 +3152,7 @@ JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl",
 def main():
     want = [a for a in sys.argv[1:] if a in JOBS] or JOBS
     load = lambda p: json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
-    d, raw, bad = load(DATA), load(RAW), []
+    d, raw, bad, shut = load(DATA), load(RAW), [], set()
     todo = want
     for turn in (1, 2):                                         # 잠깐 끊긴 곳은 2분 뒤 한 번 더
         bad = []
@@ -3163,6 +3165,11 @@ def main():
                 print(name, "확인 완료 %.0f초" % (time.time() - t), flush=True)
             except Exception as e:
                 d = json.loads(old)
+                if refused(e) and name in LAG and name in d:       # 우리 접속을 거절하는 곳: 다시 두드리지 않고 전 값을 둔다
+                    shut.add(name); lv = level(stale(d, [name]), NOW)
+                    if lv == "error": bad.append(name)
+                    print("::%s::%s 접속 거절 (기존 값 유지, %s까지): %r" % (lv, name, d[name]["x"][-1], e), flush=True)
+                    continue
                 # 저쪽 서버가 잠깐 안 열린 것은 이틀까지 경고로만 남기고 다음 날 다시 받는다. 그보다 길거나 다른 까닭이면 실패다
                 net = re.search(r"timed out|urlopen|Connection|RemoteDisconnected|HTTP Error 5\d\d", repr(e))
                 last = raw.get("_ok", {}).get(name, "")
@@ -3174,7 +3181,7 @@ def main():
     d["at"] = NOW.strftime("%Y-%m-%d %H:%M")
     for p, j in ((DATA, d), (RAW, raw)):
         open(p, "w", encoding="utf-8").write(json.dumps(j, ensure_ascii=False, separators=(",", ":"), sort_keys=p == RAW))
-    old = stale(d) if len(want) == len(JOBS) else []
+    old = stale(d, set(LAG) - shut) if len(want) == len(JOBS) else []
     if old: print("::error::새 숫자가 제때 안 나옴:", old)
     if bad or old: sys.exit(1)
 

@@ -24,6 +24,19 @@ def get(u, tries=3, timeout=90):
     raise RuntimeError("%s 실패: %r" % (u, err))
 
 
+# 깃허브 서버의 접속을 통째로 거절하는(403) 정부 사이트. 돌아가는 길은 쓰지 않고, 열릴 때까지 전 값을 둔다
+CLOSED = ("service.moea.gov.tw", "www.moeaea.gov.tw")
+
+
+def refused(e):
+    return "403" in repr(e) and any(h in repr(e) for h in CLOSED)
+
+
+def level(late, day):
+    """거절된 자료의 기록 등급. 새 숫자가 아직 안 나올 때면 경고, 나왔을 때가 지났으면 월요일에만 실패로 남긴다(날마다 메일이 오지 않게)"""
+    return "error" if late and day.weekday() == 0 else "warning"
+
+
 def months(a, b):
     out, (y, m) = [], (int(a[:4]), int(a[5:7]))
     while "%04d-%02d" % (y, m) <= b:
@@ -139,7 +152,8 @@ def eu(old):
 LAG = {"cn": 3, "tw": 3, "jp": 3, "sg": 3, "my": 4, "eu": 4}
 
 
-def world(d, now):
+def world(d, kst):
+    now = kst.strftime("%Y-%m")
     old, out, bad = d.get("world") or {}, dict(d.get("world") or {}), []
     for n, f in (("cn", cn), ("tw", tw), ("jp", jp), ("sg", sg), ("my", my), ("eu", eu)):
         try:
@@ -148,6 +162,9 @@ def world(d, now):
             if o and (g["x"][-1] < o["x"][-1] or g["x"][0] > o["x"][0]): raise RuntimeError("전보다 기간이 줄어듦")
             out[n] = g; print(n, g["x"][0], g["x"][-1], {k: v[-3:] for k, v in g["v"].items()} if isinstance(g["v"], dict) else (g["v"][-3:], g["y"][-3:]), flush=True)
         except Exception as e:
-            bad.append(n); print("::error::%s 갱신 실패 (기존 값 유지): %r" % (n, e), flush=True)
+            o = old.get(n)
+            lv = level(len(months(o["x"][-1], now)) - 1 > LAG[n], kst) if o and refused(e) else "error"
+            if lv == "error": bad.append(n)
+            print("::%s::%s 갱신 실패 (기존 값 유지%s): %r" % (lv, n, ", %s까지" % o["x"][-1] if o else "", e), flush=True)
     d["world"] = out
     return bad

@@ -161,7 +161,7 @@ def main():
     for n in want:
         if n == "world":                                          # 나라마다 따로 실패한다
             import world
-            bad += world.world(d, KST.strftime("%Y-%m")); done += 1; continue
+            bad += world.world(d, KST); done += 1; continue
         if not key(n):
             print(n, "열쇠 없음, 건너뜀"); continue
         old = json.dumps(d)
