@@ -1275,7 +1275,7 @@ LEASE = {"마이크로소프트": (789019, [_NC]), "메타": (1326801, [_NC]), "
          "아마존": (1018724, [r"Leases not yet commenced((?: [\d,]+| —){7})"]),
          "오라클": (1341439, [_M + r" of additional (?:operating )?lease commitments ?, (?:primarily|substantially)",
                            r"operating lease commitments[^$]{0,230}? increased to " + _M, r"increase in our operating lease commitments to " + _M]),
-         "코어위브": (1769628, [r"future undiscounted lease payments associated with such leases is " + _M])}
+         "코어위브": (1769628, [r"that had not yet commenced ?\. The aggregate amount of estimated future undiscounted lease payments associated with such leases is " + _M])}
 NVS = [r"supply commitments (?:from \$ ?[\d.,]+ billion last quarter )?to " + _M,
        r"outstanding inventory purchases? (?:and long-term supply (?:and capacity |commitment )?)?obligations totaling " + _M,
        r"(?<=, )these commitments were " + _M]
