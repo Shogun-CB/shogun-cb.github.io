@@ -3,7 +3,7 @@ PG['us:XERS']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',sec=(t,b)=>`<div class="
  const mi=v=>N0(v)?null:v/1e6,sg=v=>{const r=Math.round(v);return(r>0?'+':r<0?'−':'')+Math.abs(r)};
  /* 키차트: 분기 매출 = 전 분기 매출 + 새로 늘어난 몫, 위 띠는 영업사원 수 */
  const q0=qi('1Q23'),RC=[...Array(15)].map((_,i)=>mi(S.rc[q0+i])),PV=[...Array(15)].map((_,i)=>mi(S.rc[q0+i-1]));
- const key=A.put(W=>{const m=W<500,h=m?345:392,n=16,g=(W-8)/n,x=i=>4+g*i,z=m?11.5:17,t=m?46:56,b=h-(m?24:30),y=sc(0,76,t+(m?42:62),b);let s='';
+ const key=A.put(W=>{const m=W<500,h=m?340:352,n=16,g=(W-8)/n,x=i=>4+g*i,z=m?11.5:17,t=m?46:56,b=h-(m?24:30),y=sc(0,76,t+(m?42:62),b);let s='';
   [[0,6,'28명','#3b4a57','#fff'],[6,12,'42명',BL,INK],[12,16,m?'80명 넘음':'80명 넘음, 의사 1.2만 명',YL,INK]].forEach(([a,c,nm,cl,tc])=>{s+=R(x(a),m?18:22,x(c)-x(a)-3,m?22:28,cl)+T((x(a)+x(c))/2,(m?18:22)+(m?15.5:20),(a?'':'영업사원 ')+nm,m?12:17,tc);if(a)s+=HL(x(a)-1,t-4,x(a)-1,b,cl,1.5,'4 5')});
   s+=T(x(6)-1,m?13:16,'3Q24',m?11:15,BL,'middle')+T(x(12)-1,m?13:16,'26년 1월',m?11:15,YL,'middle');
   RC.forEach((v,i)=>{const p=PV[i],w=g*.84,X0=x(i)+g*.08,tp=dt(ql(q0+i)+row('레코를레브 매출',f(v)+' mil USD',YL)+row('전 분기보다','+'+f(v-p)+' mil USD',OR));s+=R(X0,y(p),w,b-y(p),i>11?'#c79a00':i>5?'#3f6f9f':'#4b5a67',tp)+R(X0,y(v),w,y(p)-y(v),YL,tp)+T(X0+w/2,y(v)-(m?5:8),pc(v),m?(i==14?13.5:11.5):(i==14?21:17),'#fff')+T(X0+w/2,y(v)-(m?(i==14?19:17):(i==14?31:26)),'+'+pc(v-p),m?(i==14?13.5:11):(i==14?24:17),YL);if(m?i%3==0:1)s+=T(X0+w/2,h-6,ql(q0+i),m?10.5:14.5,i==14?YL:'#fff','middle',700)});
@@ -34,6 +34,8 @@ PG['us:XERS']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',sec=(t,b)=>`<div class="
    let t=o.s.slice(k).replace(/<text[^>]*text-anchor="end"[^>]*>.*?<\/text>/g,'');const ty=+t.match(/translate\(0,([\d.]+)/)[1],E=BQ.filter(q=>!off.has(q[0])&&q[0]!='기타'&&!N0(q[1][b])&&!N0(q[1][b-4])).map(q=>{const c=[...t.matchAll(/data-k="(\d+)" data-f="(#\w+)" cx="([\d.]+)" cy="([\d.]+)"/g)].find(c=>+c[1]==b&&c[2]==q[2]);return c&&[ty+ +c[4],+c[3],q[0],pc((q[1][b]/q[1][b-4]-1)*100)+'%',q[2]]}).filter(e=>e).sort((p,q)=>p[0]-q[0]);
    const z=m?12:16,gp=z*2.45,Y=E.map(e=>e[0]-2);for(let i=1;i<Y.length;i++)Y[i]=Math.max(Y[i],Y[i-1]+gp);const ov=Y.at(-1)+z*1.2-o.h;if(ov>0)for(let i=Y.length-1,q=o.h-z*1.2;i>=0;i--){Y[i]=Math.min(Y[i],q);q=Y[i]-gp}
    return{...o,R:Rm,s:o.s.slice(0,k)+t+E.map((e,i)=>T(e[1]+(m?9:14),Y[i],e[2],z,e[4],'start')+T(e[1]+(m?9:14),Y[i]+z*1.2,e[3],z+3,e[4],'start')).join('')}},qi('4Q19'));legend('xrbl',BQ,off,go)});
+ /* 재고, 개월수 = 재고 ÷ 분기 원가 × 3 */
+ const inv=A.inv({rv:S.rev,inv:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,2.18,2.17,4.82,5.63,8.35,12.5,12.3,14.24,18.12,16.87,17.89,20.12,24.73,29.04,36.54,38.14,38.84,40.88,42.98,45.12,48.17,52.69,67.28,67.46,68.67,74.23,80.93,76.92].map(v=>v&&v*1e6),mo:[null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,4.07,3.63,11.14,5.97,7.36,20.53,10.91,13.27,11.12,8.07,11.16,11.48,11.8,16.38,14.51,13.95,15.39,20.54,16.55,9.96,15.25,18.11,16.96,18.41,18.82,21.06,19.4,18.57],a0:15,name:'재고'});
  /* 주가 차트: 바로 옆에 같은 PSR 값이 두 번 나오면 하나만 */
  A.run.push(()=>{const el=$('mkb');if(!el)return;const fix=()=>{const L=[...el.querySelectorAll('text')].filter(t=>/배$/.test(t.textContent)&&t.getAttribute('fill')=='#FFCB05'&&t.getAttribute('text-anchor')=='middle');L.forEach((t,i)=>{if(L.slice(i+1).some(u=>u.textContent==t.textContent&&Math.abs(u.getAttribute('x')-t.getAttribute('x'))<60)){const c=t.previousElementSibling;if(c?.tagName=='circle')c.remove();t.remove()}})};fix();new MutationObserver(fix).observe(el,{childList:true})});
  /* 2030년 1 bil 까지 */
@@ -47,6 +49,7 @@ PG['us:XERS']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',sec=(t,b)=>`<div class="
   return{s:s+HL(4,b,W-4,b,'#fff',1.5),h}},[['처음 낸 전망·목표',GR],['실제',YL],['가장 최근 회사 전망·목표',OR],['증권사 예상',BL]]);
  return sec('수술로 안 낫는 쿠싱증후군의 알약',A.old('biz','코르티솔을 덜 만들게 하는 약'))
  +sec('성장은 레코를레브 하나, 나머지는 제자리',box('약별 매출과 YoY','mil USD',bk))
+ +sec('재고 19개월 치, 3년 평균 14개월보다 많음',box('분기 매출과 재고, 재고 개월수',A.u(A.cv(S.rev))[1]+', 막대는 개월수',inv+'<div class="nt">재고는 1년 새 14% 늘고 매출은 44% 늘어남. 3Q26 재고의 53%는 원재료</div>'))
  +sec('영업사원을 늘린 뒤 두세 분기면 가속',A.key('레코를레브 분기 매출과 영업사원 수, 미국','mil USD',key+'<div class="nt">26년 2월 중순 현장 투입, 회사는 효과까지 6~9개월로 봄. 점선 칸은 아직 발표 전</div>','증원 효과는 3Q26이 첫 분기, 4Q26부터 온전히 반영')
   +box('회사 매출 YoY를 만든 약, 판매량과 값','%p',dec+'<div class="nt">계산. 3Q26 지보크는 한 번뿐인 할인금 조정 −5%p 포함. 3Q24 기타는 1년 전 받은 계약금이 빠진 영향</div>'))
  +sec('코셉트가 키운 시장에서 몫 22%로',box('쿠싱 약 분기 매출, 코셉트와 레코를레브, 레코를레브 몫(%), 미국','mil USD',mk)+who([['코셉트',BL,'코르럼, 이 시장의 첫 번째 약','코르티솔이 붙는 곳을 막음. 3Q26 매출 249 mil USD','다음 약 릴라코릴란트의 FDA 결정은 2027년 3월 17일'],['레코르다티',OR,'이스투리사, 같은 방식의 알약','이탈리아 회사. 2026년 9개월 매출 286 mil EUR, 55% 증가','레코를레브와 새 환자를 직접 다투는 약'],['복제약 회사',PU,'테바·산도스 등','테바는 2024년 코르럼 복제약 출시','레코를레브 복제약은 5곳이 신청, 재판 잠정 2028년 11월'],['암파스타',GN,'바크시미, 코에 뿌리는 저혈당 약','3Q26 매출 59 mil USD, 10% 증가','지보크는 22 mil USD로 14% 감소']]))

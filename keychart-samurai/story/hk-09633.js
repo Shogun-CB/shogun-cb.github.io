@@ -15,10 +15,13 @@ PG['hk:09633']=A=>{const{S}=A,nf=A.o.base.now.f,now=()=>A.old('now',nf.h+` <smal
  const hf=[...Array(e+1).keys()].slice(a0-2),lab=hf.map(i=>ql(i)),op=mln([['차',hf.map(i=>S.team[i]),YL,1],['물',hf.map(i=>S.watm[i]),OR],['주스',hf.map(i=>S.juim[i]),GN]],lab,{u:'%'});
  const RC=A.o.base.rc.L,RK=Object.keys(RC[0][1]),rv=mln([['농부산천',RK.map(k=>RC[0][1][k]),YL,1],['캉스푸 음료',RK.map(k=>RC[1][1][k]),PU]],RK,{u:'%'});
  const tl=L=>`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:16px">${L.map(q=>`<div style="background:linear-gradient(90deg,${q[1]}33 ${q[3]}%,#1b232c ${q[3]}%);padding:12px 16px 14px;font-size:clamp(15px,1.5vw,18px);line-height:1.5;word-break:keep-all"><b style="color:${q[1]};font-size:1.2em">${q[0]}</b><b style="display:block;font-size:1.35em">${q[2]}</b>${q[4]}</div>`).join('')}</div>`;
+ /* 재고 개월수 = 재고 ÷ 반기 매출원가 × 6 */
+ const z0=n=>Array(n).fill(null),cg=[...z0(7),5.294,4.634,4.735,5.934,6.106,6.761,7.383,8.152,9.108,9.141,8.84,10.166,10.579,11.62],iv=[...z0(7),1.762,null,1.805,1.546,1.809,1.722,2.108,2.393,3.092,3.337,5.013,5.104,5.846,6.214],mo=iv.map((v,i)=>v&&v/cg[i]*6),stk=A.inv({rv:S.rev,inv:iv.map(v=>v&&v*1e9),mo,a0:7,name:'재고',hot:i=>i>=17});
  return sec('물에서 시작해 설탕 없는 차로 번 회사',A.old('biz','자연수 생수와 무설탕 차를 파는 중국 음료 회사'))
  +sec('5년 만에 물을 앞지른 차',A.old('brk'))
  +sec('물이 흔들려도 차가 메우는 구조',A.key('제품별 매출 증가액, 1년 전 같은 반기 대비',us?'bil USD':'bil CNY',add,'차가 한 해 늘리는 매출이 줄면 물과 주스로는 못 메움'))
  +sec('차는 많이 팔수록 OPM 상승, 물은 제자리',box('제품별 OPM, 반기','%',op))
+ +sec('찻잎을 미리 사들여 재고 3개월치',box('반기 매출과 재고, 재고 개월수',A.u(A.cv(S.rev))[1]+', 막대는 개월수',stk+'<div class="nt">회사 설명은 제철 농산물 원료 확보와 찻잎 산지 직접 운영</div>'))
  +sec('쫓아오는 회사는 물에만, 차에는 드묾',box('매출 YoY, 농부산천과 캉스푸 음료','%',rv)+box('물과 차에서 겹치는 세 회사, 1H26','',tl([['와하하',BL,'정제수 점유율 37%',37,'중국 전국에 파는 싼 정제수. 2년 반 전 21%에서 상승, 생수 값을 두고 경쟁'],['이바오',GN,'정제수 점유율 39%',39,'화룬음료의 1~2위안 생수. 1H26 매출 5.5 bil CNY로 12% 감소, 점유율은 64%에서 하락'],['캉스푸',PU,'음료 매출 YoY 1%',4,'라면과 단 차를 파는 회사. 전국 판매망으로 무설탕 차 출시']])))
  +sec('차 검색량은 줄었지만 하반기도 13% 예상',now())
  +sec('불매 때 반토막, 차 덕에 회복한 주가',A.old('price','주가·영업이익·PER'))

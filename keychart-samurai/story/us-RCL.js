@@ -21,11 +21,8 @@ PG['us:RCL']=A=>{const{S,o,c,N,X}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,b
  rp=(h,o)=>{for(const k in o)h=h.replaceAll('@'+k,o[k]);return h};
 
 const D=[['2017',6.4,-2.4],['2018',4.4,4.1],['2019',8,7.8],['2023',13.5,13.3],['2024',11.6,7.7],['2025',3.7,5.5],['2026',2.1,6.6]],
-mir=A.put(W=>{const m=W<500,h=m?340:400,n=D.length,x0=m?4:10,sw=(W-x0*2)/n,y=sc(-13.3,13.5,m?52:66,h-(m?48:58)),y0=y(0),g=m?11:15;let s=T(4,m?15:20,'하룻밤 순수입 YoY',m?14:19,YL,'start')+T(4,h-(m?6:8),'정원 YoY (객실 수 × 운항일)',m?14:19,BL,'start');
- D.forEach((d,i)=>{const X=x0+sw*i+sw*.09,w=sw*.82,c=X+w/2,z=m?14:22,fu=i==n-1,dash=c=>` stroke="${c}" stroke-width="2" stroke-dasharray="6 5"`,t=` data-t="${d[0]}년${i==3?' (2019년 대비)':fu?' 회사 전망':''}<br>하룻밤 순수입 ${f(d[1])}%<br>정원 ${f(d[2])}%"`,hu=y0-g-(y(d[1])-g),L=v=>f(v)+'%';
- s+=R(X,y(d[1])-g,w,y0-y(d[1]),fu?'#4a3f10':YL,t+(fu?dash(YL):''))+T(c,y(d[1])-g-7,L(d[1]),z,YL);
- const a=y0+g,b=Math.abs(y(d[2])-y0);s+=d[2]>0?R(X,a,w,b,fu?'#1d3550':BL,t+(fu?dash(BL):''))+T(c,a+b+z,L(d[2]),z,BL):R(X,a,w,b,'#33424f',t)+T(c,a+b+z,L(d[2]),z,'#cfd8e0');
- s+=T(c,y0+(m?5:6),(i==3?'’19→’23':fu?'2026 전망':d[0]),m?(i==3||fu?10.5:13):18,'#fff')});return{s,h}}),
+mir=A.put(W=>{const m=W<500,h=m?310:360,n=D.length,x0=m?2:8,sw=(W-x0*2)/n,y=sc(-2.4,13.5,m?46:58,h-(m?50:62)),y0=y(0),z=m?12.5:20;let s=R(4,m?4:6,m?12:16,m?12:16,YL)+T(m?21:27,m?15:20,'하룻밤 순수입 YoY',m?13:18,YL,'start')+R(m?152:204,m?4:6,m?12:16,m?12:16,BL)+T(m?169:227,m?15:20,'정원 YoY (객실 수 × 운항일)',m?13:18,BL,'start');
+ D.forEach((d,i)=>{const X=x0+sw*i,w=sw*.42,fu=i==n-1,t=` data-t="${d[0]}년${i==3?' (2019년 대비)':fu?' 회사 전망':''}<br>하룻밤 순수입 ${f(d[1])}%<br>정원 ${f(d[2])}%"`;[[d[1],YL,'#3f3a10'],[d[2],BL,'#1d3550']].forEach(([v,c,k],j)=>{const xx=X+sw*.06+w*j+(j?sw*.02:0);s+=R(xx,Math.min(y0,y(v)),w,Math.abs(y(v)-y0),fu?k:c,t+(fu?` stroke="${c}" stroke-width="2" stroke-dasharray="6 5"`:''))+T(xx+w/2,v<0?y(v)+z+3:y(v)-6,f(v)+(m?'':'%'),z,c,'middle',800,' class="ln"')});s+=T(X+sw/2,h-7,i==3?'’19→’23':fu?(m?'’26전망':'2026 전망'):m?'’'+d[0].slice(2):d[0],m?12:17,'#fff','middle',700)});return{s:s+HL(2,y0,W-2,y0,'#6b7a88',1.5),h}}),
 op=(a,b)=>a.map((v,i)=>v/b[i]*100),yy0=[2016,2017,2018,2019,2023,2024,2025],Z=(r,p,x=[])=>op(p,r).map((v,i)=>[yy0[i],v]).concat(x),e=A.li(S.op),
 opm3=xy({x0:2016,x1:2025.85,lo:5,hi:29,h:330,hm:310,r:200,rm:92,f:pc,u:'%',tx:v=>v==2025.75?'최근 1년':v+'년',tk:[...[2016,2017,2018,2019].map(k=>[k,k+'']),[2023,'2023'],[2024,'2024'],[2025,'2025'],[2025.75,'최근',0]],ser:[
  {n:'로열캐리비안',nm:'로열',c:YL,w:6,p:Z([8496,8778,9494,10951,13900,16484,17935],[1477,1744,1895,2083,2878,4106,4910],[[2025.75,(S.op.slice(e-3,e+1).reduce((a,b)=>a+b)/S.rev.slice(e-3,e+1).reduce((a,b)=>a+b))*100]])},

@@ -15,12 +15,11 @@ PG['jp:3563']=A=>{const{S}=A,nf=A.o.base.now.f,now=()=>A.old('now',nf.h+` <small
    if(mg[q]){const big=yb-y(v)>(m?52:70);if(big)s+=T(X+w/2,(yb+y(v))/2-(m?2:3),'OPM',m?11.5:17,'#0f1419')+T(X+w/2,(yb+y(v))/2+(m?15:22),pc(mg[q])+'%',m?16:25,'#0f1419');else s+=T(X+w/2,yb-(m?7:10),pc(mg[q])+'%',m?14:22,'#0f1419')}if(q==2028)s+=T(X+w/2,(yb+y(v))/2+4,'계획',m?15:22,YL)});return{s,h}});
  /* 회전초밥 두 회사 매출 */
  const e=A.li(S.rev),fy=q=>{const k=(q-2016)*4+2;let t=0;for(let i=k-3;i<=k;i++)t+=S.rev[i];return t},Y=[2017,2018,2019,2020,2021,2022,2023,2024,2025,2026],SR=Y.map(q=>q==2026?515334e6:fy(q)),KR=[122766,132499,136134,135835,147592,183053,211405,234950,245109,258793].map(v=>v*1e6),cv=V=>V.map((v,i)=>A.cy(Y[i],v)),us=A.cy(2020,100)!=100,riv=mln([['푸드앤라이프',cv(SR),YL,1],['쿠라스시',cv(KR),BL]],Y,{zero:1,f:v=>us?(v/1e9).toFixed(1):pc(v/1e9)});
- const pr=[['스시로','120~130위안',125,YL],['하마즈시','90위안대',95,OR],['하이디라오 초밥','80~90위안',85,PU]].map(q=>`<div style="display:grid;grid-template-columns:clamp(98px,14vw,170px) 1fr;gap:12px;align-items:center;margin-top:9px;font-size:clamp(14.5px,1.6vw,20px)"><b style="color:${q[3]}">${q[0]}</b><div style="width:${q[2]/130*100}%;background:${q[3]};color:#0f1419;font-weight:800;padding:7px 12px;white-space:nowrap">${q[1]}</div></div>`).join('');
  const ds=L=>`<div style="margin-top:14px;font-size:clamp(15px,1.5vw,19px);line-height:1.6;word-break:keep-all">${L.map(q=>`<p style="margin:0;padding:9px 0;border-top:1px solid #2a3640"><b style="color:${q[1]}">${q[0]}</b> ${q[2]}</p>`).join('')}</div>`;
  return sec('일본에서 만든 방식을 해외에 그대로 복제',A.old('biz','화면으로 주문하고 레일로 받는 회전초밥 체인'))
  +sec('일본은 10%, 해외는 60%대로 커지는 중',A.old('brk'))
  +sec('매장을 두 배로 늘려도 이익이 남는지',A.key('해외 매장 수와 해외 OPM, 매년 9월','곳',stp,'700곳까지 늘리는 동안 해외 OPM 12%를 지키는지가 관건'))
  +sec('줄 서는 뉴욕, 식어 가는 중국·일본 손님',now())
- +sec('값은 더 비싼데 쿠라스시와 격차는 확대',box('연 매출, 스시로 모회사와 쿠라스시, 26년 결산까지',us?'bil USD':'bil JPY',riv)+box('1인당 쓰는 돈, 중국 초밥집 세 곳','위안',pr+ds([['하마즈시',OR,'젠쇼가 운영하는 일본 2위권 회전초밥. 해외 293곳 가운데 대부분이 중국. 같은 쇼핑몰에서 더 싼 값으로 경쟁'],['하이디라오 초밥',PU,'중국 1위 훠궈 회사가 2025년 10월 시작. 우한 두 곳에서 하루 자리당 8번 회전'],['쿠라스시',BL,'초밥 뽑기 게임으로 가족을 부르는 일본 체인. 중국에서는 철수, 일본·미국·대만에서 겹침']])))
+ +sec('값은 더 비싼데 쿠라스시와 격차는 확대',box('연 매출, 스시로 모회사와 쿠라스시, 26년 결산까지',us?'bil USD':'bil JPY',riv)+box('중국 1인 식사비와 경쟁사','',ds([['스시로',YL,'중국 1인 120~130위안. 세 곳 가운데 가장 비쌈'],['하마즈시',OR,'중국 1인 90위안대. 젠쇼가 운영하는 일본 2위권 회전초밥. 해외 293곳 가운데 대부분이 중국. 같은 쇼핑몰에서 더 싼 값으로 경쟁'],['하이디라오 초밥',PU,'1인 80~90위안. 중국 1위 훠궈 회사가 2025년 10월 시작. 우한 두 곳에서 하루 자리당 8번 회전'],['쿠라스시',BL,'초밥 뽑기 게임으로 가족을 부르는 일본 체인. 중국에서는 철수, 일본·미국·대만에서 겹침']])))
  +sec('해외 이익이 늘 때마다 크게 오른 주가',A.old('price','주가·영업이익·PER'))
  +why()};

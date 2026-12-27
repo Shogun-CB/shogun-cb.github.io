@@ -13,7 +13,7 @@ PG['us:HALO']=A=>{const sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>
  +sec('매출의 69%가 로열티',A.old('brk'))
  +sec('비브가르트가 커지며 다잘렉스 의존 45%로',A.key('다잘렉스 로열티와 나머지 약 로열티, 분기','mil USD',key,'나머지 약이 멈추면 2029년 다잘렉스 감소를 못 메움'))
  +sec('요율이 내려가는 2029년까지 2년 남짓',box('연간 로열티와 특허·요율 일정','mil USD, 2026년은 회사 전망',cal))
- +sec('알테오젠, 2025년에 이익률 역전',box('OPM, 할로자임과 알테오젠','%, 2025년까지 연간',opm+'<div class="nt">2026년은 할로자임 최근 1년, 알테오젠 1~9월</div>')+box('로열티를 뺏거나 막는 상대','',`<div style="display:grid;gap:12px">${cd.map(q=>`<div style="display:flex;gap:18px;align-items:center;border-top:3px solid ${q[1]};padding-top:10px;word-break:keep-all"><b style="font-size:clamp(28px,4vw,42px);color:${q[1]};min-width:92px">${q[0]}</b><span style="font-size:clamp(15px,1.8vw,18px);font-weight:600;line-height:1.42"><b>${q[2]}</b><br>${q[3]}</span></div>`).join('')}</div>`))
+ +sec('알테오젠, 2025년에 OPM 역전',box('OPM, 할로자임과 알테오젠','%, 2025년까지 연간',opm+'<div class="nt">2026년은 할로자임 최근 1년, 알테오젠 1~9월</div>')+box('로열티를 뺏거나 막는 상대','',`<div style="display:grid;gap:12px">${cd.map(q=>`<div style="display:flex;gap:18px;align-items:center;border-top:3px solid ${q[1]};padding-top:10px;word-break:keep-all"><b style="font-size:clamp(28px,4vw,42px);color:${q[1]};min-width:92px">${q[0]}</b><span style="font-size:clamp(15px,1.8vw,18px);font-weight:600;line-height:1.42"><b>${q[2]}</b><br>${q[3]}</span></div>`).join('')}</div>`))
  +sec('4Q26 로열티 38%, 두 해 만에 40% 아래',A.old('now','4Q26 로열티 성장 전망과 증권사 예상'))
  +sec('2025년 저점의 두 배인 주가, PER은 16배',A.old('price','주가·영업이익·PER'))
  +A.why()};

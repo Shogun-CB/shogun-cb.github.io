@@ -20,9 +20,10 @@ PG['us:ABNB']=A=>{const{S,o,c,N,X}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,
   return{s,h,tip:i=>i>e?'':ql(i)+P.filter(l=>!N0(l[1][i])).map(l=>`<br><span style="color:${l[2]}">●</span> ${l[0]} ${F(l[1][i])}${u}`).join('')}}})},
  rp=(h,o)=>{for(const k in o)h=h.replaceAll('@'+k,o[k]);return h};
 
-const Y=[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],bk=[557,673,760,845,355,591,896,1049,1144,1235],ab=Y.map(y=>o.hx.nty[y]),
-nest=A.put(W=>{const m=W<500,h=m?320:390,b0=h-(m?26:32),sw=(W-8)/10,y=sc(0,1235,m?50:62,b0);let s='';Y.forEach((k,i)=>{const X=4+sw*i,w=sw*.86,t=`data-t="${k}년<br>부킹 ${pc(bk[i])}백만 박<br>에어비앤비 ${pc(ab[i])}백만 박"`,l=i==9,z=m?12.5:19;s+=R(X+sw*.07,y(bk[i]),w,b0-y(bk[i]),'#2f5578',t)+R(X+sw*.07+w*.16,y(ab[i]),w*.68,b0-y(ab[i]),YL,t)+T(X+sw/2,y(bk[i])-7,pc(bk[i]),m?11:17,'#8fc0ee')+T(X+sw/2,y(ab[i])-(m?6:8),pc(ab[i]/bk[i]*100)+'%',l?z+(m?2:5):z,YL,'middle',800,' class="ln"')+(b0-y(ab[i])>(m?20:28)?T(X+sw/2,b0-(m?7:10),pc(ab[i]),m?11:16,'#0f1419'):'')+T(X+sw/2,h-6,m?"’"+(k-2000):k,m?12:17,'#fff','middle',700)});
- return{s:s+R(4,4,m?12:16,m?12:16,'#2f5578')+T(m?21:26,m?15:19,'부킹',m?13:17,'#8fc0ee','start')+R(m?62:80,4,m?12:16,m?12:16,YL)+T(m?79:102,m?15:19,'에어비앤비, %는 부킹 대비',m?13:17,YL,'start'),h}}),
+const Y0=[2016,2017,2018,2019,2020,2021,2022,2023,2024,2025],Y=Y0,bk=[557,673,760,845,355,591,896,1049,1144,1235],ab=Y.map(y=>o.hx.nty[y]),
+nest=A.put(W=>{const m=W<500,H1=m?200:240,rt=m?70:128,x=i=>(m?18:30)+i*(W-rt-(m?18:30))/9,y=sc(0,1235,m?24:32,(m?24:32)+H1),y0=y(0),y1=y0+(m?50:62),H2=m?56:66,q=ab.map((v,i)=>v/bk[i]*100),Y=sc(0,Math.max(...q),y1,y1+H2),h=y1+H2+(m?24:32),z=m?12:17,sw=x(1)-x(0);let s=HL(4,y0,x(9),y0,'#33414d',1);
+ for(const[V,c,n,up,wt]of[[bk,BL,'부킹',1,4],[ab,YL,'에어비앤비',0,6]]){s+=PT(V.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(''),c,m?wt*.7:wt);V.forEach((v,i)=>{s+=`<circle cx="${x(i)}" cy="${y(v)}" r="${m?3.5:5}" fill="${c}" data-t="${n} ${Y0[i]}년<br>${pc(v)}백만 박"/>`;if(i<9&&(!m||i%2||c==YL))s+=T(x(i),y(v)-(m?8:11),pc(v),m?11.5:z,c,'middle',800,' class="ln"')});s+=T(x(9)+(m?7:12),y(V[9])-2,n,m?12.5:18,c,'start')+T(x(9)+(m?7:12),y(V[9])+(m?15:21),pc(V[9]),m?15:22,c,'start')}
+ s+=T(4,y1-(m?22:28),'부킹 대비 에어비앤비 숙박일',m?13:18,OR,'start');q.forEach((v,i)=>{s+=R(x(i)-sw*.36,Y(v),sw*.72,Y(0)-Y(v),OR,` data-t="${Y0[i]}년<br>부킹 대비 ${pc(v)}%"`)+T(x(i),Y(v)+z+3,pc(v)+'%',m?11:z,'#0f1419')+T(x(i),h-6,m?"’"+(Y0[i]-2000):Y0[i],m?12:16,'#fff','middle',700)});return{s,h}}),
 pn=S.nt.map((v,i)=>N0(v)||!S.gb[i]?null:S.gb[i]/v/1e6),pny=pn.map((v,i)=>i>=28&&!N0(v)&&pn[i-4]?(v/pn[i-4]-1)*100:null),nyq=S.nty.map((v,i)=>i>=28?v:null),
 sea=qls({ser:[['예약 숙박일',nyq,YL],['1박 평균 금액',pny,BL,'1박 금액']],a0:28,zero:1,h:330}),
 M=(a,b,y0)=>a.map((v,i)=>[y0+i,v/b[i]*100]),

@@ -1,18 +1,20 @@
 PG['us:AAPL']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`,nt=t=>`<div class="nt">${t}</div>`;
+ /* 재고: 분기 말 잔액 / 그 분기 매출원가 × 3 */
+ const IV=[null,null,null,null,2910000000,3146000000,4855000000,4421000000,7662000000,5936000000,3956000000,4988000000,4884000000,3355000000,4106000000,4097000000,3334000000,3978000000,4061000000,4973000000,5219000000,5178000000,6580000000,5876000000,5460000000,5433000000,4946000000,6820000000,7482000000,7351000000,6331000000,6511000000,6232000000,6165000000,7286000000,6911000000,6269000000,5925000000,5718000000,5875000000,6747000000,11092000000,14541000000],IM=[null,null,null,null,0.27,0.338,0.446,0.244,0.609,0.542,0.306,0.286,0.405,0.3,0.31,0.217,0.278,0.322,0.305,0.222,0.304,0.336,0.41,0.253,0.299,0.346,0.285,0.306,0.425,0.486,0.387,0.302,0.386,0.401,0.428,0.314,0.372,0.353,0.317,0.236,0.359,0.609,0.731];
+ /* 분기 날짜 축 위 여러 선, 오른쪽 끝에 이름과 지금 값 */
+ const qlines=(n,a0,L,F,o={})=>A.qt({n,a0,draw:(a,b,W)=>{const m=W<500,R0=m?o.rm||86:o.r||170,g=grd(W-R0,a,b),z=m?12:15,Z=m?14:19,h=m?o.hm||310:o.h||370,al=L.flatMap(l=>cut(l[1],g)),lo=Math.min(...al),hi=Math.max(...al),y=sc(o.lo??lo,hi,z*2,h-z-8),q=L.map(l=>ln(l[1],y,l[2],g,F,{sz:z,w:l[2]==YL?(m?4:5.5):(m?3:4)})),xe=g.x(b);q.forEach(k=>k.L=k.L.filter(p=>p.x<xe-g.sw*.3-10&&!(Math.round((xe-p.x)/g.sw)%((m&&o.evm)||o.ev||1))));let s=(lo<0?HL(8,y(0),W-R0,y(0),'#5b6b78',1.5,'5 6'):'')+all(...q);
+  const E=L.map(l=>[y(l[1][b])+Z*.35,l]).sort((p,r)=>p[0]-r[0]),gp=Z+4;for(let i=1;i<E.length;i++)E[i][0]=Math.max(E[i][0],E[i-1][0]+gp);const ov=E.at(-1)[0]-(h-4);if(ov>0){E.at(-1)[0]-=ov;for(let i=E.length-2;i>=0;i--)E[i][0]=Math.min(E[i][0],E[i+1][0]-gp)}
+  E.forEach(([Y,l])=>{const t=(m&&l[3]||l[0])+' '+F(l[1][b]);s+=T(xe+(m?8:12),Y,t,Math.min(Z,(R0-(m?0:4))/tw0(t,1)),l[2],'start',800,' class="ln"')});
+  return{s,h,R:R0,tip:i=>ql(i)+L.map(l=>N0(l[1][i])?'':row(l[0],F(l[1][i])+(o.u?' '+o.u:''),l[2])).join('')}}});
  /* 글자끼리 안 겹치는 자리에 놓음 */
  const PL=W=>{const B=[],w=(t,z)=>[...t].reduce((a,c)=>a+(c>='가'?.95:c==' '?.3:c=='.'||c==','?.3:c=='%'?.75:.62),0)*z;return(x,y,t,z,c,an='middle',ds)=>{t+='';const n=w(t,z),X=an=='middle'?Math.max(n/2+2,Math.min(W-n/2-2,x)):x,L=an=='middle'?X-n/2:an=='start'?X:X-n;for(const d of ds||[0,z+16,-z-2,z*2+18]){const q=[L-1,y+d-z*.82,L+n+1,y+d+z*.12];if(q[1]<0||B.some(b=>q[0]<b[2]&&b[0]<q[2]&&q[1]<b[3]&&b[1]<q[3]))continue;B.push(q);return T(X,y+d,t,z,c,an,800,' class="ln"')}return''}};
  /* 분기 차트 오른쪽 빈 자리에 선 이름과 지금 값 두 줄 */
  const XL=(n,x=6)=>({n:n+x,lab:i=>i<n?ql(i):' '}),EN=(g,b,e,P,h=999)=>{if(b<=e||!P.length)return'';const z=g.m?12:17,E=P.map(p=>[p[0]-2,p]).sort((a,c)=>a[0]-c[0]);E[0][0]=Math.max(E[0][0],z);for(let i=1;i<E.length;i++)E[i][0]=Math.max(E[i][0],E[i-1][0]+z*2+9);const over=E.at(-1)[0]+z+6-h;if(over>0)E.forEach(q=>q[0]-=over);return E.map(([y,p])=>T(g.x(e)+g.sw*.5+12,y,p[1],z,p[3],'start')+T(g.x(e)+g.sw*.5+12,y+z+4,p[2],z+2,p[3],'start')).join('')};
- /* 세대별 아이폰 매출: 출시 분기부터 네 분기를 쌓아 겹침 */
- const G=[['7',2016,GR],['8·X',2017,PU],['XS',2018,GR],['11',2019,GR],['12',2020,BL],['13',2021,GN],['14',2022,GR],['15',2023,GR],['16',2024,OR],['17',2025,YL]].map(([n,y,c])=>{const i=(y-2016)*4+3;let t=0;return[n,c,[0,1,2,3].map(k=>(t+=S.iph[i+k])/1e9)]});
- const gen=A.put(W=>{const m=W<500,h=m?345:395,z=m?13:19,r=m?122:190,x=k=>(m?20:30)+k/3*(W-r-(m?34:50)),y=sc(40,262,m?26:30,h-34),p=PL(W);let s='';['출시 분기','2분기','3분기','4분기'].forEach((t,k)=>s+=HL(x(k),14,x(k),h-28)+T(k?x(k):2,h-7,t,m?13:17,'#fff',k?'middle':'start',700));
-  const E=G.map(g=>[y(g[2][3])+6,g]).sort((a,b)=>b[0]-a[0]);for(let i=1;i<E.length;i++)E[i][0]=Math.min(E[i][0],E[i-1][0]-z-3);
-  for(const g of [...G].sort((a,b)=>(a[1]!=GR)-(b[1]!=GR))){const big=g[1]==YL,q=g[1]==GR;s+=PT(g[2].map((v,k)=>(k?'L':'M')+x(k)+' '+y(v)).join(''),g[1],big?6:q?2:3.2,'none',q?.65:1);g[2].forEach((v,k)=>s+=`<circle cx="${x(k)}" cy="${y(v)}" r="${big?6.5:q?3:4}" fill="${g[1]}"${dt(`아이폰 ${g[0]}<br>${k+1}개 분기 누적 ${pc(v)} bil USD`)}/>`)}
-  for(const n of ['17','8·X','12'])G.find(g=>g[0]==n)[2].slice(0,3).forEach((v,k)=>{const g=G.find(g=>g[0]==n),b=n=='17';s+=p(x(k),b?y(v)-11:y(v)+z+6,pc(v),b?z+3:z-1,g[1],'middle',[0,6,12])});
-  E.forEach(([Y,g])=>s+=T(W-(m?4:14),Y,pc(g[2][3]),g[1]==YL?z+(m?2:4):z,g[1]==GR?'#B9C4CE':g[1],'end')+T(x(3)+12,Y,'아이폰 '+g[0],g[1]==YL?z+(m?2:4):z,g[1]==GR?'#B9C4CE':g[1],'start'));return{s,h}});
- /* 서비스는 위로, 제품은 아래로: 최근 1년 매출총이익 */
+ /* 아이폰 매출 최근 1년 합. 3Q 막대 = 전년 가을에 나온 세대의 네 분기 */
+ const I4=t4(S.iph),ie=A.li(I4),GE=['7','8·X','XS','11','12','13','14','15','16','17'],gen=A.qt({n:ie+1,a0:3,draw:(a,b,W)=>{const g=grd(W,a,b),m=g.m,h=m?300:370,z=m?13:19,y=sc(0,Math.max(...cut(I4,g)),z*3.6,h-4);let s='',tx='';for(let i=a;i<=b;i++){const v=I4[i];if(N0(v))continue;const q=i%4==2,l=i==ie,c=l?YL:q?BL:'#34495c';s+=HB(i,g.x(i)-g.sw*.43,y(v),g.sw*.86,h-4-y(v),c);if(q){const nm=GE[(i-6)/4],X=Math.min(W-(m?16:38),g.x(i));tx+=T(X,y(v)-z*1.45,m?nm:'아이폰 '+nm,Math.min(z,g.sw*3.9/tw0(m?nm:'아이폰 '+nm,1)),'#fff','middle',800,' class="ln"')+T(X,y(v)-6,f(v/1e9),l?z+2:z,l?YL:'#9cc8f0','middle',800,' class="ln"')}}return{s:s+tx,h,tip:i=>ql(i)+' 최근 1년'+row('아이폰 매출',f(I4[i]/1e9)+' bil USD',BL)}}});
+ /* 서비스와 제품의 최근 1년 매출총이익 */
  const sg=t4(S.svc.map((v,i)=>N0(S.sgm[i])||N0(v)?null:v*S.sgm[i]/100)),tg=t4(S.rev.map((v,i)=>N0(S.tgm[i])||N0(v)?null:v*S.tgm[i]/100)),pg=tg.map((v,i)=>N0(v)||N0(sg[i])?null:v-sg[i]),e=A.li(sg),sh=i=>sg[i]/tg[i]*100;
- const mir=A.qt({n:e+1,a0:11,lg:[['서비스',YL],['제품',BL]],draw:(a,b,W,off)=>{const g=grd(W,a,b),h=g.m?290:335,on=n=>!off.has(n),mu=on('서비스')?Math.max(...cut(sg,g)):0,md=on('제품')?Math.max(...cut(pg,g)):0,k=(h-56)/((mu+md)||1),z0y=28+mu*k;let s='';for(let i=a;i<=b;i++){for(const[V,c,u,n]of[[sg,YL,1,'서비스'],[pg,BL,0,'제품']]){if(!on(n)||N0(V[i]))continue;const H=V[i]*k,t=f(V[i]/1e9),z=szq(g,i,t,g.sw,g.m?13:17);s+=HB(i,g.x(i)-g.sw*.44,u?z0y-H:z0y,g.sw*.88,H,c)+T(g.x(i),u?z0y-H-7:z0y+H+z+4,t,z,c)}}return{s:s+HL(8,z0y,W-8,z0y,'#0f1419',3),h,tip:i=>ql(i)+' 최근 1년'+row('서비스 매출총이익',f(sg[i]/1e9)+' bil',YL)+row('제품 매출총이익',f(pg[i]/1e9)+' bil',BL)+`<br>서비스 비중 ${pct(sh(i))}`}}});
+ const mir=qlines(e+1,11,[['제품',pg,BL],['서비스',sg,YL]],v=>f(v/1e9),{lo:0,u:'bil USD',r:120,rm:78});
  /* 출하 점유율: 화웨이가 빠진 자리 */
  const M=[['애플',YL,{2016:14.6,2017:14.7,2018:14.9,2019:13.9,2020:15.9,2021:17.4,2022:18.8,2023:20.1,2024:18.7,2025:19.7}],['삼성',BL,{2016:21.2,2017:21.6,2018:20.8,2019:21.6,2020:20,2021:20.1,2022:21.6,2023:19.4,2024:18,2025:19.1}],['샤오미',OR,{2016:3.6,2017:6.3,2018:8.5,2019:9.2,2020:11.4,2021:14.1,2022:12.7,2023:12.5,2024:13.6,2025:13.1}],['화웨이',PU,{2016:9.5,2017:10.4,2018:14.7,2019:17.6,2020:14.6}]];
  const mk=A.put(W=>{const m=W<500,h=m?330:370,r=m?70:104,x=t=>(m?14:24)+(t-2016)/9*(W-r-(m?20:36)),y=sc(2,23,24,h-34),z=m?13:18,p=PL(W);let s=R(x(2019.4),10,x(2020.5)-x(2019.4),h-40,'#2a2340')+T((x(2019.4)+x(2020.5))/2,h-46,m?'미국 제재':'화웨이 미국 제재',m?12:16,PU);for(let t=2016;t<=2025;t++)s+=T(x(t),h-8,"’"+(t-2000),m?13:17,'#fff','middle',700);
@@ -23,9 +25,10 @@ PG['us:AAPL']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  const wh=`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:4px 20px">${who.map(w=>`<div style="border-left:7px solid ${w[1]};padding:4px 0 4px 16px;margin:14px 0;word-break:keep-all;line-height:1.45"><b style="font-size:23px;color:${w[1]}">${w[0]}</b> <b style="font-size:18px">${w[2]}</b><div style="font-size:17px;font-weight:600">${w[3]}<br>${w[4]}</div></div>`).join('')}</div>`;
  return sec('한 번 사면 다음 폰도 아이폰인 이유',A.old('biz','아이폰을 팔고, 그 위의 앱 결제에서 수수료를 받는 회사'))
  +sec('매출 절반은 아이폰, 28%는 서비스',A.old('brk'))
- +sec('10년 새 가장 큰 교체를 부른 아이폰 17',A.key('새 아이폰 출시 뒤 4개 분기 누적 매출, 아이폰 전체','bil USD',gen,'다음 세대가 254 bil을 못 넘으면 두 자릿수 성장도 끝'))
+ +sec('10년 새 가장 큰 교체를 부른 아이폰 17',A.key('아이폰 매출, 최근 1년 합','bil USD, 이름은 그 네 분기에 팔린 세대',gen,'다음 세대가 254 bil을 못 넘으면 두 자릿수 성장도 끝'))
  +sec('화웨이가 빠진 자리, 애플이 출하 1위로',box('스마트폰 출하 점유율, 전 세계, 연간, IDC','%',mk)+box('스마트폰 경쟁사 3곳','',wh))
- +sec(`매출총이익 중 서비스 ${pct(sh(11))} → ${pct(sh(e))}`,box('서비스·제품 매출총이익, 최근 1년','bil USD',mir))
+ +sec(`매출총이익 중 서비스 ${pct(sh(11))} → ${pct(sh(e))}`,box('서비스·제품 매출총이익, 최근 1년 합','bil USD',mir))
+ +sec('재고 1년 새 2.5배, 매출은 12% 증가',box('분기 매출과 재고, 재고 개월수',A.u(A.cv(S.rev))[1]+', 막대는 개월수',A.inv({rv:S.rev,inv:IV,mo:IM,a0:4,name:'재고'})+'<div class="nt">회사 설명은 먼저 확보한 재고가 메모리값 상승을 일부 상쇄, 다만 효과는 갈수록 감소</div>'))
  +sec('4Q26, 메모리값에 눌리는 아이폰 GPM',A.old('now','4Q26 매출·GPM 전망'))
  +sec('이익보다 빨리 오른 주가, PER 39배',A.old('price','주가·영업이익·PER'))
  +A.why()};

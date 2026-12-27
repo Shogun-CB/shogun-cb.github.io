@@ -1,7 +1,7 @@
 PG['us:MRNA']=A=>{const{S,c}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`,B=1e9,op=S.op,rev=S.rev,t4=V=>V.map((_,i)=>i<3||[0,1,2,3].some(k=>N0(V[i-k]))?null:V[i]+V[i-1]+V[i-2]+V[i-3]);
  /* 현금·투자금 잔고(4Q18~3Q26, 공시의 현금+단기+장기 투자)와 분기 영업손익 */
  const C=[1.69,1.55,1.44,1.34,1.26,1.72,3.07,3.97,5.25,8.2,12.2,15.35,17.57,19.29,18.06,17,18.22,16.37,14.56,12.85,13.28,12.16,10.81,9.2,9.52,8.39,7.51,6.65,8.14,7.46,6.91,7.98,8.2],K=i=>C[i-11];
- const e=A.li(rev),cash=A.put(W=>{const m=W<500,h=m?360:400,b0=h-(m?30:36),top=m?150:150,l=m?6:10,X=t=>l+(t-2018.75)/(2030.9-2018.75)*(W-l-(m?8:14)),y=sc(0,20,top,b0),z=m?13:18,P=C.slice(0,32).map((v,i)=>[2019+i/4,v]);let s='';
+ const e=A.li(rev),cash=A.put(W=>{const m=W<500,h=m?360:384,b0=h-(m?30:36),top=m?150:150,l=m?6:10,X=t=>l+(t-2018.75)/(2030.9-2018.75)*(W-l-(m?8:14)),y=sc(0,20,top,b0),z=m?13:18,P=C.slice(0,32).map((v,i)=>[2019+i/4,v]);let s='';
   for(let q=2019;q<=2030;q++){s+=HL(X(q),top-6,X(q),b0,'#26323d');if(!m||q%2==0)s+=T(X(q)+(m&&q==2030?-4:0),h-6,m?'’'+(q-2000):q,m?12.5:16,'#fff','middle',700)}
   s+=PT(`M${X(2019)} ${b0}`+P.map(p=>`L${X(p[0])} ${y(p[1])}`).join('')+`L${X(P.at(-1)[0])} ${b0}Z`,'none',0,YL,.25)+PT(P.map((p,i)=>(i?'L':'M')+X(p[0])+' '+y(p[1])).join(''),YL,4)+P.map((p,i)=>`<circle cx="${X(p[0])}" cy="${y(p[1])}" r="${m?2.4:4}" fill="${YL}" data-t="${ql(i+11)}<br>${f(p[1])} bil USD"/>`).join('');
   const end=[[2027,8.2]],F=(r)=>{const t=2027+8.2/r;return t>2030.9?[2030.9,8.2-r*3.9]:[t,0]},p1=F(2.5),p2=F(1.6);s+=PT(`M${X(2027)} ${y(8.2)}L${X(p1[0])} ${y(p1[1])}L${X(2030.9)} ${y(0)}L${X(p2[0])} ${y(p2[1])}Z`,'none',0,OR,.3)+PT(`M${X(2027)} ${y(8.2)}L${X(p1[0])} ${y(p1[1])}`,OR,3)+PT(`M${X(2027)} ${y(8.2)}L${X(p2[0])} ${y(p2[1])}`,OR,3);
@@ -11,9 +11,11 @@ PG['us:MRNA']=A=>{const{S,c}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h
   const E=[[2027.17,'2027년 초','신장암 2상 결과',BL],[2027.49,'2027년 6월 28일','흑색종 승인 결정',YL],[2028.5,'2028년','회사 목표 현금 손익분기',GN],[2030.45,'2030년 6월','폐암 3상 첫 종료',PU]];
   E.reverse().forEach((q,i)=>{const Y=(m?18:22)+i*(m?32:31),x=X(q[0]),end=1;s+=`<line x1="${x}" x2="${x}" y1="${Y+3}" y2="${b0}" stroke="${q[3]}" stroke-width="2" stroke-dasharray="4 4"/><circle cx="${x}" cy="${Y-4}" r="${m?4.5:6}" fill="${q[3]}"/>`+T(x-(m?10:14),Y+(m?1:2),q[1]+' '+q[2],m?13:18,q[3],'end')});
   return{s,h}});
- /* 코로나 백신: 가운데서 양쪽으로 */
+ /* 같은 바닥에서 시작하는 나란한 막대 */
+ const GB=(lab,Q,o)=>A.put(W=>{const m=W<500,h=m?o.hm||270:o.h||330,n=lab.length,g=W/n,b0=h-(m?26:34),y=sc(0,Math.max(...Q.flatMap(q=>q[2]).filter(v=>!N0(v))),m?24:32,b0),bw=g*.84/Q.length,z=m?12.5:18;let s=HL(4,b0,W-4,b0,'#8A97A3',1.5);lab.forEach((t,i)=>{Q.forEach(([nm,c,V],k)=>{const v=V[i];if(N0(v))return;const x=g*i+g*.08+bw*k;s+=R(x+1,y(v),bw-2,b0-y(v),c,dt(t+row(nm,o.f(v)+(o.u||''),c)))+T(x+bw/2,y(v)-6,o.f(v),Math.min(z,bw/o.f(v).length/.56),c)});s+=T(g*(i+.5),h-6,t,m?12:17,i==n-1?YL:'#fff','middle',700)});return{s,h}},Q.length>1&&Q.map(q=>[q[0],q[1]]));
+ /* 코로나 백신 연간 매출 */
  const V=c.seg[0][1],yr=y=>[0,1,2,3].reduce((t,k)=>t+(V[(y-2016)*4+k]||0),0)/B,M=[['2021',36.78,yr(2021)],['2022',37.81,yr(2022)],['2023',11.22,yr(2023)],['2024',5.35,yr(2024)],['2025',4.37,yr(2025)],['최근 1년',3.57,t4(V)[e]/B]];
- const but=A.put(W=>{const m=W<500,rh=m?40:50,t=m?34:44,cw=m?66:110,L0=(W-cw)*.62,k=(L0-(m?34:56))/37.81,z=m?15:21;let s=T(L0-4,m?20:27,'화이자·바이오엔텍',m?14:19,BL,'end')+T(L0+cw+4,m?20:27,'모더나',m?14:19,YL,'start');M.forEach((q,i)=>{const y=t+i*rh,w1=q[1]*k,w2=q[2]*k,l=i==5;s+=T(L0+cw/2,y+rh*.62,q[0],m?14:19,l?YL:'#fff')+R(L0-w1,y+4,w1,rh-8,BL,` data-t="${q[0]} 화이자<br>${f(q[1])} bil USD"`)+R(L0+cw,y+4,w2,rh-8,YL,` data-t="${q[0]} 모더나<br>${f(q[2])} bil USD"`)+T(L0-w1-7,y+rh*.64,f(q[1]),z,BL,'end')+T(L0+cw+w2+7,y+rh*.64,f(q[2]),z,YL,'start')});return{s,h:t+6*rh+4}});
+ const but=GB(M.map(q=>q[0]),[['화이자·바이오엔텍',BL,M.map(q=>q[1])],['모더나',YL,M.map(q=>q[2])]],{f:v=>v.toFixed(1),u:' bil USD'});
  const who=[['화이자·바이오엔텍',BL,'미국 제약사, 같은 mRNA 백신','코로나 백신 최근 1년 3.6 bil USD','같은 약국에서 가을마다 맞붙음'],['노바백스',GN,'미국 백신사, mRNA 아닌 단백질 백신','2026년 매출 전망 385~415 mil USD','사노피가 대신 판매, mRNA 기피층 공략'],['바이오엔텍 항암',PU,'독일 mRNA 회사, 맞춤 암 주사도 개발','현금 16.2 bil 유로, 모더나의 두 배 넘음','췌장암 2상 단계, 3상 성공은 모더나가 먼저']];
  return sec('백신 회사가 만든 한 사람용 암 주사',A.old('biz','코로나 백신을 팔며 맞춤 암 주사를 준비하는 회사'))
  +sec('1년 매출, 2022년 최고의 9분의 1',A.old('brk'))

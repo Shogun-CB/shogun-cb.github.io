@@ -1,31 +1,32 @@
 /* TG테라퓨틱스: 해마다 벌어지던 매출 간격이 계속 벌어지나 */
 PG['us:TGTX']=A=>{const S=A.S,LN=' class="ln"',sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`,who=L=>`<div class="who">${L.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`;
- /* 선 차트: 점마다 값, 선 끝에 이름과 지금 값 */
- const LC=(W,lab,Q,o)=>{const m=W<500,h=m?(o.hm||270):(o.h||330),z=m?12:16,rm=m?(o.rm||84):(o.r||150),l=m?16:26,n=lab.length,x=i=>l+i*(W-l-rm)/(n-1),av=Q.flatMap(q=>q[2]).filter(v=>!N0(v)),hi=Math.max(...av,o.hi??-1e18),lo=Math.min(...av,o.lo??0),y=sc(lo,hi,30,h-32),F=o.f,B=[],E=[];let s=o.bg?o.bg(x,y,m):'';
-  if(o.zero!=null)s+=HL(l-6,y(o.zero),W-rm+8,y(o.zero),'#8A97A3',1.5,'5 5');
-  const st=Math.max(1,Math.ceil(n*(m?38:46)/(W-l-rm)));lab.forEach((t,i)=>{if((n-1-i)%st==0)s+=T(x(i),h-6,t,z-(m?1:0),i==n-1?YL:'#fff','middle',700)});
-  Q.forEach(([nm,c,V,op={}])=>{const I=V.map((v,i)=>i).filter(i=>!N0(V[i])),e=I.at(-1);s+=PT(I.map((i,j)=>(j?'L':'M')+x(i)+' '+y(V[i])).join(''),c,m?3:4.5);
-   I.forEach(i=>{const est=op.est===i;s+=`<circle cx="${x(i)}" cy="${y(V[i])}" r="${m?(n>12?2.5:4):(n>16?4:6)}" fill="${est?'#0f1419':c}" stroke="${c}" stroke-width="2"${dt(lab[i]+(est?' 전망':'')+row(nm,F(V[i])+(o.u||''),c))}/>`;if(i!=e&&!(op.s0&&i==I[0])&&(e-i)%(st>1&&m?st:Math.max(1,Math.ceil(n*30/(W-l-rm))))==0){const p=V[i-1],q=V[i+1];B.push({x:x(i),y:y(V[i]),t:F(V[i]),c,dn:op.dn||(!N0(p)&&!N0(q)&&V[i]<=q&&V[i]<=p)})}});if(op.left)s+=T(x(e)-10,y(V[e])-z*1.5,nm+' '+F(V[e]),z+1,c,'end');else E.push([x(e),y(V[e]),nm,F(V[e]),c,0,op.dy])});
-  E.sort((a,b)=>a[1]-b[1]);const gp=z*2.7;E.forEach((p,i)=>{p[5]=Math.max(p[1]-z*.2,i?E[i-1][5]+gp:z+4)+(p[6]||0)});let ov=(E.at(-1)[5]+z*1.4)-(h-30);if(ov>0)for(let i=E.length-1;i>=0;i--){E[i][5]-=ov;ov=i?Math.max(0,E[i-1][5]+gp-E[i][5]):0}
-  E.forEach(p=>s+=T(p[0]+(m?8:12),p[5],p[2],z,p[4],'start')+T(p[0]+(m?8:12),p[5]+z*1.2,p[3],z+3,p[4],'start'));
-  return{s:s+labs(B.sort((a,b)=>a.x-b.x),m?11.5:14,7),h}};
- const U=S.us.map(v=>N0(v)?null:v/1e6),Y=[2023,2024,2025,2026],V=Y.map(y=>[0,1,2,3].map(q=>U[(y-2016)*4+q]??null)),EST=262,C=['#9fb0be',BL,GN,YL];
- /* 계절 겹침: 가로 = 분기, 선 하나 = 한 해, 사이의 세로 막대 = 1년 새 늘어난 금액 */
- const key=A.put(W=>{const m=W<500,h=m?355:392,z=m?12.5:17,l=m?34:70,x=q=>l+q*(W-l-(m?84:120))/3,y=sc(0,272,18,h-30);let s='';
-  for(let q=0;q<4;q++)s+=HL(x(q),14,x(q),h-34,'#2a3641',1.5)+T(x(q),h-8,(q+1)+'분기',z,'#fff','middle',700);
-  V.forEach((L,j)=>{const P=L.map((v,q)=>v==null?null:[x(q),y(v)]).filter(p=>p);if(j)L.forEach((v,q)=>{const p=V[j-1][q],w=v??EST;if(p==null)return;const mid=(y(w)+y(p))/2;s+=HL(x(q),y(w)+(m?7:10),x(q),y(p)-(m?7:10),C[j],m?9:14)+T(x(q)+(m?9:14),mid+z*.35,'+'+pc(w-p),z+(j==3?2:0),C[j],'start',800,LN)});
-   s+=PT(P.map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join(''),C[j],m?3:4.5);if(j==3)s+=`<path d="M${x(2)} ${y(L[2])}L${x(3)} ${y(EST)}" stroke="${YL}" stroke-width="3" stroke-dasharray="7 6"/>`;
-   L.forEach((v,q)=>{const w=v??EST,o=v==null;s+=`<circle cx="${x(q)}" cy="${y(w)}" r="${m?6:8}" fill="${o?'#0f1419':C[j]}" stroke="${C[j]}" stroke-width="3"${dt(Y[j]+'년 '+(q+1)+'분기'+(o?' 회사 전망':'')+row('미국 매출',f(w)+' mil USD',C[j])+(j?row('1년 새 증가액',f(w-V[j-1][q])+' mil USD'):''))}/>`+T(x(q)-(m?9:13),y(w)-(j?6:-14)+(j?0:0),f(w),z-1,C[j],'end',800,LN)});
-   s+=T(x(3)+(m?38:58),y(L[3]??EST)+(j==0?z:z*.35)-(j==3?z*.6:0),Y[j]+(m?'':'년'),z+1,C[j],'start')+(j==3?T(x(3)+(m?38:58),y(EST)+z*.8,'전망',z-1,C[j],'start'):'')});
-  return{s,h}});
- /* 출시 n년째 */
- const yr=A.put(W=>LC(W,['1년째','2년째','3년째','4년째','5년째'],[['오크레부스',OR,[null,2.4,null,4.6]],['케심프타',PU,[.372,1.092,2.171,3.224,4.426]],['브리움비',YL,V.slice(0,3).map(L=>L.reduce((a,b)=>a+b)/1e3).concat(.918),{dn:1,est:3}]],{f:v=>v.toFixed(1),u:' bil USD',h:300,hm:260,lo:-.35}));
+ /* 같은 날짜축에 칸을 여러 개. P=[{t 칸 이름, k line·bar·stack, F 숫자 모양, h 높이, lo 바닥, L:[[이름,값,색,전망 시작]]}] */
+ const PN=q=>A.qt({n:q.n,a0:q.a0||0,lab:q.lab,draw:(a,b,W)=>{const m=W<500,z=m?12:15,Z=m?13:17,LB=q.lab||ql,R0=Math.ceil(Math.max(...q.P.flatMap(p=>p.L.map(l=>tw0(l[0],Z)))))+(m?10:18),g=grd(W-R0,a,b),nf=v=>N0(v);let s='',Y0=0;
+  for(const p of q.P){const F=p.F||f,H=(p.h||(q.P.length>1?[190,160]:[330,300]))[+m],top=Y0+(p.t?(m?22:28):4)+z+8,st=p.k=='stack',ln1=p.k!='bar'&&!st,sum=i=>p.L.reduce((t,l)=>t+(l[1][i]||0),0),C=st?[...Array(b-a+1)].map((_,j)=>sum(j+a)):p.L.flatMap(l=>cut(l[1],g)),mn=Math.min(...C),mx=Math.max(...C),lo=p.lo??(ln1?mn-(mx-mn)*.06:Math.min(0,mn)),bot=Y0+H-(mn<0||ln1?z+4:0),y=sc(lo,mx,top,bot),bx=[],pt=[],E=[],no=r=>r[0]<0||r[2]>W-1||r[1]<Y0||r[3]>Y0+H+2||bx.some(o=>r[0]<o[2]+3&&o[0]<r[2]+3&&r[1]<o[3]&&o[1]<r[3]),bw=(t,zz)=>(t+'').length*zz*.56,far=l=>{const k=end(l[1].slice(0,b+1));return k<b&&(b-k)*g.sw>tw0(l[0],Z)*.9?k:0};
+   if(p.t){s+=T(8,Y0+(m?15:20),p.t,m?14:18,'#fff','start');bx.push([0,Y0,tw0(p.t,m?14:18)+12,Y0+(m?18:24)])}
+   if(lo<=0)s+=HL(8,y(0),W-R0,y(0),'#4a5b68',1.2);
+   const ord=[0,2,1,3].flatMap(o=>{const r=[];for(let i=b;i>=a;i--)if((b-i)%4==o)r.push(i);return r});
+   if(ln1){for(const l of p.L){let d='',e='',on=0,k=0;for(let i=a;i<=b;i++){const v=l[1][i];if(nf(v)){if(!p.join)on=0;continue}const c=g.x(i)+' '+y(v);if(l[3]!=null&&i>=l[3]&&on)e+=`M${g.x(k)} ${y(l[1][k])}L${c}`;else d+=(on?'L':'M')+c;if(on)for(let t=0;t<=8;t++)pt.push([g.x(k)+(g.x(i)-g.x(k))*t/8,y(l[1][k])+(y(v)-y(l[1][k]))*t/8]);on=1;k=i}s+=PT(d,l[2],m?2.8:3.8)+(e?PT(e,l[2],m?2.8:3.8).replace('/>',' stroke-dasharray="6 5"/>'):'');for(let i=a;i<=b;i++)if(!nf(l[1][i]))s+=`<circle class="hl" data-k="${i}" data-f="${l[2]}" cx="${g.x(i)}" cy="${y(l[1][i])}" r="${m?2.6:3.8}" fill="${l[2]}"/>`}
+    for(const l of p.L){const k=far(l);if(!k)continue;const X=g.x(k)+(m?7:11),Y=Math.max(y(l[1][k]),Y0+Z);s+=T(X,Y,l[0],Z,l[2],'start')+T(X,Y+Z+2,F(l[1][k]),Z,l[2],'start');bx.push([X,Y-Z,X+tw0(l[0],Z),Y+Z+4])}
+    for(const i of ord)for(const l of p.L){const v=l[1][i];if(nf(v)||i==b||far(l)==i)continue;const t=F(v),w=bw(t,z)/2,x=Math.max(w+1,g.x(i)),up=p.L.every(k=>nf(k[1][i])||k[1][i]<=v);for(const u of up?[1,0,2,3]:[0,1,3,2]){const Y=u==2?y(v)-3:u==3?y(v)+z*.95:u?y(v)-8:y(v)+z+5,X=u==2?x-w-7:u==3?x+w+8:x,r=[X-w,Y-z*.8,X+w,Y+1];if(no(r)||r[2]>g.x(b)+5||pt.some(o=>o[0]>r[0]-1&&o[0]<r[2]+1&&o[1]>r[1]-1&&o[1]<r[3]+1))continue;bx.push(r);s+=T(X,Y,t,z,l[2],'middle',800,' class="ln"');break}}
+    p.L.forEach(l=>{if(far(l))return;const v=l[1][b]??l[1][end(l[1].slice(0,b+1))];E.push([y(v),l[0],F(v),l[2]])})}
+   else{const N=p.L.length,w=g.sw*.86/(st?1:N);for(let i=a;i<=b;i++){let u=0;p.L.forEach((l,j)=>{const v=l[1][i];if(nf(v))return;const X=st?g.x(i)-w/2:g.x(i)-g.sw*.43+j*w,y1=y(st?u+Math.max(v,0):Math.max(v,0)),y2=y(st?u:Math.min(v,0)),fc=l[3]!=null&&i>=l[3];s+=HB(i,X,y1,w-(st?0:1),Math.max(1,y2-y1),l[2]).replace('/>',fc?' opacity=".55" stroke="#fff" stroke-dasharray="4 4"/>':st?' stroke="#161d25"/>':'/>');if(st){const t=F(v),zz=Math.min(z,(w-3)/((t+'').length*.56));if(y2-y1>zz+1&&zz>=(m?10.5:12))s+=T(X+w/2,(y1+y2)/2+zz*.36,t,zz,l[4]||INK);u+=v}if(i==b)E.push([st?(y1+y2)/2:Math.min(y1+Z,y(0)-4),l[0],st&&p.v?F(v):'',l[2]])})}
+    for(const i of ord)(st?[[0,p.L.map(()=>0),p.L.length>1?'#fff':p.L[0][2]]]:p.L).forEach((l,j)=>{const v=st?sum(i):l[1][i];if(nf(v)||st&&!v)return;const t=F(p.tot?p.tot[i]:v),X=st||N==1?g.x(i):g.x(i)-g.sw*.43+(j+.5)*w;let zz=z,wd=bw(t,zz)/2;if(wd*2>w*1.12&&wd*2<w*1.35){zz=Math.max(m?10.5:12.5,w*1.12/((t+'').length*.56));wd=bw(t,zz)/2}const Y=v<0?y(v)+zz+3:y(v)-5,r=[X-wd,Y-zz*.8,X+wd,Y];if(no(r)||p.L.some((k,jj)=>!st&&N>1&&jj!=j&&k[1][i]>v&&v>0&&y(k[1][i])<r[3]&&Math.abs((jj-j)*w)<wd+w/2-1))return;bx.push(r);s+=T(X,Y,t,zz,l[2],'middle',800,' class="ln"')})}
+   E.sort((c,d)=>c[0]-d[0]);const gp=e=>e[2]!==''?Z*2+8:Z+7;for(let i=0;i<E.length;i++)E[i][0]=Math.max(E[i][0]-(E[i][2]!==''?Z*.2:-Z*.3),i?E[i-1][0]+gp(E[i-1]):Y0+Z);let bt=Y0+H+4;for(let i=E.length-1;i>=0;i--){E[i][0]=Math.min(E[i][0],bt-(E[i][2]!==''?Z+4:0));bt=E[i][0]-(Z+4)}
+   for(const e of E){const x=g.x(b)+Math.min(g.sw*.43,q.P.every(p=>!p.k)?8:99)+(m?4:8);s+=T(x,e[0],e[1],Z,e[3],'start')+(e[2]!==''?T(x,e[0]+Z+2,e[2],Z,e[3],'start'):'')}
+   Y0+=H+(p==q.P.at(-1)?4:m?16:20)}
+  return{s,h:Y0,R:R0,tip:i=>LB(i)+q.P.map(p=>p.L.map(l=>N0(l[1][i])?'':row((p.tt||'')+l[0],(p.F||f)(l[1][i]),l[2])).join('')).join('')}}});
+ /* 미국 분기 매출, 4Q26은 회사 전망 */
+ const U=S.us.map(v=>N0(v)?null:v/1e6),Y=[2023,2024,2025,2026],V=Y.map(y=>[0,1,2,3].map(q=>U[(y-2016)*4+q]??null)),EST=262,US=[...U.slice(0,43),EST],up=US.map((v,i)=>N0(v)||N0(US[i-4])?null:v-US[i-4]);
+ const key=PN({n:44,a0:28,P:[{t:'분기 매출',tt:'매출 ',k:'bar',F:pc,h:[200,190],L:[['매출',US,YL,43]]},{t:'1년 새 증가액',k:'bar',F:pc,h:[136,130],L:[['증가액',up,GN,43]]}]});
+ /* 연간 매출 */
+ const YS=[2021,2022,2023,2024,2025,2026],yr=PN({n:6,lab:i=>YS[i]+'',P:[{h:[320,300],lo:0,L:[['케심프타',[.372,1.092,2.171,3.224,4.426,null],PU],['브리움비',[null,null,...V.slice(0,3).map(L=>L.reduce((a,b)=>a+b)/1e3),.918],YL,5]]}]});
  /* 회사 전망이 한 해 동안 올라간 계단과 실제 */
  const G=A.o.hx.g,gs=A.put(W=>{const m=W<500,h=m?250:300,z=m?12:17,g=W/3,y=sc(0,960,26,h-30);let s='';['2024','2025','2026'].forEach((Y0,j)=>{const L=G[Y0],w=g*.76/5,X=k=>j*g+g*.1+k*w,act=V[j+1].every(v=>v!=null)?V[j+1].reduce((a,b)=>a+b):null;L.forEach(([mo,v],k)=>{s+=R(X(k),y(v),w-2,h-30-y(v),['#3f6f9f',BL,'#86b4df','#b3cfe9'][k],dt(Y0+'년 '+mo+'에 낸 전망<br>'+f(v)+' mil USD'))+T(X(k)+w/2-1,y(v)-6,pc(v),m?10:15)+T(X(k)+w/2-1,h-37,m?mo.replace('월',''):mo,m?10.5:14,INK)});if(act)s+=R(X(4),y(act),w-2,h-30-y(act),YL,dt(Y0+'년 실제<br>'+f(act)+' mil USD'))+T(X(4)+w/2-1,y(act)-6,pc(act),m?11.5:17,YL)+T(X(4)+w/2-1,h-37,'실제',m?10:14,INK);s+=T(j*g+g*.5-w*.25,h-8,Y0+'년',z,'#fff')});return{s,h}});
  return sec('반년에 한 번, 한 시간 맞는 주사 하나',A.old('biz','한 시간에 끝나는 다발성경화증 주사 회사'))
  +sec('미국이 9할, 해외는 이제 시작',A.old('brk'))
- +sec('1년 새 늘어난 금액, 분기 80에서 정체',A.key('브리움비 분기 매출, 연도별 겹침, 미국','mil USD',key+'<div class="nt">+숫자는 1년 전 같은 분기보다 늘어난 금액</div>','2027년 34% 성장에는 분기마다 +78 필요, 못 미치면 하향'))
- +sec('4년째 1 bil 문턱, 케심프타의 3분의 1 속도',box('출시 뒤 연간 매출','bil USD',yr+'<div class="nt">브리움비는 미국, 나머지는 세계 매출. 브리움비 4년째는 회사 전망</div>')+who([['오크레부스',OR,'스위스 로슈의 병원 주사','2025년 세계 매출 7.0 bil CHF','같은 병원 주사 자리, 10분 주사도 판매'],['케심프타',PU,'스위스 노바티스의 집 주사','2025년 매출 4.4 bil USD','집에서 맞고 싶은 새 환자를 먼저 가져감']]))
+ +sec('1년 새 늘어난 금액, 분기 80에서 정체',A.key('브리움비 미국 분기 매출과 1년 새 증가액','mil USD',key+'<div class="nt">4Q26은 회사 전망</div>','2027년 34% 성장에는 분기마다 +78 필요, 못 미치면 하향'))
+ +sec('올해 0.9 bil, 작년 케심프타의 5분의 1',box('브리움비와 케심프타 연간 매출','bil USD',yr+'<div class="nt">브리움비는 미국, 케심프타는 세계 매출. 브리움비 2026년은 회사 전망</div>')+who([['오크레부스',OR,'스위스 로슈의 병원 주사','2025년 세계 매출 7.0 bil CHF','같은 병원 주사 자리, 10분 주사도 판매'],['케심프타',PU,'스위스 노바티스의 집 주사','2025년 매출 4.4 bil USD','집에서 맞고 싶은 새 환자를 먼저 가져감']]))
  +sec('1월 전망을 2년 내리 넘고 올해도 상향',box('브리움비 연간 매출, 분기마다 낸 회사 전망과 실제, 미국','mil USD',gs))
  +sec('4Q26, 증가율은 40%대로',A.old('now','4Q26 회사 전망과 증권사 예상'))
  +sec('임상 주식에서 매출 전망 주식으로',A.old('price','주가·영업이익·PSR'))

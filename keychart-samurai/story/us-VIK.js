@@ -1,4 +1,10 @@
-PG['us:VIK']=A=>{const{S,o,c,N,X}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`,who=L=>`${L.length==3?'<style>@media(min-width:601px){.who.w3{grid-template-columns:1fr 1fr 1fr}.who.w3>div{grid-column:auto!important}}</style>':''}<div class="who w${L.length}">${L.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i>${w.slice(3).map(p=>`<p>${p}</p>`).join('')}</div>`).join('')}</div>`,
+PG['us:VIK']=A=>{/* 분기 막대, yy 는 위 칸 YoY 선 */
+ const bary=q=>{const V=q.v,e=A.li(V),F=v=>f(v/q.k);return A.qt({n:e+1,a0:q.a0,draw:(a,b,W)=>{const m=W<500,R0=m?48:84,g=grd(W-R0,a,b),z=m?12:16,I=[...Array(b-a+1)].map((_,k)=>a+k),H0=q.yy?(m?84:100):0,t0=q.yy?H0+(m?48:58):(m?22:28),yv=q.yy?cut(q.yy,g).filter(v=>!N0(v)):[],Y=q.yy&&sc(Math.min(...yv),Math.max(...yv),m?20:26,m?20+H0:26+H0),bv=I.map(i=>V[i]).filter(v=>!N0(v)),lo=Math.min(0,...bv),y=sc(lo,Math.max(...bv),t0,t0+(m?170:200)),h=t0+(m?170:200)+(lo<0?z+10:4);let s='';
+  const tx=I.map(i=>N0(V[i])?'':F(V[i])),zz=Math.max(m?10.5:12,fit(z,g.sw*.88,tx.filter(t=>t))),st=Math.ceil(Math.max(...tx.map(t=>t.length))*zz*.53/g.sw);
+  I.forEach((i,k)=>{const v=V[i];if(N0(v))return;s+=HB(i,g.x(i)-g.sw*.4,Math.min(y(0),y(v)),g.sw*.8,Math.max(1,Math.abs(y(v)-y(0))),i==b?YL:v<0?'#7d5a4a':q.c||BL);if(st==1?1:i==b||v>=(V[i-1]??-1e99)&&v>=(V[i+1]??-1e99))s+=T(g.x(i)+(st>1&&i==b?zz*.6:0),v<0?y(v)+zz+4:y(v)-6,tx[k],i==b?zz+(m?1:2):zz,i==b?YL:v<0?OR:q.c||BL,'middle',800,' class="ln"')});s+=HL(4,y(0),g.x(b)+g.sw/2,y(0),'#6b7a88',1.5)+T(g.x(b)+g.sw*.5+(m?4:8),y(V[b])+(m?16:20),q.nm,m?12.5:17,YL,'start');
+  if(q.yy){let d='',pv=0;const X=I.filter(i=>!N0(q.yy[i]));X.forEach(i=>{d+=(d?'L':'M')+g.x(i)+' '+Y(q.yy[i])});s+=PT(d,GN,m?2.8:3.8);const T2=X.map(i=>pc(q.yy[i])+'%'),z2=m?11.5:15,s2=Math.ceil(4.2*z2*.58/g.sw);X.forEach((i,k)=>{s+=`<circle class="hl" data-k="${i}" data-f="${GN}" cx="${g.x(i)}" cy="${Y(q.yy[i])}" r="${m?3:4}" fill="${GN}"/>`;const p=q.yy[X[k-1]]??q.yy[i],n=q.yy[X[k+1]]??q.yy[i],up=q.yy[i]>=(p+n)/2;if(i!=b&&(b-i)%s2==0)s+=T(Math.max(T2[k].length*z2*.3+2,g.x(i)),Y(q.yy[i])+(up?-8:z2+6),T2[k],z2,GN,'middle',800,' class="ln"')});s+=T(g.x(b)+(m?7:11),Y(q.yy[b])-2,'YoY',m?12.5:17,GN,'start')+T(g.x(b)+(m?7:11),Y(q.yy[b])+(m?15:21),pc(q.yy[b])+'%',m?15:21,GN,'start')}
+  return{s,h,R:R0,tip:i=>ql(i)+`<br>${q.nm} ${N0(V[i])?'':F(V[i])} ${q.u}`+(q.yy&&!N0(q.yy[i])?`<br>YoY ${pc(q.yy[i])}%`:'')+(q.tip?q.tip(i):'')}}})};
+ const{S,o,c,N,X}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`,who=L=>`${L.length==3?'<style>@media(min-width:601px){.who.w3{grid-template-columns:1fr 1fr 1fr}.who.w3>div{grid-column:auto!important}}</style>':''}<div class="who w${L.length}">${L.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i>${w.slice(3).map(p=>`<p>${p}</p>`).join('')}</div>`).join('')}</div>`,
  wd=(t,z)=>[...(t+'')].reduce((s,q)=>s+(/[가-힣]/.test(q)?.95:q=='%'?.66:/[,.·’ ]/.test(q)?.3:.6),0)*z,
  LB=(W,top,bot)=>{const B=[],hit=q=>B.some(b=>q[0]<b[2]&&b[0]<q[2]&&q[1]<b[3]&&b[1]<q[3]);return{B,pt(x,y,r=3){B.push([x-r,y-r,x+r,y+r])},seg(p,q){const n=Math.max(1,Math.ceil(Math.hypot(q[0]-p[0],q[1]-p[1])/7));for(let i=0;i<=n;i++)this.pt(p[0]+(q[0]-p[0])*i/n,p[1]+(q[1]-p[1])*i/n,1.5)},put(x,y,t,z,c,o={}){const w=wd(t,z),L=o.at||[[0,-9],[0,z+7],[0,-15],[0,z+13],[0,-22],[0,z+20]];for(const l of L){let a=x+l[0],Y=y+l[1];a=Math.max(w/2+2,Math.min(W-w/2-2,a));const q=[a-w/2-1,Y-z*.8,a+w/2+1,Y+2];if(q[1]<top-z||q[3]>bot||hit(q)&&!(o.force&&l==L.at(-1)))continue;B.push(q);return T(a,Y,t,z,c,'middle',800,' class="ln"')}return''}}},
  /* 연도 축 여러 선. ser:{n,c,p:[[x,v]],w,step,dash,every,z} */
@@ -21,13 +27,12 @@ PG['us:VIK']=A=>{const{S,o,c,N,X}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,b
  rp=(h,o)=>{for(const k in o)h=h.replaceAll('@'+k,o[k]);return h};
 
 const K=o.hx.bk,CP=['전년 5월','8월','11월','그해 2월','5월','8월'],bc=['#a9b7c4',BL,YL],
-bk=A.put(W=>{const m=W<500,h=m?340:400,x=i=>(m?26:50)+i*(W-(m?56:110))/5,y=sc(30,106,m?40:54,h-(m?34:42)),L=LB(W,10,h-(m?26:32)),z=m?13:19;let s='';CP.forEach((c,i)=>s+=`<line x1="${x(i)}" x2="${x(i)}" y1="20" y2="${h-30}" stroke="#26313c"/>`+T(Math.max(m?24:0,Math.min(W-(m?20:0),x(i))),h-8,m&&i==0?'전년 5월':c,m?(i%3?12:11):16,'#fff','middle',700));
- const P=['2025','2026','2027'].map((k,j)=>({k,j,c:bc[j],p:K[k].s.map((v,i)=>[x(i),y(v*K[k].c/100),v*K[k].c/100,v])}));P.forEach(l=>l.p.forEach((p,i)=>i&&L.seg(l.p[i-1],p)));for(const l of P)s+=`<path d="M${l.p.map(p=>p[0]+' '+p[1]).join('L')}" fill="none" stroke="${l.c}" stroke-width="${l.j==2?(m?5:7):(m?3:4)}"/>`;
- for(const l of [...P].reverse())l.p.forEach((p,i)=>s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${l.j==2?(m?5:8):(m?3.5:5)}" fill="${l.c}" data-t="${l.k} 시즌, ${CP[i]}까지<br>판매 좌석 ${pc(p[2])} (전체의 ${p[3]}%)"/>`+L.put(p[0],p[1],pc(p[2]),l.j==2?z+(m?2:5):z,l.c,{at:l.j?[[0,-12],[0,-18],[m?-14:-22,-10]]:[[0,z+7],[0,z+13]]}));
- s+=[...P].reverse().map((l,i)=>T(m?4:10,(m?16:22)+i*(m?19:28),`${l.k} 시즌${l.j==2?' (좌석 68% 판매, 요금 8%↑)':''}`,m?14:20,l.c,'start')).join('');return{s,h}}),
+bk=A.put(W=>{const m=W<500,h=m?340:390,rt=m?66:120,x=t=>(m?16:26)+(t-2024.4)/(2026.92-2024.4)*(W-rt-(m?16:26)),y=sc(30,108,m?26:34,h-(m?34:42)),L=LB(W,8,h-(m?26:32)),z=m?13:18;let s='';for(const[t,n]of[[2025,'2025'],[2026,'2026']])s+=HL(x(t),12,x(t),h-(m?26:32),'#33414d',1.5)+T(x(t),h-8,n+'년',m?12:16,'#fff','middle',700);s+=T(x(2024.4)-(m?8:0),h-8,m?'24.5월':'2024년 5월',m?12:16,'#fff','start',700)+T(x(2026.9),h-8,m?'26.11월':'2026년 11월',m?12:16,'#fff','middle',700);
+ const P=['2025','2026','2027'].map((k,j)=>({k,j,c:[GN,BL,YL][j],p:K[k].s.map((v,i)=>[x(+k-1+.4+i*.25),y(v*K[k].c/100),v*K[k].c/100,v])}));P.forEach(l=>l.p.forEach((p,i)=>i&&L.seg(l.p[i-1],p)));for(const l of P)s+=`<path d="M${l.p.map(p=>p[0]+' '+p[1]).join('L')}" fill="none" stroke="${l.c}" stroke-width="${l.j==2?(m?4.5:6):(m?3:4)}"/>`;
+ for(const l of P){const e=l.p.at(-1),w=wd(l.k+' 시즌',z);m&&!l.j?s+=T(e[0],e[1]-26,l.k+' 시즌',12.5,l.c)+T(e[0],e[1]-9,pc(e[2]),15,l.c):l.j==2?s+=T(e[0]+(m?7:12),e[1]-2,l.k+' 시즌',m?12.5:18,l.c,'start')+T(e[0]+(m?7:12),e[1]+(m?16:22),pc(e[2]),m?17:24,l.c,'start'):(s+=T(e[0]+(m?7:10),e[1]-2,l.k+' 시즌',m?12.5:18,l.c,'start')+T(e[0]+(m?7:10),e[1]+(m?15:20),pc(e[2]),m?15:21,l.c,'start'))}
+ for(const l of[...P].reverse())l.p.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${l.j==2?(m?5:7):(m?3.5:5)}" fill="${l.c}" data-t="${l.k} 시즌, ${CP[i]}까지<br>판매 좌석 ${pc(p[2])} (전체의 ${p[3]}%)"/>`;if(i<l.p.length-1)s+=L.put(p[0],p[1],pc(p[2]),z,l.c,{at:[[0,-11],[m?-10:-14,-8],[0,z+8],[0,z+14]]})});return{s,h}}),
 sh=qls({ser:[['바다 크루즈',S.os,YL],['강 크루즈',S.rs,BL]],a0:31,h:280,hm:240,pd:.25}),
-om=q=>[2023,2024,2025,2026].map(y=>{const i=(y-2016)*4+q;return[y,S.rivo[i]/S.riv[i]*100]}),
-riv=xy({x0:2023,x1:2026,lo:16,hi:36,h:320,hm:270,r:170,rm:104,f:pc,u:'%',tx:v=>v+'년',tk:yt(2023,2026),ser:[{n:'2분기',c:GN,p:om(1)},{n:'3분기',c:OR,w:6,p:om(2)}]}),
+riv=bary({v:S.rivo,a0:28,k:1e6,u:'mil USD',nm:'영업이익',tip:i=>`<br>OPM ${pc(S.rivo[i]/S.riv[i]*100)}%`}),
 fl=xy({x0:2015,x1:2032,lo:0,hi:96,h:400,hm:360,r:270,rm:142,f:pc,u:'척',tx:v=>Math.floor(v)+'년',tk:[[2015,'2015'],[2019,'2019'],[2023,'2023'],[2026,'2026'],[2029,'2029'],[2032,'2032']],ser:[
  {n:'바이킹',c:YL,w:6,p:[[2015,64],[2019,76],[2023,81],[2026.2,89]],d:['스위스 본사, 미국 손님','2026년에만 10척 인도 예정']},
  {n:'아마워터웨이스',nm:'아마',c:GN,dash:1,p:[[2026.8,31],[2032,50]],d:['미국, 고급 강 크루즈 전문','같은 유럽 강, 2032년 목표']},
@@ -36,9 +41,9 @@ fl=xy({x0:2015,x1:2032,lo:0,hi:96,h:400,hm:360,r:270,rm:142,f:pc,u:'척',tx:v=>M
 const ei=A.li(S.op),om1=[0,1,2,3].reduce((t,k)=>t+S.op[ei-k],0)/[0,1,2,3].reduce((t,k)=>t+S.rev[ei-k],0)*100;
 return sec('도심 선착장을 쥔 강 크루즈 1위',rp(A.old('biz','유럽 강과 바다를 도는 중장년 크루즈'),{O:pc(om1),Y:pc(100-om1)}))
 +sec('강과 바다가 반씩, 겨울 석 달은 비수기',A.old('brk'))
-+sec('좌석 15% 늘린 2027년도 68% 판매',A.key('시즌별 미리 팔린 좌석, 매년 같은 달까지','2025년 전체 좌석 = 100',bk,'노란 선이 파란 선 아래로 내려오면 새 좌석이 빈 좌석으로'))
++sec('좌석 15% 늘린 2027년도 68% 판매',A.key('시즌별 미리 팔린 좌석, 누적','2025년 전체 좌석 = 100',bk,'새 시즌 선의 출발과 기울기가 낮아지면 늘린 좌석이 빈 좌석으로'))
 +sec('바다 매출, 처음으로 강을 추월',box('강·바다 크루즈 매출 비중, 최근 1년','%',sh))
-+sec('라인강 저수위에 강 OPM 9%p 하락',box('강 크루즈 부문 OPM, 성수기 분기별','%',riv)+A.old('now'))
++sec('라인강 저수위에 강 영업이익 31% 감소',box('강 크루즈 부문 영업이익, 분기','mil USD',riv)+A.old('now'))
 +sec('강 배 89척, 2위 목표의 두 배 가까이',box('강 크루즈 배 수, 점선은 계획','척',fl))
 +sec('상장 뒤 주가 세 배, PER은 33배',A.old('price','주가·영업이익·PER'))
 +A.why()

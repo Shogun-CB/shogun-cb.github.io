@@ -1,5 +1,21 @@
 /* 뉴로크라인: 2029년 인그레자 값이 깎이기 전에 새 약이 그만큼을 채우나 */
 PG['us:NBIX']=A=>{const S=A.S,LN=' class="ln"',sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`,who=L=>`<div class="who">${L.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`;
+ /* 같은 날짜축에 칸을 여러 개. P=[{t 칸 이름, k line·bar·stack, F 숫자 모양, h 높이, lo 바닥, L:[[이름,값,색,전망 시작]]}] */
+ const PN=q=>A.qt({n:q.n,a0:q.a0||0,lab:q.lab,draw:(a,b,W)=>{const m=W<500,z=m?12:15,Z=m?13:17,LB=q.lab||ql,R0=Math.ceil(Math.max(...q.P.flatMap(p=>p.L.map(l=>tw0(l[0],Z)))))+(m?10:18),g=grd(W-R0,a,b),nf=v=>N0(v);let s='',Y0=0;
+  for(const p of q.P){const F=p.F||f,H=(p.h||(q.P.length>1?[190,160]:[330,300]))[+m],top=Y0+(p.t?(m?22:28):4)+z+8,st=p.k=='stack',ln1=p.k!='bar'&&!st,sum=i=>p.L.reduce((t,l)=>t+(l[1][i]||0),0),C=st?[...Array(b-a+1)].map((_,j)=>sum(j+a)):p.L.flatMap(l=>cut(l[1],g)),mn=Math.min(...C),mx=Math.max(...C),lo=p.lo??(ln1?mn-(mx-mn)*.06:Math.min(0,mn)),bot=Y0+H-(mn<0||ln1?z+4:0),y=sc(lo,mx,top,bot),bx=[],pt=[],E=[],no=r=>r[0]<0||r[2]>W-1||r[1]<Y0||r[3]>Y0+H+2||bx.some(o=>r[0]<o[2]+3&&o[0]<r[2]+3&&r[1]<o[3]&&o[1]<r[3]),bw=(t,zz)=>(t+'').length*zz*.56,far=l=>{const k=end(l[1].slice(0,b+1));return k<b&&(b-k)*g.sw>tw0(l[0],Z)*.9?k:0};
+   if(p.t){s+=T(8,Y0+(m?15:20),p.t,m?14:18,'#fff','start');bx.push([0,Y0,tw0(p.t,m?14:18)+12,Y0+(m?18:24)])}
+   if(lo<=0)s+=HL(8,y(0),W-R0,y(0),'#4a5b68',1.2);
+   const ord=[0,2,1,3].flatMap(o=>{const r=[];for(let i=b;i>=a;i--)if((b-i)%4==o)r.push(i);return r});
+   if(ln1){for(const l of p.L){let d='',e='',on=0,k=0;for(let i=a;i<=b;i++){const v=l[1][i];if(nf(v)){if(!p.join)on=0;continue}const c=g.x(i)+' '+y(v);if(l[3]!=null&&i>=l[3]&&on)e+=`M${g.x(k)} ${y(l[1][k])}L${c}`;else d+=(on?'L':'M')+c;if(on)for(let t=0;t<=8;t++)pt.push([g.x(k)+(g.x(i)-g.x(k))*t/8,y(l[1][k])+(y(v)-y(l[1][k]))*t/8]);on=1;k=i}s+=PT(d,l[2],m?2.8:3.8)+(e?PT(e,l[2],m?2.8:3.8).replace('/>',' stroke-dasharray="6 5"/>'):'');for(let i=a;i<=b;i++)if(!nf(l[1][i]))s+=`<circle class="hl" data-k="${i}" data-f="${l[2]}" cx="${g.x(i)}" cy="${y(l[1][i])}" r="${m?2.6:3.8}" fill="${l[2]}"/>`}
+    for(const l of p.L){const k=far(l);if(!k)continue;const X=g.x(k)+(m?7:11),Y=Math.max(y(l[1][k]),Y0+Z);s+=T(X,Y,l[0],Z,l[2],'start')+T(X,Y+Z+2,F(l[1][k]),Z,l[2],'start');bx.push([X,Y-Z,X+tw0(l[0],Z),Y+Z+4])}
+    for(const i of ord)for(const l of p.L){const v=l[1][i];if(nf(v)||i==b||far(l)==i)continue;const t=F(v),w=bw(t,z)/2,x=Math.max(w+1,g.x(i)),up=p.L.every(k=>nf(k[1][i])||k[1][i]<=v);for(const u of up?[1,0,2,3]:[0,1,3,2]){const Y=u==2?y(v)-3:u==3?y(v)+z*.95:u?y(v)-8:y(v)+z+5,X=u==2?x-w-7:u==3?x+w+8:x,r=[X-w,Y-z*.8,X+w,Y+1];if(no(r)||r[2]>g.x(b)+5||pt.some(o=>o[0]>r[0]-1&&o[0]<r[2]+1&&o[1]>r[1]-1&&o[1]<r[3]+1))continue;bx.push(r);s+=T(X,Y,t,z,l[2],'middle',800,' class="ln"');break}}
+    p.L.forEach(l=>{if(far(l))return;const v=l[1][b]??l[1][end(l[1].slice(0,b+1))];E.push([y(v),l[0],F(v),l[2]])})}
+   else{const N=p.L.length,w=g.sw*.86/(st?1:N);for(let i=a;i<=b;i++){let u=0;p.L.forEach((l,j)=>{const v=l[1][i];if(nf(v))return;const X=st?g.x(i)-w/2:g.x(i)-g.sw*.43+j*w,y1=y(st?u+Math.max(v,0):Math.max(v,0)),y2=y(st?u:Math.min(v,0)),fc=l[3]!=null&&i>=l[3];s+=HB(i,X,y1,w-(st?0:1),Math.max(1,y2-y1),l[2]).replace('/>',fc?' opacity=".55" stroke="#fff" stroke-dasharray="4 4"/>':st?' stroke="#161d25"/>':'/>');if(st){const t=F(v),zz=Math.min(z,(w-3)/((t+'').length*.56));if(y2-y1>zz+1&&zz>=(m?10.5:12))s+=T(X+w/2,(y1+y2)/2+zz*.36,t,zz,l[4]||INK);u+=v}if(i==b)E.push([st?(y1+y2)/2:Math.min(y1+Z,y(0)-4),l[0],st&&p.v?F(v):'',l[2]])})}
+    for(const i of ord)(st?[[0,p.L.map(()=>0),p.L.length>1?'#fff':p.L[0][2]]]:p.L).forEach((l,j)=>{const v=st?sum(i):l[1][i];if(nf(v)||st&&!v)return;const t=F(p.tot?p.tot[i]:v),X=st||N==1?g.x(i):g.x(i)-g.sw*.43+(j+.5)*w;let zz=z,wd=bw(t,zz)/2;if(wd*2>w*1.12&&wd*2<w*1.35){zz=Math.max(m?10.5:12.5,w*1.12/((t+'').length*.56));wd=bw(t,zz)/2}const Y=v<0?y(v)+zz+3:y(v)-5,r=[X-wd,Y-zz*.8,X+wd,Y];if(no(r)||p.L.some((k,jj)=>!st&&N>1&&jj!=j&&k[1][i]>v&&v>0&&y(k[1][i])<r[3]&&Math.abs((jj-j)*w)<wd+w/2-1))return;bx.push(r);s+=T(X,Y,t,zz,l[2],'middle',800,' class="ln"')})}
+   E.sort((c,d)=>c[0]-d[0]);const gp=e=>e[2]!==''?Z*2+8:Z+7;for(let i=0;i<E.length;i++)E[i][0]=Math.max(E[i][0]-(E[i][2]!==''?Z*.2:-Z*.3),i?E[i-1][0]+gp(E[i-1]):Y0+Z);let bt=Y0+H+4;for(let i=E.length-1;i>=0;i--){E[i][0]=Math.min(E[i][0],bt-(E[i][2]!==''?Z+4:0));bt=E[i][0]-(Z+4)}
+   for(const e of E){const x=g.x(b)+Math.min(g.sw*.43,q.P.every(p=>!p.k)?8:99)+(m?4:8);s+=T(x,e[0],e[1],Z,e[3],'start')+(e[2]!==''?T(x,e[0]+Z+2,e[2],Z,e[3],'start'):'')}
+   Y0+=H+(p==q.P.at(-1)?4:m?16:20)}
+  return{s,h:Y0,R:R0,tip:i=>LB(i)+q.P.map(p=>p.L.map(l=>N0(l[1][i])?'':row((p.tt||'')+l[0],(p.F||f)(l[1][i]),l[2])).join('')).join('')}}});
  /* 선 차트: 점마다 값, 선 끝에 이름과 지금 값 */
  const LC=(W,lab,Q,o)=>{const m=W<500,h=m?(o.hm||270):(o.h||330),z=m?12:16,rm=m?(o.rm||84):(o.r||150),l=m?16:26,n=lab.length,x=i=>l+i*(W-l-rm)/(n-1),av=Q.flatMap(q=>q[2]).filter(v=>!N0(v)),hi=Math.max(...av,o.hi??-1e18),lo=Math.min(...av,o.lo??0),y=sc(lo,hi,30,h-32),F=o.f,B=[],E=[];let s=o.bg?o.bg(x,y,m):'';
   if(o.zero!=null)s+=HL(l-6,y(o.zero),W-rm+8,y(o.zero),'#8A97A3',1.5,'5 5');
@@ -9,25 +25,13 @@ PG['us:NBIX']=A=>{const S=A.S,LN=' class="ln"',sec=(t,b)=>`<div class="sec">${t}
   E.sort((a,b)=>a[1]-b[1]);const gp=z*2.7;E.forEach((p,i)=>{p[5]=Math.max(p[1]-z*.2,i?E[i-1][5]+gp:z+4)+(p[6]||0)});let ov=(E.at(-1)[5]+z*1.4)-(h-30);if(ov>0)for(let i=E.length-1;i>=0;i--){E[i][5]-=ov;ov=i?Math.max(0,E[i-1][5]+gp-E[i][5]):0}
   E.forEach(p=>s+=T(p[0]+(m?8:12),p[5],p[2],z,p[4],'start')+T(p[0]+(m?8:12),p[5]+z*1.2,p[3],z+3,p[4],'start'));
   return{s:s+labs(B.sort((a,b)=>a.x-b.x),m?11.5:14,7),h}};
- const e=A.li(S.ig),a0=S.cr.findIndex(v=>!N0(v)),q=(V,i)=>(V[i]||0)/S.ig[i]*100,tot=i=>q(S.cr,i)+q(S.vy,i),CUT=38,end9=qi('1Q29');
- const key=A.put(W=>{const m=W<500,h=m?320:370,b=h-26,n=end9-a0,x=i=>(m?18:30)+(i-a0)/n*(W-(m?62:110)),y=sc(0,48,m?84:90,b),z=m?12:18;let s='';
-  s+=R(x(e),y(48),x(end9)-x(e),b-y(48),'#1b232c');
-  const ar=(lo,hi,c)=>{let u='',d='';for(let i=a0;i<=e;i++){u+=(i>a0?'L':'M')+x(i)+' '+y(hi(i));d=`L${x(i)} ${y(lo(i))}`+d}return`<path d="${u+d}Z" fill="${c}" opacity=".88"/>`};
-  s+=ar(()=>0,i=>q(S.cr,i),YL)+ar(i=>q(S.cr,i),tot,OR);
-  [['1Q27','오스테도','협상가 시행',BL],['4Q27','우울증','3상 결과',GN],['1Q29','인그레자','협상가 시행',PU]].forEach(p=>{const X=x(qi(p[0]));s+=HL(X,m?48:60,X,b,p[3],2,'4 4')+`<circle cx="${X}" cy="${m?46:56}" r="5" fill="${p[3]}"/>`+T(Math.min(W-z*2.9,X),z+2,p[1],z,p[3])+T(Math.min(W-z*2.9,X),z*2.2+3,p[2],z,p[3])});
-  s+=HL(x(a0),y(CUT),x(end9),y(CUT),'#fff',2.5,'8 6')+T((x(qi('4Q27'))+x(end9))/2,y(CUT)+z*1.5,'오스테도 인하율',z,'#fff','middle',800,LN)+T((x(qi('4Q27'))+x(end9))/2,y(CUT)+z*2.9,CUT+'%',z+4,'#fff','middle',800,LN);
-  [['바이캣',S.vy,OR,q(S.cr,e)+q(S.vy,e)/2],['크레네시티',S.cr,YL,q(S.cr,e)/2]].forEach(p=>s+=T(x(e)+8,y(p[3])-1,p[0],z,p[2],'start',800,LN)+T(x(e)+8,y(p[3])+z*1.15,pct(q(p[1],e)),z+2,p[2],'start',800,LN));
-  for(let i=a0;i<=e;i++){if(tot(i)>1&&(!m||(e-i)%2==0))s+=T(x(i)-(m?4:6),y(tot(i))-(i==e?14:9),pct(tot(i)),i==e?z+5:z,'#fff','middle',800,LN);s+=`<rect${dt(ql(i)+row('크레네시티 ÷ 인그레자',pct(q(S.cr,i)),YL)+row('바이캣 ÷ 인그레자',pct(q(S.vy,i)),OR))} x="${x(i)-9}" y="${y(48)}" width="18" height="${b-y(48)}" fill="transparent"/>`}
-  for(const p of['4Q24','4Q25','3Q26','4Q27','1Q29'])s+=T(x(qi(p)),h-5,p,z,p=='3Q26'?YL:'#fff','middle',700);
-  return{s:s+HL(x(a0),b,x(end9),b),h}});
- const mil=v=>pc(v/1e6),at=(V,n)=>{const i=V.findIndex(v=>!N0(v)&&v>1e6);return Array.from({length:8},(_,j)=>V[i+j]??null)};
- const run=A.put(W=>LC(W,[1,2,3,4,5,6,7,8].map(i=>i+(W<500?'':'분기째')),[['크레네시티',YL,at(S.cr)],['인그레자',PU,at(S.ig),{dn:1}],['바이캣',OR,at(S.va),{dy:24}]],{f:mil,u:' mil USD',h:320}));
+ const e=A.li(S.ig),a0=S.cr.findIndex(v=>!N0(v)),q=(V,i)=>(V[i]||0)/S.ig[i]*100;
+ const key=PN({n:e+1,a0,P:[{k:'stack',v:1,F:pct,h:[330,300],L:[['크레네시티',S.cr.map((v,i)=>N0(v)?null:q(S.cr,i)),YL],['바이캣',S.vy.map((v,i)=>N0(v)?null:q(S.vy,i)),OR]]}]});
  const AU=[145,174,201,282,155,204,260,344,170,308,339,408,282,407,435,518,396,495,601,725,559,676,727],IG=S.ig.slice(20,43).map(v=>v/1e6);
  const gap=A.put(W=>LC(W,AU.map((_,i)=>ql(20+i)),[['인그레자',PU,IG],['오스테도',BL,AU,{dn:1}]],{f:pc,u:' mil USD',h:330,bg:(x,y)=>`<path d="${IG.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join('')}${AU.map((v,i)=>[i,v]).reverse().map(p=>`L${x(p[0])} ${y(p[1])}`).join('')}Z" fill="${PU}" opacity=".18"/>`}));
  return sec('몸이 멋대로 움직이는 병과 희귀 호르몬병',A.old('biz','뇌와 호르몬의 희귀병 약을 파는 미국 제약사'))
  +sec('한 약뿐이던 매출, 2년 새 세 약으로',A.old('brk'))
- +sec('2029년 약값 인하분, 새 약이 이미 채움',A.key('새 약 분기 매출 ÷ 인그레자 분기 매출','%',key+'<div class="nt">38%는 정가 대비 인하율, 메디케어 판매에만 적용</div>','38% 아래로 다시 내려가면 2029년 인하분을 못 메움'))
- +sec('크레네시티, 인그레자의 첫 2년보다 빠름',box('출시 뒤 분기 매출, 세 약','mil USD',run))
+ +sec('2029년 약값 인하분, 새 약이 이미 채움',A.key('인그레자 매출 대비 새 약 두 개의 매출, 분기','%',key+'<div class="nt">2029년 1월 인그레자 약값 38% 인하, 메디케어 판매에만 적용. 바이캣은 인수 뒤 매출만</div>','38% 아래로 다시 내려가면 2029년 인하분을 못 메움'))
  +sec('4Q25에 역전했던 오스테도, 다시 바짝',box('인그레자와 오스테도 분기 매출, 미국','mil USD',gap)+who([['오스테도',BL,'이스라엘 복제약 회사 테바의 약','2025년 미국 매출 2.2 bil USD','인그레자와 같은 두 병을 치료, 값 인하는 2년 먼저'],['아투멜난트',PU,'미국 버텍스가 산 크리네틱스의 약','2026년 9월 약 10 bil USD에 회사째 인수','크레네시티와 같은 부신 병, 아직 3상']]))
  +sec('4Q26, 앞당겨진 주문만큼 쉬어 감',A.old('now','4Q26 회사 전망과 증권사 예상'))
  +sec('이익은 최대, PER은 평소의 절반',A.old('price','주가·영업이익·PER'))

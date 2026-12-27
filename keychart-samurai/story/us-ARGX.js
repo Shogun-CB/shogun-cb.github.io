@@ -6,9 +6,9 @@ PG['us:ARGX']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
   for(let i=24;i<=42;i++){const q=E.find(q=>i<=q[1]),l=i==42;s+=`<circle cx="${x(i)}" cy="${y(V[i])}" r="${l?(m?6:9):m?3:5}" fill="${q[4]}" data-t="${ql(i)}<br>비브가르트 ${f(V[i])} mil USD"/>`;if(l||[24,28,33,36,40].includes(i))s+=T(l?Math.min(W-24,x(i)):x(i)+(i==24?(m?0:0):-6),y(V[i])-(m?9:14),f(V[i]),l?z+4:z,q[4],i==24?'middle':l?'middle':'end',800,' class="ln"')}
   const hh=m?42:44,L=m?[0,1,2,3]:[0,1,2,3];L.forEach(k=>{const q=E[k],Y=(m?17:22)+k*(m?25:29);s+=R(4,Y-(m?9:13),m?10:14,m?10:14,q[4])+T(m?20:26,Y,`${q[2]} ${m?'':'('+q[3]+')'}`,m?13:18,'#fff','start',700)+T(m?178:330,Y,`분기마다 +${Math.round(inc(q))}`,m?14:20,q[4],'start')});
   for(let i=24;i<=42;i+=m?6:2)s+=T(x(i)+(i==24?(m?4:0):0),h-6,ql(i),m?12:16,'#fff','middle',700);return{s,h}});
- /* 폭 = 세 약 매출 합계, 높이 = 몫 */
+ /* 높이 = 몫, 위 숫자 = 세 약 매출 합계 */
  const Y=[['2022',24,4,1.965,3.762],['2023',28,4,2.965,3.145],['2024',32,4,3.924,2.588],['2025',36,4,4.718,1.837],['26.1~9월',40,3,4.016,1.076]].map(q=>[q[0],sum(S.vy,q[1],q[2]),q[3],q[4]]),sh=q=>q[1]/(q[1]+q[2]+q[3])*100,C=[['비브가르트',YL],['울토미리스',BL],['솔리리스',GR]];
- const mek=A.put(W=>{const m=W<500,t=m?34:44,h=m?320:380,b0=h-(m?26:34),gp=m?3:6,tot=Y.map(q=>q[1]+q[2]+q[3]),k=(W-4-gp*4)/tot.reduce((a,b)=>a+b,0);let s='',x=2;Y.forEach((q,i)=>{const w=tot[i]*k,cx=x+w/2,l=i==4;s+=T(cx,m?20:28,(m?'':'합계 ')+f(tot[i]),m?14:20,'#fff');let y=b0;C.forEach((c,j)=>{const p=q[j+1]/tot[i],H=p*(b0-t);y-=H;s+=R(x,y,w,H,c[1],` stroke="${BG}" data-t="${q[0]} ${c[0]}<br>${f(q[j+1])} bil USD, ${pc(p*100)}%"`)+T(cx,y+H/2+(m?5:9),pc(p*100)+'%',m?(j?14:17):(j?20:27),INK);if(!m&&H>84)s+=T(cx,y+H/2+30,f(q[j+1])+' bil',15,INK)});s+=T(cx,h-6,m&&l?'26.9까지':q[0],m?12:17,l?YL:'#fff','middle',700);x+=w+gp});return{s,h}});
+ const mek=A.put(W=>{const m=W<500,t=m?34:44,h=m?320:380,b0=h-(m?26:34),gp=m?3:6,tot=Y.map(q=>q[1]+q[2]+q[3]),w=(W-4-gp*4)/5;let s='',x=2;Y.forEach((q,i)=>{const cx=x+w/2,l=i==4;s+=T(cx,m?20:28,(m?'':'합계 ')+f(tot[i]),m?14:20,'#fff');let y=b0;C.forEach((c,j)=>{const p=q[j+1]/tot[i],H=p*(b0-t);y-=H;s+=R(x,y,w,H,c[1],` stroke="${BG}" data-t="${q[0]} ${c[0]}<br>${f(q[j+1])} bil USD, ${pc(p*100)}%"`)+T(cx,y+H/2+Math.min(m?5:9,H*.33),pc(p*100)+'%',Math.min(H*.85,m?(j?14:17):(j?20:27)),INK);if(!m&&H>84)s+=T(cx,y+H/2+30,f(q[j+1])+' bil',15,INK)});s+=T(cx,h-6,m&&l?'26.9까지':q[0],m?12:17,l?YL:'#fff','middle',700);x+=w+gp});return{s,h}});
  const lg=`<div class="lg">${C.map(c=>`<button><i style="background:${c[1]}"></i>${c[0]}</button>`).join('')}</div>`;
  /* 2020년부터 쌓은 영업손익 */
  const op=S.op,e=A.li(op),cum=op.map(()=>null);let run=0;for(let i=16;i<=e;i++){run+=(op[i]||0)/1e9;cum[i]=run}
@@ -22,7 +22,7 @@ PG['us:ARGX']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  return sec('몸을 공격하는 항체를 없애는 약',A.old('biz','몸을 공격하는 항체를 줄이는 주사를 파는 회사'))
  +sec('매출의 98%가 비브가르트, 미국 비중 85%',A.old('brk'))
  +sec('허가가 붙을 때마다 커진 분기 증가액',A.key('비브가르트 분기 매출과 허가 뒤 분기 평균 증가액','mil USD',step,'새 허가에도 분기 증가액이 줄면 약 하나의 한계'))
- +sec(`옛 약 자리를 넘겨받아 ${pc(sh(Y[0]))}% → ${pc(sh(Y[4]))}%`,box('세 약의 매출 점유율과 매출 합계','폭은 합계, bil USD',lg+mek+'<div class="nt">울토미리스·솔리리스는 희귀 빈혈 등 다른 병 매출 포함</div>')+box('경쟁약','',cards))
+ +sec(`옛 약 자리를 넘겨받아 ${pc(sh(Y[0]))}% → ${pc(sh(Y[4]))}%`,box('세 약의 매출 점유율과 매출 합계, 연간','%, 합계는 bil USD',lg+mek+'<div class="nt">울토미리스·솔리리스는 희귀 빈혈 등 다른 병 매출 포함</div>')+box('경쟁약','',cards))
  +sec('7년 치 영업적자, 3Q26에 모두 만회',box('누적 영업손익, 2020년부터','bil USD',pit))
  +sec('4Q26 42% 예상, 두 배 가까운 성장은 끝',A.old('now','4Q26 매출 성장 예상과 회사 전망'))
  +sec('흑자 뒤에도 시험 결과에 출렁이는 주가',A.old('price','주가·영업이익·PSR'))
