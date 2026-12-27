@@ -226,6 +226,10 @@ pow(p,I){const q=I.ppi,k=I.kcs,kx=kM(k.x),base=v=>{const b=v[q.x.indexOf('2020-0
  note(p,'미국에 들어온 큰 변압기(용량 1만 kVA 넘는 것)의 수입액','미국 통계청 수입 자료 HS 850423. 한 달 남짓 늦게 나옴','미국 전체 수요 가운데 한국산이 얼마나 가져가는지');
  foot(p,[['갱신','매일 아침 확인합니다. 생산자물가·관세청은 매달 중순, 전기장비 수주는 매달 말에 새 달이 나옵니다.'],['출처','<a href="https://fred.stlouisfed.org/series/PCU335311335311">미국 노동통계국·통계청</a>(세인트루이스 연준 경유) · <a href="https://www.census.gov/foreign-trade/data/index.html">미국 통계청</a> · <a href="https://tradedata.go.kr/">관세청</a> · <a href="https://www.sec.gov/edgar/search/">미국 증권거래위원회</a>']])},
 grid(p,I){const stt=I.state,sc={'버지니아':B,'오하이오':O,'텍사스':P,'애리조나':G,'인디애나':T,'네브래스카':V,'미국 전체':Y},so={grp:'st',def:24,all:1,x:kM(stt.x)},es='미국 에너지정보청';
+ const ng=I.night;if(ng){const nc={'버지니아':B,'오하이오·인디애나':O,'시카고':G,'다른 지역':'#9FB4C7'},no={grp:'ng',def:36,defm:24,all:1,x:kM(ng.x)};
+ card(p,'데이터센터 밀집 지역의 새벽 전력 수요 1년 평균','단위: GW',es,{...no,u:' GW',f:v=>v<10?v.toFixed(1):int(v),h:520,hm:500,s:iS(ng.v,nc,undefined,['버지니아','오하이오·인디애나','시카고'])});
+ card(p,'새벽 전력 수요 YoY','단위: %',es,{...no,f:pct,h:480,hm:480,s:iS(ng.p,nc)});
+ note(p,'새벽 2~5시에 그 지역 전체가 쓴 전기. 데이터센터만 잰 값은 아님','미국 에너지정보청 시간별 자료. 이틀쯤 늦게 나옴','공장과 가게가 쉬는 새벽에도 느는 전기는 24시간 도는 데이터센터 몫이 큼. 다른 지역은 같은 전력망(미국 동부 PJM)의 나머지')}
  card(p,'데이터센터 밀집 주의 상업용 전력 판매','단위: TWh',es,{...so,u:' TWh',h:500,hm:480,s:iS(stt.v,sc,undefined,['텍사스','버지니아','오하이오','애리조나','인디애나','네브래스카'])});
  card(p,'상업용 전력 판매 YoY','단위: %',es,{...so,f:pct,h:620,hm:620,off:['인디애나','텍사스'],s:iS(stt.v,sc,v=>yoy(v,12),['네브래스카','오하이오','애리조나','인디애나','텍사스','버지니아','미국 전체'])});
  note(p,'가게·사무실·데이터센터에 팔린 전기의 양','미국 에너지정보청 월간 자료. 두 달쯤 늦게 나옴','전국보다 훨씬 빨리 느는 주는 데이터센터 때문으로 볼 수 있음. 새 데이터센터가 버지니아에서 오하이오·애리조나·네브래스카로 옮겨 가는지 확인');
@@ -239,7 +243,7 @@ grid(p,I){const stt=I.state,sc={'버지니아':B,'오하이오':O,'텍사스':P,
  const fu=I.fuel,fx=kM(fu.x);card(p,'미국 천연가스 월평균 가격','단위: USD/백만 BTU',es,{grp:'fu',def:36,all:1,wide:2,x:fx,u:' USD',h:360,hm:320,names:false,s:[{n:'천연가스',c:O,v:fu.v['천연가스']}]});
  card(p,'우라늄 월평균 가격','단위: USD/파운드','국제통화기금',{grp:'fu',def:36,all:1,wide:2,x:fx,f:int,u:' USD',h:360,hm:320,names:false,s:[{n:'우라늄',c:P,v:fu.v['우라늄']}]});
  note(p,'가스 발전소와 원자력 발전소의 연료 가격','미국 에너지정보청(헨리허브)과 국제통화기금 원자재 가격','데이터센터 전기를 대려고 가스·원자력 발전을 늘리는 흐름이 연료 가격에 나타나는지. 가스 가격은 겨울 한파에 잠깐씩 튐');
- foot(p,[['갱신','매일 아침 확인합니다. 발전소 목록과 전기 자료는 매달 24일 앞뒤, 연료와 구리 가격은 매달 초·중순에 새 달이 나옵니다.'],['출처','<a href="https://www.eia.gov/electricity/data/eia861m/">미국 에너지정보청 전기 판매</a> · <a href="https://www.eia.gov/electricity/data/eia860m/">미국 에너지정보청 발전소 목록</a> · <a href="https://fred.stlouisfed.org/series/MHHNGSP">국제통화기금·미국 에너지정보청 연료 가격</a>(세인트루이스 연준 경유) · <a href="https://www.worldbank.org/en/research/commodity-markets">세계은행</a>']])},
+ foot(p,[['갱신','매일 아침 확인합니다. 발전소 목록과 전기 자료는 매달 24일 앞뒤, 연료와 구리 가격은 매달 초·중순에 새 달이 나옵니다.'],['새벽 전력 수요','끝난 365일의 평균입니다. 버지니아는 도미니언, 오하이오·인디애나는 AEP, 시카고는 컴에드 전력 구역이고, AEP 구역에는 웨스트버지니아 등 옆 주 일부도 들어 있습니다.',['새벽']],['출처','<a href="https://www.eia.gov/electricity/gridmonitor/">미국 에너지정보청 전력망 시간별 자료</a> · <a href="https://www.eia.gov/electricity/data/eia861m/">미국 에너지정보청 전기 판매</a> · <a href="https://www.eia.gov/electricity/data/eia860m/">미국 에너지정보청 발전소 목록</a> · <a href="https://fred.stlouisfed.org/series/MHHNGSP">국제통화기금·미국 에너지정보청 연료 가격</a>(세인트루이스 연준 경유) · <a href="https://www.worldbank.org/en/research/commodity-markets">세계은행</a>']])},
 px(p,I){const q=I.px,x=kM(q.x),b=q.x.indexOf('2020-01'),bs=v=>v.map(a=>a==null?null:a/v[b]*100),s='미국 노동통계국';
  iL(p,'반도체·서버·컴퓨터 가격','지수, 20년 1월 = 100',s,x,iS(q.v,{'전자부품':{n:'전자부품 출하 가격',c:O},'수입 반도체':{n:'미국 수입 반도체',c:B},'미국산 서버':{n:'미국산 서버 출하 가격',c:P},'소비자 컴퓨터':{n:'소비자가 사는 컴퓨터',c:G}},bs),'px',{f:int,h:520,hm:500,hy:{h:520,hm:500}});
  note(p,'미국이 수입하는 반도체, 미국 공장에서 나가는 전자부품과 서버, 소비자가 사는 컴퓨터의 가격','미국 노동통계국 물가 통계. 매달 중순에 나옴','메모리 가격 상승이 부품에서 서버, 소비자 컴퓨터까지 번지는 순서를 볼 수 있음. 성능이 좋아진 만큼은 가격이 내린 것으로 계산해 실제 가격표보다 낮게 나옴');

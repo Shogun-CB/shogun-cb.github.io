@@ -16,6 +16,7 @@ layoff  챌린저 그레이 월간 보고서 글: 미국 기업 감원 계획과
 sevco   에포크 AI: 회사별 심각한(7점 이상) 신규 취약점. CVE 공식 기록을 회사별로 나눈 표
 gov     미국 연방 지출 공개 사이트: 팔란티어가 받은 정부 계약 금액
 debt    미국 증권거래위원회: 빅테크 5사 장기 빚
+night   미국 에너지정보청 전력망 시간별 자료(EIA-930): 데이터센터가 몰린 구역의 새벽 전력 수요, 1년 평균
 elecp   미국 에너지정보청 861M: 미국·버지니아 전기요금, 데이터센터가 몰리는 주의 상업용 전력 판매
 jpx     일본 재무성 무역통계: 반도체 장비 국가별 수출
 two     대만 경제부: 서버·통신장비와 반도체·전자부품 수출수주
@@ -2001,6 +2002,49 @@ def debt(d, raw):
 ST = {"VA": "버지니아", "OH": "오하이오", "AZ": "애리조나", "TX": "텍사스", "IN": "인디애나", "NE": "네브래스카"}
 
 
+PJM = {"DOM": "버지니아", "AEP": "오하이오·인디애나", "CE": "시카고"}      # 도미니언 / 아메리칸 일렉트릭 파워 / 컴에드 구역. 나머지는 합쳐서 '다른 지역'
+
+
+def night(d, raw):
+    """미국 동부 전력망(PJM)의 구역별 새벽 2~5시 수요. 냉난방과 낮 활동을 덜 타는 시간이라 24시간 도는 데이터센터가 잘 보인다.
+    그래도 겨울·여름은 튀므로 끝난 365일 평균만 그린다. 구역 전체가 쓴 전기이지 데이터센터만 잰 값이 아니다.
+    2018년 7~9월은 원자료가 비어 10월부터 쓴다"""
+    R = {k: list(v) for k, v in raw.get("night", {}).items()}
+    todo = [(y, h) for y in range(2018, NOW.year + 1) for h in (1, 2) if (2018, 2) <= (y, h) <= (NOW.year, (NOW.month + 5) // 6)]
+    if R: todo = todo[-2:]                                      # 지난 반년 치도 고쳐질 수 있어 두 개를 다시 받는다
+    for y, h in todo:
+        try:
+            b = get("https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_SUBREGION_%d_%s.csv" % (y, ("Jan_Jun", "Jul_Dec")[h - 1]), timeout=240)
+        except urllib.error.HTTPError as e:
+            if e.code == 404 and (y, h) == todo[-1] and NOW.day < 8: continue          # 반년이 막 시작돼 아직 파일이 없음
+            raise
+        c = collections.defaultdict(lambda: collections.defaultdict(list))
+        for q in csv.DictReader(io.StringIO(b.decode("utf-8-sig"))):
+            if q["Balancing Authority"] == "PJM" and q["Hour Number"] in ("3", "4", "5") and q["Demand (MW)"]:      # 그 시각에 끝난 한 시간 = 2~5시
+                c[q["Sub-Region"]][q["Data Date"]].append(num(q["Demand (MW)"]))
+        if len(c) != 20: raise RuntimeError("전력 구역 수가 바뀜: %s" % sorted(c))
+        mid = {z: statistics.median(x for v in s.values() for x in v) for z, s in c.items()}
+        for k in c["DOM"]:
+            v = {z: c[z].get(k, []) for z in c}
+            if any(len(a) != 3 or z != "RECO" and not all(.3 * mid[z] < x < 3.5 * mid[z] for x in a) for z, a in v.items()): continue
+            g = {z: sum(a) / 3 for z, a in v.items()}
+            i = "%s-%s-%s" % (k[6:], k[:2], k[3:5])
+            if i >= "2018-10": R[i] = [round(g[z]) for z in PJM] + [round(sum(a for z, a in g.items() if z not in PJM))]
+    day = datetime.date.fromisoformat; last = day(max(R))
+    if (NOW.date() - last).days > 10: raise RuntimeError("새벽 전력 수요가 %s 에서 멈춤" % last)
+    raw["night"] = R; S = {day(k): v for k, v in R.items()}
+
+    def mean(end):
+        w = [S[e] for e in (end - datetime.timedelta(days=i) for i in range(365)) if e in S]
+        return [sum(a) / len(w) for a in zip(*w)] if len(w) >= 345 else None
+    x = span("2019-09", last.strftime("%Y-%m")); ns = [*PJM.values(), "다른 지역"]; v = {n: [] for n in ns}; p = {n: [] for n in ns}
+    for m in x:
+        e = min(last, day(add_m(m, 1) + "-01") - datetime.timedelta(days=1)); a, b = mean(e), mean(e - datetime.timedelta(days=365))
+        for i, n in enumerate(ns):
+            v[n].append(a and round(a[i] / 1000, 2)); p[n].append(round((a[i] / b[i] - 1) * 100, 1) if a and b else None)
+    d["night"] = keep(d.get("night"), {"x": x, "v": v, "p": p, "to": last.isoformat()}, "night")
+
+
 def elecp(d, raw):
     import openpyxl
     w = openpyxl.load_workbook(io.BytesIO(get("https://www.eia.gov/electricity/data/eia861m/xls/sales_revenue.xlsx", timeout=180)), read_only=True, data_only=True)["Monthly-States"]
@@ -3051,7 +3095,7 @@ def oss(d, raw):
     d["oss"] = {"x": x, "v": {"62곳 합계": al, "62곳 중간값": md}, "p": {k: [round(100 * V[r][m][1] / V[r][m][0], 1) if V[r].get(m, [0])[0] >= 10 else None for m in x] for k, r in OSS_SHOW.items()}, "to": end.isoformat()}
 
 
-LAG = {"flash": 1, "cnpower": 4, "repos": 1, "oss": 1, "lobby": 5, "startup": 2, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
+LAG = {"flash": 1, "cnpower": 4, "repos": 1, "oss": 1, "night": 1, "lobby": 5, "startup": 2, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "bics": 5, "mlp": 5, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
@@ -3068,7 +3112,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "lobby", "repos", "oss", "cnpower", "aispend", "startup", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "lobby", "repos", "oss", "cnpower", "aispend", "startup", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "night", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 

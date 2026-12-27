@@ -1,4 +1,4 @@
-"""AI 산업 > 코딩·GPU·모델·전력 칸 자료(ai_live.json) 갱신. GitHub Actions(.github/workflows/tech-ai-live.yml)가 하루 네 번 돌린다.
+"""AI 산업 > 코딩·GPU·모델 칸 자료(ai_live.json) 갱신. GitHub Actions(.github/workflows/tech-ai-live.yml)가 하루 네 번 돌린다.
 
 모두 달마다 묶고, 구할 수 있으면 2023년 12월부터 담는다. 마지막 달은 지금까지 모인 날만으로 낸 값이다.
 git    깃허브 공개 저장소에 올라온 코드 제출(PR) 가운데 AI 도구가 만든 가지 이름(codex/·claude/ …)으로 센 것
@@ -7,7 +7,6 @@ rent   GPU 세대별 값: 아마존 공식 요금표의 지난 판(17년 10월~)
 gpuw   GPU 종류별 대여료: GetDeploying (CC BY 4.0). 1년만 주므로 쌓아 간다
 arena  LM아레나 글쓰기 순위: 회사별 가장 높은 점수 (CC BY 4.0)
 media  LM아레나 그림·영상 순위: 회사별 가장 높은 점수 (CC BY 4.0)
-grid   미국 에너지정보청: 버지니아 도미니언 구역 전력 수요 (시간별 → 하루 평균 → 달 평균)
 사용: python3 ai_live.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다
 """
 import calendar, collections, concurrent.futures, csv, datetime, io, json, os, statistics, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request
@@ -256,30 +255,6 @@ def media(d):
     d["media"] = out
 
 
-# ---------- 전력 ----------
-def grid(d):
-    m = dict(d.get("grid", {}).get("raw", {}))
-    todo = [(y, h) for y in range(2022, D0.year + 1) for h in (1, 2) if (y, h) <= (D0.year, (D0.month + 5) // 6)]
-    if m: todo = todo[-2:]                             # 지난 반년 치도 고쳐질 수 있어 두 개를 다시 받는다
-    for y, h in todo:
-        c = collections.defaultdict(list)
-        try:
-            r = rows("https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_SUBREGION_%d_%s.csv" % (y, ["Jan_Jun", "Jul_Dec"][h - 1]))
-        except urllib.error.HTTPError:
-            if (y, h) == todo[-1] and D0.day < 8: continue      # 반년이 막 시작돼 아직 파일이 없음
-            raise
-        for q in r:
-            if q["Sub-Region"] == "DOM" and q["Demand (MW)"]:
-                v = float(q["Demand (MW)"].replace(",", ""))
-                if 5000 < v < 60000: c[q["Data Date"]].append(v)
-        for k, v in c.items():
-            if len(v) >= 23: m["%s-%s-%s" % (k[6:], k[:2], k[3:5])] = round(sum(v) / len(v))
-    fresh(max(m), 8, "전력")
-    year = lambda k: "%d%s" % (int(k[:4]) - 1, k[4:])
-    ago = {k: m.get(year(k)) for k in m if k[:4] > "2022"}                                # 같은 날짜끼리 견준다
-    d["grid"] = {**monthly({"now": {k: v for k, v in m.items() if k[:4] > "2022"}, "ago": ago}, "2023-01"), "raw": m}
-
-
 # ---------- 깃허브 ----------
 HEAD = {"클로드 코드": ("claude", "2025-02"), "코덱스": ("codex", "2025-05"), "커서": ("cursor", "2025-05"), "코파일럿": ("copilot", "2025-05")}      # 가지 앞이름, 도구가 나온 달
 
@@ -325,8 +300,8 @@ def git(d):
 def main():
     raw = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else "{}"
     bad = []
-    for name in sys.argv[1:] or ["sdk", "rent", "spot", "gpuw", "arena", "media", "grid", "git"]:
-        d = json.loads(raw)
+    for name in sys.argv[1:] or ["sdk", "rent", "spot", "gpuw", "arena", "media", "git"]:
+        d = json.loads(raw); d.pop("grid", None)             # 버지니아 전력은 industry.py night 로 옮김
         try:
             globals()[name](d)
             d["at"] = NOW.isoformat(timespec="minutes")
