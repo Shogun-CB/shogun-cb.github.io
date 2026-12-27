@@ -225,11 +225,15 @@ def lobby(d, raw):
 def jp():
     import urllib.request, csv, io, json, collections, datetime
     out=collections.OrderedDict(); D=collections.defaultdict(lambda: [None]*25)
-    for y in range(2018,2027):
+    stop=False
+    for y in range(2026,2017,-1):
         for h in ("Jan_Jun","Jul_Dec"):
             u="https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_SUBREGION_%d_%s.csv"%(y,h)
-            try: b=urllib.request.urlopen(urllib.request.Request(u,headers={"User-Agent":"Mozilla/5.0"}),timeout=100).read()
-            except Exception as e: print("ERR",y,h,e); continue
+            try: b=urllib.request.urlopen(u,timeout=100).read()
+            except Exception as e:
+                print("ERR",y,h,e)
+                if getattr(e,"code",0)==403: print("STOP"); return
+                continue
             t=b.decode("utf-8-sig"); r=csv.DictReader(io.StringIO(t)); n=0
             for q in r:
                 if n==0 and (y,h) in ((2018,"Jul_Dec"),(2026,"Jul_Dec")): print(dict(q))
@@ -240,7 +244,7 @@ def jp():
                 m,d,Y=q["Data Date"].split("/")
                 k=q["Sub-Region"]+"|"+Y+m+d; i=int(q["Hour Number"])
                 if 1<=i<=25: D[k][i-1]=v
-            print(y,h,len(b),n,flush=True)
+            print(y,h,len(b),n,flush=True); __import__("time").sleep(1)
     print("DATA")
     for k in sorted(D): print(k+"|"+",".join("" if v is None else str(v) for v in D[k]))
 import traceback
