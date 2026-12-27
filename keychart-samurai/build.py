@@ -568,6 +568,9 @@ def company(c, d, px, inv, names, capex, today, old=None):
         out["next"] = min(nxt)
     if (HERE / f"deep/{k.replace(':', '-')}.json").exists():
         out["deep"] = deep(c, out, pts, d, inv, px, capex, today, old)
+        for i, v in enumerate(out["deep"]["s"].get("rev") or []):   # 원자료의 틀린 분기는 hist 에서 바로잡은 값으로 통일
+            if v is not None and i < n and out["rev"][i] is not None:
+                out["rev"][i] = v
         if (HERE / f"eye/{k.replace(':', '-')}.json").exists():   # 시장의 질문·기대·대화
             out["deep"]["eye"] = e = json.loads((HERE / f"eye/{k.replace(':', '-')}.json").read_text(encoding="utf-8"))
             out["deep"]["mkt"].update({x: e.pop(x) for x in ("n", "h", "path") if x in e})
