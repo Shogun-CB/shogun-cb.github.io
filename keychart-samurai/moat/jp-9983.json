@@ -1,0 +1,86 @@
+{
+ "h": "매장당 매출 8년 새 64% 증가",
+ "own": "한 가지 옷을 약 100만 장씩 만들어 1년 내내 파는 기본 옷",
+ "why": "한 가지를 약 100만 장씩 만들어야 실과 원단을 싸게 살 수 있음. 히트텍은 섬유 회사 도레이와 함께 만들어 누적 18억 장, 같은 물량을 채우는 데 긴 시간 필요",
+ "c": {
+  "h": "매장당 매출, 2018년 = 100",
+  "u": "",
+  "x": [
+   "2018",
+   "2019",
+   "2020",
+   "2021",
+   "2022",
+   "2023",
+   "2024",
+   "2025",
+   "2026"
+  ],
+  "L": [
+   [
+    "유니클로",
+    [
+     100,
+     102,
+     86,
+     90,
+     97,
+     112,
+     124,
+     137,
+     164
+    ]
+   ],
+   [
+    "에이치앤엠",
+    [
+     100,
+     108,
+     88,
+     98,
+     118,
+     128,
+     130,
+     131,
+     null
+    ]
+   ]
+  ],
+  "k": "line",
+  "lo": 60,
+  "s": "계산값: 연매출 ÷ 연말 매장 수. 온라인 포함, 자기 나라 돈 기준이라 유니클로는 엔저 효과 포함"
+ },
+ "up": [
+  [
+   "매장당 매출",
+   "2018년보다 64% 증가. 스웨덴 옷 체인 에이치앤엠은 2025년까지 31% 증가"
+  ],
+  [
+   "높은 OPM",
+   "회사 전체 OPM 19%. 에이치앤엠은 2025년 8%"
+  ],
+  [
+   "덜 타는 유행",
+   "한 옷을 오래 팔아 할인이 적음. GPM 55%, 에이치앤엠은 53%"
+  ]
+ ],
+ "dn": [
+  [
+   "자라",
+   "스페인 인디텍스의 유행 옷 체인. 모회사 매출 40 bil 유로로 옷 회사 세계 1위"
+  ],
+  [
+   "일본과 지유",
+   "일본 10월 기존점 매출 6% 감소. 더 싼 자매 상표 지유는 성장 정체"
+  ]
+ ],
+ "src": [
+  "https://www.fastretailing.com/jp/ir/library/pdf/factbook202608.pdf",
+  "https://www.fastretailing.com/jp/ir/library/pdf/factbook202408.pdf",
+  "https://www.fastretailing.com/jp/ir/library/pdf/factbook202308.pdf",
+  "https://www.fastretailing.com/jp/ir/library/pdf/factbook202108.pdf",
+  "https://www.fastretailing.com/eng/ir/library/pdf/factbook201908.pdf",
+  "https://hmgroup.com/investors/five-year-summary/",
+  "https://hmgroup.com/wp-content/uploads/2021/04/HM-Annual-Report-2020.pdf"
+ ]
+}

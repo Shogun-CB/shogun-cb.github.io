@@ -484,10 +484,10 @@ def lanes(k, e, b, d, today):
     return kind, L, W
 
 
-def op_lane(k, o, d, b, last):
+def op_lane(k, o, d, b, last, f="op"):
     """최근 1년 영업이익: [[시장이 아는 날, 그 나라 돈, 달러 환율]]. 앞쪽 분기는 eps.json 의 op(SEC)·op1y(연간)에서 채운다."""
     lab = lambda i: ql(i) if i >= 0 else f"{i % YR + 1}{'Q' if YR == 4 else 'H'}{B0 + i // YR}"
-    V, old, one = o["s"]["op"], b.get("op", {}), b.get("op1y", {})
+    V, old, one = o["s"][f], b.get(f, {}), b.get(f + "1y", {})
     at = lambda i: V[i] if 0 <= i < len(V) and V[i] is not None else old.get(lab(i))
     cur = d["fin"][k]["cur"]
     fx, L = d["fx"].get(cur) if cur != "USD" else None, []
@@ -534,6 +534,8 @@ def market(k, o, d, dates, px, est, eps, today):
             for w in out["wv"] if kind == "eps" else []:
                 x, y = val(w[0]), val(w[1])
                 w[3] = round((y / x - 1) * 100) if x and y and x > 0 and y > 0 else None
+        if kind != "eps":                                    # 적자 회사는 이익 대신 최근 1년 매출과 PSR
+            out["sv"] = op_lane(k, o, d, eps.get(k) or {}, (date.fromisoformat(e["w0"]) + timedelta(days=7 * (len(e["w"]) - 1))).isoformat(), "rev")
         v = [x for x in W if x]
         if len(v) > 100:
             out["pos"] = [v[-1], sorted(v)[len(v) // 2], round(sum(x <= v[-1] for x in v) / len(v) * 100)]
