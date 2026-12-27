@@ -235,7 +235,10 @@ def jp():
                 if getattr(e,"code",0)==403: print("STOP"); return
                 continue
             t=b.decode("utf-8-sig"); r=csv.DictReader(io.StringIO(t)); n=0
+            if y==2018: print(t[:600])
             for q in r:
+                q={k.strip().replace("Sub-region","Sub-Region"):v for k,v in q.items() if k}
+                if "Balancing Authority" not in q: q["Balancing Authority"]=q.get("BA Code") or q.get("Region") or list(q.values())[0]
                 if n==0 and (y,h) in ((2018,"Jul_Dec"),(2026,"Jul_Dec")): print(dict(q))
                 n+=1
                 if q["Balancing Authority"]!="PJM": continue
@@ -246,7 +249,12 @@ def jp():
                 if 1<=i<=25: D[k][i-1]=v
             print(y,h,len(b),n,flush=True); __import__("time").sleep(1)
     print("DATA")
-    for k in sorted(D): print(k+"|"+",".join("" if v is None else str(v) for v in D[k]))
+    for k in sorted(D):
+        v=D[k]; a=[x for x in v if x is not None]
+        if k.split("|")[0] in ("AEP","DOM"): print("H|"+k+"|"+",".join("" if x is None else str(x) for x in v))
+        else:
+            n=[x for x in v[2:5] if x is not None]
+            print("S|%s|%s|%d|%d|%d|%d"%(k,round(sum(n)/len(n)) if n else "",len(n),len(a),min(a or [0]),max(a or [0])))
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
