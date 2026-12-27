@@ -14,7 +14,7 @@ PG['jp:6324']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
    (r.ev||[]).forEach(([i,t,dy])=>{if(i<a||i>b)return;const w=wd(t,z),X=g.x(i),e=X-8-w>4;s+=HL(X,top-z*.6,X,y0,'#fff',1.3,'4 4')+T(e?X-6:X+6,top+(dy||0)*(z+6)+z*.4,t,z,'#fff',e?'end':'start',700,' class="ln"')});
    top=y0+(r.gap??(neg?4:10))});
   return{s,h:top,R:R0,tip:i=>(o.lab||ql)(i)+Q.flatMap(r=>r.L.map(l=>N0(l.V[i])?'':row(l.n,(r.f||f)(l.V[i])+(l.d!=null&&i>=l.d?' 전망':''),l.c))).join('')}}});
- const RF=rv.slice(0,E0+1);(A.c.fw||[19450e6,22438e6,20708e6]).forEach((v,k)=>RF[E0+1+k]=v);const RM=mo(RF),OM=mo(S.ob),lb=i=>ql(i)+(i>E0?'E':'');
+ const RF=rv.slice(0,E0+1);(A.c.fw||[19450e6,22438e6,20708e6]).forEach((v,k)=>RF[E0+1+k]=v);const RM=mo(RF),OM=mo(S.ob),lb=ql;
  /* 키차트: 수주고 막대 위에 매출 선, 3~4개 분기 뒤따름 */
  const key=A.qt({n:E0+3,a0:q('4Q16'),lab:lb,lg:[['수주고',YL],['매출, 점선은 증권사 예상',BL]],draw:(a,b,W,off)=>{const R0=NW?40:74,g=grd(W-R0,a,b),m=g.m,h=m?320:370,O=!off.has('수주고'),L=!off.has('매출, 점선은 증권사 예상'),I=[];for(let i=a;i<=b;i++)I.push(i);const y=sc(0,Math.max(...I.map(i=>Math.max(nz(OM[i]),nz(RM[i])))),m?44:54,h-6),z=m?12:16;let s='',t='',d='',e='';
   if(O)I.forEach(i=>{if(N0(OM[i]))return;const w=g.sw*.84;s+=HB(i,g.x(i)-w/2,y(OM[i]),w,y(0)-y(OM[i]),YL);const k=us?fm(OM[i]):String(Math.round(OM[i])),fs=Math.min(z,g.sw*.84/((us?3:2)*.62)),pk=[q('4Q17'),q('4Q21'),E0].includes(i);if(pk)t+=T(g.x(i),y(OM[i])-6,k,z+1,YL,'middle',800,LN);else if(fs>=(m?10.5:11))t+=T(g.x(i),h-12,k,fs,INK)});
