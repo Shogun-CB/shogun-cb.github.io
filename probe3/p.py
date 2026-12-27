@@ -223,38 +223,11 @@ def lobby(d, raw):
     d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
 
 def jp():
-    import urllib.request, csv, io, json, collections, datetime
-    out=collections.OrderedDict(); D=collections.defaultdict(lambda: [None]*25)
-    stop=False
-    for y in range(2026,2017,-1):
-        for h in ("Jan_Jun","Jul_Dec"):
-            u="https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_SUBREGION_%d_%s.csv"%(y,h)
-            try: b=urllib.request.urlopen(u,timeout=100).read()
-            except Exception as e:
-                print("ERR",y,h,e)
-                if getattr(e,"code",0)==403: print("STOP"); return
-                continue
-            t=b.decode("utf-8-sig"); r=csv.DictReader(io.StringIO(t)); n=0
-            if y==2018: print(t[:600])
-            for q in r:
-                q={k.strip().replace("Sub-region","Sub-Region"):v for k,v in q.items() if k}
-                if "Balancing Authority" not in q: q["Balancing Authority"]=q.get("BA Code") or q.get("Region") or list(q.values())[0]
-                if n==0 and (y,h) in ((2018,"Jul_Dec"),(2026,"Jul_Dec")): print(dict(q))
-                n+=1
-                if q["Balancing Authority"]!="PJM": continue
-                try: v=round(float(q["Demand (MW)"].replace(",","")))
-                except Exception: v=None
-                m,d,Y=q["Data Date"].split("/")
-                k=q["Sub-Region"]+"|"+Y+m+d; i=int(q["Hour Number"])
-                if 1<=i<=25: D[k][i-1]=v
-            print(y,h,len(b),n,flush=True); __import__("time").sleep(1)
-    print("DATA")
-    for k in sorted(D):
-        v=D[k]; a=[x for x in v if x is not None]
-        if k.split("|")[0] in ("AEP","DOM"): print("H|"+k+"|"+",".join("" if x is None else str(x) for x in v))
-        else:
-            n=[x for x in v[2:5] if x is not None]
-            print("S|%s|%s|%d|%d|%d|%d"%(k,round(sum(n)/len(n)) if n else "",len(n),len(a),min(a or [0]),max(a or [0])))
+    import subprocess, os, json
+    os.chdir("tech-samurai")
+    r=subprocess.run([sys.executable,"industry.py","night"],capture_output=True,text=True); print(r.stdout[-1500:],r.stderr[-1500:])
+    d=json.load(open("industry.json"))["night"]; print("JSON1"+json.dumps(d,ensure_ascii=False))
+    r=json.load(open("industry_raw.json"))["night"]; print(len(r),min(r),max(r),r[max(r)],len(json.dumps(r)))
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])

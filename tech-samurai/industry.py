@@ -16,6 +16,7 @@ layoff  챌린저 그레이 월간 보고서 글: 미국 기업 감원 계획과
 sevco   에포크 AI: 회사별 심각한(7점 이상) 신규 취약점. CVE 공식 기록을 회사별로 나눈 표
 gov     미국 연방 지출 공개 사이트: 팔란티어가 받은 정부 계약 금액
 debt    미국 증권거래위원회: 빅테크 5사 장기 빚
+night   미국 에너지정보청 전력망 시간별 자료(EIA-930): 데이터센터가 몰린 구역의 새벽 전력 수요, 1년 평균
 elecp   미국 에너지정보청 861M: 미국·버지니아 전기요금, 데이터센터가 몰리는 주의 상업용 전력 판매
 jpx     일본 재무성 무역통계: 반도체 장비 국가별 수출
 two     대만 경제부: 서버·통신장비와 반도체·전자부품 수출수주
@@ -71,7 +72,7 @@ seg     미국 증권거래위원회 공시 원자료(XBRL): 데이터센터 매
 지난 달까지 다 받아 둔 느린 자료(us·tw·plant)의 원본 합계는 industry_raw.json 에 쌓는다.
 사용: python3 industry.py [이름 ...]   (없으면 전부). 실패한 자료는 기존 값을 둔다. 새 숫자가 제때 안 나오면 실패로 남긴다
 """
-import calendar, collections, concurrent.futures, csv, datetime, html, io, json, os, re, statistics, sys, tarfile, time, urllib.error, urllib.parse, urllib.request, zipfile
+import calendar, collections, concurrent.futures, csv, datetime, html, io, json, os, re, statistics, subprocess, sys, tarfile, tempfile, time, urllib.error, urllib.parse, urllib.request, zipfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -1274,7 +1275,8 @@ _NC = r"(?:have|had|has) not yet commenced ?,?(?: with| of| as of)\b[^$]{0,160}?
 LEASE = {"마이크로소프트": (789019, [_NC]), "메타": (1326801, [_NC]), "구글": (1652044, [_NC]),
          "아마존": (1018724, [r"Leases not yet commenced((?: [\d,]+| —){7})"]),
          "오라클": (1341439, [_M + r" of additional (?:operating )?lease commitments ?, (?:primarily|substantially)",
-                           r"operating lease commitments[^$]{0,230}? increased to " + _M, r"increase in our operating lease commitments to " + _M])}
+                           r"operating lease commitments[^$]{0,230}? increased to " + _M, r"increase in our operating lease commitments to " + _M]),
+         "코어위브": (1769628, [r"that had not yet commenced ?\. The aggregate amount of estimated future undiscounted lease payments associated with such leases is " + _M])}
 NVS = [r"supply commitments (?:from \$ ?[\d.,]+ billion last quarter )?to " + _M,
        r"outstanding inventory purchases? (?:and long-term supply (?:and capacity |commitment )?)?obligations totaling " + _M,
        r"(?<=, )these commitments were " + _M]
@@ -1317,7 +1319,7 @@ def lease(d, raw):
     """아직 시작하지 않은 리스 약정. 재무상태표에 없고 보고서 주석 문장에만 있다"""
     R = raw.setdefault("lease", {})
     for n, (c, pats) in LEASE.items(): promise(R.setdefault(n, {}), n, c, pats)
-    d["lease"] = keep(d.get("lease"), table({n: {q: v for q, v in R[n].items() if v} for n in ("마이크로소프트", "메타", "오라클", "아마존", "구글")}, 1e9, nd=1), "lease")
+    d["lease"] = keep(d.get("lease"), table({n: {q: v for q, v in R[n].items() if v} for n in LEASE}, 1e9, nd=1), "lease")
 
 
 def nvsup(d, raw):
@@ -1979,11 +1981,68 @@ def debt(d, raw):
     for n, (c, _) in U.CAPEX.items():
         for t in T.get(n, ["LongTermDebtNoncurrent"]):
             s[n].update({q: v for q, v in inst(c, t).items() if qkey(q) >= qkey("1Q18")})
+    s["메타"] = {**{q: 0 for q in s["아마존"] if qkey(q) < qkey("3Q22")}, **s["메타"]}      # 22년 8월에 처음 회사채를 냈다. 그 전에는 빈칸이 아니라 0
     s["5사 합계"] = {q: sum(v[q] for v in s.values()) for q in s["아마존"] if all(q in v for v in s.values())}
+    # 뒤의 두 곳은 합계에 넣지 않는다. 코어위브는 2Q26부터 상환 책임이 있는 빚과 없는 빚으로 나눠 적으면서 이름표가 사라져 재무상태표 글자에서 읽는다
+    A = raw.setdefault("crwvdebt", {q: v for q, v in inst(1769628, "LongTermDebtNoncurrent").items()})
+    for form, day, rep, acc, doc, _ in sec_docs(1769628, ("10-Q", "10-K")):
+        if cal(rep) in A: continue
+        t = flat(get("https://www.sec.gov/Archives/edgar/data/1769628/%s/%s" % (acc.replace("-", ""), doc), timeout=120))
+        g = [re.search(p + r", non-current(?: \(a\))?(?: \$)? ([\d,]+)", t) for p in (r"(?<!Non-)Recourse debt", "Non-recourse debt")]
+        if not all(g): raise RuntimeError("코어위브 %s 차입금을 못 찾음" % rep)
+        v, p = sum(num(m[1]) for m in g) * 1e6, max(A, key=qkey)
+        if not A[p] / 3 < v < A[p] * 4: raise RuntimeError("코어위브 %s 차입금이 앞 분기와 크게 다름 %s" % (rep, v))
+        A[cal(rep)] = round(v); time.sleep(.2)
+    s["코어위브"] = A
+    # 스페이스X 는 26년 6월 상장. 앞의 두 분기는 투자설명서에 적힌 값이고 나머지는 공시에서 저절로 받는다. 금융리스 약 1 bil USD 가 들어 있다
+    s["스페이스X"] = {"4Q24": 13.421e9, "1Q26": 28.727e9, **inst(1181412, "LongTermDebtAndCapitalLeaseObligations")}
     d["debt"] = keep(d.get("debt"), table(s, 1e9, nd=1), "debt")
 
 
 ST = {"VA": "버지니아", "OH": "오하이오", "AZ": "애리조나", "TX": "텍사스", "IN": "인디애나", "NE": "네브래스카"}
+
+
+PJM = {"DOM": "버지니아", "AEP": "오하이오·인디애나", "CE": "시카고"}      # 도미니언 / 아메리칸 일렉트릭 파워 / 컴에드 구역. 나머지는 합쳐서 '다른 지역'
+
+
+def night(d, raw):
+    """미국 동부 전력망(PJM)의 구역별 새벽 2~5시 수요. 냉난방과 낮 활동을 덜 타는 시간이라 24시간 도는 데이터센터가 잘 보인다.
+    그래도 겨울·여름은 튀므로 끝난 365일 평균만 그린다. 구역 전체가 쓴 전기이지 데이터센터만 잰 값이 아니다.
+    2018년 7~9월은 원자료가 비어 10월부터 쓴다. 접속 이름을 브라우저처럼 꾸미면 403 이 온다(원래 이름 그대로 부를 것)"""
+    R = {k: list(v) for k, v in raw.get("night", {}).items()}
+    todo = [(y, h) for y in range(2018, NOW.year + 1) for h in (1, 2) if (2018, 2) <= (y, h) <= (NOW.year, (NOW.month + 5) // 6)]
+    if R: todo = todo[-2:]                                      # 지난 반년 치도 고쳐질 수 있어 두 개를 다시 받는다
+    for y, h in todo:
+        try:
+            b = get("https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_SUBREGION_%d_%s.csv" % (y, ("Jan_Jun", "Jul_Dec")[h - 1]), timeout=240)
+        except urllib.error.HTTPError as e:
+            if e.code == 404 and (y, h) == todo[-1] and NOW.day < 8: continue          # 반년이 막 시작돼 아직 파일이 없음
+            raise
+        c = collections.defaultdict(lambda: collections.defaultdict(list))
+        for q in csv.DictReader(io.StringIO(b.decode("utf-8-sig"))):
+            if q["Balancing Authority"] == "PJM" and q["Hour Number"] in ("3", "4", "5") and q["Demand (MW)"]:      # 그 시각에 끝난 한 시간 = 2~5시
+                c[q["Sub-Region"]][q["Data Date"]].append(num(q["Demand (MW)"]))
+        if len(c) != 20: raise RuntimeError("전력 구역 수가 바뀜: %s" % sorted(c))
+        mid = {z: statistics.median(x for v in s.values() for x in v) for z, s in c.items()}
+        for k in c["DOM"]:
+            v = {z: c[z].get(k, []) for z in c}
+            if any(len(a) != 3 or z != "RECO" and not all(.3 * mid[z] < x < 3.5 * mid[z] for x in a) for z, a in v.items()): continue
+            g = {z: sum(a) / 3 for z, a in v.items()}
+            i = "%s-%s-%s" % (k[6:], k[:2], k[3:5])
+            if i >= "2018-10": R[i] = [round(g[z]) for z in PJM] + [round(sum(a for z, a in g.items() if z not in PJM))]
+    day = datetime.date.fromisoformat; last = day(max(R))
+    if (NOW.date() - last).days > 10: raise RuntimeError("새벽 전력 수요가 %s 에서 멈춤" % last)
+    raw["night"] = R; S = {day(k): v for k, v in R.items()}
+
+    def mean(end):
+        w = [S[e] for e in (end - datetime.timedelta(days=i) for i in range(365)) if e in S]
+        return [sum(a) / len(w) for a in zip(*w)] if len(w) >= 345 else None
+    x = span("2019-09", last.strftime("%Y-%m")); ns = [*PJM.values(), "다른 지역"]; v = {n: [] for n in ns}; p = {n: [] for n in ns}
+    for m in x:
+        e = min(last, day(add_m(m, 1) + "-01") - datetime.timedelta(days=1)); a, b = mean(e), mean(e - datetime.timedelta(days=365))
+        for i, n in enumerate(ns):
+            v[n].append(a and round(a[i] / 1000, 2)); p[n].append(round((a[i] / b[i] - 1) * 100, 1) if a and b else None)
+    d["night"] = keep(d.get("night"), {"x": x, "v": v, "p": p, "to": last.isoformat()}, "night")
 
 
 def elecp(d, raw):
@@ -2945,7 +3004,98 @@ def besi(d, raw):
     d["besi"] = keep(d.get("besi"), {"x": [nm[k] for k in ks], "v": {"베시 신규 수주": [one[nm[k]] for k in ks]}}, "besi")
 
 
-LAG = {"flash": 1, "cnpower": 4, "repos": 1, "lobby": 5, "startup": 2, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
+# 커밋에 남은 AI 도구 표시를 가리는 규칙과 62곳 목록은 공개 조사 CodeArchy/ai-authorship-study(2026.12)와 같다.
+# 규칙은 CodeArchy 의 classifyCommit(MIT, Copyright (c) 2024 CodeArchy Contributors)을 파이썬으로 옮긴 것이고, 조사 뒤에 더해진 안티그래비티도 넣었다. 조사 숫자는 쓰지 않고 직접 센다
+# 이름, 회사 메일 주소, 사람 이름과 헷갈리는지(회사 주소나 봇 계정일 때만), 이름 전체가 같아야 하는지
+OSS_AI = [(re.compile(r"(?<![a-z0-9])(?:%s)(?![a-z0-9])" % "|".join(map(re.escape, n.split("|")))), n.split("|"), dm.split(), amb, ex) for n, dm, amb, ex in (
+    ("mastra code|mastracode", "mastra.ai", 0, 0), ("claude", "anthropic.com", 1, 0), ("copilot", "", 0, 0), ("cursor|cursoragent", "cursor.com cursor.sh", 0, 0), ("codex", "", 0, 0), ("antigravity", "", 0, 0), ("gemini", "", 0, 0),
+    ("aider", "aider.chat", 0, 0), ("devin", "", 1, 0), ("jules", "", 1, 0), ("windsurf|cascade", "windsurf.com codeium.com", 0, 0), ("openhands", "all-hands.dev", 0, 0), ("amazon q|amazon-q-developer", "", 0, 0), ("cline", "cline.bot", 0, 0),
+    ("opencode", "opencode.ai", 0, 0), ("amp", "ampcode.com", 1, 1), ("continue|continue agent", "continue.dev", 1, 1), ("factory|factory-droid|droid", "factory.ai", 1, 1), ("coderabbitai|coderabbit", "", 1, 0), ("greptile", "", 1, 0),
+    ("cubic-dev-ai", "", 1, 0), ("ellipsis-dev", "", 1, 0), ("codeflash-ai", "", 1, 0), ("open-swe", "", 1, 0))]
+OSS_BY = re.compile(r"(?<![a-z0-9])(?:claude|codex|opencode|copilot|cursor|antigravity|gemini|aider|cline|amp|pi|devin|jules|windsurf|mastra code|continue|ai|agent|llm|model|gpt|chatgpt|openai|anthropic|opus|sonnet|haiku|fable|grok|llama|qwen|deepseek|glm|kimi|mistral)(?![a-z0-9])")
+OSS_LINK = ("claude.ai/code/session_", "chatgpt.com/codex/tasks/", "ampcode.com/threads/", "opencode.ai/s/", "app.devin.ai/sessions/", "jules.google.com/session/")
+OSS_BOT = re.compile(r"(dependabot|renovate|github-actions|greenkeeper|snyk-bot|pre-commit-ci|mergify|allcontributors|semantic-release-bot|changeset-bot|depfu|imgbot|web-flow)(\[bot\])?", re.I)   # 의존성 갱신·배포 봇은 분모에서도 뺀다
+OSS = """vercel/next.js facebook/react microsoft/vscode microsoft/TypeScript vitejs/vite vitest-dev/vitest nestjs/nest expressjs/express prisma/prisma supabase/supabase n8n-io/n8n excalidraw/excalidraw shadcn-ui/ui
+tailwindlabs/tailwindcss vercel/ai oven-sh/bun denoland/deno biomejs/biome sveltejs/svelte vuejs/core angular/angular nodejs/node withastro/astro remix-run/react-router microsoft/playwright storybookjs/storybook mui/material-ui
+mastra-ai/mastra openai/codex google-gemini/gemini-cli cline/cline continuedev/continue django/django fastapi/fastapi pydantic/pydantic astral-sh/ruff astral-sh/uv langchain-ai/langchain huggingface/transformers home-assistant/core
+python/cpython pandas-dev/pandas run-llama/llama_index BerriAI/litellm open-webui/open-webui golang/go kubernetes/kubernetes ollama/ollama hashicorp/terraform gohugoio/hugo grafana/grafana caddyserver/caddy rust-lang/rust tokio-rs/tokio
+zed-industries/zed tauri-apps/tauri rails/rails laravel/framework spring-projects/spring-boot dotnet/runtime dotnet/aspnetcore ggml-org/llama.cpp""".split()
+OSS_SHOW = {"VS Code": "microsoft/vscode", "판다스": "pandas-dev/pandas", "Node.js": "nodejs/node", "파이썬": "python/cpython"}
+OSS_VER = 1                                                     # 규칙을 고치면 올린다. 처음부터 다시 센다
+
+
+def oss_ai(name, mail, msg):
+    """커밋에 AI 도구가 만들었거나 같이 만들었다는 표시가 있는가"""
+    def tool(n, e):
+        local, _, dom = e.rpartition("@"); bot = "[bot]" in n or "[bot]" in e
+        bare = lambda t: t.removesuffix("[bot]").split("+", 1)[-1].strip()
+        hit = lambda a: (bare(n) in a[1] or bare(local) in a[1]) if a[4] else bool(a[0].search(n) or a[0].search(local))
+        return any(any(dom == x or dom.endswith("." + x) for x in a[2]) and (hit(a) or local in ("noreply", "no-reply", "donotreply", "do-not-reply")) or hit(a) and (bot or not a[3]) for a in OSS_AI)
+    low = msg.lower(); name, mail = name.lower(), mail.lower()
+    for l in low.split("\n"):
+        l = l.strip().removeprefix("\U0001f916").strip()
+        if l.startswith("co-authored-by:"):
+            q = re.match(r"([^<]*)<([^>]*)>", l[15:])
+            if tool(*((q[1].strip(), q[2].strip()) if q else (l[15:].strip(), ""))): return True
+        if l.startswith(("generated with [claude code]", "generated with claude code", "made by [open swe]")): return True
+        for t in ("assisted-by:", "made-with:", "ai-assisted:"):
+            v = l[len(t):].strip()
+            if l.startswith(t) and v and not re.match(r"(no|none|false|n/a)($|[ .])", v) and (t == "ai-assisted:" or OSS_BY.search(v)): return True
+    return ("[bot]" in name or "[bot]" in mail) and tool(name, mail) or any(t in low for t in OSS_LINK) or low.startswith("aider: ")
+
+
+def oss(d, raw):
+    """유명 오픈소스 62곳의 커밋 가운데 AI 도구 표시가 남은 비중(합친 커밋 제외, 본 가지). 코드는 받지 않고 커밋 기록만 받는다. 날마다 최근 석 달만 다시 세고 그 전은 raw 에 굳힌다"""
+    R = raw.get("oss", {})
+    if R.get("ver") != OSS_VER: R = {"ver": OSS_VER, "v": {}}
+    R = json.loads(json.dumps(R)); V = R["v"]
+    end = (NOW - datetime.timedelta(hours=33)).date()           # 세계 표준시로 다 끝난 날까지
+    x = span("2025-01", end.strftime("%Y-%m")); near = max("2025-01", add_m(x[-1], -2))
+
+    def one(r):
+        a = near if r in V else "2025-01"; day = datetime.date.fromisoformat(a + "-01")
+        for i in range(3):
+            with tempfile.TemporaryDirectory() as t:
+                try:
+                    subprocess.run(["git", "clone", "-q", "--bare", "--single-branch", "--no-tags", "--filter=tree:0", "--shallow-since=%s" % (day - datetime.timedelta(days=120)), "https://github.com/%s.git" % r, t], check=True, timeout=600, capture_output=True)
+                    o = subprocess.run(["git", "-C", t, "log", "--no-merges", "--since=%sT00:00:00Z" % day, "--until=%sT23:59:59Z" % end, "--format=%ct%x1f%an%x1f%ae%x1f%B%x1e", "HEAD"], check=True, timeout=300, capture_output=True).stdout.decode("utf-8", "replace")
+                    break
+                except (subprocess.SubprocessError, OSError):
+                    if i == 2: return r, None
+                    # 그동안 새 커밋이 없는 곳은 깃이 오류를 낸다. 마지막 커밋이 정말 그 전인지 보고 0건으로 센다
+                    if i == 1 and a > "2025-01":
+                        with tempfile.TemporaryDirectory() as u:
+                            try:
+                                subprocess.run(["git", "clone", "-q", "--bare", "--depth=1", "--filter=tree:0", "https://github.com/%s.git" % r, u], check=True, timeout=300, capture_output=True)
+                                if int(subprocess.run(["git", "-C", u, "log", "-1", "--format=%ct"], check=True, capture_output=True).stdout) < time.mktime((day - datetime.timedelta(days=100)).timetuple()): return r, {m: [0, 0] for m in x if m >= a}
+                            except (subprocess.SubprocessError, OSError, ValueError): pass
+                    time.sleep(15)
+        c = {m: [0, 0] for m in x if m >= a}
+        for z in o.split("\x1e"):
+            p = z.lstrip("\n").split("\x1f", 3)
+            if len(p) < 4 or OSS_BOT.fullmatch(p[1].strip()): continue
+            m = datetime.datetime.fromtimestamp(int(p[0]), datetime.timezone.utc).strftime("%Y-%m")
+            if m in c: c[m][0] += 1; c[m][1] += oss_ai(*p[1:])
+        return r, c
+    with concurrent.futures.ThreadPoolExecutor(8) as ex: got = dict(ex.map(one, OSS))
+    lost = [r for r in OSS if got[r] is None]
+    if len(lost) > 3 or any(r not in V for r in lost): raise RuntimeError("오픈소스 커밋 urlopen: 못 받은 곳 %s" % lost)
+    if lost: print("::warning::오픈소스 커밋: 못 받아 앞서 센 값을 씀 %s" % lost)
+    for r in OSS: V.setdefault(r, {}).update(got[r] or {})
+    if end.day < 7: x.pop()                                     # 달이 막 바뀌면 며칠 모일 때까지 기다린다
+    al, md = [], []
+    for m in x:
+        w = [V[r][m] for r in OSS if V[r].get(m, [0])[0]]
+        al.append(round(100 * sum(b for _, b in w) / sum(a for a, _ in w), 1))
+        md.append(round(statistics.median(100 * b / a for a, b in w if a >= 10), 1))       # 한 달 커밋이 10건은 돼야 비중을 본다
+    full = x[-1] if end.strftime("%Y-%m") != x[-1] else x[-2]
+    n = sum(V[r].get(full, [0])[0] for r in OSS)
+    if n < 15000 or al[x.index(full)] < al[x.index(full) - 1] * .5: raise RuntimeError("오픈소스 커밋: 값이 이상함 %d건 %s" % (n, al[-5:]))
+    raw["oss"] = R
+    d["oss"] = {"x": x, "v": {"62곳 합계": al, "62곳 중간값": md}, "p": {k: [round(100 * V[r][m][1] / V[r][m][0], 1) if V[r].get(m, [0])[0] >= 10 else None for m in x] for k, r in OSS_SHOW.items()}, "to": end.isoformat()}
+
+
+LAG = {"flash": 1, "cnpower": 4, "repos": 1, "oss": 1, "night": 1, "lobby": 5, "startup": 2, "kcs": 2, "nl": 3, "us": 3, "tw": 2, "ppi": 2, "elec": 3, "copper": 2, "plant": 3, "job": 2, "twx": 2, "swe": 2, "uk": 7, "paper": 3, "hire": 1, "hub": 2, "px": 2, "ip": 2, "fuel": 2, "state": 4, "layoff": 2, "sevco": 2, "elecp": 4,
        "cloud": 6, "rpo": 6, "rpom": 6, "rpop": 6, "rpos": 6, "rpoe": 6, "capcfo": 6, "dep": 6, "invd": 6, "opt": 6, "sto": 6, "pow": 6, "soft": 6, "bea": 7, "gov": 7, "debt": 6,
        "dc": 6, "mu": 6, "dell": 6, "dello": 6, "eme": 6, "emeb": 6, "anet": 6, "besi": 5, "cls": 6, "cien": 6, "rli": 3, "aeih": 4, "aeis": 4, "mcp": 2, "expl": 3, "rps": 5, "bics": 5, "mlp": 5, "paper2": 3, "aph": 5, "fixb": 5, "fixt": 6, "cnsh": 6, "net": 6, "gen": 6, "oci": 6,
        "sek": 6, "csco": 6, "hdd": 6, "fcf": 6, "sbc": 6, "cust": 6, "book": 5, "tsm": 6, "tsmn": 6, "fbil": 5, "gads": 5, "cloudm": 5, "metad": 5, "gasb": 5, "gaso": 5, "mpsv": 5, "fabc": 5, "fabcy": 5, "pltr": 5, "pltc": 5, "pltry": 5, "pltcy": 5, "util": 5, "adv": 5, "tery": 6, "amat": 5, "amaty": 5, "bookt": 5, "nrr": 6, "nrrs": 6, "fast": 5, "aivul": 5, "govs": 7, "twe": 3, "two": 2, "jpx": 3, "jpc": 3, "twm": 2, "eci": 4, "ecic": 4, "lease": 6, "nvsup": 6, "dlr": 6}
@@ -2962,7 +3112,7 @@ def stale(d):
     return out
 
 
-JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "lobby", "repos", "cnpower", "aispend", "startup", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "elecp",
+JOBS = ["twx", "twm", "two", "jpx", "epoch", "eci", "rli", "aei", "mcp", "expl", "rps", "webs", "beige", "lobby", "repos", "oss", "cnpower", "aispend", "startup", "bics", "mlp", "hub", "seg", "flash", "kcs", "nl", "us", "tw", "cloud", "rpo", "cash", "peers", "fred", "copper", "plant", "layoff", "sevco", "gov", "debt", "night", "elecp",
         "csco", "fcf", "cust", "nrr", "book", "tsm", "fbil", "gads", "cloudm", "metad", "gast", "mpsv", "fabc", "pltr", "util", "tst", "hdd", "dello", "eme", "anet", "cien", "cls", "aph", "besi", "fix", "amat", "lease", "nvsup", "dlr", "fast", "aivul", "govs", "twe"]
 
 
