@@ -19,26 +19,44 @@ PG['hk:01179']=A=>{const{S,o,c,N,X}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b
   J.sort((p,r)=>p[0]-r[0]||r[1]-p[1]);for(const[,i,l,v]of J){s+=`<circle class="hl" data-k="${i}" data-f="${l[2]}" cx="${g.x(i)}" cy="${y(v)}" r="${m?3.5:4.5}" fill="${l[2]}"/>`;if(i==b)continue;const t=F(v)+u,z=Math.max(m?10.5:12,fit(m?12:16,g.sw*1.6,[t])),o=P.filter(r=>r!=l).map(r=>r[1][i]).filter(v=>!N0(v)),up=o.length?v>=o[0]:v>=((l[1][i-1]??v)+(l[1][i+1]??v))/2;const U=[[0,-9],[0,-15]],D=[[0,z+6],[0,z+12]];s+=L.put(g.x(i),y(v),t,z,l[2],{at:up?U.concat(D):D.concat(U)})}
   return{s,h,tip:i=>i>e?'':ql(i)+P.filter(l=>!N0(l[1][i])).map(l=>`<br><span style="color:${l[2]}">●</span> ${l[0]} ${F(l[1][i])}${u}`).join('')}}})},
  rp=(h,o)=>{for(const k in o)h=h.replaceAll('@'+k,o[k]);return h};
+ /* 키차트: 같은 분기 축에 칸을 위아래로. %는 선, 금액·개수는 막대(bar). pan=[{h,hm,cap,zero,s:[{n,nm,c,V,F,u,bar,est,d}]}], bd=[[시작,끝,글자,폰 글자,칸]] */
+ const KP=q=>A.qt({n:q.n,a0:q.a0||0,draw:(a,b,W)=>{const m=W<500,R0=m?6:q.r||150,g=grd(W-R0,a,b),dn=b-a>28,z=m?(dn?10.5:12):dn?13.5:16,Z=m?13:17,tw=(t,k)=>[...t].reduce((u,v)=>u+(/[가-힣]/.test(v)?.92:v=='%'?.62:/[., ]/.test(v)?.28:.58),0)*k;let s='',y0=0;
+  q.pan.forEach((p,pi)=>{const hd=m?Z*1.5*p.s.length:0,H=m?p.hm:p.h,cl=v=>p.cap?Math.max(p.cap[0],Math.min(p.cap[1],v)):v,C=p.s.flatMap(l=>l.V.slice(a,b+1).filter(v=>!N0(v)).map(cl)),br=p.s[0].bar,lo=Math.min(...C,br||p.zero?0:1e18),hi=Math.max(...C,br||p.zero?0:-1e18),lp=br?(dn?2.6:1.8):p.s.length>1?3:2.2,y=sc(lo,hi,y0+hd+z*lp,y0+hd+H-(br?lo<0?z*1.5:0:z*lp)),B=[],O=[];let t='';
+   if(m)p.s.forEach((l,j)=>{const k=l.V.findLastIndex((v,i)=>i<=b&&!N0(v));s+=T(6,y0+Z*(1+1.5*j),l.n+' '+(l.F||pc)(l.V[k])+(l.u||'')+(l.d?' ('+(l.d.includes('Q')?'':ql(k)+' ')+l.d+')':''),Z,l.c,'start')});
+   y0+=hd;(q.bd||[]).forEach(([i,j,tx,tm,on])=>{if(j<a||i>b||on!=null&&on!=pi)return;const x1=g.x(i)-g.sw/2,x2=g.x(j)+g.sw/2,w=m?tm||tx:tx,Y=y0+H-5;s+=R(x1,y0+2,x2-x1,H-2,'#202a34');const zz=Math.min(m?11:15,(x2-x1)/tw(w,1));B.push([(x1+x2)/2-tw(w,zz)/2,Y-zz,(x1+x2)/2+tw(w,zz)/2,Y+3]);t+=T((x1+x2)/2,Y,w,zz,'#fff','middle',700)});
+   if(lo<=0)s+=HL(4,y(0),W-R0,y(0),'#8A97A3',1.5);
+   const J=[],E=[];p.s.forEach((l,li)=>{let d='',pv=0,ld='';const P=[];for(let i=a;i<=b;i++){const v=l.V[i];if(N0(v)){pv=0;continue}const x=g.x(i),Y=y(cl(v)),es=l.est!=null&&i>=l.est,x1=x-g.sw*.42,Yt=Math.min(Y,y(0)),bh=Math.max(1.5,Math.abs(Y-y(0)));P.push([i,v,x,Y,es]);
+     if(l.bar){O.push([x1,Yt,x1+g.sw*.84,Yt+bh]);s+=es?`<rect class="hl" data-k="${i}" data-f="none" x="${x1+1}" y="${Yt+1}" width="${g.sw*.84-2}" height="${Math.max(1,bh-1)}" fill="none" stroke="${l.c}" stroke-width="2" stroke-dasharray="5 4"/>`:HB(i,x1,Yt,g.sw*.84,bh,l.c)}
+     else{O.push([x-4,Y-4,x+4,Y+4]);if(pv){const N=Math.ceil(Math.hypot(x-pv[0],Y-pv[1])/4);for(let k=1;k<N;k++){const X=pv[0]+(x-pv[0])*k/N,V=pv[1]+(Y-pv[1])*k/N;O.push([X-1.5,V-1.5,X+1.5,V+1.5])}}if(es&&pv)ld+='M'+pv.join(' ')+'L'+x+' '+Y;else d+=(pv?'L':'M')+x+' '+Y}pv=[x,Y]}
+    if(d)s+=PT(d,l.c,m?2.4:3.5)+(ld?`<path d="${ld}" fill="none" stroke="${l.c}" stroke-width="${m?2.4:3.5}" stroke-dasharray="4 4"/>`:'');if(!l.bar)P.forEach(k=>s+=`<circle cx="${k[2]}" cy="${k[3]}" r="${k==P.at(-1)?(m?4:6):m?2.2:3.6}" fill="${k[4]?'#0f1419':l.c}" stroke="${l.c}" stroke-width="2"/>`);
+    P.forEach((k,j)=>{const pr=P[j-1]?.[3]??k[3],nx=P[j+1]?.[3]??k[3],o=p.s.filter(o=>o!=l&&!N0(o.V[k[0]])).map(o=>o.V[k[0]]),tx=(l.F||pc)(k[1]).replace(m||dn?'%':'',''),w=tw(tx,z)+(m?1:2),X=Math.min(Math.max(w/2+1,k[2]),W-(m?0:R0-16)-w/2-1),up=l.bar?k[1]>=0:o.length?o.every(v=>v<k[1]||v==k[1]&&!li):(pr+nx)/2>=k[3],K=[];
+      for(let u=0;u<(l.bar?26:18);u++)for(const sd of l.bar?[up?1:-1]:[1,-1]){const of=u*z*.25,Y=sd>0?k[3]-(l.bar?4:m?5:8)-of:k[3]+z*.8+(l.bar?4:m?5:8)+of,bx=[X-w/2,Y-z*.76,X+w/2,Y+1.5];if(bx[1]<y0+(m?0:pi?-6:z*.35)||bx[3]>y0+H+(m?9:10))continue;const hit=O.filter(r=>bx[0]<r[2]&&r[0]<bx[2]&&bx[1]<r[3]&&r[1]<bx[3]).length;K.push([bx,Y,(l.bar?hit*60:hit*7)+u*(l.bar?1:3)+(sd>0==up||l.bar?0:o.length?22:4)])}
+      J.push({X,tx,c:l.c,K,b:null})});if(P.length){const k=P.at(-1);E.push([k[3]+4,l,k])}});
+   const ov=(u,v)=>u[0]<v[2]&&v[0]<u[2]&&u[1]<v[3]&&v[1]<u[3];
+   for(let r=0;r<14;r++)for(const j of r%2?J:[...J].reverse()){let be=1e9;for(const k of j.K){let c=k[2];for(const u of B)if(ov(k[0],u))c+=400;for(const o of J)if(o!=j&&o.b&&ov(k[0],o.b[0]))c+=90+r*25;if(c<be){be=c;j.b=k}}}
+   const D=[];J.reverse().forEach(j=>{if(j.b&&![...B,...D].some(u=>ov(u,j.b[0]))){D.push(j.b[0]);t+=T(j.X,j.b[1],j.tx,z,j.c,'middle',800,' class="ln"')}});
+   if(!m){E.sort((u,v)=>u[0]-v[0]);const eh=l=>Z*2.45+(l.d?Z*1.05:0);for(let i=0;i<E.length;i++)E[i][0]=Math.max(E[i][0],y0+Z*1.1,i?E[i-1][0]+eh(E[i-1][1]):0);let ob=y0+H+14;for(let i=E.length-1;i>=0;i--){E[i][0]=Math.min(E[i][0],ob-eh(E[i][1])+Z);ob=E[i][0]-Z}
+   E.forEach(([Y,l,k])=>{const X=W-R0+16;s+=T(X,Y,l.n,Z,l.c,'start')+T(X,Y+Z*1.3,(l.F||pc)(k[1])+(l.u||''),Z+4,l.c,'start')+(l.d?T(X,Y+Z*2.3,l.d,14,l.c,'start',700):'')})}s+=t;y0+=H+(m?16:20)});
+  return{s,h:y0-(m?10:14),R:R0,tip:i=>ql(i)+q.pan.flatMap(p=>p.s).filter(l=>!N0(l.V[i])).map(l=>row(l.n+(l.est!=null&&i>=l.est?' 전망':''),(l.F||pc)(l.V[i])+(l.u||''),l.c)).join('')}}});
+ const PF=v=>(+v.toFixed(1)<0?'−':'')+Math.abs(v).toFixed(1)+'%',PI=v=>(Math.round(v)<0?'−':'')+Math.round(Math.abs(v))+'%';
+
 
 const e=A.li(S.hf),
-/* 네모 1개 = 100곳, 밝은 노랑은 그해 순증 */
-YE=[7,11,15,19,23,27,31,35,39,e],
-blk=A.put(W=>{const m=W<500,h=m?335:362,r=m?58:118,n=YE.length,sw=(W-r)/n,cn=m?4:6,p=Math.min((sw-(m?5:7))/cn,m?7.6:11.4),b0=h-(m?24:32);let s='',last=0,yn=0;YE.forEach((i,j)=>{const D=Math.round(S.hl[i]/100),F=Math.round(S.hf[i]/100),P=Math.round(S.hf[j<n-1||1?YE[j-1]??3:0]/100),x0=sw*j+(sw-p*cn)/2,ad=S.hf[i]-S.hf[YE[j-1]??3];for(let q=0;q<D+F;q++){const c=q<D?BL:q<D+P?'#8a7420':YL;s+=`<rect x="${(x0+(q%cn)*p).toFixed(1)}" y="${(b0-(Math.floor(q/cn)+1)*p).toFixed(1)}" width="${(p-1.3).toFixed(1)}" height="${(p-1.3).toFixed(1)}" fill="${c}"/>`}const top=b0-Math.ceil((D+F)/cn)*p,c=sw*j+sw/2;s+=T(c,top-(m?6:9),'+'+f(ad),m?11.5:17,YL)+T(c,top-(m?20:30),f(S.hf[i]+S.hl[i]),m?11:16,'#fff')+T(c,h-7,i==e?(m?'3Q26':'3Q26'):m?"’"+(17+j):2017+j,m?11.5:17,'#fff','middle',700)+R(sw*j,top-(m?32:46),sw,b0-top+(m?32:46),'transparent',` data-t="${i==e?'3Q26':2017+j+'년 말'}<br>가맹 ${f(S.hf[i])}곳<br>직영 ${f(S.hl[i])}곳<br>가맹 순증 ${f(ad)}곳"`);if(j==n-1){last=top;yn=P/cn*p}});
- const X=W-r+(m?4:8),z=m?12.5:17;s+=T(X,last+z*1.2,'올해 순증',z,YL,'start')+T(X,last+z*2.5,'9개월',m?11:15,YL,'start')+T(X,(last+b0)/2+z,'기존 가맹',z,'#c9ad45','start')+T(X,b0-4,'직영',z,BL,'start');return{s,h}}),
+/* 분기 순증 = 분기 말 호텔 수(가맹+직영) 차이 */
+AD=S.hf.map((v,i)=>i&&!N0(v)&&!N0(S.hf[i-1])?v+S.hl[i]-S.hf[i-1]-S.hl[i-1]:null),
+key=KP({n:e+1,a0:qi('1Q18'),r:158,pan:[{h:235,hm:240,cap:[-22,22],s:[{n:'전체 호텔 YoY',c:YL,V:S.rpy,F:PI},{n:'기존 호텔 YoY',c:OR,V:S.ss,F:PI}]},{h:105,hm:110,s:[{n:'호텔 순증',c:BL,V:AD,F:pc,u:'곳',bar:1}]}]}),
 yv=(i)=>S.hf[i]+S.hl[i],
 ch=xy({x0:2019,x1:2025,lo:0,hi:14900,h:290,hm:300,r:130,rm:84,f:v=>f(v),u:'곳',tk:yt(2019,2025),tx:v=>v+'년 말',ser:[
 {n:'진장',c:'#FF7A6B',p:[8514,9406,10613,11560,12448,13416,14132].map((v,i)=>[2019+i,v])},
 {n:'화주',c:YL,w:6,p:[15,19,23,27,31,35,39].map((i,j)=>[2019+j,yv(i)])},
 {n:'수뤼',c:BL,p:[4450,4895,5916,5983,6263,7002,7802].map((v,i)=>[2019+i,v])},
 {n:'아투어',c:GN,p:[745,932,1210,1619,2015].map((v,i)=>[2021+i,v])}]}),
-rv=qls({ser:[['전체 호텔',S.rpy,YL],['기존 호텔',S.ss,OR]],a0:32,zero:1,h:310,hm:260,pd:.18}),
 mx=qls({ser:[['가맹 수수료 비중',S.frs,YL,'수수료 비중'],['회사 전체 OPM',S.opm,GN,'OPM']],a0:28,h:310,hm:260,lo:8,hi:58,pd:.22}),
 V=S.rpy&&o.hx.rpy[2026];
 return sec('건물은 점주, 이름과 손님은 화주',rp(A.old('biz','호텔 점주에게 이름과 예약을 빌려주는 중국 호텔 체인'),{V:pc(V),a:pc(V*.03),b:pc(V*.065)}))
 +sec('가맹 매출이 직영을 추월',A.old('brk'))
-+sec('1,700곳 넘던 순증, 올해 9개월 1,200곳',A.key('연말 호텔 수와 가맹 순증, 네모 1개 = 100곳','곳',blk,'밝은 네모가 줄면 수수료 증가율도 뒤따라 하락'))
++sec('객실당 매출 제자리, 기존 호텔은 10분기째 감소',A.key('객실당 매출 YoY와 호텔 순증, 중국','분기, %, 곳',key,'연 지 18개월 넘은 기존 호텔은 감소, 전체는 새 호텔 덕에 제자리'))
 +sec('1위 진장과 격차, 6년 새 절반으로',box('중국 호텔 체인별 호텔 수, 연말','곳',ch+who([['진장','#FF7A6B','중국 상하이, 세계 최대급 호텔 체인','2025년 말 14,132곳. 중저가 전 구간에서 점주가 겹침'],['수뤼',BL,'중국 베이징, 루자 호텔 운영','2025년 말 7,802곳. 작은 도시 점주를 두고 경쟁'],['아투어',GN,'중국, 한 단계 위 방과 침구 판매','2025년 말 2,015곳, 24% 증가. 취안지와 같은 출장 손님']])))
-+sec('기존 호텔 매출은 10개 분기 연속 감소',box('객실당 매출 YoY, 중국 호텔 분기','%',rv+'<div class="nt">기존 호텔: 문을 연 지 18개월이 넘은 곳</div>'))
 +sec('수수료가 절반을 넘자 OPM 33%',box('가맹 수수료 매출 비중과 OPM, 분기','%',mx)+A.old('now'))
 +sec('이익은 사상 최대, 주가는 6년 전 수준',A.old('price','주가·영업이익·PER'))
 +A.why()

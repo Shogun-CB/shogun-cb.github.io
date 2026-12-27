@@ -37,7 +37,7 @@ PG['us:GOOG']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  const wh=`<div style="display:grid;gap:2px;margin-top:16px">${W4.map(w=>`<div style="display:flex;flex-wrap:wrap;gap:4px 22px;background:#1b232c;padding:13px 18px;word-break:keep-all"><b style="flex:0 0 210px;color:${w[1]};font-size:22px;line-height:1.3">${w[0]}</b><div style="flex:1 1 260px;font-size:17px;font-weight:600;line-height:1.45"><b style="font-size:18px">${w[2]}</b><br>${w[3]}<br>${w[4]}</div></div>`).join('')}</div>`;
  return sec('검색 화면마다 광고, 그 뒤에는 서버 대여',A.old('biz','무료 검색에 광고를 붙이고, 서버를 빌려주는 회사'))
  +sec('검색은 아직 최대 매출, 클라우드는 두 배',A.old('brk'))
- +sec(`클라우드 YoY ${pct(cy[ke])}, 수주잔고는 1년 새 ${f(cb[ke]/cb[ke-4])}배`,A.key('구글 클라우드 매출 YoY와 수주잔고, 분기','',key,'클라우드 YoY가 50% 아래로 식으면 검색 둔화를 메울 곳이 없음'))
+ +sec(`클라우드 YoY ${pct(cy[ke])}, 수주잔고는 1년 새 ${f(cb[ke]/cb[ke-4])}배`,A.key('구글 클라우드 매출 YoY와 수주잔고, 분기','',key,'1년 새 YoY는 34%에서 103%로, 수주잔고는 158에서 568 bil USD로'))
  +sec(`적자였던 클라우드, 1년에 ${pc(y1)} bil 흑자`,box('구글 클라우드 영업이익과 OPM, 분기','',area))
  +sec(`3사 광고 매출 중 구글 ${pct(go[0]/(go[0]+me[0]+az[0])*100)} → ${pct(go[5]/(go[5]+me[5]+az[5])*100)}`,box('구글 검색·유튜브, 메타, 아마존 광고 매출과 구글 비중, 연간','',rib)+box('AI 대화 앱 이용자 수','억 명',usr)+box('광고와 클라우드 경쟁사','',wh))
  +sec('4Q26, 높아진 기준 위의 검색 10%',A.old('now','4Q26 검색 광고·클라우드 전망'))
