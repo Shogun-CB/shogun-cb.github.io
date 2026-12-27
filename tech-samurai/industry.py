@@ -1274,7 +1274,8 @@ _NC = r"(?:have|had|has) not yet commenced ?,?(?: with| of| as of)\b[^$]{0,160}?
 LEASE = {"마이크로소프트": (789019, [_NC]), "메타": (1326801, [_NC]), "구글": (1652044, [_NC]),
          "아마존": (1018724, [r"Leases not yet commenced((?: [\d,]+| —){7})"]),
          "오라클": (1341439, [_M + r" of additional (?:operating )?lease commitments ?, (?:primarily|substantially)",
-                           r"operating lease commitments[^$]{0,230}? increased to " + _M, r"increase in our operating lease commitments to " + _M])}
+                           r"operating lease commitments[^$]{0,230}? increased to " + _M, r"increase in our operating lease commitments to " + _M]),
+         "코어위브": (1769628, [r"future undiscounted lease payments associated with such leases is " + _M])}
 NVS = [r"supply commitments (?:from \$ ?[\d.,]+ billion last quarter )?to " + _M,
        r"outstanding inventory purchases? (?:and long-term supply (?:and capacity |commitment )?)?obligations totaling " + _M,
        r"(?<=, )these commitments were " + _M]
@@ -1317,7 +1318,7 @@ def lease(d, raw):
     """아직 시작하지 않은 리스 약정. 재무상태표에 없고 보고서 주석 문장에만 있다"""
     R = raw.setdefault("lease", {})
     for n, (c, pats) in LEASE.items(): promise(R.setdefault(n, {}), n, c, pats)
-    d["lease"] = keep(d.get("lease"), table({n: {q: v for q, v in R[n].items() if v} for n in ("마이크로소프트", "메타", "오라클", "아마존", "구글")}, 1e9, nd=1), "lease")
+    d["lease"] = keep(d.get("lease"), table({n: {q: v for q, v in R[n].items() if v} for n in LEASE}, 1e9, nd=1), "lease")
 
 
 def nvsup(d, raw):
@@ -1979,7 +1980,21 @@ def debt(d, raw):
     for n, (c, _) in U.CAPEX.items():
         for t in T.get(n, ["LongTermDebtNoncurrent"]):
             s[n].update({q: v for q, v in inst(c, t).items() if qkey(q) >= qkey("1Q18")})
+    s["메타"] = {**{q: 0 for q in s["아마존"] if qkey(q) < qkey("3Q22")}, **s["메타"]}      # 22년 8월에 처음 회사채를 냈다. 그 전에는 빈칸이 아니라 0
     s["5사 합계"] = {q: sum(v[q] for v in s.values()) for q in s["아마존"] if all(q in v for v in s.values())}
+    # 뒤의 두 곳은 합계에 넣지 않는다. 코어위브는 2Q26부터 상환 책임이 있는 빚과 없는 빚으로 나눠 적으면서 이름표가 사라져 재무상태표 글자에서 읽는다
+    A = raw.setdefault("crwvdebt", {q: v for q, v in inst(1769628, "LongTermDebtNoncurrent").items()})
+    for form, day, rep, acc, doc, _ in sec_docs(1769628, ("10-Q", "10-K")):
+        if cal(rep) in A: continue
+        t = flat(get("https://www.sec.gov/Archives/edgar/data/1769628/%s/%s" % (acc.replace("-", ""), doc), timeout=120))
+        g = [re.search(p + r", non-current(?: \(a\))?(?: \$)? ([\d,]+)", t) for p in (r"(?<!Non-)Recourse debt", "Non-recourse debt")]
+        if not all(g): raise RuntimeError("코어위브 %s 차입금을 못 찾음" % rep)
+        v, p = sum(num(m[1]) for m in g) * 1e6, max(A, key=qkey)
+        if not A[p] / 3 < v < A[p] * 4: raise RuntimeError("코어위브 %s 차입금이 앞 분기와 크게 다름 %s" % (rep, v))
+        A[cal(rep)] = round(v); time.sleep(.2)
+    s["코어위브"] = A
+    # 스페이스X 는 26년 6월 상장. 앞의 두 분기는 투자설명서에 적힌 값이고 나머지는 공시에서 저절로 받는다. 금융리스 약 1 bil USD 가 들어 있다
+    s["스페이스X"] = {"4Q24": 13.421e9, "1Q26": 28.727e9, **inst(1181412, "LongTermDebtAndCapitalLeaseObligations")}
     d["debt"] = keep(d.get("debt"), table(s, 1e9, nd=1), "debt")
 
 
