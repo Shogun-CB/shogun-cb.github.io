@@ -223,23 +223,19 @@ def lobby(d, raw):
     d["lobby"] = {"x": Q, "v": {n: [R[q]["n"][i] for q in Q] for i, n in enumerate(LDAW)}, "at": NOW.strftime("%Y-%m-%d")}
 
 def jp():
-    import subprocess,json
-    s='''
-import sys,json,time;sys.path.insert(0,"tech-samurai")
-import industry as I
-d,raw={},{}
-t=time.time();I.mlt(d,raw);print(round(time.time()-t,1));print(json.dumps(d["mlt"],ensure_ascii=False));print(json.dumps(raw["mlt"],ensure_ascii=False))
-import re
-t=I.get(I.MLT,timeout=90).decode()
-rs=[z[:4000] for z in t.split('{id:"')[1:] if ':llama2_70b_lora"' in z[:60]]
-import collections
-f=lambda k,z:(re.search(k+r':("[^"]*"|[\\\\d.]+)',z) or [0,None])[1]
-print(len(rs),collections.Counter((f("round",z),f("availability",z)) for z in rs if f("accelerators",z)=="8"))
-ids=[q[3] for v in raw["mlt"].values() for q in v["r"].values()]
-for z in rs:
-    if any(z.startswith(i+":") for i in ids): print(f("publicId",z),f("minutes",z),f("submitter",z),f("precisionLinear",z),f("availability",z),f("system",z))
-'''
-    open('/tmp/q.py','w').write(s); r=subprocess.run(['python3','/tmp/q.py'],capture_output=True,text=True); print(r.stdout[:6000]); print(r.stderr[-1500:])
+    import urllib.request,re,urllib.parse as P
+    def g(u):
+        try:
+            r=urllib.request.urlopen(urllib.request.Request(u,headers={'User-Agent':'tech-samurai-bot'}),timeout=40); return r.status,r.read().decode('utf-8','replace')
+        except Exception as e: return str(e)[:100],''
+    print(g('https://www.cybergym.io/robots.txt'))
+    s,t=g('https://www.cybergym.io/exploitgym/'); print(s,len(t)); src=re.findall(r'src="([^"]+)"',t); print(src[:30]); print(re.findall(r'(?i)[^<>]{0,120}(?:licen[sc]e|terms of|copyright|all rights)[^<>]{0,160}',t)[:8])
+    for m in re.finditer(r'(?i)arg[o0]n|mythos 5|gpt-6',t): print(m.start(), re.sub(r'\s+',' ',t[max(0,m.start()-200):m.start()+350])); 
+    for j in [x for x in src if '.js' in x]:
+        s2,k=g(P.urljoin('https://www.cybergym.io/exploitgym/',j)); print('JS',j,s2,len(k)); 
+        ms=[m.start() for m in re.finditer(r'(?i)argon|mythos|gpt-6',k)]; print(len(ms)); 
+        if ms: print(k[max(0,ms[0]-3000):ms[0]+9000])
+    print(sorted(set(re.findall(r'["\'(]([^"\'()\s]+\.(?:json|csv|yml|yaml))',t)))[:20])
 import traceback
 try: globals()[sys.argv[1]]()
 except BaseException: print("PROBE FAIL",traceback.format_exc()[-1500:])
