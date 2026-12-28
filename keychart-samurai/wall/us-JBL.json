@@ -1,0 +1,138 @@
+{
+ "h": "AI 랙 생산을 새 회사가 맡기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "단순 조립",
+   "d": "회로 기판과 서버 조립은 여러 나라 위탁생산 회사가 가능",
+   "g": {
+    "t": "gr",
+    "s": [
+     "플렉스",
+     "폭스콘",
+     "셀레스티카",
+     "산미나"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "랙 통째 생산",
+   "d": "서버, 스위치, 냉각, 전력을 한 랙으로 맞춰 시험까지 마쳐 납품",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<text x='300' y='26' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>고객 한 곳에 랙을 통째로 납품</text><rect x='8' y='44' width='134' height='92' fill='#1f2933' stroke='#5B9BD5' stroke-width='3'/><text x='75' y='82' fill='#5B9BD5' font-size='25' font-weight='800' text-anchor='middle'>서버</text><text x='75' y='116' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>조립·시험</text><rect x='157' y='44' width='134' height='92' fill='#1f2933' stroke='#6FB59A' stroke-width='3'/><text x='224' y='82' fill='#6FB59A' font-size='25' font-weight='800' text-anchor='middle'>스위치</text><text x='224' y='116' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>인도 공장</text><rect x='306' y='44' width='134' height='92' fill='#1f2933' stroke='#B58BD9' stroke-width='3'/><text x='373' y='82' fill='#B58BD9' font-size='25' font-weight='800' text-anchor='middle'>냉각</text><text x='373' y='116' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>미크로스</text><rect x='455' y='44' width='134' height='92' fill='#1f2933' stroke='#FFCB05' stroke-width='3'/><text x='522' y='82' fill='#FFCB05' font-size='25' font-weight='800' text-anchor='middle'>전력</text><text x='522' y='116' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>핸리</text><path d='M8 156H589' stroke='#ED7D31' stroke-width='6'/><text x='300' y='188' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>자빌이 설계·부품 조달·조립·설치를 담당</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "y",
+   "n": "고객 검증",
+   "d": "작은 제품으로 시작해 품질을 확인받은 뒤 더 큰 물량을 받는 순서",
+   "g": {
+    "t": "fw",
+    "s": [
+     "광통신 부품|첫 수주",
+     "저장장치 랙|2025년 양산",
+     "!매출 10% 이상|27.8월 결산"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "부품 선매입",
+   "d": "부족한 부품을 먼저 사 둘 자금 필요. 고객이 미리 준 돈 2.7 bil USD",
+   "g": {
+    "t": "ln",
+    "h": "분기 말 재고",
+    "u": "bil USD",
+    "x": [
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "L": [
+     [
+      "11월 말 재고",
+      [
+       4.7,
+       6.4,
+       5.1,
+       4.3,
+       4.7,
+       10.0
+      ],
+      "b"
+     ]
+    ],
+    "z": 1
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "p",
+   "n": "미국 공장",
+   "d": "미국 30곳 이상. 노스캐롤라이나 AI 공장에 500 mil USD 투자",
+   "g": {
+    "t": "st",
+    "s": [
+     "25.06|발표",
+     "26년|완공 목표",
+     "27년|매출 기여 목표"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "순설비투자를 매출로 나눈 비율, 8월 결산",
+   "u": "%",
+   "x": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "L": [
+    [
+     "자빌",
+     [
+      2.8,
+      3.1,
+      3.1,
+      2.9,
+      2.7,
+      2.5,
+      2.0,
+      2.3,
+      1.1,
+      1.3
+     ],
+     "o"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/898293/000162828026067038/jbl-20260831.htm",
+  "https://jabil.com/about-us/jabil-history.html",
+  "https://www.businesswire.com/news/home/20130204005884/en/Jabil-Acquire-Nypro",
+  "https://www.commerce.nc.gov/news/press-releases/2025/06/30/jabil-selects-rowan-county-nearly-1200-new-jobs-and-500-million-multi-year-investment"
+ ],
+ "memo": "순설비투자는 설비투자에서 자산 매각 대금을 뺀 값. 고객이 부품과 설비 돈을 미리 대는 방식이라 공장 투자 부담은 작음."
+}

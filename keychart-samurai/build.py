@@ -646,6 +646,8 @@ def info(c, d, out, root):
                      ["PSR", [rt(m / q[1]) if q[1] else None for q in col]]]
             o["cap"] = round(m * K / 1e8)
         w = max(i for i in range(4) if any(x[1][i] is not None for x in rows)) + 1
+        if w == 4 and col[3][1] is None:                    # 매출 예상이 없는 차차기년도는 빈칸투성이라 뺌
+            w = 3
         o["y"] = [q[0][2:7].replace("-", ".") for q in col[:w]]
         o["r"] = [[a, v[:w]] for a, v in rows if any(x is not None for x in v[:w])]
     H = (d.get("holders") or {}).get(k)

@@ -1,0 +1,178 @@
+{
+ "h": "기업 저장장치에 새 회사가 드문 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "낸드 부품 구매",
+   "d": "낸드는 누구나 사는 부품, 값이 오르면 모든 회사 원가가 상승",
+   "g": {
+    "t": "gr",
+    "s": [
+     "델",
+     "넷앱",
+     "화웨이",
+     "에버퓨어"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "낸드 직접 제어",
+   "d": "SSD 완제품 대신 낸드를 묶고 소프트웨어 하나로 전체를 관리",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<text x='145' y='26' fill='#5B9BD5' font-size='23' font-weight='800' text-anchor='middle'>SSD를 쓰는 장비</text><text x='450' y='26' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>에버퓨어</text><rect x='10' y='40' width='90' height='32' fill='#1f2933' stroke='#8A97A3' stroke-width='2'/><text x='55' y='64' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>제어</text><path d='M100 56H130' stroke='#8A97A3' stroke-width='3'/><rect x='130' y='40' width='150' height='32' fill='#5B9BD5'/><text x='205' y='64' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>낸드</text><path d='M420 56H440' stroke='#FFCB05' stroke-width='3'/><rect x='440' y='40' width='150' height='32' fill='#FFCB05'/><text x='515' y='64' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>낸드</text><rect x='10' y='78' width='90' height='32' fill='#1f2933' stroke='#8A97A3' stroke-width='2'/><text x='55' y='102' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>제어</text><path d='M100 94H130' stroke='#8A97A3' stroke-width='3'/><rect x='130' y='78' width='150' height='32' fill='#5B9BD5'/><text x='205' y='102' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>낸드</text><path d='M420 94H440' stroke='#FFCB05' stroke-width='3'/><rect x='440' y='78' width='150' height='32' fill='#FFCB05'/><text x='515' y='102' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>낸드</text><rect x='10' y='116' width='90' height='32' fill='#1f2933' stroke='#8A97A3' stroke-width='2'/><text x='55' y='140' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>제어</text><path d='M100 132H130' stroke='#8A97A3' stroke-width='3'/><rect x='130' y='116' width='150' height='32' fill='#5B9BD5'/><text x='205' y='140' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>낸드</text><path d='M420 132H440' stroke='#FFCB05' stroke-width='3'/><rect x='440' y='116' width='150' height='32' fill='#FFCB05'/><text x='515' y='140' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>낸드</text><rect x='320' y='40' width='100' height='108' fill='#1f2933' stroke='#FFCB05' stroke-width='3'/><text x='370' y='88' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>제어</text><text x='370' y='116' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>하나</text><text x='145' y='180' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>SSD마다 따로 제어</text><text x='455' y='180' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>같은 낸드로 용량 25%↑</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "y",
+   "n": "부품만 바꾸는 구독",
+   "d": "데이터를 옮기지 않고 새 세대로 전환해 다른 회사로 바꿀 일이 감소",
+   "g": {
+    "t": "cy",
+    "s": [
+     "장비 설치",
+     "구독료",
+     "새 부품 교체",
+     "계속 사용"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "p",
+   "n": "연구비와 특허",
+   "d": "작년 연구비 963 mil USD, 특허 등록·출원 3,000건 초과",
+   "g": {
+    "t": "ln",
+    "h": "연구개발비, 다음 해 1월 결산",
+    "u": "mil USD",
+    "x": [
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "L": [
+     [
+      "연구비",
+      [
+       279,
+       350,
+       434,
+       480,
+       582,
+       693,
+       737,
+       804,
+       963
+      ],
+      "p"
+     ]
+    ],
+    "z": 1
+   }
+  },
+  {
+   "t": "약한 곳",
+   "c": "b",
+   "n": "하드디스크와 값 차이",
+   "d": "낸드 값이 오르면 하드디스크를 바꾸려는 대형 고객의 부담도 증가",
+   "g": {
+    "t": "fw",
+    "s": [
+     "낸드 값 상승",
+     "하드디스크와|값 차이 확대",
+     "!교체 지연|가능성"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "에버퓨어 연매출과 경쟁사 저장장치 매출",
+   "u": "bil USD",
+   "v": [
+    [
+     2016,
+     0.73
+    ],
+    [
+     2017,
+     1.02
+    ],
+    [
+     2018,
+     1.36
+    ],
+    [
+     2019,
+     1.64
+    ],
+    [
+     2020,
+     1.68
+    ],
+    [
+     2021,
+     2.18
+    ],
+    [
+     2022,
+     2.75
+    ],
+    [
+     2023,
+     2.83
+    ],
+    [
+     2024,
+     3.17
+    ],
+    [
+     2025,
+     3.66
+    ],
+    [
+     2026,
+     5.2,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    20,
+    10
+   ],
+   "ref": [
+    [
+     18.9,
+     "델 저장장치",
+     "b"
+    ],
+    [
+     8.0,
+     "넷앱",
+     "g"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1474432/000147443226000041/pstg-20260430.htm",
+  "https://www.sec.gov/Archives/edgar/data/1474432/000119312515287576/d895532ds1.htm",
+  "https://www.sec.gov/Archives/edgar/data/1474432/000147443226000114/pstg-20261101.htm"
+ ],
+ "memo": "델은 최근 네 분기 저장장치 매출 합, 넷앱은 최근 네 분기 전체 매출 합. 2026년 에버퓨어는 세 분기 실적과 4Q26 회사 전망. 용량 25%는 회사 주장."
+}
