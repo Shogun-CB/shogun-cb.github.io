@@ -326,6 +326,31 @@ function funds(p){const id=decodeURIComponent(location.hash.slice(1)).split('/')
   c.append($(`<table class="gt who1"><colgroup><col style="width:${by3(82,150,176)}px"><col><col style="width:${by3(64,84,104)}px"><col class="wide" style="width:${by3(0,84,104)}px"></colgroup><thead><tr><th></th><th></th><th>보유 기간</th><th class="wide">3년 수익(연)</th></tr></thead>${STY.map(s=>[s,A.filter(f=>f.g==s)]).filter(e=>e[1].length).map(([s,L])=>`<tbody><tr class="hd"><th colspan="${phone()?3:4}">${s}</th></tr>${L.map(f=>`<tr><th>${fn(f.id,by3(80,146,172),by3(14.5,18,21))}${old(f)?`<small>${f.q}까지</small>`:''}</th><td class="ds">${f.d}</td><td class="n">${hold(f.hp)}</td><td class="n wide">${f.r[1]==null?'':f.r[1]+'%'}</td></tr>`).join('')}</tbody>`).join('')}</table>`));c.end()};
  b.onclick=()=>list(!l.firstChild);sg(A);document.fonts?.ready.then(()=>g.isConnected&&!i.value&&sg(A));list(0);fund(p,cur)}
 
+/* 총액이 변한 까닭. g: 앞 분기 총액 × 그 종목들의 수익률, l: 상장 등으로 공시에 새로 잡힌 금액(update.py 의 add), m: 나머지, 곧 사고판 금액 */
+const PART=[['g','주가',Y],['m','순매수',G],['l','새 상장',V]],sgn=x=>{x=Math.abs(x)<9.95?+x.toFixed(1):Math.round(x);return(x>0?'+':'')+(x||0)};
+const split=(v,k)=>v.q.map((_,i)=>{const p=v.tot[i-1],t=v.tot[i];if(!i||p==null||t==null||v.ret[i]==null)return null;const g=p*v.ret[i]/100/k,l=(v.add[i]||0)/k;return{g,l,m:(t-p)/k-g-l}});
+/* 분기별 총액 막대. 0 위는 분기말 총액이고, 그 가운데 이번 분기에 늘어난 몫에 색을 칠한다. 0 아래는 이번 분기에 줄어든 몫 */
+function total(p,t,u,k,v){const c=box(p,t,u),q=v.q,n=q.length,D=split(v,k),T=v.tot.map(x=>x==null?null:x/k),old='#3C5B78';
+ c.append($(`<div class="key"><span><i style="background:${old}"></i>기존 보유</span>${PART.filter(([k])=>D.some(d=>d&&Math.abs(d[k])>0)).map(([,n,c])=>`<span><i style="background:${c}"></i>${n}</span>`).join('')}</div>`));
+ const el=$('<div class="chart"><svg></svg><div class="tip"></div></div>'),svg=el.firstChild,tip=el.lastChild,R={a:Math.max(0,n-(phone()?14:40)),b:n-1};c.append(el);c.end();let M;
+ const X=i=>M.l+M.s*(i-R.a+.5),draw=()=>{const m=phone(),W=m?420:880,H=m?400:480,ts=m?12:15,I=[];for(let i=R.a;i<=R.b;i++)I.push(i);
+  const neg=i=>D[i]?PART.reduce((c,[k])=>c+Math.min(0,D[i][k]),0):0,hi=Math.max(...I.map(i=>T[i]||0))||1,lo=Math.min(0,...I.map(neg)),raw=(hi-lo)/5,e=10**Math.floor(Math.log10(raw)),tk=[1,2,2.5,5,10].map(k=>k*e).find(k=>k>=raw),lab=v=>''+ +v.toFixed(2);
+  const V=[];for(let v=Math.ceil(lo/tk)*tk;v<=hi*1.02;v+=tk)V.push(+v.toFixed(6));const l=Math.max(...V.map(v=>tw(lab(v),ts)))+10,s=(W-l-4)/I.length,top=m?20:24,bt=m?44:54,zv=Math.min(m?13:16,s*.62),room=lo<0?zv+6:4,y=v=>top+(H-top-bt-room)*(hi-v)/(hi-lo),bw=s*.8;M={l,s,W};let h='',g='';
+  V.forEach(v=>h+=`<line x1="${l}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="${v?'#2a3540':'#7b8894'}"/><text x="${l-7}" y="${y(v)+5}" text-anchor="end" font-size="${ts}" font-weight="700">${lab(v)}</text>`);
+  I.forEach(i=>{const x=X(i),t=T[i],d=D[i];h+=i%Math.ceil((m?13:16)/s)==(R.b%Math.ceil((m?13:16)/s))?`<text transform="translate(${x+(m?4:5)},${H-bt+8}) rotate(-90)" text-anchor="end" font-size="${m?11.5:15}" font-weight="700">${q[i]}</text>`:'';if(t==null)return;
+   const cell=(a,b,c,w)=>{const Y1=y(a),h=y(b)-Y1;if(h<=0)return;g+=`<rect class="p" data-i="${i}" x="${x-bw/2}" width="${bw}" y="${Y1}" height="${h}" fill="${c}"/>`;if(w==null)return;const k=sgn(w),z=Math.min(m?12:14,bw/Math.max(tw(k,1),tw('-1.5',1))*.96);if(k=='0')return;if(h>z*.82)g+=`<text x="${x}" y="${Y1+h/2+z*.36}" text-anchor="middle" font-size="${z}" font-weight="800" fill="#0f1419">${k}</text>`;else return[k,c,z]};
+   const P=d?PART.filter(([k])=>d[k]>0):[],up=P.reduce((c,[k])=>c+d[k],0),r=up>t?t/up:1;let a=Math.max(0,t-up);cell(a,0,old);P.forEach(([k,,c])=>{const b=a+d[k]*r;cell(b,a,c,d[k]);a=b});
+   /* 칸에 안 들어가는 숫자는 맨 아래 것만 막대 밑에 적는다 */
+   if(d){a=0;let o;PART.forEach(([k,,c])=>{if(d[k]<0){o=cell(a,a+d[k],c,d[k])||(sgn(d[k])=='0'?o:0);a+=d[k]}});if(o)g+=`<text x="${x}" y="${y(a)+o[2]+1}" text-anchor="middle" font-size="${o[2]}" font-weight="800" fill="${o[1]}">${o[0]}</text>`}
+   const L=t<9.95?+t.toFixed(1):Math.round(t),z=i==R.b?Math.min(zv*1.2,s/tw(L,1)*.98):Math.min(zv,s/tw(L,1)*.98);g+=`<text x="${x}" y="${y(t)-5}" text-anchor="middle" font-size="${z}" font-weight="800"${i==R.b?` fill="${Y}"`:''}>${L}</text>`});
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=`<rect class="cur" y="${top-10}" height="${H-top+10}" width="${s}" fill="#FFCB05" opacity="0"/><g fill="#fff">${h}${g}</g><line x1="${l}" x2="${W}" y1="${y(0)}" y2="${y(0)}" stroke="#c9d1d8" stroke-width="1.3"/><rect class="sel" y="${top}" height="${H-top}" width="0" fill="#FFCB05" opacity=".16"/><rect class="ax" x="0" y="${H-bt}" width="${W}" height="${bt}" fill="transparent" style="cursor:ew-resize;touch-action:none"/>`;
+  const ax=svg.querySelector('.ax'),S=svg.querySelector('.sel');let s0=null,s1;ax.onpointerdown=e=>{s0=s1=idx(e);ax.setPointerCapture(e.pointerId)};ax.onpointermove=e=>{if(s0==null)return;s1=idx(e);const a=Math.min(s0,s1),b=Math.max(s0,s1);S.setAttribute('x',X(a)-s/2);S.setAttribute('width',a==b?0:s*(b-a+1))};
+  ax.onpointerup=()=>{if(s0==null)return;const a=s0,b=s1;s0=null;if(b>a){R.a=a;R.b=b}else if(b<a){const w=R.b-R.a;R.a=Math.max(0,R.a-w-1);R.b=R.a+w}else return;all()};ax.onpointercancel=()=>{s0=null;S.setAttribute('width',0)}};
+ const idx=e=>{const b=svg.getBoundingClientRect();return Math.max(R.a,Math.min(R.b,R.a+Math.floor(((e.clientX-b.left)/b.width*M.W-M.l)/M.s)))},all=()=>{clr();draw()};
+ const clr=()=>{tip.style.display='none';svg.querySelector('.cur')?.setAttribute('opacity',0)},show=i=>{clr();if(i<R.a||i>R.b||T[i]==null)return;const c=svg.querySelector('.cur');c.setAttribute('x',X(i)-M.s/2);c.setAttribute('opacity',.14);
+  const w=x=>x<9.95?+x.toFixed(1):Math.round(x);tip.innerHTML=`${q[i]}<br>총액 ${w(T[i])} ${u}`+(D[i]?PART.filter(([k])=>D[i][k]).map(([k,n,c])=>`<br><span style="color:${c}">${n} ${sgn(D[i][k])}</span>`).join(''):'');tip.style.display='block';const b=svg.getBoundingClientRect(),x=X(i)/M.W*b.width,W=tip.offsetWidth;tip.style.top='6px';tip.style.left=Math.max(0,Math.min(b.width-W,x>b.width/2?x-W-14:x+14))+'px'};
+ svg.addEventListener('pointermove',e=>show(idx(e)));svg.addEventListener('pointerleave',clr);svg.ondblclick=()=>{R.a=0;R.b=n-1;all()};draw()}
+
 /* 펀드 하나: 이번에 뭘 사고팔았나 → 지금 뭘 얼마나 → 어떻게 변해 왔나 */
 function fund(p,f){const s=sec(p,f.n,[f.o,f.w].filter((x,i,a)=>x!=f.n&&(!i||x!=a[0])).join(' · '));
  Promise.all([view(f.id),stocks()]).then(([v,S])=>{if(!s.isConnected)return;const at=S.q.indexOf(v.q[0]),q=v.q,n=q.length,N=f.n;
@@ -340,11 +365,7 @@ function fund(p,f){const s=sec(p,f.n,[f.o,f.w].filter((x,i,a)=>x!=f.n&&(!i||x!=a
  let z=n;while(z>1&&v.ret[z-1]==null)z--;let a=z;while(a>1&&v.ret[a-1]!=null)a--;if(z-a>=4){const u=[100],m=[100];for(let i=a;i<z;i++){u.push(u.at(-1)*(1+v.ret[i]/100));m.push(m.at(-1)*(1+v.spy[i]/100))}
   const X=q.slice(a-1,z),ok=X.map((x,i)=>!phone()||X.length<=13||!i||i==X.length-1||x[0]=='4'),cut=L=>L.filter((_,i)=>ok[i]);
   card(s,`${N} 공시한 종목을 그대로 들고 갔다면`,`단위: ${q[a-1]} 말 = 100`,SEC,{x:cut(X),h:420,hm:400,def:40,defm:40,whole:1,f:int,s:[{n:f.n,c:Y,v:cut(u)},{n:'S&P 500',c:B,v:cut(m)}]})}
- if(n>1){const[u,k]=Math.max(...v.tot)>=9950?['bil USD',1e3]:usd([v.tot]);card(s,`${N} 보유 주식 총액`,'단위: '+u,SEC,{x:q,bar:1,all:1,def:40,defm:14,grp:'tot'+f.id,h:330,hm:290,u:' '+u,wide:u=='mil USD'?1:0,s:[{n:'총액',c:B,v:v.tot.map(x=>x==null?null:x/k)}]});
-  /* 총액이 변한 것을 나눈다. 앞 분기 총액 × 그 종목들의 수익률이 평가손익, 나머지가 순매수. 공시가 끊기지 않은 마지막 구간만 쌓는다 */
-  let e=n-1;while(e>0&&v.ret[e]==null)e--;let b=e;while(b>0&&v.ret[b]!=null&&v.tot[b]!=null&&v.tot[b-1]!=null)b--;
-  if(e-b>=4){const G=q.map(()=>null),M=[...G];G[b]=M[b]=0;for(let i=b+1;i<=e;i++){const g=v.tot[i-1]*v.ret[i]/100/k;G[i]=G[i-1]+g;M[i]=M[i-1]+(v.tot[i]-v.tot[i-1])/k-g}
-   card(s,`${N} 누적 평가손익과 순매수`,'단위: '+u,SEC,{x:q,def:40,defm:14,grp:'tot'+f.id,h:400,hm:400,whole:1,zero:1,wide:u=='mil USD'?1:0,u:' '+u,f:x=>{x=Math.abs(x)<9.95?+x.toFixed(1):Math.round(x);return(x>0?'+':'')+(x||0)},s:[{n:'평가손익',c:Y,v:G},{n:'순매수',c:B,v:M}]})}
+ if(n>1){const[u,k]=Math.max(...v.tot)>=9950?['bil USD',1e3]:usd([v.tot]);total(s,`${N} 보유 주식 총액`,u,k,v);
   for(const[k,m]of[['call','콜옵션'],['put','풋옵션']])if(v[k].slice(phone()?-14:-40).some(x=>x>0)){const[u,d]=usd([v[k]]);card(s,`${N} ${m}`,'단위: '+u,SEC,{x:q,bar:1,all:1,def:40,defm:14,h:300,hm:270,u:' '+u,wide:u=='mil USD'?1:0,s:[{n:m,c:k=='call'?O:P,v:v[k].map(x=>x?x/d:null)}]})}}
  notes(p,f,v)}).catch(fail(s))}
 
@@ -387,8 +408,7 @@ const notes=(p,f,v)=>foot(p,[...(v?[['제출',`${v.q.at(-1)} 보유분은 ${v.da
  ...(v&&v.h&&qk(v.h.q[0])<qk('1Q18')?[['1Q18 앞','옛 공시를 종목 번호로 이어 붙인 것. 합병이나 인수로 주식이 바뀐 것도 산 것이나 판 것으로 나올 수 있음. 선이 끊긴 곳은 그 분기 공시가 없거나 읽을 수 없는 곳']]:[]),
  ['신규매수','앞 분기에 없던 종목. 그 분기에 상장한 종목은 상장 전부터 들고 있던 주식도 이때 처음 공시에 나와서 여기 들어감'],
  ['합병·상폐 등','인수되거나 상장폐지돼 사라진 종목과, 들고 있던 회사가 합쳐지거나 쪼개지면서 받은 주식, 우선주나 전환사채가 바뀐 주식, 상장 전부터 들고 있다가 나중에야 공시에 나온 주식. 산 것으로 세지 않음'],
- ['평가손익','앞 분기말에 들고 있던 종목이 이번 분기말까지 오르내린 금액. 그래프의 첫 분기를 0으로 놓고 쌓음'],
- ['순매수','산 금액에서 판 금액을 뺀 것. 총액이 변한 것에서 평가손익을 빼고 셈. 고객이 맡긴 돈인지 현금으로 두던 돈인지는 13F로 알 수 없고, 같이 적어 내는 회사가 늘거나 들고 있던 회사가 상장한 것, 분기 안에 사고판 손익도 여기 들어감'],
+ ['총액 변화','주가: 앞 분기말에 들고 있던 종목이 이번 분기말까지 오르내린 금액. 새 상장: 그 분기에 상장한 종목과, 상장 전부터 들고 있다가 이때 공시에 처음 잡힌 주식의 분기말 금액. 공모 때 산 것도 들어감. 순매수: 총액이 변한 것에서 이 둘을 뺀 나머지로, 산 금액에서 판 금액을 뺀 것. 고객 돈이 들어오거나 나간 것은 여기에 섞여 있고, 현금으로 사고판 것이나 주식을 투자자에게 나눠 준 것과 13F로는 구분이 안 됨'],
  ['보유 기간','최근 3년 동안 분기마다 포트폴리오의 몇 %를 갈아탔는지에서 거꾸로 셈. 분기에 25%씩 갈아타면 1년. 공시를 낸 기간보다 길게는 안 셈. 짧을수록 공시가 나올 때 이미 바뀌었을 수 있음'],
  ['수익','분기말에 공시한 종목을 다음 분기말까지 그대로 들고 갔다고 보고 셈. 배당, 공매도, 옵션, 분기 안 매매는 안 들어가서 펀드의 실제 성적과 다름'],
  ...(v&&[...v.call,...v.put].some(x=>x>0)?[['옵션','계약이 걸린 주식 전체 금액이라 실제 넣은 돈보다 큼']]:[]),

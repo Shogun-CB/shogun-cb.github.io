@@ -646,11 +646,15 @@ def page(R, C, KN):
             L = sorted(((t, *act(f, q, t)) for t in {*P[f][q], *P[f].get(qs[at[q] - 1], {})}), key=lambda e: -abs(e[3]))
             L = [[name(t), t, k, None if x is None else round(x) or (x > 0) - (x < 0), r2(abs(w)), round(abs(v), 1), r2(wt(f, qs[at[q] - 1], t)), r2(wt(f, q, t))] for t, k, x, w, v in L if abs(w) >= .05]
             return [e for e in L if e[2] in (NEW, UP, LIST)], [e for e in L if e[2] in (DOWN, OUT, GONE)]
+        def listed_in(q):
+            """그 분기에 산 것이 아니라 공시에 새로 잡힌 금액: 상장한 종목, 상장 전부터 들고 있다가 늦게 나온 주식, 같이 적어 내는 회사가 늘어 생긴 것"""
+            A, B = P[f][qs[at[q] - 1]], P[f][q]
+            return round(sum(max(v * (1 - A[t][1] * K.get((q, t), 1) / s), 0) if t in A and s else v for t, (v, s) in B.items() for k in [act(f, q, t)[0]] if k == LIST or t not in A and (f, q, t) in GIFT or (f, q) in WIDE and k == 0), 1)
         buy, sell = trades(last)
         has = lambda q, x: x if q in P[f] else None; o = lambda k: [has(q, 0) if q not in P[f] else R[f]["raw"][q]["o"].get(k, 0) for q in span]
         g = dict(zip(PF["q"], PF["f"].get(f, []))); sp = dict(zip(PF["q"], PF["spy"]))
         save("v/%s.json" % f, {"q": [qn(q) for q in span], "day": R[f]["raw"][last]["day"], "k": len(P[f][last]), "tot": [has(q, 0) if q not in P[f] else round(TOT[f][q], 1) for q in span], "call": o("콜"), "put": o("풋"),
-             "ret": [g.get(qn(q)) for q in span], "spy": [sp.get(qn(q)) for q in span], "buy": buy, "sell": sell, "h": long(f)})
+             "ret": [g.get(qn(q)) for q in span], "spy": [sp.get(qn(q)) for q in span], "add": [listed_in(q) if q in P[f] and at[q] and qs[at[q] - 1] in P[f] else None for q in span], "buy": buy, "sell": sell, "h": long(f)})
         q = q1 if q1 in P[f] else last; L = sorted(P[f][q], key=lambda t: -P[f][q][t][0]); v = PF["f"].get(f, [])          # 요약에는 화면의 기준 분기 것을 보낸다
         pa = lambda n: None if len(v) < n or None in v[-n:] else round(100 * (math.prod(1 + x / 100 for x in v[-n:]) ** (4 / n) - 1))
         top[f] = {"q": qn(q), "day": R[f]["raw"][q]["day"], "tot": round(TOT[f][q]), "k": len(L), "hp": stay(f), "r": [pa(4), pa(12), pa(20)], "top": [[name(t), t, r2(wt(f, q, t)), act(f, q, t)[0]] for t in L[:10]], **({} if at[q] and qs[at[q] - 1] in P[f] else {"x": 1})}
