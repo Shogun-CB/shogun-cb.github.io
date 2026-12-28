@@ -641,7 +641,7 @@ def company(c, d, px, inv, names, capex, today, old=None):
         out["x"] = line(o["pts"], next(i for i, x in enumerate(o["names"]) if x.startswith("수주잔고")) + 1, n)
     else:
         out["x"] = [inv[k].get(ql(i)) for i in range(n)]
-    if out["x"][n - 1] is None and out["x"][n - 2] is None:
+    if out["x"][n - 1] is None and out["x"][n - 2] is None and not c.get("noq"):   # noq: 분기 영업이익을 내지 않는 회사(와이즈)
         raise ValueError(f"세 번째 차트가 비었음: {c['third']}")
     if fin["cur"] != "USD":              # 분기 환율(1달러에 몇)
         fx = d["fx"][fin["cur"]]
@@ -721,7 +721,11 @@ def main():
     for c in cfg:
         try:
             o = company(c, d, px, inv, names, capex, today, (prev.get(c["k"]) or {}).get("deep"))
-            if (q := nq.get(c["k"])) and q.get("cur") == o["cur"]:
+            q = nq.get(c["k"])
+            if c["k"] == "us:GMAB" and q and max([x["rev"] for x in q.get("q", []) if x.get("rev")] or [0]) > 3 * o["rev"][o["n"] - 1]:
+                r = 6.952      # 자료가 덴마크 크로네를 달러로 적음. 2026.12.28 환율
+                q = {**q, **{z: [{**x, "rev": x["rev"] / r} if x.get("rev") else x for x in q.get(z, [])] for z in "qy"}}
+            if q and q.get("cur") == o["cur"]:
                 o["fw"] = ahead(o["rev"], o["n"], q)
             if not o.get("fw") and (p := prev.get(c["k"]) or {}).get("fw") and p["n"] == o["n"]:
                 o["fw"] = p["fw"]
