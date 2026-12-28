@@ -1,0 +1,168 @@
+{
+ "h": "통신 시험 장비 시장에 새 회사가 드문 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "단순 광섬유 측정",
+   "d": "밝기와 손실만 재는 저가 측정기는 여러 나라 회사가 판매",
+   "g": {
+    "t": "gr",
+    "s": [
+     "엑스포",
+     "비엑스",
+     "안리쓰",
+     "아시아 저가품"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "개발부터 운영까지",
+   "d": "같은 고객이 실험실, 공장, 공사 현장에서 한 회사의 장비로 결과를 비교",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<text x='300' y='26' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>AI 네트워크 한 줄을 확인하는 네 단계</text><rect x='8' y='44' width='134' height='92' fill='#1f2933' stroke='#5B9BD5' stroke-width='3'/><text x='75' y='82' fill='#5B9BD5' font-size='25' font-weight='800' text-anchor='middle'>칩</text><text x='75' y='116' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>실험실</text><rect x='157' y='44' width='134' height='92' fill='#1f2933' stroke='#FFCB05' stroke-width='3'/><text x='224' y='82' fill='#FFCB05' font-size='25' font-weight='800' text-anchor='middle'>트랜시버</text><text x='224' y='116' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>공장</text><rect x='306' y='44' width='134' height='92' fill='#1f2933' stroke='#6FB59A' stroke-width='3'/><text x='373' y='82' fill='#6FB59A' font-size='25' font-weight='800' text-anchor='middle'>광케이블</text><text x='373' y='116' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>공사 현장</text><rect x='455' y='44' width='134' height='92' fill='#1f2933' stroke='#B58BD9' stroke-width='3'/><text x='522' y='82' fill='#B58BD9' font-size='25' font-weight='800' text-anchor='middle'>네트워크</text><text x='522' y='116' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>운영</text><path d='M8 156H589' stroke='#ED7D31' stroke-width='6'/><text x='300' y='188' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>비아비 시험 장비가 모든 단계에 사용</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "y",
+   "n": "새 속도마다 재개발",
+   "d": "전송 속도가 두 배가 되면 시험 장비도 먼저 새로 나와야 함",
+   "g": {
+    "t": "fw",
+    "s": [
+     "400G",
+     "800G|지금 가장 많음",
+     "!1.6T|장비값 약 50%↑"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "p",
+   "n": "특허와 연구비",
+   "d": "2026년 6월 결산 연구비 263 mil USD, 특허 3,445건 보유",
+   "g": {
+    "t": "ln",
+    "h": "연구개발비, 6월 결산",
+    "u": "mil USD",
+    "x": [
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "L": [
+     [
+      "연구비",
+      [
+       194,
+       203,
+       213,
+       207,
+       202,
+       209,
+       263
+      ],
+      "p"
+     ]
+    ],
+    "z": 1
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "지폐 안료 공급망",
+   "d": "잉크 회사 시크파와 전략 제휴, 100개 넘는 나라 지폐에 사용",
+   "g": {
+    "t": "fw",
+    "s": [
+     "비아비|색 변환 안료",
+     "시크파|잉크 제조",
+     "!중앙은행|지폐 인쇄"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "비아비 연매출과 키사이트 통신 사업",
+   "u": "bil USD",
+   "v": [
+    [
+     2016,
+     0.86
+    ],
+    [
+     2017,
+     0.79
+    ],
+    [
+     2018,
+     1.05
+    ],
+    [
+     2019,
+     1.17
+    ],
+    [
+     2020,
+     1.11
+    ],
+    [
+     2021,
+     1.26
+    ],
+    [
+     2022,
+     1.25
+    ],
+    [
+     2023,
+     1.01
+    ],
+    [
+     2024,
+     1.01
+    ],
+    [
+     2025,
+     1.24
+    ],
+    [
+     2026,
+     1.83,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    20,
+    10
+   ],
+   "ref": [
+    [
+     5.2,
+     "키사이트 통신",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/912093/000162828026056765/",
+  "https://www.sec.gov/Archives/edgar/data/1601046/000160104626000049/",
+  "https://photonics.com/Articles/Flex_Products_Will_Supply_Banknote_Pigment_to/a4859"
+ ],
+ "memo": "키사이트 통신 사업은 2026년 10월 결산 통신 솔루션 부문 5,196 mil USD(항공방산 28% 포함). 2026년 비아비 매출은 세 분기 실적과 4Q26 회사 전망 중간값의 합."
+}

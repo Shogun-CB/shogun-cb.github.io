@@ -1,0 +1,161 @@
+{
+ "h": "광고 입찰 AI에 새로 들어오기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "광고 그림 제작",
+   "d": "생성 AI 도구가 많아 새 회사도 가능, 인수한 애드크리에이티브 매출 감소",
+   "g": {
+    "t": "ln",
+    "h": "애드크리에이티브 분기 매출, 일부 계산",
+    "u": "억 엔",
+    "x": [
+     "1Q25",
+     "2Q25",
+     "3Q25",
+     "4Q25",
+     "1Q26",
+     "2Q26",
+     "3Q26"
+    ],
+    "L": [
+     [
+      "매출",
+      [
+       3.8,
+       8.1,
+       8.0,
+       7.9,
+       8.1,
+       5.3,
+       4.1
+      ],
+      "x"
+     ]
+    ],
+    "z": 1
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "사람별 구매 예측",
+   "d": "광고 자리가 날 때마다 그 사람이 쓸 돈을 계산해 값을 정해야 함",
+   "g": {
+    "t": "sv",
+    "h": 182,
+    "g": "<text x='92' y='24' fill='#8FC1EC' font-size='22' font-weight='800' text-anchor='middle'>앱을 연 사람</text><rect x='4' y='36' width='176' height='40' fill='#161d25' stroke='#5B9BD5' stroke-width='2'/><text x='92' y='64' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>운동화 3번 봄</text><rect x='4' y='86' width='176' height='40' fill='#161d25' stroke='#5B9BD5' stroke-width='2'/><text x='92' y='114' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>세일만 구매</text><rect x='4' y='136' width='176' height='40' fill='#161d25' stroke='#5B9BD5' stroke-width='2'/><text x='92' y='164' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>처음 방문</text><path d='M180 56L232 98M180 106H232M180 156L232 114' stroke='#8A97A3' stroke-width='3' fill='none'/><rect x='232' y='62' width='136' height='88' fill='#ED7D31'/><text x='300' y='100' fill='#161d25' font-size='23' font-weight='800' text-anchor='middle'>쓸 돈 예측</text><text x='300' y='132' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>사람마다</text><path d='M368 98L420 56M368 106H420M368 114L420 156' stroke='#FFCB05' stroke-width='3' fill='none'/><text x='508' y='24' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>광고 입찰</text><rect x='420' y='36' width='176' height='40' fill='#FFCB05'/><text x='508' y='64' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>비싸게 입찰</text><rect x='420' y='86' width='176' height='40' fill='#2e2a18' stroke='#FFCB05' stroke-width='2'/><text x='508' y='114' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>싸게 입찰</text><rect x='420' y='136' width='176' height='40' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><text x='508' y='164' fill='#C5CED6' font-size='22' font-weight='700' text-anchor='middle'>입찰 안 함</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "하루 처리량",
+   "d": "구매 결과가 많이 쌓일수록 예측 보정이 쉬움, 2021년 2월 하루 기준",
+   "g": {
+    "t": "gr",
+    "s": [
+     "290억 건|AI 예측",
+     "18억 건|학습 자료",
+     "3,000종 넘음|예측 모델"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "광고비 증액",
+   "d": "고객이 효과를 확인하며 예산을 옮겨 새 회사는 작은 시험부터 시작",
+   "g": {
+    "t": "cy",
+    "s": [
+     "소액 시험 광고",
+     "구매 결과 확인",
+     "예산 증액",
+     "자료 축적"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "대형사 진입",
+   "d": "게임 광고 1위 앱러빈이 쇼핑몰 광고로 확대, 매출 차이가 큼",
+   "g": {
+    "t": "br",
+    "h": "2025년 매출 (bil USD)",
+    "r": [
+     [
+      "앱러빈",
+      5.48,
+      "5.5",
+      "p"
+     ],
+     [
+      "애피어",
+      0.29,
+      "0.3",
+      "y"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "애피어 매출 중 미국·유럽 등 비중",
+   "u": "%",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "1Q23",
+    "2Q23",
+    "3Q23",
+    "4Q23",
+    "1Q24",
+    "2Q24",
+    "3Q24",
+    "4Q24",
+    "1Q25",
+    "2Q25",
+    "3Q25",
+    "4Q25",
+    "1Q26",
+    "2Q26",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "미국·유럽 등",
+     [
+      14,
+      15,
+      20,
+      16,
+      17,
+      19,
+      20,
+      17,
+      17,
+      20,
+      22,
+      17,
+      20,
+      20,
+      21
+     ]
+    ]
+   ],
+   "s": "1Q25부터 애드크리에이티브 매출 포함"
+  }
+ ],
+ "src": [
+  "상장 때 성장 가능성 자료 2021-03(www2.jpx.co.jp)",
+  "3Q26 설명 자료 140120261112576775",
+  "InvestingWiki us_financials APP"
+ ],
+ "memo": "290억 건 등은 2021년 2월 값으로 그 뒤 갱신 없음. 앱러빈 달러 매출과 견준 애피어 달러 매출은 연평균 환율 약 150엔으로 계산."
+}

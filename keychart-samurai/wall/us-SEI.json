@@ -1,0 +1,126 @@
+{
+ "h": "발전기만 사서는 못 하는 데이터센터 전기",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "사업 진출",
+   "d": "유전 서비스 회사들도 발전기에 큰돈을 쓰며 같은 시장에 진입",
+   "g": {
+    "t": "br",
+    "h": "3Q26 분기 투자금 (mil USD)",
+    "r": [
+     [
+      "리버티",
+      626,
+      "626",
+      "b"
+     ],
+     [
+      "솔라리스",
+      547,
+      "547",
+      "y"
+     ],
+     [
+      "아틀라스",
+      185,
+      "185",
+      "g"
+     ],
+     [
+      "프로페트로",
+      123,
+      "123",
+      "p"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "터빈 확보",
+   "d": "새 터빈은 인도까지 몇 년, 먼저 주문한 회사가 유리",
+   "g": {
+    "t": "gr",
+    "s": [
+     "지금 운영|1,000MW",
+     "2029년까지 확보|3,500MW",
+     "!이미 계약|3,200MW",
+     "남은 물량|300MW"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "발전소 통째 운영",
+   "d": "부하가 순간마다 바뀌는 AI 데이터센터에 끊김 없이 공급한 실적",
+   "g": {
+    "t": "sv",
+    "h": 176,
+    "g": "<rect x='4' y='14' width='176' height='92' fill='#2c2a16' stroke='#FFCB05' stroke-width='3'/><text x='92' y='52' fill='#FFCB05' font-size='25' font-weight='800' text-anchor='middle'>가스터빈</text><text x='92' y='86' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>여러 대 병렬</text><path d='M184 60h32m-11-9l11 9-11 9' stroke='#ED7D31' stroke-width='4' fill='none'/><rect x='222' y='14' width='156' height='92' fill='#16281f' stroke='#6FB59A' stroke-width='3'/><text x='300' y='52' fill='#6FB59A' font-size='25' font-weight='800' text-anchor='middle'>배터리</text><text x='300' y='86' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>변압기</text><path d='M382 60h32m-11-9l11 9-11 9' stroke='#ED7D31' stroke-width='4' fill='none'/><rect x='420' y='14' width='176' height='92' fill='#172433' stroke='#5B9BD5' stroke-width='3'/><text x='508' y='52' fill='#5B9BD5' font-size='25' font-weight='800' text-anchor='middle'>데이터센터</text><text x='508' y='86' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>24시간 가동</text><rect x='4' y='122' width='592' height='44' fill='#ED7D31' stroke='#ED7D31' stroke-width='3'/><text x='300' y='153' fill='#161d25' font-size='24' font-weight='800' text-anchor='middle'>설계 · 공사 · 운영 · 정비를 한 회사가 책임</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "해지 위약금",
+   "d": "고객이 떠나면 남은 계약 금액의 50~100%를 지급",
+   "g": {
+    "t": "br",
+    "h": "고객별 기본 계약기간 (년)",
+    "r": [
+     [
+      "900MW 새 계약",
+      15,
+      "15년",
+      "y"
+     ],
+     [
+      "해치보",
+      10,
+      "10년",
+      "b"
+     ],
+     [
+      "합작 발전소",
+      7,
+      "7년",
+      "g"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약한 곳",
+   "c": "b",
+   "n": "한 고객",
+   "d": "매출의 59%가 한 곳, 계약이 줄면 바로 영향",
+   "g": {
+    "t": "wf",
+    "h": "고객별 매출 비중, 3Q26",
+    "p": [
+     [
+      "최대 고객",
+      59,
+      "o"
+     ],
+     [
+      "나머지",
+      41,
+      "x"
+     ]
+    ]
+   }
+  }
+ ],
+ "src": [
+  "솔라리스 실적 콜 2Q24~3Q26",
+  "솔라리스 10-Q 3Q26",
+  "솔라리스 2032년 채권 투자설명서 요약"
+ ],
+ "memo": "볼타그리드·리버티 숫자는 각 회사 발표이며 수주·합의·본계약이 섞여 있음. 평균 계약기간은 회사가 콜에서 말한 약 6개월, 2~4년, 약 4년, 약 5.5년, 약 11년. 2Q25~2Q26은 숫자를 밝히지 않음."
+}

@@ -1,0 +1,158 @@
+{
+ "h": "최고속 신호를 재는 회사가 몇 곳뿐인 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "교육·수리용 계측기",
+   "d": "느린 신호를 재는 수백 달러짜리 장비는 중국 회사를 포함해 여러 곳이 제작",
+   "g": {
+    "t": "gr",
+    "s": [
+     "리골",
+     "시글런트",
+     "테트로닉스",
+     "로데슈바르츠"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "제품보다 빠른 자체 칩",
+   "d": "시험할 칩보다 재는 칩이 빨라야 함. 핵심 칩은 자기 공장에서 생산",
+   "g": {
+    "t": "sv",
+    "h": 204,
+    "g": "<text x='99' y='26' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>새 칩의 신호</text><path d='M20 0h14v-34h30v34h18v-34h16v34h30v-34h16v34h14' transform='translate(0,76)' fill='none' stroke='#fff' stroke-width='4'/><path d='M20 0h14v-34h30v34h18v-34h16v34h30v-34h16v34h14' transform='translate(0,176)' fill='none' stroke='#fff' stroke-width='4'/><path d='M184 58H204M184 160H204' stroke='#8A97A3' stroke-width='3'/><rect x='208' y='30' width='180' height='62' rx='8' fill='#33210f' stroke='#ED7D31' stroke-width='3'/><text x='298' y='56' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>자체 칩 장비</text><text x='298' y='82' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>110기가헤르츠</text><rect x='208' y='130' width='180' height='62' rx='8' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><text x='298' y='156' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='middle'>느린 장비</text><text x='298' y='182' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>한두 단계 아래</text><text x='494' y='26' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>화면에 보이는 모양</text><path d='M20 0h14v-34h30v34h18v-34h16v34h30v-34h16v34h14' transform='translate(396,76)' fill='none' stroke='#ED7D31' stroke-width='4'/><path d='M20 -4C40 -4 40 -22 56 -20S84 -10 100 -18S130 -10 146 -16S168 -6 178 -6' transform='translate(396,166)' fill='none' stroke='#8A97A3' stroke-width='4'/><text x='494' y='106' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>그대로 보임</text><text x='494' y='194' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='middle'>뭉개져 판정 불가</text>"
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "규격이 정해지기 전 참여",
+   "d": "새 연결 규격과 6G를 고객과 함께 시험하며 장비를 미리 개발",
+   "g": {
+    "t": "fw",
+    "s": [
+     "규격 논의|1.6T·6G",
+     "칩 설계|첫 장비 납품",
+     "!공장 검사|같은 장비 추가"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "고속 이더넷 시험",
+   "d": "스파이런트를 인수하며 이 사업은 비아비에 매각. 법무부 조건에 따라 경쟁사 유지",
+   "g": {
+    "t": "wf",
+    "h": "미국 점유율, 매각 전 (%)",
+    "p": [
+     [
+      "키사이트·스파이런트",
+      85,
+      "p"
+     ],
+     [
+      "그 밖",
+      15,
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약한 곳",
+   "c": "b",
+   "n": "부족한 부품",
+   "d": "AI용 장비에 쓰는 부품 12~24개가 부족해 주문이 늘어도 출하가 지연",
+   "g": {
+    "t": "fw",
+    "s": [
+     "분기 수주|2.3 bil",
+     "부품 대기|200~300 mil",
+     "분기 매출|2.0 bil"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "키사이트 연구개발비, 10월 결산",
+   "u": "mil USD",
+   "k": "bar",
+   "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "L": [
+    [
+     "연구개발비",
+     [
+      434,
+      507,
+      624,
+      688,
+      715,
+      811,
+      841,
+      882,
+      919,
+      1007,
+      1253
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "ch",
+   "h": "기간에 나눠 받는 매출(소프트웨어 구독·정비), 10월 결산",
+   "u": "mil USD",
+   "k": "bar",
+   "x": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "L": [
+    [
+     "기간 매출",
+     [
+      518,
+      677,
+      772,
+      861,
+      937,
+      1023,
+      1038,
+      1208
+     ]
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://s22.q4cdn.com/444849635/files/doc_earnings/2026/q4/transcript/Q4-FY2026-Prepared-Remarks.pdf",
+  "https://s22.q4cdn.com/444849635/files/doc_financials/2025/ar/2025-Annual-Report.pdf",
+  "https://www.govinfo.gov/content/pkg/FR-2025-06-12/html/2025-10536.htm"
+ ],
+ "memo": "점유율 85%는 미국 법무부가 2025년 6월 공개한 두 회사 합산 추정치(미국 고속 이더넷 시험). 스파이런트 쪽은 2025년 10월 비아비로 매각돼 지금 키사이트 몫은 더 낮음. 기간에 나눠 받는 매출은 공시의 시간에 걸쳐 인식하는 매출로 소프트웨어·정비·맞춤 사업이 섞임. 리골·시글런트는 일반 지식으로 넣음."
+}

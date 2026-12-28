@@ -1,0 +1,201 @@
+{
+ "h": "AI·위성 기판에 새 회사가 드문 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "자동차용 기판",
+   "d": "자동차용이 중심인 씨엠케이는 위성·AI까지 만드는 메이코보다 낮은 OPM",
+   "g": {
+    "t": "br",
+    "h": "3Q26 OPM (%)",
+    "r": [
+     [
+      "메이코",
+      12,
+      "12",
+      "y"
+     ],
+     [
+      "씨엠케이",
+      5,
+      "5",
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "많은 층 연결",
+   "d": "층이 늘수록 조금만 어긋나도 불량, 쌓고 뚫는 공정을 여러 번 반복",
+   "g": {
+    "t": "sv",
+    "h": 204,
+    "g": "<text x='130' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>보통 기판, 6층</text><text x='440' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>AI 서버 기판, 20층 이상</text><rect x='30' y='62' width='200' height='80' fill='#22303a'/><rect x='30' y='66' width='200' height='4' fill='#5B9BD5'/><rect x='30' y='79' width='200' height='4' fill='#5B9BD5'/><rect x='30' y='92' width='200' height='4' fill='#5B9BD5'/><rect x='30' y='105' width='200' height='4' fill='#5B9BD5'/><rect x='30' y='118' width='200' height='4' fill='#5B9BD5'/><rect x='30' y='131' width='200' height='4' fill='#5B9BD5'/><rect x='124' y='62' width='12' height='80' fill='#8A97A3'/><rect x='310' y='38' width='260' height='130' fill='#22303a'/><rect x='310' y='40.0' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='46.5' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='53.0' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='59.5' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='66.0' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='72.5' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='79.0' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='85.5' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='92.0' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='98.5' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='105.0' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='111.5' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='118.0' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='124.5' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='131.0' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='137.5' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='144.0' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='150.5' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='157.0' width='260' height='2.6' fill='#ED7D31'/><rect x='310' y='163.5' width='260' height='2.6' fill='#ED7D31'/><rect x='330' y='38' width='10' height='13' fill='#FFCB05'/><rect x='330' y='51' width='10' height='13' fill='#FFCB05'/><rect x='330' y='64' width='10' height='13' fill='#FFCB05'/><rect x='372' y='38' width='10' height='45' fill='#FFCB05'/><rect x='414' y='64' width='10' height='78' fill='#FFCB05'/><rect x='456' y='38' width='10' height='13' fill='#FFCB05'/><rect x='456' y='51' width='10' height='13' fill='#FFCB05'/><rect x='498' y='120' width='10' height='48' fill='#FFCB05'/><rect x='540' y='38' width='10' height='130' fill='#FFCB05'/><text x='130' y='196' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>구멍 하나로 관통</text><text x='440' y='196' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>층마다 구멍 위치를 맞춰 연결</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "고객 심사",
+   "d": "공장을 지은 뒤에도 설비 반입과 고객 심사를 마쳐야 납품",
+   "g": {
+    "t": "st",
+    "s": [
+     "공장 건설",
+     "설비 반입",
+     "고객 심사",
+     "!양산"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "공장 투자비",
+   "d": "새 공장 한 곳에 45~120 bil JPY를 먼저 투자",
+   "g": {
+    "t": "br",
+    "h": "메이코 베트남 공장 투자 계획 (bil JPY)",
+    "r": [
+     [
+      "옌꽝",
+      120,
+      "120",
+      "b"
+     ],
+     [
+      "호아빈",
+      80,
+      "80",
+      "b"
+     ],
+     [
+      "꽝민",
+      50,
+      "50",
+      "b"
+     ],
+     [
+      "제4공장",
+      45,
+      "45",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "베트남 15년",
+   "d": "2011년부터 베트남에서 기판을 만든 경험과 직원",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2007,
+      "2007년",
+      "법인 설립"
+     ],
+     [
+      2011.9,
+      "2011년",
+      "기판 공장"
+     ],
+     [
+      2023.0,
+      "2023년",
+      "호아빈 법인"
+     ],
+     [
+      2027.5,
+      "2027년",
+      "광통신 기판",
+      1
+     ]
+    ],
+    "b": []
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "메이코 연매출과 회사 목표",
+   "u": "bil JPY",
+   "v": [
+    [
+     2015,
+     95
+    ],
+    [
+     2016,
+     96
+    ],
+    [
+     2017,
+     109
+    ],
+    [
+     2018,
+     119
+    ],
+    [
+     2019,
+     115
+    ],
+    [
+     2020,
+     119
+    ],
+    [
+     2021,
+     151
+    ],
+    [
+     2022,
+     167
+    ],
+    [
+     2023,
+     179
+    ],
+    [
+     2024,
+     207
+    ],
+    [
+     2025,
+     241
+    ],
+    [
+     2026,
+     380,
+     1
+    ]
+   ],
+   "to": 2031,
+   "gr": [
+    30,
+    15
+   ],
+   "ref": [
+    [
+     660,
+     "29.3월 목표",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www2.jpx.co.jp/disc/67870/140120261111574232.pdf",
+  "https://www2.jpx.co.jp/disc/67870/140120251112597794.pdf",
+  "EDINET 유가증권보고서 S100YIE8"
+ ],
+ "memo": "연도는 3월 결산을 시작한 해."
+}

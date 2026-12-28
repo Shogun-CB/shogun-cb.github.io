@@ -1,0 +1,241 @@
+{
+ "h": "빠른 납기는 강점, 발전 장비 경쟁은 치열",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "현장 발전 시장",
+   "d": "가스로 현장에서 전기를 만드는 장비는 여러 종류, 큰 회사도 많음",
+   "g": {
+    "t": "nt",
+    "c": "현장 발전",
+    "s": [
+     "가스터빈|GE버노바",
+     "왕복엔진|캐터필러",
+     "왕복엔진|바르질라",
+     "!연료전지|블룸에너지"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "세라믹 셀 양산",
+   "d": "얇은 셀을 찍어 겹쳐 쌓은 뒤 고온에서 오래 견디게 하는 제조",
+   "g": {
+    "t": "sv",
+    "h": 160,
+    "g": "<rect x='10' y='52' width='96' height='10' fill='#FFCB05'/><rect x='10' y='64' width='96' height='7' fill='#fff'/><rect x='10' y='73' width='96' height='10' fill='#5B9BD5'/><text x='58' y='36' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>얇은 셀</text><path d='M118 68H146M136 58L148 68L136 78' fill='none' stroke='#ED7D31' stroke-width='4'/><rect x='166' y='40' width='80' height='7' fill='#5B9BD5'/><rect x='166' y='50' width='80' height='7' fill='#FFCB05'/><rect x='166' y='60' width='80' height='7' fill='#5B9BD5'/><rect x='166' y='70' width='80' height='7' fill='#FFCB05'/><rect x='166' y='80' width='80' height='7' fill='#5B9BD5'/><rect x='166' y='90' width='80' height='7' fill='#FFCB05'/><rect x='166' y='100' width='80' height='7' fill='#5B9BD5'/><text x='206' y='28' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>겹친 묶음</text><path d='M258 68H286M276 58L288 68L276 78' fill='none' stroke='#ED7D31' stroke-width='4'/><rect x='306' y='36' width='104' height='76' fill='none' stroke='#fff' stroke-width='4'/><rect x='318' y='46' width='14' height='56' fill='#FFCB05'/><rect x='340' y='46' width='14' height='56' fill='#FFCB05'/><rect x='362' y='46' width='14' height='56' fill='#FFCB05'/><rect x='384' y='46' width='14' height='56' fill='#FFCB05'/><text x='358' y='26' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>한 덩어리</text><path d='M422 68H450M440 58L452 68L440 78' fill='none' stroke='#ED7D31' stroke-width='4'/><rect x='468' y='40' width='24' height='20' fill='#6FB59A'/><rect x='468' y='66' width='24' height='20' fill='#6FB59A'/><rect x='468' y='92' width='24' height='20' fill='#6FB59A'/><rect x='498' y='40' width='24' height='20' fill='#6FB59A'/><rect x='498' y='66' width='24' height='20' fill='#6FB59A'/><rect x='498' y='92' width='24' height='20' fill='#6FB59A'/><rect x='528' y='40' width='24' height='20' fill='#6FB59A'/><rect x='528' y='66' width='24' height='20' fill='#6FB59A'/><rect x='528' y='92' width='24' height='20' fill='#6FB59A'/><rect x='558' y='40' width='24' height='20' fill='#6FB59A'/><rect x='558' y='66' width='24' height='20' fill='#6FB59A'/><rect x='558' y='92' width='24' height='20' fill='#6FB59A'/><text x='526' y='28' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>발전 단지</text><text x='206' y='146' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>고온에서 가스와 산소가 반응</text><text x='526' y='146' fill='#6FB59A' font-size='23' font-weight='800' text-anchor='middle'>덩어리 추가</text>"
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "b",
+   "n": "운전 기록",
+   "d": "현장 1,200곳, 1.5GW 가동. 정비 GPM은 적자에서 18%로",
+   "g": {
+    "t": "ln",
+    "h": "서비스 GPM",
+    "u": "%",
+    "x": [
+     "4Q24",
+     "1Q25",
+     "2Q25",
+     "3Q25",
+     "4Q25",
+     "1Q26",
+     "2Q26",
+     "3Q26"
+    ],
+    "L": [
+     [
+      "서비스 GPM",
+      [
+       -2,
+       1,
+       9,
+       12,
+       17,
+       13,
+       19,
+       18
+      ],
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "특허",
+   "d": "2025년 말 기준 등록 특허, 미국 특허 만료는 2026~2044년",
+   "g": {
+    "t": "br",
+    "h": "등록·심사 중 특허 (건)",
+    "r": [
+     [
+      "미국 등록",
+      380,
+      "380건",
+      "y"
+     ],
+     [
+      "미국 심사 중",
+      183,
+      "183건",
+      "b"
+     ],
+     [
+      "해외 등록",
+      252,
+      "252건",
+      "p"
+     ],
+     [
+      "해외 심사 중",
+      416,
+      "416건",
+      "g"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해질 위험",
+   "c": "g",
+   "n": "터빈·엔진 증설",
+   "d": "경쟁 장비의 대기가 짧아지면 빠른 납기의 장점 축소",
+   "g": {
+    "t": "br",
+    "h": "연 생산 규모 (GW)",
+    "r": [
+     [
+      "블룸 2026년 말",
+      2,
+      "2",
+      "y"
+     ],
+     [
+      "GE버노바 터빈",
+      20,
+      "20",
+      "o"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "2026년 말에 주문하면 전기를 받는 때",
+   "y": [
+    2027,
+    2030.4
+   ],
+   "r": [
+    [
+     "연료전지·소형",
+     "16~18개월",
+     2027,
+     2028.4,
+     "기다리는 기간",
+     "y"
+    ],
+    [
+     "대형 왕복엔진",
+     "24~30개월",
+     2027,
+     2029.4,
+     "기다리는 기간",
+     "b"
+    ],
+    [
+     "가스터빈",
+     "30개월 이상",
+     2027,
+     2029.8,
+     "기다리는 기간, 더 길 수 있음",
+     "o"
+    ]
+   ]
+  },
+  {
+   "t": "rw",
+   "h": "블룸에너지 매출과 경쟁사 발전 매출",
+   "u": "bil USD",
+   "v": [
+    [
+     2016,
+     0.21
+    ],
+    [
+     2017,
+     0.37
+    ],
+    [
+     2018,
+     0.63
+    ],
+    [
+     2019,
+     0.79
+    ],
+    [
+     2020,
+     0.79
+    ],
+    [
+     2021,
+     0.97
+    ],
+    [
+     2022,
+     1.2
+    ],
+    [
+     2023,
+     1.3
+    ],
+    [
+     2024,
+     1.5
+    ],
+    [
+     2025,
+     2.0
+    ],
+    [
+     2026,
+     4.5,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    25,
+    15
+   ],
+   "ref": [
+    [
+     12.6,
+     "캐터필러 발전",
+     "b"
+    ],
+    [
+     22.2,
+     "GE버노바 발전",
+     "g"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.utilitydive.com",
+  "SEC 0001628280-26-006516",
+  "SEC 0001628280-26-066931"
+ ],
+ "memo": "대기 기간은 발전 컨설팅사 아반자 자료를 전한 업계 기사 기준이며 회사는 90일 안팎이라고 말함. 경쟁사 발전 매출은 4Q25~3Q26 합. GE버노바 연 20GW는 가스터빈 생산 목표. 셀 그림은 구조를 단순하게 그린 것."
+}

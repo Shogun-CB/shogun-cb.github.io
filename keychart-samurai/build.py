@@ -669,7 +669,7 @@ def info(c, d, out, root):
         o["h"] = L[:5 if g.get("p") else 6]
         if g.get("p"):
             o["mg"] = [g["p"], g.get("n")]
-        o["ha"] = H["asof"][2:7].replace("-", ".")
+        o["ha"] = (H.get("asof") or g["asof"])[2:7].replace("-", ".")
     op, rv = line([p for p in fin["points"] if qn(p[0]) is not None], 2, n), out["rev"]
     s = (out.get("deep") or {}).get("s") or {}
     if c.get("hq"):

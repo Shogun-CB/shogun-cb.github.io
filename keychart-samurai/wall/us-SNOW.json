@@ -1,0 +1,157 @@
+{
+ "h": "회사 자료 전체를 맡기기까지의 조건",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "자료 저장",
+   "d": "자료를 쌓아 두는 기능은 모든 클라우드 회사가 판매",
+   "g": {
+    "t": "gr",
+    "s": [
+     "아마존",
+     "구글",
+     "마이크로소프트",
+     "데이터브릭스"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "세 클라우드 운영",
+   "d": "고객이 쓰는 클라우드마다 같은 제품을 똑같이 돌려야 함",
+   "g": {
+    "t": "gr",
+    "s": [
+     "아마존|5년 6 bil USD 약정",
+     "애저|5년 약정",
+     "구글 클라우드"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "뜻과 권한",
+   "d": "자료마다 계산 기준과 열람 권한이 붙어야 AI에 맡길 수 있음",
+   "g": {
+    "t": "sv",
+    "h": 186,
+    "g": "<text x='8' y='24' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='start'>AI 모델만</text><rect x='8' y='36' width='250' height='140' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><text x='133' y='82' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>매출 기준 모름</text><text x='133' y='122' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>볼 권한도 모름</text><text x='300' y='24' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='start'>자료에 규칙 부착</text><rect x='300' y='36' width='292' height='140' fill='#2e2a18' stroke='#FFCB05' stroke-width='2'/><text x='316' y='74' fill='#fff' font-size='22' font-weight='800' text-anchor='start'>매출</text><text x='576' y='74' fill='#5B9BD5' font-size='22' font-weight='800' text-anchor='end'>반품 제외</text><text x='316' y='116' fill='#fff' font-size='22' font-weight='800' text-anchor='start'>유럽 실적</text><text x='576' y='116' fill='#6FB59A' font-size='22' font-weight='800' text-anchor='end'>유럽팀만</text><text x='316' y='158' fill='#fff' font-size='22' font-weight='800' text-anchor='start'>급여표</text><text x='576' y='158' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='end'>차단</text>"
+   }
+  },
+  {
+   "t": "시간 소요",
+   "c": "g",
+   "n": "옛 시스템 이전",
+   "d": "수십 년 쌓인 표와 프로그램을 옮기고 결과가 같은지 대조",
+   "g": {
+    "t": "st",
+    "s": [
+     "옛 표·코드 추출",
+     "새 형식으로 변환",
+     "결과 대조",
+     "업무 전환"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "옮기는 비용",
+   "d": "AI가 변환을 대신하면 들어오는 비용과 나가는 비용이 함께 감소",
+   "g": {
+    "t": "fw",
+    "s": [
+     "AI가 코드 변환",
+     "이전 기간 단축",
+     "!고객 이동 쉬움"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "계약 잔고",
+   "u": "bil USD",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "1Q24",
+    "2Q24",
+    "3Q24",
+    "4Q24",
+    "1Q25",
+    "2Q25",
+    "3Q25",
+    "4Q25",
+    "1Q26",
+    "2Q26",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "계약 잔고",
+     [
+      5.0,
+      5.2,
+      5.7,
+      6.9,
+      6.7,
+      6.9,
+      7.9,
+      9.8,
+      9.2,
+      9.0,
+      9.6
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "rw",
+   "h": "스노우플레이크 연 매출과 비교 기준",
+   "u": "bil USD",
+   "v": [
+    [
+     2023,
+     2.81
+    ],
+    [
+     2024,
+     3.63
+    ],
+    [
+     2025,
+     4.68
+    ],
+    [
+     2026,
+     6.46,
+     1
+    ]
+   ],
+   "to": 2032,
+   "gr": [
+    30,
+    20,
+    15
+   ],
+   "ref": [
+    [
+     15.4,
+     "서비스나우 현재",
+     "b"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "스노우플레이크 분기 실적 보도자료",
+  "스노우플레이크 어닝콜 1Q26~3Q26"
+ ],
+ "memo": "서비스나우는 최근 네 분기 매출 합."
+}

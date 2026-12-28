@@ -1,0 +1,216 @@
+{
+ "h": "한 개짜리 주문을 이틀째 내보내기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "볼트·공구 판매",
+   "d": "만드는 회사가 따로 있어 다른 온라인 상점도 같은 제품 판매",
+   "g": {
+    "t": "fw",
+    "s": [
+     "제조사",
+     "온라인 상점|모노타로·미스미",
+     "공장"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "반제품과 현지 마무리",
+   "d": "미리 만든 반제품을 고객 가까운 공장에서 치수에 맞춰 가공",
+   "g": {
+    "t": "sv",
+    "h": 228,
+    "g": "<rect x='4' y='8' width='176' height='76' fill='none' stroke='#5B9BD5' stroke-width='4'/><text x='92.0' y='42' fill='#fff' font-size='24' font-weight='800' text-anchor='middle'>반제품 공장</text><text x='92.0' y='72' fill='#5B9BD5' font-size='22' font-weight='700' text-anchor='middle'>베트남 등</text><rect x='212' y='8' width='176' height='76' fill='none' stroke='#6FB59A' stroke-width='4'/><text x='300.0' y='42' fill='#fff' font-size='24' font-weight='800' text-anchor='middle'>현지 마무리</text><text x='300.0' y='72' fill='#6FB59A' font-size='22' font-weight='700' text-anchor='middle'>중국·일본 등</text><rect x='420' y='8' width='176' height='76' fill='none' stroke='#ED7D31' stroke-width='4'/><text x='508.0' y='42' fill='#fff' font-size='24' font-weight='800' text-anchor='middle'>고객</text><text x='508.0' y='72' fill='#ED7D31' font-size='22' font-weight='700' text-anchor='middle'>이틀째 출하</text><rect x='24' y='104' width='136' height='14' fill='#5B9BD5'/><rect x='24' y='126' width='136' height='14' fill='#5B9BD5'/><rect x='24' y='148' width='136' height='14' fill='#5B9BD5'/><rect x='24' y='170' width='136' height='14' fill='#5B9BD5'/><rect x='232' y='104' width='136' height='14' fill='#6FB59A'/><rect x='354' y='100' width='14' height='22' fill='#FFCB05'/><rect x='232' y='126' width='92' height='14' fill='#6FB59A'/><rect x='310' y='122' width='14' height='22' fill='#FFCB05'/><rect x='232' y='148' width='112' height='14' fill='#6FB59A'/><rect x='330' y='144' width='14' height='22' fill='#FFCB05'/><rect x='232' y='170' width='64' height='14' fill='#6FB59A'/><rect x='282' y='166' width='14' height='22' fill='#FFCB05'/><rect x='452' y='126' width='112' height='14' fill='#ED7D31'/><rect x='550' y='122' width='14' height='22' fill='#FFCB05'/><path d='M186 46h20m-8-8l8 8-8 8' stroke='#fff' stroke-width='4' fill='none'/><path d='M394 46h20m-8-8l8 8-8 8' stroke='#fff' stroke-width='4' fill='none'/><text x='92' y='218' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>같은 모양 대량</text><text x='300' y='218' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>길이·끝 가공</text><text x='508' y='180' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>한 개부터</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "도면 속 부품번호",
+   "d": "설계자가 카탈로그 번호를 도면에 적으면 재주문도 같은 번호",
+   "g": {
+    "t": "cy",
+    "s": [
+     "설계자가 선택",
+     "도면에 번호",
+     "구매 주문",
+     "같은 설비 증설"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "메비 자동 견적",
+   "d": "3D 도면을 올리면 가격·납기 계산, 가공 프로그램까지 자동 생성",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2022.7,
+      "22년 9월",
+      "개발 합작사 설립"
+     ],
+     [
+      2025.45,
+      "25년 6월",
+      "피크티브 인수",
+      1
+     ],
+     [
+      2026.7,
+      "26년 9월",
+      "미국 가공 회사"
+     ]
+    ],
+    "b": []
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "중국 가격 경쟁",
+   "d": "자동화 부품을 카탈로그로 파는 중국 이허다가 2021년보다 추격",
+   "g": {
+    "t": "ln",
+    "h": "이허다 매출 ÷ 미스미 중국 매출",
+    "u": "%",
+    "z": 1,
+    "x": [
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "L": [
+     [
+      "비율",
+      [
+       42,
+       67,
+       97,
+       70,
+       72
+      ],
+      "p"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "미스미 중국 매출",
+   "u": "bil CNY",
+   "v": [
+    [
+     2016,
+     2.51
+    ],
+    [
+     2017,
+     3.33
+    ],
+    [
+     2018,
+     3.51
+    ],
+    [
+     2019,
+     3.28
+    ],
+    [
+     2020,
+     3.71
+    ],
+    [
+     2021,
+     4.33
+    ],
+    [
+     2022,
+     3.73
+    ],
+    [
+     2023,
+     2.98
+    ],
+    [
+     2024,
+     3.59
+    ],
+    [
+     2025,
+     4.12
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    25,
+    12
+   ],
+   "ref": [
+    [
+     29,
+     "중국 시장 추정 상단",
+     "y"
+    ],
+    [
+     20,
+     "중국 시장 추정 하단",
+     "b"
+    ]
+   ]
+  },
+  {
+   "t": "ch",
+   "h": "미스미 해외 매출 비율",
+   "u": "%",
+   "k": "line",
+   "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "해외 비율",
+     [
+      45,
+      47,
+      47,
+      46,
+      49,
+      52,
+      54,
+      53,
+      56,
+      59
+     ]
+    ]
+   ],
+   "s": "달력 연도. 3Q26 한 분기는 65%"
+  }
+ ],
+ "src": [
+  "EDINET 유가증권보고서 S100YB3N",
+  "https://www.vzkoo.com/read/20250910089dcf031fec0c53b4af88e5.html",
+  "https://www.data-max.co.jp/article/35240",
+  "https://prtimes.jp/main/html/rd/p/000000007.000012100.html",
+  "www2.jpx.co.jp 코어컨셉트 결산설명자료 2026-11-13"
+ ],
+ "memo": "중국 매출은 분기 매출을 분기 평균 환율로 나눈 계산이고 금형부품·VONA 포함. 중국 자동화 부품 시장 20~29 bil CNY는 2025년 증권사 추정. 이허다 연 매출 1.80·2.51·2.88·2.50·2.95 bil CNY. 이틀째 출하는 일본 표준 납기."
+}
