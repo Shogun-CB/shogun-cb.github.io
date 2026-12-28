@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""피어 시가총액 비교: 야후 주별 주가 x 그때 주식 수 x 그 주 환율 → data/mcap.json (억 원). GitHub Actions 가 build.py 앞에서 돌린다."""
+"""피어 시가총액 비교 data/mcap.json (주별, 억 원)을 갱신한다. GitHub Actions 가 build.py 앞에서 돌린다.
+어닝사무라이에 있는 회사는 그쪽의 지금 시가총액을 이번 주 값으로 붙이고(요청 한 번),
+거기 없는 유럽·중국 회사와 옛 자료가 없는 회사만 야후에서 천천히 받는다. 야후가 막으면(429) 바로 멈추고 다음 번에 이어서 받는다."""
 import json
-import re
-import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from pathlib import Path
 
@@ -25,15 +25,19 @@ def sym(k):
     return {"us": c.replace(".", "-"), "jp": c + ".T", "hk": c.lstrip("0").zfill(4) + ".HK", "kr": c + (".KQ" if c in KQ else ".KS"), "eu": EU.get(c), "y": c}[m]
 
 
+class Stop(Exception):
+    """야후가 그만 받으라고 함"""
+
+
 def get(u):
-    for i in range(4):
-        try:
-            with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=30) as r:
-                return json.loads(r.read())
-        except Exception as e:                # noqa: BLE001
-            if i == 3 or "404" in str(e):
-                raise
-            time.sleep(3 * (i + 1))
+    time.sleep(2.5)
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": UA}), timeout=30) as r:
+            return json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        if e.code == 429:
+            raise Stop from e
+        raise
 
 
 def chart(s):
@@ -79,71 +83,67 @@ def main():
     P = json.loads((HERE / "mcap/peers.json").read_text())
     SH = json.loads((HERE / "mcap/sh.json").read_text())
     f = HERE / "data/mcap.json"
-    old = json.loads(f.read_text()) if f.exists() else {}
+    S = json.loads(f.read_text())["s"] if f.exists() else {}
     keys = sorted({k for k, v in P.items() if v} | {p[0] for v in P.values() for p in v})
     t = build.get(build.ES)
     i = t.index(">", t.index('<script id="payload"')) + 1
     d = json.loads(t[i:t.index("</script>", i)])
     cap = {k: v["m"] * v["k"] for k, v in (d.get("ann") or {}).items() if v.get("m") and v.get("k")}      # 원
+    now = (date.today() - W0).days // 7
+    done = 0
+    for k in keys:
+        if k in S and k in cap:
+            i0, w = S[k]
+            v = float(f"{cap[k] / 1e8:.4g}")
+            if w[-1] and not .4 < v / w[-1] < 2.5:       # 한 번에 이만큼 달라지면 원자료 오류로 보고 둔다
+                print("안 붙임", k, w[-1], v)
+                continue
+            w += [None] * (now - i0 + 1 - len(w))
+            w[now - i0] = v
+            done += 1
+    need = [k for k in keys if k not in S or k not in cap and S[k][0] + len(S[k][1]) - 1 < now]
+    need.sort(key=lambda k: k in S)
+    fx, new = {}, 0
 
-    def one(k):
-        try:
-            p, cur = chart(sym(k))
-            L = SH.get(k)
-            raw = None
-            if not L or k not in cap:
-                raw = shares(sym(k))
-                L = L or [[a[:7], b / raw[-1][1]] for a, b in raw] if raw else L
-            return k, p, cur, L or [], raw[-1][1] if raw else None
-        except Exception as e:                # noqa: BLE001
-            print("못 받음", k, repr(e)[:90])
-            return k, None, None, None, None
-    with ThreadPoolExecutor(4) as ex:
-        R = list(ex.map(one, keys))
-    fx = {"USD": None}
-    for c in {r[2] for r in R if r[2]} | {"KRW"}:
-        if c != "USD":
+    def rate(cur, i):                         # 그 주 1단위 = 몇 원
+        def at(m):
+            return next((m[x] for x in range(i, max(-1, i - 6), -1) if x in m), None) or m[min(m, key=lambda x: abs(x - i))]
+        for c in {"KRW", cur} - {"USD"} - set(fx):
             fx[c] = chart(c + "=X")[0]
-    n = max(max(r[1]) for r in R if r[1])
-
-    def at(m, w):                             # 그 주 값, 없으면 앞 주
-        return next((m[x] for x in range(w, max(-1, w - 6), -1) if x in m), None) or m[min(m, key=lambda x: abs(x - w))]
-    out = {}
-    for k, p, cur, L, now in R:
-        if not p:
-            continue
-        for i in sorted(p)[1:-1]:             # 한 주만 튄 틀린 종가
-            a, b = p.get(i - 1), p.get(i + 1)
-            if a and b and .7 < a / b < 1.4 and not .4 < p[i] / a < 2.5:
-                p[i] = (a + b) / 2
-        last = max(p)
-        rate = lambda i: at(fx["KRW"], i) / (1 if cur == "USD" else at(fx[cur], i))      # 그 주 1단위 = 몇 원
-        c = cap.get(k)
-        if not c:
-            if not now:
-                print("주식 수 없음", k)
-                continue
-            c = now * p[last] * rate(last)
-        w, i0 = [], min(p)
-        for i in range(i0, n + 1):
-            if i not in p and (i > last + 3 or i - 1 not in p):
-                w.append(None)
-                continue
-            s, ym = 1, (W0 + timedelta(days=7 * i)).isoformat()[:7]
-            for a, v in L:                    # 그 달에 가장 가까운 앞뒤 값
-                s = v
-                if a >= ym:
-                    break
-            v = c * p.get(i, p.get(i - 1, 0)) / p[last] * s * rate(i) / rate(last) / 1e8
-            w.append(float(f"{v:.4g}"))
-        out[k] = [i0, w]
-    lost = [k for k in old.get("s", {}) if k not in out and k in keys]
-    for k in lost:
-        out[k] = old["s"][k]
-    if len(out) < len(keys) * .8:
-        sys.exit(f"너무 많이 못 받음: {len(out)}/{len(keys)}")
-    f.write_text(json.dumps({"w0": W0.isoformat(), "s": out}, separators=(",", ":")))
-    print("시가총액", len(out), "/", len(keys), "옛 값 유지", lost)
+        return at(fx["KRW"]) / (1 if cur == "USD" else at(fx[cur]))
+    try:
+        for k in need:
+            try:
+                p, cur = chart(sym(k))
+                for i in sorted(p)[1:-1]:     # 한 주만 튄 틀린 종가
+                    a, b = p.get(i - 1), p.get(i + 1)
+                    if a and b and .7 < a / b < 1.4 and not .4 < p[i] / a < 2.5:
+                        p[i] = (a + b) / 2
+                last, L, c = max(p), SH.get(k), cap.get(k)
+                if not L or not c:
+                    raw = shares(sym(k))
+                    if not raw and not c:
+                        print("주식 수 없음", k)
+                        continue
+                    L = L or [[a[:7], b / raw[-1][1]] for a, b in raw]
+                    c = c or raw[-1][1] * p[last] * rate(cur, last)
+                w = []
+                for i in range(min(p), last + 1):
+                    v = p.get(i, p.get(i - 1))
+                    s, ym = 1, (W0 + timedelta(days=7 * i)).isoformat()[:7]
+                    for a, x in L:
+                        s = x
+                        if a >= ym:
+                            break
+                    w.append(v and float(f"{c * v / p[last] * s * rate(cur, i) / rate(cur, last) / 1e8:.4g}"))
+                S[k] = [min(p), w]
+                new += 1
+            except (KeyError, TypeError, IndexError, ValueError, OSError) as e:
+                print("못 받음", k, repr(e)[:90])
+    except Stop:
+        print("야후가 막아 멈춤")
+    f.write_text(json.dumps({"w0": W0.isoformat(), "s": S}, separators=(",", ":")))
+    print(f"시가총액 {len(S)}/{len(keys)}, 이번 주 값 {done}, 야후 {new}/{len(need)}, 없음", [k for k in keys if k not in S])
 
 
 main()
