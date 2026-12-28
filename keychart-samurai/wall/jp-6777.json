@@ -1,0 +1,158 @@
+{
+ "h": "빛 손실 측정기를 만들기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "현장용 간이 측정기",
+   "d": "비아비와 엑스포도 통신 공사 현장용 제품을 판매",
+   "g": {
+    "t": "gr",
+    "s": [
+     "비아비",
+     "엑스포"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "색을 바꾸는 레이저",
+   "d": "색을 빠르게 바꾸면서 빛 세기를 고르게 유지해야 정확한 측정 가능",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<text x='300' y='26' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>색을 바꿔 가며 부품을 통과한 빛을 측정</text><rect x='8' y='70' width='118' height='72' rx='6' fill='#FFCB05'/><text x='67' y='114' fill='#0f1419' font-size='23' font-weight='800' text-anchor='middle'>레이저</text><path d='M130 82H236' stroke='#8A6BE8' stroke-width='5'/><path d='M130 94H236' stroke='#5B9BD5' stroke-width='5'/><path d='M130 106H236' stroke='#6FB59A' stroke-width='5'/><path d='M130 118H236' stroke='#FFCB05' stroke-width='5'/><path d='M130 130H236' stroke='#ED7D31' stroke-width='5'/><rect x='240' y='74' width='104' height='64' rx='6' fill='#22303a' stroke='#8A97A3' stroke-width='2'/><text x='292' y='114' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>광부품</text><path d='M348 82H424' stroke='#8A6BE8' stroke-width='2'/><path d='M348 94H424' stroke='#5B9BD5' stroke-width='4'/><path d='M348 106H424' stroke='#6FB59A' stroke-width='5'/><path d='M348 118H424' stroke='#FFCB05' stroke-width='4'/><path d='M348 130H424' stroke='#ED7D31' stroke-width='2'/><rect x='428' y='50' width='164' height='112' rx='6' fill='#0f1419' stroke='#5B9BD5' stroke-width='2'/><path d='M440 148C470 146 474 74 510 72C546 74 550 146 580 148' fill='none' stroke='#FFCB05' stroke-width='4'/><text x='183' y='172' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>초당 200나노미터</text><text x='510' y='190' fill='#5B9BD5' font-size='22' font-weight='800' text-anchor='middle'>색마다 통과량 기록</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "케이블 검사 속도",
+   "d": "측정이 빠를수록 장비 한 대가 더 많은 케이블 처리",
+   "g": {
+    "t": "br",
+    "h": "12가닥 케이블 한 개 검사, 회사 발표 (초 이내)",
+    "r": [
+     [
+      "이전 모델",
+      35,
+      "35",
+      "x"
+     ],
+     [
+      "26년 5월 새 모델",
+      20,
+      "20",
+      "p"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "b",
+   "n": "알콘 독점 판매",
+   "d": "백내장 수술용품 회사 알콘이 눈 검사기를 병원에 독점 판매",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2015.5,
+      "2015년",
+      "무브 브랜드"
+     ],
+     [
+      2019.7,
+      "2019년",
+      "알콘과 제휴",
+      1
+     ],
+     [
+      2026.2,
+      "26년 3월 결산",
+      "매출 5.6 bil"
+     ]
+    ],
+    "b": []
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "g",
+   "n": "훨씬 큰 경쟁사",
+   "d": "키사이트와 비아비도 데이터센터용 광통신 검사 장비를 확대",
+   "g": {
+    "t": "br",
+    "h": "최근 1년 매출 (bil USD)",
+    "r": [
+     [
+      "키사이트",
+      7.16,
+      "7.2",
+      "g"
+     ],
+     [
+      "비아비",
+      1.69,
+      "1.7",
+      "x"
+     ],
+     [
+      "산텍",
+      0.26,
+      "0.3",
+      "y"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "산텍 연구개발비, 3월 결산",
+   "u": "bil JPY",
+   "k": "bar",
+   "lo": 0,
+   "x": [
+    "17.3",
+    "18.3",
+    "19.3",
+    "20.3",
+    "21.3",
+    "22.3",
+    "23.3",
+    "24.3",
+    "25.3",
+    "26.3"
+   ],
+   "L": [
+    [
+     "연구개발비",
+     [
+      0.54,
+      0.62,
+      0.66,
+      0.74,
+      0.79,
+      0.96,
+      1.34,
+      1.52,
+      2.2,
+      2.54
+     ]
+    ]
+   ],
+   "s": "회사 결산 설명자료"
+  }
+ ],
+ "src": [
+  "https://www2.jpx.co.jp/disc/67770/140120260605564309.pdf",
+  "https://www2.jpx.co.jp/disc/67770/140120210512413096.pdf",
+  "https://inst.santec.com/products/test-and-measurement/ilrlmeter/rlm-110",
+  "https://inst.santec.com/products/ilrlmeter/rlm-100"
+ ],
+ "memo": "검사 시간은 회사 발표 최대값이며 측정 조건이 완전히 같지는 않을 수 있음. 산텍 매출은 최근 네 분기 39.9 bil JPY를 달러당 155엔 안팎으로 환산."
+}

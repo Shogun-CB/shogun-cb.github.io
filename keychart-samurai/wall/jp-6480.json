@@ -1,0 +1,190 @@
+{
+ "h": "작고 정밀한 레일을 새로 만들기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "표준 직선 안내",
+   "d": "규격이 비슷한 제품을 여러 나라 회사가 판매",
+   "g": {
+    "t": "nt",
+    "c": "표준|직선 안내",
+    "s": [
+     "티에이치케이",
+     "하이윈",
+     "닛폰세이코",
+     "보쉬렉스로스",
+     "셰플러"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "가는 롤러 가공",
+   "d": "롤러는 큰 힘을 받지만 굵기가 고르지 않으면 힘이 몇 개에만 쏠림",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<text x='150' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>공을 넣은 레일</text><text x='450' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>롤러를 넣은 레일</text><rect x='30' y='40' width='240' height='34' fill='#54616d'/><rect x='30' y='122' width='240' height='34' fill='#8A97A3'/><rect x='330' y='40' width='240' height='34' fill='#54616d'/><rect x='330' y='122' width='240' height='34' fill='#8A97A3'/><circle cx='66' cy='98' r='24' fill='#5B9BD5'/><circle cx='66' cy='122' r='5' fill='#fff'/><circle cx='122' cy='98' r='24' fill='#5B9BD5'/><circle cx='122' cy='122' r='5' fill='#fff'/><circle cx='178' cy='98' r='24' fill='#5B9BD5'/><circle cx='178' cy='122' r='5' fill='#fff'/><circle cx='234' cy='98' r='24' fill='#5B9BD5'/><circle cx='234' cy='122' r='5' fill='#fff'/><rect x='342' y='74' width='48' height='48' rx='4' fill='#FFCB05'/><path d='M348 74V122M384 74V122' stroke='#a87a00' stroke-width='2'/><path d='M344 122H388' stroke='#fff' stroke-width='7'/><rect x='398' y='74' width='48' height='48' rx='4' fill='#FFCB05'/><path d='M404 74V122M440 74V122' stroke='#a87a00' stroke-width='2'/><path d='M400 122H444' stroke='#fff' stroke-width='7'/><rect x='454' y='74' width='48' height='48' rx='4' fill='#FFCB05'/><path d='M460 74V122M496 74V122' stroke='#a87a00' stroke-width='2'/><path d='M456 122H500' stroke='#fff' stroke-width='7'/><rect x='510' y='74' width='48' height='48' rx='4' fill='#FFCB05'/><path d='M516 74V122M552 74V122' stroke='#a87a00' stroke-width='2'/><path d='M512 122H556' stroke='#fff' stroke-width='7'/><text x='150' y='186' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>한 점으로 닿음</text><text x='450' y='186' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>긴 선으로 닿아 큰 힘을 받음</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "y",
+   "n": "여러 종류의 재고",
+   "d": "판매 예측에 맞춰 여러 종류를 적은 양씩 만들어 두고 빠르게 납품",
+   "g": {
+    "t": "ln",
+    "h": "제품 재고, 3월 말",
+    "u": "bil JPY",
+    "x": [
+     "17.3",
+     "18.3",
+     "19.3",
+     "20.3",
+     "21.3",
+     "22.3",
+     "23.3",
+     "24.3",
+     "25.3",
+     "26.3"
+    ],
+    "L": [
+     [
+      "제품 재고",
+      [
+       13.2,
+       11.7,
+       14.5,
+       16.2,
+       14.5,
+       14.4,
+       17.5,
+       20.3,
+       19.8,
+       17.0
+      ],
+      "y"
+     ]
+    ],
+    "z": 1
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "b",
+   "n": "공장 투자",
+   "d": "일본·베트남·중국 공장에 최근 10년 35 bil JPY 투자",
+   "g": {
+    "t": "ln",
+    "h": "설비투자, 3월 결산",
+    "u": "bil JPY",
+    "x": [
+     "17.3",
+     "18.3",
+     "19.3",
+     "20.3",
+     "21.3",
+     "22.3",
+     "23.3",
+     "24.3",
+     "25.3",
+     "26.3"
+    ],
+    "L": [
+     [
+      "설비투자",
+      [
+       2.6,
+       2.5,
+       5.2,
+       5.5,
+       2.8,
+       2.0,
+       2.5,
+       4.9,
+       3.9,
+       3.1
+      ],
+      "b"
+     ]
+    ],
+    "z": 1
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "연매출과 회사의 2030년 목표",
+   "u": "bil JPY",
+   "v": [
+    [
+     2016,
+     44
+    ],
+    [
+     2017,
+     55
+    ],
+    [
+     2018,
+     58
+    ],
+    [
+     2019,
+     47
+    ],
+    [
+     2020,
+     44
+    ],
+    [
+     2021,
+     62
+    ],
+    [
+     2022,
+     68
+    ],
+    [
+     2023,
+     55
+    ],
+    [
+     2024,
+     54
+    ],
+    [
+     2025,
+     63
+    ],
+    [
+     2026,
+     83.5,
+     1
+    ]
+   ],
+   "to": 2030,
+   "gr": [
+    9,
+    5
+   ],
+   "ref": [
+    [
+     100,
+     "회사 2030 목표",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "EDINET 일본톰슨 유가증권보고서 2017-06~2026-06",
+  "TDnet 일본톰슨 중기계획 목표 수정 2022-05-16",
+  "https://www.schaeffler.com/remotemedien/media/_shared_media/08_media_library/01_publications/schaeffler_2/brochure/downloads_1/plf_de_us.pdf"
+ ],
+ "memo": "2026 = 27.3월 결산 회사 전망. 제품 재고는 결산단신 재무상태표."
+}

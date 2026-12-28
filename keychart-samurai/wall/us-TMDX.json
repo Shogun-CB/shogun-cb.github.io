@@ -1,0 +1,187 @@
+{
+ "h": "장기 이송망을 새로 만들기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "얼음 상자",
+   "d": "미국 이식의 다수는 지금도 이 장비 없이 진행",
+   "g": {
+    "t": "wf",
+    "h": "미국 간 이식, 2025년",
+    "p": [
+     [
+      "이 회사 장비",
+      36,
+      "y"
+     ],
+     [
+      "그 밖의 방법",
+      64,
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "떼자마자 연결",
+   "d": "기증 병원에서 바로 피를 돌리고 비행 중에도 유지하는 방식",
+   "g": {
+    "t": "sv",
+    "h": 208,
+    "g": "<text x='6' y='28' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='start'>트랜스메딕스</text><rect x='6' y='42' width='588' height='26' fill='#FFCB05'/><text x='300' y='62' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>기증 병원부터 도착까지 피 공급</text><text x='6' y='112' fill='#5B9BD5' font-size='22' font-weight='800' text-anchor='start'>도착 뒤 연결하는 방식</text><rect x='6' y='126' width='330' height='26' fill='#46525e'/><rect x='336' y='126' width='258' height='26' fill='#5B9BD5'/><text x='171' y='146' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>얼음에 넣어 이동</text><text x='465' y='146' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>병원에서 피 공급</text><path d='M6 170V178H594V170' fill='none' stroke='#8A97A3' stroke-width='2'/><text x='6' y='200' fill='#fff' font-size='22' font-weight='800' text-anchor='start'>기증 병원</text><text x='336' y='200' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>이식 병원 도착</text><text x='594' y='200' fill='#fff' font-size='22' font-weight='800' text-anchor='end'>이식</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "장기마다 따로 허가",
+   "d": "창업부터 세 장기 미국 허가까지 23년",
+   "g": {
+    "t": "st",
+    "s": [
+     "1998|창업",
+     "2018|폐 허가",
+     "2021|심장·간 허가",
+     "2027|심장 추가 신청"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "24시간 출동 인력",
+   "d": "미국 전역에서 밤낮없이 동시에 갖춰야 하는 것",
+   "g": {
+    "t": "gr",
+    "s": [
+     "전용기|22대",
+     "조종사|130명 이상",
+     "이식 외과의|50명 이상",
+     "거점|18곳"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "g",
+   "n": "간 장비 경쟁",
+   "d": "큰 의료기기 회사들이 경쟁사를 인수해 투자 확대",
+   "g": {
+    "t": "nt",
+    "c": "경쟁 장비|주인",
+    "s": [
+     "메트라|테루모, 2025년",
+     "파라고닉스|게팅에, 2024년",
+     "엑스비보|독립 상장사"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "미국 장기 이식 건수",
+   "u": "건",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "간",
+     [
+      8896,
+      8906,
+      9234,
+      9527,
+      10659,
+      11458,
+      12344
+     ]
+    ],
+    [
+     "심장",
+     [
+      null,
+      null,
+      null,
+      4162,
+      4599,
+      4636,
+      4648
+     ]
+    ],
+    [
+     "폐",
+     [
+      null,
+      null,
+      null,
+      2743,
+      3080,
+      3404,
+      3551
+     ]
+    ]
+   ],
+   "s": "성인과 소아 합계. 심장과 폐를 함께 이식한 건은 양쪽에 포함"
+  },
+  {
+   "t": "rw",
+   "h": "트랜스메딕스로 옮긴 미국 이식 건수",
+   "u": "건",
+   "v": [
+    [
+     2022,
+     1000
+    ],
+    [
+     2023,
+     2347
+    ],
+    [
+     2024,
+     3735
+    ],
+    [
+     2025,
+     5139
+    ]
+   ],
+   "to": 2028,
+   "gr": [
+    25
+   ],
+   "ref": [
+    [
+     10000,
+     "회사 2028년 목표",
+     "y"
+    ],
+    [
+     19833,
+     "세 장기 전체",
+     "b"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=42276701,42276700",
+  "https://huntingbaggers.substack.com/p/transmedics-group-tmdx-sixty-years",
+  "https://hiddengemsrcp.substack.com/p/deep-dive-transmedics",
+  "https://unos.org"
+ ],
+ "memo": "이식 건수는 미국 이식 공공 통계(OPTN/SRTR) 연례 보고서 초록. 2025년은 OPTN 집계(심장 4,587, 폐 3,490)에 심장·폐 동시 이식 61건을 양쪽에 더해 앞 해와 기준을 맞춤. 2022년 OCS 건수는 약 1,000. 세 장기 전체는 2025년 19,833건."
+}

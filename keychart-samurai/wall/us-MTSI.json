@@ -1,0 +1,150 @@
+{
+ "h": "빠른 광모듈용 칩에 새 회사가 드문 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "느린 속도의 칩",
+   "d": "10G·25G용 칩은 중국 회사까지 만들어 경쟁이 많음",
+   "g": {
+    "t": "gr",
+    "s": [
+     "중국 칩 회사",
+     "셈텍",
+     "맥스리니어",
+     "메이컴"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "200G 신호의 증폭",
+   "d": "빛을 받은 전류는 매우 약하고 빨라 잡음 없이 키우는 회로 설계가 어려움",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<text x='300' y='26' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>광모듈 수신부에서 메이컴 칩의 자리</text><path d='M10 96H70' stroke='#ED7D31' stroke-width='6'/><text x='40' y='78' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>빛</text><rect x='76' y='50' width='140' height='92' fill='#1f2933' stroke='#FFCB05' stroke-width='3'/><text x='146' y='104' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='middle'>광 감지기</text><path d='M216 96q8 -8 16 0t16 0' stroke='#fff' stroke-width='3' fill='none'/><rect x='250' y='50' width='140' height='92' fill='#1f2933' stroke='#FFCB05' stroke-width='3'/><text x='320' y='104' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='middle'>증폭 칩</text><path d='M390 96q8 -34 16 0t16 0' stroke='#fff' stroke-width='5' fill='none'/><rect x='424' y='50' width='166' height='92' fill='#1f2933' stroke='#5B9BD5' stroke-width='3'/><text x='507' y='104' fill='#5B9BD5' font-size='24' font-weight='800' text-anchor='middle'>신호 처리 칩</text><text x='233' y='182' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>메이컴이 함께 판매</text><text x='507' y='182' fill='#5B9BD5' font-size='23' font-weight='800' text-anchor='middle'>마벨·브로드컴</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "y",
+   "n": "속도마다 다시 개발",
+   "d": "속도가 두 배가 되면 칩을 새로 설계하고 광모듈 회사의 시험을 다시 통과",
+   "g": {
+    "t": "fw",
+    "s": [
+     "100G|이전 세대",
+     "!200G|지금 양산",
+     "400G|시제품"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "g",
+   "n": "국방부 인증 공장",
+   "d": "로웰과 노스캐롤라이나 공장이 미국 국방부 신뢰 공장, 방산 칩 생산 자격",
+   "g": {
+    "t": "st",
+    "s": [
+     "공장 심사",
+     "신뢰 공장 인증",
+     "무기 설계 채택",
+     "수년간 납품"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "칩 하나로 통합",
+   "d": "신호 처리 칩에 드라이버를 넣는 방식이 늘면 따로 파는 칩 수요는 감소",
+   "g": {
+    "t": "fw",
+    "s": [
+     "따로 산 칩",
+     "한 칩에 통합|마벨·브로드컴",
+     "!고객 자체 설계"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "메이컴 연매출과 2027년 대상 시장",
+   "u": "bil USD",
+   "v": [
+    [
+     2015,
+     0.44
+    ],
+    [
+     2016,
+     0.58
+    ],
+    [
+     2017,
+     0.68
+    ],
+    [
+     2018,
+     0.59
+    ],
+    [
+     2019,
+     0.47
+    ],
+    [
+     2020,
+     0.56
+    ],
+    [
+     2021,
+     0.62
+    ],
+    [
+     2022,
+     0.7
+    ],
+    [
+     2023,
+     0.62
+    ],
+    [
+     2024,
+     0.79
+    ],
+    [
+     2025,
+     1.02
+    ],
+    [
+     2026,
+     1.51,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    30,
+    17
+   ],
+   "ref": [
+    [
+     15,
+     "2027년 대상 시장",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=1493594&type=10-K",
+  "https://www.sec.gov/Archives/edgar/data/88941/000008894126000045/smtc-10252026x8k991.htm"
+ ],
+ "memo": "대상 시장 15 bil USD는 회사가 2026년 8월 콜에서 말한 2027년 값(방산 6, 데이터센터 6, 통신 3). 2026년 매출은 세 분기 실적과 4Q26 회사 전망 중간값의 합."
+}
