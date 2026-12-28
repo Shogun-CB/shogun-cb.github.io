@@ -1,0 +1,180 @@
+{
+ "h": "DNA를 싸게 많이 만들기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "y",
+   "n": "유전자 몇 개 주문",
+   "d": "적은 수량은 젠스크립트와 아이디티도 며칠 안에 제작",
+   "g": {
+    "t": "fw",
+    "s": [
+     "유전자 몇 개",
+     "여러 업체 견적",
+     "싼 곳 선택"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "반도체 판 합성",
+   "d": "약품을 99.8% 줄여 한 판에서 100만 가닥 제작",
+   "k": 1,
+   "g": {
+    "t": "sv",
+    "h": 172,
+    "g": "<rect x='14' y='22' width='172' height='100' fill='#2b3a48' stroke='#8A97A3' stroke-width='4'/><circle cx='34' cy='44' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><circle cx='34' cy='73' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><circle cx='34' cy='102' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><circle cx='67' cy='44' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><circle cx='67' cy='73' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><circle cx='67' cy='102' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><circle cx='100' cy='44' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><circle cx='100' cy='73' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><circle cx='100' cy='102' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><circle cx='133' cy='44' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><circle cx='133' cy='73' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><circle cx='133' cy='102' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><circle cx='166' cy='44' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><circle cx='166' cy='73' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><circle cx='166' cy='102' r='10' fill='none' stroke='#8A97A3' stroke-width='3'/><text x='100' y='158' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>기존 판, 96칸</text><path d='M200 72H250M238 60L252 72L238 84' fill='none' stroke='#fff' stroke-width='4'/><rect x='268' y='22' width='316' height='100' fill='#2b2519' stroke='#ED7D31' stroke-width='4'/><rect x='276' y='29' width='6' height='6' fill='#FFCB05'/><rect x='276' y='39' width='6' height='6' fill='#FFCB05'/><rect x='276' y='49' width='6' height='6' fill='#FFCB05'/><rect x='276' y='59' width='6' height='6' fill='#FFCB05'/><rect x='276' y='69' width='6' height='6' fill='#FFCB05'/><rect x='276' y='79' width='6' height='6' fill='#FFCB05'/><rect x='276' y='89' width='6' height='6' fill='#FFCB05'/><rect x='276' y='99' width='6' height='6' fill='#FFCB05'/><rect x='276' y='109' width='6' height='6' fill='#FFCB05'/><rect x='286' y='29' width='6' height='6' fill='#FFCB05'/><rect x='286' y='39' width='6' height='6' fill='#FFCB05'/><rect x='286' y='49' width='6' height='6' fill='#FFCB05'/><rect x='286' y='59' width='6' height='6' fill='#FFCB05'/><rect x='286' y='69' width='6' height='6' fill='#FFCB05'/><rect x='286' y='79' width='6' height='6' fill='#FFCB05'/><rect x='286' y='89' width='6' height='6' fill='#FFCB05'/><rect x='286' y='99' width='6' height='6' fill='#FFCB05'/><rect x='286' y='109' width='6' height='6' fill='#FFCB05'/><rect x='296' y='29' width='6' height='6' fill='#FFCB05'/><rect x='296' y='39' width='6' height='6' fill='#FFCB05'/><rect x='296' y='49' width='6' height='6' fill='#FFCB05'/><rect x='296' y='59' width='6' height='6' fill='#FFCB05'/><rect x='296' y='69' width='6' height='6' fill='#FFCB05'/><rect x='296' y='79' width='6' height='6' fill='#FFCB05'/><rect x='296' y='89' width='6' height='6' fill='#FFCB05'/><rect x='296' y='99' width='6' height='6' fill='#FFCB05'/><rect x='296' y='109' width='6' height='6' fill='#FFCB05'/><rect x='306' y='29' width='6' height='6' fill='#FFCB05'/><rect x='306' y='39' width='6' height='6' fill='#FFCB05'/><rect x='306' y='49' width='6' height='6' fill='#FFCB05'/><rect x='306' y='59' width='6' height='6' fill='#FFCB05'/><rect x='306' y='69' width='6' height='6' fill='#FFCB05'/><rect x='306' y='79' width='6' height='6' fill='#FFCB05'/><rect x='306' y='89' width='6' height='6' fill='#FFCB05'/><rect x='306' y='99' width='6' height='6' fill='#FFCB05'/><rect x='306' y='109' width='6' height='6' fill='#FFCB05'/><rect x='316' y='29' width='6' height='6' fill='#FFCB05'/><rect x='316' y='39' width='6' height='6' fill='#FFCB05'/><rect x='316' y='49' width='6' height='6' fill='#FFCB05'/><rect x='316' y='59' width='6' height='6' fill='#FFCB05'/><rect x='316' y='69' width='6' height='6' fill='#FFCB05'/><rect x='316' y='79' width='6' height='6' fill='#FFCB05'/><rect x='316' y='89' width='6' height='6' fill='#FFCB05'/><rect x='316' y='99' width='6' height='6' fill='#FFCB05'/><rect x='316' y='109' width='6' height='6' fill='#FFCB05'/><rect x='326' y='29' width='6' height='6' fill='#FFCB05'/><rect x='326' y='39' width='6' height='6' fill='#FFCB05'/><rect x='326' y='49' width='6' height='6' fill='#FFCB05'/><rect x='326' y='59' width='6' height='6' fill='#FFCB05'/><rect x='326' y='69' width='6' height='6' fill='#FFCB05'/><rect x='326' y='79' width='6' height='6' fill='#FFCB05'/><rect x='326' y='89' width='6' height='6' fill='#FFCB05'/><rect x='326' y='99' width='6' height='6' fill='#FFCB05'/><rect x='326' y='109' width='6' height='6' fill='#FFCB05'/><rect x='336' y='29' width='6' height='6' fill='#FFCB05'/><rect x='336' y='39' width='6' height='6' fill='#FFCB05'/><rect x='336' y='49' width='6' height='6' fill='#FFCB05'/><rect x='336' y='59' width='6' height='6' fill='#FFCB05'/><rect x='336' y='69' width='6' height='6' fill='#FFCB05'/><rect x='336' y='79' width='6' height='6' fill='#FFCB05'/><rect x='336' y='89' width='6' height='6' fill='#FFCB05'/><rect x='336' y='99' width='6' height='6' fill='#FFCB05'/><rect x='336' y='109' width='6' height='6' fill='#FFCB05'/><rect x='346' y='29' width='6' height='6' fill='#FFCB05'/><rect x='346' y='39' width='6' height='6' fill='#FFCB05'/><rect x='346' y='49' width='6' height='6' fill='#FFCB05'/><rect x='346' y='59' width='6' height='6' fill='#FFCB05'/><rect x='346' y='69' width='6' height='6' fill='#FFCB05'/><rect x='346' y='79' width='6' height='6' fill='#FFCB05'/><rect x='346' y='89' width='6' height='6' fill='#FFCB05'/><rect x='346' y='99' width='6' height='6' fill='#FFCB05'/><rect x='346' y='109' width='6' height='6' fill='#FFCB05'/><rect x='356' y='29' width='6' height='6' fill='#FFCB05'/><rect x='356' y='39' width='6' height='6' fill='#FFCB05'/><rect x='356' y='49' width='6' height='6' fill='#FFCB05'/><rect x='356' y='59' width='6' height='6' fill='#FFCB05'/><rect x='356' y='69' width='6' height='6' fill='#FFCB05'/><rect x='356' y='79' width='6' height='6' fill='#FFCB05'/><rect x='356' y='89' width='6' height='6' fill='#FFCB05'/><rect x='356' y='99' width='6' height='6' fill='#FFCB05'/><rect x='356' y='109' width='6' height='6' fill='#FFCB05'/><rect x='366' y='29' width='6' height='6' fill='#FFCB05'/><rect x='366' y='39' width='6' height='6' fill='#FFCB05'/><rect x='366' y='49' width='6' height='6' fill='#FFCB05'/><rect x='366' y='59' width='6' height='6' fill='#FFCB05'/><rect x='366' y='69' width='6' height='6' fill='#FFCB05'/><rect x='366' y='79' width='6' height='6' fill='#FFCB05'/><rect x='366' y='89' width='6' height='6' fill='#FFCB05'/><rect x='366' y='99' width='6' height='6' fill='#FFCB05'/><rect x='366' y='109' width='6' height='6' fill='#FFCB05'/><rect x='376' y='29' width='6' height='6' fill='#FFCB05'/><rect x='376' y='39' width='6' height='6' fill='#FFCB05'/><rect x='376' y='49' width='6' height='6' fill='#FFCB05'/><rect x='376' y='59' width='6' height='6' fill='#FFCB05'/><rect x='376' y='69' width='6' height='6' fill='#FFCB05'/><rect x='376' y='79' width='6' height='6' fill='#FFCB05'/><rect x='376' y='89' width='6' height='6' fill='#FFCB05'/><rect x='376' y='99' width='6' height='6' fill='#FFCB05'/><rect x='376' y='109' width='6' height='6' fill='#FFCB05'/><rect x='386' y='29' width='6' height='6' fill='#FFCB05'/><rect x='386' y='39' width='6' height='6' fill='#FFCB05'/><rect x='386' y='49' width='6' height='6' fill='#FFCB05'/><rect x='386' y='59' width='6' height='6' fill='#FFCB05'/><rect x='386' y='69' width='6' height='6' fill='#FFCB05'/><rect x='386' y='79' width='6' height='6' fill='#FFCB05'/><rect x='386' y='89' width='6' height='6' fill='#FFCB05'/><rect x='386' y='99' width='6' height='6' fill='#FFCB05'/><rect x='386' y='109' width='6' height='6' fill='#FFCB05'/><rect x='396' y='29' width='6' height='6' fill='#FFCB05'/><rect x='396' y='39' width='6' height='6' fill='#FFCB05'/><rect x='396' y='49' width='6' height='6' fill='#FFCB05'/><rect x='396' y='59' width='6' height='6' fill='#FFCB05'/><rect x='396' y='69' width='6' height='6' fill='#FFCB05'/><rect x='396' y='79' width='6' height='6' fill='#FFCB05'/><rect x='396' y='89' width='6' height='6' fill='#FFCB05'/><rect x='396' y='99' width='6' height='6' fill='#FFCB05'/><rect x='396' y='109' width='6' height='6' fill='#FFCB05'/><rect x='406' y='29' width='6' height='6' fill='#FFCB05'/><rect x='406' y='39' width='6' height='6' fill='#FFCB05'/><rect x='406' y='49' width='6' height='6' fill='#FFCB05'/><rect x='406' y='59' width='6' height='6' fill='#FFCB05'/><rect x='406' y='69' width='6' height='6' fill='#FFCB05'/><rect x='406' y='79' width='6' height='6' fill='#FFCB05'/><rect x='406' y='89' width='6' height='6' fill='#FFCB05'/><rect x='406' y='99' width='6' height='6' fill='#FFCB05'/><rect x='406' y='109' width='6' height='6' fill='#FFCB05'/><rect x='416' y='29' width='6' height='6' fill='#FFCB05'/><rect x='416' y='39' width='6' height='6' fill='#FFCB05'/><rect x='416' y='49' width='6' height='6' fill='#FFCB05'/><rect x='416' y='59' width='6' height='6' fill='#FFCB05'/><rect x='416' y='69' width='6' height='6' fill='#FFCB05'/><rect x='416' y='79' width='6' height='6' fill='#FFCB05'/><rect x='416' y='89' width='6' height='6' fill='#FFCB05'/><rect x='416' y='99' width='6' height='6' fill='#FFCB05'/><rect x='416' y='109' width='6' height='6' fill='#FFCB05'/><rect x='426' y='29' width='6' height='6' fill='#FFCB05'/><rect x='426' y='39' width='6' height='6' fill='#FFCB05'/><rect x='426' y='49' width='6' height='6' fill='#FFCB05'/><rect x='426' y='59' width='6' height='6' fill='#FFCB05'/><rect x='426' y='69' width='6' height='6' fill='#FFCB05'/><rect x='426' y='79' width='6' height='6' fill='#FFCB05'/><rect x='426' y='89' width='6' height='6' fill='#FFCB05'/><rect x='426' y='99' width='6' height='6' fill='#FFCB05'/><rect x='426' y='109' width='6' height='6' fill='#FFCB05'/><rect x='436' y='29' width='6' height='6' fill='#FFCB05'/><rect x='436' y='39' width='6' height='6' fill='#FFCB05'/><rect x='436' y='49' width='6' height='6' fill='#FFCB05'/><rect x='436' y='59' width='6' height='6' fill='#FFCB05'/><rect x='436' y='69' width='6' height='6' fill='#FFCB05'/><rect x='436' y='79' width='6' height='6' fill='#FFCB05'/><rect x='436' y='89' width='6' height='6' fill='#FFCB05'/><rect x='436' y='99' width='6' height='6' fill='#FFCB05'/><rect x='436' y='109' width='6' height='6' fill='#FFCB05'/><rect x='446' y='29' width='6' height='6' fill='#FFCB05'/><rect x='446' y='39' width='6' height='6' fill='#FFCB05'/><rect x='446' y='49' width='6' height='6' fill='#FFCB05'/><rect x='446' y='59' width='6' height='6' fill='#FFCB05'/><rect x='446' y='69' width='6' height='6' fill='#FFCB05'/><rect x='446' y='79' width='6' height='6' fill='#FFCB05'/><rect x='446' y='89' width='6' height='6' fill='#FFCB05'/><rect x='446' y='99' width='6' height='6' fill='#FFCB05'/><rect x='446' y='109' width='6' height='6' fill='#FFCB05'/><rect x='456' y='29' width='6' height='6' fill='#FFCB05'/><rect x='456' y='39' width='6' height='6' fill='#FFCB05'/><rect x='456' y='49' width='6' height='6' fill='#FFCB05'/><rect x='456' y='59' width='6' height='6' fill='#FFCB05'/><rect x='456' y='69' width='6' height='6' fill='#FFCB05'/><rect x='456' y='79' width='6' height='6' fill='#FFCB05'/><rect x='456' y='89' width='6' height='6' fill='#FFCB05'/><rect x='456' y='99' width='6' height='6' fill='#FFCB05'/><rect x='456' y='109' width='6' height='6' fill='#FFCB05'/><rect x='466' y='29' width='6' height='6' fill='#FFCB05'/><rect x='466' y='39' width='6' height='6' fill='#FFCB05'/><rect x='466' y='49' width='6' height='6' fill='#FFCB05'/><rect x='466' y='59' width='6' height='6' fill='#FFCB05'/><rect x='466' y='69' width='6' height='6' fill='#FFCB05'/><rect x='466' y='79' width='6' height='6' fill='#FFCB05'/><rect x='466' y='89' width='6' height='6' fill='#FFCB05'/><rect x='466' y='99' width='6' height='6' fill='#FFCB05'/><rect x='466' y='109' width='6' height='6' fill='#FFCB05'/><rect x='476' y='29' width='6' height='6' fill='#FFCB05'/><rect x='476' y='39' width='6' height='6' fill='#FFCB05'/><rect x='476' y='49' width='6' height='6' fill='#FFCB05'/><rect x='476' y='59' width='6' height='6' fill='#FFCB05'/><rect x='476' y='69' width='6' height='6' fill='#FFCB05'/><rect x='476' y='79' width='6' height='6' fill='#FFCB05'/><rect x='476' y='89' width='6' height='6' fill='#FFCB05'/><rect x='476' y='99' width='6' height='6' fill='#FFCB05'/><rect x='476' y='109' width='6' height='6' fill='#FFCB05'/><rect x='486' y='29' width='6' height='6' fill='#FFCB05'/><rect x='486' y='39' width='6' height='6' fill='#FFCB05'/><rect x='486' y='49' width='6' height='6' fill='#FFCB05'/><rect x='486' y='59' width='6' height='6' fill='#FFCB05'/><rect x='486' y='69' width='6' height='6' fill='#FFCB05'/><rect x='486' y='79' width='6' height='6' fill='#FFCB05'/><rect x='486' y='89' width='6' height='6' fill='#FFCB05'/><rect x='486' y='99' width='6' height='6' fill='#FFCB05'/><rect x='486' y='109' width='6' height='6' fill='#FFCB05'/><rect x='496' y='29' width='6' height='6' fill='#FFCB05'/><rect x='496' y='39' width='6' height='6' fill='#FFCB05'/><rect x='496' y='49' width='6' height='6' fill='#FFCB05'/><rect x='496' y='59' width='6' height='6' fill='#FFCB05'/><rect x='496' y='69' width='6' height='6' fill='#FFCB05'/><rect x='496' y='79' width='6' height='6' fill='#FFCB05'/><rect x='496' y='89' width='6' height='6' fill='#FFCB05'/><rect x='496' y='99' width='6' height='6' fill='#FFCB05'/><rect x='496' y='109' width='6' height='6' fill='#FFCB05'/><rect x='506' y='29' width='6' height='6' fill='#FFCB05'/><rect x='506' y='39' width='6' height='6' fill='#FFCB05'/><rect x='506' y='49' width='6' height='6' fill='#FFCB05'/><rect x='506' y='59' width='6' height='6' fill='#FFCB05'/><rect x='506' y='69' width='6' height='6' fill='#FFCB05'/><rect x='506' y='79' width='6' height='6' fill='#FFCB05'/><rect x='506' y='89' width='6' height='6' fill='#FFCB05'/><rect x='506' y='99' width='6' height='6' fill='#FFCB05'/><rect x='506' y='109' width='6' height='6' fill='#FFCB05'/><rect x='516' y='29' width='6' height='6' fill='#FFCB05'/><rect x='516' y='39' width='6' height='6' fill='#FFCB05'/><rect x='516' y='49' width='6' height='6' fill='#FFCB05'/><rect x='516' y='59' width='6' height='6' fill='#FFCB05'/><rect x='516' y='69' width='6' height='6' fill='#FFCB05'/><rect x='516' y='79' width='6' height='6' fill='#FFCB05'/><rect x='516' y='89' width='6' height='6' fill='#FFCB05'/><rect x='516' y='99' width='6' height='6' fill='#FFCB05'/><rect x='516' y='109' width='6' height='6' fill='#FFCB05'/><rect x='526' y='29' width='6' height='6' fill='#FFCB05'/><rect x='526' y='39' width='6' height='6' fill='#FFCB05'/><rect x='526' y='49' width='6' height='6' fill='#FFCB05'/><rect x='526' y='59' width='6' height='6' fill='#FFCB05'/><rect x='526' y='69' width='6' height='6' fill='#FFCB05'/><rect x='526' y='79' width='6' height='6' fill='#FFCB05'/><rect x='526' y='89' width='6' height='6' fill='#FFCB05'/><rect x='526' y='99' width='6' height='6' fill='#FFCB05'/><rect x='526' y='109' width='6' height='6' fill='#FFCB05'/><rect x='536' y='29' width='6' height='6' fill='#FFCB05'/><rect x='536' y='39' width='6' height='6' fill='#FFCB05'/><rect x='536' y='49' width='6' height='6' fill='#FFCB05'/><rect x='536' y='59' width='6' height='6' fill='#FFCB05'/><rect x='536' y='69' width='6' height='6' fill='#FFCB05'/><rect x='536' y='79' width='6' height='6' fill='#FFCB05'/><rect x='536' y='89' width='6' height='6' fill='#FFCB05'/><rect x='536' y='99' width='6' height='6' fill='#FFCB05'/><rect x='536' y='109' width='6' height='6' fill='#FFCB05'/><rect x='546' y='29' width='6' height='6' fill='#FFCB05'/><rect x='546' y='39' width='6' height='6' fill='#FFCB05'/><rect x='546' y='49' width='6' height='6' fill='#FFCB05'/><rect x='546' y='59' width='6' height='6' fill='#FFCB05'/><rect x='546' y='69' width='6' height='6' fill='#FFCB05'/><rect x='546' y='79' width='6' height='6' fill='#FFCB05'/><rect x='546' y='89' width='6' height='6' fill='#FFCB05'/><rect x='546' y='99' width='6' height='6' fill='#FFCB05'/><rect x='546' y='109' width='6' height='6' fill='#FFCB05'/><rect x='556' y='29' width='6' height='6' fill='#FFCB05'/><rect x='556' y='39' width='6' height='6' fill='#FFCB05'/><rect x='556' y='49' width='6' height='6' fill='#FFCB05'/><rect x='556' y='59' width='6' height='6' fill='#FFCB05'/><rect x='556' y='69' width='6' height='6' fill='#FFCB05'/><rect x='556' y='79' width='6' height='6' fill='#FFCB05'/><rect x='556' y='89' width='6' height='6' fill='#FFCB05'/><rect x='556' y='99' width='6' height='6' fill='#FFCB05'/><rect x='556' y='109' width='6' height='6' fill='#FFCB05'/><rect x='566' y='29' width='6' height='6' fill='#FFCB05'/><rect x='566' y='39' width='6' height='6' fill='#FFCB05'/><rect x='566' y='49' width='6' height='6' fill='#FFCB05'/><rect x='566' y='59' width='6' height='6' fill='#FFCB05'/><rect x='566' y='69' width='6' height='6' fill='#FFCB05'/><rect x='566' y='79' width='6' height='6' fill='#FFCB05'/><rect x='566' y='89' width='6' height='6' fill='#FFCB05'/><rect x='566' y='99' width='6' height='6' fill='#FFCB05'/><rect x='566' y='109' width='6' height='6' fill='#FFCB05'/><text x='426' y='158' fill='#ED7D31' font-size='26' font-weight='800' text-anchor='middle'>반도체 판, 100만 가닥</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "이어진 자동화 공장",
+   "d": "유전자, 단백질, 시험을 자동 설비로 이어서 처리",
+   "g": {
+    "t": "st",
+    "s": [
+     "DNA 장비 10대",
+     "단백질 약 3배",
+     "장비 16대로"
+    ]
+   }
+  },
+  {
+   "t": "쌓인 고객",
+   "c": "g",
+   "n": "검사에 들어간 시약",
+   "d": "상위 10개 고객이 시약 매출의 약 40%, 검사할 때마다 구매",
+   "g": {
+    "t": "cy",
+    "s": [
+     "검사 개발",
+     "시약 선택",
+     "검사 판매",
+     "물량 증가"
+    ]
+   }
+  },
+  {
+   "t": "약한 곳",
+   "c": "x",
+   "n": "핵심 부품 한 곳",
+   "d": "DNA 합성에 쓰는 핵심 부품을 공급사 한 곳에서 구매",
+   "g": {
+    "t": "nt",
+    "c": "트위스트",
+    "s": [
+     "부품 공급사 한 곳",
+     "비축 물량",
+     "다른 업체 검토"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "세 업체 이름이 나온 논문 가운데 트위스트 비중",
+   "u": "%",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "L": [
+    [
+     "트위스트",
+     [
+      0.2,
+      0.2,
+      0.8,
+      2.0,
+      3.7,
+      4.8,
+      7.0,
+      8.2,
+      9.7,
+      11.4
+     ]
+    ]
+   ],
+   "s": "트위스트, 아이디티, 젠스크립트 이름이 본문에 나온 공개 논문 수로 계산. 2026년은 12월 28일까지"
+  },
+  {
+   "t": "rw",
+   "h": "매출과 회사가 추산한 시장 크기",
+   "u": "mil USD",
+   "v": [
+    [
+     2018,
+     25
+    ],
+    [
+     2019,
+     54
+    ],
+    [
+     2020,
+     90
+    ],
+    [
+     2021,
+     132
+    ],
+    [
+     2022,
+     204
+    ],
+    [
+     2023,
+     245
+    ],
+    [
+     2024,
+     313
+    ],
+    [
+     2025,
+     377
+    ],
+    [
+     2026,
+     459
+    ],
+    [
+     2027,
+     555,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    30,
+    20
+   ],
+   "ref": [
+    [
+     7000,
+     "26년 시장",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "10-K 2026-11-16",
+  "2026-05-21 투자자의 날 전문",
+  "https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi"
+ ],
+ "memo": "시장 크기는 회사 추산. 논문 수는 이름이 언급된 논문이라 구매 금액과 다름."
+}

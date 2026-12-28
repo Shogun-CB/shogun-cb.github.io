@@ -1,0 +1,184 @@
+{
+ "h": "가구 도매는 많아도 대형 창고 장터는 드문 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "가구 상품",
+   "d": "같은 아시아 공장에서 여러 회사가 비슷한 가구를 주문 가능",
+   "g": {
+    "t": "gr",
+    "s": [
+     "애슐리",
+     "코스터",
+     "지누스",
+     "후커",
+     "직접 수입상",
+     "아마존 판매상"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "함께 쓰는 재고",
+   "d": "판매상마다 쌓던 소파를 한 창고에 모아 여러 판매상이 주문",
+   "g": {
+    "t": "sv",
+    "h": 206,
+    "g": "<text x='74' y='24' fill='#8A97A3' font-size='23' font-weight='800' text-anchor='middle'>보통 도매</text><text x='74' y='132' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>공동 창고</text><rect x='4' y='36' width='140' height='44' fill='#161d25' stroke='#8A97A3' stroke-width='2.5'/><text x='74' y='66' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>가구 공장</text><path d='M144 58H196' stroke='#8A97A3' stroke-width='3'/><rect x='196' y='14' width='124' height='66' fill='#161d25' stroke='#8A97A3' stroke-width='2.5'/><text x='258' y='38' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>판매상 1</text><path d='M218 56v14h34v-14h-6v5h-22v-5zM224 56v-8h22v8' fill='none' stroke='#8A97A3' stroke-width='3'/><path d='M264 56v14h34v-14h-6v5h-22v-5zM270 56v-8h22v8' fill='none' stroke='#8A97A3' stroke-width='3'/><rect x='332' y='14' width='124' height='66' fill='#161d25' stroke='#8A97A3' stroke-width='2.5'/><text x='394' y='38' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>판매상 2</text><path d='M354 56v14h34v-14h-6v5h-22v-5zM360 56v-8h22v8' fill='none' stroke='#8A97A3' stroke-width='3'/><path d='M400 56v14h34v-14h-6v5h-22v-5zM406 56v-8h22v8' fill='none' stroke='#8A97A3' stroke-width='3'/><rect x='468' y='14' width='124' height='66' fill='#161d25' stroke='#8A97A3' stroke-width='2.5'/><text x='530' y='38' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>판매상 3</text><path d='M490 56v14h34v-14h-6v5h-22v-5zM496 56v-8h22v8' fill='none' stroke='#8A97A3' stroke-width='3'/><path d='M536 56v14h34v-14h-6v5h-22v-5zM542 56v-8h22v8' fill='none' stroke='#8A97A3' stroke-width='3'/><rect x='4' y='144' width='140' height='44' fill='#161d25' stroke='#FFCB05' stroke-width='2.5'/><text x='74' y='174' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>가구 공장</text><path d='M144 166H176' stroke='#FFCB05' stroke-width='3'/><rect x='176' y='104' width='196' height='96' fill='#2e2a18' stroke='#FFCB05' stroke-width='2.5'/><text x='274' y='130' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>미국 창고</text><path d='M190 148v14h34v-14h-6v5h-22v-5zM196 148v-8h22v8' fill='none' stroke='#FFCB05' stroke-width='3'/><path d='M190 176v14h34v-14h-6v5h-22v-5zM196 176v-8h22v8' fill='none' stroke='#FFCB05' stroke-width='3'/><path d='M233 148v14h34v-14h-6v5h-22v-5zM239 148v-8h22v8' fill='none' stroke='#FFCB05' stroke-width='3'/><path d='M233 176v14h34v-14h-6v5h-22v-5zM239 176v-8h22v8' fill='none' stroke='#FFCB05' stroke-width='3'/><path d='M276 148v14h34v-14h-6v5h-22v-5zM282 148v-8h22v8' fill='none' stroke='#FFCB05' stroke-width='3'/><path d='M276 176v14h34v-14h-6v5h-22v-5zM282 176v-8h22v8' fill='none' stroke='#FFCB05' stroke-width='3'/><path d='M319 148v14h34v-14h-6v5h-22v-5zM325 148v-8h22v8' fill='none' stroke='#FFCB05' stroke-width='3'/><path d='M319 176v14h34v-14h-6v5h-22v-5zM325 176v-8h22v8' fill='none' stroke='#FFCB05' stroke-width='3'/><path d='M372 152L420 118' stroke='#5B9BD5' stroke-width='3'/><rect x='420' y='104' width='176' height='28' fill='#161d25' stroke='#5B9BD5' stroke-width='2.5'/><text x='508' y='126' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>판매상 1 주문</text><path d='M372 152L420 152' stroke='#5B9BD5' stroke-width='3'/><rect x='420' y='138' width='176' height='28' fill='#161d25' stroke='#5B9BD5' stroke-width='2.5'/><text x='508' y='160' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>판매상 2 주문</text><path d='M372 152L420 186' stroke='#5B9BD5' stroke-width='3'/><rect x='420' y='172' width='176' height='28' fill='#161d25' stroke='#5B9BD5' stroke-width='2.5'/><text x='508' y='194' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>판매상 3 주문</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "g",
+   "n": "대형 배송망",
+   "d": "창고 면적 11.3 mil 제곱피트. 큰 가구를 보관하고 집까지 보내는 망",
+   "g": {
+    "t": "fw",
+    "s": [
+     "컨테이너|연 35,000개 이상",
+     "창고|5개국 35곳",
+     "!소비자 집|미국 90%에 평균 3일"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "판매자와 구매자",
+   "d": "한쪽이 늘면 다른 쪽도 들어오는 장터라 처음부터 둘을 모으기 어려움",
+   "g": {
+    "t": "cy",
+    "s": [
+     "판매자 증가",
+     "상품 증가",
+     "구매자 증가",
+     "거래 증가"
+    ]
+   }
+  },
+  {
+   "t": "약한 곳",
+   "c": "b",
+   "n": "아마존 물류",
+   "d": "외부 기업도 아마존 배송망을 쓰게 되면 배송 요금 경쟁 가능",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2026.35,
+      "26년 5월",
+      "외부 기업에 개방"
+     ],
+     [
+      2026.8,
+      "26년 10월",
+      "대형화물 라벨"
+     ],
+     [
+      2027.1,
+      "27년 초",
+      "대형품 요금 예정",
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "장터 거래액에서 외부 판매자 비중, 최근 12개월",
+   "u": "%",
+   "k": "line",
+   "x": [
+    "3Q22",
+    "4Q22",
+    "1Q23",
+    "2Q23",
+    "3Q23",
+    "4Q23",
+    "1Q24",
+    "2Q24",
+    "3Q24",
+    "4Q24",
+    "1Q25",
+    "2Q25",
+    "3Q25",
+    "4Q25",
+    "1Q26",
+    "2Q26",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "외부 판매자",
+     [
+      45.5,
+      49.7,
+      51.5,
+      53.4,
+      54.0,
+      53.7,
+      54.0,
+      52.1,
+      51.5,
+      51.7,
+      51.8,
+      52.7,
+      53.1,
+      54.0,
+      54.6,
+      55.2,
+      55.9
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "ch",
+   "h": "소비자 집까지 배송해 주고 받은 분기 매출",
+   "u": "mil USD",
+   "k": "bar",
+   "x": [
+    "1Q24",
+    "2Q24",
+    "3Q24",
+    "4Q24",
+    "1Q25",
+    "2Q25",
+    "3Q25",
+    "4Q25",
+    "1Q26",
+    "2Q26",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "최종 배송",
+     [
+      40,
+      52,
+      47,
+      57,
+      49,
+      54,
+      61,
+      81,
+      69,
+      70,
+      75
+     ]
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1857816/000185781626000018/gct-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1857816/000162828026070475/gct-20260930.htm",
+  "https://www.supplychaindive.com/"
+ ],
+ "memo": "최종 배송 매출은 회사가 분류를 바꾼 2024년부터의 새 기준. 4분기는 연간에서 9개월 누계를 뺀 값. 창고 수는 2025년 말 기준."
+}

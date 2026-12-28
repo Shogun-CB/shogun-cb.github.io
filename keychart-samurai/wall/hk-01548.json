@@ -1,0 +1,125 @@
+{
+ "h": "AI 신약 회사가 단백질 제작을 맡기는 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "y",
+   "n": "유전자 합성",
+   "d": "트위스트가 싼 유전자를 대량 생산해 값 경쟁이 심함",
+   "g": {
+    "t": "br",
+    "h": "1H26 매출 (mil USD)",
+    "r": [
+     [
+      "젠스크립트",
+      315,
+      "315",
+      "y"
+     ],
+     [
+      "트위스트",
+      229,
+      "229",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "며칠 안의 결과",
+   "d": "유전자, 단백질, 시험을 한곳에서 이어서 처리",
+   "k": 1,
+   "g": {
+    "t": "sv",
+    "h": 170,
+    "g": "<circle cx='90' cy='70' r='44' fill='#2b3a48' stroke='#5B9BD5' stroke-width='4'/><text x='90' y='78' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>서열</text><path d='M140 70H176M166 60L178 70L166 80' fill='none' stroke='#fff' stroke-width='4'/><rect x='184' y='30' width='226' height='80' fill='#2b2519' stroke='#ED7D31' stroke-width='4'/><text x='297' y='62' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>유전자·단백질</text><text x='297' y='94' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>성능 시험</text><path d='M416 70H452M442 60L454 70L442 80' fill='none' stroke='#fff' stroke-width='4'/><circle cx='510' cy='70' r='48' fill='#2b3a48' stroke='#7ED0A2' stroke-width='4'/><text x='510' y='78' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>데이터</text><text x='297' y='152' fill='#ED7D31' font-size='26' font-weight='800' text-anchor='middle'>4~7일, 트위스트는 2주 이상</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "단백질 대량 생산",
+   "d": "하루 4,000개 이상, 2026년 말 두 배와 2027년 말 10배 계획",
+   "g": {
+    "t": "st",
+    "s": [
+     "7월 4,000개",
+     "연말 두 배",
+     "27년 말 10배"
+    ]
+   }
+  },
+  {
+   "t": "쌓인 고객",
+   "c": "g",
+   "n": "25만 명의 고객",
+   "d": "100개국 넘는 연구실이 유전자부터 주문하던 거래처",
+   "g": {
+    "t": "fw",
+    "s": [
+     "유전자 주문",
+     "단백질 주문",
+     "AI 신약 시험"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "생명과학과 트위스트 반기 매출",
+   "u": "mil USD",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "1H22",
+    "2H22",
+    "1H23",
+    "2H23",
+    "1H24",
+    "2H24",
+    "1H25",
+    "2H25",
+    "1H26"
+   ],
+   "L": [
+    [
+     "젠스크립트",
+     [
+      170,
+      179,
+      199,
+      206,
+      220,
+      230,
+      245,
+      271,
+      315
+     ]
+    ],
+    [
+     "트위스트",
+     [
+      104,
+      112,
+      124,
+      138,
+      157,
+      173,
+      189,
+      203,
+      229
+     ]
+    ]
+   ],
+   "s": "트위스트는 회사 전체. 9월 결산이라 분기 매출을 반기로 합산"
+  }
+ ],
+ "src": [
+  "https://www.xueqiu.com/2245571570/405301850",
+  "https://news.pedaily.cn/202610/571015.shtml"
+ ],
+ "memo": "걸리는 날짜와 생산 개수는 회사 설명."
+}

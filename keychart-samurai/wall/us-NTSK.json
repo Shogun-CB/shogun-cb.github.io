@@ -1,0 +1,174 @@
+{
+ "h": "회사 접속 전체를 맡기기 전에 넘어야 할 조건",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "위험 사이트 차단",
+   "d": "나쁜 주소 목록으로 막는 기능은 대부분의 보안 회사가 판매",
+   "g": {
+    "t": "gr",
+    "s": [
+     "지스케일러",
+     "팔로알토",
+     "시스코",
+     "클라우드플레어"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "자체 검사망",
+   "d": "접속이 모두 거쳐 가므로 가까운 곳에 검사 설비가 필요",
+   "g": {
+    "t": "gr",
+    "s": [
+     "120곳 넘음|데이터센터",
+     "약 80개|지역",
+     "1만 개 넘음|다른 망과 연결"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "접속 내용 판독",
+   "d": "앱마다 다른 화면과 계정을 해석해야 일부만 골라 차단 가능",
+   "g": {
+    "t": "sv",
+    "h": 186,
+    "g": "<text x='8' y='24' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='start'>주소만 볼 때</text><rect x='8' y='36' width='250' height='140' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><text x='133' y='82' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>챗지피티 접속</text><text x='133' y='118' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>전부 허용</text><text x='133' y='152' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>또는 전부 금지</text><text x='300' y='24' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='start'>내용까지 볼 때</text><rect x='300' y='36' width='292' height='140' fill='#2e2a18' stroke='#FFCB05' stroke-width='2'/><text x='316' y='74' fill='#fff' font-size='22' font-weight='800' text-anchor='start'>회사 계정</text><text x='576' y='74' fill='#6FB59A' font-size='22' font-weight='800' text-anchor='end'>허용</text><text x='316' y='116' fill='#fff' font-size='22' font-weight='800' text-anchor='start'>개인 계정</text><text x='576' y='116' fill='#5B9BD5' font-size='22' font-weight='800' text-anchor='end'>안내</text><text x='316' y='158' fill='#fff' font-size='22' font-weight='800' text-anchor='start'>고객 명단 첨부</text><text x='576' y='158' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='end'>차단</text>"
+   }
+  },
+  {
+   "t": "시간 소요",
+   "c": "g",
+   "n": "구매 전 시험",
+   "d": "영업사원 숙련에 1년, 고객 결정까지 시험 사용을 거침",
+   "g": {
+    "t": "st",
+    "s": [
+     "제품 소개",
+     "실제 접속으로 시험",
+     "경쟁 제품과 비교",
+     "1~3년 계약"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "독립 회사 위치",
+   "d": "컴퓨터 보안과 접속 보안을 함께 파는 대형 경쟁사 등장",
+   "g": {
+    "t": "fw",
+    "s": [
+     "크라우드스트라이크|지스케일러 인수",
+     "두 제품 묶음 판매",
+     "!가격 경쟁"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "분기 매출, 넷스코프와 지스케일러",
+   "u": "mil USD",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "1Q24",
+    "2Q24",
+    "3Q24",
+    "4Q24",
+    "1Q25",
+    "2Q25",
+    "3Q25",
+    "4Q25",
+    "1Q26",
+    "2Q26",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "넷스코프",
+     [
+      121,
+      130,
+      139,
+      148,
+      158,
+      171,
+      184,
+      196,
+      202,
+      221,
+      233
+     ]
+    ],
+    [
+     "지스케일러",
+     [
+      553,
+      593,
+      628,
+      648,
+      678,
+      719,
+      788,
+      816,
+      850,
+      898,
+      949
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "rw",
+   "h": "넷스코프 연 매출과 비교 기준",
+   "u": "bil USD",
+   "v": [
+    [
+     2023,
+     0.41
+    ],
+    [
+     2024,
+     0.54
+    ],
+    [
+     2025,
+     0.71
+    ],
+    [
+     2026,
+     0.9,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    25,
+    20,
+    15
+   ],
+   "ref": [
+    [
+     3.5,
+     "지스케일러 현재",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "넷스코프 연차보고서(2026-05-27)",
+  "넷스코프 2Q26 투자자 발표 자료",
+  "StockNow NASDAQ:NTSK 3Q26 어닝콜"
+ ],
+ "memo": "지스케일러 3Q25 이후 매출에는 레드카나리 인수분 포함."
+}

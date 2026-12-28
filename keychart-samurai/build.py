@@ -642,7 +642,7 @@ def info(c, d, out, root):
         rt = lambda v: None if v is None else round(v, 1)
         rows = [["매출", [won(q[1]) for q in col]], ["영업이익", [won(q[2]) for q in col]], ["순이익", [won(q[3]) for q in col]]]
         if m:
-            rows += [["PER", [None if q[3] is None else "적자" if q[3] <= 0 else rt(m / q[3]) for q in col]], ["PBR", [rt(v) for v in pbr]],
+            rows += [] if F.get("noper") else [["PER", [None if q[3] is None else "적자" if q[3] <= 0 else rt(m / q[3]) for q in col]], ["PBR", [rt(v) for v in pbr]],
                      ["PSR", [rt(m / q[1]) if q[1] else None for q in col]]]
             o["cap"] = round(m * K / 1e8)
         w = max(i for i in range(4) if any(x[1][i] is not None for x in rows)) + 1
@@ -672,6 +672,8 @@ def info(c, d, out, root):
         o["ha"] = H["asof"][2:7].replace("-", ".")
     op, rv = line([p for p in fin["points"] if qn(p[0]) is not None], 2, n), out["rev"]
     s = (out.get("deep") or {}).get("s") or {}
+    if c.get("hq"):
+        op = [a if a is not None else b for a, b in zip(op, out["x"])]
     o["o"] = s["opm"][:n] if s.get("opm") and len([v for v in s["opm"] if v is not None]) >= len([v for v in op if v is not None]) else [round(a / b * 100, 1) if a is not None and b else None for a, b in zip(op, rv)]
     g = fin.get("gpm")
     if g:
@@ -679,6 +681,8 @@ def info(c, d, out, root):
         for i, ch in enumerate(g[1], qn(g[0])):
             if ch != "." and 0 <= i < n:
                 v[i] = (ord(ch) - 0x400) / 2
+        if c.get("hq"):
+            v = [a if a is not None else b for a, b in zip(v, s.get("gmr") or s.get("gpm") or [None] * n)]
         o["g"] = v
     f = HERE / f"ev/{k.replace(':', '-')}.json"         # 주가 차트에 표시할 큰 사건
     if f.exists():
@@ -695,6 +699,9 @@ def company(c, d, px, inv, names, capex, today, old=None):
     n = max(qn(p[0]) for p in pts) + 1
     out = {"k": k, "name": c.get("name") or names[k][0], "desc": c.get("desc") or d["descKo"].get(k, ""), "cur": fin["cur"], "n": n,
            "rev": line(pts, 1, n), "third": c["third"], "g": c["g"], "img": c["img"], **({"ai": 1} if c.get("ai") else {}), **({"half": 1} if c.get("half") else {})}
+    old_q = read_json(f"hist/{k.replace(':', '-')}.json", {}).get("s", {}) if c.get("hq") else {}      # hq: 원자료에 빠진 옛 분기를 hist 의 매출·영업이익·GPM 으로 채운다
+    fill = lambda a, x: [v if v is not None else old_q.get(x, {}).get(ql(i)) for i, v in enumerate(a)]
+    out["rev"] = fill(out["rev"], "rev")
     if c["by"] == "deep":                # 분기 자료가 어닝사무라이에 없으면 deep/회사.json 의 stacks["seg"]·s 에서 읽는다
         o = json.loads((HERE / f"deep/{k.replace(':', '-')}.json").read_text(encoding="utf-8"))
         L = [(x[0], o["s"][x[1]]) for x in o["stacks"]["seg"]]
@@ -726,7 +733,7 @@ def company(c, d, px, inv, names, capex, today, old=None):
         out["sm"] = {"g": int(L[0][0] in ("일본", "일본 지역", "중국", "미국")), "y": int(year), **({"a": qn(c["sm0"])} if "sm0" in c else {}),
                      "u": {"매출총이익": "GPM", "조정 EBITDA": "조정 EBITDA 마진", "공헌이익": "공헌이익률"}.get(q.get("b"), "OPM"), "L": L}
     if c["third"] == "opi":
-        out["x"] = line(pts, 2, n)
+        out["x"] = fill(line(pts, 2, n), "op")
     elif c["third"] == "ord":
         o = d["ord"][k]
         out["x"] = line(o["pts"], next(i for i, x in enumerate(o["names"]) if x.startswith("수주잔고")) + 1, n)
@@ -804,6 +811,10 @@ def main():
     keys = {c["k"] for c in cfg}
     today = datetime.now(KST).date().isoformat()
     d, px = load_es(keys | PEERS), load_px(keys | PEERS)
+    for k, x in read_json("info/fix.json", {}).items():      # 원자료의 연간 칸이 틀린 회사. 원자료의 직전 결산이 "was" 와 달라지면 저절로 꺼진다
+        F = d["ann"].get(k)
+        if k in keys and (F["y"][0][0] if F and F.get("y") else None) == x["was"]:
+            d["ann"][k] = {**(F or {}), **x["ann"]}
     names = {}
     for r in d["rows"]:
         k = f"{r[9]}:{r[1]}"
