@@ -14,7 +14,7 @@ concurrency:
 jobs:
   security:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -35,16 +35,17 @@ jobs:
       - name: 올리기
         if: always() && steps.up.outcome != 'skipped'
         run: |
-          git add tech-samurai/security.json
+          F="tech-samurai/security.json tech-samurai/security_ok.json"
+          git add $F
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           for i in 1 2 3; do
-            cp tech-samurai/security.json /tmp/security.json
+            cp $F /tmp/
             git commit -qm "테크사무라이: 보안 자료 갱신"
             git push -q origin HEAD:$GITHUB_REF_NAME && exit 0
             git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
-            cp /tmp/security.json tech-samurai/security.json
-            git add tech-samurai/security.json
+            cp /tmp/security.json /tmp/security_ok.json tech-samurai/
+            git add $F
           done
           exit 1
