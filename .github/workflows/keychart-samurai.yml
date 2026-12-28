@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["keychart-samurai/build.py", "keychart-samurai/template.html", "keychart-samurai/companies.json", "keychart-samurai/deep/**", "keychart-samurai/eye/**", "keychart-samurai/base/**", "keychart-samurai/key.js", "keychart-samurai/story/**", "keychart-samurai/hist/**", "keychart-samurai/root/**", "keychart-samurai/info/**", "keychart-samurai/ev/**", "keychart-samurai/moat/**", "keychart-samurai/mk1/**", ".github/workflows/keychart-samurai.yml"]
+    paths: ["keychart-samurai/build.py", "keychart-samurai/template.html", "keychart-samurai/companies.json", "keychart-samurai/deep/**", "keychart-samurai/eye/**", "keychart-samurai/base/**", "keychart-samurai/key.js", "keychart-samurai/story/**", "keychart-samurai/hist/**", "keychart-samurai/root/**", "keychart-samurai/info/**", "keychart-samurai/ev/**", "keychart-samurai/moat/**", "keychart-samurai/mk1/**", "keychart-samurai/path/**", "keychart-samurai/mcap.py", "keychart-samurai/mcap/**", ".github/workflows/keychart-samurai.yml"]
 permissions:
   contents: write
 concurrency:
@@ -21,6 +21,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.ref_name }}
+      - name: 피어 시가총액
+        continue-on-error: true
+        timeout-minutes: 8
+        run: python3 -u keychart-samurai/mcap.py
       - name: 만들기
         run: python3 -u keychart-samurai/build.py
       - name: 올리기
@@ -30,10 +34,12 @@ jobs:
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          cp $D/data/mcap.json /tmp/mcap.json 2>/dev/null || true
           for i in 1 2 3 4; do
             git commit -qm "키차트사무라이: 자료 갱신"
             git push -q origin HEAD:$GITHUB_REF_NAME && exit 0
             git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
+            cp /tmp/mcap.json $D/data/mcap.json 2>/dev/null || true
             python3 -u $D/build.py       # 그 사이 화면이 바뀌었으면 새 화면으로 다시 만든다
             git add $D/data $D/index.html
             if git diff --cached --quiet; then exit 0; fi

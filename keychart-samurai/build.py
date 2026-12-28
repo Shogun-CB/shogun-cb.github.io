@@ -6,6 +6,7 @@
 """
 import io
 import json
+import math
 import re
 import sys
 import time
@@ -757,6 +758,8 @@ def company(c, d, px, inv, names, capex, today, old=None):
             out["deep"]["mkt"].update({x: e.pop(x) for x in ("n", "h", "path") if x in e})
         if (HERE / f"root/{k.replace(':', '-')}.json").exists():   # 창업 이야기·경영진·경쟁사가 누구인지
             out["deep"]["root"] = {x: v for x, v in json.loads((HERE / f"root/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x != "src"}
+        if (HERE / f"path/{k.replace(':', '-')}.json").exists():   # 창업 전에 하던 일과 회사가 걸어온 길
+            out["deep"]["path"] = {x: v for x, v in json.loads((HERE / f"path/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo")}
         if (HERE / f"moat/{k.replace(':', '-')}.json").exists():   # 핵심 경쟁력
             out["deep"]["moat"] = {x: v for x, v in json.loads((HERE / f"moat/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x != "src"}
         if (HERE / f"mk1/{k.replace(':', '-')}.json").exists():   # 시장이 보는 지표 하나와 그 10년
@@ -765,6 +768,31 @@ def company(c, d, px, inv, names, capex, today, old=None):
             out["deep"]["base"] = json.loads((HERE / f"base/{k.replace(':', '-')}.json").read_text(encoding="utf-8"))
         out["deep"]["inf"] = info(c, d, out, out["deep"].get("root"))
     return out
+
+
+CH = "".join(chr(i) for i in range(35, 126) if chr(i) not in "\\<&")      # 88자
+
+
+def caps(cos):
+    """피어 시가총액(mcap.py 가 만든 주별 억 원)을 로그 눈금 두 글자로 줄여 담는다."""
+    try:
+        m = json.loads((HERE / "data/mcap.json").read_text(encoding="utf-8"))
+        peers = json.loads((HERE / "mcap/peers.json").read_text(encoding="utf-8"))
+    except FileNotFoundError:
+        return None
+    use, n = {}, len(CH) ** 2 - 1
+    for c in cos:
+        L = [p for p in peers.get(c["k"], []) if p[0] in m["s"]]
+        c.pop("pe", None)
+        if L and c["k"] in m["s"]:
+            c["pe"] = L
+            for k in [c["k"]] + [p[0] for p in L]:
+                i0, w = m["s"][k]
+                v = [x for x in w if x]
+                lo, hi = math.log(min(v)), math.log(max(v)) + 1e-9
+                q = [None if not x else round((math.log(x) - lo) / (hi - lo) * n) for x in w]
+                use[k] = [i0, round(lo, 5), round(hi, 5), "".join("  " if x is None else CH[x // len(CH)] + CH[x % len(CH)] for x in q)]
+    return {"w0": m["w0"], "s": use}
 
 
 def main():
@@ -839,7 +867,7 @@ def main():
     global YR
     YR = 4
     dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
-    site = dump({"day": today, "cos": cos})
+    site = dump({"day": today, "cos": cos, "cap": caps(cos)})
     (HERE / "data/inv.json").write_text(json.dumps(inv, ensure_ascii=False, indent=0), encoding="utf-8")
     (HERE / "data/px.json").write_text(json.dumps(book, separators=(",", ":")), encoding="utf-8")
     (HERE / "data/eps.json").write_text(json.dumps(eps, separators=(",", ":")), encoding="utf-8")
