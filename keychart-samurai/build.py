@@ -808,11 +808,56 @@ def caps(cos):
     return {"w0": m["w0"], "s": use}
 
 
+def peer_fin(cos, d):
+    """시가총액을 견주는 회사들의 최근 12개월 매출·영업이익(억 원). 어닝사무라이에 없는 곳은 mcap/fin.json 에서 읽는다."""
+    own, out, won = read_json("mcap/fin.json", {}), {}, d["fx"]["KRW"]
+
+    def qi(s):                                              # 1Q16 = 0, 반기는 그 반기의 마지막 분기
+        y, n = (int(s[2:]) - 16) * 4, int(s[0])
+        return y + (n - 1 if s[1] == "Q" else n * 2 - 1)
+
+    def rate(cur, i):
+        m = f"{2016 + i // 4}-{(i % 4 + 1) * 3:02d}"
+        return won.get(m, 0) if cur == "USD" else won.get(m, 0) / fx if (fx := d["fx"].get(cur, {}).get(m)) else 0
+
+    def one(k):
+        z, r = own.get(k), []
+        if z is None:
+            F = d["fin"].get(k)
+            if not F:
+                return None
+            z = {"cur": F["cur"], "pts": [q for q in F["points"] if re.fullmatch(r"[1-4]Q\d\d|[12]H\d\d", q[0])]}
+        if "ttm" in z:
+            P = [(qi(q), a, b, [rate(z["cur"], qi(q) - j) for j in range(4)]) for q, a, b in z["ttm"]]
+            P = [(i, a, b, sum(w) / 4 if all(w) else rate(z["cur"], i)) for i, a, b, w in P]
+            r = [[i, a * w, None if b is None else b * w] for i, a, b, w in P if w]
+        else:
+            M, half = {qi(q[0]): q for q in z["pts"]}, any(q[0][1] == "H" for q in z["pts"])
+            for i in sorted(M):
+                L = [i - j for j in (range(0, 4, 2) if half else range(4))]
+                if all(j in M and M[j][1] is not None and rate(z["cur"], j) for j in L):
+                    ok = all(M[j][2] is not None for j in L)
+                    r.append([i, sum(M[j][1] * rate(z["cur"], j) for j in L), sum(M[j][2] * rate(z["cur"], j) for j in L) if ok else None])
+        g = lambda v: None if v is None else (round(v / 1e8) if abs(v) >= 1e11 else round(v / 1e8, 1))
+        return [[i, g(a), g(b)] for i, a, b in r if i >= 3] or None
+
+    for c in cos:
+        if c.get("pe"):
+            for k in [c["k"]] + [p[0] for p in c["pe"]]:
+                if k not in out:
+                    out[k] = one(k)
+            c["pe"] = [p for p in c["pe"] if out[p[0]]] if out[c["k"]] else []
+            if not c["pe"]:
+                del c["pe"]
+    return {k: v for k, v in out.items() if v}
+
+
 def main():
     cfg = read_json("companies.json", [])
     keys = {c["k"] for c in cfg}
     today = datetime.now(KST).date().isoformat()
-    d, px = load_es(keys | PEERS), load_px(keys | PEERS)
+    more = {p[0] for v in read_json("mcap/peers.json", {}).values() for p in v}
+    d, px = load_es(keys | PEERS | more), load_px(keys | PEERS)
     for k, x in read_json("info/fix.json", {}).items():      # 원자료의 연간 칸이 틀린 회사. 원자료의 직전 결산이 "was" 와 달라지면 저절로 꺼진다
         F = d["ann"].get(k)
         if k in keys and (F["y"][0][0] if F and F.get("y") else None) == x["was"]:
@@ -884,7 +929,8 @@ def main():
     global YR
     YR = 4
     dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
-    site = dump({"day": today, "cos": cos, "cap": caps(cos)})
+    cap = caps(cos)
+    site = dump({"day": today, "cos": cos, "cap": cap, "pf": peer_fin(cos, d)})
     (HERE / "data/inv.json").write_text(json.dumps(inv, ensure_ascii=False, indent=0), encoding="utf-8")
     (HERE / "data/px.json").write_text(json.dumps(book, separators=(",", ":")), encoding="utf-8")
     (HERE / "data/eps.json").write_text(json.dumps(eps, separators=(",", ":")), encoding="utf-8")
