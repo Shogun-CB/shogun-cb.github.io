@@ -1,0 +1,152 @@
+{
+ "h": "얇은 컵 감속기를 오래 쓰게 만들기 어려운 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "원리 특허",
+   "d": "1955년 출원한 미국 발명, 지금은 누구나 같은 원리 사용 가능",
+   "g": {
+    "t": "fw",
+    "s": [
+     "미국 발명|1955년 출원",
+     "특허 만료",
+     "!중국 회사도 제작"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "안 깨지는 컵",
+   "d": "모터 한 바퀴에 얇은 쇠 컵이 두 번씩 휨, 약하면 금이 감",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<circle cx='88' cy='96' r='66' fill='none' stroke='#8A97A3' stroke-width='5'/><ellipse cx='88' cy='96' rx='60' ry='45' fill='none' stroke='#FFCB05' stroke-width='6' transform='rotate(0 88 96)'/><circle cx='148' cy='96' r='10' fill='#ED7D31'/><text x='88' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>시작</text><text x='88' y='192' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>벌어짐</text><line x1='164' y1='96' x2='216' y2='96' stroke='#FFCB05' stroke-width='4'/><path d='M210 86 L224 96 L210 106' fill='none' stroke='#FFCB05' stroke-width='4'/><circle cx='300' cy='96' r='66' fill='none' stroke='#8A97A3' stroke-width='5'/><ellipse cx='300' cy='96' rx='60' ry='45' fill='none' stroke='#FFCB05' stroke-width='6' transform='rotate(90 300 96)'/><circle cx='345' cy='96' r='10' fill='#ED7D31'/><text x='300' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>반의반 바퀴</text><text x='300' y='192' fill='#5B9BD5' font-size='23' font-weight='800' text-anchor='middle'>오므라듦</text><line x1='376' y1='96' x2='428' y2='96' stroke='#FFCB05' stroke-width='4'/><path d='M422 86 L436 96 L422 106' fill='none' stroke='#FFCB05' stroke-width='4'/><circle cx='512' cy='96' r='66' fill='none' stroke='#8A97A3' stroke-width='5'/><ellipse cx='512' cy='96' rx='60' ry='45' fill='none' stroke='#FFCB05' stroke-width='6' transform='rotate(180 512 96)'/><circle cx='572' cy='96' r='10' fill='#ED7D31'/><text x='512' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>반 바퀴</text><text x='512' y='192' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>다시 벌어짐</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "주문 제작",
+   "d": "고객 장비에 맞춰 따로 만드는 부품, 한 번 채택되면 그 장비와 함께 판매",
+   "g": {
+    "t": "st",
+    "s": [
+     "장비 설계",
+     "전용 감속기 주문",
+     "시험",
+     "!장비에 채택"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "b",
+   "n": "로봇 손 크기",
+   "d": "사람 모양 로봇은 관절이 작아 더 작고 가벼운 부품 필요",
+   "g": {
+    "t": "ph",
+    "s": [
+     [
+      "6324-hand",
+      "로봇 손가락",
+      1
+     ],
+     [
+      "6324-unit",
+      "조립한 감속기",
+      0,
+      1
+     ],
+     [
+      "6324-card",
+      "속 부품",
+      0,
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "g",
+   "n": "중국 시장",
+   "d": "중국 리더드라이브가 자국에서 2위에서 1위로 올라섬",
+   "g": {
+    "t": "br",
+    "h": "리더드라이브 중국 점유율 (%)",
+    "r": [
+     [
+      "2021년",
+      25,
+      "25%, 2위",
+      "b"
+     ],
+     [
+      "2025년",
+      28,
+      "28%, 1위",
+      "y"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "하모닉드라이브 설비투자와 연구개발비",
+   "u": "bil JPY",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "L": [
+    [
+     "설비투자",
+     [
+      23.9,
+      7.9,
+      2.0,
+      5.7,
+      9.2,
+      5.0,
+      3.8,
+      4.8
+     ]
+    ],
+    [
+     "연구개발비",
+     [
+      2.5,
+      2.2,
+      2.4,
+      3.0,
+      3.3,
+      3.6,
+      3.8,
+      4.0
+     ]
+    ]
+   ],
+   "s": "3월 결산"
+  }
+ ],
+ "src": [
+  "EDINET 유가증권보고서 S100YBHC, S100VZ4X, S100TR1D, S100QZUN, S100ODS8, S100LOPK, S100IZNT, S100G5TW",
+  "https://patents.google.com/patent/US2906143",
+  "https://caifuhao.eastmoney.com/news/20260425202016070529320"
+ ],
+ "memo": "리더드라이브 점유율 25%(2021)와 28%(2025)는 서로 다른 글을 검색 결과로만 확인, 60% 넘는다는 증권사 자료도 있어 기준이 제각각. 특허 만료일은 직접 확인 못함(1955년 출원·1959년 등록이라 기간상 만료). 회사의 새 중기계획(2026~2030)에 매출 목표가 있는지 못 찾았고 세계 시장 크기도 믿을 출처가 없어 매출 전망 차트는 뺌."
+}

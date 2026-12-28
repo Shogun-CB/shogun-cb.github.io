@@ -1,0 +1,210 @@
+{
+ "h": "제리스 약을 베끼기 까다로운 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "옛 성분",
+   "d": "오래된 곰팡이약에서 한쪽 모양만 골라낸 성분",
+   "g": {
+    "t": "fw",
+    "s": [
+     "케토코나졸|옛 곰팡이약",
+     "!레코를레브|21년 12월 허가"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "복제약 재판",
+   "d": "다섯 회사를 제소, 재판 중에는 복제약 허가 정지",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2026.15,
+      "26년 2월",
+      "첫 소송"
+     ],
+     [
+      2028.85,
+      "28년 11월",
+      "재판 예정"
+     ],
+     [
+      2040.2,
+      "2040년 3월",
+      "특허 만료",
+      1
+     ]
+    ],
+    "b": [
+     [
+      2026.15,
+      2028.65,
+      "최장 30개월",
+      "g"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "물 없는 주사약",
+   "d": "물에서 굳는 성분을 다른 액체에 녹여 두는 기술",
+   "g": {
+    "t": "sv",
+    "h": 182,
+    "g": "<text x='135' y='22' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>물에 녹인 약</text><text x='465' y='22' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>제리스, 물 없는 용액</text><path d='M60 40h150v100h-150z' stroke='#5B9BD5' stroke-width='3' fill='#1b2f42' /><path d='M390 40h150v100h-150z' stroke='#FFCB05' stroke-width='3' fill='#161d25' /><circle cx='98' cy='118' r='9' fill='#ED7D31' stroke='none' stroke-width='0'/><circle cx='112' cy='106' r='9' fill='#ED7D31' stroke='none' stroke-width='0'/><circle cx='126' cy='120' r='9' fill='#ED7D31' stroke='none' stroke-width='0'/><circle cx='140' cy='108' r='9' fill='#ED7D31' stroke='none' stroke-width='0'/><circle cx='154' cy='121' r='9' fill='#ED7D31' stroke='none' stroke-width='0'/><circle cx='121' cy='94' r='9' fill='#ED7D31' stroke='none' stroke-width='0'/><circle cx='136' cy='92' r='9' fill='#ED7D31' stroke='none' stroke-width='0'/><circle cx='108' cy='124' r='9' fill='#ED7D31' stroke='none' stroke-width='0'/><circle cx='147' cy='98' r='9' fill='#ED7D31' stroke='none' stroke-width='0'/><circle cx='410' cy='58' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='410' cy='80' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='410' cy='102' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='410' cy='124' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='432' cy='58' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='432' cy='80' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='432' cy='102' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='432' cy='124' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='454' cy='58' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='454' cy='80' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='454' cy='102' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='454' cy='124' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='476' cy='58' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='476' cy='80' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='476' cy='102' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='476' cy='124' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='498' cy='58' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='498' cy='80' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='498' cy='102' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='498' cy='124' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='520' cy='58' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='520' cy='80' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='520' cy='102' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='520' cy='124' r='6' fill='#FFCB05' stroke='none' stroke-width='0'/><text x='135' y='170' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>서로 엉겨 굳음</text><text x='465' y='170' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>바로 쏘는 주사</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "작은 시장",
+   "c": "y",
+   "n": "찾기 힘든 환자",
+   "d": "미국 환자 25,000명, 셋 중 둘은 수술로 완치",
+   "g": {
+    "t": "wf",
+    "h": "쿠싱증후군 환자의 치료",
+    "p": [
+     [
+      "수술로 완치",
+      67,
+      "x"
+     ],
+     [
+      "약이 필요",
+      33,
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "못 막는 곳",
+   "c": "b",
+   "n": "다른 쿠싱 약",
+   "d": "성분이 다른 약은 레코를레브 특허와 무관하게 판매",
+   "g": {
+    "t": "gr",
+    "s": [
+     "이스투리사|레코르다티",
+     "코르럼|코셉트",
+     "코르럼 복제약|테바",
+     "케토코나졸|허가 외 처방"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "제리스 제품별 특허와 독점 기간",
+   "y": [
+    2020,
+    2044.8
+   ],
+   "r": [
+    [
+     "레코를레브 독점",
+     "희귀약",
+     2022,
+     2028.99,
+     "28년 12월까지",
+     "b"
+    ],
+    [
+     "레코를레브 특허",
+     "쿠싱 약",
+     2022,
+     2040.2,
+     "재판 중, 2040년까지",
+     "o"
+    ],
+    [
+     "지보크 특허",
+     "저혈당 주사",
+     2020,
+     2036,
+     "2036년까지",
+     "y"
+    ],
+    [
+     "주 1회 갑상선 주사",
+     "허가 전",
+     2026.97,
+     2043.8,
+     "2043년까지",
+     "p"
+    ]
+   ]
+  },
+  {
+   "t": "rw",
+   "h": "제리스 연매출과 2030년 회사 목표",
+   "u": "mil USD",
+   "v": [
+    [
+     2018,
+     0.1
+    ],
+    [
+     2019,
+     1.6
+    ],
+    [
+     2020,
+     20
+    ],
+    [
+     2021,
+     49
+    ],
+    [
+     2022,
+     110
+    ],
+    [
+     2023,
+     164
+    ],
+    [
+     2024,
+     203
+    ],
+    [
+     2025,
+     292
+    ],
+    [
+     2026,
+     400,
+     1
+    ]
+   ],
+   "to": 2032,
+   "gr": [
+    30,
+    25,
+    15
+   ],
+   "ref": [
+    [
+     1000,
+     "30년 회사 목표",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000016/xers-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000117/xers-20260930.htm",
+  "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000114/exh991q32026earningsrelease.htm",
+  "https://biospace.com/press-releases/recordati-first-nine-months-2026-net-revenue-7-5-ebitda-7-7-adjusted-net-income-6-4"
+ ],
+ "memo": "핵심 장벽인 물 없는 주사약 기술은 지보크와 갑상선 주사에 해당하고, 지금 매출이 큰 레코를레브는 특허와 재판이 보호. 30개월 정지 종료 시점은 첫 소송일로 계산. 재판 28년 11월은 잠정 일정. 지보크 띠의 시작은 차트 시작 연도에 맞춤."
+}

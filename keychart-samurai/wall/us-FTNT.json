@@ -1,0 +1,188 @@
+{
+ "h": "깔린 방화벽을 바꾸기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "클라우드 우회로",
+   "d": "장비 없이 인터넷 쪽에서 걸러 주는 지스케일러의 매출 증가",
+   "g": {
+    "t": "ln",
+    "h": "지스케일러 매출",
+    "u": "bil USD",
+    "x": [
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "L": [
+     [
+      "지스케일러",
+      [
+       0.43,
+       0.67,
+       1.1,
+       1.6,
+       2.2,
+       2.7,
+       3.4
+      ],
+      "b"
+     ]
+    ],
+    "z": 1
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "허용 규칙 옮기기",
+   "d": "누구를 들이고 막을지 정한 규칙 수천 개를 하나씩 다시 맞추는 일",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<text x='100' y='24' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>쓰던 방화벽</text><text x='500' y='24' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>다른 회사 방화벽</text><rect x='12' y='40' width='176' height='14' fill='#22303d' stroke='#8A97A3' stroke-width='1' rx='0'/><rect x='12' y='62' width='176' height='14' fill='#22303d' stroke='#8A97A3' stroke-width='1' rx='0'/><rect x='12' y='84' width='176' height='14' fill='#22303d' stroke='#8A97A3' stroke-width='1' rx='0'/><rect x='12' y='106' width='176' height='14' fill='#22303d' stroke='#8A97A3' stroke-width='1' rx='0'/><rect x='12' y='128' width='176' height='14' fill='#22303d' stroke='#8A97A3' stroke-width='1' rx='0'/><rect x='412' y='40' width='176' height='14' fill='#3a3410' stroke='#FFCB05' stroke-width='1' rx='0'/><rect x='412' y='62' width='176' height='14' fill='#3a3410' stroke='#FFCB05' stroke-width='1' rx='0'/><rect x='412' y='84' width='176' height='14' fill='#3a2115' stroke='#ED7D31' stroke-width='1' rx='0'/><rect x='412' y='106' width='176' height='14' fill='#3a3410' stroke='#FFCB05' stroke-width='1' rx='0'/><rect x='412' y='128' width='176' height='14' fill='#3a2115' stroke='#ED7D31' stroke-width='1' rx='0'/><path d='M204 47h190m-11-9l11 9-11 9' stroke='#FFCB05' stroke-width='4' fill='none'/><path d='M204 69h190m-11-9l11 9-11 9' stroke='#FFCB05' stroke-width='4' fill='none'/><path d='M204 91h74' stroke='#ED7D31' stroke-width='3' stroke-dasharray='6 6'/><path d='M293 84l14 14m0-14l-14 14' stroke='#ED7D31' stroke-width='5' fill='none'/><path d='M204 113h190m-11-9l11 9-11 9' stroke='#FFCB05' stroke-width='4' fill='none'/><path d='M204 135h74' stroke='#ED7D31' stroke-width='3' stroke-dasharray='6 6'/><path d='M293 128l14 14m0-14l-14 14' stroke='#ED7D31' stroke-width='5' fill='none'/><text x='300' y='186' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>중견 회사도 옮기는 데 8~14주</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "대리점 길",
+   "d": "매출 대부분이 총판과 재판매 회사를 거침, 새 대리점은 교육만 몇 달",
+   "g": {
+    "t": "fw",
+    "s": [
+     "포티넷|100여 개국 판매",
+     "!총판 6곳|받을 돈의 67%",
+     "재판매 회사|설치·교육",
+     "고객 회사"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "뚫린 이력",
+   "d": "실제 공격에 쓰여 미국 정부가 목록에 올린 포티넷 약점, 2026년 7월까지",
+   "g": {
+    "t": "gr",
+    "s": [
+     "!약점 28건|미국 정부 집계",
+     "고치는 파일을|바로 설치해야 안전"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "앞으로 받을 구독·계약 잔액, 포티넷",
+   "u": "bil USD",
+   "k": "bar",
+   "x": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "포티넷",
+     [
+      1.7,
+      2.1,
+      2.6,
+      3.5,
+      4.7,
+      5.8,
+      6.4,
+      7.2
+     ]
+    ]
+   ],
+   "s": "이미 계약했고 아직 매출로 안 잡힌 금액"
+  },
+  {
+   "t": "rw",
+   "h": "매출과 팔로알토의 지금 매출",
+   "u": "bil USD",
+   "v": [
+    [
+     2016,
+     1.3
+    ],
+    [
+     2017,
+     1.5
+    ],
+    [
+     2018,
+     1.8
+    ],
+    [
+     2019,
+     2.2
+    ],
+    [
+     2020,
+     2.6
+    ],
+    [
+     2021,
+     3.3
+    ],
+    [
+     2022,
+     4.4
+    ],
+    [
+     2023,
+     5.3
+    ],
+    [
+     2024,
+     6.0
+    ],
+    [
+     2025,
+     6.8
+    ],
+    [
+     2026,
+     8.2,
+     1
+    ]
+   ],
+   "to": 2032,
+   "gr": [
+    15,
+    10
+   ],
+   "ref": [
+    [
+     11.5,
+     "팔로알토 지금",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000007/ftnt-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1262039/000126203926000027/ftnt-20260930.htm",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001262039.json",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001713683.json",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
+  "https://www.bleepingcomputer.com/news/security/cisa-warns-feds-to-patch-exploited-fortinet-fortisandbox-flaws-by-sunday/"
+ ],
+ "memo": "교체 8~14주는 컨설팅 회사 글을 검색 결과 요약으로 확인. 약점 28건은 2026년 7월 기사 기준. 팔로알토는 7월 결산(2026년 7월). 2026년 매출은 화면의 전망값 환산. 증권거래위원회·EDINET 밖의 주소는 페이지를 직접 열지 못하고 검색 결과로만 본 것."
+}

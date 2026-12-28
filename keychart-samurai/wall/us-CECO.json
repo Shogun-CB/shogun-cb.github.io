@@ -1,0 +1,170 @@
+{
+ "h": "가스터빈 배기 설비를 맡을 곳이 적은 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "특허",
+   "d": "회사도 특허가 사업에 중요하지 않다고 설명",
+   "g": {
+    "t": "fw",
+    "s": [
+     "비슷한 설비 제작",
+     "!특허로는 못 막음"
+    ]
+   }
+  },
+  {
+   "t": "낮은 장벽",
+   "c": "b",
+   "n": "공장",
+   "d": "만드는 일은 하청을 많이 써서 공장에 드는 돈이 적음",
+   "g": {
+    "t": "ln",
+    "h": "매출 대비 설비투자",
+    "u": "%",
+    "z": 1,
+    "x": [
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "L": [
+     [
+      "세코",
+      [
+       0.3,
+       0.9,
+       1.7,
+       1.2,
+       0.8,
+       0.8,
+       1.5,
+       3.1,
+       1.5
+      ],
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "열 식히기",
+   "d": "터빈마다 다른 뜨거운 바람을 촉매가 버틸 온도로 고르게 맞춤",
+   "g": {
+    "t": "sv",
+    "h": 182,
+    "g": "<rect x='4' y='60' width='104' height='70' fill='none' stroke='#8A97A3' stroke-width='3'/><text x='56' y='103' fill='#fff' font-size='24' font-weight='800' text-anchor='middle'>터빈</text><line x1='110' y1='95' x2='138' y2='95' stroke='#ED7D31' stroke-width='4'/><path d='M132 85 L146 95 L132 105' fill='none' stroke='#ED7D31' stroke-width='4'/><rect x='150' y='50' width='170' height='90' fill='none' stroke='#ED7D31' stroke-width='3'/><text x='235' y='86' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>찬 공기 섞기</text><text x='235' y='118' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>식히는 통로</text><line x1='322' y1='95' x2='350' y2='95' stroke='#FFCB05' stroke-width='4'/><path d='M344 85 L358 95 L344 105' fill='none' stroke='#FFCB05' stroke-width='4'/><rect x='362' y='50' width='120' height='90' fill='none' stroke='#FFCB05' stroke-width='3'/><text x='422' y='86' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='middle'>촉매</text><text x='422' y='118' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>오염 제거</text><line x1='484' y1='95' x2='506' y2='95' stroke='#FFCB05' stroke-width='4'/><path d='M500 85 L514 95 L500 105' fill='none' stroke='#FFCB05' stroke-width='4'/><rect x='518' y='20' width='52' height='120' fill='#8A97A3'/><text x='544' y='172' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>굴뚝</text><text x='128' y='34' fill='#ED7D31' font-size='25' font-weight='800' text-anchor='middle'>593도 넘음</text><text x='420' y='34' fill='#FFCB05' font-size='25' font-weight='800' text-anchor='middle'>482도 아래</text><text x='262' y='172' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>너무 뜨거우면 촉매 손상</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "경쟁 있음",
+   "c": "p",
+   "n": "대신할 회사",
+   "d": "촉매 설비를 만드는 회사는 여럿, 묶음 공사에서 갈림",
+   "g": {
+    "t": "nt",
+    "c": "배기 설비",
+    "s": [
+     "!세코",
+     "보그트",
+     "미쓰비시",
+     "지코",
+     "존슨매티"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "밀린 터빈",
+   "d": "터빈이 나가야 배기 설비도 필요, 앞으로 몇 년치가 예약됨",
+   "g": {
+    "t": "br",
+    "h": "GE 버노바 가스터빈 잔고·예약, 2026 (기가와트)",
+    "r": [
+     [
+      "1분기",
+      100,
+      "100",
+      "x"
+     ],
+     [
+      "2분기",
+      116,
+      "116",
+      "b"
+     ],
+     [
+      "3분기",
+      122,
+      "122",
+      "y"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "세코 연말 수주잔고",
+   "u": "mil USD",
+   "k": "bar",
+   "x": [
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "세코",
+     [
+      140,
+      211,
+      197,
+      169,
+      182,
+      217,
+      183,
+      214,
+      312,
+      371,
+      541,
+      793,
+      2194
+     ]
+    ]
+   ],
+   "s": "3Q26은 6월에 합병한 서몬 포함"
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/3197/000119312526085815/ceco-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/3197/000095017024025511/ceco-20231231.htm",
+  "https://www.sec.gov/Archives/edgar/data/3197/000095017022003502/cece-20211231.htm",
+  "https://www.sec.gov/Archives/edgar/data/3197/000156459020008551/cece-10k_20191231.htm",
+  "https://www.sec.gov/Archives/edgar/data/3197/000156459018005085/cece-10k_20171231.htm",
+  "https://www.sec.gov/Archives/edgar/data/3197/000156459016015157/cece-10k_20151231.htm"
+ ],
+ "memo": "온도(화씨 1,100도·900도를 섭씨로 환산)는 GE 특허 설명을 검색 결과로 확인, 세코 설비의 실측값 아님. 경쟁사 이름은 각 회사 제품 안내 검색으로 확인, 점유율 자료 없음. 터빈 잔고·3Q26 수주잔고는 검색 결과로 확인. 배기 설비 시장 크기를 믿을 만한 출처로 못 찾아 매출 전망 차트는 뺌."
+}

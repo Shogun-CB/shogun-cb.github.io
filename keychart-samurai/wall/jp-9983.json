@@ -1,0 +1,144 @@
+{
+"h": "티셔츠는 쉬워도 실부터 만들기는 어려운 이유",
+"z": [
+{
+"t": "장벽 없음",
+"c": "x",
+"n": "기본 옷 모양",
+"d": "무늬 없는 티셔츠와 바지는 누구나 비슷하게 제작 가능",
+"g": {
+"t": "fw",
+"s": [
+"매장에서 구매",
+"옷본 제작",
+"다른 공장 봉제"
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "실부터 공동 개발",
+"d": "섬유 회사 도레이와 2006년 제휴, 20년째 실 단계부터 협력",
+"g": {
+"t": "sv",
+"h": 186,
+"g": "<text x='4' y='24' fill='#8A97A3' font-size='22' font-weight='700' text-anchor='start'>원단을 사 오는 옷 회사</text><rect x='236' y='36' width='150' height='42' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><text x='311' y='64' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>원단 구매</text><rect x='420' y='36' width='80' height='42' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><text x='460' y='64' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>봉제</text><rect x='526' y='36' width='70' height='42' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><text x='561' y='64' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>매장</text><path d='M390 57h24m-10-8l10 8-10 8' stroke='#8A97A3' stroke-width='4' fill='none'/><path d='M502 57h20m-10-8l10 8-10 8' stroke='#8A97A3' stroke-width='4' fill='none'/><text x='4' y='116' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='start'>유니클로</text><rect x='4' y='128' width='100' height='46' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><text x='54' y='158' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>실</text><rect x='136' y='128' width='100' height='46' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><text x='186' y='158' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>원단</text><rect x='268' y='128' width='100' height='46' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><text x='318' y='158' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>염색</text><rect x='400' y='128' width='80' height='46' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><text x='440' y='158' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>봉제</text><rect x='512' y='128' width='84' height='46' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><text x='554' y='158' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>매장</text><path d='M108 151h24m-10-8l10 8-10 8' stroke='#FFCB05' stroke-width='4' fill='none'/><path d='M240 151h24m-10-8l10 8-10 8' stroke='#FFCB05' stroke-width='4' fill='none'/><path d='M372 151h24m-10-8l10 8-10 8' stroke='#FFCB05' stroke-width='4' fill='none'/><path d='M484 151h24m-10-8l10 8-10 8' stroke='#FFCB05' stroke-width='4' fill='none'/><path d='M4 122v-8M236 122v-8' stroke='#FFCB05' stroke-width='0'/><text x='370' y='116' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>왼쪽 두 칸을 도레이와 함께</text>"
+},
+"k": 1
+},
+{
+"t": "높은 장벽",
+"c": "p",
+"n": "묶어 둔 공장",
+"d": "긴 거래 약속으로 확보한 소재와 봉제 자리",
+"g": {
+"t": "gr",
+"s": [
+"소재 공장|46곳",
+"봉제 공장|184곳",
+"!도레이 거래 목표|16~20년 1,000 bil JPY"
+]
+}
+},
+{
+"t": "통과하는 중",
+"c": "b",
+"n": "해외 매장 자리",
+"d": "영국 진출 2년 뒤 대부분 폐점, 이제 다시 확장",
+"g": {
+"t": "tl",
+"p": [
+[
+2001,
+"2001년",
+"영국 진출 뒤 폐점"
+],
+[
+2026.6,
+"2026년",
+"미국 77곳",
+1
+]
+]
+}
+}
+],
+"c": [
+{
+"t": "rw",
+"h": "유니클로 회사 연매출과 회사 목표",
+"u": "bil JPY",
+"v": [
+[
+2016,
+1786
+],
+[
+2017,
+1862
+],
+[
+2018,
+2130
+],
+[
+2019,
+2291
+],
+[
+2020,
+2009
+],
+[
+2021,
+2133
+],
+[
+2022,
+2301
+],
+[
+2023,
+2767
+],
+[
+2024,
+3104
+],
+[
+2025,
+3401
+],
+[
+2026,
+3963
+]
+],
+"to": 2036,
+"gr": [
+15,
+10
+],
+"ref": [
+[
+5000,
+"2028년 목표",
+"b"
+],
+[
+10000,
+"장기 목표",
+"y"
+]
+]
+}
+],
+"src": [
+"https://disclosure2.edinet-fsa.go.jp/WZEK0040.aspx?S100ZKET",
+"https://kyodonewsprwire.jp/release/201511175682",
+"https://newswitch.jp/p/2690",
+"https://the-shashi.com/tse/9983/"
+],
+"memo": "도레이 5년 1,000 bil JPY는 2016~2020년 목표이며 실제 달성액은 확인 못 함. 공장 수는 회사 공개 목록 기준이나 기준 시점 불명. 회사가 막혀 있어 일부는 검색 발췌. 인디텍스 매출은 환율 문제로 넣지 않음. 매장 수는 연도별 값이 갖춰지지 않아 차트 하나만 사용."
+}

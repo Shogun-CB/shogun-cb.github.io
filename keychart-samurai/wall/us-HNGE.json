@@ -1,0 +1,162 @@
+{
+ "h": "운동 앱은 많아도 고용주까지 가는 길이 좁은 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "운동 앱",
+   "d": "휴대폰으로 자세를 봐주는 회사가 이미 여럿",
+   "g": {
+    "t": "gr",
+    "s": [
+     "소드헬스|26년 1월 카이아 인수",
+     "오마다|당뇨·근골격"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "보험사와 연결",
+   "d": "새 업체는 고용주마다 따로 계약, 힌지는 기존 보험에 얹음",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<text x='110' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>새 업체</text><text x='420' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>힌지헬스</text><circle cx='110' cy='60' r='13' fill='#8A97A3' stroke='none' stroke-width='2'/><path d='M110 74L27 114' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M110 74L83 114' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M110 74L139 114' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M110 74L195 114' stroke='#8A97A3' stroke-width='3' fill='none'/><rect x='10' y='116' width='34' height='44' rx='2' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><rect x='18' y='124' width='7' height='7' fill='#8A97A3'/><rect x='18' y='136' width='7' height='7' fill='#8A97A3'/><rect x='29' y='124' width='7' height='7' fill='#8A97A3'/><rect x='29' y='136' width='7' height='7' fill='#8A97A3'/><rect x='66' y='116' width='34' height='44' rx='2' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><rect x='74' y='124' width='7' height='7' fill='#8A97A3'/><rect x='74' y='136' width='7' height='7' fill='#8A97A3'/><rect x='85' y='124' width='7' height='7' fill='#8A97A3'/><rect x='85' y='136' width='7' height='7' fill='#8A97A3'/><rect x='122' y='116' width='34' height='44' rx='2' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><rect x='130' y='124' width='7' height='7' fill='#8A97A3'/><rect x='130' y='136' width='7' height='7' fill='#8A97A3'/><rect x='141' y='124' width='7' height='7' fill='#8A97A3'/><rect x='141' y='136' width='7' height='7' fill='#8A97A3'/><rect x='178' y='116' width='34' height='44' rx='2' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><rect x='186' y='124' width='7' height='7' fill='#8A97A3'/><rect x='186' y='136' width='7' height='7' fill='#8A97A3'/><rect x='197' y='124' width='7' height='7' fill='#8A97A3'/><rect x='197' y='136' width='7' height='7' fill='#8A97A3'/><circle cx='300' cy='102' r='17' fill='#FFCB05' stroke='none' stroke-width='2'/><path d='M326 102h30m-12-9l12 9-12 9' stroke='#FFCB05' stroke-width='4' fill='none'/><rect x='364' y='44' width='96' height='116' rx='4' fill='#2c2a18' stroke='#FFCB05' stroke-width='3'/><text x='412' y='82' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>보험사</text><text x='412' y='110' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>약제</text><text x='412' y='136' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>관리</text><path d='M466 102h28m-12-9l12 9-12 9' stroke='#FFCB05' stroke-width='4' fill='none'/><rect x='502' y='50' width='34' height='44' rx='2' fill='#161d25' stroke='#FFCB05' stroke-width='3'/><rect x='510' y='58' width='7' height='7' fill='#FFCB05'/><rect x='510' y='70' width='7' height='7' fill='#FFCB05'/><rect x='521' y='58' width='7' height='7' fill='#FFCB05'/><rect x='521' y='70' width='7' height='7' fill='#FFCB05'/><rect x='502' y='106' width='34' height='44' rx='2' fill='#161d25' stroke='#FFCB05' stroke-width='3'/><rect x='510' y='114' width='7' height='7' fill='#FFCB05'/><rect x='510' y='126' width='7' height='7' fill='#FFCB05'/><rect x='521' y='114' width='7' height='7' fill='#FFCB05'/><rect x='521' y='126' width='7' height='7' fill='#FFCB05'/><rect x='548' y='50' width='34' height='44' rx='2' fill='#161d25' stroke='#FFCB05' stroke-width='3'/><rect x='556' y='58' width='7' height='7' fill='#FFCB05'/><rect x='556' y='70' width='7' height='7' fill='#FFCB05'/><rect x='567' y='58' width='7' height='7' fill='#FFCB05'/><rect x='567' y='70' width='7' height='7' fill='#FFCB05'/><rect x='548' y='106' width='34' height='44' rx='2' fill='#161d25' stroke='#FFCB05' stroke-width='3'/><rect x='556' y='114' width='7' height='7' fill='#FFCB05'/><rect x='556' y='126' width='7' height='7' fill='#FFCB05'/><rect x='567' y='114' width='7' height='7' fill='#FFCB05'/><rect x='567' y='126' width='7' height='7' fill='#FFCB05'/><text x='110' y='190' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>한 곳씩 계약</text><text x='430' y='190' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>제휴 60곳으로 2,500만 명</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "기기 허가",
+   "d": "통증을 줄이는 자체 전기 자극 기기는 미국 정부 허가품",
+   "g": {
+    "t": "ph",
+    "s": [
+     [
+      "HNGE-enso",
+      "엔소|FDA 허가 기기",
+      1
+     ],
+     [
+      "HNGE-move",
+      "카메라로 자세 확인"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약한 곳",
+   "c": "y",
+   "n": "제휴사 의존",
+   "d": "매출의 82%가 제휴사를 거치고, 제휴사가 계약을 끊을 수도 있음",
+   "g": {
+    "t": "wf",
+    "h": "제휴사별 매출 비중, 2025년",
+    "p": [
+     [
+      "에이치시에스시",
+      18,
+      "y"
+     ],
+     [
+      "엘리밴스",
+      14,
+      "b"
+     ],
+     [
+      "애트나",
+      11,
+      "g"
+     ],
+     [
+      "다른 제휴사",
+      39,
+      "p"
+     ],
+     [
+      "직접",
+      18,
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "시장 남음",
+   "c": "b",
+   "n": "남은 가입자",
+   "d": "지금 제휴사에 속한 사람만 해도 계약 인원의 네 배",
+   "g": {
+    "t": "br",
+    "h": "미국 가입자 (명)",
+    "r": [
+     [
+      "지금 계약",
+      2500,
+      "2,500만",
+      "y"
+     ],
+     [
+      "제휴사 전체",
+      11000,
+      "1억 1천만",
+      "b"
+     ],
+     [
+      "대상 시장",
+      21500,
+      "2억 1,500만",
+      "x"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "고객 수, 힌지헬스",
+   "u": "곳",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "3Q24",
+    "4Q24",
+    "1Q25",
+    "2Q25",
+    "3Q25",
+    "4Q25",
+    "1Q26",
+    "2Q26",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "힌지헬스",
+     [
+      2047,
+      2250,
+      2311,
+      2359,
+      null,
+      2830,
+      2849,
+      2929,
+      3270
+     ]
+    ]
+   ],
+   "s": "고용주·노조·보험사 등 계약이 살아 있는 곳"
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1673743/000162828026013808/hnge-20251231.htm",
+  "https://stockanalysis.com/stocks/hnge/financials/metrics/",
+  "https://www.sec.gov/Archives/edgar/data/1673743/000119312525272353/hnge-20250930.htm",
+  "https://www.businesswire.com/news/home/20260505775006/en/",
+  "https://www.businesswire.com/news/home/20260804672898/en/"
+ ],
+ "memo": "상장이 2025년이라 고객 수는 3Q24부터만, 3Q25는 찾지 못해 빈칸. 제휴사별 비중은 17.5·13.7·10.5를 합이 맞게 반올림. 같은 뜻의 시장 매출 숫자가 없어 앞으로의 매출 차트는 제외"
+}

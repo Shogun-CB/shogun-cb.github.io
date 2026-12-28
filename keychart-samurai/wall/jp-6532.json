@@ -1,0 +1,187 @@
+{
+ "h": "신생 컨설팅사가 계속 생겨도 크기 힘든 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "회사 차리기",
+   "d": "면허도 공장도 필요 없어 컨설턴트 몇 명이면 창업 가능",
+   "g": {
+    "t": "fw",
+    "s": [
+     "대형 회사 퇴사",
+     "몇 명이 창업",
+     "!기업 상담 시작"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "뽑고 바로 일 주기",
+   "d": "수천 명을 뽑으면서 노는 사람 없이 일감을 이어 대는 일",
+   "g": {
+    "t": "sv",
+    "h": 190,
+    "g": "<text x='90' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>새로 뽑기</text><circle cx='40' cy='70' r='10' fill='#5B9BD5' stroke='none' stroke-width='2'/><path d='M26 110v-14q0-12 14-12t14 12v14z' fill='#5B9BD5'/><circle cx='90' cy='70' r='10' fill='#5B9BD5' stroke='none' stroke-width='2'/><path d='M76 110v-14q0-12 14-12t14 12v14z' fill='#5B9BD5'/><circle cx='140' cy='70' r='10' fill='#5B9BD5' stroke='none' stroke-width='2'/><path d='M126 110v-14q0-12 14-12t14 12v14z' fill='#5B9BD5'/><text x='90' y='146' fill='#5B9BD5' font-size='23' font-weight='800' text-anchor='middle'>반년에 740명</text><text x='90' y='178' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>경력·신입</text><path d='M196 88h40m-12-10l12 10-12 10' stroke='#FFCB05' stroke-width='4' fill='none' /><text x='425' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>바로 일 배정</text><circle cx='270' cy='70' r='10' fill='#FFCB05' stroke='none' stroke-width='2'/><path d='M256 110v-14q0-12 14-12t14 12v14z' fill='#FFCB05'/><circle cx='304' cy='70' r='10' fill='#FFCB05' stroke='none' stroke-width='2'/><path d='M290 110v-14q0-12 14-12t14 12v14z' fill='#FFCB05'/><circle cx='338' cy='70' r='10' fill='#FFCB05' stroke='none' stroke-width='2'/><path d='M324 110v-14q0-12 14-12t14 12v14z' fill='#FFCB05'/><circle cx='372' cy='70' r='10' fill='#FFCB05' stroke='none' stroke-width='2'/><path d='M358 110v-14q0-12 14-12t14 12v14z' fill='#FFCB05'/><circle cx='406' cy='70' r='10' fill='#FFCB05' stroke='none' stroke-width='2'/><path d='M392 110v-14q0-12 14-12t14 12v14z' fill='#FFCB05'/><circle cx='440' cy='70' r='10' fill='#FFCB05' stroke='none' stroke-width='2'/><path d='M426 110v-14q0-12 14-12t14 12v14z' fill='#FFCB05'/><circle cx='474' cy='70' r='10' fill='#FFCB05' stroke='none' stroke-width='2'/><path d='M460 110v-14q0-12 14-12t14 12v14z' fill='#FFCB05'/><circle cx='508' cy='70' r='10' fill='#FFCB05' stroke='none' stroke-width='2'/><path d='M494 110v-14q0-12 14-12t14 12v14z' fill='#FFCB05'/><circle cx='542' cy='70' r='10' fill='#FFCB05' stroke='none' stroke-width='2'/><path d='M528 110v-14q0-12 14-12t14 12v14z' fill='#FFCB05'/><circle cx='576' cy='70' r='10' fill='#8A97A3' stroke='none' stroke-width='2'/><path d='M562 110v-14q0-12 14-12t14 12v14z' fill='#8A97A3'/><text x='425' y='146' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>10명 중 9명 근무 중</text><text x='425' y='178' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>일감이 모자라면 월급만 지출</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "약해지는 중",
+   "c": "y",
+   "n": "사람 뺏기 경쟁",
+   "d": "같은 경력자를 두고 겨루며 뽑는 비용도 상승",
+   "g": {
+    "t": "br",
+    "h": "반년 채용비 (bil JPY)",
+    "r": [
+     [
+      "25년 상반기",
+      1.4,
+      "1.4",
+      "x"
+     ],
+     [
+      "26년 상반기",
+      1.9,
+      "1.9",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "낮은 장벽",
+   "c": "b",
+   "n": "대기업 고객",
+   "d": "한 고객이 여러 컨설팅사를 함께 쓰는 시장",
+   "g": {
+    "t": "nt",
+    "c": "일본 대기업|일감마다 선정",
+    "s": [
+     "!베이커런트",
+     "액센추어",
+     "노무라종합연구소",
+     "신생 회사"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "컨설턴트 수, 베이커런트",
+   "u": "명",
+   "k": "bar",
+   "lo": 0,
+   "x": [
+    "21년 2월",
+    "22년 2월",
+    "23년 2월",
+    "24년 2월",
+    "25년 2월",
+    "26년 2월",
+    "26년 가을"
+   ],
+   "L": [
+    [
+     "베이커런트",
+     [
+      1941,
+      2369,
+      2961,
+      3837,
+      4784,
+      5590,
+      6339
+     ]
+    ]
+   ],
+   "s": ""
+  },
+  {
+   "t": "rw",
+   "h": "베이커런트 매출과 일본 컨설팅 시장",
+   "u": "bil JPY",
+   "v": [
+    [
+     2015,
+     16
+    ],
+    [
+     2016,
+     17
+    ],
+    [
+     2017,
+     19
+    ],
+    [
+     2018,
+     23
+    ],
+    [
+     2019,
+     30
+    ],
+    [
+     2020,
+     40
+    ],
+    [
+     2021,
+     54
+    ],
+    [
+     2022,
+     71
+    ],
+    [
+     2023,
+     89
+    ],
+    [
+     2024,
+     110
+    ],
+    [
+     2025,
+     138
+    ],
+    [
+     2026,
+     185,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    25,
+    15
+   ],
+   "ref": [
+    [
+     1455,
+     "25년 일본 시장",
+     "y"
+    ],
+    [
+     882,
+     "그중 경영 상담",
+     "b"
+    ],
+    [
+     250,
+     "28년 회사 목표",
+     "x"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://disclosure2dl.edinet-fsa.go.jp/searchdocument/pdf/S100Y69G.pdf",
+  "https://www2.jpx.co.jp/disc/65320/140120230919555777.pdf"
+ ],
+ "memo": "컨설턴트 수는 2021년 2월 이전 숫자를 같은 기준으로 못 찾아 7점만 표시(21~26년은 자료 모음 사이트, 26년 가을은 화면 자료). 일본 컨설팅 시장(IDC)은 검색 결과로만 확인. 매출 연도는 이듬해 2월 결산 기준(2028년 목표는 29년 2월기). 26년은 화면 자료 전망. 반년에 뽑은 740명과 가동률 90%는 시기가 조금 다를 수 있음."
+}

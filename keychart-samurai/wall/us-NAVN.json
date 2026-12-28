@@ -1,0 +1,128 @@
+{
+ "h": "회사 출장 앱을 새로 만들기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "좌석 구하기",
+   "d": "여행사 공용 예약망에 붙으면 새 회사도 같은 항공권을 판매 가능",
+   "g": {
+    "t": "fw",
+    "s": [
+     "새 회사",
+     "공용 예약망 접속",
+     "같은 항공권"
+    ]
+   }
+  },
+  {
+   "t": "통과 가능",
+   "c": "b",
+   "n": "판매 자격",
+   "d": "표를 팔려면 나라별 인증 필요, 시간은 들어도 받을 수 있음",
+   "g": {
+    "t": "gr",
+    "s": [
+     "미국|항공권 판매 인증",
+     "그 밖 나라|국제항공 협회 인증",
+     "영국|여행 상품 보호 등록",
+     "결제|제휴 은행 필요"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "여러 곳 연결",
+   "d": "예약·카드·장부를 한 앱에 이으려면 하나씩 따로 붙여야 함",
+   "g": {
+    "t": "sv",
+    "h": 192,
+    "g": "<rect x='4' y='6' width='196' height='38' fill='none' stroke='#5B9BD5' stroke-width='3'/><text x='102' y='33' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>항공사 600곳</text><line x1='200' y1='25' x2='262' y2='92' stroke='#5B9BD5' stroke-width='3'/><rect x='4' y='52' width='196' height='38' fill='none' stroke='#5B9BD5' stroke-width='3'/><text x='102' y='79' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>숙소 200만 곳</text><line x1='200' y1='71' x2='262' y2='92' stroke='#5B9BD5' stroke-width='3'/><rect x='4' y='98' width='196' height='38' fill='none' stroke='#6FB59A' stroke-width='3'/><text x='102' y='125' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>은행 200곳</text><line x1='200' y1='117' x2='262' y2='92' stroke='#6FB59A' stroke-width='3'/><rect x='4' y='144' width='196' height='38' fill='none' stroke='#B58BD9' stroke-width='3'/><text x='102' y='171' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>회사 인사·회계</text><line x1='200' y1='163' x2='262' y2='92' stroke='#B58BD9' stroke-width='3'/><rect x='262' y='52' width='128' height='80' fill='#FFCB05'/><text x='326' y='88' fill='#161d25' font-size='27' font-weight='800' text-anchor='middle'>나반</text><text x='326' y='118' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>한 앱</text><line x1='394' y1='92' x2='428' y2='92' stroke='#FFCB05' stroke-width='4'/><path d='M422 82 L436 92 L422 102' fill='none' stroke='#FFCB05' stroke-width='4'/><rect x='438' y='40' width='158' height='104' fill='none' stroke='#FFCB05' stroke-width='3'/><text x='517' y='72' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>규정 확인</text><text x='517' y='102' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>예약·결제</text><text x='517' y='132' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>장부 정리</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "쌓인 적자",
+   "d": "여기까지 오는 데 든 손실, 새 회사도 비슷한 돈을 견뎌야 함",
+   "g": {
+    "t": "br",
+    "h": "나반 누적 적자, 1월 말 (bil USD)",
+    "r": [
+     [
+      "2025년",
+      1.6,
+      "1.6",
+      "g"
+     ],
+     [
+      "2026년",
+      2.0,
+      "2.0",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "AI 상담",
+   "d": "1위 아멕스 여행도 새 주인을 만나 같은 길로 전환",
+   "g": {
+    "t": "st",
+    "s": [
+     "26년 5월|인수 합의",
+     "26년 9월|인수 완료",
+     "!다음 목표|AI와 상담원 결합"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "나반 연매출과 1위 아멕스 여행 매출",
+   "u": "bil USD",
+   "v": [
+    [
+     2023,
+     0.4
+    ],
+    [
+     2024,
+     0.54
+    ],
+    [
+     2025,
+     0.7
+    ],
+    [
+     2026,
+     0.96,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    25,
+    15
+   ],
+   "ref": [
+    [
+     2.72,
+     "아멕스 여행",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1639723/000162828026023250/navn-20260131.htm",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001820872.json",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001639723.json"
+ ],
+ "memo": "나반 연도는 다음 해 1월 결산(2025=26년 1월 끝). 2026년 0.96은 회사 전망 963~965 mil USD(검색 결과로 확인). 아멕스 여행 2.72는 2025년 실제 매출. 아멕스 여행 인수 일정과 AI 방향은 검색 결과 요약으로 확인. 분기 예약액 금액을 이어 붙일 자료를 못 모아 차트 1개."
+}

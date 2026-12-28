@@ -1,0 +1,153 @@
+{
+ "h": "집 발전기에 동네 설치 기사가 필요한 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "대형 발전기",
+   "d": "큰 엔진을 사서 조립하면 되는 시장, 큰 회사도 이미 많음",
+   "g": {
+    "t": "nt",
+    "c": "데이터센터용",
+    "s": [
+     "!제너랙",
+     "캐터필러",
+     "커민스",
+     "롤스로이스"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "배기 허가",
+   "d": "엔진 달린 제품은 미국 환경 기준을 넘어야 판매 가능",
+   "g": {
+    "t": "st",
+    "s": [
+     "엔진 설계",
+     "배기 시험",
+     "연방 기준|환경보호청",
+     "!캘리포니아|별도 기준"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "집마다 공사",
+   "d": "가스와 전기를 모두 만지는 공사, 새 회사는 기사부터 모아야 함",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<path d='M330 66 L460 10 L590 66' fill='none' stroke='#fff' stroke-width='5'/><rect x='348' y='66' width='224' height='92' fill='none' stroke='#fff' stroke-width='3'/><text x='460' y='104' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>집 전기판</text><text x='460' y='136' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>자동 전환</text><rect x='126' y='84' width='130' height='74' fill='#FFCB05'/><text x='191' y='129' fill='#161d25' font-size='25' font-weight='800' text-anchor='middle'>발전기</text><line x1='4' y1='140' x2='126' y2='140' stroke='#ED7D31' stroke-width='7'/><text x='60' y='122' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>도시가스</text><line x1='256' y1='122' x2='348' y2='122' stroke='#5B9BD5' stroke-width='7'/><text x='302' y='104' fill='#5B9BD5' font-size='22' font-weight='800' text-anchor='middle'>전기</text><text x='60' y='190' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>가스 공사</text><text x='191' y='190' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>바닥 공사</text><text x='400' y='190' fill='#5B9BD5' font-size='23' font-weight='800' text-anchor='middle'>전기 공사·검사</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "시간 확보",
+   "c": "b",
+   "n": "연구 인력",
+   "d": "새 회사가 맞춰야 할 개발비, 12년 새 8배",
+   "g": {
+    "t": "ln",
+    "h": "제너랙 연구개발비",
+    "u": "mil USD",
+    "x": [
+     "2013",
+     "2015",
+     "2017",
+     "2019",
+     "2021",
+     "2023",
+     "2025"
+    ],
+    "L": [
+     [
+      "제너랙",
+      [
+       29,
+       33,
+       43,
+       68,
+       104,
+       173,
+       244
+      ],
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해질 위험",
+   "c": "g",
+   "n": "집 배터리",
+   "d": "배터리로 정전을 넘기는 집이 늘면 새 경쟁",
+   "g": {
+    "t": "gr",
+    "s": [
+     "제너랙|가스로 계속 가동",
+     "!테슬라·엔페이즈|저장한 만큼 사용"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "미국 집 가운데 자동 발전기 설치 비중",
+   "u": "%",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "설치한 집",
+     [
+      3,
+      3.5,
+      3.5,
+      4,
+      4,
+      4.5,
+      4.75,
+      5,
+      5.5,
+      5.75,
+      6.25,
+      6.5,
+      6.75
+     ]
+    ]
+   ],
+   "s": "집주인이 사는 단독주택 기준. 1%p마다 약 4.5 bil USD 시장"
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1474735/000143774926004568/gnrc20251231_10k.htm",
+  "https://www.sec.gov/Archives/edgar/data/1474735/000143774925004353/gnrc20241231_10k.htm",
+  "https://www.sec.gov/Archives/edgar/data/1474735/000143774924005040/gnrc20231231_10k.htm",
+  "https://www.sec.gov/Archives/edgar/data/1474735/000143774923004153/gnrc20221231_10k.htm",
+  "https://www.sec.gov/Archives/edgar/data/1474735/000143774922004080/gnrc20211231_10k.htm",
+  "https://www.sec.gov/Archives/edgar/data/1474735/000143774921003793/gnrc20201231_10k.htm",
+  "https://www.sec.gov/Archives/edgar/data/1474735/000143774919003397/gnrc20181231_10k.htm",
+  "https://www.sec.gov/Archives/edgar/data/1474735/000143774917003237/gnrc20161231_10k.htm",
+  "https://www.sec.gov/Archives/edgar/data/1474735/000143774915003654/gnrc20141231_10k.htm"
+ ],
+ "memo": "설치 비중은 회사 추정치이며 대상 집값 기준이 10만 → 12.5만 → 15만 → 17.5만 USD로 올라 완전히 같은 잣대는 아님. 2019년과 1%p당 4.5 bil USD는 검색 결과로 확인. 공사 그림은 설치 구조를 쉽게 그린 것으로 지역마다 허가·검사 절차가 다름."
+}

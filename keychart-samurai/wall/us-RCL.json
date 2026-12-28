@@ -1,0 +1,191 @@
+{
+ "h": "초대형 유람선을 바로 못 만드는 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "전용 섬",
+   "d": "카니발도 6년 뒤 바하마에 전용 바닷가를 개장",
+   "g": {
+    "t": "gr",
+    "s": [
+     "코코케이|로열캐리비안 2019년",
+     "셀러브레이션키|카니발 2025년"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "조선소 순서",
+   "d": "초대형 배를 짓는 곳이 적어, 주문한 배도 몇 년씩 대기",
+   "g": {
+    "t": "sv",
+    "h": 152,
+    "g": "<text x='4' y='26' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='start'>핀란드 조선소에 줄 선 아이콘급 배</text><rect x='4' y='40' width='592' height='106' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><path d='M14 82h104l-12 26h-80z' fill='#FFCB05'/><rect x='30' y='66' width='72' height='16' fill='#FFCB05'/><rect x='42' y='54' width='46' height='12' fill='#FFCB05'/><text x='66' y='138' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>27년</text><path d='M130 82h104l-12 26h-80z' fill='#FFCB05'/><rect x='146' y='66' width='72' height='16' fill='#FFCB05'/><rect x='158' y='54' width='46' height='12' fill='#FFCB05'/><text x='182' y='138' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>28년</text><path d='M246 82h104l-12 26h-80z' fill='#FFCB05'/><rect x='262' y='66' width='72' height='16' fill='#FFCB05'/><rect x='274' y='54' width='46' height='12' fill='#FFCB05'/><text x='298' y='138' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>29년</text><path d='M362 82h104l-12 26h-80z' fill='#FFCB05'/><rect x='378' y='66' width='72' height='16' fill='#FFCB05'/><rect x='390' y='54' width='46' height='12' fill='#FFCB05'/><text x='414' y='138' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>30년</text><path d='M478 82h104l-12 26h-80z' fill='none' stroke='#ED7D31' stroke-width='3' stroke-dasharray='7 6'/><text x='530' y='138' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>새 주문</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "뱃값",
+   "d": "아이콘급 한 척에 나라가 보증한 대출만 최대 2.5 bil USD",
+   "g": {
+    "t": "br",
+    "h": "배 한 척에 보증된 대출 (bil USD)",
+    "r": [
+     [
+      "아이콘급",
+      2.5,
+      "2.5",
+      "y"
+     ],
+     [
+      "디스커버리급",
+      1.9,
+      "1.9",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "침대 수",
+   "d": "전 세계 크루즈 침대 72만 5천 개 중 17만 5천 개 보유",
+   "g": {
+    "t": "wf",
+    "h": "전 세계 크루즈 침대 (2025년)",
+    "p": [
+     [
+      "로열캐리비안",
+      24,
+      "y"
+     ],
+     [
+      "다른 회사",
+      76,
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "막힌 사례",
+   "c": "b",
+   "n": "바닷가 허가",
+   "d": "멕시코가 2026년 5월 환경 허가를 거절, 계획 포기",
+   "g": {
+    "t": "fw",
+    "s": [
+     "멕시코 놀이 해변 계획",
+     "환경 허가",
+     "개장"
+    ],
+    "x": 2
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "주문한 새 배의 인도 시기",
+   "y": [
+    2027,
+    2033.6
+   ],
+   "r": [
+    [
+     "아이콘급",
+     "4척, 핀란드",
+     2027.5,
+     2030.5,
+     "27년~30년",
+     "y"
+    ],
+    [
+     "디스커버리급",
+     "2척, 프랑스",
+     2029.75,
+     2032.5,
+     "29년~32년",
+     "o"
+    ],
+    [
+     "마인쉬프",
+     "2척, 이탈리아",
+     2031,
+     2033,
+     "31년~32년",
+     "b"
+    ]
+   ]
+  },
+  {
+   "t": "rw",
+   "h": "연매출과 비교 회사 매출",
+   "u": "bil USD",
+   "v": [
+    [
+     2019,
+     11
+    ],
+    [
+     2020,
+     2.2
+    ],
+    [
+     2021,
+     1.5
+    ],
+    [
+     2022,
+     8.8
+    ],
+    [
+     2023,
+     14
+    ],
+    [
+     2024,
+     16
+    ],
+    [
+     2025,
+     18
+    ],
+    [
+     2026,
+     19.5,
+     1
+    ]
+   ],
+   "to": 2034,
+   "gr": [
+    10,
+    8,
+    6
+   ],
+   "ref": [
+    [
+     27,
+     "카니발",
+     "y"
+    ],
+    [
+     40,
+     "디즈니 놀이공원",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/884887/000088488726000044/rcl-20260930.htm",
+  "https://www.sec.gov/Archives/edgar/data/884887/000088488726000007/rcl-20251231.htm",
+  "https://data.sec.gov/api/xbrl/companyconcept/CIK0000815097/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json"
+ ],
+ "memo": "디즈니 놀이공원은 체험 부문(놀이공원·크루즈·상품) 2026 회계연도 39.6 bil USD, 멕시코 허가 거절, 카니발 섬 개장은 기사 검색 요약. 카니발 매출은 2025년 11월 끝난 해 공시. 인도 시기 띠는 첫 배부터 마지막 배까지. 오아시스급·엣지급 각 1척은 한 시점이라 띠에서 제외. 2026년 매출은 전망 비율로 환산."
+}

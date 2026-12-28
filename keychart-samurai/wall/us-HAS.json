@@ -1,0 +1,141 @@
+{
+ "h": "매직 카드를 대신하기 어려운 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "놀이 규칙",
+   "d": "카드 게임 규칙 특허는 1997년 등록, 지금은 만료",
+   "g": {
+    "t": "fw",
+    "s": [
+     "규칙 특허|1997년 등록",
+     "!특허 만료|누구나 사용 가능"
+    ]
+   }
+  },
+  {
+   "t": "낮은 장벽",
+   "c": "b",
+   "n": "새 카드 게임",
+   "d": "미국 거래 사이트 1Q26 순위, 2025년 나온 게임이 5위",
+   "g": {
+    "t": "gr",
+    "s": [
+     "!매직|1위",
+     "포켓몬|2위",
+     "원피스|3위",
+     "리프트바운드|5위"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "같이 할 상대",
+   "d": "카드 약 3만 종, 대회 여는 가게 1만 곳, 상대까지 필요",
+   "g": {
+    "t": "sv",
+    "h": 190,
+    "g": "<text x='130' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>새 카드 게임</text><text x='468' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>매직</text><rect x='4' y='38' width='252' height='108' fill='#161d25' stroke='#ED7D31' stroke-width='2'/><rect x='342' y='38' width='252' height='108' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><circle cx='64' cy='70' r='11' fill='#8A97A3'/><path d='M47 112v-14a17 14 0 0 1 34 0v14z' fill='#8A97A3'/><rect x='96' y='104' width='68' height='8' fill='#8A97A3'/><path d='M96 112h8v24h-8zM156 112h8v24h-8z' fill='#8A97A3'/><circle cx='196' cy='70' r='11' fill='none' stroke='#8A97A3' stroke-width='2' stroke-dasharray='4 4'/><path d='M179 112v-14a17 14 0 0 1 34 0v14z' stroke='#8A97A3' stroke-width='2' fill='none' stroke-dasharray='4 4'/><rect x='120' y='70' width='20' height='28' fill='#ED7D31' stroke='#fff' stroke-width='1.5'/><circle cx='370' cy='64' r='11' fill='#FFCB05'/><path d='M353 106v-14a17 14 0 0 1 34 0v14z' fill='#FFCB05'/><circle cx='566' cy='64' r='11' fill='#FFCB05'/><path d='M549 106v-14a17 14 0 0 1 34 0v14z' fill='#FFCB05'/><circle cx='434' cy='64' r='11' fill='#5B9BD5'/><path d='M417 106v-14a17 14 0 0 1 34 0v14z' fill='#5B9BD5'/><circle cx='502' cy='64' r='11' fill='#5B9BD5'/><path d='M485 106v-14a17 14 0 0 1 34 0v14z' fill='#5B9BD5'/><rect x='354' y='114' width='228' height='8' fill='#FFCB05'/><rect x='384' y='112' width='20' height='28' fill='#ED7D31' stroke='#fff' stroke-width='1.5'/><rect x='416' y='112' width='20' height='28' fill='#ED7D31' stroke='#fff' stroke-width='1.5'/><rect x='458' y='112' width='20' height='28' fill='#ED7D31' stroke='#fff' stroke-width='1.5'/><rect x='500' y='112' width='20' height='28' fill='#ED7D31' stroke='#fff' stroke-width='1.5'/><rect x='532' y='112' width='20' height='28' fill='#ED7D31' stroke='#fff' stroke-width='1.5'/><path d='M270 92h56m-13-10l13 10-13 10' stroke='#FFCB05' stroke-width='4' fill='none'/><text x='130' y='178' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>상대부터 찾아야 함</text><text x='468' y='178' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>가게 1만 곳에서 대회</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "협업 세트",
+   "d": "2026년에만 인기 작품 네 개를 매직 규칙 안에 넣음",
+   "g": {
+    "t": "nt",
+    "c": "매직|같은 규칙",
+    "s": [
+     "마블",
+     "호빗",
+     "스타트렉",
+     "닌자 거북이"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "g",
+   "n": "빌려온 이름",
+   "d": "협업이 늘면서 작품 주인에게 내는 돈도 증가",
+   "g": {
+    "t": "br",
+    "h": "해즈브로가 낸 이름값 (mil USD)",
+    "r": [
+     [
+      "2024년",
+      284,
+      "284",
+      "b"
+     ],
+     [
+      "2025년",
+      369,
+      "369",
+      "y"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "매직 카드 부문 연매출과 포켓몬컴퍼니 매출",
+   "u": "bil USD",
+   "v": [
+    [
+     2020,
+     0.91
+    ],
+    [
+     2021,
+     1.3
+    ],
+    [
+     2022,
+     1.3
+    ],
+    [
+     2023,
+     1.5
+    ],
+    [
+     2024,
+     1.5
+    ],
+    [
+     2025,
+     2.2
+    ],
+    [
+     2026,
+     2.6,
+     1
+    ]
+   ],
+   "to": 2033,
+   "gr": [
+    15,
+    10,
+    5
+   ],
+   "ref": [
+    [
+     3.4,
+     "포켓몬컴퍼니",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/46080/000004608026000011/has-20251228.htm",
+  "https://www.sec.gov/Archives/edgar/data/46080/000004608023000017/has-20221225.htm"
+ ],
+ "memo": "매출은 매직이 속한 위저즈·디지털 부문 전체(던전앤드래곤·모노폴리고 포함). 2026년은 회사 전망(16~18% 증가)으로 계산. 포켓몬컴퍼니는 2026년 2월 끝난 회계연도 531 bil JPY를 약 157엔으로 환산(검색 결과로 확인, 상품권·라이선스 포함이라 성격이 조금 다름). 카드 순위는 미국 거래 사이트 티씨지플레이어 1Q26 기준, 검색 요약만 봄(4위 유희왕, 리프트바운드 5위는 확신 낮음). 대회 가게 1만 곳은 입력 자료 값. 특허 만료 연도는 직접 확인 못 해 연도 없이 표기. 카드 종류 수는 검색 결과 두 곳(30,223·31,371)."
+}

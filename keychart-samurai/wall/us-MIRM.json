@@ -1,0 +1,197 @@
+{
+ "h": "리브말리 복제약이 늦어지는 이유",
+ "z": [
+  {
+   "t": "끝난 장벽",
+   "c": "x",
+   "n": "새 성분 독점",
+   "d": "허가 뒤 5년 동안 복제약 신청을 막는 제도, 올해 9월 끝",
+   "g": {
+    "t": "fw",
+    "s": [
+     "리브말리 허가|2021년 9월",
+     "5년 독점|신청 제한",
+     "!독점 끝|2026년 9월"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "특허 소송 정지",
+   "d": "복제약 4곳에 소송, 판결 전에는 허가가 2029년 3월까지 정지",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2025.96,
+      "25년 12월",
+      "4곳에 소송"
+     ],
+     [
+      2029.24,
+      "29년 3월",
+      "정지 끝"
+     ],
+     [
+      2032.8,
+      "32년",
+      "첫 용법 특허 만료"
+     ],
+     [
+      2040.1,
+      "40년",
+      "다음 용법 특허",
+      1
+     ]
+    ],
+    "b": [
+     [
+      2025.96,
+      2029.24,
+      "허가 정지",
+      "o"
+     ]
+    ]
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "환자 찾기",
+   "d": "알라질은 태어나는 아이 3만 명 중 1명, 임상 환자 모으기도 어려움",
+   "g": {
+    "t": "sv",
+    "h": 146,
+    "g": "<circle cx='24' cy='18' r='6.5' fill='#46525e'/><circle cx='24' cy='39' r='6.5' fill='#46525e'/><circle cx='24' cy='60' r='6.5' fill='#46525e'/><circle cx='24' cy='81' r='6.5' fill='#46525e'/><circle cx='24' cy='102' r='6.5' fill='#46525e'/><circle cx='48' cy='18' r='6.5' fill='#46525e'/><circle cx='48' cy='39' r='6.5' fill='#46525e'/><circle cx='48' cy='60' r='6.5' fill='#46525e'/><circle cx='48' cy='81' r='6.5' fill='#46525e'/><circle cx='48' cy='102' r='6.5' fill='#46525e'/><circle cx='72' cy='18' r='6.5' fill='#46525e'/><circle cx='72' cy='39' r='6.5' fill='#46525e'/><circle cx='72' cy='60' r='6.5' fill='#46525e'/><circle cx='72' cy='81' r='6.5' fill='#46525e'/><circle cx='72' cy='102' r='6.5' fill='#46525e'/><circle cx='96' cy='18' r='6.5' fill='#46525e'/><circle cx='96' cy='39' r='6.5' fill='#46525e'/><circle cx='96' cy='60' r='6.5' fill='#46525e'/><circle cx='96' cy='81' r='6.5' fill='#46525e'/><circle cx='96' cy='102' r='6.5' fill='#46525e'/><circle cx='120' cy='18' r='6.5' fill='#46525e'/><circle cx='120' cy='39' r='6.5' fill='#46525e'/><circle cx='120' cy='60' r='6.5' fill='#46525e'/><circle cx='120' cy='81' r='6.5' fill='#46525e'/><circle cx='120' cy='102' r='6.5' fill='#46525e'/><circle cx='144' cy='18' r='6.5' fill='#46525e'/><circle cx='144' cy='39' r='6.5' fill='#46525e'/><circle cx='144' cy='60' r='6.5' fill='#46525e'/><circle cx='144' cy='81' r='6.5' fill='#46525e'/><circle cx='144' cy='102' r='6.5' fill='#46525e'/><circle cx='168' cy='18' r='6.5' fill='#46525e'/><circle cx='168' cy='39' r='6.5' fill='#46525e'/><circle cx='168' cy='60' r='6.5' fill='#46525e'/><circle cx='168' cy='81' r='6.5' fill='#46525e'/><circle cx='168' cy='102' r='6.5' fill='#46525e'/><circle cx='192' cy='18' r='6.5' fill='#46525e'/><circle cx='192' cy='39' r='6.5' fill='#46525e'/><circle cx='192' cy='60' r='6.5' fill='#46525e'/><circle cx='192' cy='81' r='6.5' fill='#46525e'/><circle cx='192' cy='102' r='6.5' fill='#46525e'/><circle cx='216' cy='18' r='6.5' fill='#46525e'/><circle cx='216' cy='39' r='6.5' fill='#46525e'/><circle cx='216' cy='60' r='6.5' fill='#46525e'/><circle cx='216' cy='81' r='6.5' fill='#46525e'/><circle cx='216' cy='102' r='6.5' fill='#46525e'/><circle cx='240' cy='18' r='6.5' fill='#46525e'/><circle cx='240' cy='39' r='6.5' fill='#46525e'/><circle cx='240' cy='60' r='6.5' fill='#46525e'/><circle cx='240' cy='81' r='6.5' fill='#46525e'/><circle cx='240' cy='102' r='6.5' fill='#46525e'/><circle cx='264' cy='18' r='6.5' fill='#46525e'/><circle cx='264' cy='39' r='6.5' fill='#46525e'/><circle cx='264' cy='60' r='6.5' fill='#46525e'/><circle cx='264' cy='81' r='6.5' fill='#46525e'/><circle cx='264' cy='102' r='6.5' fill='#46525e'/><circle cx='288' cy='18' r='6.5' fill='#46525e'/><circle cx='288' cy='39' r='6.5' fill='#46525e'/><circle cx='288' cy='60' r='6.5' fill='#FFCB05'/><circle cx='288' cy='81' r='6.5' fill='#46525e'/><circle cx='288' cy='102' r='6.5' fill='#46525e'/><circle cx='312' cy='18' r='6.5' fill='#46525e'/><circle cx='312' cy='39' r='6.5' fill='#46525e'/><circle cx='312' cy='60' r='6.5' fill='#46525e'/><circle cx='312' cy='81' r='6.5' fill='#46525e'/><circle cx='312' cy='102' r='6.5' fill='#46525e'/><circle cx='336' cy='18' r='6.5' fill='#46525e'/><circle cx='336' cy='39' r='6.5' fill='#46525e'/><circle cx='336' cy='60' r='6.5' fill='#46525e'/><circle cx='336' cy='81' r='6.5' fill='#46525e'/><circle cx='336' cy='102' r='6.5' fill='#46525e'/><circle cx='360' cy='18' r='6.5' fill='#46525e'/><circle cx='360' cy='39' r='6.5' fill='#46525e'/><circle cx='360' cy='60' r='6.5' fill='#46525e'/><circle cx='360' cy='81' r='6.5' fill='#46525e'/><circle cx='360' cy='102' r='6.5' fill='#46525e'/><circle cx='384' cy='18' r='6.5' fill='#46525e'/><circle cx='384' cy='39' r='6.5' fill='#46525e'/><circle cx='384' cy='60' r='6.5' fill='#46525e'/><circle cx='384' cy='81' r='6.5' fill='#46525e'/><circle cx='384' cy='102' r='6.5' fill='#46525e'/><circle cx='408' cy='18' r='6.5' fill='#46525e'/><circle cx='408' cy='39' r='6.5' fill='#46525e'/><circle cx='408' cy='60' r='6.5' fill='#46525e'/><circle cx='408' cy='81' r='6.5' fill='#46525e'/><circle cx='408' cy='102' r='6.5' fill='#46525e'/><circle cx='432' cy='18' r='6.5' fill='#46525e'/><circle cx='432' cy='39' r='6.5' fill='#46525e'/><circle cx='432' cy='60' r='6.5' fill='#46525e'/><circle cx='432' cy='81' r='6.5' fill='#46525e'/><circle cx='432' cy='102' r='6.5' fill='#46525e'/><circle cx='456' cy='18' r='6.5' fill='#46525e'/><circle cx='456' cy='39' r='6.5' fill='#46525e'/><circle cx='456' cy='60' r='6.5' fill='#46525e'/><circle cx='456' cy='81' r='6.5' fill='#46525e'/><circle cx='456' cy='102' r='6.5' fill='#46525e'/><circle cx='480' cy='18' r='6.5' fill='#46525e'/><circle cx='480' cy='39' r='6.5' fill='#46525e'/><circle cx='480' cy='60' r='6.5' fill='#46525e'/><circle cx='480' cy='81' r='6.5' fill='#46525e'/><circle cx='480' cy='102' r='6.5' fill='#46525e'/><circle cx='504' cy='18' r='6.5' fill='#46525e'/><circle cx='504' cy='39' r='6.5' fill='#46525e'/><circle cx='504' cy='60' r='6.5' fill='#46525e'/><circle cx='504' cy='81' r='6.5' fill='#46525e'/><circle cx='504' cy='102' r='6.5' fill='#46525e'/><circle cx='528' cy='18' r='6.5' fill='#46525e'/><circle cx='528' cy='39' r='6.5' fill='#46525e'/><circle cx='528' cy='60' r='6.5' fill='#46525e'/><circle cx='528' cy='81' r='6.5' fill='#46525e'/><circle cx='528' cy='102' r='6.5' fill='#46525e'/><circle cx='552' cy='18' r='6.5' fill='#46525e'/><circle cx='552' cy='39' r='6.5' fill='#46525e'/><circle cx='552' cy='60' r='6.5' fill='#46525e'/><circle cx='552' cy='81' r='6.5' fill='#46525e'/><circle cx='552' cy='102' r='6.5' fill='#46525e'/><circle cx='576' cy='18' r='6.5' fill='#46525e'/><circle cx='576' cy='39' r='6.5' fill='#46525e'/><circle cx='576' cy='60' r='6.5' fill='#46525e'/><circle cx='576' cy='81' r='6.5' fill='#46525e'/><circle cx='576' cy='102' r='6.5' fill='#46525e'/><text x='300' y='138' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>3만 명 중 1명</text>"
+   }
+  },
+  {
+   "t": "장벽 없음",
+   "c": "b",
+   "n": "같은 원리의 약",
+   "d": "담즙산을 막는 다른 약이 이미 판매 또는 심사 단계",
+   "g": {
+    "t": "gr",
+    "s": [
+     "빌베이|입센, 판매 중",
+     "리네릭시바트|지에스케이, 허가 신청"
+    ]
+   }
+  },
+  {
+   "t": "약한 곳",
+   "c": "y",
+   "n": "콜밤",
+   "d": "희귀약 독점은 끝났지만 아직 새 경쟁 약은 안 나옴",
+   "g": {
+    "t": "nt",
+    "c": "콜밤|담즙산 약",
+    "s": [
+     "남은 특허|0건",
+     "남은 독점|0건",
+     "!새 경쟁 약|아직 0개"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "리브말리 보호 기간",
+   "y": [
+    2018,
+    2047
+   ],
+   "r": [
+    [
+     "알라질",
+     "희귀약 독점 7년",
+     2021.75,
+     2028.75,
+     "2028년까지",
+     "y"
+    ],
+    [
+     "간내 담즙정체",
+     "희귀약 독점 7년",
+     2024.2,
+     2031.2,
+     "2031년까지",
+     "b"
+    ],
+    [
+     "쓰는 방법",
+     "용법 특허",
+     2021.75,
+     2040.1,
+     "복제약 소송 중, 2040년까지",
+     "o"
+    ],
+    [
+     "알약",
+     "정제 특허",
+     2025.3,
+     2043.8,
+     "2043년까지",
+     "g"
+    ]
+   ]
+  },
+  {
+   "t": "rw",
+   "h": "미럼 연매출과 회사가 보는 최대 매출",
+   "u": "mil USD",
+   "v": [
+    [
+     2020,
+     0
+    ],
+    [
+     2021,
+     19
+    ],
+    [
+     2022,
+     77
+    ],
+    [
+     2023,
+     186
+    ],
+    [
+     2024,
+     337
+    ],
+    [
+     2025,
+     521
+    ],
+    [
+     2026,
+     718,
+     1
+    ]
+   ],
+   "to": 2034,
+   "gr": [
+    30,
+    20
+   ],
+   "ref": [
+    [
+     4000,
+     "전 제품 최대",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1759425/000175942526000013/mirm-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1759425/000175942526000062/mirm-20260930.htm",
+  "https://www.webull.com/news/15866225080179712"
+ ],
+ "memo": "4,000 mil USD는 3분기 콜에서 경영진이 말한 전 제품 최대 매출 가능성(4 bil USD 초과)으로 아직 허가 안 난 약 포함. 정지 기간은 판결이 먼저 나오면 짧아질 수 있음. 특허 띠의 시작점은 제품 허가 시점. 알약 허가 시점(25년 4월)은 소수점까지 확인 못 함. 2026년 매출은 회사 전망 715~720의 가운데."
+}

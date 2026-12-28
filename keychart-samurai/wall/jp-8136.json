@@ -1,0 +1,151 @@
+{
+"h": "새 캐릭터는 쉬워도 헬로키티는 어려운 이유",
+"z": [
+{
+"t": "장벽 없음",
+"c": "x",
+"n": "캐릭터 그리기",
+"d": "산리오가 그린 것만 450개 이상, 그리는 일 자체는 쉬움",
+"g": {
+"t": "fw",
+"s": [
+"캐릭터 그림",
+"온라인 공개",
+"상품 제작 위탁"
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "그림과 이름의 권리",
+"d": "그림은 공표 뒤 70년, 이름은 10년마다 계속 연장 가능",
+"g": {
+"t": "sv",
+"h": 176,
+"g": "<text x='4' y='36' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='start'>그림</text><rect x='76' y='10' width='420' height='40' fill='#FFCB05'/><text x='286' y='38' fill='#161d25' font-size='23' font-weight='800' text-anchor='middle'>저작권 70년</text><text x='76' y='76' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>1974년</text><text x='496' y='76' fill='#fff' font-size='22' font-weight='700' text-anchor='end'>2044년</text><text x='4' y='130' fill='#ED7D31' font-size='24' font-weight='800' text-anchor='start'>이름</text><rect x='76' y='104' width='66' height='40' fill='#ED7D31'/><text x='109' y='132' fill='#161d25' font-size='22' font-weight='700' text-anchor='middle'>10년</text><rect x='146' y='104' width='66' height='40' fill='#ED7D31'/><text x='179' y='132' fill='#161d25' font-size='22' font-weight='700' text-anchor='middle'>10년</text><rect x='216' y='104' width='66' height='40' fill='#ED7D31'/><text x='249' y='132' fill='#161d25' font-size='22' font-weight='700' text-anchor='middle'>10년</text><rect x='286' y='104' width='66' height='40' fill='#ED7D31'/><text x='319' y='132' fill='#161d25' font-size='22' font-weight='700' text-anchor='middle'>10년</text><rect x='356' y='104' width='66' height='40' fill='#ED7D31'/><text x='389' y='132' fill='#161d25' font-size='22' font-weight='700' text-anchor='middle'>10년</text><rect x='426' y='104' width='66' height='40' fill='#ED7D31'/><text x='459' y='132' fill='#161d25' font-size='22' font-weight='700' text-anchor='middle'>10년</text><path d='M502 124h80m-10-8l10 8-10 8' stroke='#ED7D31' stroke-width='4' fill='none'/><text x='76' y='170' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>상표권, 갱신 횟수 제한 없음</text>"
+},
+"k": 1
+},
+{
+"t": "높아지는 중",
+"c": "g",
+"n": "여러 얼굴로 분산",
+"d": "한 캐릭터가 식어도 다른 얼굴이 메우는 구조",
+"g": {
+"t": "br",
+"h": "해외 이익 중 헬로키티 비중 (%)",
+"r": [
+[
+"북미 2015년",
+99,
+"99%",
+"x"
+],
+[
+"북미 2025년",
+62,
+"62%",
+"b"
+],
+[
+"중국 2015년",
+97,
+"97%",
+"x"
+],
+[
+"중국 2025년",
+24,
+"24%",
+"y"
+]
+]
+}
+},
+{
+"t": "약한 곳",
+"c": "b",
+"n": "식는 유행",
+"d": "권리가 있어도 인기가 식으면 매출이 줄어든 과거",
+"g": {
+"t": "ln",
+"h": "산리오 연매출",
+"u": "bil JPY",
+"x": [
+"2016",
+"2017",
+"2018",
+"2019",
+"2020"
+],
+"L": [
+[
+"산리오",
+[
+65,
+60,
+60,
+58,
+43
+],
+"b"
+]
+],
+"z": 1
+}
+}
+],
+"c": [
+{
+"t": "gt",
+"h": "산리오 캐릭터별 남은 일본 저작권 기간",
+"y": [
+2026,
+2068
+],
+"r": [
+[
+"헬로키티",
+"1974년생",
+2026.97,
+2044,
+"2044년까지",
+"y"
+],
+[
+"마이멜로디",
+"1975년생",
+2026.97,
+2045,
+"2045년까지",
+"o"
+],
+[
+"리틀트윈스타",
+"1975년생",
+2026.97,
+2045,
+"2045년까지",
+"b"
+],
+[
+"초코캣",
+"1996년생",
+2026.97,
+2066,
+"2066년까지",
+"g"
+]
+]
+}
+],
+"src": [
+"https://www2.jpx.co.jp/disc/81360/140120250513544174.pdf",
+"https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/kantaiheiyo_chosakuken/1411890.html",
+"https://www.jpo.go.jp/system/process/toroku/document/index/koshinkikan-chui.pdf",
+"https://castel.jp/p/2912",
+"https://www.oricon.co.jp/special/57631/"
+],
+"memo": "저작권 만료 연도는 회사 발표가 아니라 일본법의 단체 명의 공표 뒤 70년 규칙으로 계산한 값, 개인 명의로 보면 더 길어질 수 있고 나라마다 다름. 쿠로미·시나모롤은 공표 연도가 자료마다 달라 뺌. 매출 목표가 없어(회사는 영업이익 증가율만 제시) 성장 차트는 못 넣음. 2020년 매출 감소에는 코로나 영향도 섞여 있음."
+}

@@ -1,0 +1,148 @@
+{
+ "h": "이식 피검사에 경쟁자가 계속 들어오는 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "측정 방법 특허",
+   "d": "기증자 DNA를 재는 경쟁사 특허가 무효가 되며 열린 시장",
+   "g": {
+    "t": "fw",
+    "s": [
+     "나테라 특허 소송|96 mil USD 평결",
+     "!특허 무효 판결|항소심도 그대로"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "메디케어 인정",
+   "d": "노인·신장 환자의 정부 보험, 케어디엑스 매출의 46%",
+   "g": {
+    "t": "sv",
+    "h": 190,
+    "g": "<rect x='4' y='40' width='150' height='104' rx='8' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><rect x='446' y='40' width='150' height='104' rx='8' fill='#2c2a18' stroke='#FFCB05' stroke-width='3'/><text x='79' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>새 검사 회사</text><text x='521' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>이식센터</text><path d='M50 66h58M58 66v44a21 21 0 0 0 42 0v-44' stroke='#8A97A3' stroke-width='4' fill='none'/><path d='M61 92h36v18a18 18 0 0 1-36 0z' fill='#ED7D31'/><rect x='501' y='72' width='40' height='34' rx='2' fill='#161d25' stroke='#FFCB05' stroke-width='3'/><path d='M521 80v18m-9-9h18' stroke='#FFCB05' stroke-width='4' fill='none'/><path d='M162 92h36m-12-9l12 9-12 9' stroke='#8A97A3' stroke-width='4' fill='none'/><path d='M400 92h36m-12-9l12 9-12 9' stroke='#FFCB05' stroke-width='4' fill='none'/><rect x='208' y='40' width='182' height='104' rx='4' fill='#2e2118' stroke='#ED7D31' stroke-width='4'/><path d='M299 40v104' stroke='#ED7D31' stroke-width='3' fill='none'/><circle cx='288' cy='94' r='5' fill='#ED7D31' stroke='none' stroke-width='2'/><circle cx='310' cy='94' r='5' fill='#ED7D31' stroke='none' stroke-width='2'/><text x='300' y='24' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>보험 심사</text><text x='300' y='178' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>정확도와 환자 결과 자료를 내야 열리는 문</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "몇 년 치 추적",
+   "d": "이식 뒤 여러 해를 지켜본 환자 자료를 새로 모으는 시간",
+   "g": {
+    "t": "gr",
+    "s": [
+     "67곳|참여한 이식센터",
+     "2,700명 이상|지켜본 환자"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "y",
+   "n": "보험 기준 개정",
+   "d": "횟수를 줄이려는 정부 개정안에 값 인하까지 겹친 상태",
+   "g": {
+    "t": "fw",
+    "s": [
+     "25년 7월|횟수 제한 개정안",
+     "!26년부터 값 인하|한 번 2,753달러"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "장기이식 건수, 미국",
+   "u": "만 건",
+   "k": "bar",
+   "x": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "미국 전체",
+     [
+      3.7,
+      4.0,
+      3.9,
+      4.1,
+      4.3,
+      4.7,
+      4.8,
+      4.9
+     ]
+    ]
+   ],
+   "s": "새 검사 대상이 생기는 출발점"
+  },
+  {
+   "t": "ch",
+   "h": "연간 연구비, 케어디엑스와 나테라",
+   "u": "mil USD",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "케어디엑스",
+     [
+      12,
+      12,
+      15,
+      31,
+      49,
+      77,
+      90,
+      82,
+      73,
+      71
+     ]
+    ],
+    [
+     "나테라",
+     [
+      42,
+      50,
+      51,
+      51,
+      100,
+      264,
+      316,
+      321,
+      404,
+      624
+     ]
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1217234/000121723426000018/cdna-20251231.htm",
+  "https://unos.org/media-resources/releases/u-s-surpasses-49000-organ-transplants-while-deceased-organ-donations-dip/",
+  "https://unos.org/media-resources/releases/u-s-surpassed-48000-organ-transplants-in-2024/",
+  "https://natlawreview.com/article/judge-connolly-d-del-overturns-96-million-molecular-diagnostics-jury-verdict-finds"
+ ],
+ "memo": "보험 기준 개정안의 최종 확정 여부를 찾지 못함. 2021년 이식 건수는 2022년 증가율로 거꾸로 계산. 나테라 연구비에는 암·임신 검사 몫이 섞임. 자체 특허(27년 8월~35년 5월 만료)는 있으나 경쟁을 막지 못해 제외"
+}

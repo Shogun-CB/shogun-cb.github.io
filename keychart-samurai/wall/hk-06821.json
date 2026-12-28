@@ -1,0 +1,163 @@
+{
+ "h": "허가된 약의 공장을 바꾸기 힘든 이유",
+ "z": [
+  {
+   "t": "1위와 차이",
+   "c": "x",
+   "n": "설비 크기",
+   "d": "펩타이드 반응 통은 우시앱텍이 두 배 넘게 큼",
+   "g": {
+    "t": "br",
+    "h": "펩타이드 반응 통 용량, 25년 말 (L)",
+    "r": [
+     [
+      "우시앱텍",
+      100000,
+      "10만 넘음",
+      "b"
+     ],
+     [
+      "아심켐",
+      45000,
+      "4만 5천",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "서류에 묶인 공장",
+   "d": "허가 서류에 만드는 곳까지 적혀 교체 때 다시 심사",
+   "g": {
+    "t": "sv",
+    "h": 190,
+    "g": "<rect x='6' y='34' width='196' height='150' fill='#161d25' stroke='#FFCB05' stroke-width='2' rx='0'/><text x='104' y='22' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>약 허가 서류</text><text x='24' y='68' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>원료 규격</text><text x='24' y='104' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>만드는 순서</text><rect x='16' y='118' width='176' height='54' fill='#33241c' stroke='#ED7D31' stroke-width='3' rx='0'/><text x='104' y='153' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>공장: 아심켐</text><text x='420' y='22' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>공장을 바꾸려면</text><path d='M192 145H226V60H248m-11-9l11 9-11 9' stroke='#ED7D31' stroke-width='4' fill='none' /><rect x='254' y='38' width='150' height='46' fill='#161d25' stroke='#8A97A3' stroke-width='2' rx='0'/><text x='329' y='69' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>새 공장 시험</text><path d='M410 61H438m-11-9l11 9-11 9' stroke='#8A97A3' stroke-width='4' fill='none' /><rect x='444' y='38' width='150' height='46' fill='#161d25' stroke='#8A97A3' stroke-width='2' rx='0'/><text x='519' y='69' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>검증 생산</text><path d='M519 90v30m-9-11l9 11 9-11' stroke='#8A97A3' stroke-width='4' fill='none' /><rect x='444' y='126' width='150' height='46' fill='#161d25' stroke='#5B9BD5' stroke-width='2' rx='0'/><text x='519' y='157' fill='#5B9BD5' font-size='22' font-weight='700' text-anchor='middle'>당국 재심사</text><path d='M438 149H410m11-9l-11 9 11 9' stroke='#8A97A3' stroke-width='4' fill='none' /><rect x='254' y='126' width='150' height='46' fill='#161d25' stroke='#FFCB05' stroke-width='2' rx='0'/><text x='329' y='157' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>판매 재개</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "먼저 맡은 약",
+   "d": "임상 때 맡은 약이 판매 단계까지 이어지는 구조",
+   "g": {
+    "t": "st",
+    "s": [
+     "임상 전·임상|515개",
+     "그중 3상|70개",
+     "검증 생산 예정|26년 16개",
+     "!판매용 생산|59개"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "공정 특허",
+   "d": "가는 관에서 흘리며 만드는 방법과 효소 이용 특허",
+   "g": {
+    "t": "wf",
+    "h": "아심켐 특허 577건, 2025년 말",
+    "p": [
+     [
+      "흐르며 만들기",
+      36,
+      "y"
+     ],
+     [
+      "효소·미생물",
+      36,
+      "g"
+     ],
+     [
+      "나머지",
+      28,
+      "x"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "아심켐 연매출과 우시앱텍의 2025년 매출",
+   "u": "bil CNY",
+   "v": [
+    [
+     2017,
+     1.4
+    ],
+    [
+     2018,
+     1.8
+    ],
+    [
+     2019,
+     2.5
+    ],
+    [
+     2020,
+     3.1
+    ],
+    [
+     2021,
+     4.6
+    ],
+    [
+     2022,
+     10
+    ],
+    [
+     2023,
+     7.8
+    ],
+    [
+     2024,
+     5.8
+    ],
+    [
+     2025,
+     6.7
+    ],
+    [
+     2026,
+     8.1,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    25,
+    20,
+    15
+   ],
+   "ref": [
+    [
+     11.4,
+     "우시 펩타이드",
+     "x"
+    ],
+    [
+     36,
+     "우시 화학 부문",
+     "b"
+    ],
+    [
+     45,
+     "우시 전체",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.hkexnews.hk/listedco/listconews/sehk/2026/0420/2026042001312.pdf",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401539.pdf",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032300516.pdf",
+  "https://www.biospace.com/press-releases/wuxi-apptec-beat-full-year-guidance-and-achieved-record-performance-in-2025"
+ ],
+ "memo": "2022년 매출 급증은 코로나 약 대량 주문 영향. 공장 교체 절차 그림은 일반적인 허가 절차를 단순하게 그린 것. 우시 펩타이드 11.4 bil CNY에는 핵산 포함. 2026년 매출은 입력 전망 환산."
+}

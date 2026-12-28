@@ -1,0 +1,206 @@
+{
+ "h": "새 검색 회사가 구글을 못 넘는 이유",
+ "z": [
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "웹 문서 창고",
+   "d": "오픈AI도 재판에서 직접 만들려면 비싸고 몇 년 걸린다고 증언",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<text x='90' y='24' fill='#5B9BD5' font-size='23' font-weight='800' text-anchor='middle'>모아 둔 웹 문서</text><rect x='14' y='44' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='40' y='44' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='66' y='44' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='92' y='44' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='118' y='44' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='144' y='44' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='14' y='74' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='40' y='74' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='66' y='74' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='92' y='74' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='118' y='74' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='144' y='74' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='14' y='104' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='40' y='104' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='66' y='104' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='92' y='104' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='118' y='104' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='144' y='104' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='14' y='134' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='40' y='134' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='66' y='134' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='92' y='134' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='118' y='134' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='144' y='134' width='18' height='22' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><text x='90' y='188' fill='#fff' font-size='24' font-weight='800' text-anchor='middle'>4,000억 건</text><path d='M182 100h34m-12-10l12 10-12 10' stroke='#FFCB05' stroke-width='4' fill='none' /><text x='310' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>질문과 클릭</text><rect x='232' y='44' width='156' height='112' rx='0' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><path d='M250 74h112M250 102h84M250 130h100' stroke='#8A97A3' stroke-width='6' fill='none' /><path d='M322 98l0 40 10-9 8 17 8-4-8-16 13-2z' fill='#FFCB05'/><text x='310' y='188' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>날마다 새로 쌓임</text><path d='M398 100h34m-12-10l12 10-12 10' stroke='#FFCB05' stroke-width='4' fill='none' /><text x='520' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>답의 순서</text><rect x='448' y='44' width='144' height='30' rx='0' fill='#FFCB05' stroke='#FFCB05' stroke-width='2'/><rect x='448' y='84' width='144' height='30' rx='0' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><rect x='448' y='124' width='144' height='30' rx='0' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><text x='520' y='67' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>맞는 답 위로</text><text x='520' y='188' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>정확도 상승</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "첫 화면 자리값",
+   "d": "아이폰 같은 기기의 기본 검색 자리에 내는 돈 포함, 제휴사 지급액",
+   "g": {
+    "t": "ln",
+    "h": "제휴사에 준 돈",
+    "u": "bil USD",
+    "x": [
+     2016,
+     2017,
+     2018,
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "L": [
+     [
+      "구글",
+      [
+       17,
+       22,
+       27,
+       30,
+       33,
+       46,
+       49,
+       51,
+       55,
+       60
+      ],
+      "p"
+     ]
+    ],
+    "z": 1
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "y",
+   "n": "독점 재판",
+   "d": "경쟁사에 문서 창고 일부를 넘기고 독점 계약도 금지, 항소 중",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2024.6,
+      "24년 8월",
+      "독점 판결"
+     ],
+     [
+      2025.67,
+      "25년 9월",
+      "자료 공유 명령",
+      1
+     ],
+     [
+      2026.5,
+      "26년",
+      "항소심 진행"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "검색을 건너뛰는 AI",
+   "d": "챗지피티에 바로 묻는 습관이 생기면 검색창 없이도 답 제공",
+   "g": {
+    "t": "fw",
+    "s": [
+     "궁금한 것",
+     "AI에 바로 질문",
+     "!검색 광고 노출 없음"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "설비투자, 구글",
+   "u": "bil USD",
+   "k": "bar",
+   "lo": 0,
+   "x": [
+    "2013",
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "구글",
+     [
+      7.4,
+      11,
+      10,
+      10,
+      13,
+      25,
+      24,
+      22,
+      25,
+      31,
+      32,
+      53,
+      91
+     ]
+    ]
+   ],
+   "s": "검색과 AI를 돌리는 데이터센터·서버 구매"
+  },
+  {
+   "t": "rw",
+   "h": "구글 광고 매출과 세계 광고 시장",
+   "u": "bil USD",
+   "v": [
+    [
+     2017,
+     96
+    ],
+    [
+     2018,
+     117
+    ],
+    [
+     2019,
+     135
+    ],
+    [
+     2020,
+     147
+    ],
+    [
+     2021,
+     209
+    ],
+    [
+     2022,
+     224
+    ],
+    [
+     2023,
+     238
+    ],
+    [
+     2024,
+     265
+    ],
+    [
+     2025,
+     295
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    15,
+    10
+   ],
+   "ref": [
+    [
+     1314,
+     "26년 세계 광고",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000018/goog-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1652044/000165204423000016/goog-20221231.htm",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001652044.json"
+ ],
+ "memo": "세계 광고 시장(WPP미디어 26년 추정 1,314 bil USD)과 문서 4,000억 건(2020년 재판 증언)은 검색 결과로만 확인. 제휴사 지급액은 2019년만 연차보고서, 나머지는 자료 모음 사이트 값. 광고 매출은 제휴사에 주기 전 금액이라 시장 크기와 약간 다름. 26년 광고 매출 전망은 못 찾아 2025년까지만 표시."
+}

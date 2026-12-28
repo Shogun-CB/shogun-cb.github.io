@@ -1,0 +1,173 @@
+{
+ "h": "혈관 철사를 베껴도 똑같이 안 도는 이유",
+ "z": [
+  {
+   "t": "통과 가능",
+   "c": "b",
+   "n": "판매 허가",
+   "d": "사람 시험 없이 기계 시험으로 미국 허가를 받는 제품",
+   "g": {
+    "t": "fw",
+    "s": [
+     "당기고 비트는 시험|기존 철사와 비교",
+     "!미국 판매 허가|시온 철사 2019년"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "회전 전달",
+   "d": "손에서 돌린 만큼 혈관 속 끝이 그대로 도는 꼬임 기술",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<text x='72' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>의사 손</text><text x='548' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>철사 끝</text><path d='M66 72H540' stroke='#8A97A3' stroke-width='5' fill='none'/><path d='M150 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M164 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M178 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M192 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M206 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M220 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M234 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M248 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M262 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M276 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M290 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M304 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M318 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M332 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M346 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M360 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M374 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M388 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M402 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M416 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M430 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M444 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M458 63l9 18' stroke='#8A97A3' stroke-width='3' fill='none'/><path d='M38 72V51A21 21 0 1 1 20 82z' fill='#8A97A3'/><circle cx='38' cy='72' r='21' fill='none' stroke='#8A97A3' stroke-width='4'/><path d='M568 72V51A21 21 0 0 1 589 68z' fill='#8A97A3'/><circle cx='568' cy='72' r='21' fill='none' stroke='#8A97A3' stroke-width='4'/><text x='310' y='52' fill='#8A97A3' font-size='23' font-weight='800' text-anchor='middle'>보통 철사</text><path d='M66 148H540' stroke='#FFCB05' stroke-width='5' fill='none'/><path d='M150 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M164 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M178 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M192 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M206 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M220 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M234 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M248 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M262 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M276 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M290 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M304 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M318 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M332 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M346 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M360 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M374 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M388 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M402 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M416 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M430 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M444 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M458 139l9 18' stroke='#FFCB05' stroke-width='3' fill='none'/><path d='M38 148V127A21 21 0 1 1 20 158z' fill='#FFCB05'/><circle cx='38' cy='148' r='21' fill='none' stroke='#FFCB05' stroke-width='4'/><path d='M568 148V127A21 21 0 1 1 550 158z' fill='#FFCB05'/><circle cx='568' cy='148' r='21' fill='none' stroke='#FFCB05' stroke-width='4'/><text x='310' y='128' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>아사히인텍</text><text x='480' y='108' fill='#8A97A3' font-size='22' font-weight='700' text-anchor='middle'>덜 돎</text><text x='480' y='186' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>그대로 돎</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "네 공정을 한곳에",
+   "d": "쇠줄을 사 와 조립하면 앞쪽 두 공정을 조절할 수 없음",
+   "g": {
+    "t": "gr",
+    "s": [
+     "쇠줄 뽑기",
+     "모양 잡기",
+     "겉면 코팅",
+     "회전 전달"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "직접 파는 길",
+   "d": "일본에서 26년 다진 뒤 미국 판매를 넘겨받은 순서",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      1992.2,
+      "92년 3월",
+      "일본 첫 철사"
+     ],
+     [
+      2018.5,
+      "18년 7월",
+      "미국 직접 판매",
+      1
+     ],
+     [
+      2026.6,
+      "26년 6월",
+      "매출 145 bil JPY"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약한 곳",
+   "c": "y",
+   "n": "심장 철사 쏠림",
+   "d": "스텐트가 없어 병원 묶음 납품에서 밀리는 구조",
+   "g": {
+    "t": "wf",
+    "h": "매출 구성, 2025년 6월기",
+    "p": [
+     [
+      "심장 철사",
+      48,
+      "y"
+     ],
+     [
+      "나머지",
+      52,
+      "x"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "아사히인텍 연매출과 회사 목표",
+   "u": "bil JPY",
+   "v": [
+    [
+     2016,
+     40
+    ],
+    [
+     2017,
+     48
+    ],
+    [
+     2018,
+     53
+    ],
+    [
+     2019,
+     60
+    ],
+    [
+     2020,
+     54
+    ],
+    [
+     2021,
+     71
+    ],
+    [
+     2022,
+     85
+    ],
+    [
+     2023,
+     99
+    ],
+    [
+     2024,
+     115
+    ],
+    [
+     2025,
+     130
+    ],
+    [
+     2026,
+     149,
+     1
+    ]
+   ],
+   "to": 2033,
+   "gr": [
+    15,
+    10,
+    7
+   ],
+   "ref": [
+    [
+     213,
+     "30년 회사 목표",
+     "y"
+    ],
+    [
+     300,
+     "장기 회사 목표",
+     "x"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.gyokaidigest.com/disclosures/7747-tdnet-20260814-140120260814520856",
+  "https://envalith.com/en/companies/7747/segments",
+  "https://www.prnewswire.com/news-releases/asahi-intecc-to-begin-direct-sales-of-its-coronary-guide-wires-300628596.html",
+  "https://510k.innolitics.com/device/K191464"
+ ],
+ "memo": "연매출은 입력 자료의 달력 연도 기준, 회사 목표는 2030년 6월기 기준이라 반년 어긋남. 26년은 입력 전망을 원화에서 환산. 보통 철사가 덜 도는 그림은 원리를 단순하게 나타낸 것으로 측정값 아님"
+}

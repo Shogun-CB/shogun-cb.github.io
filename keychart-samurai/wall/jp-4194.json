@@ -1,0 +1,164 @@
+{
+"h": "비즈리치 경력직 명단을 새로 모으기 어려운 이유",
+"z": [
+{
+"t": "낮은 장벽",
+"c": "x",
+"n": "직업소개 허가",
+"d": "일본에서 유료 직업소개를 시작하는 데 필요한 조건은 가벼운 편",
+"g": {
+"t": "gr",
+"s": [
+"순자산|500만 엔",
+"현금|150만 엔",
+"책임자|교육 이수"
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "공개된 경력 353만 개",
+"d": "경력이 있어야 기업이 오고 기업이 있어야 경력이 모이는 구조",
+"g": {
+"t": "sv",
+"h": 196,
+"g": "<text x='4' y='24' fill='#8A97A3' font-size='23' font-weight='800' text-anchor='start'>새 사이트</text><rect x='4' y='36' width='180' height='44' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='94' y='66' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>경력 0개</text><path d='M191 47l22 22m0-22l-22 22' stroke='#ED7D31' stroke-width='5' fill='none'/><rect x='220' y='36' width='180' height='44' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='310' y='66' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>기업 안 옴</text><path d='M407 47l22 22m0-22l-22 22' stroke='#ED7D31' stroke-width='5' fill='none'/><rect x='436' y='36' width='160' height='44' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='516' y='66' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>제안 없음</text><text x='4' y='116' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='start'>비즈리치, 17년 쌓음</text><rect x='4' y='128' width='180' height='62' fill='#2e2a18' stroke='#FFCB05' stroke-width='3' /><text x='94' y='154' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>공개 경력</text><text x='94' y='181' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='middle'>353만 개</text><rect x='208' y='128' width='180' height='62' fill='#2e2a18' stroke='#FFCB05' stroke-width='3' /><text x='298' y='154' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>이용 기업</text><text x='298' y='181' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='middle'>2.3만 곳</text><rect x='412' y='128' width='184' height='62' fill='#2e2a18' stroke='#FFCB05' stroke-width='3' /><text x='504' y='154' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>헤드헌터</text><text x='504' y='181' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='middle'>9,500명</text>"
+},
+"k": 1
+},
+{
+"t": "높은 장벽",
+"c": "g",
+"n": "인사 관리 하모스",
+"d": "기업 1만 곳이 채용·근태·급여 기록을 맡김, 한 달 해지율 1% 미만",
+"g": {
+"t": "nt",
+"c": "하모스|1만 곳",
+"s": [
+"채용 관리",
+"근태 관리",
+"경비 정산",
+"급여 계산"
+]
+}
+},
+{
+"t": "시간 확보",
+"c": "b",
+"n": "생성 AI 특허 94건",
+"d": "이력서와 구인글을 자동으로 써 주는 방법 등을 등록",
+"g": {
+"t": "br",
+"h": "생성 AI 특허, 일본, 26년 7월 (건)",
+"r": [
+[
+"소프트뱅크그룹",
+221,
+"221",
+"x"
+],
+[
+"비즈리치",
+94,
+"94",
+"y"
+],
+[
+"미쓰비시전기",
+86,
+"86",
+"x"
+]
+]
+}
+},
+{
+"t": "약한 고리",
+"c": "p",
+"n": "쉬는 기업",
+"d": "뽑을 사람이 없으면 이용을 멈추는 기업도 있어 채용 경기에 민감",
+"g": {
+"t": "fw",
+"s": [
+"6개월 계약",
+"채용 끝",
+"!이용 중단"
+]
+}
+}
+],
+"c": [
+{
+"t": "ch",
+"h": "1년 안에 이용한 기업, 비즈리치",
+"u": "곳",
+"k": "bar",
+"lo": 0,
+"x": [
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024",
+"2025",
+"2026"
+],
+"L": [
+[
+"비즈리치",
+[
+5800,
+6600,
+8000,
+10400,
+13400,
+16000,
+18800,
+23100
+]
+]
+],
+"s": "직원 101명 이상 일본 기업은 5.2만 곳"
+},
+{
+"t": "ch",
+"h": "연봉 700만 엔 이상 정규직 중 1년 안에 이직한 사람, 일본",
+"u": "만 명",
+"k": "bar",
+"lo": 0,
+"x": [
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024",
+"2025"
+],
+"L": [
+[
+"이직한 사람",
+[
+5,
+6,
+7,
+7,
+9,
+10,
+10,
+12
+]
+]
+],
+"s": "2025년 전체 697만 명 중 12만 명"
+}
+],
+"src": [
+"https://www2.jpx.co.jp/disc/41940/140120260910534023.pdf",
+"https://www2.jpx.co.jp/disc/41940/081220260910534019_tse-acedjpsm-41940-20260910341940-ixbrl.htm"
+],
+"memo": "허가 조건(순자산 500만 엔, 현금 150만 엔)은 사업소 1곳 기준, 노동국 자료 접속이 막혀 검색 결과로 확인. 회원·기업·헤드헌터 수는 26년 7월 말 기준이라 화면의 최신 363만 명과 다름. 생성 AI 특허는 외부 조사를 회사가 가공. 하모스 기업 수는 26년 7월부터 집계 범위가 넓어짐."
+}

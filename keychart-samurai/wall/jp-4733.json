@@ -1,0 +1,191 @@
+{
+ "h": "일본 회계 프로그램을 새로 만들기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "작은 회사용",
+   "d": "가게와 소기업용은 새 회사가 이미 자리를 잡음",
+   "g": {
+    "t": "gr",
+    "s": [
+     "신생 회사 고객|1인 가게·소기업",
+     "!봉행 고객|직원 수십~수백 명"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "해마다 바뀌는 법",
+   "d": "법이 바뀔 때마다 관련 프로그램을 기한 안에 모두 고쳐야 함",
+   "g": {
+    "t": "sv",
+    "h": 176,
+    "g": "<rect x='4' y='6' width='176' height='46' fill='none' stroke='#5B9BD5' stroke-width='3'/><text x='92' y='38' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>소득세 개정</text><line x1='180' y1='29' x2='236' y2='90' stroke='#5B9BD5' stroke-width='3'/><line x1='372' y1='90' x2='420' y2='29' stroke='#5B9BD5' stroke-width='3'/><rect x='420' y='6' width='176' height='46' fill='none' stroke='#5B9BD5' stroke-width='3'/><text x='508' y='38' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>급여 계산</text><rect x='4' y='64' width='176' height='46' fill='none' stroke='#FFCB05' stroke-width='3'/><text x='92' y='96' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>새 리스 회계</text><line x1='180' y1='87' x2='236' y2='90' stroke='#FFCB05' stroke-width='3'/><line x1='372' y1='90' x2='420' y2='87' stroke='#FFCB05' stroke-width='3'/><rect x='420' y='64' width='176' height='46' fill='none' stroke='#FFCB05' stroke-width='3'/><text x='508' y='96' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>자산 장부</text><rect x='4' y='122' width='176' height='46' fill='none' stroke='#6FB59A' stroke-width='3'/><text x='92' y='154' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>소비세 규칙</text><line x1='180' y1='145' x2='236' y2='90' stroke='#6FB59A' stroke-width='3'/><line x1='372' y1='90' x2='420' y2='145' stroke='#6FB59A' stroke-width='3'/><rect x='420' y='122' width='176' height='46' fill='none' stroke='#6FB59A' stroke-width='3'/><text x='508' y='154' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>청구서</text><rect x='236' y='48' width='136' height='84' fill='#FFCB05'/><text x='304' y='84' fill='#161d25' font-size='26' font-weight='800' text-anchor='middle'>봉행</text><text x='304' y='116' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>매년 고침</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "대신 파는 회사",
+   "d": "판매 회사를 통해 영업, 새 회사는 이 판매망부터 만들어야 함",
+   "g": {
+    "t": "ln",
+    "h": "오빅 계열 판매사 한 곳이 판 금액",
+    "u": "bil JPY",
+    "x": [
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "L": [
+     [
+      "판매액",
+      [
+       3.0,
+       3.0,
+       3.1,
+       3.9,
+       4.0,
+       5.2,
+       5.2
+      ],
+      "p"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "보안 심사",
+   "d": "정부와 상장사 고객은 외부 심사를 거친 제품인지 확인",
+   "g": {
+    "t": "st",
+    "s": [
+     "보안 기준 정비",
+     "외부 감사 보고서",
+     "!정부 클라우드 등록"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "옮길 고객",
+   "d": "설치형 고객이 내는 유지비가 남아 있는 만큼 클라우드로 옮길 몫",
+   "g": {
+    "t": "br",
+    "h": "26년 3월 결산 매출 (bil JPY)",
+    "r": [
+     [
+      "클라우드",
+      31.4,
+      "31",
+      "y"
+     ],
+     [
+      "설치형 유지비",
+      11.8,
+      "12",
+      "g"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "오빅비즈니스컨설턴트 연간 연구개발비",
+   "u": "bil JPY",
+   "k": "bar",
+   "lo": 0,
+   "x": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "L": [
+    [
+     "연구개발비",
+     [
+      2.9,
+      2.9,
+      3.0,
+      3.4,
+      3.4,
+      3.7,
+      4.1,
+      4.4
+     ]
+    ]
+   ],
+   "s": "3월 결산"
+  },
+  {
+   "t": "ch",
+   "h": "봉행 클라우드·설치형 매출",
+   "u": "bil JPY",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "L": [
+    [
+     "클라우드",
+     [
+      8.6,
+      12.7,
+      19.0,
+      25.9,
+      31.4
+     ]
+    ],
+    [
+     "설치형 유지비",
+     [
+      13.6,
+      13.0,
+      12.6,
+      12.3,
+      11.8
+     ]
+    ],
+    [
+     "설치형 판매",
+     [
+      6.7,
+      2.4,
+      2.9,
+      1.7,
+      0.7
+     ]
+    ]
+   ],
+   "s": "3월 결산"
+  }
+ ],
+ "src": [
+  "EDINET 유가증권보고서 S100YD49, S100VZRD, S100TQZG, S100R56R, S100OI3F, S100LL7Y, S100IVQP, S100G48J",
+  "https://www.obc.co.jp/landing/end-i11",
+  "https://tkc.jp/consolidate/lp/lease/"
+ ],
+ "memo": "클라우드·설치형 구분은 22년 3월 결산부터만 공시해 5개. 지원 종료일은 회사 안내 검색 결과(28년 12월 갱신 끝, 29년 4월 전체 끝)와 화면의 27년 4월이 달라 자료에 넣지 않음. 제품 앞·뒤 세대 차이로 보이나 원문 접속 불가. 판매사 비중은 최대 거래처 한 곳 금액(25년까지), 전체 판매 회사 수는 못 찾음. 회계 소프트 시장 크기도 믿을 출처를 못 찾아 매출 전망 차트는 뺌."
+}

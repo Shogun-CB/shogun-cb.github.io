@@ -1,0 +1,129 @@
+{
+"h": "뽑기 가게는 쉬워도 인기 상품 받기는 어려운 구조",
+"z": [
+{
+"t": "장벽 없음",
+"c": "x",
+"n": "뽑기 가게 열기",
+"d": "기계와 자리만 있으면 시작, 전문점만 917곳",
+"g": {
+"t": "br",
+"h": "일본 캡슐토이 출하액 (bil JPY)",
+"r": [
+[
+"2022년도",
+72,
+"72",
+"x"
+],
+[
+"2023년도",
+115,
+"115",
+"x"
+],
+[
+"2024년도",
+141,
+"141",
+"b"
+],
+[
+"2025년도",
+196,
+"196",
+"y"
+]
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "반다이와의 끈",
+"d": "1972년부터 거래, 반다이남코가 지분 26%를 가진 관련회사",
+"g": {
+"t": "sv",
+"h": 176,
+"g": "<rect x='4' y='30' width='150' height='90' fill='#161d25' stroke='#5B9BD5' stroke-width='2'/><text x='79' y='68' fill='#5B9BD5' font-size='23' font-weight='800' text-anchor='middle'>반다이남코</text><text x='79' y='98' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>장난감 제조</text><rect x='262' y='30' width='130' height='90' fill='#161d25' stroke='#FFCB05' stroke-width='3'/><text x='327' y='68' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>해피넷</text><text x='327' y='98' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>도매</text><rect x='484' y='6' width='112' height='40' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><text x='540' y='34' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>장난감점</text><rect x='484' y='56' width='112' height='40' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><text x='540' y='84' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>마트</text><rect x='484' y='106' width='112' height='40' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><text x='540' y='134' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>뽑기 기계</text><path d='M160 58h96m-10-8l10 8-10 8' stroke='#5B9BD5' stroke-width='4' fill='none'/><path d='M160 94h96m-10-8l10 8-10 8' stroke='#FFCB05' stroke-width='4' fill='none'/><path d='M396 75h40M436 26v100M436 26h42M436 75h42M436 126h42' stroke='#FFCB05' stroke-width='4' fill='none'/><text x='208' y='46' fill='#5B9BD5' font-size='22' font-weight='700' text-anchor='middle'>지분 26%</text><text x='208' y='140' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>연 68 bil JPY</text><text x='208' y='168' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>상품 매입</text>"
+},
+"k": 1
+},
+{
+"t": "낮은 장벽",
+"c": "b",
+"n": "1년짜리 계약",
+"d": "오래 이어졌지만 약속 기간은 짧은 거래 계약",
+"g": {
+"t": "fw",
+"s": [
+"1992년|첫 계약",
+"!1년 거래",
+"자동 연장"
+],
+"lp": "해마다 반복"
+}
+},
+{
+"t": "시간 확보",
+"c": "p",
+"n": "도매상 합치기",
+"d": "작은 도매상들을 30년 가까이 하나로 묶은 과정",
+"g": {
+"t": "st",
+"s": [
+"1991년|세 회사 합병",
+"2001년|도요쿠니",
+"2007년|뽑기 회사 두 곳",
+"2018년|세이코도"
+]
+}
+}
+],
+"c": [
+{
+"t": "ch",
+"h": "해피넷 매입액 중 반다이 계열 비중",
+"u": "%",
+"k": "line",
+"lo": 0,
+"x": [
+"2013",
+"2014",
+"2015",
+"2016",
+"2017",
+"2018",
+"2019",
+"2020",
+"2021",
+"2022"
+],
+"L": [
+[
+"반다이 계열",
+[
+31,
+28,
+33,
+31,
+30,
+25,
+25,
+24,
+24,
+24
+]
+]
+],
+"s": "3월 결산"
+}
+],
+"src": [
+"https://www2.jpx.co.jp/disc/75520/140120260514532235.pdf",
+"https://edinetdb.jp/company/E02869/shareholders",
+"https://www.commercepick.com/archives/71007",
+"https://realsound.jp/tech/2026/05/post-2374854.html"
+],
+"memo": "반다이 계열 비중은 유가증권보고서로 확인한 2022년까지만 표시, 그 뒤는 못 찾음. 2019년부터는 반다이와 계열사 한 곳을 더한 값. 캡슐토이 이익은 결산 자료 5.2 bil JPY로 화면의 8.0과 기준이 달라 넣지 않음. 시장 금액은 협회 집계(검색 발췌). 회사 목표가 내년 전망 450 bil JPY뿐이라 성장 차트는 넣지 않음."
+}

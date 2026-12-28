@@ -1,0 +1,176 @@
+{
+ "h": "샤크닌자에 새 경쟁자가 계속 나오는 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "만드는 일",
+   "d": "중국·베트남 외부 공장에 맡겨 새 회사도 같은 길을 쓰는 구조",
+   "g": {
+    "t": "fw",
+    "s": [
+     "설계|샤크닌자",
+     "!외부 공장|중국·베트남",
+     "매장"
+    ]
+   }
+  },
+  {
+   "t": "낮은 장벽",
+   "c": "y",
+   "n": "비슷한 제품",
+   "d": "슬러시 기계가 인기를 끌자 닮은 제품 판매자에 잇단 소송",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2023.58,
+      "23년 7월",
+      "뉴욕 상장"
+     ],
+     [
+      2025.87,
+      "25년 11월",
+      "슬러시 기계 첫 소송"
+     ],
+     [
+      2026.33,
+      "26년 4월",
+      "추가 소송",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "매장 진열 자리",
+   "d": "세 유통사가 매출의 절반 가까이, 새 회사가 얻기 어려운 자리",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<rect x='20' y='40' width='170' height='104' fill='#1b2530' stroke='#fff' stroke-width='2'/><rect x='210' y='40' width='170' height='104' fill='#1b2530' stroke='#fff' stroke-width='2'/><rect x='400' y='40' width='170' height='104' fill='#1b2530' stroke='#fff' stroke-width='2'/><path d='M20 92H190' fill='none' stroke='#fff' stroke-width='3'/><path d='M210 92H380' fill='none' stroke='#fff' stroke-width='3'/><path d='M400 92H570' fill='none' stroke='#fff' stroke-width='3'/><rect x='34' y='56' width='40' height='34' fill='#FFCB05' rx='4'/><rect x='34' y='106' width='40' height='34' fill='#46525e' rx='4'/><rect x='84' y='56' width='40' height='34' fill='#46525e' rx='4'/><rect x='84' y='106' width='40' height='34' fill='#FFCB05' rx='4'/><rect x='134' y='56' width='40' height='34' fill='#FFCB05' rx='4'/><rect x='134' y='106' width='40' height='34' fill='#46525e' rx='4'/><rect x='224' y='56' width='40' height='34' fill='#46525e' rx='4'/><rect x='224' y='106' width='40' height='34' fill='#FFCB05' rx='4'/><rect x='274' y='56' width='40' height='34' fill='#FFCB05' rx='4'/><rect x='274' y='106' width='40' height='34' fill='#46525e' rx='4'/><rect x='324' y='56' width='40' height='34' fill='#46525e' rx='4'/><rect x='324' y='106' width='40' height='34' fill='#FFCB05' rx='4'/><rect x='414' y='56' width='40' height='34' fill='#FFCB05' rx='4'/><rect x='414' y='106' width='40' height='34' fill='#46525e' rx='4'/><rect x='464' y='56' width='40' height='34' fill='#46525e' rx='4'/><rect x='464' y='106' width='40' height='34' fill='#FFCB05' rx='4'/><rect x='514' y='56' width='40' height='34' fill='#FFCB05' rx='4'/><rect x='514' y='106' width='40' height='34' fill='#46525e' rx='4'/><text x='105' y='28' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>아마존</text><text x='295' y='28' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>코스트코</text><text x='485' y='28' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>월마트</text><text x='300' y='182' fill='#FFCB05' font-size='25' font-weight='800' text-anchor='middle'>세 곳에서 나오는 매출 46%</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "해마다 쓰는 광고",
+   "d": "새 제품을 알리는 데 쓰는 돈, 4년 사이 두 배",
+   "g": {
+    "t": "ln",
+    "h": "광고비 (mil USD)",
+    "u": "",
+    "x": [
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "L": [
+     [
+      "샤크닌자",
+      [
+       296,
+       271,
+       409,
+       585,
+       633
+      ],
+      "p"
+     ]
+    ],
+    "z": 1
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "b",
+   "n": "특허 묶음",
+   "d": "똑같은 구조는 막지만 다른 구조의 제품까지는 못 막음",
+   "g": {
+    "t": "br",
+    "h": "특허와 출원 (건)",
+    "r": [
+     [
+      "2023년",
+      5870,
+      "5,870",
+      "x"
+     ],
+     [
+      "2025년",
+      7517,
+      "7,517",
+      "b"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "샤크닌자 연매출과 큰 가전 회사",
+   "u": "bil USD",
+   "v": [
+    [
+     2020,
+     2.8
+    ],
+    [
+     2021,
+     3.7
+    ],
+    [
+     2022,
+     3.7
+    ],
+    [
+     2023,
+     4.3
+    ],
+    [
+     2024,
+     5.5
+    ],
+    [
+     2025,
+     6.4
+    ],
+    [
+     2026,
+     7.6,
+     1
+    ]
+   ],
+   "to": 2033,
+   "gr": [
+    15,
+    8
+   ],
+   "ref": [
+    [
+     9.2,
+     "세브 25년",
+     "y"
+    ],
+    [
+     8.1,
+     "다이슨 25년",
+     "x"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1957132/000195713226000015/sharkninja-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1957132/000195713224000008/sharkninja-20231231.htm",
+  "https://www.dyson.co.uk/discover/news/press-releases/dyson-financial-results-2025",
+  "https://www.patsnap.com/resources/blog/litigation/sharkninja-v-schedule-a-defendants-frozen-drink-maker-ip-patsnap/"
+ ],
+ "memo": "다이슨 6.13 bil GBP, 세브 8.169 bil EUR를 2025년 평균 환율 쯤(1.32, 1.13)으로 환산해 소수 첫째 자리는 달라질 수 있음. 소송 내용은 검색 요약(첫 소송은 취하 형식으로 끝났고 이후 다시 제기). 유통사가 진열 자리를 정하는 기준은 공개 자료가 없음. 2026년 매출은 원화 전망 증가율 환산."
+}

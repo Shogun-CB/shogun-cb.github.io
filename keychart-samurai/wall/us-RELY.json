@@ -1,0 +1,207 @@
+{
+"h": "송금 앱은 많아도 송금망은 새로 깔기 어려운 이유",
+"z": [
+{
+"t": "낮은 장벽",
+"c": "x",
+"n": "송금 앱",
+"d": "보내는 화면은 누구나 만들 수 있어 다른 업종에서도 진입",
+"g": {
+"t": "gr",
+"s": [
+"웨스턴유니온",
+"와이즈",
+"인터넷 은행",
+"코인 지갑"
+]
+}
+},
+{
+"t": "높은 장벽",
+"c": "p",
+"n": "나라별 송금 면허",
+"d": "나라마다 따로 허가받고 자본·고객 돈 보관·자금세탁 검사를 계속 통과",
+"g": {
+"t": "nt",
+"c": "송금 면허",
+"s": [
+"미국 주정부",
+"영국 금융당국",
+"아일랜드|유럽 전역",
+"캐나다 등록",
+"고객 돈 분리 보관",
+"정기 검사"
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "5,300개 송금 노선",
+"d": "보내는 나라 하나를 열면 이미 계약한 받는 나라 전부로 노선이 늘어남",
+"g": {
+"t": "sv",
+"h": 200,
+"g": "<text x='90' y='22' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>보내는 나라</text><text x='480' y='22' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>받는 나라</text><path d='M150 56L420 50' stroke='#55636f' stroke-width='2' fill='none' /><path d='M150 56L420 82' stroke='#55636f' stroke-width='2' fill='none' /><path d='M150 56L420 114' stroke='#55636f' stroke-width='2' fill='none' /><path d='M150 56L420 146' stroke='#55636f' stroke-width='2' fill='none' /><path d='M150 56L420 178' stroke='#55636f' stroke-width='2' fill='none' /><path d='M150 104L420 50' stroke='#55636f' stroke-width='2' fill='none' /><path d='M150 104L420 82' stroke='#55636f' stroke-width='2' fill='none' /><path d='M150 104L420 114' stroke='#55636f' stroke-width='2' fill='none' /><path d='M150 104L420 146' stroke='#55636f' stroke-width='2' fill='none' /><path d='M150 104L420 178' stroke='#55636f' stroke-width='2' fill='none' /><path d='M150 160L420 50' stroke='#FFCB05' stroke-width='3' fill='none' /><path d='M150 160L420 82' stroke='#FFCB05' stroke-width='3' fill='none' /><path d='M150 160L420 114' stroke='#FFCB05' stroke-width='3' fill='none' /><path d='M150 160L420 146' stroke='#FFCB05' stroke-width='3' fill='none' /><path d='M150 160L420 178' stroke='#FFCB05' stroke-width='3' fill='none' /><rect x='20' y='38' width='130' height='36' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='85' y='64' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>미국</text><rect x='20' y='86' width='130' height='36' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='85' y='112' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>영국</text><rect x='20' y='138' width='130' height='44' fill='#2e2a18' stroke='#FFCB05' stroke-width='3' /><text x='85' y='168' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>새 나라</text><circle cx='428' cy='50' r='8' fill='#5B9BD5'/><circle cx='428' cy='82' r='8' fill='#5B9BD5'/><circle cx='428' cy='114' r='8' fill='#5B9BD5'/><circle cx='428' cy='146' r='8' fill='#5B9BD5'/><circle cx='428' cy='178' r='8' fill='#5B9BD5'/><text x='446' y='58' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>인도</text><text x='446' y='90' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>멕시코</text><text x='446' y='122' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>필리핀</text><text x='446' y='154' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>나이지리아</text><text x='446' y='186' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>등 175개 나라</text>"
+},
+"k": 1
+},
+{
+"t": "높은 장벽",
+"c": "g",
+"n": "사기 손실 관리",
+"d": "가짜 계정에 새는 돈이 조금만 늘어도 얇은 매출이 사라짐",
+"g": {
+"t": "br",
+"h": "100달러를 보낼 때, 2025년 (달러)",
+"r": [
+[
+"받는 매출",
+2.18,
+"2.18",
+"g"
+],
+[
+"사기 등 손실",
+0.11,
+"0.11",
+"o"
+]
+]
+}
+},
+{
+"t": "약해지는 중",
+"c": "b",
+"n": "디지털 달러 송금",
+"d": "은행망을 안 거치는 송금 수단이 나와 수수료 인하 압력",
+"g": {
+"t": "fw",
+"s": [
+"웨스턴유니온|자체 디지털 달러 추진",
+"송금 비용 하락",
+"!수수료 경쟁"
+]
+}
+}
+],
+"c": [
+{
+"t": "ch",
+"h": "연매출, 레미틀리와 웨스턴유니온",
+"u": "bil USD",
+"k": "line",
+"lo": 0,
+"x": [
+"2016",
+"2017",
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024",
+"2025"
+],
+"L": [
+[
+"레미틀리",
+[
+null,
+null,
+null,
+0.13,
+0.26,
+0.46,
+0.65,
+0.94,
+1.3,
+1.6
+]
+],
+[
+"웨스턴유니온",
+[
+5.4,
+5.5,
+5.6,
+5.3,
+4.8,
+5.1,
+4.5,
+4.4,
+4.2,
+4.1
+]
+]
+]
+},
+{
+"t": "rw",
+"h": "레미틀리 연간 송금액과 개인 해외송금 시장",
+"u": "bil USD",
+"v": [
+[
+2019,
+7.1
+],
+[
+2020,
+12
+],
+[
+2021,
+20
+],
+[
+2022,
+29
+],
+[
+2023,
+39
+],
+[
+2024,
+55
+],
+[
+2025,
+75
+]
+],
+"to": 2035,
+"gr": [
+25,
+20,
+15
+],
+"ref": [
+[
+100,
+"시장의 5%",
+"x"
+],
+[
+200,
+"시장의 10%",
+"y"
+],
+[
+400,
+"시장의 20%",
+"y"
+]
+]
+}
+],
+"src": [
+"https://www.sec.gov/Archives/edgar/data/1782170/000162828026009038/rely-20251231.htm",
+"https://www.sec.gov/Archives/edgar/data/1782170/000162828026070142/rely-20260930.htm",
+"https://www.sec.gov/Archives/edgar/data/1782170/000178217024000037/rely-20231231.htm",
+"https://www.sec.gov/Archives/edgar/data/1782170/000162828021019130/remitlyglobalinc-424b4.htm",
+"https://www.sec.gov/Archives/edgar/data/1365135/000119312526061340/wu-20251231.htm"
+],
+"memo": "개인 해외송금 시장은 10-K가 인용한 에프엑스시 인텔리전스 추정 2,000 bil USD. 웨스턴유니온 디지털 달러는 2026년 상반기 발행 계획까지만 확인, 실제 발행 여부는 미확정."
+}

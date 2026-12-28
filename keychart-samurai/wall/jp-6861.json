@@ -1,0 +1,157 @@
+{
+ "h": "대리점 없는 판매 조직이 어려운 이유",
+ "z": [
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "직접 파는 사람",
+   "d": "대리점 없이 직원이 공장을 방문, 영업사원은 3년 차에 자리 잡음",
+   "g": {
+    "t": "sv",
+    "h": 180,
+    "g": "<text x='4' y='40' fill='#fff' font-size='23' font-weight='800' text-anchor='start'>2017년</text><text x='4' y='68' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>5,673명</text><circle cx='162' cy='28' r='8' fill='#8A97A3'/><path d='M150 64v-12a12 12 0 0 1 24 0v12z' fill='#8A97A3'/><circle cx='196' cy='28' r='8' fill='#8A97A3'/><path d='M184 64v-12a12 12 0 0 1 24 0v12z' fill='#8A97A3'/><circle cx='230' cy='28' r='8' fill='#8A97A3'/><path d='M218 64v-12a12 12 0 0 1 24 0v12z' fill='#8A97A3'/><circle cx='264' cy='28' r='8' fill='#8A97A3'/><path d='M252 64v-12a12 12 0 0 1 24 0v12z' fill='#8A97A3'/><circle cx='298' cy='28' r='8' fill='#8A97A3'/><path d='M286 64v-12a12 12 0 0 1 24 0v12z' fill='#8A97A3'/><circle cx='332' cy='28' r='8' fill='#8A97A3'/><path d='M320 64v-12a12 12 0 0 1 24 0v12z' fill='#8A97A3'/><text x='4' y='122' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='start'>2026년</text><text x='4' y='150' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='start'>1만 2,784명</text><circle cx='162' cy='108' r='8' fill='#FFCB05'/><path d='M150 144v-12a12 12 0 0 1 24 0v12z' fill='#FFCB05'/><circle cx='196' cy='108' r='8' fill='#FFCB05'/><path d='M184 144v-12a12 12 0 0 1 24 0v12z' fill='#FFCB05'/><circle cx='230' cy='108' r='8' fill='#FFCB05'/><path d='M218 144v-12a12 12 0 0 1 24 0v12z' fill='#FFCB05'/><circle cx='264' cy='108' r='8' fill='#FFCB05'/><path d='M252 144v-12a12 12 0 0 1 24 0v12z' fill='#FFCB05'/><circle cx='298' cy='108' r='8' fill='#FFCB05'/><path d='M286 144v-12a12 12 0 0 1 24 0v12z' fill='#FFCB05'/><circle cx='332' cy='108' r='8' fill='#FFCB05'/><path d='M320 144v-12a12 12 0 0 1 24 0v12z' fill='#FFCB05'/><circle cx='366' cy='108' r='8' fill='#FFCB05'/><path d='M354 144v-12a12 12 0 0 1 24 0v12z' fill='#FFCB05'/><circle cx='400' cy='108' r='8' fill='#FFCB05'/><path d='M388 144v-12a12 12 0 0 1 24 0v12z' fill='#FFCB05'/><circle cx='434' cy='108' r='8' fill='#FFCB05'/><path d='M422 144v-12a12 12 0 0 1 24 0v12z' fill='#FFCB05'/><circle cx='468' cy='108' r='8' fill='#FFCB05'/><path d='M456 144v-12a12 12 0 0 1 24 0v12z' fill='#FFCB05'/><circle cx='502' cy='108' r='8' fill='#FFCB05'/><path d='M490 144v-12a12 12 0 0 1 24 0v12z' fill='#FFCB05'/><circle cx='536' cy='108' r='8' fill='#FFCB05'/><path d='M524 144v-12a12 12 0 0 1 24 0v12z' fill='#FFCB05'/><circle cx='570' cy='108' r='8' fill='#FFCB05'/><path d='M558 144v-12a12 12 0 0 1 24 0v12z' fill='#FFCB05'/><text x='596' y='52' fill='#fff' font-size='22' font-weight='700' text-anchor='end'>사람 하나 = 1,000명</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "흩어진 고객",
+   "d": "매출의 10%를 넘는 고객이 없어 한 곳을 뺏어도 작은 몫",
+   "g": {
+    "t": "nt",
+    "c": "키엔스|10% 넘는 고객 0곳",
+    "s": [
+     "자동차 공장",
+     "반도체 공장",
+     "식품 공장",
+     "약 공장"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "g",
+   "n": "가벼운 설비",
+   "d": "공장을 거의 안 가져 판 돈을 사람과 개발에 쓰는 구조",
+   "g": {
+    "t": "br",
+    "h": "2025년도 금액 (bil JPY)",
+    "r": [
+     [
+      "매출",
+      1169,
+      "1,169",
+      "y"
+     ],
+     [
+      "건물·설비",
+      95,
+      "95, 매출의 8%",
+      "g"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "x",
+   "n": "중국 카메라",
+   "d": "중국에서는 자국 회사 하이크로봇이 산업용 카메라의 절반 이상 차지",
+   "g": {
+    "t": "wf",
+    "h": "중국 산업용 카메라 출하 점유율, 2024년",
+    "p": [
+     [
+      "하이크로봇",
+      54,
+      "o"
+     ],
+     [
+      "그 외",
+      46,
+      "x"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "해외 매출 비중, 키엔스",
+   "u": "%",
+   "k": "line",
+   "x": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "키엔스",
+     [
+      53,
+      53,
+      53,
+      56,
+      59,
+      62,
+      64,
+      65,
+      67
+     ]
+    ]
+   ],
+   "s": "그해 4월부터 1년"
+  },
+  {
+   "t": "ch",
+   "h": "직원 평균 연봉, 키엔스",
+   "u": "mil JPY",
+   "k": "bar",
+   "x": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "L": [
+    [
+     "키엔스",
+     [
+      19,
+      21,
+      21,
+      18,
+      18,
+      22,
+      23,
+      21,
+      20,
+      22
+     ]
+    ]
+   ],
+   "s": "매년 3월 기준"
+  }
+ ],
+ "src": [
+  "EDINET 유가증권보고서 S100YAHE (키엔스, 2025년도)",
+  "EDINET 유가증권보고서 S100AEP9 (키엔스, 2016년도)",
+  "https://faxiangongchang.com/en/reports/china-machine-vision-components-2026"
+ ],
+ "memo": "중국 점유율 54%는 시장 보고서를 검색 결과 요약으로만 확인. 고객 업종 네 가지는 예시. 센서 시장 전체 크기는 믿을 만한 숫자를 못 찾아 매출 전망 차트 대신 해외 비중으로 대체. 증권거래위원회·EDINET 밖의 주소는 페이지를 직접 열지 못하고 검색 결과로만 본 것."
+}

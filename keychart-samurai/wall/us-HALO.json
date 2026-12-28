@@ -1,0 +1,193 @@
+{
+"h": "효소를 바꿔 끼우기 어려운 이유",
+"z": [
+{
+"t": "약해지는 중",
+"c": "x",
+"n": "효소 특허",
+"d": "약에 섞는 원래 효소의 특허가 미국에서 먼저 끝남",
+"g": {
+"t": "tl",
+"p": [
+[
+2026.97,
+"26년 12월",
+"지금"
+],
+[
+2027.6,
+"2027년",
+"미국 만료",
+1
+],
+[
+2029.5,
+"2029년",
+"유럽 만료"
+]
+],
+"b": [
+[
+2026.97,
+2029.5,
+"원래 효소의 남은 특허",
+"y"
+]
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "한 병에 섞인 효소",
+"d": "약과 효소를 섞은 상태로 허가받아 효소를 바꾸면 새 시험과 허가 필요",
+"g": {
+"t": "sv",
+"h": 182,
+"g": "<text x='90' y='22' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>허가받은 약</text><rect x='64' y='34' width='52' height='16' rx='3' fill='#3a4753' stroke='#8A97A3' stroke-width='2'/><rect x='50' y='50' width='80' height='96' rx='8' fill='#161d25' stroke='#FFCB05' stroke-width='3'/><path d='M70 80v-8l-7-8m7 8l7-8' stroke='#5B9BD5' stroke-width='3' fill='none' /><circle cx='54' cy='76' r='4' fill='#FFCB05'/><path d='M106 80v-8l-7-8m7 8l7-8' stroke='#5B9BD5' stroke-width='3' fill='none' /><circle cx='120' cy='76' r='4' fill='#FFCB05'/><path d='M70 108v-8l-7-8m7 8l7-8' stroke='#5B9BD5' stroke-width='3' fill='none' /><circle cx='54' cy='104' r='4' fill='#FFCB05'/><path d='M106 108v-8l-7-8m7 8l7-8' stroke='#5B9BD5' stroke-width='3' fill='none' /><circle cx='120' cy='104' r='4' fill='#FFCB05'/><path d='M70 136v-8l-7-8m7 8l7-8' stroke='#5B9BD5' stroke-width='3' fill='none' /><circle cx='54' cy='132' r='4' fill='#FFCB05'/><path d='M106 136v-8l-7-8m7 8l7-8' stroke='#5B9BD5' stroke-width='3' fill='none' /><circle cx='120' cy='132' r='4' fill='#FFCB05'/><path d='M176 98h60m-13-10l13 10-13 10' stroke='#ED7D31' stroke-width='4' fill='none' /><text x='206' y='78' fill='#ED7D31' font-size='22' font-weight='700' text-anchor='middle'>효소 교체</text><text x='340' y='22' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>새 약 취급</text><rect x='314' y='34' width='52' height='16' rx='3' fill='#3a4753' stroke='#8A97A3' stroke-width='2'/><rect x='300' y='50' width='80' height='96' rx='8' fill='#161d25' stroke='#ED7D31' stroke-width='3'/><path d='M320 80v-8l-7-8m7 8l7-8' stroke='#5B9BD5' stroke-width='3' fill='none' /><circle cx='304' cy='76' r='4' fill='#ED7D31'/><path d='M356 80v-8l-7-8m7 8l7-8' stroke='#5B9BD5' stroke-width='3' fill='none' /><circle cx='370' cy='76' r='4' fill='#ED7D31'/><path d='M320 108v-8l-7-8m7 8l7-8' stroke='#5B9BD5' stroke-width='3' fill='none' /><circle cx='304' cy='104' r='4' fill='#ED7D31'/><path d='M356 108v-8l-7-8m7 8l7-8' stroke='#5B9BD5' stroke-width='3' fill='none' /><circle cx='370' cy='104' r='4' fill='#ED7D31'/><path d='M320 136v-8l-7-8m7 8l7-8' stroke='#5B9BD5' stroke-width='3' fill='none' /><circle cx='304' cy='132' r='4' fill='#ED7D31'/><path d='M356 136v-8l-7-8m7 8l7-8' stroke='#5B9BD5' stroke-width='3' fill='none' /><circle cx='370' cy='132' r='4' fill='#ED7D31'/><path d='M420 98h40m-11-9l11 9-11 9' stroke='#ED7D31' stroke-width='4' fill='none' /><rect x='474' y='50' width='122' height='40' rx='0' fill='#161d25' stroke='#ED7D31' stroke-width='2'/><text x='535' y='78' fill='#ED7D31' font-size='22' font-weight='700' text-anchor='middle'>사람 시험</text><rect x='474' y='102' width='122' height='40' rx='0' fill='#161d25' stroke='#ED7D31' stroke-width='2'/><text x='535' y='130' fill='#ED7D31' font-size='22' font-weight='700' text-anchor='middle'>허가 심사</text><circle cx='24' cy='170' r='5' fill='#FFCB05'/><text x='36' y='176' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>효소</text><path d='M100 176v-7l-6-7m6 7l6-7' stroke='#5B9BD5' stroke-width='3' fill='none' /><text x='114' y='176' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>항체 약</text>"
+},
+"k": 1
+},
+{
+"t": "시간 확보",
+"c": "g",
+"n": "로열티 계약",
+"d": "첫 판매부터 정한 기간과 특허 만료 중 늦은 날까지 받는 구조",
+"g": {
+"t": "fw",
+"s": [
+"특허가 있을 때|평균 한 자릿수 중반 %",
+"특허가 끝나면|비율이 내려감",
+"!계약 기간은 계속|팔린 만큼 수입"
+]
+}
+},
+{
+"t": "엇갈리는 중",
+"c": "p",
+"n": "새 효소 특허",
+"d": "경쟁 효소를 막으려는 특허 소송, 나라마다 다른 결과",
+"g": {
+"t": "gr",
+"s": [
+"미국 특허청|26년 5월, 2건 무효",
+"독일|판매 금지 취소",
+"!네덜란드 법원|26년 10월, 침해 인정",
+"!유럽 8개국|키트루다 주사 판매 금지"
+]
+}
+},
+{
+"t": "뚫린 곳",
+"c": "b",
+"n": "다른 효소",
+"d": "한국 알테오젠 효소를 쓴 머크의 키트루다 주사가 이미 판매",
+"g": {
+"t": "fw",
+"s": [
+"알테오젠 효소",
+"머크 키트루다|피하 주사",
+"!미국 판매 중|할로자임 없이 출시"
+]
+}
+}
+],
+"c": [
+{
+"t": "gt",
+"h": "할로자임 기술별 특허 기간",
+"y": [
+2024,
+2043
+],
+"r": [
+[
+"원래 효소, 미국",
+"10개 약에 사용",
+2024,
+2027.99,
+"2027년",
+"o"
+],
+[
+"원래 효소, 유럽",
+"10개 약에 사용",
+2024,
+2029.99,
+"2029년",
+"b"
+],
+[
+"새 효소",
+"머크와 소송 중",
+2024,
+2034.99,
+"미국 2032~34년",
+"p"
+],
+[
+"고농축 주사",
+"2025년 인수",
+2025.9,
+2043,
+"2040년대 중반까지",
+"y"
+]
+]
+},
+{
+"t": "rw",
+"h": "할로자임 연간 로열티와 2028년 회사 목표",
+"u": "mil USD",
+"v": [
+[
+2020,
+89
+],
+[
+2021,
+204
+],
+[
+2022,
+361
+],
+[
+2023,
+448
+],
+[
+2024,
+571
+],
+[
+2025,
+868
+],
+[
+2026,
+1245,
+1
+]
+],
+"to": 2029,
+"gr": [
+8
+],
+"ref": [
+[
+1510,
+"28년 목표 상단",
+"y"
+]
+]
+}
+],
+"src": [
+"https://www.sec.gov/Archives/edgar/data/1159036/000115903626000024/halo-20251231.htm",
+"https://www.sec.gov/Archives/edgar/data/1159036/000115903626000145/halo-20260930.htm",
+"https://www.sec.gov/Archives/edgar/data/1159036/000115903626000143/ex991q320268-k.htm",
+"https://www.sec.gov/Archives/edgar/data/1159036/000115903622000012/ex991q420218-k.htm"
+],
+"memo": "28년 로열티 목표 1,460~1,510 mil USD는 투자자 설명회 2차 요약(검색)으로 확인. 미국 특허청 무효 2건과 독일 판매 금지 취소는 법률 매체 검색 요약이며 항소 가능. 특허 만료는 연도만 공개돼 띠를 연말까지 그림. 고농축 주사 특허 끝은 회사 표현이 2040년대 중반이라 차트 오른쪽 끝(2043년)까지만 그림. 26년 로열티는 회사 전망 중간값"
+}

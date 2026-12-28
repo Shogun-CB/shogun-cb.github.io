@@ -1,0 +1,207 @@
+{
+ "h": "브루킨사 자리를 뺏는 데 오래 걸리는 이유",
+ "z": [
+  {
+   "t": "통과 가능",
+   "c": "x",
+   "n": "같은 계열 약",
+   "d": "암세포의 같은 스위치를 막는 약이 이미 여러 개",
+   "g": {
+    "t": "nt",
+    "s": [
+     "임브루비카|애브비·제이앤제이",
+     "칼퀀스|아스트라제네카",
+     "제이퍼카|릴리",
+     "오렐라브루티닙|이노케어"
+    ],
+    "c": "같은 스위치|암세포"
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "y",
+   "n": "1등 자리",
+   "d": "임브루비카 매출이 4년 새 절반 가까이 줄 만큼 1등도 바뀜",
+   "g": {
+    "t": "ln",
+    "h": "세계 연매출",
+    "u": "bil USD",
+    "x": [
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "L": [
+     [
+      "브루킨사",
+      [
+       0.2,
+       0.6,
+       1.3,
+       2.6,
+       3.9
+      ],
+      "y"
+     ],
+     [
+      "임브루비카",
+      [
+       5.4,
+       4.6,
+       3.6,
+       3.3,
+       2.9
+      ],
+      "x"
+     ]
+    ],
+    "z": 1
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "자체 임상 조직",
+   "d": "임상을 맡기지 않고 직원 3,800명이 병원과 직접 진행",
+   "g": {
+    "t": "sv",
+    "h": 190,
+    "g": "<text x='6' y='46' fill='#fff' font-size='23' font-weight='800' text-anchor='start'>보통 회사</text><text x='6' y='142' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='start'>비원</text><rect x='128' y='18' width='96' height='46' rx='0' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><text x='176' y='49' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>제약사</text><path d='M232 41h34m-12-9l12 9-12 9' stroke='#8A97A3' stroke-width='4' fill='none'/><rect x='274' y='18' width='128' height='46' rx='0' fill='#161d25' stroke='#ED7D31' stroke-width='2'/><text x='338' y='49' fill='#ED7D31' font-size='22' font-weight='700' text-anchor='middle'>임상 대행사</text><path d='M410 41h34m-12-9l12 9-12 9' stroke='#8A97A3' stroke-width='4' fill='none'/><rect x='456' y='24' width='40' height='34' rx='2' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><path d='M476 32v18m-9-9h18' stroke='#8A97A3' stroke-width='4' fill='none'/><rect x='504' y='24' width='40' height='34' rx='2' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><path d='M524 32v18m-9-9h18' stroke='#8A97A3' stroke-width='4' fill='none'/><rect x='552' y='24' width='40' height='34' rx='2' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><path d='M572 32v18m-9-9h18' stroke='#8A97A3' stroke-width='4' fill='none'/><rect x='128' y='112' width='274' height='48' rx='0' fill='#2c2a18' stroke='#FFCB05' stroke-width='2'/><text x='265' y='144' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>직원 약 3,800명</text><path d='M410 136h34m-12-9l12 9-12 9' stroke='#FFCB05' stroke-width='4' fill='none'/><rect x='456' y='119' width='40' height='34' rx='2' fill='#161d25' stroke='#FFCB05' stroke-width='3'/><path d='M476 127v18m-9-9h18' stroke='#FFCB05' stroke-width='4' fill='none'/><rect x='504' y='119' width='40' height='34' rx='2' fill='#161d25' stroke='#FFCB05' stroke-width='3'/><path d='M524 127v18m-9-9h18' stroke='#FFCB05' stroke-width='4' fill='none'/><rect x='552' y='119' width='40' height='34' rx='2' fill='#161d25' stroke='#FFCB05' stroke-width='3'/><path d='M572 127v18m-9-9h18' stroke='#FFCB05' stroke-width='4' fill='none'/>"
+   },
+   "k": 1
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "복제약 합의",
+   "d": "인도 엠에스엔이 미국에서 팔 수 있는 가장 빠른 날",
+   "g": {
+    "t": "tl",
+    "b": [
+     [
+      2024.88,
+      2037.45,
+      "복제약 막힘",
+      "g"
+     ]
+    ],
+    "p": [
+     [
+      2024.88,
+      "24년 11월",
+      "합의"
+     ],
+     [
+      2034,
+      "2034년",
+      "성분 특허 끝"
+     ],
+     [
+      2037.45,
+      "37년 6월",
+      "복제약 가능",
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "브루킨사의 나라별 특허 기간",
+   "y": [
+    2020,
+    2039
+   ],
+   "r": [
+    [
+     "미국 성분",
+     "",
+     2020,
+     2034,
+     "2034년까지",
+     "b"
+    ],
+    [
+     "미국 결정형·치료법",
+     "",
+     2020,
+     2037,
+     "2037년까지",
+     "y"
+    ],
+    [
+     "유럽 성분",
+     "연장 기간 포함",
+     2021.9,
+     2036,
+     "2036년까지",
+     "g"
+    ],
+    [
+     "중국 결정형",
+     "",
+     2020.5,
+     2037,
+     "2037년까지",
+     "o"
+    ]
+   ]
+  },
+  {
+   "t": "rw",
+   "h": "브루킨사 연매출과 같은 계열 약 시장",
+   "u": "bil USD",
+   "v": [
+    [
+     2021,
+     0.2
+    ],
+    [
+     2022,
+     0.6
+    ],
+    [
+     2023,
+     1.3
+    ],
+    [
+     2024,
+     2.6
+    ],
+    [
+     2025,
+     3.9
+    ]
+   ],
+   "to": 2032,
+   "gr": [
+    25,
+    15
+   ],
+   "ref": [
+    [
+     12,
+     "25년 시장 전체",
+     "x"
+    ],
+    [
+     15,
+     "28년 시장 전망",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1651308/000162828026011946/bgne-20251231.htm",
+  "https://www.businesswire.com/news/home/20241119466214/en/",
+  "https://www.businesswire.com/news/home/20250227911272/en",
+  "https://www.sec.gov/Archives/edgar/data/1551152/000155115225000020/abbv-20241231.htm",
+  "https://investors.abbvie.com/news-releases/news-release-details/abbvie-reports-full-year-and-fourth-quarter-2025-financial"
+ ],
+ "memo": "임브루비카는 애브비 몫 매출이라 세계 전체보다 작음. 2028년 시장 15 bil USD 초과는 회사가 인용한 전망. 특허 띠의 시작은 각 지역 판매 시작 무렵"
+}

@@ -1,0 +1,202 @@
+{
+"h": "해외 판매의 법적 책임을 대신 지기 어려운 이유",
+"z": [
+{
+"t": "낮은 장벽",
+"c": "x",
+"n": "나라별 결제 화면",
+"d": "해외 판매 대행사는 이미 여럿, 이에스더블유도 200개 넘는 시장 담당",
+"g": {
+"t": "gr",
+"s": [
+"이에스더블유|200개 넘는 시장",
+"리치|결제 대행",
+"스왑|브랜드 명의 유지"
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "파는 사람의 책임",
+"d": "브랜드 대신 법적 판매자가 되어 사고와 규제 책임까지 떠안는 일",
+"g": {
+"t": "sv",
+"h": 196,
+"g": "<text x='110' y='24' fill='#8A97A3' font-size='23' font-weight='800' text-anchor='middle'>쇼핑몰 도구 회사</text><rect x='4' y='38' width='212' height='46' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='110' y='69' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>결제 화면</text><rect x='4' y='94' width='212' height='46' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='110' y='125' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>나라별 가격</text><text x='110' y='180' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>책임은 브랜드에</text><text x='420' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>글로벌이</text><rect x='244' y='38' width='170' height='46' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='329' y='69' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>결제 화면</text><rect x='426' y='38' width='170' height='46' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='511' y='69' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>나라별 가격</text><rect x='244' y='94' width='170' height='46' fill='#2e2a18' stroke='#FFCB05' stroke-width='3' /><text x='329' y='125' fill='#FFCB05' font-size='23' font-weight='700' text-anchor='middle'>제품 사고</text><rect x='426' y='94' width='170' height='46' fill='#2e2a18' stroke='#FFCB05' stroke-width='3' /><text x='511' y='125' fill='#FFCB05' font-size='23' font-weight='700' text-anchor='middle'>수입 규제</text><rect x='244' y='150' width='170' height='44' fill='#2e2a18' stroke='#FFCB05' stroke-width='3' /><text x='329' y='180' fill='#FFCB05' font-size='23' font-weight='700' text-anchor='middle'>관세 납부</text><rect x='426' y='150' width='170' height='44' fill='#2e2a18' stroke='#FFCB05' stroke-width='3' /><text x='511' y='180' fill='#FFCB05' font-size='23' font-weight='700' text-anchor='middle'>포장 규제</text>"
+},
+"k": 1
+},
+{
+"t": "높은 장벽",
+"c": "g",
+"n": "복잡해지는 관세",
+"d": "세금을 미리 계산해 주는 시장 170곳 이상, 면세가 줄수록 맡길 일 증가",
+"g": {
+"t": "fw",
+"s": [
+"소액 수입품|면세 축소",
+"주문마다|세금 계산",
+"!대행사에 맡김"
+]
+}
+},
+{
+"t": "높은 장벽",
+"c": "b",
+"n": "주주가 된 제휴사",
+"d": "쇼핑몰 도구 회사와 배송 회사가 함께 지분 24% 보유",
+"g": {
+"t": "wf",
+"h": "글로벌이 지분, 2026년 초",
+"p": [
+[
+"쇼피파이",
+13,
+"y"
+],
+[
+"도이치포스트",
+11,
+"b"
+],
+[
+"그 밖",
+76,
+"x"
+]
+]
+}
+},
+{
+"t": "약해지는 중",
+"c": "p",
+"n": "쇼피파이 독점",
+"d": "쇼피파이 자체 상품은 독점 유지, 외부 앱 쪽은 경쟁사도 참여 가능",
+"g": {
+"t": "tl",
+"p": [
+[
+2021.3,
+"21년 4월",
+"첫 계약"
+],
+[
+2025.4,
+"25년 5월",
+"외부 앱 독점 끝",
+1
+],
+[
+2028.4,
+"28년 5월",
+"첫 3년 만료"
+]
+]
+}
+}
+],
+"c": [
+{
+"t": "rw",
+"h": "글로벌이 연간 거래액과 해외직구 시장",
+"u": "bil USD",
+"v": [
+[
+2019,
+0.38
+],
+[
+2020,
+0.77
+],
+[
+2021,
+1.4
+],
+[
+2022,
+2.5
+],
+[
+2023,
+3.6
+],
+[
+2024,
+4.9
+],
+[
+2025,
+6.6
+],
+[
+2026,
+9.0,
+1
+]
+],
+"to": 2034,
+"gr": [
+35,
+25,
+15
+],
+"ref": [
+[
+10,
+"시장의 1%",
+"x"
+],
+[
+20,
+"시장의 2%",
+"x"
+],
+[
+50,
+"시장의 5%",
+"y"
+]
+]
+},
+{
+"t": "ch",
+"h": "고객 브랜드 수, 글로벌이",
+"u": "곳",
+"k": "bar",
+"lo": 0,
+"x": [
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024",
+"2025"
+],
+"L": [
+[
+"글로벌이",
+[
+283,
+442,
+657,
+1036,
+1256,
+1404,
+1547
+]
+]
+]
+}
+],
+"src": [
+"https://www.sec.gov/Archives/edgar/data/1835963/000117891326001772/zk2634880.htm",
+"https://www.sec.gov/Archives/edgar/data/1835963/000117891325001086/zk2532899.htm",
+"https://www.sec.gov/Archives/edgar/data/1835963/000117891324001148/zk2431184.htm",
+"https://www.sec.gov/Archives/edgar/data/1835963/000117891323001273/zk2329441.htm",
+"https://www.sec.gov/Archives/edgar/data/1835963/000117891322001269/zk2227522.htm"
+],
+"memo": "해외직구 시장은 회사 추정 1,000 bil USD 초과라 비율은 최대치에 가까움. 2026년 거래액은 11월에 올린 회사 전망 범위의 가운데 값(검색 결과). 고객 브랜드 수는 상장 공시가 2019년 말부터라 7점. 경쟁사 설명은 검색 결과 기준. 재계약은 이후 1년씩 자동 연장."
+}

@@ -1,0 +1,236 @@
+{
+"h": "도면만 베껴서는 못 만드는 전력 칩",
+"z": [
+{
+"t": "낮은 장벽",
+"c": "x",
+"n": "전압 바꾸는 칩",
+"d": "공시에 적은 주요 경쟁사만 10곳, 같은 종류 칩을 판매",
+"g": {
+"t": "gr",
+"s": [
+"인피니언",
+"텍사스 인스트루먼트",
+"아날로그디바이스",
+"르네사스",
+"엔엑스피",
+"온세미"
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "공장에 심은 공정",
+"d": "공장 설비에 자기 제조 방법을 설치, 특허로 공개하지 않고 영업비밀로 보관",
+"g": {
+"t": "sv",
+"h": 196,
+"g": "<text x='4' y='22' fill='#8A97A3' font-size='23' font-weight='800' text-anchor='start'>보통 칩 설계 회사</text><rect x='4' y='34' width='150' height='50' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='79' y='67' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>설계 도면</text><path d='M160 59H206m-11-9l11 9-11 9' stroke='#FFCB05' stroke-width='4' fill='none'/><rect x='212' y='34' width='384' height='50' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='404' y='67' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>공장 표준 공정, 경쟁사도 사용</text><text x='4' y='122' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='start'>모놀리식</text><rect x='4' y='134' width='150' height='56' fill='#161d25' stroke='#FFCB05' stroke-width='2' /><text x='79' y='170' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>설계 도면</text><path d='M160 162H206m-11-9l11 9-11 9' stroke='#FFCB05' stroke-width='4' fill='none'/><rect x='212' y='134' width='384' height='56' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='284' y='170' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>위탁 공장</text><rect x='362' y='141' width='226' height='42' fill='#2e2a18' stroke='#FFCB05' stroke-width='3' /><text x='475' y='170' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>자기 공정 설치</text>"
+},
+"k": 1
+},
+{
+"t": "높은 장벽",
+"c": "p",
+"n": "10년 넘는 수명",
+"d": "한번 설계에 들어간 칩은 보통 10년 넘게 판매, 뒤늦은 자리 뺏기가 어려움",
+"g": {
+"t": "fw",
+"s": [
+"기판 설계|칩을 고르는 때",
+"양산 시작|같은 칩 계속 구매",
+"!보통 10년 넘게|제품 수명"
+]
+}
+},
+{
+"t": "시간 확보",
+"c": "g",
+"n": "미국 특허 654건",
+"d": "한 건에 기대지 않고 나눠 둔 특허, 마지막 만료는 2045년 12월",
+"g": {
+"t": "br",
+"h": "2025년 말 특허 (건)",
+"r": [
+[
+"출원 포함",
+2231,
+"2,231",
+"x"
+],
+[
+"미국 등록",
+654,
+"654",
+"g"
+]
+]
+}
+},
+{
+"t": "위험 요인",
+"c": "b",
+"n": "비코어 특허 조사",
+"d": "미국 무역위원회가 전력 칩 특허 침해 여부를 두 건으로 나눠 조사 중",
+"g": {
+"t": "tl",
+"p": [
+[
+2026.13,
+"26년 2월",
+"첫 조사"
+],
+[
+2027.72,
+"27년 9월",
+"첫 결론"
+],
+[
+2028.37,
+"28년 5월",
+"둘째 결론",
+1
+]
+],
+"b": [
+[
+2026.13,
+2028.37,
+"조사 기간",
+"b"
+]
+]
+}
+}
+],
+"c": [
+{
+"t": "ch",
+"h": "연구개발비, 모놀리식",
+"u": "mil USD",
+"k": "bar",
+"lo": 0,
+"x": [
+"2010",
+"2011",
+"2012",
+"2013",
+"2014",
+"2015",
+"2016",
+"2017",
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024",
+"2025"
+],
+"L": [
+[
+"모놀리식",
+[
+44.4,
+44.5,
+48.8,
+49.7,
+58.6,
+65.8,
+73.6,
+82.4,
+93.5,
+107.8,
+137.6,
+190.6,
+240.2,
+263.6,
+324.7,
+382.3
+]
+]
+]
+},
+{
+"t": "rw",
+"h": "모놀리식 연매출과 큰 경쟁사 매출",
+"u": "bil USD",
+"v": [
+[
+2016,
+0.39
+],
+[
+2017,
+0.47
+],
+[
+2018,
+0.58
+],
+[
+2019,
+0.63
+],
+[
+2020,
+0.84
+],
+[
+2021,
+1.2
+],
+[
+2022,
+1.8
+],
+[
+2023,
+1.8
+],
+[
+2024,
+2.2
+],
+[
+2025,
+2.8
+],
+[
+2026,
+4.3,
+1
+]
+],
+"to": 2033,
+"gr": [
+30,
+20,
+15
+],
+"ref": [
+[
+6,
+"온세미 25년",
+"x"
+],
+[
+14,
+"텍사스인스트루먼트",
+"y"
+]
+]
+}
+],
+"src": [
+"https://www.sec.gov/Archives/edgar/data/1280452/000143774926006113/mpwr20251231_10k.htm",
+"https://www.sec.gov/Archives/edgar/data/1280452/000162828026069440/mpwr-20260930.htm",
+"https://data.sec.gov/api/xbrl/companyfacts/CIK0001280452.json",
+"https://data.sec.gov/api/xbrl/companyfacts/CIK0001097864.json",
+"https://www.usitc.gov/sites/default/files/secretary/fed_reg_notices/337/337_1526_notice12152026sgl.pdf",
+"https://ti.com/about-ti/newsroom/news-releases/2026/2026-01-27-ti-reports-q4-2025-and-2025-financial-results-and-shareholder-returns.html"
+],
+"memo": "비코어 조사 날짜와 텍사스 인스트루먼트 선은 아날로그 부문 매출(2025년 14 bil USD)은 검색 결과로 확인. 2026년 매출은 입력 전망 기준."
+}

@@ -1,0 +1,194 @@
+{
+ "h": "은행이 못 내도 비자가 내야 하는 결제망",
+ "z": [
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "먼저 깔린 망",
+   "d": "카드 주는 은행과 받는 가게를 동시에 모아야 시작되는 사업",
+   "g": {
+    "t": "gr",
+    "s": [
+     "금융기관|1만 4,000곳",
+     "가맹점|4억 곳",
+     "나라|200여 개국",
+     "!카드|50억 장"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "정산 보증",
+   "d": "은행이 못 낸 돈을 비자가 책임지는 약속, 하루 최대 169 bil USD",
+   "g": {
+    "t": "sv",
+    "h": 186,
+    "g": "<path d='M20 56l45-22 45 22z' fill='#8A97A3'/><rect x='28' y='60' width='10' height='30' fill='#8A97A3'/><rect x='50' y='60' width='10' height='30' fill='#8A97A3'/><rect x='72' y='60' width='10' height='30' fill='#8A97A3'/><rect x='94' y='60' width='10' height='30' fill='#8A97A3'/><rect x='20' y='93' width='90' height='8' fill='#8A97A3'/><text x='65' y='130' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>카드 준 은행</text><path d='M39 46l52 52m0-52l-52 52' stroke='#ED7D31' stroke-width='5' fill='none'/><rect x='222' y='30' width='156' height='76' fill='#3a3410' stroke='#FFCB05' stroke-width='3' rx='0'/><text x='300' y='62' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>비자가</text><text x='300' y='92' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>대신 지급</text><path d='M124 70h84' stroke='#8A97A3' stroke-width='4' stroke-dasharray='8 7'/><path d='M388 70h84m-11-9l11 9-11 9' stroke='#FFCB05' stroke-width='4' fill='none'/><path d='M488 56l45-22 45 22z' fill='#5B9BD5'/><rect x='496' y='60' width='10' height='30' fill='#5B9BD5'/><rect x='518' y='60' width='10' height='30' fill='#5B9BD5'/><rect x='540' y='60' width='10' height='30' fill='#5B9BD5'/><rect x='562' y='60' width='10' height='30' fill='#5B9BD5'/><rect x='488' y='93' width='90' height='8' fill='#5B9BD5'/><text x='533' y='130' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>가게 은행</text><text x='300' y='172' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>지난 1년 하루 평균 책임 100 bil USD</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "은행에 돌려준 돈",
+   "d": "은행을 붙잡는 데 드는 비용, 새 회사는 이만큼 내줘야 자리 확보",
+   "g": {
+    "t": "ln",
+    "h": "총매출 중 은행 등에 돌려준 비율",
+    "u": "%",
+    "x": [
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025",
+     "2026"
+    ],
+    "L": [
+     [
+      "비자",
+      [
+       20,
+       21,
+       21,
+       23,
+       26,
+       26,
+       27,
+       28,
+       28,
+       29
+      ],
+      "p"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "x",
+   "n": "나라가 만든 송금망",
+   "d": "은행 계좌끼리 바로 보내 카드를 거치지 않는 길",
+   "g": {
+    "t": "fw",
+    "s": [
+     "손님 계좌",
+     "!실시간 송금망|100여 개국",
+     "가게 계좌"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "연간 처리 건수, 비자와 인도 송금망 유피아이",
+   "u": "억 건",
+   "k": "line",
+   "x": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "비자",
+     [
+      1243,
+      1383,
+      1408,
+      1647,
+      1925,
+      2126,
+      2338,
+      2575
+     ]
+    ],
+    [
+     "유피아이",
+     [
+      null,
+      125,
+      223,
+      460,
+      837,
+      1311,
+      1859,
+      2416
+     ]
+    ]
+   ],
+   "s": "유피아이는 그해 4월부터 1년, 비자는 9월 결산",
+   "lo": 0
+  },
+  {
+   "t": "rw",
+   "h": "비자 결제금액과 세계 개인 소비",
+   "u": "조 달러",
+   "v": [
+    [
+     2018,
+     8.5
+    ],
+    [
+     2019,
+     8.9
+    ],
+    [
+     2020,
+     8.9
+    ],
+    [
+     2021,
+     11
+    ],
+    [
+     2022,
+     12
+    ],
+    [
+     2023,
+     13
+    ],
+    [
+     2024,
+     13
+    ],
+    [
+     2025,
+     15
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    9,
+    6
+   ],
+   "ref": [
+    [
+     40,
+     "개인 소비 전체",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1403161/000140316126000134/v-20260930.htm",
+  "https://www.sec.gov/Archives/edgar/data/1403161/000140316125000089/v-20250930.htm",
+  "https://www.sec.gov/Archives/edgar/data/1403161/000140316122000081/v-20220930.htm",
+  "https://www.sec.gov/Archives/edgar/data/1403161/000140316119000050/v093019form10k.htm",
+  "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2257087"
+ ],
+ "memo": "돌려준 비율은 고객 혜택을 총매출(순매출+혜택)로 나눈 자체 계산. 개인 소비 40조 달러는 회사 추정으로 러시아·중국 제외, 비자 결제금액에는 기업 결제가 일부 섞여 있음. 유피아이 건수는 검색 결과 요약으로 확인. 증권거래위원회·EDINET 밖의 주소는 페이지를 직접 열지 못하고 검색 결과로만 본 것."
+}

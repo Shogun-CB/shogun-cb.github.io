@@ -1,0 +1,147 @@
+{
+"h": "25년 치 카드가 쌓인 게임을 따라잡기 어려운 이유",
+"z": [
+{
+"t": "무너진 장벽",
+"c": "x",
+"n": "야구단 이름 독점",
+"d": "12개 구단 이름을 혼자 쓰던 계약, 2003년 일본 당국이 경고",
+"g": {
+"t": "fw",
+"s": [
+"12개 구단 이름",
+"코나미 독점 계약",
+"다른 게임사"
+],
+"x": 2
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "이어지는 유희왕",
+"d": "1999년에 나온 카드도 새 카드와 함께 쓰는 놀이 규칙",
+"g": {
+"t": "sv",
+"h": 190,
+"g": "<rect x='60' y='118' width='60' height='38' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><text x='90' y='186' fill='#8A97A3' font-size='22' font-weight='700' text-anchor='middle'>새 카드 게임</text><text x='90' y='100' fill='#8A97A3' font-size='22' font-weight='700' text-anchor='middle'>첫 묶음부터</text><rect x='300' y='118' width='60' height='38' fill='#ED7D31' stroke='#161d25' stroke-width='2'/><rect x='311' y='109' width='60' height='38' fill='#FFCB05' stroke='#161d25' stroke-width='2'/><rect x='322' y='100' width='60' height='38' fill='#ED7D31' stroke='#161d25' stroke-width='2'/><rect x='333' y='91' width='60' height='38' fill='#FFCB05' stroke='#161d25' stroke-width='2'/><rect x='344' y='82' width='60' height='38' fill='#ED7D31' stroke='#161d25' stroke-width='2'/><rect x='355' y='73' width='60' height='38' fill='#FFCB05' stroke='#161d25' stroke-width='2'/><rect x='366' y='64' width='60' height='38' fill='#ED7D31' stroke='#161d25' stroke-width='2'/><rect x='377' y='55' width='60' height='38' fill='#FFCB05' stroke='#161d25' stroke-width='2'/><rect x='388' y='46' width='60' height='38' fill='#ED7D31' stroke='#161d25' stroke-width='2'/><rect x='399' y='37' width='60' height='38' fill='#FFCB05' stroke='#161d25' stroke-width='2'/><rect x='410' y='28' width='60' height='38' fill='#ED7D31' stroke='#161d25' stroke-width='2'/><rect x='421' y='19' width='60' height='38' fill='#FFCB05' stroke='#161d25' stroke-width='2'/><text x='300' y='186' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>1999년</text><text x='596' y='30' fill='#FFCB05' font-size='26' font-weight='800' text-anchor='end'>10,000종</text><text x='596' y='186' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='end'>2019년</text><path d='M150 137h120m-10-8l10 8-10 8' stroke='#8A97A3' stroke-width='4' fill='none'/>"
+},
+"k": 1
+},
+{
+"t": "새로 열린 문",
+"c": "y",
+"n": "피파와 새 계약",
+"d": "이에이가 떠난 국제축구연맹의 온라인 대회를 맡은 과정",
+"g": {
+"t": "tl",
+"p": [
+[
+2023.5,
+"2023년",
+"이에이 계약 종료"
+],
+[
+2024.78,
+"24년 10월",
+"코나미 계약"
+],
+[
+2026.4,
+"2026년",
+"온라인 월드컵",
+1
+]
+]
+}
+},
+{
+"t": "강한 상대",
+"c": "b",
+"n": "이에이 축구 게임",
+"d": "피파 이름만 내려놓고 리그·구단 계약은 그대로",
+"g": {
+"t": "gr",
+"s": [
+"게임 이름|피파에서 에프시로",
+"리그 계약|유지",
+"구단 계약|유지"
+]
+}
+}
+],
+"c": [
+{
+"t": "rw",
+"h": "코나미 연매출과 반다이남코 매출",
+"u": "bil JPY",
+"v": [
+[
+2016,
+235
+],
+[
+2017,
+245
+],
+[
+2018,
+253
+],
+[
+2019,
+263
+],
+[
+2020,
+262
+],
+[
+2021,
+296
+],
+[
+2022,
+311
+],
+[
+2023,
+341
+],
+[
+2024,
+418
+],
+[
+2025,
+464
+],
+[
+2026,
+507,
+1
+]
+],
+"to": 2035,
+"gr": [
+15,
+10
+],
+"ref": [
+[
+1348,
+"반다이남코",
+"y"
+]
+]
+}
+],
+"src": [
+"https://www2.jpx.co.jp/disc/97660/140120260508519554.pdf",
+"https://www.jftc.go.jp/en/pressreleases/yearly_2003/apr/individual_000389.html",
+"https://www2.jpx.co.jp/disc/78320/140120260513527714.pdf",
+"https://game.watch.impress.co.jp/docs/news/1212397.html",
+"https://www.heise.de/-9977579"
+],
+"memo": "화면의 일본 야구 독점 문구와 달리 2003년 당국 경고 뒤 독점 계약은 장벽으로 보기 어려움. 유희왕 10,000종은 2019년 10월 일본판 기준, 이후 수치는 못 찾음. 일부 옛 카드는 대회 사용 제한 있음. 게임 개발비는 2025년 3월 결산 49 bil JPY 한 해만 확인돼 시계열 차트로 못 넣음."
+}

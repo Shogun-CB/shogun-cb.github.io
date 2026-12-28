@@ -1,0 +1,200 @@
+{
+ "h": "가민 조종석 장비를 바꾸기 어려운 이유",
+ "z": [
+  {
+   "t": "약해지는 중",
+   "c": "x",
+   "n": "운동 시계",
+   "d": "시계·반지·팔찌 회사가 함께 노리는 시장",
+   "g": {
+    "t": "gr",
+    "s": [
+     "애플",
+     "삼성",
+     "코로스",
+     "샤오미",
+     "후프",
+     "오우라"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "비행기별 증명",
+   "d": "같은 자동조종 장치도 기종마다 안전 증명, 가민은 약 200개 모델 완료",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<g transform='translate(90 62) scale(1)'><path d='M0 -34Q7 -34 7 -14L46 6V16L7 8L5 30L16 38V44L0 40L-16 44V38L-5 30L-7 8L-46 16V6L-7 -14Q-7 -34 0 -34Z' fill='#5B9BD5'/></g><g transform='translate(300 62) scale(1)'><path d='M0 -34Q7 -34 7 -14L46 6V16L7 8L5 30L16 38V44L0 40L-16 44V38L-5 30L-7 8L-46 16V6L-7 -14Q-7 -34 0 -34Z' fill='#6FB59A'/></g><g transform='translate(510 62) scale(1)'><path d='M0 -34Q7 -34 7 -14L46 6V16L7 8L5 30L16 38V44L0 40L-16 44V38L-5 30L-7 8L-46 16V6L-7 -14Q-7 -34 0 -34Z' fill='#B58BD9'/></g><text x='90' y='136' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>프로펠러 1개</text><text x='300' y='136' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>프로펠러 2개</text><text x='510' y='136' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>작은 제트기</text><rect x='28' y='148' width='124' height='38' fill='#2b2519' stroke='#FFCB05' stroke-width='3'/><text x='90' y='175' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>따로 증명</text><rect x='238' y='148' width='124' height='38' fill='#2b2519' stroke='#FFCB05' stroke-width='3'/><text x='300' y='175' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>따로 증명</text><rect x='448' y='148' width='124' height='38' fill='#2b2519' stroke='#FFCB05' stroke-width='3'/><text x='510' y='175' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>따로 증명</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "자동 착륙",
+   "d": "조종사가 쓰러지면 스스로 내리는 장치, 스카이라이즈는 아직 인증 전",
+   "g": {
+    "t": "st",
+    "s": [
+     "첫 인증|2020년",
+     "11번째 기종|2025년",
+     "!15개 넘는 기종|2026년, 2,500대"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "쌓이는 개발비",
+   "d": "시계·항공·선박이 함께 나눠 쓰는 개발비, 한 해 1.1 bil USD",
+   "g": {
+    "t": "ln",
+    "h": "연구개발비 (mil USD)",
+    "u": "",
+    "x": [
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "L": [
+     [
+      "가민",
+      [
+       468,
+       512,
+       568,
+       605,
+       652,
+       779,
+       835,
+       905,
+       994,
+       1126
+      ],
+      "b"
+     ]
+    ],
+    "z": 1
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "가민 항공 장비 매출",
+   "u": "mil USD",
+   "k": "bar",
+   "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "항공 매출",
+     [
+      439,
+      501,
+      603,
+      735,
+      623,
+      712,
+      793,
+      846,
+      877,
+      987
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "rw",
+   "h": "가민 연매출과 애플 웨어러블",
+   "u": "bil USD",
+   "v": [
+    [
+     2016,
+     3.0
+    ],
+    [
+     2017,
+     3.1
+    ],
+    [
+     2018,
+     3.3
+    ],
+    [
+     2019,
+     3.8
+    ],
+    [
+     2020,
+     4.2
+    ],
+    [
+     2021,
+     5.0
+    ],
+    [
+     2022,
+     4.9
+    ],
+    [
+     2023,
+     5.2
+    ],
+    [
+     2024,
+     6.3
+    ],
+    [
+     2025,
+     7.2
+    ],
+    [
+     2026,
+     8.1,
+     1
+    ]
+   ],
+   "to": 2036,
+   "gr": [
+    15,
+    10
+   ],
+   "ref": [
+    [
+     36,
+     "애플 웨어러블",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1121788/000119312526056028/grmn-20251227.htm",
+  "https://www.sec.gov/Archives/edgar/data/1121788/000095017023003566/grmn-20221231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1121788/000156459020005133/grmn-10k_20191228.htm",
+  "https://www.garmin.com/en-US/blog/aviation/approved-aircraft-list-expanded-for-autopilots/",
+  "https://www.garmin.com/en-US/blog/aviation/garmin-autoland-offers-added-confidence-to-pilots-and-passengers-in-more-than-2500-aircraft/",
+  "https://www.sec.gov/Archives/edgar/data/320193/000032019326000026/aapl-20260926.htm"
+ ],
+ "memo": "애플 웨어러블 36 bil USD는 이어폰·집 스피커·액세서리를 포함한 2026년 9월 결산 부문 매출. 스카이라이즈 인증 전이라는 내용은 기사 검색 요약(26년 6월). 2026년 가민 매출은 원화 전망 증가율 환산."
+}

@@ -1,0 +1,162 @@
+{
+ "h": "맞춤 AI칩 설계 회사를 바꾸기 어려운 이유",
+ "z": [
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "겹쳐 가는 세대",
+   "d": "이번 칩을 만드는 동안 다음 칩 설계가 이미 진행, 바꾸면 한 세대 공백",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<text x='4' y='34' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>이번 칩</text><rect x='120' y='8' width='170' height='36' fill='#22303d' stroke='#5B9BD5' stroke-width='2' rx='0'/><text x='205.0' y='34' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>설계</text><rect x='294' y='8' width='302' height='36' fill='#FFCB05' stroke='#FFCB05' stroke-width='2' rx='0'/><text x='445.0' y='34' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>대량 생산</text><text x='4' y='82' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>다음 칩</text><rect x='236' y='56' width='170' height='36' fill='#22303d' stroke='#5B9BD5' stroke-width='2' rx='0'/><text x='321.0' y='82' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>설계</text><rect x='410' y='56' width='186' height='36' fill='#FFCB05' stroke='#FFCB05' stroke-width='2' rx='0'/><text x='503.0' y='82' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>대량 생산</text><path d='M0 106h596' stroke='#33424f' stroke-width='2'/><text x='4' y='140' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>새 회사</text><rect x='236' y='114' width='250' height='36' fill='#3a2115' stroke='#ED7D31' stroke-width='2' rx='0'/><text x='361.0' y='140' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>처음부터 설계</text><rect x='490' y='114' width='106' height='36' fill='#22303d' stroke='#8A97A3' stroke-width='2' rx='0'/><text x='543.0' y='140' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>생산</text><text x='361' y='186' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>바꾸면 비는 시간</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "서버 프로그램",
+   "d": "대기업이 브이엠웨어를 걷어 내는 데 드는 돈과 시간",
+   "g": {
+    "t": "st",
+    "s": [
+     "옮길 것 조사",
+     "새 프로그램|시험",
+     "대당 비용|300~3천 달러",
+     "!전체 이전|18~48개월"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "한 고객 의존",
+   "d": "유통사 한 곳을 거친 매출, 끊기면 타격도 큰 구조",
+   "g": {
+    "t": "br",
+    "h": "한 고객이 차지한 매출 비중 (%)",
+    "r": [
+     [
+      "2024년도",
+      28,
+      "28%",
+      "x"
+     ],
+     [
+      "2025년도",
+      32,
+      "32%",
+      "b"
+     ],
+     [
+      "2026년도",
+      49,
+      "49%",
+      "p"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "둘째 설계 회사",
+   "d": "구글이 값싼 답변용 칩을 대만 미디어텍에도 맡기는 중",
+   "g": {
+    "t": "gr",
+    "s": [
+     "브로드컴|2031년까지 계약",
+     "!미디어텍|20~30% 싼 답변용 칩"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "발표된 맞춤 칩 계약 기간",
+   "y": [
+    2025,
+    2032.7
+   ],
+   "r": [
+    [
+     "구글",
+     "AI칩·통신 부품",
+     2026.3,
+     2031.99,
+     "2031년까지",
+     "y"
+    ],
+    [
+     "오픈AI",
+     "10기가와트",
+     2026.5,
+     2029.99,
+     "2029년 말까지",
+     "b"
+    ],
+    [
+     "메타",
+     "1기가와트 이상",
+     2026.3,
+     2029.99,
+     "2029년까지",
+     "g"
+    ],
+    [
+     "앤트로픽",
+     "3.5기가와트",
+     2027,
+     2032.7,
+     "2027년 시작",
+     "p"
+    ]
+   ]
+  },
+  {
+   "t": "rw",
+   "h": "AI 반도체 매출과 엔비디아 규모",
+   "u": "bil USD",
+   "v": [
+    [
+     2024,
+     12
+    ],
+    [
+     2025,
+     20
+    ],
+    [
+     2026,
+     58
+    ]
+   ],
+   "to": 2030,
+   "gr": [
+    50,
+    30
+   ],
+   "ref": [
+    [
+     125,
+     "내년 회사 전망",
+     "b"
+    ],
+    [
+     193,
+     "엔비디아 25년",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+  "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000021/nvda-20260125.htm",
+  "https://openai.com/index/openai-and-broadcom-announce-strategic-collaboration/",
+  "https://www.theregister.com/2025/10/13/openai_broadcom_deal/"
+ ],
+ "memo": "AI 매출은 10월 결산 기준이며 회사가 따로 밝힌 분기 숫자 합계, 그 전 해는 같은 기준으로 확인 못해 3년치. 앤트로픽 계약은 시작만 확인, 끝나는 해를 찾지 못해 띠 끝은 차트 끝까지 그린 것. 오픈AI·메타 기간과 미디어텍 가격, 브이엠웨어 이전 비용(가트너 추정)은 검색 결과 요약으로 확인. 세대 겹침 그림은 일정 비율이 아닌 구조 설명. 증권거래위원회·EDINET 밖의 주소는 페이지를 직접 열지 못하고 검색 결과로만 본 것."
+}

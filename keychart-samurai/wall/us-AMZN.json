@@ -1,0 +1,199 @@
+{
+ "h": "집 앞 배송망을 새로 깔기 어려운 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "쇼핑몰 열기",
+   "d": "쇼핑몰은 누구나 개설 가능, 배송은 남의 택배사 이용",
+   "g": {
+    "t": "fw",
+    "s": [
+     "쇼핑몰 개설|쇼피파이 이용",
+     "남의 택배사",
+     "!느린 배송"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "집 가까운 창고 수",
+   "d": "네모가 창고, 집 근처마다 있어야 당일·다음 날 도착 가능",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<rect x='4' y='36' width='264' height='122' rx='0' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><rect x='332' y='36' width='264' height='122' rx='0' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><text x='136' y='24' fill='#fff' font-size='24' font-weight='800' text-anchor='middle'>새 쇼핑몰</text><text x='464' y='24' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='middle'>아마존</text><path d='M20 70l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M70 62l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M130 72l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M200 60l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M236 96l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M34 122l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M92 140l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M160 128l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M226 138l9-9 9 9v11h-18z' fill='#C5CED6'/><rect x='112' y='98' width='20' height='16' rx='0' fill='#ED7D31' stroke='#ED7D31' stroke-width='2'/><path d='M348 70l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M398 62l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M458 72l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M528 60l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M564 96l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M362 122l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M420 140l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M488 128l9-9 9 9v11h-18z' fill='#C5CED6'/><path d='M554 138l9-9 9 9v11h-18z' fill='#C5CED6'/><rect x='376' y='88' width='20' height='16' rx='0' fill='#FFCB05' stroke='#FFCB05' stroke-width='2'/><rect x='438' y='98' width='20' height='16' rx='0' fill='#FFCB05' stroke='#FFCB05' stroke-width='2'/><rect x='504' y='84' width='20' height='16' rx='0' fill='#FFCB05' stroke='#FFCB05' stroke-width='2'/><rect x='388' y='136' width='20' height='16' rx='0' fill='#FFCB05' stroke='#FFCB05' stroke-width='2'/><rect x='478' y='42' width='20' height='16' rx='0' fill='#FFCB05' stroke='#FFCB05' stroke-width='2'/><rect x='524' y='122' width='20' height='16' rx='0' fill='#FFCB05' stroke='#FFCB05' stroke-width='2'/><path d='M280 98h36m-12-10l12 10-12 10' stroke='#FFCB05' stroke-width='4' fill='none' /><text x='136' y='188' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>먼 창고 하나</text><text x='464' y='188' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>배송기지 약 560곳</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "시골까지 확장",
+   "d": "4 bil USD를 들여 시골에 배송기지 200곳 마련 중",
+   "g": {
+    "t": "br",
+    "h": "미국 배송기지 (곳)",
+    "r": [
+     [
+      "2026년",
+      560,
+      "약 560",
+      "b"
+     ],
+     [
+      "2027년 예상",
+      632,
+      "632",
+      "g"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "클라우드 이사",
+   "d": "기업 프로그램이 여러 부품에 얽혀 하나만 떼어 옮기기 곤란",
+   "g": {
+    "t": "nt",
+    "c": "회사 프로그램|아마존 위",
+    "s": [
+     "저장 공간",
+     "데이터베이스",
+     "!직원 접속 권한",
+     "보안 설정"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "y",
+   "n": "독점 재판",
+   "d": "다른 쇼핑몰에서 더 싸게 판 판매자에게 불이익을 줬다는 혐의",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2023.7,
+      "23년 9월",
+      "정부 소송"
+     ],
+     [
+      2027.04,
+      "27년 1월",
+      "캘리포니아 재판"
+     ],
+     [
+      2027.9,
+      "27년 3월",
+      "연방 재판",
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "설비투자, 아마존과 월마트",
+   "u": "bil USD",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "아마존",
+     [
+      7.8,
+      12,
+      13,
+      17,
+      40,
+      61,
+      64,
+      53,
+      83,
+      132
+     ]
+    ],
+    [
+     "월마트",
+     [
+      11,
+      10,
+      10,
+      11,
+      10,
+      13,
+      17,
+      21,
+      24,
+      27
+     ]
+    ]
+   ],
+   "s": "아마존은 창고와 데이터센터 합계, 월마트는 이듬해 1월 결산"
+  },
+  {
+   "t": "ch",
+   "h": "미국 소매 판매 중 온라인 비중",
+   "u": "%",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "L": [
+    [
+     "온라인",
+     [
+      7,
+      8,
+      9,
+      10,
+      10,
+      14,
+      14,
+      14,
+      15,
+      17,
+      17,
+      17
+     ]
+    ]
+   ],
+   "s": "26년은 3분기까지, 연말 대목 제외"
+  }
+ ],
+ "src": [
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001018724.json",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0000104169.json",
+  "https://fred.stlouisfed.org/graph/fredgraph.csv?id=ECOMNSA"
+ ],
+ "memo": "배송기지 수는 물류 조사사 MWPVL 추정, 재판 날짜는 언론 기준이며 모두 검색 결과로만 확인. 2016년 아마존 설비투자는 보고 항목에 따라 6.7 또는 7.8. 그림의 창고 위치는 개념도."
+}

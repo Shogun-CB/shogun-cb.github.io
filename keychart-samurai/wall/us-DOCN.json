@@ -1,0 +1,204 @@
+{
+ "h": "작은 클라우드 시장에 문턱이 낮은 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "건물과 서버",
+   "d": "디지털오션도 데이터센터를 빌려 쓰는 회사, 새 회사도 같은 방법",
+   "g": {
+    "t": "fw",
+    "s": [
+     "데이터센터 임대",
+     "서버 할부 구매",
+     "!클라우드 판매 시작"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "잔돈 고객 모으기",
+   "d": "한 달 50달러부터 쓰는 작은 고객을 영업사원 없이 모으는 방식",
+   "g": {
+    "t": "sv",
+    "h": 190,
+    "g": "<text x='110' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>대형 클라우드</text><text x='460' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>디지털오션</text><rect x='20' y='38' width='180' height='102' rx='0' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><circle cx='64' cy='72' r='12' fill='#ED7D31' stroke='none' stroke-width='2'/><path d='M46 118v-14q0-16 18-16t18 16v14z' fill='#ED7D31'/><path d='M90 92h36m-10-8l10 8-10 8' stroke='#8A97A3' stroke-width='4' fill='none' /><rect x='138' y='66' width='46' height='52' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='2'/><rect x='322' y='34' width='272' height='106' rx='0' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><circle cx='338.0' cy='48' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='356.5' cy='48' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='375.0' cy='48' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='393.5' cy='48' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='412.0' cy='48' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='430.5' cy='48' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='449.0' cy='48' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='467.5' cy='48' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='486.0' cy='48' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='504.5' cy='48' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='523.0' cy='48' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='541.5' cy='48' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='560.0' cy='48' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='578.5' cy='48' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='338.0' cy='68' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='356.5' cy='68' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='375.0' cy='68' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='393.5' cy='68' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='412.0' cy='68' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='430.5' cy='68' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='449.0' cy='68' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='467.5' cy='68' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='486.0' cy='68' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='504.5' cy='68' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='523.0' cy='68' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='541.5' cy='68' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='560.0' cy='68' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='578.5' cy='68' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='338.0' cy='88' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='356.5' cy='88' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='375.0' cy='88' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='393.5' cy='88' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='412.0' cy='88' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='430.5' cy='88' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='449.0' cy='88' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='467.5' cy='88' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='486.0' cy='88' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='504.5' cy='88' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='523.0' cy='88' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='541.5' cy='88' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='560.0' cy='88' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='578.5' cy='88' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='338.0' cy='108' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='356.5' cy='108' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='375.0' cy='108' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='393.5' cy='108' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='412.0' cy='108' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='430.5' cy='108' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='449.0' cy='108' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='467.5' cy='108' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='486.0' cy='108' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='504.5' cy='108' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='523.0' cy='108' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='541.5' cy='108' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='560.0' cy='108' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='578.5' cy='108' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='338.0' cy='128' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='356.5' cy='128' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='375.0' cy='128' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='393.5' cy='128' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='412.0' cy='128' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='430.5' cy='128' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='449.0' cy='128' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='467.5' cy='128' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='486.0' cy='128' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='504.5' cy='128' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='523.0' cy='128' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='541.5' cy='128' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='560.0' cy='128' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='578.5' cy='128' r='6' fill='#FFCB05' stroke='none' stroke-width='2'/><text x='110' y='176' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>영업사원이 큰 고객 담당</text><text x='460' y='176' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>18만 곳, 주로 직접 가입</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "통과 가능",
+   "c": "b",
+   "n": "한 고객 의존 낮음",
+   "d": "누가 떠나도 매출 충격은 작지만, 붙잡아 둘 큰 계약도 적음",
+   "g": {
+    "t": "wf",
+    "h": "매출 비중, 2025",
+    "p": [
+     [
+      "상위 25개 고객",
+      10,
+      "y"
+     ],
+     [
+      "나머지",
+      90,
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "y",
+   "n": "기존 고객의 지출",
+   "d": "100% 아래면 떠나거나 줄인 돈이 늘린 돈보다 큰 상태",
+   "g": {
+    "t": "ln",
+    "h": "1년 전 고객이 지금 쓰는 돈",
+    "u": "%",
+    "x": [
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "L": [
+     [
+      "디지털오션",
+      [
+       100,
+       103,
+       113,
+       115,
+       101,
+       98,
+       100
+      ],
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "AI용 전력",
+   "d": "GPU 서버는 전기를 많이 써 전력을 먼저 잡은 쪽이 유리",
+   "g": {
+    "t": "br",
+    "h": "확보한 전력 (메가와트)",
+    "r": [
+     [
+      "코어위브",
+      4600,
+      "4,600",
+      "x"
+     ],
+     [
+      "디지털오션",
+      155,
+      "약 155",
+      "p"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "매출 대비 영업·마케팅비, 디지털오션",
+   "u": "%",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "디지털오션",
+     [
+      12,
+      10,
+      12,
+      14,
+      9,
+      9,
+      9
+     ]
+    ]
+   ],
+   "s": ""
+  },
+  {
+   "t": "rw",
+   "h": "디지털오션 매출과 코어위브 매출",
+   "u": "bil USD",
+   "v": [
+    [
+     2019,
+     0.26
+    ],
+    [
+     2020,
+     0.32
+    ],
+    [
+     2021,
+     0.43
+    ],
+    [
+     2022,
+     0.58
+    ],
+    [
+     2023,
+     0.69
+    ],
+    [
+     2024,
+     0.78
+    ],
+    [
+     2025,
+     0.9
+    ],
+    [
+     2026,
+     1.2,
+     1
+    ]
+   ],
+   "to": 2033,
+   "gr": [
+    30,
+    15
+   ],
+   "ref": [
+    [
+     5.1,
+     "코어위브 25년",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1582961/000158296126000019/docn-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1582961/000158296124000031/docn-20231231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1582961/000158296122000010/docn-20211231.htm",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001582961.json"
+ ],
+ "memo": "영업·마케팅비는 공개 자료가 2019년부터라 7점. 기존 고객 지출 비율은 24~25년 계산 대상 상품이 달라 앞 해와 완전히 같은 기준은 아님. 코어위브 전력(계약 기준, 26년 3분기)과 디지털오션 전력은 검색 결과로만 확인. 작은 클라우드만의 시장 크기는 못 찾아 코어위브 매출을 기준으로 표시."
+}

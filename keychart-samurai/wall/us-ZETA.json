@@ -1,0 +1,186 @@
+{
+"h": "제타의 소비자 기록을 새로 모으기 어려운 이유",
+"z": [
+{
+"t": "낮은 장벽",
+"c": "x",
+"n": "마케팅 도구",
+"d": "기능마다 경쟁사가 따로 있는 잘게 나뉜 시장",
+"g": {
+"t": "gr",
+"s": [
+"이메일|세일즈포스",
+"앱 알림|브레이즈",
+"웹 광고|트레이드데스크",
+"자료 연결|라이브램프"
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "한 사람으로 잇기",
+"d": "흩어진 이메일·기기·관심 기록을 같은 사람으로 확정해 묶는 일",
+"g": {
+"t": "sv",
+"h": 196,
+"g": "<text x='130' y='22' fill='#8A97A3' font-size='23' font-weight='800' text-anchor='middle'>새 회사</text><text x='450' y='22' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>제타</text><rect x='4' y='40' width='116' height='42' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='62' y='69' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>이메일</text><rect x='142' y='40' width='116' height='42' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='200' y='69' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>휴대폰</text><rect x='4' y='100' width='116' height='42' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='62' y='129' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>TV</text><rect x='142' y='100' width='116' height='42' fill='#161d25' stroke='#8A97A3' stroke-width='2' /><text x='200' y='129' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>댓글</text><text x='130' y='184' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>누가 누구인지 모름</text><path d='M384 61L450 91' stroke='#FFCB05' stroke-width='3' fill='none' /><path d='M516 61L450 91' stroke='#FFCB05' stroke-width='3' fill='none' /><path d='M384 121L450 91' stroke='#FFCB05' stroke-width='3' fill='none' /><path d='M516 121L450 91' stroke='#FFCB05' stroke-width='3' fill='none' /><rect x='306' y='40' width='92' height='42' fill='#161d25' stroke='#FFCB05' stroke-width='2' /><text x='352' y='69' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>이메일</text><rect x='502' y='40' width='92' height='42' fill='#161d25' stroke='#FFCB05' stroke-width='2' /><text x='548' y='69' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>휴대폰</text><rect x='306' y='100' width='92' height='42' fill='#161d25' stroke='#FFCB05' stroke-width='2' /><text x='352' y='129' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>TV</text><rect x='502' y='100' width='92' height='42' fill='#161d25' stroke='#FFCB05' stroke-width='2' /><text x='548' y='129' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>댓글</text><circle cx='450' cy='91' r='46' fill='#FFCB05'/><text x='450' y='99' fill='#161d25' font-size='23' font-weight='800' text-anchor='middle'>한 사람</text><text x='450' y='184' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>미국인 2.45억 명</text>"
+},
+"k": 1
+},
+{
+"t": "높은 장벽",
+"c": "p",
+"n": "기록이 들어오는 길",
+"d": "댓글 서비스와 이메일 광고망을 직접 소유, 통로째 사야 따라올 수 있음",
+"g": {
+"t": "fw",
+"s": [
+"디스커스|댓글 서비스",
+"라이브인텐트|24년 인수",
+"!틸리움|26년, 525 mil USD"
+]
+}
+},
+{
+"t": "높은 장벽",
+"c": "g",
+"n": "오래 쓴 대기업",
+"d": "연 10만 달러 넘게 쓰는 고객 매출에서 3년 이상 거래가 다수",
+"g": {
+"t": "wf",
+"h": "큰 고객 매출, 거래 기간별, 2024년",
+"p": [
+[
+"3년 이상",
+74,
+"g"
+],
+[
+"1~3년",
+17,
+"b"
+],
+[
+"1년 미만",
+9,
+"x"
+]
+]
+}
+},
+{
+"t": "약해지는 중",
+"c": "b",
+"n": "삭제 요청 창구",
+"d": "캘리포니아 주민이 한 번 신청하면 여러 회사가 기록을 지워야 하는 새 법",
+"g": {
+"t": "fw",
+"s": [
+"주민이 한 번 신청",
+"26년 8월부터|45일마다 확인",
+"!소비자 기록 삭제"
+]
+}
+}
+],
+"c": [
+{
+"t": "ch",
+"h": "연 100만 달러 넘게 쓰는 고객, 제타",
+"u": "곳",
+"k": "bar",
+"lo": 0,
+"x": [
+"2021",
+"2022",
+"2023",
+"2024",
+"2025",
+"3Q26"
+],
+"L": [
+[
+"제타",
+[
+97,
+103,
+131,
+148,
+184,
+212
+]
+]
+]
+},
+{
+"t": "rw",
+"h": "제타 연매출과 회사 목표",
+"u": "bil USD",
+"v": [
+[
+2019,
+0.31
+],
+[
+2020,
+0.37
+],
+[
+2021,
+0.46
+],
+[
+2022,
+0.59
+],
+[
+2023,
+0.73
+],
+[
+2024,
+1.0
+],
+[
+2025,
+1.3
+],
+[
+2026,
+1.86,
+1
+]
+],
+"to": 2034,
+"gr": [
+25,
+20,
+15
+],
+"ref": [
+[
+2.3,
+"28년 회사 목표",
+"x"
+],
+[
+5.9,
+"어도비 마케팅",
+"y"
+]
+]
+}
+],
+"src": [
+"https://www.sec.gov/Archives/edgar/data/1851003/000119312526068598/zeta-20251231.htm",
+"https://www.sec.gov/Archives/edgar/data/1851003/000095017025027338/zeta-20241231.htm",
+"https://www.sec.gov/Archives/edgar/data/1851003/000095017023004243/zeta-20221231.htm",
+"https://www.sec.gov/Archives/edgar/data/0001851003/000119312526453558/zeta-ex99_1.htm",
+"https://www.sec.gov/Archives/edgar/data/1851003/000119312526066951/zeta-ex99_1.htm",
+"https://data.sec.gov/api/xbrl/companyfacts/CIK0001671933.json",
+"https://cppa.ca.gov/data_brokers",
+"https://www.sec.gov/Archives/edgar/data/796343/000079634325000135/adbeex991q425.htm"
+],
+"memo": "100만 달러 고객 수는 공시가 2021년 말부터라 6점. 경쟁사 짝짓기는 입력 자료와 상식 기준(공시는 회사 이름을 안 적음). 28년 목표 2.3 bil은 틸리움 인수 전 발표. 어도비는 디지털 경험 부문 회계 2025년 매출."
+}

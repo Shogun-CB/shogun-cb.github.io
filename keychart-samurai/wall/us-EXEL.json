@@ -1,0 +1,172 @@
+{
+ "h": "카보메틱스 복제약이 2030년까지 막힌 이유",
+ "z": [
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "결정 모양 특허",
+   "d": "성분 특허가 끝나도 약에 쓰는 소금 결정 특허가 따로 남은 상태",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<text x='130' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>성분</text><text x='468' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>성분과 산이 엮인 결정</text><rect x='20' y='38' width='220' height='122' rx='0' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><rect x='358' y='38' width='220' height='122' rx='0' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><path d='M98 74l21 12v24l-21 12-21-12v-24z' stroke='#8A97A3' stroke-width='4' fill='none'/><path d='M140 74l21 12v24l-21 12-21-12v-24z' stroke='#8A97A3' stroke-width='4' fill='none'/><path d='M161 86l26-14' stroke='#8A97A3' stroke-width='4' fill='none'/><path d='M400 56h136' stroke='#4a5866' stroke-width='2' fill='none'/><path d='M400 84h136' stroke='#4a5866' stroke-width='2' fill='none'/><path d='M400 112h136' stroke='#4a5866' stroke-width='2' fill='none'/><path d='M400 140h136' stroke='#4a5866' stroke-width='2' fill='none'/><path d='M400 56v84' stroke='#4a5866' stroke-width='2' fill='none'/><path d='M434 56v84' stroke='#4a5866' stroke-width='2' fill='none'/><path d='M468 56v84' stroke='#4a5866' stroke-width='2' fill='none'/><path d='M502 56v84' stroke='#4a5866' stroke-width='2' fill='none'/><path d='M536 56v84' stroke='#4a5866' stroke-width='2' fill='none'/><circle cx='400' cy='56' r='7' fill='#ED7D31' stroke='none' stroke-width='2'/><circle cx='400' cy='84' r='7' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='400' cy='112' r='7' fill='#ED7D31' stroke='none' stroke-width='2'/><circle cx='400' cy='140' r='7' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='434' cy='56' r='7' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='434' cy='84' r='7' fill='#ED7D31' stroke='none' stroke-width='2'/><circle cx='434' cy='112' r='7' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='434' cy='140' r='7' fill='#ED7D31' stroke='none' stroke-width='2'/><circle cx='468' cy='56' r='7' fill='#ED7D31' stroke='none' stroke-width='2'/><circle cx='468' cy='84' r='7' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='468' cy='112' r='7' fill='#ED7D31' stroke='none' stroke-width='2'/><circle cx='468' cy='140' r='7' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='502' cy='56' r='7' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='502' cy='84' r='7' fill='#ED7D31' stroke='none' stroke-width='2'/><circle cx='502' cy='112' r='7' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='502' cy='140' r='7' fill='#ED7D31' stroke='none' stroke-width='2'/><circle cx='536' cy='56' r='7' fill='#ED7D31' stroke='none' stroke-width='2'/><circle cx='536' cy='84' r='7' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='536' cy='112' r='7' fill='#ED7D31' stroke='none' stroke-width='2'/><circle cx='536' cy='140' r='7' fill='#FFCB05' stroke='none' stroke-width='2'/><path d='M272 98h56m-12-9l12 9-12 9' stroke='#FFCB05' stroke-width='4' fill='none'/><text x='130' y='188' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>26년 8월 만료</text><text x='468' y='188' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>30년 1월까지</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "복제약 판매일",
+   "d": "재판과 합의로 정해진 미국 복제약의 가장 빠른 날짜",
+   "g": {
+    "t": "tl",
+    "b": [
+     [
+      2026.66,
+      2030.04,
+      "결정 특허로 막힘",
+      "g"
+     ]
+    ],
+    "p": [
+     [
+      2026.66,
+      "26년 8월",
+      "항소심 승소"
+     ],
+     [
+      2030.04,
+      "30년 1월",
+      "엠에스엔",
+      1
+     ],
+     [
+      2031.0,
+      "31년 1월",
+      "테바·시플라"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "y",
+   "n": "비켜 가는 약",
+   "d": "같은 성분을 다른 모양으로 만들어 결정 특허를 피하는 길",
+   "g": {
+    "t": "fw",
+    "s": [
+     "결정 대신|다른 배합의 캡슐",
+     "!한다 캡슐|26년 9월 미국 허가"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "약값 협상 제외",
+   "d": "작은 바이오 회사 예외로 미국 정부의 약값 협상을 미룬 상태",
+   "g": {
+    "t": "gr",
+    "s": [
+     "26~28년|협상 대상 제외",
+     "29~30년|깎는 폭에 하한"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "카보메틱스와 후속약의 특허 기간",
+   "y": [
+    2024,
+    2045
+   ],
+   "r": [
+    [
+     "성분 특허",
+     "미국",
+     2024,
+     2026.6,
+     "26년 8월",
+     "x"
+    ],
+    [
+     "결정 특허",
+     "미국, 항소심 승소",
+     2024,
+     2030.04,
+     "30년 1월까지",
+     "o"
+    ],
+    [
+     "저불순물 특허",
+     "미국, 재판 중",
+     2024,
+     2032.1,
+     "32년 2월까지",
+     "b"
+    ],
+    [
+     "후속약 잔잘린티닙",
+     "허가 결정 27년 3월",
+     2027.2,
+     2044,
+     "출원 특허 2039~2044년",
+     "y"
+    ]
+   ]
+  },
+  {
+   "t": "rw",
+   "h": "카보메틱스 미국 연매출과 회사 목표",
+   "u": "bil USD",
+   "v": [
+    [
+     2021,
+     1.1
+    ],
+    [
+     2022,
+     1.4
+    ],
+    [
+     2023,
+     1.6
+    ],
+    [
+     2024,
+     1.8
+    ],
+    [
+     2025,
+     2.1
+    ],
+    [
+     2026,
+     2.3,
+     1
+    ]
+   ],
+   "to": 2030,
+   "gr": [
+    10,
+    6
+   ],
+   "ref": [
+    [
+     3,
+     "30년 회사 목표",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/939767/000093976726000116/exel-20261002.htm",
+  "https://www.sec.gov/Archives/edgar/data/939767/000093976726000021/exel-20260102.htm",
+  "https://biospace.com/press-releases/exelixis-announces-third-quarter-2026-financial-results-and-provides-corporate-update"
+ ],
+ "memo": "저불순물 특허(2032년)는 26년 11월 재판, 결과를 찾지 못함. 매출에는 같은 성분의 코메트릭이 조금 포함. 2026년은 회사 전망 2.30~2.35의 아래쪽. 특허 띠의 시작은 등록일이 아니라 차트 시작 연도"
+}

@@ -762,6 +762,8 @@ def company(c, d, px, inv, names, capex, today, old=None):
             out["deep"]["path"] = {x: v for x, v in json.loads((HERE / f"path/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo")}
         if (HERE / f"moat/{k.replace(':', '-')}.json").exists():   # 핵심 경쟁력
             out["deep"]["moat"] = {x: v for x, v in json.loads((HERE / f"moat/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x != "src"}
+        if (HERE / f"wall/{k.replace(':', '-')}.json").exists():   # 진입장벽
+            out["deep"]["wall"] = {x: v for x, v in json.loads((HERE / f"wall/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo")}
         if (HERE / f"mk1/{k.replace(':', '-')}.json").exists():   # 시장이 보는 지표 하나와 그 10년
             out["deep"]["mk1"] = {x: v for x, v in json.loads((HERE / f"mk1/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x != "src"}
         if (HERE / f"base/{k.replace(':', '-')}.json").exists():   # 사업의 핵심·경쟁·성장 방향

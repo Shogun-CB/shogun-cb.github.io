@@ -1,0 +1,195 @@
+{
+ "h": "대장암 피검사 하나에 2만 명 시험이 드는 이유",
+ "z": [
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "2만 명 임상",
+   "d": "건강한 사람 속 암은 아주 드물어 큰 시험이 필요한 검사",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<text x='300' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>검진 대상 120명을 검사하면 암은 1명꼴</text><circle cx='22.0' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='22.0' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='22.0' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='22.0' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='22.0' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='22.0' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='51.2' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='51.2' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='51.2' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='51.2' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='51.2' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='51.2' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='80.4' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='80.4' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='80.4' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='80.4' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='80.4' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='80.4' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='109.6' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='109.6' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='109.6' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='109.6' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='109.6' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='109.6' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='138.8' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='138.8' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='138.8' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='138.8' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='138.8' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='138.8' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='168.0' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='168.0' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='168.0' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='168.0' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='168.0' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='168.0' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='197.2' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='197.2' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='197.2' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='197.2' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='197.2' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='197.2' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='226.4' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='226.4' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='226.4' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='226.4' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='226.4' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='226.4' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='255.6' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='255.6' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='255.6' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='255.6' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='255.6' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='255.6' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='284.8' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='284.8' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='284.8' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='284.8' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='284.8' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='284.8' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='314.0' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='314.0' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='314.0' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='314.0' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='314.0' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='314.0' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='343.2' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='343.2' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='343.2' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='343.2' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='343.2' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='343.2' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='372.4' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='372.4' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='372.4' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='372.4' cy='109' r='5.5' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='372.4' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='372.4' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='401.59999999999997' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='401.59999999999997' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='401.59999999999997' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='401.59999999999997' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='401.59999999999997' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='401.59999999999997' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='430.8' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='430.8' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='430.8' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='430.8' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='430.8' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='430.8' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='460.0' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='460.0' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='460.0' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='460.0' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='460.0' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='460.0' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='489.2' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='489.2' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='489.2' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='489.2' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='489.2' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='489.2' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='518.4' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='518.4' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='518.4' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='518.4' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='518.4' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='518.4' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='547.6' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='547.6' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='547.6' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='547.6' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='547.6' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='547.6' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='576.8' cy='52' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='576.8' cy='71' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='576.8' cy='90' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='576.8' cy='109' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='576.8' cy='128' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='576.8' cy='147' r='5.5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='372.4' cy='109' r='13' fill='none' stroke='#FFCB05' stroke-width='2'/><text x='300' y='186' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>쉴드 시험에서 7,861명 중 암 65명</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "보험과 지침",
+   "d": "허가 뒤에도 보험 적용, 값, 학회 지침을 차례로 통과",
+   "g": {
+    "t": "st",
+    "s": [
+     "허가|24년 7월",
+     "메디케어|3년에 한 번",
+     "값 1,495달러|25년 4월",
+     "!암학회 지침|26년 5월"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "y",
+   "n": "두 번째 허가",
+   "d": "프리놈이 더 큰 시험을 마치고 26년 7월 허가, 판매는 애벗",
+   "g": {
+    "t": "br",
+    "h": "허가용 임상 참여자 (명)",
+    "r": [
+     [
+      "쉴드",
+      20000,
+      "2만 이상",
+      "y"
+     ],
+     [
+      "프리놈",
+      48000,
+      "4만 8천 이상",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "다른 검사 먼저",
+   "d": "학회 지침에서 피검사는 다른 검사를 거부한 사람용",
+   "g": {
+    "t": "fw",
+    "s": [
+     "내시경·대변 검사|먼저 권함",
+     "거부하면",
+     "!피검사|쉴드"
+    ]
+   }
+  },
+  {
+   "t": "시장 남음",
+   "c": "b",
+   "n": "안 받은 사람",
+   "d": "미국 45세 이상 열에 넷은 아직 대장암 검진을 안 받음",
+   "g": {
+    "t": "wf",
+    "h": "대장암 검진, 미국 45세 이상",
+    "p": [
+     [
+      "받음",
+      59,
+      "b"
+     ],
+     [
+      "안 받음",
+      41,
+      "y"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "누적 적자, 가던트헬스",
+   "u": "bil USD",
+   "k": "bar",
+   "x": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "가던트헬스",
+     [
+      0.2,
+      0.28,
+      0.35,
+      0.6,
+      1.0,
+      1.7,
+      2.1,
+      2.6,
+      3.0
+     ]
+    ]
+   ],
+   "s": "벌어들인 돈보다 더 쓴 돈의 합계"
+  },
+  {
+   "t": "rw",
+   "h": "가던트헬스 연매출과 회사 목표",
+   "u": "mil USD",
+   "v": [
+    [
+     2017,
+     50
+    ],
+    [
+     2018,
+     91
+    ],
+    [
+     2019,
+     214
+    ],
+    [
+     2020,
+     287
+    ],
+    [
+     2021,
+     374
+    ],
+    [
+     2022,
+     450
+    ],
+    [
+     2023,
+     564
+    ],
+    [
+     2024,
+     739
+    ],
+    [
+     2025,
+     982
+    ],
+    [
+     2026,
+     1350,
+     1
+    ]
+   ],
+   "to": 2029,
+   "gr": [
+    30,
+    20
+   ],
+   "ref": [
+    [
+     2200,
+     "28년 회사 목표",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1576280/000157628026000013/gh-20251231.htm",
+  "https://ascopost.com/news/march-2024/performance-of-cfdna-blood-based-test-for-colorectal-cancer-screening/",
+  "https://www.medtechdive.com/news/freenome-secures-fda-nod-for-blood-based-colorectal-cancer-test/826290/",
+  "https://pressroom.cancer.org/colorectal-cancer-screening-guideline-update-2026"
+ ],
+ "memo": "2026년 매출은 2분기에 밝힌 회사 전망 1.34~1.36의 가운데. 2028년 목표는 25년 9월 발표. 누적 적자는 회사 전체 적자라 쉴드만의 돈이 아님"
+}

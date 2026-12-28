@@ -1,0 +1,151 @@
+{
+ "h": "돈이 있어도 변압기 공장을 못 늘리는 이유",
+ "z": [
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "구리선 감는 사람",
+   "d": "대형 변압기는 주문마다 크기가 달라 숙련공 수백 명이 필요",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<path d='M20 34h250v24H20zM20 154h250v24H20z' fill='#8A97A3'/><rect x='50' y='58' width='64' height='96' rx='0' fill='#2a333d' stroke='#8A97A3' stroke-width='2'/><path d='M38 66h88' stroke='#ED7D31' stroke-width='6' fill='none' /><path d='M38 77h88' stroke='#ED7D31' stroke-width='6' fill='none' /><path d='M38 88h88' stroke='#ED7D31' stroke-width='6' fill='none' /><path d='M38 99h88' stroke='#ED7D31' stroke-width='6' fill='none' /><path d='M38 110h88' stroke='#ED7D31' stroke-width='6' fill='none' /><path d='M38 121h88' stroke='#ED7D31' stroke-width='6' fill='none' /><path d='M38 132h88' stroke='#ED7D31' stroke-width='6' fill='none' /><path d='M38 143h88' stroke='#ED7D31' stroke-width='6' fill='none' /><rect x='176' y='58' width='64' height='96' rx='0' fill='#2a333d' stroke='#8A97A3' stroke-width='2'/><path d='M164 66h88' stroke='#ED7D31' stroke-width='6' fill='none' /><path d='M164 77h88' stroke='#ED7D31' stroke-width='6' fill='none' /><path d='M164 88h88' stroke='#ED7D31' stroke-width='6' fill='none' /><path d='M164 99h88' stroke='#ED7D31' stroke-width='6' fill='none' /><path d='M164 110h88' stroke='#ED7D31' stroke-width='6' fill='none' /><path d='M164 121h88' stroke='#ED7D31' stroke-width='6' fill='none' /><path d='M164 132h88' stroke='#ED7D31' stroke-width='6' fill='none' /><path d='M164 143h88' stroke='#ED7D31' stroke-width='6' fill='none' /><text x='145' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>철심에 구리선 감기</text><text x='310' y='62' fill='#ED7D31' font-size='24' font-weight='800' text-anchor='start'>손으로 감는 공정</text><text x='310' y='104' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='start'>권선공 훈련 2~3년</text><text x='310' y='146' fill='#fff' font-size='23' font-weight='800' text-anchor='start'>그 뒤에야 혼자 작업</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "공장 하나에 3년",
+   "d": "짓는 돈은 400~500 mil USD, 감는 기계도 납품 지연",
+   "g": {
+    "t": "tl",
+    "b": [
+     [
+      2025.7,
+      2028.5,
+      "미국 버지니아 공장",
+      "p"
+     ]
+    ],
+    "p": [
+     [
+      2025.7,
+      "25년 9월",
+      "투자 발표"
+     ],
+     [
+      2026.45,
+      "26년 6월",
+      "착공"
+     ],
+     [
+      2028.5,
+      "2028년",
+      "가동 예정",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "생산 자리 예약",
+   "d": "전력회사가 선금을 내고 몇 년 뒤 만들 자리까지 미리 확보",
+   "g": {
+    "t": "fw",
+    "s": [
+     "생산 자리 예약|독일 암프리온 23년",
+     "정식 계약|24년 12월",
+     "!송전소 가동|2030년 초"
+    ]
+   }
+  },
+  {
+   "t": "통과 가능",
+   "c": "b",
+   "n": "직류 송전 경쟁",
+   "d": "전기를 멀리 보내는 설비, 큰 회사 두 곳도 이미 제작",
+   "g": {
+    "t": "wf",
+    "h": "직류 송전 설비 점유율, 2024",
+    "p": [
+     [
+      "히타치",
+      19,
+      "y"
+     ],
+     [
+      "지멘스·GE버노바 등",
+      81,
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "열차",
+   "d": "여러 나라 회사와 입찰 경쟁, 다른 사업보다 낮은 이익",
+   "g": {
+    "t": "ph",
+    "s": [
+     [
+      "6501-train",
+      "입찰로 가격 경쟁"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "미국 변압기 생산자물가지수",
+   "u": "지수",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "L": [
+    [
+     "변압기 가격",
+     [
+      213,
+      208,
+      215,
+      226,
+      232,
+      235,
+      277,
+      364,
+      382,
+      394,
+      406,
+      426
+     ]
+    ]
+   ],
+   "s": "2020년보다 81% 상승, 26년은 11월까지"
+  }
+ ],
+ "src": [
+  "https://www.hitachi.com/New/cnews/month/2025/10/251030a/251030_Summary_heid.pdf",
+  "https://fred.stlouisfed.org/graph/fredgraph.csv?id=WPU1174"
+ ],
+ "memo": "직류 송전 점유율은 시장조사사 자료의 18~20%를 가운데 값 19로 표시, 검색 결과로만 확인. 버지니아 공장 가동 해(2028)도 검색 결과. 물가지수는 변압기 전체라 대형만의 값은 아님. 히타치에너지 매출은 같은 기준의 긴 자료를 못 찾아 목표 차트를 넣지 못함."
+}

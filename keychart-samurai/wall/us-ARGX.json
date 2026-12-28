@@ -1,0 +1,151 @@
+{
+ "h": "비브가르트와 똑같은 약이 나오기 어려운 이유",
+ "z": [
+  {
+   "t": "약해지는 중",
+   "c": "y",
+   "n": "같은 원리의 약",
+   "d": "나쁜 항체를 몸 밖으로 내보내는 원리는 막을 수 없는 영역",
+   "g": {
+    "t": "gr",
+    "s": [
+     "리스티고, 유씨비|2023년 미국 허가",
+     "이마비, 제이앤제이|25년 4월 미국 허가"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "항체 조각 설계",
+   "d": "항체의 아래 조각만 쓰는 성분, 미국 특허 2036년까지",
+   "g": {
+    "t": "sv",
+    "h": 186,
+    "g": "<text x='130' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>리스티고·이마비</text><text x='465' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>비브가르트</text><rect x='20' y='36' width='220' height='116' rx='0' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><rect x='355' y='36' width='220' height='116' rx='0' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><path d='M122 92L84 46M138 92L176 46' stroke='#5B9BD5' stroke-width='13' fill='none'/><path d='M106 94L68 60M154 94L192 60' stroke='#5B9BD5' stroke-width='7' fill='none'/><rect x='115' y='96' width='12' height='46' rx='5' fill='#8A97A3'/><rect x='133' y='96' width='12' height='46' rx='5' fill='#8A97A3'/><rect x='450' y='96' width='12' height='46' rx='5' fill='#FFCB05'/><rect x='468' y='96' width='12' height='46' rx='5' fill='#FFCB05'/><path d='M457 92L419 46M473 92L511 46' stroke='#8A97A3' stroke-width='3' stroke-dasharray='6 6' fill='none'/><text x='298' y='102' fill='#8A97A3' font-size='22' font-weight='700' text-anchor='middle'>대</text><text x='130' y='178' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>항체 전체</text><text x='465' y='178' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>아래 조각만</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "병마다 새 시험",
+   "d": "원리가 같아도 병 하나마다 큰 임상과 허가가 따로 필요",
+   "g": {
+    "t": "st",
+    "s": [
+     "근무력증|2021년 허가",
+     "신경병|2024년 허가",
+     "!근무력증 전체 유형|26년 5월 확대"
+    ]
+   }
+  },
+  {
+   "t": "시장 남음",
+   "c": "b",
+   "n": "치료받는 환자",
+   "d": "지금 약 19,000명, 회사 목표는 2030년 50,000명",
+   "g": {
+    "t": "br",
+    "h": "비브가르트 치료 환자, 세계 (명)",
+    "r": [
+     [
+      "26년 1월",
+      19000,
+      "약 19,000",
+      "y"
+     ],
+     [
+      "30년 목표",
+      50000,
+      "50,000",
+      "x"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "비브가르트 성분 특허와 경쟁약 판매 기간",
+   "y": [
+    2022,
+    2037
+   ],
+   "r": [
+    [
+     "미국 성분 특허",
+     "비브가르트",
+     2022,
+     2036,
+     "2036년까지",
+     "y"
+    ],
+    [
+     "다른 나라 특허",
+     "비브가르트",
+     2022,
+     2034,
+     "2034년까지",
+     "b"
+    ],
+    [
+     "리스티고",
+     "유씨비",
+     2023.5,
+     2027,
+     "판매 중",
+     "x"
+    ],
+    [
+     "이마비",
+     "제이앤제이",
+     2025.3,
+     2027,
+     "판매 중",
+     "x"
+    ]
+   ]
+  },
+  {
+   "t": "ch",
+   "h": "연간 연구비, 아르젠엑스",
+   "u": "mil USD",
+   "k": "bar",
+   "x": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "아르젠엑스",
+     [
+      84,
+      221,
+      371,
+      581,
+      663,
+      860,
+      983,
+      1364
+     ]
+    ]
+   ],
+   "s": "병을 하나씩 늘리는 임상에 드는 돈"
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1697862/000169786226000032/argx-20251231.htm",
+  "https://argenx.com/news/2026/press-release-3216531",
+  "https://www.fiercepharma.com/pharma/jj-joins-argenx-ucb-myasthenia-gravis-arena-fda-approval-fcrn-blocker-imaavy",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC10303165"
+ ],
+ "memo": "특허 만료 연도는 회사 연차보고서 검색 결과로 확인(원문 표는 못 엶). 2039·2040년 추가 특허군이 있으나 비브가르트와의 연결이 불확실해 제외. 경쟁약 띠는 판매 중이라는 표시로 끝나는 때를 뜻하지 않음"
+}

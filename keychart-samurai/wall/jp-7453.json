@@ -1,0 +1,193 @@
+{
+"h": "물건은 베껴도 가게는 베끼기 어려운 무인양품",
+"z": [
+{
+"t": "장벽 없음",
+"c": "x",
+"n": "단순한 물건",
+"d": "로고와 무늬가 없어 비슷한 물건을 만들기 쉬움",
+"g": {
+"t": "ph",
+"s": [
+[
+"7453-socks",
+"양말",
+0,
+1
+],
+[
+"7453-bed",
+"침대"
+],
+[
+"7453-curry",
+"카레"
+]
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "슈퍼 옆 600평",
+"d": "식품 슈퍼 옆에서 옷·살림·먹거리를 함께 파는 표준 매장",
+"g": {
+"t": "sv",
+"h": 180,
+"g": "<rect x='4' y='6' width='150' height='130' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><text x='79' y='66' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>식품</text><text x='79' y='94' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>슈퍼</text><rect x='172' y='6' width='424' height='130' fill='#161d25' stroke='#FFCB05' stroke-width='3'/><path d='M384 8v126M540 8v126' stroke='#FFCB05' stroke-width='2'/><text x='278' y='58' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>생활용품</text><text x='278' y='90' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>매출의 47%</text><text x='462' y='58' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>옷</text><text x='462' y='90' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>37%</text><text x='568' y='58' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>식품</text><text x='568' y='90' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>13%</text><text x='79' y='168' fill='#8A97A3' font-size='22' font-weight='700' text-anchor='middle'>매일 오는 손님</text><text x='384' y='168' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>600평, 한 곳 연매출 1 bil JPY</text>"
+},
+"k": 1
+},
+{
+"t": "시간 확보",
+"c": "g",
+"n": "동네 채우기",
+"d": "인구 60만 명 지역마다 큰 가게와 중형 가게를 까는 구상",
+"g": {
+"t": "nt",
+"c": "2,000평|큰 가게 1곳",
+"s": [
+"600평",
+"600평",
+"600평",
+"600평",
+"600평",
+"600평"
+]
+}
+},
+{
+"t": "거꾸로 막힘",
+"c": "b",
+"n": "중국 천 제품 이름",
+"d": "이불·수건 상표는 중국 회사 소유, 재판에서 거듭 패소",
+"g": {
+"t": "tl",
+"p": [
+[
+2001,
+"2001년",
+"이의 신청"
+],
+[
+2012,
+"2012년",
+"최고법원 패소"
+],
+[
+2019.9,
+"2019년",
+"배상 판결",
+1
+],
+[
+2024.6,
+"2024년",
+"재심 신청"
+]
+]
+}
+}
+],
+"c": [
+{
+"t": "ch",
+"h": "무인양품 일본 직영점 수",
+"u": "곳",
+"k": "bar",
+"lo": 0,
+"x": [
+"2022",
+"2023",
+"2024",
+"2025",
+"2026"
+],
+"L": [
+[
+"일본 직영점",
+[
+493,
+562,
+623,
+683,
+723
+]
+]
+],
+"s": "8월 결산 기준"
+},
+{
+"t": "rw",
+"h": "무인양품 회사 연매출과 회사 목표",
+"u": "bil JPY",
+"v": [
+[
+2017,
+380
+],
+[
+2018,
+410
+],
+[
+2019,
+439
+],
+[
+2020,
+405
+],
+[
+2021,
+454
+],
+[
+2022,
+496
+],
+[
+2023,
+581
+],
+[
+2024,
+662
+],
+[
+2025,
+785
+],
+[
+2026,
+924
+]
+],
+"to": 2035,
+"gr": [
+15,
+10
+],
+"ref": [
+[
+1000,
+"2028년 목표",
+"b"
+],
+[
+3000,
+"2030년 구상",
+"y"
+]
+]
+}
+],
+"src": [
+"https://the-shashi.com/tse/7453/decisions/second-founding-2021/",
+"https://the-shashi.com/tse/7453/kpi/",
+"https://www.businessinsider.jp/article/239159",
+"https://www.afpbb.com/articles/-/3260149",
+"https://udn.com/news/story/7333/8967445"
+],
+"memo": "대부분 검색 발췌로 확인. 3,000 bil JPY는 2021년에 세운 2030년 구상으로 지금도 유효한지 확인 못 함. 직영점 수는 2022년 이전 값을 확인하지 못해 5개 점. 매체에 따라 2024년 점포 수 집계가 다름(655곳, 직영 외 포함으로 보임)."
+}

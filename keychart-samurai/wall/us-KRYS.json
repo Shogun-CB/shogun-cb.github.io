@@ -1,0 +1,150 @@
+{
+ "h": "나비 피부병 유전자를 실어 나르기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "다른 치료 방식",
+   "d": "운반체 특허로는 막을 수 없는 두 약이 이미 미국 허가",
+   "g": {
+    "t": "gr",
+    "s": [
+     "필수베즈, 키에시|2023년, 바르는 젤",
+     "제바스킨, 아베오나|2025년, 피부 이식"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "큰 유전자",
+   "d": "필요한 유전자가 길어 흔한 운반 바이러스에는 안 들어가는 크기",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<text x='135' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>흔한 운반 바이러스</text><text x='465' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>크리스탈 운반체</text><polygon points='135,58 170,78 170,118 135,138 100,118 100,78' fill='#161d25' stroke='#8A97A3' stroke-width='4'/><path d='M47 98q8-14 16 0t16 0q8-14 16 0t16 0q8-14 16 0t16 0q8-14 16 0t16 0q8-14 16 0t16 0' stroke='#ED7D31' stroke-width='5' fill='none'/><path d='M118 80l34 36m0-36l-34 36' stroke='#ED7D31' stroke-width='6' fill='none'/><polygon points='465,36 519,67 519,129 465,160 411,129 411,67' fill='#161d25' stroke='#FFCB05' stroke-width='4'/><path d='M417 84q8-14 16 0t16 0q8-14 16 0t16 0q8-14 16 0t16 0' stroke='#FFCB05' stroke-width='5' fill='none'/><path d='M417 116q8-14 16 0t16 0q8-14 16 0t16 0q8-14 16 0t16 0' stroke='#FFCB05' stroke-width='5' fill='none'/><path d='M274 98h56m-12-9l12 9-12 9' stroke='#FFCB05' stroke-width='4' fill='none'/><text x='135' y='188' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>한 벌도 넘침</text><text x='465' y='188' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>두 벌이 들어감</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "자체 공장",
+   "d": "바이러스를 직접 길러 만드는 공장 두 곳, 두 번째는 33배 크기",
+   "g": {
+    "t": "br",
+    "h": "공장 크기 (제곱피트)",
+    "r": [
+     [
+      "2019년 공장",
+      4500,
+      "4,500",
+      "x"
+     ],
+     [
+      "2023년 공장",
+      150000,
+      "150,000",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "시장 남음",
+   "c": "b",
+   "n": "미국 환자",
+   "d": "보험 승인을 받은 환자 760명, 회사 추정 환자 3,000명 이상",
+   "g": {
+    "t": "wf",
+    "h": "미국 환자 3,000명 가운데 보험 승인, 3Q26",
+    "p": [
+     [
+      "보험 승인",
+      25,
+      "y"
+     ],
+     [
+      "아직",
+      75,
+      "x"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "바이주벡의 특허와 독점 기간",
+   "y": [
+    2023,
+    2037
+   ],
+   "r": [
+    [
+     "특허 11건",
+     "미국·유럽·일본 등",
+     2023.4,
+     2037,
+     "36년 12월까지",
+     "y"
+    ],
+    [
+     "유럽 독점",
+     "허가 뒤 10년",
+     2025.3,
+     2035.3,
+     "35년 4월까지",
+     "b"
+    ],
+    [
+     "미국 희귀약 독점",
+     "허가 뒤 7년",
+     2023.4,
+     2030.4,
+     "30년 5월까지",
+     "g"
+    ]
+   ]
+  },
+  {
+   "t": "ch",
+   "h": "공장·설비에 들인 돈, 누적, 크리스탈바이오텍",
+   "u": "mil USD",
+   "k": "bar",
+   "x": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "크리스탈바이오텍",
+     [
+      3.2,
+      9.3,
+      33,
+      117,
+      169,
+      174,
+      177,
+      182
+     ]
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1711279/000171127926000016/krys-20251231.htm",
+  "https://biospace.com/press-releases/krystal-biotech-announces-third-quarter-2026-financial-and-operating-results",
+  "https://pmc.ncbi.nlm.nih.gov/articles/PMC9018416",
+  "https://www.fiercepharma.com/manufacturing/krystal-biotech-investing-up-to-100m-facility-for-its-gene-therapies"
+ ],
+ "memo": "미국 희귀약 독점 끝(2030년 5월)은 허가일에 일반 규정 7년을 더한 계산. 보험 승인 환자는 지금 투약 중인 환자 수와 다름"
+}

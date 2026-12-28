@@ -1,0 +1,175 @@
+{
+"h": "피트이지 옆에 새 헬스장이 계속 생기는 이유",
+"z": [
+{
+"t": "장벽 없음",
+"c": "x",
+"n": "헬스장 개점",
+"d": "건물과 기구만 있으면 개점, 회사도 저가 유사 업체를 위험으로 명시",
+"g": {
+"t": "br",
+"h": "일본 매장 수 (곳)",
+"r": [
+[
+"초코잡",
+2000,
+"2,000",
+"b"
+],
+[
+"애니타임",
+1280,
+"1,280",
+"g"
+],
+[
+"피트이지",
+322,
+"322",
+"y"
+]
+]
+}
+},
+{
+"t": "낮은 장벽",
+"c": "b",
+"n": "골프·사우나 설비",
+"d": "돈을 내면 누구나 들여놓을 수 있는 설비",
+"g": {
+"t": "ph",
+"s": [
+[
+"212A-golf",
+"실내 골프"
+],
+[
+"212A-sauna",
+"사우나"
+],
+[
+"212A-oxygen",
+"산소룸"
+]
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "한 지역에 몰린 매장",
+"d": "회원은 모든 매장 이용, 가까이 여러 곳이 있어 새 헬스장보다 유리",
+"g": {
+"t": "sv",
+"h": 180,
+"g": "<rect x='4' y='6' width='270' height='128' fill='#2a2713' stroke='#FFCB05' stroke-width='3'/><circle cx='24.0' cy='26' r='6' fill='#FFCB05'/><circle cx='43.2' cy='26' r='6' fill='#FFCB05'/><circle cx='62.4' cy='26' r='6' fill='#FFCB05'/><circle cx='81.6' cy='26' r='6' fill='#FFCB05'/><circle cx='100.8' cy='26' r='6' fill='#FFCB05'/><circle cx='120.0' cy='26' r='6' fill='#FFCB05'/><circle cx='139.2' cy='26' r='6' fill='#FFCB05'/><circle cx='158.4' cy='26' r='6' fill='#FFCB05'/><circle cx='177.6' cy='26' r='6' fill='#FFCB05'/><circle cx='196.79999999999998' cy='26' r='6' fill='#FFCB05'/><circle cx='216.0' cy='26' r='6' fill='#FFCB05'/><circle cx='235.2' cy='26' r='6' fill='#FFCB05'/><circle cx='254.39999999999998' cy='26' r='6' fill='#FFCB05'/><circle cx='24.0' cy='55' r='6' fill='#FFCB05'/><circle cx='43.2' cy='55' r='6' fill='#FFCB05'/><circle cx='62.4' cy='55' r='6' fill='#FFCB05'/><circle cx='81.6' cy='55' r='6' fill='#FFCB05'/><circle cx='100.8' cy='55' r='6' fill='#FFCB05'/><circle cx='120.0' cy='55' r='6' fill='#FFCB05'/><circle cx='139.2' cy='55' r='6' fill='#FFCB05'/><circle cx='158.4' cy='55' r='6' fill='#FFCB05'/><circle cx='177.6' cy='55' r='6' fill='#FFCB05'/><circle cx='196.79999999999998' cy='55' r='6' fill='#FFCB05'/><circle cx='216.0' cy='55' r='6' fill='#FFCB05'/><circle cx='235.2' cy='55' r='6' fill='#FFCB05'/><circle cx='254.39999999999998' cy='55' r='6' fill='#FFCB05'/><circle cx='24.0' cy='84' r='6' fill='#FFCB05'/><circle cx='43.2' cy='84' r='6' fill='#FFCB05'/><circle cx='62.4' cy='84' r='6' fill='#FFCB05'/><circle cx='81.6' cy='84' r='6' fill='#FFCB05'/><circle cx='100.8' cy='84' r='6' fill='#FFCB05'/><circle cx='120.0' cy='84' r='6' fill='#FFCB05'/><circle cx='139.2' cy='84' r='6' fill='#FFCB05'/><circle cx='158.4' cy='84' r='6' fill='#FFCB05'/><circle cx='177.6' cy='84' r='6' fill='#FFCB05'/><circle cx='196.79999999999998' cy='84' r='6' fill='#FFCB05'/><circle cx='216.0' cy='84' r='6' fill='#FFCB05'/><circle cx='235.2' cy='84' r='6' fill='#FFCB05'/><circle cx='254.39999999999998' cy='84' r='6' fill='#FFCB05'/><circle cx='24.0' cy='113' r='6' fill='#FFCB05'/><circle cx='43.2' cy='113' r='6' fill='#FFCB05'/><circle cx='62.4' cy='113' r='6' fill='#FFCB05'/><circle cx='81.6' cy='113' r='6' fill='#FFCB05'/><circle cx='100.8' cy='113' r='6' fill='#FFCB05'/><circle cx='120.0' cy='113' r='6' fill='#FFCB05'/><circle cx='139.2' cy='113' r='6' fill='#FFCB05'/><circle cx='158.4' cy='113' r='6' fill='#FFCB05'/><circle cx='177.6' cy='113' r='6' fill='#FFCB05'/><circle cx='196.79999999999998' cy='113' r='6' fill='#FFCB05'/><circle cx='216.0' cy='113' r='6' fill='#FFCB05'/><circle cx='235.2' cy='113' r='6' fill='#FFCB05'/><circle cx='254.39999999999998' cy='113' r='6' fill='#FFCB05'/><rect x='292' y='6' width='304' height='128' fill='#1b242d' stroke='#8A97A3' stroke-width='2'/><circle cx='312' cy='26' r='6' fill='#8A97A3'/><circle cx='336' cy='26' r='6' fill='#8A97A3'/><circle cx='360' cy='26' r='6' fill='#8A97A3'/><circle cx='384' cy='26' r='6' fill='#8A97A3'/><circle cx='408' cy='26' r='6' fill='#8A97A3'/><circle cx='432' cy='26' r='6' fill='#8A97A3'/><circle cx='456' cy='26' r='6' fill='#8A97A3'/><circle cx='480' cy='26' r='6' fill='#8A97A3'/><circle cx='504' cy='26' r='6' fill='#8A97A3'/><circle cx='528' cy='26' r='6' fill='#8A97A3'/><circle cx='552' cy='26' r='6' fill='#8A97A3'/><circle cx='576' cy='26' r='6' fill='#8A97A3'/><circle cx='312' cy='55' r='6' fill='#8A97A3'/><circle cx='336' cy='55' r='6' fill='#8A97A3'/><circle cx='360' cy='55' r='6' fill='#8A97A3'/><circle cx='384' cy='55' r='6' fill='#8A97A3'/><circle cx='408' cy='55' r='6' fill='#8A97A3'/><circle cx='432' cy='55' r='6' fill='#8A97A3'/><circle cx='456' cy='55' r='6' fill='#8A97A3'/><circle cx='480' cy='55' r='6' fill='#8A97A3'/><circle cx='504' cy='55' r='6' fill='#8A97A3'/><circle cx='528' cy='55' r='6' fill='#8A97A3'/><circle cx='552' cy='55' r='6' fill='#8A97A3'/><circle cx='576' cy='55' r='6' fill='#8A97A3'/><circle cx='312' cy='84' r='6' fill='#8A97A3'/><circle cx='336' cy='84' r='6' fill='#8A97A3'/><circle cx='360' cy='84' r='6' fill='#8A97A3'/><circle cx='384' cy='84' r='6' fill='#8A97A3'/><circle cx='408' cy='84' r='6' fill='#8A97A3'/><circle cx='432' cy='84' r='6' fill='#8A97A3'/><circle cx='456' cy='84' r='6' fill='#8A97A3'/><circle cx='480' cy='84' r='6' fill='#8A97A3'/><circle cx='504' cy='84' r='6' fill='#8A97A3'/><circle cx='528' cy='84' r='6' fill='#8A97A3'/><circle cx='552' cy='84' r='6' fill='#8A97A3'/><circle cx='576' cy='84' r='6' fill='#8A97A3'/><circle cx='312' cy='113' r='6' fill='#8A97A3'/><circle cx='336' cy='113' r='6' fill='#8A97A3'/><circle cx='360' cy='113' r='6' fill='#8A97A3'/><circle cx='384' cy='113' r='6' fill='#8A97A3'/><circle cx='408' cy='113' r='6' fill='#8A97A3'/><circle cx='432' cy='113' r='6' fill='#8A97A3'/><circle cx='456' cy='113' r='6' fill='#8A97A3'/><circle cx='480' cy='113' r='6' fill='#8A97A3'/><circle cx='504' cy='113' r='6' fill='#8A97A3'/><circle cx='528' cy='113' r='6' fill='#8A97A3'/><circle cx='552' cy='113' r='6' fill='#8A97A3'/><circle cx='576' cy='113' r='6' fill='#8A97A3'/><text x='139' y='166' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='middle'>도카이 3현 52%</text><text x='444' y='166' fill='#fff' font-size='24' font-weight='800' text-anchor='middle'>나머지 전국 48%</text>"
+},
+"k": 1
+},
+{
+"t": "통과 가능",
+"c": "p",
+"n": "적은 직원",
+"d": "얼굴인증으로 들어오는 무인 운영, 다른 24시간 헬스장도 비슷",
+"g": {
+"t": "fw",
+"s": [
+"얼굴인증 입장",
+"직원 하루 약 1.5명",
+"!낮은 운영비"
+]
+}
+},
+{
+"t": "약한 곳",
+"c": "g",
+"n": "점주 모집",
+"d": "매출 대부분이 매장을 열 때 한 번, 새 점주가 끊기면 바로 감소",
+"g": {
+"t": "wf",
+"h": "피트이지 매출 비중",
+"p": [
+[
+"개점 때 한 번",
+64,
+"o"
+],
+[
+"매달 들어오는 돈 등",
+36,
+"g"
+]
+]
+}
+}
+],
+"c": [
+{
+"t": "ch",
+"h": "피트이지 매장 수",
+"u": "곳",
+"k": "bar",
+"x": [
+"2020",
+"2021",
+"2022",
+"2023",
+"2024",
+"2025",
+"2026",
+"27년 계획"
+],
+"L": [
+[
+"매장",
+[
+56,
+81,
+109,
+139,
+179,
+238,
+322,
+452
+]
+]
+],
+"s": "10월 결산"
+},
+{
+"t": "ch",
+"h": "피트이지 회원 수",
+"u": "만 명",
+"k": "bar",
+"x": [
+"2020",
+"2021",
+"2022",
+"2023",
+"2024",
+"2025",
+"2026"
+],
+"L": [
+[
+"회원",
+[
+2.9,
+4.2,
+6.2,
+10,
+15,
+23,
+32
+]
+]
+],
+"s": "애니타임 120만 명, 초코잡 약 116만 명(26년 7월)"
+}
+],
+"src": [
+"https://disclosure2.edinet-fsa.go.jp (유가증권보고서 S100XHWN)",
+"https://prtimes.jp/main/html/rd/p/000000393.000134689.html"
+],
+"memo": "회원 수는 상장 자료가 있는 2020년부터라 7개. 도카이 3현 52%는 25년 10월 기준. 가까운 매장이 여럿인 점이 회원 유지로 이어진다는 직접 숫자는 확인하지 못해 핵심 장벽도 높은 편은 아님. 출처 중 피알타임스는 사이트 접속이 막혀 원문을 열지 못하고 검색 결과에 나온 내용으로만 확인."
+}

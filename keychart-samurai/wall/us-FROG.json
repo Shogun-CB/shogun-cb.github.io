@@ -1,0 +1,185 @@
+{
+ "h": "소프트웨어 부품 창고를 옮기기 어려운 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "창고 만들기",
+   "d": "기본 기능만 있는 무료 공개판이 있고 클라우드 회사도 제공",
+   "g": {
+    "t": "gr",
+    "s": [
+     "무료 공개판",
+     "아마존·구글 창고",
+     "깃허브 창고",
+     "클라우드스미스"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "파일 종류",
+   "d": "언어와 기기마다 규칙이 달라 하나씩 따로 맞춰야 하는 파일 형식",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<text x='4' y='26' fill='#5B9BD5' font-size='23' font-weight='800' text-anchor='start'>깃허브 창고, 6종</text><text x='222' y='26' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='start'>제이프로그 창고, 60종 이상</text><rect x='4' y='44' width='26' height='20' fill='#5B9BD5'/><rect x='38' y='44' width='26' height='20' fill='#5B9BD5'/><rect x='72' y='44' width='26' height='20' fill='#5B9BD5'/><rect x='4' y='72' width='26' height='20' fill='#5B9BD5'/><rect x='38' y='72' width='26' height='20' fill='#5B9BD5'/><rect x='72' y='72' width='26' height='20' fill='#5B9BD5'/><rect x='222' y='44' width='24' height='17' fill='#FFCB05'/><rect x='253' y='44' width='24' height='17' fill='#FFCB05'/><rect x='284' y='44' width='24' height='17' fill='#FFCB05'/><rect x='315' y='44' width='24' height='17' fill='#FFCB05'/><rect x='346' y='44' width='24' height='17' fill='#FFCB05'/><rect x='377' y='44' width='24' height='17' fill='#FFCB05'/><rect x='408' y='44' width='24' height='17' fill='#FFCB05'/><rect x='439' y='44' width='24' height='17' fill='#FFCB05'/><rect x='470' y='44' width='24' height='17' fill='#FFCB05'/><rect x='501' y='44' width='24' height='17' fill='#FFCB05'/><rect x='532' y='44' width='24' height='17' fill='#FFCB05'/><rect x='563' y='44' width='24' height='17' fill='#FFCB05'/><rect x='222' y='68' width='24' height='17' fill='#FFCB05'/><rect x='253' y='68' width='24' height='17' fill='#FFCB05'/><rect x='284' y='68' width='24' height='17' fill='#FFCB05'/><rect x='315' y='68' width='24' height='17' fill='#FFCB05'/><rect x='346' y='68' width='24' height='17' fill='#FFCB05'/><rect x='377' y='68' width='24' height='17' fill='#FFCB05'/><rect x='408' y='68' width='24' height='17' fill='#FFCB05'/><rect x='439' y='68' width='24' height='17' fill='#FFCB05'/><rect x='470' y='68' width='24' height='17' fill='#FFCB05'/><rect x='501' y='68' width='24' height='17' fill='#FFCB05'/><rect x='532' y='68' width='24' height='17' fill='#FFCB05'/><rect x='563' y='68' width='24' height='17' fill='#FFCB05'/><rect x='222' y='92' width='24' height='17' fill='#FFCB05'/><rect x='253' y='92' width='24' height='17' fill='#FFCB05'/><rect x='284' y='92' width='24' height='17' fill='#FFCB05'/><rect x='315' y='92' width='24' height='17' fill='#FFCB05'/><rect x='346' y='92' width='24' height='17' fill='#FFCB05'/><rect x='377' y='92' width='24' height='17' fill='#FFCB05'/><rect x='408' y='92' width='24' height='17' fill='#FFCB05'/><rect x='439' y='92' width='24' height='17' fill='#FFCB05'/><rect x='470' y='92' width='24' height='17' fill='#FFCB05'/><rect x='501' y='92' width='24' height='17' fill='#FFCB05'/><rect x='532' y='92' width='24' height='17' fill='#FFCB05'/><rect x='563' y='92' width='24' height='17' fill='#FFCB05'/><rect x='222' y='116' width='24' height='17' fill='#FFCB05'/><rect x='253' y='116' width='24' height='17' fill='#FFCB05'/><rect x='284' y='116' width='24' height='17' fill='#FFCB05'/><rect x='315' y='116' width='24' height='17' fill='#FFCB05'/><rect x='346' y='116' width='24' height='17' fill='#FFCB05'/><rect x='377' y='116' width='24' height='17' fill='#FFCB05'/><rect x='408' y='116' width='24' height='17' fill='#FFCB05'/><rect x='439' y='116' width='24' height='17' fill='#FFCB05'/><rect x='470' y='116' width='24' height='17' fill='#FFCB05'/><rect x='501' y='116' width='24' height='17' fill='#FFCB05'/><rect x='532' y='116' width='24' height='17' fill='#FFCB05'/><rect x='563' y='116' width='24' height='17' fill='#FFCB05'/><rect x='222' y='140' width='24' height='17' fill='#FFCB05'/><rect x='253' y='140' width='24' height='17' fill='#FFCB05'/><rect x='284' y='140' width='24' height='17' fill='#FFCB05'/><rect x='315' y='140' width='24' height='17' fill='#FFCB05'/><rect x='346' y='140' width='24' height='17' fill='#FFCB05'/><rect x='377' y='140' width='24' height='17' fill='#FFCB05'/><rect x='408' y='140' width='24' height='17' fill='#FFCB05'/><rect x='439' y='140' width='24' height='17' fill='#FFCB05'/><rect x='470' y='140' width='24' height='17' fill='#FFCB05'/><rect x='501' y='140' width='24' height='17' fill='#FFCB05'/><rect x='532' y='140' width='24' height='17' fill='#FFCB05'/><rect x='563' y='140' width='24' height='17' fill='#FFCB05'/><text x='4' y='136' fill='#fff' font-size='22' font-weight='800' text-anchor='start'>웹·자바·도커</text><text x='222' y='192' fill='#fff' font-size='22' font-weight='800' text-anchor='start'>자동차·AI 모델·리눅스까지</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "이미 놓인 자리",
+   "d": "미국 100대 기업 대부분이 고객이라 새 회사는 밀어내야 함",
+   "g": {
+    "t": "wf",
+    "h": "포춘 100대 기업 중 제이프로그 고객, 2025년 말",
+    "p": [
+     [
+      "고객",
+      83,
+      "y"
+     ],
+     [
+      "아직 아님",
+      17,
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "설치 장소",
+   "d": "회사 전산실에도 여러 클라우드에도 같은 창고를 설치 가능",
+   "g": {
+    "t": "fw",
+    "s": [
+     "자체 서버",
+     "여러 클라우드",
+     "!두 곳 섞어 쓰기"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "g",
+   "n": "보안 검사",
+   "d": "창고에 얹어 팔던 검사 기능에 AI 회사가 새로 진입",
+   "g": {
+    "t": "fw",
+    "s": [
+     "창고에 검사 추가",
+     "!AI 검사 도구|26년 2월 출시",
+     "발표 날|주가 25% 하락"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "제이프로그 연간 연구개발비",
+   "u": "mil USD",
+   "k": "bar",
+   "x": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "제이프로그",
+     [
+      26,
+      30,
+      41,
+      80,
+      121,
+      135,
+      161,
+      195
+     ]
+    ]
+   ]
+  },
+  {
+   "t": "rw",
+   "h": "제이프로그 연매출과 개발 도구 회사 매출",
+   "u": "mil USD",
+   "v": [
+    [
+     2018,
+     64
+    ],
+    [
+     2019,
+     105
+    ],
+    [
+     2020,
+     151
+    ],
+    [
+     2021,
+     207
+    ],
+    [
+     2022,
+     280
+    ],
+    [
+     2023,
+     350
+    ],
+    [
+     2024,
+     428
+    ],
+    [
+     2025,
+     532
+    ],
+    [
+     2026,
+     681,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    25,
+    20,
+    15
+   ],
+   "ref": [
+    [
+     6572,
+     "아틀라시안",
+     "y"
+    ],
+    [
+     955,
+     "깃랩",
+     "x"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1800667/000119312526051382/frog-20251231.htm",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001800667.json",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001653482.json",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001650372.json",
+  "https://docs.github.com/en/packages/working-with-a-github-packages-registry"
+ ],
+ "memo": "깃허브 6종(도커·컨테이너 하나로 셈)과 제이프로그 60종 이상은 두 회사 안내를 검색 결과로 확인, 제이프로그는 40종 이상이라고 적은 곳도 있음. 아틀라시안은 26년 6월 결산, 깃랩은 26년 1월 결산 매출. AI 검사 도구 발표일 주가 25% 하락은 검색 결과로 확인, 실제 매출 영향은 아직 안 보임. 2026년 681은 회사 전망 680~682의 가운데."
+}

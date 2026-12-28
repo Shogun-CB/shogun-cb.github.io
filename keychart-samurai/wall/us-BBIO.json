@@ -1,0 +1,171 @@
+{
+ "h": "심장병 알약 시장에 새로 끼기 힘든 이유",
+ "z": [
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "틈에 맞춘 분자",
+   "d": "심장에 쌓이는 단백질의 두 틈에 맞게 만든 물질",
+   "g": {
+    "t": "sv",
+    "h": 182,
+    "g": "<text x='100' y='22' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>약이 없을 때</text><text x='300' y='22' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>약 두 알갱이</text><text x='505' y='22' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>나란히 고정</text><ellipse cx='54' cy='55' rx='27' ry='21' fill='#2b4256' stroke='#5B9BD5' stroke-width='3'/><ellipse cx='146' cy='55' rx='27' ry='21' fill='#2b4256' stroke='#5B9BD5' stroke-width='3'/><ellipse cx='54' cy='121' rx='27' ry='21' fill='#2b4256' stroke='#5B9BD5' stroke-width='3'/><ellipse cx='146' cy='121' rx='27' ry='21' fill='#2b4256' stroke='#5B9BD5' stroke-width='3'/><path d='M190 88H226m-11-9l11 9-11 9' stroke='#8A97A3' stroke-width='4' fill='none' /><rect x='286' y='46' width='28' height='38' rx='14' fill='#FFCB05'/><rect x='286' y='94' width='28' height='38' rx='14' fill='#FFCB05'/><path d='M362 88H410m-11-9l11 9-11 9' stroke='#FFCB05' stroke-width='4' fill='none' /><ellipse cx='473' cy='63' rx='27' ry='21' fill='#2b4256' stroke='#5B9BD5' stroke-width='3'/><ellipse cx='537' cy='63' rx='27' ry='21' fill='#2b4256' stroke='#5B9BD5' stroke-width='3'/><ellipse cx='473' cy='113' rx='27' ry='21' fill='#2b4256' stroke='#5B9BD5' stroke-width='3'/><ellipse cx='537' cy='113' rx='27' ry='21' fill='#2b4256' stroke='#5B9BD5' stroke-width='3'/><rect x='497' y='51' width='16' height='26' rx='8' fill='#FFCB05'/><rect x='497' y='99' width='16' height='26' rx='8' fill='#FFCB05'/><text x='100' y='172' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>네 조각이 풀림</text><text x='300' y='172' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>빈틈 두 곳에 삽입</text><text x='505' y='172' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>90% 이상 붙잡음</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "긴 사망 시험",
+   "d": "사망과 입원이 줄었는지 30개월을 지켜본 뒤 허가",
+   "g": {
+    "t": "st",
+    "s": [
+     "환자 모집",
+     "약과 가짜 약|나눠 복용",
+     "사망·입원 비교|30개월",
+     "!미국 허가|24년 11월"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "x",
+   "n": "화이자 복제약",
+   "d": "같은 방식의 알약이 복제약으로 나올 날짜 합의",
+   "g": {
+    "t": "fw",
+    "s": [
+     "화이자와 합의|복제약 회사 세 곳",
+     "!빈다맥스 복제약|31년 6월부터"
+    ]
+   }
+  },
+  {
+   "t": "남은 환자",
+   "c": "g",
+   "n": "숨은 환자",
+   "d": "피를 짜는 힘은 정상인 심부전 환자의 10~13%",
+   "g": {
+    "t": "wf",
+    "h": "정상 박출 심부전 환자 가운데 이 병",
+    "p": [
+     [
+      "진단 안 된 이 병",
+      13,
+      "y"
+     ],
+     [
+      "다른 심부전",
+      87,
+      "x"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "같은 방식 알약의 보호 기간",
+   "y": [
+    2024,
+    2041
+   ],
+   "r": [
+    [
+     "애트러비 물질 특허",
+     "연장 신청 중",
+     2024.9,
+     2033,
+     "2033년까지",
+     "b"
+    ],
+    [
+     "애트러비 추가 특허",
+     "알약 모양·용법",
+     2024.9,
+     2039,
+     "2039년까지",
+     "y"
+    ],
+    [
+     "빈다맥스",
+     "화이자",
+     2024,
+     2031.42,
+     "31년 5월까지 혼자 판매",
+     "x"
+    ]
+   ]
+  },
+  {
+   "t": "ch",
+   "h": "심장 단백질병 세 약의 미국 매출 비중",
+   "u": "%",
+   "k": "line",
+   "x": [
+    "4Q24",
+    "1Q25",
+    "2Q25",
+    "3Q25",
+    "4Q25",
+    "1Q26",
+    "2Q26",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "애트러비",
+     [
+      0,
+      3,
+      5,
+      7,
+      9,
+      10,
+      11,
+      11
+     ],
+     "y"
+    ],
+    [
+     "빈다맥스",
+     [
+      84,
+      81,
+      70,
+      60,
+      54,
+      51,
+      51,
+      48
+     ],
+     "b"
+    ],
+    [
+     "암부트라",
+     [
+      16,
+      16,
+      25,
+      33,
+      38,
+      39,
+      39,
+      40
+     ],
+     "g"
+    ]
+   ],
+   "lo": 0
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000009/bbio-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000034/bbio-20260930.htm",
+  "https://www.sec.gov/Archives/edgar/data/1743881/000174388126000033/bbio-20260930xex991.htm",
+  "https://www.pfizer.com/news/press-release/press-release-detail/pfizer-reaches-three-settlement-agreements-vyndamax"
+ ],
+ "memo": "비중은 세 약의 미국 분기 매출로 직접 계산. 빈다맥스 복제약 날짜는 다른 소송 결과에 따라 바뀔 수 있음. 물질 특허는 2031년과 2033년 두 갈래이며 연장 심사 중. 진단 안 된 환자 비율은 10~13%의 위쪽 값으로 그림."
+}

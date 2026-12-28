@@ -1,0 +1,213 @@
+{
+"h": "즉시 견적은 흔해도 방산 부품은 못 맡는 이유",
+"z": [
+{
+"t": "낮은 장벽",
+"c": "x",
+"n": "즉시 견적 화면",
+"d": "도면을 올리면 값이 나오는 기능은 경쟁사도 제공",
+"g": {
+"t": "fw",
+"s": [
+"도면 올리기",
+"자동 가격",
+"!경쟁사도 제공|프로토랩스·자리촹"
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "분야별 납품 자격",
+"d": "조메트리와 실제로 깎는 공장이 둘 다 자격을 갖춰야 하는 주문",
+"g": {
+"t": "sv",
+"h": 200,
+"g": "<text x='232' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>주문 회사 자격</text><text x='478' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>공장 자격</text><text x='4' y='66' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='start'>국방</text><rect x='82' y='38' width='300' height='44' fill='#161d25' stroke='#FFCB05' stroke-width='2' /><text x='232' y='67' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>보안 2단계 인증</text><path d='M388 60H414m-11-9l11 9-11 9' stroke='#ED7D31' stroke-width='4' fill='none'/><rect x='420' y='38' width='176' height='44' fill='#161d25' stroke='#6FB59A' stroke-width='2' /><text x='508' y='67' fill='#6FB59A' font-size='23' font-weight='700' text-anchor='middle'>같은 인증</text><text x='4' y='122' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='start'>항공</text><rect x='82' y='94' width='300' height='44' fill='#161d25' stroke='#FFCB05' stroke-width='2' /><text x='232' y='123' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>항공 품질 인증</text><path d='M388 116H414m-11-9l11 9-11 9' stroke='#ED7D31' stroke-width='4' fill='none'/><rect x='420' y='94' width='176' height='44' fill='#161d25' stroke='#6FB59A' stroke-width='2' /><text x='508' y='123' fill='#6FB59A' font-size='23' font-weight='700' text-anchor='middle'>같은 인증</text><text x='4' y='178' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='start'>의료</text><rect x='82' y='150' width='300' height='44' fill='#161d25' stroke='#FFCB05' stroke-width='2' /><text x='232' y='179' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>의료기기 품질 인증</text><path d='M388 172H414m-11-9l11 9-11 9' stroke='#ED7D31' stroke-width='4' fill='none'/><rect x='420' y='150' width='176' height='44' fill='#161d25' stroke='#6FB59A' stroke-width='2' /><text x='508' y='179' fill='#6FB59A' font-size='23' font-weight='700' text-anchor='middle'>같은 인증</text>"
+},
+"k": 1
+},
+{
+"t": "높은 장벽",
+"c": "p",
+"n": "장터 마진",
+"d": "주문과 공장이 쌓일수록 알맞은 공장을 싸게 찾는 구조",
+"g": {
+"t": "ln",
+"h": "장터 GPM",
+"u": "%",
+"x": [
+"2022",
+"2023",
+"2024",
+"2025",
+"3Q26"
+],
+"L": [
+[
+"조메트리",
+[
+28,
+31,
+34,
+35,
+36
+],
+"p"
+]
+]
+}
+},
+{
+"t": "시간 확보",
+"c": "g",
+"n": "가격 예측 특허",
+"d": "AI로 값과 제작 가능 여부를 맞히는 미국 특허 12건",
+"g": {
+"t": "tl",
+"p": [
+[
+2026,
+"25년 말",
+"12건 등록"
+],
+[
+2036,
+"2036년",
+"첫 만료"
+],
+[
+2037,
+"2037년",
+"마지막 만료",
+1
+]
+],
+"b": [
+[
+2026,
+2036,
+"특허 유지",
+"g"
+]
+]
+}
+},
+{
+"t": "약해지는 중",
+"c": "b",
+"n": "단순 시제품",
+"d": "중국 자리촹이 회로 기판에서 기계 부품으로 넓히는 중",
+"g": {
+"t": "fw",
+"s": [
+"자리촹 본업|회로 기판·부품",
+"!기계 부품 등|2025년 556 mil CNY",
+"1년 새 78% 증가"
+]
+}
+}
+],
+"c": [
+{
+"t": "ch",
+"h": "1년 안에 주문한 구매자, 조메트리",
+"u": "만 곳",
+"k": "bar",
+"lo": 0,
+"x": [
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024",
+"2025",
+"3Q26"
+],
+"L": [
+[
+"조메트리",
+[
+1.2,
+1.9,
+2.8,
+4.1,
+5.5,
+6.8,
+8.2,
+9.4
+]
+]
+]
+},
+{
+"t": "rw",
+"h": "조메트리 연매출과 맞춤 부품 시장",
+"u": "mil USD",
+"v": [
+[
+2018,
+38
+],
+[
+2019,
+80
+],
+[
+2020,
+141
+],
+[
+2021,
+218
+],
+[
+2022,
+381
+],
+[
+2023,
+463
+],
+[
+2024,
+546
+],
+[
+2025,
+687
+],
+[
+2026,
+943,
+1
+]
+],
+"to": 2034,
+"gr": [
+30,
+20,
+15
+],
+"ref": [
+[
+2750,
+"시장의 1%",
+"x"
+],
+[
+5500,
+"시장의 2%",
+"y"
+]
+]
+}
+],
+"src": [
+"https://www.sec.gov/Archives/edgar/data/1657573/000119312526066959/xmtr-20251231.htm",
+"https://www.sec.gov/Archives/edgar/data/1657573/000119312526445554/xmtr-20260930.htm",
+"https://www.sec.gov/Archives/edgar/data/1657573/000095017025026655/xmtr-20241231.htm"
+],
+"memo": "맞춤 부품 시장은 회사가 10-K에 적은 추정 275 bil USD. 인증 목록과 자리촹 매출은 검색 결과로 확인. 2020년 구매자는 이후 고친 1.9만 기준, 2019년은 상장 때 1.2만. 자리촹 기계 부품은 '기계 산업 서비스 중심 기타 매출'."
+}

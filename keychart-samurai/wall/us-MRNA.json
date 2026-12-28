@@ -1,0 +1,137 @@
+{
+ "h": "코로나 백신은 줄고 맞춤 암 주사는 막힌 시장",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "코로나 백신",
+   "d": "화이자와 나누는 시장, 맞는 사람도 다섯 중 한 명이 안 됨",
+   "g": {
+    "t": "wf",
+    "h": "미국 성인 코로나 백신 접종률, 25~26년 겨울",
+    "p": [
+     [
+      "맞음",
+      18,
+      "y"
+     ],
+     [
+      "안 맞음",
+      82,
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "y",
+   "n": "기름 운반체",
+   "d": "약을 감싸는 기름 알갱이는 남의 특허를 빌려 쓰는 부분",
+   "g": {
+    "t": "fw",
+    "s": [
+     "아버터스·제네반트|기름 알갱이 특허",
+     "!특허료 합의|최대 2.25 bil USD"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "한 명분 공장",
+   "d": "사람마다 다른 주사를 섞이지 않게 한 통씩 만드는 전용 공장",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<text x='130' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>보통 백신</text><text x='462' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>맞춤 암 주사</text><rect x='18' y='40' width='82' height='112' rx='10' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><rect x='21' y='82' width='76' height='67' rx='8' fill='#8A97A3' stroke='#8A97A3' stroke-width='0'/><path d='M112 96h34m-12-9l12 9-12 9' stroke='#8A97A3' stroke-width='4' fill='none'/><rect x='165' y='52' width='14' height='7' rx='1' fill='#8A97A3' stroke='#8A97A3' stroke-width='2'/><rect x='162' y='59' width='20' height='28' rx='3' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><rect x='165' y='96' width='14' height='7' rx='1' fill='#8A97A3' stroke='#8A97A3' stroke-width='2'/><rect x='162' y='103' width='20' height='28' rx='3' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><rect x='195' y='52' width='14' height='7' rx='1' fill='#8A97A3' stroke='#8A97A3' stroke-width='2'/><rect x='192' y='59' width='20' height='28' rx='3' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><rect x='195' y='96' width='14' height='7' rx='1' fill='#8A97A3' stroke='#8A97A3' stroke-width='2'/><rect x='192' y='103' width='20' height='28' rx='3' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><rect x='225' y='52' width='14' height='7' rx='1' fill='#8A97A3' stroke='#8A97A3' stroke-width='2'/><rect x='222' y='59' width='20' height='28' rx='3' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><rect x='225' y='96' width='14' height='7' rx='1' fill='#8A97A3' stroke='#8A97A3' stroke-width='2'/><rect x='222' y='103' width='20' height='28' rx='3' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><rect x='330' y='40' width='46' height='30' rx='6' fill='#FFCB05' stroke='#FFCB05' stroke-width='0'/><path d='M388 55h30m-12-9l12 9-12 9' stroke='#FFCB05' stroke-width='4' fill='none'/><g transform='translate(448 43) scale(.8)'><rect x='-7' y='2' width='14' height='7' rx='1' fill='#FFCB05' stroke='#FFCB05' stroke-width='2'/><rect x='-10' y='9' width='20' height='28' rx='3' fill='#161d25' stroke='#FFCB05' stroke-width='3'/></g><path d='M472 55h30m-12-9l12 9-12 9' stroke='#FFCB05' stroke-width='4' fill='none'/><g transform='translate(536 44) scale(.8)'><circle cx='0' cy='5' r='8' fill='#FFCB05' stroke='none' stroke-width='2'/><path d='M-13 33c0-24 26-24 26 0z' fill='#FFCB05'/></g><rect x='330' y='80' width='46' height='30' rx='6' fill='#5B9BD5' stroke='#5B9BD5' stroke-width='0'/><path d='M388 95h30m-12-9l12 9-12 9' stroke='#5B9BD5' stroke-width='4' fill='none'/><g transform='translate(448 83) scale(.8)'><rect x='-7' y='2' width='14' height='7' rx='1' fill='#5B9BD5' stroke='#5B9BD5' stroke-width='2'/><rect x='-10' y='9' width='20' height='28' rx='3' fill='#161d25' stroke='#5B9BD5' stroke-width='3'/></g><path d='M472 95h30m-12-9l12 9-12 9' stroke='#5B9BD5' stroke-width='4' fill='none'/><g transform='translate(536 84) scale(.8)'><circle cx='0' cy='5' r='8' fill='#5B9BD5' stroke='none' stroke-width='2'/><path d='M-13 33c0-24 26-24 26 0z' fill='#5B9BD5'/></g><rect x='330' y='120' width='46' height='30' rx='6' fill='#6FB59A' stroke='#6FB59A' stroke-width='0'/><path d='M388 135h30m-12-9l12 9-12 9' stroke='#6FB59A' stroke-width='4' fill='none'/><g transform='translate(448 123) scale(.8)'><rect x='-7' y='2' width='14' height='7' rx='1' fill='#6FB59A' stroke='#6FB59A' stroke-width='2'/><rect x='-10' y='9' width='20' height='28' rx='3' fill='#161d25' stroke='#6FB59A' stroke-width='3'/></g><path d='M472 135h30m-12-9l12 9-12 9' stroke='#6FB59A' stroke-width='4' fill='none'/><g transform='translate(536 124) scale(.8)'><circle cx='0' cy='5' r='8' fill='#6FB59A' stroke='none' stroke-width='2'/><path d='M-13 33c0-24 26-24 26 0z' fill='#6FB59A'/></g><text x='130' y='188' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>큰 통 하나, 모두 같음</text><text x='462' y='188' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>한 사람에 한 통</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "큰 시험 통과",
+   "d": "흑색종 환자의 재발·사망을 42% 줄인 시험, 바이오엔텍은 2상",
+   "g": {
+    "t": "st",
+    "s": [
+     "3상 환자|1,137명",
+     "미국 허가 신청|26년 12월 접수",
+     "!허가 결정일|27년 6월"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "모더나 백신 3종의 특허 기간",
+   "y": [
+    2021,
+    2041
+   ],
+   "r": [
+    [
+     "미국 특허",
+     "코로나 2종·호흡기 1종",
+     2022,
+     2041,
+     "2041년까지",
+     "y"
+    ],
+    [
+     "유럽 특허",
+     "코로나 2종·호흡기 1종",
+     2021,
+     2036,
+     "2036년까지",
+     "b"
+    ]
+   ]
+  },
+  {
+   "t": "ch",
+   "h": "연간 연구비, 모더나",
+   "u": "bil USD",
+   "k": "bar",
+   "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "모더나",
+     [
+      0.28,
+      0.41,
+      0.45,
+      0.5,
+      1.4,
+      2.0,
+      3.3,
+      4.8,
+      4.5,
+      3.1
+     ]
+    ]
+   ],
+   "s": "10년 합계 21 bil USD"
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000033/mrna-20251231.htm",
+  "https://ipwatchdog.com/2026/03/04/moderna-settles-genevant-arbutus-ending-lnp-patent-dispute/",
+  "https://www.pharmexec.com/view/fda-grants-priority-review-merck-moderna-intismeran-keytruda",
+  "https://cdc.gov/covidvaxview/weekly-dashboard/adult-vaccination-coverage.html"
+ ],
+ "memo": "특허료 2.25 bil USD 중 1.3은 항소 결과에 따라 달라짐. 특허 띠의 시작은 등록일이 아니라 판매 초기 시점. 공장 그림은 구조를 단순하게 나타낸 것"
+}

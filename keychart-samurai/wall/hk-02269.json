@@ -1,0 +1,165 @@
+{
+"h": "바이오약 생산을 늦게 시작하면 불리한 이유",
+"z": [
+{
+"t": "낮은 장벽",
+"c": "x",
+"n": "탱크 크기",
+"d": "돈을 쓰면 지을 수 있어 용량은 삼성과 론자가 더 큼",
+"g": {
+"t": "br",
+"h": "배양 탱크 총용량 (만 리터)",
+"r": [
+[
+"삼성바이오",
+84.5,
+"84.5",
+"b"
+],
+[
+"론자",
+74.1,
+"74.1",
+"g"
+],
+[
+"우시바이오",
+60,
+"60 이상, 계획",
+"y"
+]
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "오래 걸리는 일감",
+"d": "작은 일감이 큰 일감으로 자랄 때까지 6년 넘게 걸리는 구조",
+"g": {
+"t": "sv",
+"h": 196,
+"g": "<text x='4' y='26' fill='#fff' font-size='22' font-weight='800' text-anchor='start'>약 하나에서 받는 돈 (mil USD)</text><rect x='2' y='122' width='140' height='70' rx='0' fill='#22384c' stroke='#5B9BD5' stroke-width='2'/><rect x='154' y='112' width='140' height='80' rx='0' fill='#2b4a66' stroke='#5B9BD5' stroke-width='2'/><rect x='306' y='78' width='140' height='114' rx='0' fill='#36658f' stroke='#5B9BD5' stroke-width='2'/><rect x='458' y='40' width='140' height='152' rx='0' fill='#ED7D31' stroke='#ED7D31' stroke-width='2'/><text x='72' y='112' fill='#5B9BD5' font-size='24' font-weight='800' text-anchor='middle'>3~8</text><text x='224' y='102' fill='#5B9BD5' font-size='24' font-weight='800' text-anchor='middle'>4~6</text><text x='376' y='68' fill='#5B9BD5' font-size='24' font-weight='800' text-anchor='middle'>20~50</text><text x='528' y='72' fill='#161d25' font-size='26' font-weight='800' text-anchor='middle'>50~100</text><text x='72' y='152' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>시험 전</text><text x='72' y='180' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>6~15개월</text><text x='224' y='146' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>1·2상</text><text x='224' y='176' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>3년</text><text x='376' y='140' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>3상</text><text x='376' y='172' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>3~5년</text><text x='528' y='140' fill='#161d25' font-size='22' font-weight='700' text-anchor='middle'>판매 중</text><text x='528' y='172' fill='#161d25' font-size='22' font-weight='700' text-anchor='middle'>해마다</text>"
+},
+"k": 1
+},
+{
+"t": "높은 장벽",
+"c": "p",
+"n": "당국 검사 기록",
+"d": "나라마다 공장을 직접 검사, 2017년부터 중대한 지적 0건",
+"g": {
+"t": "gr",
+"s": [
+"나라별 당국 검사|49회 통과",
+"미국·유럽 검사|그중 23회",
+"공장 허가|166건",
+"!고객 감사|2,000회 이상"
+]
+}
+},
+{
+"t": "시간 확보",
+"c": "g",
+"n": "첫 생산 예약",
+"d": "판매 직전 단계인 시험 생산이 26년 계약으로 34건 잡힘",
+"g": {
+"t": "fw",
+"s": [
+"시험 생산|26년 34건 예정",
+"당국 허가",
+"!판매용 생산|지금 28개 약"
+],
+"lp": "허가 뒤 해마다 다시 생산"
+}
+},
+{
+"t": "흔들리는 곳",
+"c": "b",
+"n": "북미 비중",
+"d": "매출의 58%가 북미, 미국 규제가 바뀌면 바로 영향",
+"g": {
+"t": "wf",
+"h": "지역별 매출, 1H26",
+"p": [
+[
+"북미",
+58,
+"b"
+],
+[
+"유럽",
+17,
+"g"
+],
+[
+"중국",
+17,
+"o"
+],
+[
+"기타",
+8,
+"x"
+]
+]
+}
+}
+],
+"c": [
+{
+"t": "ch",
+"h": "우시바이오가 맡은 3상·판매 중인 약",
+"u": "개",
+"k": "line",
+"lo": 0,
+"x": [
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024",
+"2025",
+"1H26"
+],
+"L": [
+[
+"3상",
+[
+16,
+28,
+32,
+37,
+51,
+66,
+74,
+78
+]
+],
+[
+"판매 중",
+[
+1,
+2,
+9,
+17,
+24,
+21,
+25,
+28
+]
+]
+],
+"s": "2024년 판매 중은 코로나 약 제외"
+}
+],
+"src": [
+"https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0825/2026082500945.pdf",
+"https://www1.hkexnews.hk/listedco/listconews/sehk/2020/0427/2020042700747.pdf",
+"https://www1.hkexnews.hk/listedco/listconews/sehk/2021/0427/2021042701466.pdf",
+"https://www1.hkexnews.hk/listedco/listconews/sehk/2022/0427/2022042701742.pdf",
+"https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0429/2024042902400.pdf"
+],
+"memo": "우시바이오 60만 리터는 항저우 공장 인수를 포함한 계획 용량이며(검색 요약) 지금 가동 용량은 확인 못 함. 삼성·론자 용량은 26년 기사 검색 요약. 2022·2024·2025년 건수도 검색 요약. 단계별 금액은 회사가 적은 통상 범위이며 시험 전·1~3상은 그 단계 전체, 판매 중은 최고 매출 때 1년 금액. 남은 시장은 출처 있는 같은 기준 숫자를 못 찾아 뺌"
+}

@@ -1,0 +1,180 @@
+{
+ "h": "회사 건물 안 시스코를 걷어 내기 힘든 이유",
+ "z": [
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "이미 깔린 장비",
+   "d": "사무실 통신 장비는 건물 배선에 묶여 한꺼번에 바꾸기 부담",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<rect x='20' y='22' width='230' height='40' rx='0' fill='#161d25' stroke='#4a5866' stroke-width='2'/><rect x='34' y='31' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='68' y='31' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='102' y='31' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='136' y='31' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='180' y='32' width='56' height='20' rx='0' fill='#FFCB05' stroke='#FFCB05' stroke-width='2'/><rect x='20' y='62' width='230' height='40' rx='0' fill='#161d25' stroke='#4a5866' stroke-width='2'/><rect x='34' y='71' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='68' y='71' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='102' y='71' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='136' y='71' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='180' y='72' width='56' height='20' rx='0' fill='#FFCB05' stroke='#FFCB05' stroke-width='2'/><rect x='20' y='102' width='230' height='40' rx='0' fill='#161d25' stroke='#4a5866' stroke-width='2'/><rect x='34' y='111' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='68' y='111' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='102' y='111' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='136' y='111' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='180' y='112' width='56' height='20' rx='0' fill='#FFCB05' stroke='#FFCB05' stroke-width='2'/><rect x='20' y='142' width='230' height='40' rx='0' fill='#161d25' stroke='#4a5866' stroke-width='2'/><rect x='34' y='151' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='68' y='151' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='102' y='151' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='136' y='151' width='20' height='20' rx='0' fill='#24425f' stroke='#5B9BD5' stroke-width='1'/><rect x='180' y='152' width='56' height='20' rx='0' fill='#FFCB05' stroke='#FFCB05' stroke-width='2'/><text x='300' y='54' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='start'>층마다 놓인 시스코 스위치</text><path d='M242 42h46' stroke='#FFCB05' stroke-width='3' fill='none' /><text x='300' y='96' fill='#fff' font-size='23' font-weight='800' text-anchor='start'>교체할 때 배선 재연결</text><text x='300' y='130' fill='#fff' font-size='23' font-weight='800' text-anchor='start'>그동안 층 전체 통신 중단</text><text x='300' y='172' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='start'>깔린 장비 40 bil USD 이상</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "시스코를 배운 사람",
+   "d": "통신망 관리자가 학교와 자격시험에서 시스코 명령어로 공부",
+   "g": {
+    "t": "br",
+    "h": "1997년 이후 누적 인원 (만 명)",
+    "r": [
+     [
+      "교육 과정 수강",
+      2800,
+      "2,800만",
+      "p"
+     ],
+     [
+      "자격증 취득",
+      400,
+      "400만",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "통과 가능",
+   "c": "b",
+   "n": "교체 시기",
+   "d": "오래된 장비의 지원이 끝나는 때가 경쟁사에 열리는 틈",
+   "g": {
+    "t": "fw",
+    "s": [
+     "지원 끝나는 장비|25개 제품군",
+     "새 장비 비교 견적",
+     "!시스코 새 제품|아직 주문 10% 미만"
+    ]
+   }
+  },
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "AI 데이터센터",
+   "d": "새로 짓는 곳이라 기존 배선·관리자에 묶이지 않는 시장",
+   "g": {
+    "t": "gr",
+    "s": [
+     "엔비디아|점유율 20%, 1위",
+     "아리스타|점유율 19%, 2위"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "세계 이더넷 스위치 매출 점유율, 시스코와 아리스타",
+   "u": "%",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "4Q25",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "시스코",
+     [
+      55,
+      53,
+      null,
+      null,
+      45,
+      43,
+      44,
+      36,
+      28,
+      28
+     ]
+    ],
+    [
+     "아리스타",
+     [
+      6,
+      7,
+      null,
+      null,
+      8,
+      null,
+      11,
+      13,
+      13,
+      null
+     ]
+    ]
+   ],
+   "s": "2019·2020년은 연간 숫자 없음, 끝 두 칸은 분기"
+  },
+  {
+   "t": "ch",
+   "h": "연구개발비, 시스코와 아리스타",
+   "u": "bil USD",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "시스코",
+     [
+      6.3,
+      6.1,
+      6.3,
+      6.6,
+      6.3,
+      6.5,
+      6.8,
+      7.6,
+      8.0,
+      9.3
+     ]
+    ],
+    [
+     "아리스타",
+     [
+      0.27,
+      0.35,
+      0.44,
+      0.46,
+      0.49,
+      0.59,
+      0.73,
+      0.86,
+      1.0,
+      1.2
+     ]
+    ]
+   ],
+   "s": "시스코는 7월 결산"
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/858877/000085887726000132/csco-20260725.htm",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0000858877.json",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001596532.json"
+ ],
+ "memo": "점유율(IDC)·자격증 인원·깔린 장비 40 bil USD(시스코 추정)·새 제품 주문 비중은 검색 결과로만 확인. 2019·2020년 연간 점유율은 못 찾아 비움. 데이터센터 점유율은 3Q26."
+}

@@ -1,0 +1,126 @@
+{
+ "h": "같은 표적 약이 많아도 남는 벽",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "공격할 표적",
+   "d": "암 겉면의 같은 단백질을 노리는 약이 이미 여럿",
+   "g": {
+    "t": "nt",
+    "c": "같은 표적|암 겉면 단백질",
+    "s": [
+     "트로델비|길리어드",
+     "다트로웨이|아스트라",
+     "헝루이 약|3상",
+     "!사시투주맙|켈룬"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "양쪽이 다른 고리",
+   "d": "핏속에서는 붙어 있고 암세포 안에서 끊기는 연결",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<text x='90' y='24' fill='#5B9BD5' font-size='23' font-weight='800' text-anchor='middle'>암 찾는 항체</text><path d='M90 126V86M90 88L56 50M90 88L124 50' stroke='#5B9BD5' stroke-width='13' fill='none' /><path d='M112 96H350' stroke='#fff' stroke-width='6' fill='none' /><rect x='148' y='78' width='74' height='36' fill='#1f3a33' stroke='#6FB59A' stroke-width='3' rx='0'/><rect x='264' y='78' width='86' height='36' fill='#3a261c' stroke='#ED7D31' stroke-width='3' rx='0'/><circle cx='400' cy='96' r='30' fill='#B58BD9' stroke='none' stroke-width='0'/><text x='400' y='104' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>약</text><text x='400' y='24' fill='#B58BD9' font-size='23' font-weight='800' text-anchor='middle'>독한 항암제</text><path d='M185 116v26' stroke='#6FB59A' stroke-width='3' fill='none' /><text x='185' y='166' fill='#6FB59A' font-size='22' font-weight='800' text-anchor='middle'>항체 쪽 고리</text><text x='185' y='192' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>한번 붙으면 고정</text><path d='M330 116v14h110v12' stroke='#ED7D31' stroke-width='3' fill='none' /><text x='450' y='166' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>약 쪽 고리</text><text x='450' y='192' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>암세포 안에서 끊김</text><text x='520' y='92' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>항체 하나에</text><text x='520' y='118' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>평균 7.4개</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "한 곳 생산",
+   "d": "항체부터 약 붙이기와 병 담기까지 청두 공장에서 처리",
+   "g": {
+    "t": "st",
+    "s": [
+     "항체 배양",
+     "항암제·고리 합성",
+     "붙이기",
+     "!병에 담기|연 140만 병"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "중국 건강보험",
+   "d": "26년 1월 적용 목록에서 이 표적 ADC는 하나뿐",
+   "g": {
+    "t": "gr",
+    "s": [
+     "사시투주맙|보험 적용",
+     "트로델비|목록에 없음"
+    ]
+   }
+  },
+  {
+   "t": "약한 곳",
+   "c": "y",
+   "n": "해외 판매",
+   "d": "중국 밖은 머크의 임상과 허가에 의존",
+   "g": {
+    "t": "fw",
+    "s": [
+     "머크 세계 3상|17개",
+     "미국 심사|자궁내막암",
+     "!허가 결정|27년 6월"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "켈룬바이오텍 연매출과 트로델비 매출",
+   "u": "bil CNY",
+   "v": [
+    [
+     2022,
+     0.8
+    ],
+    [
+     2023,
+     1.5
+    ],
+    [
+     2024,
+     1.9
+    ],
+    [
+     2025,
+     2.1
+    ],
+    [
+     2026,
+     2.6,
+     1
+    ]
+   ],
+   "to": 2034,
+   "gr": [
+    20,
+    15,
+    10
+   ],
+   "ref": [
+    [
+     10,
+     "트로델비 25년",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0817/2026081701363.pdf",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0323/2026032300872.pdf",
+  "https://www.cancernetwork.com/view/sac-tmt-earns-fda-priority-review-in-pretreated-endometrial-cancer",
+  "https://www.onclive.com/view/china-s-nmpa-approves-dato-dxd-for-metastatic-tnbc-ineligible-for-pd--l-1-inhibition",
+  "https://www.fiercepharma.com/pharma/gilead-trodelvy-nabs-broad-fda-approval-front-line-tnbc-fueling-trop2-adc-market-war"
+ ],
+ "memo": "특허 만료 연도를 공시에서 확인하지 못해 특허 기간 띠를 넣지 않음. 트로델비 2025년 세계 매출 1.4 bil USD를 1달러 7.2위안으로 환산. 켈룬 매출에는 머크가 준 계약금·단계별 대금 포함. 27년 적용 보험 목록의 경쟁 약 포함 여부는 확인 못 함. 2026년 매출은 입력 전망 환산."
+}

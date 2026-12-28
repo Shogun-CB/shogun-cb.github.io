@@ -1,0 +1,193 @@
+{
+ "h": "허가만으로는 심장 AI가 못 퍼지는 이유",
+ "z": [
+  {
+   "t": "약해지는 중",
+   "c": "x",
+   "n": "FDA 허가",
+   "d": "비슷한 프로그램임을 보이면 통과, 이미 세 번째 회사",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2014.9,
+      "2014년",
+      "하트플로우"
+     ],
+     [
+      2022,
+      "2022년",
+      "케이야메드"
+     ],
+     [
+      2026.75,
+      "26년 9월",
+      "엘루시드",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "고쳐 그린 사진",
+   "d": "사람이 혈관 선을 바로잡은 CT 사진으로 다시 학습",
+   "g": {
+    "t": "sv",
+    "h": 190,
+    "g": "<text x='90' y='24' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>AI가 그은 선</text><text x='330' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>사람이 고친 선</text><path d='M15 62C55 50 95 56 165 62M15 112C55 122 95 118 165 112' stroke='#8A97A3' stroke-width='4' fill='none' /><path d='M15 66C55 56 115 58 165 66M15 108C55 116 115 116 165 108' stroke='#ED7D31' stroke-width='4' fill='none' stroke-dasharray='9 7'/><path d='M63 57Q87 88 113 57z' fill='#5a6875'/><path d='M63 118Q87 90 113 118z' fill='#5a6875'/><path d='M182 88H232m-11-9l11 9-11 9' stroke='#FFCB05' stroke-width='4' fill='none' /><path d='M255 62C295 50 335 56 405 62M255 112C295 122 335 118 405 112' stroke='#8A97A3' stroke-width='4' fill='none' /><path d='M255 66C289 56 305 60 325 78S365 64 405 66M255 108C289 116 305 112 325 98S365 110 405 108' stroke='#FFCB05' stroke-width='4' fill='none' /><path d='M303 57Q327 88 353 57z' fill='#5a6875'/><path d='M303 118Q327 90 353 118z' fill='#5a6875'/><text x='90' y='150' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>좁은 곳을 놓침</text><text x='330' y='150' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>다시 학습에 사용</text><rect x='460' y='102' width='44' height='38' fill='#5B9BD5'/><rect x='532' y='80' width='44' height='60' fill='#FFCB05'/><text x='482' y='94' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>1.6억</text><text x='554' y='72' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>2.5억</text><text x='478' y='166' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>25.12</text><text x='558' y='166' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>26.11</text><text x='515' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>쌓인 사진</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "연구 기록",
+   "d": "보험사와 학회가 요구하는 환자 결과 자료",
+   "g": {
+    "t": "gr",
+    "s": [
+     "참여 환자|36만 명 넘음",
+     "연구|200건 넘음",
+     "논문|600편 넘음"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "검사비 번호",
+   "d": "병원이 검사비를 청구할 정식 번호까지 10년",
+   "g": {
+    "t": "st",
+    "s": [
+     "첫 허가|2014년",
+     "임시 번호|2018년",
+     "!정식 번호|2024년"
+    ]
+   }
+  },
+  {
+   "t": "남은 시장",
+   "c": "y",
+   "n": "다른 심장 검사",
+   "d": "연 950만 건 가운데 하트플로우 몫은 1% 미만",
+   "g": {
+    "t": "wf",
+    "h": "미국 심장 비침습 검사, 2023년",
+    "p": [
+     [
+      "하트플로우",
+      1,
+      "y"
+     ],
+     [
+      "다른 검사",
+      99,
+      "x"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "하트플로우 분기 유료 검사 건수",
+   "u": "천 건",
+   "k": "bar",
+   "x": [
+    "1Q23",
+    "2Q23",
+    "3Q23",
+    "4Q23",
+    "1Q24",
+    "2Q24",
+    "3Q24",
+    "4Q24",
+    "1Q25",
+    "2Q25",
+    "3Q25",
+    "4Q25",
+    "1Q26",
+    "2Q26",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "검사",
+     [
+      20,
+      22,
+      23,
+      25,
+      29,
+      33,
+      35,
+      38,
+      40,
+      48,
+      52,
+      58,
+      67,
+      84,
+      98
+     ],
+     "y"
+    ]
+   ],
+   "lo": 0
+  },
+  {
+   "t": "rw",
+   "h": "하트플로우 연매출과 미국 검사 시장",
+   "u": "mil USD",
+   "v": [
+    [
+     2023,
+     87
+    ],
+    [
+     2024,
+     126
+    ],
+    [
+     2025,
+     176
+    ],
+    [
+     2026,
+     263,
+     1
+    ]
+   ],
+   "to": 2036,
+   "gr": [
+    40,
+    30,
+    20
+   ],
+   "ref": [
+    [
+     3300,
+     "혈류 검사 시장",
+     "b"
+    ],
+    [
+     5000,
+     "플라크까지 합계",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1464521/000146452126000042/htfl-20251231x10k.htm",
+  "https://www.sec.gov/Archives/edgar/data/1464521/000146452126000173/htfl-20260930x10q.htm",
+  "https://www.sec.gov/Archives/edgar/data/1464521/000146452126000171/htfl-20261112xex99_1.htm",
+  "https://www.sec.gov/Archives/edgar/data/1464521/000162828025035242/heartflowinc-sx1.htm",
+  "https://cardiovascularbusiness.com/topics/artificial-intelligence/fda-clears-elucids-new-ai-enabled-ffr-ct-software"
+ ],
+ "memo": "시장 크기 3.3 bil과 5 bil USD는 회사 추정. 검사비 번호는 특정 회사 전용이 아니라 뒤따르는 회사도 쓸 가능성. 혈관 선 그림은 학습 방식을 단순하게 그린 것."
+}

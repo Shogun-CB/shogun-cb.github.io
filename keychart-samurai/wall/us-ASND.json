@@ -1,0 +1,187 @@
+{
+ "h": "요비패스 같은 약이 늦게 나오는 이유",
+ "z": [
+  {
+   "t": "빈자리",
+   "c": "x",
+   "n": "먼저 있던 약",
+   "d": "다케다의 매일 맞는 주사는 만들기를 멈추고 철수",
+   "g": {
+    "t": "fw",
+    "s": [
+     "나트파라 허가|2015년",
+     "미국 회수|2019년",
+     "!공급 종료|25년 12월"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "끊기는 속도",
+   "d": "약마다 정한 시간에 맞춰 떨어지는 연결 끈 설계",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<text x='4' y='60' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='start'>하루용 끈</text><text x='4' y='88' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>요비패스</text><text x='4' y='140' fill='#6FB59A' font-size='23' font-weight='800' text-anchor='start'>일주일용 끈</text><text x='4' y='168' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>유비웰</text><circle cx='170' cy='64' r='17' fill='#33424f' stroke='#8A97A3' stroke-width='3'/><path d='M178 49L192 33' stroke='#fff' stroke-width='3' fill='none' /><circle cx='192' cy='33' r='7' fill='#FFCB05' stroke='none' stroke-width='0'/><path d='M186 58L211 52' stroke='#fff' stroke-width='3' fill='none' /><circle cx='211' cy='52' r='7' fill='#FFCB05' stroke='none' stroke-width='0'/><path d='M186 70L211 76' stroke='#fff' stroke-width='3' fill='none' /><circle cx='211' cy='76' r='7' fill='#FFCB05' stroke='none' stroke-width='0'/><path d='M178 79L192 95' stroke='#fff' stroke-width='3' fill='none' /><circle cx='192' cy='95' r='7' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='320' cy='64' r='17' fill='#33424f' stroke='#8A97A3' stroke-width='3'/><path d='M328 49L342 33' stroke='#fff' stroke-width='3' fill='none' /><circle cx='342' cy='33' r='7' fill='#FFCB05' stroke='none' stroke-width='0'/><path d='M336 58L361 52' stroke='#fff' stroke-width='3' fill='none' /><circle cx='361' cy='52' r='7' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='395' cy='76' r='7' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='376' cy='95' r='7' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='470' cy='64' r='17' fill='#33424f' stroke='#8A97A3' stroke-width='3'/><circle cx='526' cy='33' r='7' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='545' cy='52' r='7' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='545' cy='76' r='7' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='526' cy='95' r='7' fill='#FFCB05' stroke='none' stroke-width='0'/><circle cx='170' cy='142' r='17' fill='#33424f' stroke='#8A97A3' stroke-width='3'/><path d='M178 127L192 111' stroke='#fff' stroke-width='3' fill='none' /><circle cx='192' cy='111' r='7' fill='#6FB59A' stroke='none' stroke-width='0'/><path d='M186 136L211 130' stroke='#fff' stroke-width='3' fill='none' /><circle cx='211' cy='130' r='7' fill='#6FB59A' stroke='none' stroke-width='0'/><path d='M186 148L211 154' stroke='#fff' stroke-width='3' fill='none' /><circle cx='211' cy='154' r='7' fill='#6FB59A' stroke='none' stroke-width='0'/><path d='M178 157L192 173' stroke='#fff' stroke-width='3' fill='none' /><circle cx='192' cy='173' r='7' fill='#6FB59A' stroke='none' stroke-width='0'/><circle cx='320' cy='142' r='17' fill='#33424f' stroke='#8A97A3' stroke-width='3'/><path d='M328 127L342 111' stroke='#fff' stroke-width='3' fill='none' /><circle cx='342' cy='111' r='7' fill='#6FB59A' stroke='none' stroke-width='0'/><path d='M336 136L361 130' stroke='#fff' stroke-width='3' fill='none' /><circle cx='361' cy='130' r='7' fill='#6FB59A' stroke='none' stroke-width='0'/><circle cx='395' cy='154' r='7' fill='#6FB59A' stroke='none' stroke-width='0'/><circle cx='376' cy='173' r='7' fill='#6FB59A' stroke='none' stroke-width='0'/><circle cx='470' cy='142' r='17' fill='#33424f' stroke='#8A97A3' stroke-width='3'/><circle cx='526' cy='111' r='7' fill='#6FB59A' stroke='none' stroke-width='0'/><circle cx='545' cy='130' r='7' fill='#6FB59A' stroke='none' stroke-width='0'/><circle cx='545' cy='154' r='7' fill='#6FB59A' stroke='none' stroke-width='0'/><circle cx='526' cy='173' r='7' fill='#6FB59A' stroke='none' stroke-width='0'/><text x='190' y='16' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>주사 직후</text><text x='345' y='16' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>반나절</text><text x='500' y='16' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>하루</text><text x='190' y='198' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>주사 직후</text><text x='345' y='198' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>3~4일</text><text x='500' y='198' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>일주일</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "겹친 특허",
+   "d": "약뿐 아니라 주사 기구까지 따로 등록",
+   "g": {
+    "t": "br",
+    "h": "제품별 특허 (건)",
+    "r": [
+     [
+      "요비패스",
+      15,
+      "15, 2042년까지",
+      "y"
+     ],
+     [
+      "유비웰",
+      17,
+      "17, 2042년까지",
+      "g"
+     ],
+     [
+      "자동 주사기",
+      26,
+      "26, 2041년까지",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "예외 있음",
+   "c": "g",
+   "n": "유럽 희귀약 독점",
+   "d": "더 나은 약으로 인정되면 앞선 독점도 통과",
+   "g": {
+    "t": "st",
+    "s": [
+     "비슷한 약|10년 금지",
+     "임상 비교|더 나은 결과",
+     "!유비웰 허가|26년 12월"
+    ]
+   }
+  },
+  {
+   "t": "다가오는 중",
+   "c": "b",
+   "n": "뒤따르는 약",
+   "d": "임상 마지막 단계에 들어온 경쟁 주사 두 가지",
+   "g": {
+    "t": "gr",
+    "s": [
+     "아스트라제네카|매일, 3상 성공",
+     "엠비엑스|주 1회, 3상 중"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "아센디스 제품별 독점과 특허 기간",
+   "y": [
+    2022,
+    2043
+   ],
+   "r": [
+    [
+     "요비패스 미국 독점",
+     "희귀약",
+     2024.6,
+     2031.6,
+     "31년 8월까지",
+     "b"
+    ],
+    [
+     "요비패스 유럽 독점",
+     "희귀약",
+     2023.88,
+     2033.88,
+     "33년 11월까지",
+     "g"
+    ],
+    [
+     "요비패스 특허",
+     "15건",
+     2024.6,
+     2042,
+     "마지막 특허 2042년까지",
+     "y"
+    ],
+    [
+     "스카이트로파 특허",
+     "성장호르몬",
+     2022,
+     2040,
+     "마지막 특허 2040년까지",
+     "p"
+    ]
+   ]
+  },
+  {
+   "t": "rw",
+   "h": "아센디스 연매출과 회사 목표",
+   "u": "bil EUR",
+   "v": [
+    [
+     2022,
+     0.05
+    ],
+    [
+     2023,
+     0.27
+    ],
+    [
+     2024,
+     0.36
+    ],
+    [
+     2025,
+     0.72
+    ],
+    [
+     2026,
+     1.38,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    40,
+    30,
+    20
+   ],
+   "ref": [
+    [
+     5,
+     "30년 회사 목표",
+     "b"
+    ],
+    [
+     10,
+     "35년 회사 목표",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1612042/000119312526046590/asnd-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1612042/000119312526456989/d80569dex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1612042/000119312526493920/d122456d6k.htm",
+  "https://www.hcplive.com/view/canvuparatide-phase-3-trial-for-hypoparathyroidism-in-adults-opens-enrollment",
+  "https://www.biopharminternational.com/view/astrazeneca-reports-positive-phase-3-data-for-eneboparatide-in-chronic-hypoparathyroidism",
+  "https://www.globenewswire.com/news-release/2024/01/07/2805023/0/en/Ascendis-Pharma-Introduces-Vision-2030.html"
+ ],
+ "memo": "2030년·2035년 목표는 제품 매출 기준이고 막대는 회사 전체 매출. 끈 그림의 남은 개수는 방식을 보이기 위한 것으로 실제 비율 아님. 2026년 매출은 입력 전망 환산."
+}

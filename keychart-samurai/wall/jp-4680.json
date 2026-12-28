@@ -1,0 +1,140 @@
+{
+"h": "볼링장까지 넣은 큰 놀이 건물이 드문 이유",
+"z": [
+{
+"t": "장벽 없음",
+"c": "x",
+"n": "뽑기 기계",
+"d": "마트나 상가 앞에도 놓을 수 있는 기계",
+"g": {
+"t": "fw",
+"s": [
+"기계 구매",
+"빈자리 임대",
+"뽑기 영업"
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "건물 크기",
+"d": "볼링·오락실·노래방·스포츠를 한 번에 넣는 넓은 바닥",
+"g": {
+"t": "sv",
+"h": 186,
+"g": "<rect x='4' y='6' width='330' height='34' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><text x='169' y='31' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>스포츠 시설</text><rect x='4' y='40' width='330' height='34' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><text x='169' y='65' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>볼링장</text><rect x='4' y='74' width='330' height='34' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><text x='169' y='99' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>노래방</text><rect x='4' y='108' width='330' height='34' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><text x='169' y='133' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>오락실·뽑기</text><rect x='346' y='74' width='150' height='68' fill='#161d25' stroke='#5B9BD5' stroke-width='2'/><text x='421' y='116' fill='#5B9BD5' font-size='22' font-weight='700' text-anchor='middle'>주차장</text><text x='169' y='176' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>매장 9,877㎡</text><text x='421' y='176' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>4,937㎡</text><rect x='538' y='132' width='28' height='10' fill='#8A97A3'/><text x='552' y='92' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>상가</text><text x='552' y='118' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>뽑기</text><text x='470' y='30' fill='#8A97A3' font-size='22' font-weight='700' text-anchor='middle'>오이타 매장 실제 넓이</text>"
+},
+"k": 1
+},
+{
+"t": "떠난 경쟁자",
+"c": "g",
+"n": "줄어든 오락실",
+"d": "30년 새 오락 기계를 둔 곳이 9분의 1 수준으로 감소",
+"g": {
+"t": "br",
+"h": "일본 오락 기계 업소 수 (곳)",
+"r": [
+[
+"1993년",
+87294,
+"87,294",
+"x"
+],
+[
+"2017년",
+13103,
+"13,103",
+"b"
+],
+[
+"2021년",
+10061,
+"10,061",
+"y"
+]
+]
+}
+},
+{
+"t": "통과 가능",
+"c": "b",
+"n": "미국 쇼핑몰 자리",
+"d": "대형 쇼핑몰 안에 입점, 더 큰 경쟁사가 먼저 자리 잡음",
+"g": {
+"t": "gr",
+"s": [
+"!라운드원|59곳",
+"데이브앤버스터스|179곳",
+"메인이벤트|64곳"
+]
+}
+}
+],
+"c": [
+{
+"t": "ch",
+"h": "라운드원 매장 수, 일본과 미국",
+"u": "곳",
+"k": "line",
+"lo": 0,
+"x": [
+"2016",
+"2017",
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024",
+"2025",
+"2026"
+],
+"L": [
+[
+"일본",
+[
+113,
+107,
+108,
+105,
+103,
+100,
+99,
+99,
+100,
+103,
+99
+]
+],
+[
+"미국",
+[
+9,
+15,
+21,
+32,
+41,
+44,
+46,
+49,
+50,
+57,
+59
+]
+]
+],
+"s": "3월 결산"
+}
+],
+"src": [
+"https://www2.jpx.co.jp/disc/46800/140120250210567617.pdf",
+"https://www2.jpx.co.jp/disc/46800/140120260511523376.pdf",
+"https://www2.jpx.co.jp/disc/46800/140120150227033047.pdf",
+"https://the-shashi.com/tse/4680/kpi/",
+"https://www.sec.gov/Archives/edgar/data/1525769/play-20260203.htm"
+],
+"memo": "건물 넓이는 2015년 오이타 매장 공시(검색 발췌) 사례이며 층 배치는 이해용 그림. 업소 수는 업계 집계라 정부 허가 기준과 다름. 출처 있는 시장 크기나 매출 목표를 못 찾아 남은 시장 차트는 미국 매장 수로 대신함."
+}

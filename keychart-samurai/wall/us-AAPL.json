@@ -1,0 +1,159 @@
+{
+"h": "세 번째 폰 운영체제가 자리 잡지 못한 이유",
+"z": [
+{
+"t": "장벽 없음",
+"c": "x",
+"n": "폰 조립",
+"d": "부품과 구글 운영체제를 가져오면 새 폰 출시 가능",
+"g": {
+"t": "fw",
+"s": [
+"부품 구매|칩·화면·카메라",
+"구글 운영체제|안드로이드",
+"새 폰 출시"
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "두 개뿐인 운영체제",
+"d": "앱이 적으면 손님이 안 오고, 손님이 적으면 앱도 안 만드는 구조",
+"g": {
+"t": "sv",
+"h": 168,
+"g": "<text x='4' y='40' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>2009</text><rect x='70' y='10' width='242' height='44' fill='#8A97A3'/><text x='192' y='40' fill='#161d25' font-size='22' font-weight='700' text-anchor='middle'>심비안</text><rect x='314' y='10' width='102' height='44' fill='#B58BD9'/><text x='366' y='40' fill='#161d25' font-size='22' font-weight='700' text-anchor='middle'>블랙베리</text><rect x='418' y='10' width='71' height='44' fill='#FFCB05'/><text x='455' y='40' fill='#161d25' font-size='22' font-weight='700' text-anchor='middle'>애플</text><rect x='491' y='10' width='45' height='44' fill='#5B9BD5'/><rect x='538' y='10' width='19' height='44' fill='#6FB59A'/><rect x='559' y='10' width='29' height='44' fill='#4a5866'/><text x='70' y='80' fill='#8A97A3' font-size='22' font-weight='700' text-anchor='start'>파랑 윈도 9%, 초록 안드로이드 4%</text><text x='4' y='130' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>2017</text><rect x='70' y='100' width='445' height='44' fill='#6FB59A'/><text x='294' y='130' fill='#161d25' font-size='22' font-weight='700' text-anchor='middle'>안드로이드 86%</text><rect x='517' y='100' width='71' height='44' fill='#FFCB05'/><text x='554' y='130' fill='#161d25' font-size='22' font-weight='700' text-anchor='middle'>애플</text><text x='70' y='166' fill='#ED7D31' font-size='22' font-weight='700' text-anchor='start'>나머지를 모두 합쳐 1% 미만</text>"
+},
+"k": 1
+},
+{
+"t": "시간 확보",
+"c": "y",
+"n": "폰 통신 칩",
+"d": "폰을 통신망에 잇는 칩, 사업 인수부터 첫 제품까지 6년",
+"g": {
+"t": "tl",
+"p": [
+[
+2019.6,
+"2019년",
+"인텔 사업 인수"
+],
+[
+2025.15,
+"25년 2월",
+"첫 자체 칩"
+],
+[
+2026.72,
+"26년 9월",
+"두 번째 세대",
+1
+]
+]
+}
+},
+{
+"t": "약해지는 중",
+"c": "b",
+"n": "앱 결제 수수료",
+"d": "앱 밖 결제 링크에 붙던 수수료, 미국 재판 결과 대기",
+"g": {
+"t": "st",
+"s": [
+"25년 4월|밖 결제 수수료 금지",
+"25년 12월|항소심 일부 뒤집음",
+"!26년 6월|대법원 심리 결정"
+]
+}
+}
+],
+"c": [
+{
+"t": "ch",
+"h": "애플 연간 연구개발비",
+"u": "bil USD",
+"k": "bar",
+"lo": 0,
+"x": [
+"2016",
+"2017",
+"2018",
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024",
+"2025",
+"2026"
+],
+"L": [
+[
+"연구개발비",
+[
+10,
+12,
+14,
+16,
+19,
+22,
+26,
+30,
+31,
+35,
+46
+]
+]
+]
+},
+{
+"t": "rw",
+"h": "아이폰 연매출과 세계 스마트폰 시장",
+"u": "bil USD",
+"v": [
+[
+2022,
+205
+],
+[
+2023,
+201
+],
+[
+2024,
+201
+],
+[
+2025,
+210
+],
+[
+2026,
+254
+]
+],
+"to": 2035,
+"gr": [
+10,
+5
+],
+"ref": [
+[
+613,
+"폰 시장 전체",
+"y"
+]
+]
+}
+],
+"src": [
+"https://data.sec.gov/api/xbrl/companyconcept/CIK0000320193/us-gaap/ResearchAndDevelopmentExpense.json",
+"https://www.sec.gov/Archives/edgar/data/0000320193/000032019326000026/aapl-20260926.htm",
+"https://idc.com/resource-center/blog/smartphone-shipments-set-for-record-16-7-drop-in-2026-as-the-memory-crisis-hits-full-force",
+"https://www.macrumors.com/2018/02/22/ios-android-duopoloy-reaches-99-9-percent/",
+"https://www.macrumors.com/2026/06/30/apple-epic-games-supreme-court"
+],
+"memo": "연구개발비만 원자료를 직접 열어 확인했고 나머지는 검색 발췌로 확인. 2026년 9월 두 번째 세대 통신 칩은 매체 한 곳 근거. 폰 시장 613은 IDC의 2026년 8월 전망치이며 집계 방식이 애플 매출과 조금 다를 수 있음. 아이폰 매출은 확인된 2022년부터만 표시."
+}

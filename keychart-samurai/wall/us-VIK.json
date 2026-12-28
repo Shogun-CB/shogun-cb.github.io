@@ -1,0 +1,156 @@
+{
+ "h": "강 크루즈 자리를 빼앗기 어려운 이유",
+ "z": [
+  {
+   "t": "약해지는 중",
+   "c": "x",
+   "n": "새 경쟁사",
+   "d": "로열캐리비안이 강 크루즈에 진출, 모두 20척 계획",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2026.97,
+      "지금",
+      "준비"
+     ],
+     [
+      2027.6,
+      "2027년",
+      "첫 운항"
+     ],
+     [
+      2028.4,
+      "28년 2분기",
+      "4척째 인도",
+      1
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "강변 선착장",
+   "d": "파리 자리를 얻는 데 7년, 그 뒤 15년 동안 확보",
+   "g": {
+    "t": "sv",
+    "h": 162,
+    "g": "<path d='M4 84C120 60 200 108 320 84S500 62 596 84v34C500 96 440 118 320 118S120 94 4 118z' fill='#5B9BD5'/><path d='M520 14l-7 40h14zM511 56l-10 26h10l9-16 9 16h10l-10-26z' fill='#FFCB05'/><path d='M30 92h76l-8 14h-60z' fill='#fff'/><rect x='40' y='82' width='52' height='10' fill='#fff'/><path d='M430 86h76l-8 14h-60z' fill='#FFCB05'/><rect x='440' y='76' width='52' height='10' fill='#FFCB05'/><text x='4' y='48' fill='#8A97A3' font-size='23' font-weight='800' text-anchor='start'>예전 선착장</text><text x='4' y='150' fill='#8A97A3' font-size='22' font-weight='700' text-anchor='start'>도심에서 약 16킬로미터</text><text x='596' y='150' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='end'>에펠탑에서 약 800미터</text><path d='M130 104h270m-13-10l13 10-13 10' stroke='#FFCB05' stroke-width='4' fill='none'/><text x='400' y='40' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>지금</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "갑문 크기",
+   "d": "배 크기에 한계, 같은 크기에 약 20% 더 태우는 설계",
+   "g": {
+    "t": "sv",
+    "h": 164,
+    "g": "<rect x='4' y='40' width='592' height='12' fill='#8A97A3'/><rect x='4' y='112' width='592' height='12' fill='#8A97A3'/><rect x='4' y='52' width='592' height='60' fill='#23415c'/><path d='M50 62h440l44 20-44 20H50z' fill='#FFCB05'/><text x='280' y='90' fill='#161d25' font-size='23' font-weight='800' text-anchor='middle'>배 길이 135m</text><text x='4' y='26' fill='#8A97A3' font-size='23' font-weight='800' text-anchor='start'>강의 갑문</text><text x='596' y='26' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='end'>폭 약 11m</text><text x='300' y='154' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>더 긴 배, 더 넓은 배는 통과 불가</text>"
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "입항 횟수 제한",
+   "d": "암스테르담이 강 배 입항을 줄여 새 회사 자리도 감소",
+   "g": {
+    "t": "br",
+    "h": "암스테르담 강 크루즈 입항 (번)",
+    "r": [
+     [
+      "2024년",
+      1950,
+      "1,950",
+      "b"
+     ],
+     [
+      "2028년",
+      1150,
+      "1,150",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "y",
+   "n": "미국 강 법",
+   "d": "미국에서 만들고 미국인이 모는 배만 운항 가능",
+   "g": {
+    "t": "fw",
+    "s": [
+     "해외에서 만든 배",
+     "!미시시피강 운항"
+    ],
+    "x": 1
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "바이킹 연매출과 큰 크루즈 회사 매출",
+   "u": "bil USD",
+   "v": [
+    [
+     2021,
+     0.63
+    ],
+    [
+     2022,
+     3.2
+    ],
+    [
+     2023,
+     4.7
+    ],
+    [
+     2024,
+     5.3
+    ],
+    [
+     2025,
+     6.5
+    ],
+    [
+     2026,
+     7.3,
+     1
+    ]
+   ],
+   "to": 2033,
+   "gr": [
+    14,
+    11,
+    8
+   ],
+   "ref": [
+    [
+     9.8,
+     "노르웨이지안",
+     "x"
+    ],
+    [
+     18,
+     "로열캐리비안",
+     "y"
+    ],
+    [
+     27,
+     "카니발",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1745201/000174520126000007/vik-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1745201/000119312524129359/d496227d424b4.htm",
+  "https://data.sec.gov/api/xbrl/companyconcept/CIK0000884887/us-gaap/RevenueFromContractWithCustomerExcludingAssessedTax.json"
+ ],
+ "memo": "파리 7년·15년은 2022년 무렵 회장 발언 기사(확보 시작 연도 불명). 16km는 예전에 바이킹의 긴 배가 대던 곳까지 거리(기사 10마일). 암스테르담 입항 수는 여행 매체 검색 요약. 갑문 크기 135m·11.45m는 2차 자료. 바이킹 2026년 매출은 전망 비율로 환산. 비교 회사 매출은 모두 2025년 공시. 로열캐리비안은 10-Q 기준."
+}

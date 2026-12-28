@@ -1,0 +1,200 @@
+{
+"h": "건담은 직접 갖고, 다른 만화는 빌려 오는 회사",
+"z": [
+{
+"t": "빌린 장벽",
+"c": "b",
+"n": "남의 원작",
+"d": "원피스·드래곤볼 상품은 원작 회사의 허락이 필요",
+"g": {
+"t": "fw",
+"s": [
+"원작 회사",
+"이용 허락",
+"!상품 판매"
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "한 틀에 네 가지 색",
+"d": "색칠과 접착 없이 색이 나뉜 조립 모형을 찍는 기계",
+"g": {
+"t": "sv",
+"h": 190,
+"g": "<path d='M64 10h28v26l-10 18h-8l-10-18z' fill='#8A97A3'/><rect x='28' y='58' width='100' height='72' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><path d='M42 94h72M60 94v-20M96 94v20' stroke='#8A97A3' stroke-width='9'/><text x='78' y='162' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>보통 기계</text><text x='78' y='188' fill='#8A97A3' font-size='22' font-weight='700' text-anchor='middle'>한 번에 한 색</text><path d='M150 94h50m-10-8l10 8-10 8' stroke='#8A97A3' stroke-width='4' fill='none'/><path d='M256 10h28v26l-10 18h-8l-10-18z' fill='#5B9BD5'/><path d='M341 10h28v26l-10 18h-8l-10-18z' fill='#ED7D31'/><path d='M426 10h28v26l-10 18h-8l-10-18z' fill='#FFCB05'/><path d='M511 10h28v26l-10 18h-8l-10-18z' fill='#ffffff'/><rect x='222' y='58' width='352' height='72' fill='#161d25' stroke='#FFCB05' stroke-width='3'/><path d='M242 94h56M256 94v-20M284 94v20' stroke='#5B9BD5' stroke-width='9'/><path d='M327 94h56M341 94v-20M369 94v20' stroke='#ED7D31' stroke-width='9'/><path d='M412 94h56M426 94v-20M454 94v20' stroke='#FFCB05' stroke-width='9'/><path d='M497 94h56M511 94v-20M539 94v20' stroke='#ffffff' stroke-width='9'/><text x='398' y='162' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>다색 기계</text><text x='398' y='188' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>네 가지 색을 한 틀에서</text>"
+},
+"k": 1
+},
+{
+"t": "시간 확보",
+"c": "y",
+"n": "새 모형 공장",
+"d": "2025년 7월 가동, 2023년도보다 35% 증산 계획",
+"g": {
+"t": "ph",
+"s": [
+[
+"7832-factory",
+"새 공장|기계 94대",
+1
+],
+[
+"7832-gundam",
+"건담|직접 가진 작품"
+]
+]
+}
+},
+{
+"t": "높은 장벽",
+"c": "g",
+"n": "3년 투자금",
+"d": "만화와 상품을 같이 키우는 데 먼저 들어가는 돈",
+"g": {
+"t": "gr",
+"s": [
+"!약 600 bil JPY|2025년부터 3년",
+"게임·영상 제작",
+"금형·설비",
+"전략 투자"
+]
+}
+}
+],
+"c": [
+{
+"t": "ch",
+"h": "작품별 연매출, 반다이남코",
+"u": "bil JPY",
+"k": "line",
+"lo": 0,
+"x": [
+"2019",
+"2020",
+"2021",
+"2022",
+"2023",
+"2024",
+"2025",
+"2026"
+],
+"L": [
+[
+"건담",
+[
+null,
+null,
+95,
+102,
+131,
+146,
+154,
+254
+]
+],
+[
+"드래곤볼",
+[
+129,
+135,
+null,
+128,
+145,
+141,
+191,
+null
+]
+],
+[
+"원피스",
+[
+null,
+null,
+null,
+44,
+86,
+112,
+null,
+null
+]
+]
+],
+"s": "3월 결산"
+},
+{
+"t": "rw",
+"h": "반다이남코 연매출과 회사 목표",
+"u": "bil JPY",
+"v": [
+[
+2016,
+609
+],
+[
+2017,
+644
+],
+[
+2018,
+724
+],
+[
+2019,
+736
+],
+[
+2020,
+735
+],
+[
+2021,
+826
+],
+[
+2022,
+1004
+],
+[
+2023,
+1019
+],
+[
+2024,
+1234
+],
+[
+2025,
+1288
+]
+],
+"to": 2035,
+"gr": [
+10,
+5
+],
+"ref": [
+[
+1450,
+"28.3기 목표",
+"b"
+],
+[
+2313,
+"닌텐도 매출",
+"y"
+]
+]
+}
+],
+"src": [
+"https://www2.jpx.co.jp/disc/78320/140120260513527714.pdf",
+"https://trafficnews.jp/post/578815",
+"https://newswitch.jp/p/18914",
+"https://gamebiz.jp/news/425805",
+"https://gamebiz.jp/news/405334",
+"https://gamebiz.jp/news/368489"
+],
+"memo": "작품별 매출의 빈 해는 값을 확인하지 못한 곳. 2022년 값은 다음 해 증가율로 거꾸로 계산해 맞춘 값. 네 가지 색 기계의 틀 모양은 이해용 그림. 닌텐도 매출은 2026년 3월 결산 2,313 bil JPY(검색 발췌)."
+}

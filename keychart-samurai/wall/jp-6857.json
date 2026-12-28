@@ -1,0 +1,144 @@
+{
+ "h": "칩마다 새로 짜는 검사 묶음이 어려운 이유",
+ "z": [
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "칩마다 맞춘 묶음",
+   "d": "칩 모양에 맞춘 전용 판과 검사 순서표까지 한 장비에 맞춰 제작",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<rect x='100' y='6' width='180' height='36' fill='#FFCB05' stroke='#FFCB05' stroke-width='2' rx='0'/><text x='190' y='32' fill='#161d25' font-size='23' font-weight='800' text-anchor='middle'>검사할 칩</text><path d='M110 44V60' stroke='#8A97A3' stroke-width='4'/><path d='M132 44V60' stroke='#8A97A3' stroke-width='4'/><path d='M154 44V60' stroke='#8A97A3' stroke-width='4'/><path d='M176 44V60' stroke='#8A97A3' stroke-width='4'/><path d='M198 44V60' stroke='#8A97A3' stroke-width='4'/><path d='M220 44V60' stroke='#8A97A3' stroke-width='4'/><path d='M242 44V60' stroke='#8A97A3' stroke-width='4'/><path d='M264 44V60' stroke='#8A97A3' stroke-width='4'/><rect x='40' y='62' width='300' height='38' fill='#3a2115' stroke='#ED7D31' stroke-width='3' rx='0'/><text x='190' y='88' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>칩 전용 판</text><path d='M50 102V120' stroke='#8A97A3' stroke-width='4'/><path d='M72 102V120' stroke='#8A97A3' stroke-width='4'/><path d='M94 102V120' stroke='#8A97A3' stroke-width='4'/><path d='M116 102V120' stroke='#8A97A3' stroke-width='4'/><path d='M138 102V120' stroke='#8A97A3' stroke-width='4'/><path d='M160 102V120' stroke='#8A97A3' stroke-width='4'/><path d='M182 102V120' stroke='#8A97A3' stroke-width='4'/><path d='M204 102V120' stroke='#8A97A3' stroke-width='4'/><path d='M226 102V120' stroke='#8A97A3' stroke-width='4'/><path d='M248 102V120' stroke='#8A97A3' stroke-width='4'/><path d='M270 102V120' stroke='#8A97A3' stroke-width='4'/><path d='M292 102V120' stroke='#8A97A3' stroke-width='4'/><path d='M314 102V120' stroke='#8A97A3' stroke-width='4'/><path d='M336 102V120' stroke='#8A97A3' stroke-width='4'/><rect x='4' y='122' width='372' height='50' fill='#22303d' stroke='#5B9BD5' stroke-width='3' rx='0'/><text x='190' y='154' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>검사 장비</text><text x='396' y='32' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>새 칩마다 변경</text><text x='396' y='88' fill='#ED7D31' font-size='22' font-weight='700' text-anchor='start'>장비 바꾸면 새로</text><text x='396' y='154' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='start'>앞 세대 판도 사용</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "늘어난 점유율",
+   "d": "2017년 3분의 1에서 2025년 3분의 2로 커진 몫",
+   "g": {
+    "t": "br",
+    "h": "검사 장비 점유율, 어드밴테스트 (%)",
+    "r": [
+     [
+      "2017년",
+      36,
+      "36%",
+      "x"
+     ],
+     [
+      "18~20년",
+      50,
+      "50% 평균",
+      "b"
+     ],
+     [
+      "2023년",
+      58,
+      "58%",
+      "g"
+     ],
+     [
+      "2025년",
+      65,
+      "65%",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "테러다인의 GPU 진입",
+   "d": "2026년 첫 양산 주문, 목표는 두 자릿수 초반 점유율",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2026.4,
+      "2026년",
+      "첫 양산 주문"
+     ],
+     [
+      2027.4,
+      "~2027년",
+      "빠른 추가 고객",
+      1
+     ]
+    ],
+    "b": [
+     [
+      2026.9,
+      2027.99,
+      "물량 확대 시기",
+      "p"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "중국 새 장비",
+   "d": "중국 창촨이 AI칩용 검사 장비까지 확대, 관련 매출 1년 새 50% 증가",
+   "g": {
+    "t": "fw",
+    "s": [
+     "창촨|중국 장비 회사",
+     "!검사 채널 4,096개|2026년 3월 공개",
+     "중국 칩 공장"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "연구개발비, 어드밴테스트",
+   "u": "bil JPY",
+   "k": "bar",
+   "x": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "연구개발비",
+     [
+      31,
+      31,
+      34,
+      38,
+      40,
+      43,
+      48,
+      60,
+      65,
+      71,
+      78
+     ]
+    ]
+   ],
+   "s": "그해 4월부터 1년"
+  }
+ ],
+ "src": [
+  "EDINET 유가증권보고서 S100YKTA (어드밴테스트, 2025년도)",
+  "EDINET 유가증권보고서 S100LOF7 (어드밴테스트, 2020년도)",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0000097210.json",
+  "https://www.advantest.com/document/en/investors/ir-library/annual/E_05_IAR2026.pdf"
+ ],
+ "memo": "남은 시장 차트는 뺌: 검사 장비 시장 크기가 해마다 이어진 숫자로 안 나오고 달러라 엔화 매출과 직접 비교 어려움. 연구개발비 2018~24년도와 점유율 2023·2025년은 회사 통합보고서·투자자 자료를 검색 결과 요약으로 확인. 테러다인 일정과 창촨 장비도 검색 결과 요약으로 확인. 묶음 그림은 단순화한 구조. 증권거래위원회·EDINET 밖의 주소는 페이지를 직접 열지 못하고 검색 결과로만 본 것."
+}

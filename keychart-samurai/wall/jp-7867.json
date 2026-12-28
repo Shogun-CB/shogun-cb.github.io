@@ -1,0 +1,196 @@
+{
+"h": "만 종 넘게 쌓인 미니카를 따라잡기 어려운 이유",
+"z": [
+{
+"t": "장벽 없음",
+"c": "x",
+"n": "유행 장난감",
+"d": "팽이처럼 뜨고 식는 상품, 다음 유행은 누구에게나 기회",
+"g": {
+"t": "ph",
+"s": [
+[
+"7867-bey",
+"팽이"
+],
+[
+"7867-licca",
+"인형"
+],
+[
+"7867-tomica",
+"미니카",
+1
+]
+]
+}
+},
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "쌓인 차종",
+"d": "1970년부터 나온 차 10,300종 이상, 새 회사는 첫 틀부터",
+"g": {
+"t": "sv",
+"h": 180,
+"g": "<path d='M50 96v-9h7l6-9h16l7 9h8v9z' fill='#8A97A3'/><circle cx='61' cy='96' r='5' fill='#fff'/><circle cx='83' cy='96' r='5' fill='#fff'/><text x='74' y='136' fill='#8A97A3' font-size='22' font-weight='700' text-anchor='middle'>새 회사</text><text x='74' y='164' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>첫 차부터</text><path d='M140 86h46m-10-8l10 8-10 8' stroke='#8A97A3' stroke-width='4' fill='none'/><path d='M214 28v-9h7l6-9h16l7 9h8v9z' fill='#FFCB05'/><circle cx='225' cy='28' r='5' fill='#fff'/><circle cx='247' cy='28' r='5' fill='#fff'/><path d='M268 28v-9h7l6-9h16l7 9h8v9z' fill='#5B9BD5'/><circle cx='279' cy='28' r='5' fill='#fff'/><circle cx='301' cy='28' r='5' fill='#fff'/><path d='M322 28v-9h7l6-9h16l7 9h8v9z' fill='#6FB59A'/><circle cx='333' cy='28' r='5' fill='#fff'/><circle cx='355' cy='28' r='5' fill='#fff'/><path d='M376 28v-9h7l6-9h16l7 9h8v9z' fill='#ED7D31'/><circle cx='387' cy='28' r='5' fill='#fff'/><circle cx='409' cy='28' r='5' fill='#fff'/><path d='M430 28v-9h7l6-9h16l7 9h8v9z' fill='#B58BD9'/><circle cx='441' cy='28' r='5' fill='#fff'/><circle cx='463' cy='28' r='5' fill='#fff'/><path d='M484 28v-9h7l6-9h16l7 9h8v9z' fill='#FFCB05'/><circle cx='495' cy='28' r='5' fill='#fff'/><circle cx='517' cy='28' r='5' fill='#fff'/><path d='M538 28v-9h7l6-9h16l7 9h8v9z' fill='#5B9BD5'/><circle cx='549' cy='28' r='5' fill='#fff'/><circle cx='571' cy='28' r='5' fill='#fff'/><path d='M214 56v-9h7l6-9h16l7 9h8v9z' fill='#6FB59A'/><circle cx='225' cy='56' r='5' fill='#fff'/><circle cx='247' cy='56' r='5' fill='#fff'/><path d='M268 56v-9h7l6-9h16l7 9h8v9z' fill='#ED7D31'/><circle cx='279' cy='56' r='5' fill='#fff'/><circle cx='301' cy='56' r='5' fill='#fff'/><path d='M322 56v-9h7l6-9h16l7 9h8v9z' fill='#B58BD9'/><circle cx='333' cy='56' r='5' fill='#fff'/><circle cx='355' cy='56' r='5' fill='#fff'/><path d='M376 56v-9h7l6-9h16l7 9h8v9z' fill='#FFCB05'/><circle cx='387' cy='56' r='5' fill='#fff'/><circle cx='409' cy='56' r='5' fill='#fff'/><path d='M430 56v-9h7l6-9h16l7 9h8v9z' fill='#5B9BD5'/><circle cx='441' cy='56' r='5' fill='#fff'/><circle cx='463' cy='56' r='5' fill='#fff'/><path d='M484 56v-9h7l6-9h16l7 9h8v9z' fill='#6FB59A'/><circle cx='495' cy='56' r='5' fill='#fff'/><circle cx='517' cy='56' r='5' fill='#fff'/><path d='M538 56v-9h7l6-9h16l7 9h8v9z' fill='#ED7D31'/><circle cx='549' cy='56' r='5' fill='#fff'/><circle cx='571' cy='56' r='5' fill='#fff'/><path d='M214 84v-9h7l6-9h16l7 9h8v9z' fill='#B58BD9'/><circle cx='225' cy='84' r='5' fill='#fff'/><circle cx='247' cy='84' r='5' fill='#fff'/><path d='M268 84v-9h7l6-9h16l7 9h8v9z' fill='#FFCB05'/><circle cx='279' cy='84' r='5' fill='#fff'/><circle cx='301' cy='84' r='5' fill='#fff'/><path d='M322 84v-9h7l6-9h16l7 9h8v9z' fill='#5B9BD5'/><circle cx='333' cy='84' r='5' fill='#fff'/><circle cx='355' cy='84' r='5' fill='#fff'/><path d='M376 84v-9h7l6-9h16l7 9h8v9z' fill='#6FB59A'/><circle cx='387' cy='84' r='5' fill='#fff'/><circle cx='409' cy='84' r='5' fill='#fff'/><path d='M430 84v-9h7l6-9h16l7 9h8v9z' fill='#ED7D31'/><circle cx='441' cy='84' r='5' fill='#fff'/><circle cx='463' cy='84' r='5' fill='#fff'/><path d='M484 84v-9h7l6-9h16l7 9h8v9z' fill='#B58BD9'/><circle cx='495' cy='84' r='5' fill='#fff'/><circle cx='517' cy='84' r='5' fill='#fff'/><path d='M538 84v-9h7l6-9h16l7 9h8v9z' fill='#FFCB05'/><circle cx='549' cy='84' r='5' fill='#fff'/><circle cx='571' cy='84' r='5' fill='#fff'/><path d='M214 112v-9h7l6-9h16l7 9h8v9z' fill='#5B9BD5'/><circle cx='225' cy='112' r='5' fill='#fff'/><circle cx='247' cy='112' r='5' fill='#fff'/><path d='M268 112v-9h7l6-9h16l7 9h8v9z' fill='#6FB59A'/><circle cx='279' cy='112' r='5' fill='#fff'/><circle cx='301' cy='112' r='5' fill='#fff'/><path d='M322 112v-9h7l6-9h16l7 9h8v9z' fill='#ED7D31'/><circle cx='333' cy='112' r='5' fill='#fff'/><circle cx='355' cy='112' r='5' fill='#fff'/><path d='M376 112v-9h7l6-9h16l7 9h8v9z' fill='#B58BD9'/><circle cx='387' cy='112' r='5' fill='#fff'/><circle cx='409' cy='112' r='5' fill='#fff'/><path d='M430 112v-9h7l6-9h16l7 9h8v9z' fill='#FFCB05'/><circle cx='441' cy='112' r='5' fill='#fff'/><circle cx='463' cy='112' r='5' fill='#fff'/><path d='M484 112v-9h7l6-9h16l7 9h8v9z' fill='#5B9BD5'/><circle cx='495' cy='112' r='5' fill='#fff'/><circle cx='517' cy='112' r='5' fill='#fff'/><path d='M538 112v-9h7l6-9h16l7 9h8v9z' fill='#6FB59A'/><circle cx='549' cy='112' r='5' fill='#fff'/><circle cx='571' cy='112' r='5' fill='#fff'/><text x='402' y='142' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='middle'>토미카 10,300종 이상</text><text x='402' y='170' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>누적 10억 9,000만 대</text>"
+},
+"k": 1
+},
+{
+"t": "높은 장벽",
+"c": "p",
+"n": "자동차 회사 협력",
+"d": "55주년 때 일본 자동차 회사 5곳이 전용 디자인 제공",
+"g": {
+"t": "nt",
+"c": "토미카",
+"s": [
+"도요타",
+"닛산",
+"혼다",
+"미쓰비시",
+"스즈키"
+]
+}
+},
+{
+"t": "넓히는 중",
+"c": "y",
+"n": "동아시아 밖",
+"d": "토미카 매출 9할 이상이 동아시아, 서구는 이제 시작",
+"g": {
+"t": "tl",
+"p": [
+[
+2024.3,
+"2024년",
+"아시아 공식점"
+],
+[
+2025.9,
+"2026년",
+"영국·호주 판매",
+1
+],
+[
+2027.2,
+"27년 3월",
+"세계 공통 로고"
+]
+]
+}
+},
+{
+"t": "줄어드는 시장",
+"c": "b",
+"n": "일본 아기 수",
+"d": "아이가 줄어 어른 손님과 해외가 필요한 상황",
+"g": {
+"t": "br",
+"h": "일본 출생아 (만 명)",
+"r": [
+[
+"2022년",
+77,
+"77",
+"x"
+],
+[
+"2023년",
+73,
+"73",
+"x"
+],
+[
+"2024년",
+69,
+"69",
+"x"
+],
+[
+"2025년",
+67,
+"67",
+"b"
+]
+]
+}
+}
+],
+"c": [
+{
+"t": "rw",
+"h": "다카라토미 연매출과 회사 목표",
+"u": "bil JPY",
+"v": [
+[
+2016,
+167
+],
+[
+2017,
+177
+],
+[
+2018,
+178
+],
+[
+2019,
+167
+],
+[
+2020,
+143
+],
+[
+2021,
+162
+],
+[
+2022,
+183
+],
+[
+2023,
+199
+],
+[
+2024,
+243
+],
+[
+2025,
+264
+]
+],
+"to": 2032,
+"gr": [
+10,
+5
+],
+"ref": [
+[
+300,
+"30.3기 목표",
+"y"
+],
+[
+674,
+"반다이 완구",
+"x"
+]
+]
+}
+],
+"src": [
+"https://www2.jpx.co.jp/disc/78670/140120260511522379.pdf",
+"https://www2.jpx.co.jp/disc/78320/140120260513527714.pdf",
+"https://www2.jpx.co.jp/disc/78670/140120240514595212.pdf",
+"https://kyodonewsprwire.jp/release/202612021501",
+"https://takaratomy.co.jp/product_release/pdf/p250121.pdf",
+"https://www.mhlw.go.jp/toukei/saikin/hw/jinkou/kakutei25/dl/04_houdouR07.pdf"
+],
+"memo": "토미카 누적은 2026년 3월 회사 발표 10억 9,000만 대로 화면의 7억 대와 다름, 화면 쪽 수정 검토 필요. 반다이 완구는 반다이남코 완구 부문의 26.3기 매출. 30.3기 매출 목표 300 bil JPY는 2024년 5월 공시 기준. 완구 시장은 연도가 듬성듬성해 차트로 못 넣음."
+}

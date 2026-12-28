@@ -1,0 +1,137 @@
+{
+ "h": "큰 헬스클럽을 새로 짓기 어려운 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "작은 운동 가게",
+   "d": "요가·필라테스 전문점은 상가 한 칸으로 시작 가능",
+   "g": {
+    "t": "fw",
+    "s": [
+     "상가 한 칸 임차",
+     "!바로 영업"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "큰 땅과 승인",
+   "d": "수영장·코트·주차장을 넣을 땅, 도시의 승인도 필요",
+   "g": {
+    "t": "sv",
+    "h": 190,
+    "g": "<text x='130' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>운동 전문점</text><text x='468' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>라이프타임</text><rect x='4' y='38' width='252' height='108' fill='#161d25' stroke='#ED7D31' stroke-width='2'/><rect x='342' y='38' width='252' height='108' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><rect x='108' y='74' width='44' height='34' fill='#8A97A3'/><path d='M102 76l28-20 28 20z' fill='#ED7D31'/><rect x='124' y='90' width='12' height='18' fill='#161d25'/><rect x='356' y='50' width='90' height='56' fill='#FFCB05'/><text x='401' y='86' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>건물</text><rect x='456' y='50' width='64' height='30' fill='#5B9BD5'/><rect x='456' y='86' width='64' height='20' fill='#5B9BD5'/><rect x='530' y='50' width='26' height='24' fill='#6FB59A' stroke='#fff' stroke-width='1'/><rect x='560' y='50' width='26' height='24' fill='#6FB59A' stroke='#fff' stroke-width='1'/><rect x='530' y='80' width='26' height='26' fill='#6FB59A' stroke='#fff' stroke-width='1'/><rect x='560' y='80' width='26' height='26' fill='#6FB59A' stroke='#fff' stroke-width='1'/><rect x='358' y='116' width='14' height='22' fill='#8A97A3'/><rect x='378' y='116' width='14' height='22' fill='#8A97A3'/><rect x='398' y='116' width='14' height='22' fill='#8A97A3'/><rect x='418' y='116' width='14' height='22' fill='#8A97A3'/><rect x='438' y='116' width='14' height='22' fill='#8A97A3'/><rect x='458' y='116' width='14' height='22' fill='#8A97A3'/><rect x='478' y='116' width='14' height='22' fill='#8A97A3'/><rect x='498' y='116' width='14' height='22' fill='#8A97A3'/><rect x='518' y='116' width='14' height='22' fill='#8A97A3'/><rect x='538' y='116' width='14' height='22' fill='#8A97A3'/><rect x='558' y='116' width='14' height='22' fill='#8A97A3'/><rect x='578' y='116' width='14' height='22' fill='#8A97A3'/><path d='M270 92h56m-13-10l13 10-13 10' stroke='#FFCB05' stroke-width='4' fill='none'/><text x='130' y='178' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>상가 한 칸</text><text x='468' y='178' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>축구장 약 8개 넓이</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "도시 심사",
+   "d": "라이프타임도 도시마다 통과와 탈락이 엇갈림",
+   "g": {
+    "t": "gr",
+    "s": [
+     "레이크취리히|2018년 반대",
+     "스탬퍼드|2018년 허가 취소",
+     "!네이퍼빌|2023년 승인"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "자리 잡는 기간",
+   "d": "문을 연 뒤에도 회원을 다 채우기까지 3~4년",
+   "g": {
+    "t": "st",
+    "s": [
+     "땅 찾기",
+     "도시 승인",
+     "짓기",
+     "!회원 채우기|3~4년"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "y",
+   "n": "한 곳 투자금",
+   "d": "건물을 팔고 다시 빌려도 클럽 한 곳에 25~30 mil USD",
+   "g": {
+    "t": "wf",
+    "h": "클럽 건물",
+    "p": [
+     [
+      "빌림",
+      71,
+      "y"
+     ],
+     [
+      "직접 소유",
+      29,
+      "b"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "클럽 수와 회사가 보는 한계",
+   "u": "곳",
+   "v": [
+    [
+     2020,
+     149
+    ],
+    [
+     2021,
+     151
+    ],
+    [
+     2022,
+     161
+    ],
+    [
+     2023,
+     171
+    ],
+    [
+     2024,
+     179
+    ],
+    [
+     2025,
+     189
+    ],
+    [
+     2026,
+     203,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    10,
+    7,
+    5
+   ],
+   "ref": [
+    [
+     450,
+     "회사가 본 한계",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1869198/000186919826000010/lth-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1869198/000119312521294420/d157859d424b4.htm"
+ ],
+ "memo": "축구장 8개는 텍사스 리앤더 계획 땅 14에이커(약 5만 7천㎡)를 축구장 7,140㎡로 나눈 값, 네이퍼빌은 12.55에이커로 클럽마다 다름. 한계 450곳은 화면에 이미 있는 값이며 이번에 원문은 못 찾음. 2026년 203곳은 189곳+계획 14곳. 도시 심사 결과는 지역 기사 검색 요약(레이크취리히는 도시계획위원회 5 대 1 반대, 스탬퍼드는 사무 단지 안 대형 헬스장 허용을 시의회가 되돌린 건)."
+}

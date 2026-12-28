@@ -1,0 +1,212 @@
+{
+ "h": "쇼피파이 결제창을 따라 하기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "작은 가게 옮기기",
+   "d": "대부분 한 달 단위 구독, 옮기는 비용이 크지 않다고 회사도 인정",
+   "g": {
+    "t": "fw",
+    "s": [
+     "쇼피파이 가게|한 달 단위 구독",
+     "윅스·빅커머스로|이전 가능"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "저장된 카드",
+   "d": "한 가게에서 저장한 카드를 다른 가게에서도 바로 쓰는 결제창",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<rect x='4' y='62' width='132' height='76' fill='#3a3410' stroke='#FFCB05' stroke-width='3' rx='8'/><rect x='4' y='78' width='132' height='14' fill='#FFCB05'/><text x='70' y='126' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>카드 1번</text><path d='M146 100h52m-11-9l11 9-11 9' stroke='#FFCB05' stroke-width='4' fill='none'/><path d='M214 26l8-16h44l8 16z' fill='#FFCB05'/><rect x='218' y='26' width='52' height='34' fill='#161d25' stroke='#FFCB05' stroke-width='2' rx='0'/><path d='M286 26l8-16h44l8 16z' fill='#FFCB05'/><rect x='290' y='26' width='52' height='34' fill='#161d25' stroke='#FFCB05' stroke-width='2' rx='0'/><path d='M358 26l8-16h44l8 16z' fill='#FFCB05'/><rect x='362' y='26' width='52' height='34' fill='#161d25' stroke='#FFCB05' stroke-width='2' rx='0'/><path d='M430 26l8-16h44l8 16z' fill='#FFCB05'/><rect x='434' y='26' width='52' height='34' fill='#161d25' stroke='#FFCB05' stroke-width='2' rx='0'/><path d='M502 26l8-16h44l8 16z' fill='#FFCB05'/><rect x='506' y='26' width='52' height='34' fill='#161d25' stroke='#FFCB05' stroke-width='2' rx='0'/><path d='M214 136l8-16h44l8 16z' fill='#8A97A3'/><rect x='218' y='136' width='52' height='34' fill='#161d25' stroke='#8A97A3' stroke-width='2' rx='0'/><path d='M286 136l8-16h44l8 16z' fill='#8A97A3'/><rect x='290' y='136' width='52' height='34' fill='#161d25' stroke='#8A97A3' stroke-width='2' rx='0'/><path d='M358 136l8-16h44l8 16z' fill='#8A97A3'/><rect x='362' y='136' width='52' height='34' fill='#161d25' stroke='#8A97A3' stroke-width='2' rx='0'/><path d='M430 136l8-16h44l8 16z' fill='#8A97A3'/><rect x='434' y='136' width='52' height='34' fill='#161d25' stroke='#8A97A3' stroke-width='2' rx='0'/><path d='M502 136l8-16h44l8 16z' fill='#8A97A3'/><rect x='506' y='136' width='52' height='34' fill='#161d25' stroke='#8A97A3' stroke-width='2' rx='0'/><text x='394' y='92' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>숍페이, 어느 가게든 바로 결제</text><text x='394' y='194' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>새 결제창, 가게마다 다시 입력</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "대기업 이전 작업",
+   "d": "자료를 옮기는 데만 3~6개월, 한 번 옮긴 큰 회사는 다시 바꾸기 부담",
+   "g": {
+    "t": "st",
+    "s": [
+     "상품·주문|자료 이전",
+     "재고·회계|다시 연결",
+     "결제·배송|시험",
+     "가게 전환"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "미국 점유율",
+   "d": "4년 새 10%에서 14%로, 나머지 86%는 아마존과 다른 가게",
+   "g": {
+    "t": "wf",
+    "h": "미국 온라인 쇼핑 점유율, 2025년",
+    "p": [
+     [
+      "쇼피파이 가게",
+      14,
+      "y"
+     ],
+     [
+      "그 외",
+      86,
+      "x"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "연구개발비, 가게 만들기 3사",
+   "u": "mil USD",
+   "k": "line",
+   "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "쇼피파이",
+     [
+      74,
+      136,
+      231,
+      355,
+      552,
+      854,
+      1503,
+      1730,
+      1367,
+      1536
+     ]
+    ],
+    [
+     "윅스",
+     [
+      105,
+      154,
+      199,
+      251,
+      320,
+      425,
+      483,
+      481,
+      495,
+      646
+     ]
+    ],
+    [
+     "빅커머스",
+     [
+      null,
+      null,
+      42,
+      43,
+      48,
+      65,
+      88,
+      83,
+      81,
+      73
+     ]
+    ]
+   ],
+   "lo": 0
+  },
+  {
+   "t": "rw",
+   "h": "매출과 아마존이 판매자에게 받는 돈",
+   "u": "bil USD",
+   "v": [
+    [
+     2016,
+     0.4
+    ],
+    [
+     2017,
+     0.7
+    ],
+    [
+     2018,
+     1.1
+    ],
+    [
+     2019,
+     1.6
+    ],
+    [
+     2020,
+     2.9
+    ],
+    [
+     2021,
+     4.6
+    ],
+    [
+     2022,
+     5.6
+    ],
+    [
+     2023,
+     7.1
+    ],
+    [
+     2024,
+     8.9
+    ],
+    [
+     2025,
+     12
+    ],
+    [
+     2026,
+     15,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    25,
+    18
+   ],
+   "ref": [
+    [
+     33,
+     "페이팔 매출",
+     "b"
+    ],
+    [
+     172,
+     "아마존 판매자 몫",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1594805/000159480526000007/shop-20251231.htm",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001576789.json",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001626450.json",
+  "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000004/amzn-20251231.htm",
+  "https://www.marketplacepulse.com"
+ ],
+ "memo": "미국 점유율 14%는 회사 발표(14% 초과)를 검색 결과 요약으로 확인. 대기업 이전 3~6개월은 회사 안내를 검색으로 확인. 아마존 172 bil USD는 판매자 수수료와 배송·보관료 합계(2025년)라 배송이 없는 쇼피파이와 범위가 조금 다름. 단계 그림은 순서 예시. 증권거래위원회·EDINET 밖의 주소는 페이지를 직접 열지 못하고 검색 결과로만 본 것."
+}

@@ -1,0 +1,159 @@
+{
+ "h": "구직자를 돈 주고 모아야 하는 후발 회사",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "구인 사이트 열기",
+   "d": "미국 경쟁사 서류에 적힌 경쟁 상대만 수백 곳",
+   "g": {
+    "t": "nt",
+    "c": "구인 사이트|수백 곳",
+    "s": [
+     "링크트인",
+     "구글",
+     "크레이그리스트",
+     "집리크루터"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "구직자 모으기",
+   "d": "이미 계정을 가진 사람이 많은 곳과 광고로 불러와야 하는 곳의 차이",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<text x='4' y='26' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='start'>인디드</text><text x='4' y='60' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>구직자 계정</text><text x='4' y='90' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>6억 6,500만 개</text><circle cx='318' cy='50' r='6' fill='#FFCB05'/><circle cx='338' cy='50' r='6' fill='#FFCB05'/><circle cx='358' cy='50' r='6' fill='#FFCB05'/><circle cx='378' cy='50' r='6' fill='#FFCB05'/><circle cx='398' cy='50' r='6' fill='#FFCB05'/><circle cx='418' cy='50' r='6' fill='#FFCB05'/><circle cx='438' cy='50' r='6' fill='#FFCB05'/><circle cx='458' cy='50' r='6' fill='#FFCB05'/><circle cx='478' cy='50' r='6' fill='#FFCB05'/><circle cx='498' cy='50' r='6' fill='#FFCB05'/><circle cx='518' cy='50' r='6' fill='#FFCB05'/><circle cx='538' cy='50' r='6' fill='#FFCB05'/><circle cx='558' cy='50' r='6' fill='#FFCB05'/><circle cx='578' cy='50' r='6' fill='#FFCB05'/><circle cx='318' cy='70' r='6' fill='#FFCB05'/><circle cx='338' cy='70' r='6' fill='#FFCB05'/><circle cx='358' cy='70' r='6' fill='#FFCB05'/><circle cx='378' cy='70' r='6' fill='#FFCB05'/><circle cx='398' cy='70' r='6' fill='#FFCB05'/><circle cx='418' cy='70' r='6' fill='#FFCB05'/><circle cx='438' cy='70' r='6' fill='#FFCB05'/><circle cx='458' cy='70' r='6' fill='#FFCB05'/><circle cx='478' cy='70' r='6' fill='#FFCB05'/><circle cx='498' cy='70' r='6' fill='#FFCB05'/><circle cx='518' cy='70' r='6' fill='#FFCB05'/><circle cx='538' cy='70' r='6' fill='#FFCB05'/><circle cx='558' cy='70' r='6' fill='#FFCB05'/><circle cx='578' cy='70' r='6' fill='#FFCB05'/><circle cx='318' cy='90' r='6' fill='#FFCB05'/><circle cx='338' cy='90' r='6' fill='#FFCB05'/><circle cx='358' cy='90' r='6' fill='#FFCB05'/><circle cx='378' cy='90' r='6' fill='#FFCB05'/><circle cx='398' cy='90' r='6' fill='#FFCB05'/><circle cx='418' cy='90' r='6' fill='#FFCB05'/><circle cx='438' cy='90' r='6' fill='#FFCB05'/><circle cx='458' cy='90' r='6' fill='#FFCB05'/><circle cx='478' cy='90' r='6' fill='#FFCB05'/><circle cx='498' cy='90' r='6' fill='#FFCB05'/><circle cx='518' cy='90' r='6' fill='#FFCB05'/><circle cx='538' cy='90' r='6' fill='#FFCB05'/><circle cx='558' cy='90' r='6' fill='#FFCB05'/><circle cx='578' cy='90' r='6' fill='#FFCB05'/><path d='M0 116h600' stroke='#33424f' stroke-width='2'/><text x='4' y='146' fill='#5B9BD5' font-size='23' font-weight='800' text-anchor='start'>집리크루터</text><text x='4' y='180' fill='#fff' font-size='22' font-weight='700' text-anchor='start'>매출 중 비용</text><rect x='310' y='130' width='136' height='44' fill='#ED7D31' stroke='#ED7D31' stroke-width='2' rx='0'/><rect x='446' y='130' width='132' height='44' fill='#22303d' stroke='#8A97A3' stroke-width='2' rx='0'/><text x='378' y='160' fill='#161d25' font-size='22' textLength='128' lengthAdjust='spacingAndGlyphs' font-weight='800' text-anchor='middle'>광고·판매 51%</text><text x='512' y='160' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>나머지</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "버틸 체력",
+   "d": "오래된 구인 사이트 두 곳도 2025년 파산 신청 뒤 매각",
+   "g": {
+    "t": "fw",
+    "s": [
+     "구인 사이트 둘|몬스터 등",
+     "파산 신청|2025년 6월",
+     "!볼드에 매각|28 mil USD"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "AI 비서",
+   "d": "일자리를 묻는 첫 화면이 AI로 옮겨 갈 가능성, 인디드도 앱으로 참여",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2025.7,
+      "25년 9월",
+      "오픈AI 구인 계획"
+     ],
+     [
+      2026.5,
+      "26년 중반",
+      "출시 목표",
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "집리크루터 매출과 광고비",
+   "u": "mil USD",
+   "k": "line",
+   "x": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "매출",
+     [
+      430,
+      418,
+      741,
+      905,
+      646,
+      474,
+      449
+     ]
+    ],
+    [
+     "광고비",
+     [
+      151,
+      98,
+      256,
+      280,
+      121,
+      98,
+      125
+     ]
+    ]
+   ],
+   "s": "광고비와 매출이 2023·24년 함께 감소",
+   "lo": 0
+  },
+  {
+   "t": "rw",
+   "h": "구인 사업 매출과 세계 시장 크기",
+   "u": "bil USD",
+   "v": [
+    [
+     2024,
+     9.0
+    ],
+    [
+     2025,
+     9.7
+    ],
+    [
+     2026,
+     11,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    15,
+    8
+   ],
+   "ref": [
+    [
+     34,
+     "구인 광고 시장",
+     "b"
+    ],
+    [
+     105,
+     "인재 소개 합계",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "EDINET 유가증권보고서 S100YDHL (리크루트 홀딩스, 2025년도)",
+  "https://www.sec.gov/Archives/edgar/data/1617553/000161755326000016/zip-20251231.htm",
+  "https://www.indeed.com/about",
+  "https://www.staffingindustry.com",
+  "https://techcrunch.com"
+ ],
+ "memo": "집리크루터는 2021년 상장이라 7년치만 확보. 광고비 감소와 매출 감소는 같은 때 일어난 일일 뿐 원인으로 확인된 것은 아님(미국 채용 둔화 영향 포함). 구인 사업 매출 2024년은 증가율로 거꾸로 계산, 2026년은 회사 전망. 시장 크기는 회사 추정(2025년). 오픈AI 구인 서비스가 실제로 나왔는지는 확인 못함. 계정 수·파산 매각가는 검색 결과 요약으로 확인. 증권거래위원회·EDINET 밖의 주소는 페이지를 직접 열지 못하고 검색 결과로만 본 것."
+}

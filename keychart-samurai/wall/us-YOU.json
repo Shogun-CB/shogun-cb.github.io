@@ -1,0 +1,125 @@
+{
+"h": "클리어 줄을 하나 더 만들기 어려운 이유",
+"z": [
+{
+"t": "핵심 장벽",
+"c": "o",
+"n": "검색대 앞 공간",
+"d": "공항마다 따로 빌린 검색대 앞 자리, 최소 지급 약속만 65.8 mil USD",
+"g": {
+"t": "sv",
+"h": 190,
+"g": "<rect x='4' y='8' width='390' height='38' fill='#1b242d' stroke='#8A97A3' stroke-width='2'/><text x='18' y='35' fill='#C5CED6' font-size='23' font-weight='800' text-anchor='start'>일반 줄</text><circle cx='170' cy='27' r='7' fill='#8A97A3'/><circle cx='200' cy='27' r='7' fill='#8A97A3'/><circle cx='230' cy='27' r='7' fill='#8A97A3'/><circle cx='260' cy='27' r='7' fill='#8A97A3'/><circle cx='290' cy='27' r='7' fill='#8A97A3'/><circle cx='320' cy='27' r='7' fill='#8A97A3'/><circle cx='350' cy='27' r='7' fill='#8A97A3'/><path d='M402 27h38m-12-9l12 9-12 9' stroke='#8A97A3' stroke-width='4' fill='none'/><rect x='4' y='54' width='390' height='38' fill='#1b242d' stroke='#5B9BD5' stroke-width='2'/><text x='18' y='81' fill='#5B9BD5' font-size='23' font-weight='800' text-anchor='start'>프리체크 줄</text><circle cx='170' cy='73' r='7' fill='#5B9BD5'/><circle cx='200' cy='73' r='7' fill='#5B9BD5'/><circle cx='230' cy='73' r='7' fill='#5B9BD5'/><circle cx='260' cy='73' r='7' fill='#5B9BD5'/><path d='M402 73h38m-12-9l12 9-12 9' stroke='#5B9BD5' stroke-width='4' fill='none'/><rect x='4' y='100' width='390' height='38' fill='#2a2713' stroke='#FFCB05' stroke-width='3'/><text x='18' y='127' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='start'>클리어 줄</text><circle cx='170' cy='119' r='7' fill='#FFCB05'/><path d='M402 119h38m-12-9l12 9-12 9' stroke='#FFCB05' stroke-width='4' fill='none'/><rect x='450' y='8' width='146' height='130' fill='#28323c' stroke='#fff' stroke-width='2'/><text x='523' y='66' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>정부</text><text x='523' y='98' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>검색대</text><text x='300' y='176' fill='#FFCB05' font-size='24' font-weight='800' text-anchor='middle'>검색대 앞 줄 166개, 공항 60곳(2025년)</text>"
+},
+"k": 1
+},
+{
+"t": "높은 장벽",
+"c": "p",
+"n": "정부 인증",
+"d": "얼굴과 신분 자료를 맡으려면 공항 계약 전에 정부 인증부터",
+"g": {
+"t": "st",
+"s": [
+"정보 보안|정부 최고 등급",
+"테러방지 기술|정부 인증",
+"공항별 계약",
+"!검색대 앞 운영"
+]
+}
+},
+{
+"t": "시간 확보",
+"c": "y",
+"n": "가입받는 장소",
+"d": "새 회원 셋 중 둘이 공항 안에서 가입, 자리가 곧 모집 창구",
+"g": {
+"t": "wf",
+"h": "새 회원 가입 장소",
+"p": [
+[
+"공항 안",
+66,
+"y"
+],
+[
+"그 밖",
+34,
+"x"
+]
+]
+}
+},
+{
+"t": "약해지는 중",
+"c": "b",
+"n": "정부 무료 줄",
+"d": "프리체크 회원은 얼굴만 보이면 통과, 60곳 넘는 공항으로 확대",
+"g": {
+"t": "fw",
+"s": [
+"프리체크 회원",
+"정부 얼굴 확인|공항 60곳 이상",
+"!추가 회비 없이|통과"
+]
+}
+},
+{
+"t": "약한 곳",
+"c": "g",
+"n": "계약 해지",
+"d": "공항이 편의에 따라 끝낼 수 있는 계약, 자리가 영구 보장은 아님",
+"g": {
+"t": "gr",
+"s": [
+"공항|편의에 따라 해지 가능",
+"항공사|일부 공항은 항공사 계약"
+]
+}
+}
+],
+"c": [
+{
+"t": "ch",
+"h": "미국 공항 검색 인원 중 클리어 비율",
+"u": "%",
+"k": "line",
+"x": [
+"2021",
+"2022",
+"2023",
+"2024",
+"2025"
+],
+"L": [
+[
+"클리어가 있는 공항",
+[
+59,
+60,
+68,
+73,
+79
+]
+],
+[
+"클리어 줄 통과",
+[
+4,
+5,
+6,
+5,
+6
+]
+]
+],
+"lo": 0,
+"s": "2025년 검색 인원의 79%가 클리어 있는 공항을 이용, 클리어 줄 통과는 6%"
+}
+],
+"src": [
+"https://www.sec.gov/Archives/edgar/data/1856314/000185631426000006/you-20251231.htm",
+"https://www.sec.gov/Archives/edgar/data/1856314/000185631424000023/you-20231231.htm"
+],
+"memo": "2021년 상장이라 비율은 5년만 공개. 2021년 통과 비율은 12월 기준, 나머지는 연간. 줄 수와 공항 수는 2025년 말(현재 공항 62곳). 뜻이 맞는 시장 크기 숫자가 없어 매출 예상 차트는 뺌."
+}

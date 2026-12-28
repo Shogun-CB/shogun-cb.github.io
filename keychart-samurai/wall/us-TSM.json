@@ -1,0 +1,184 @@
+{
+ "h": "최첨단 칩 공장을 새로 만들기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "굵은 회로 칩",
+   "d": "오래된 공정은 만드는 회사가 여럿, TSMC도 일부 주문을 자회사로 이전",
+   "g": {
+    "t": "fw",
+    "s": [
+     "40~90나노 칩|오래된 공정",
+     "만드는 곳 여럿|유엠씨 등",
+     "TSMC 일부 주문|자회사로 이전"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "2나노 구조",
+   "d": "스위치 모양 자체가 바뀌어 옛 기술로 못 만드는 세대, 2025년 양산",
+   "g": {
+    "t": "sv",
+    "h": 182,
+    "g": "<text x='110' y='20' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>3나노까지</text><text x='490' y='20' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>2나노</text><rect x='0' y='30' width='220' height='112' fill='#161d25' stroke='#8A97A3' stroke-width='2' rx='0'/><rect x='4' y='118' width='212' height='20' fill='#33424f'/><path d='M62 118V52h96v66' fill='none' stroke='#5B9BD5' stroke-width='16'/><rect x='100' y='66' width='20' height='54' fill='#8A97A3'/><rect x='380' y='30' width='220' height='112' fill='#161d25' stroke='#8A97A3' stroke-width='2' rx='0'/><rect x='384' y='118' width='212' height='20' fill='#33424f'/><rect x='418' y='44' width='144' height='23' fill='#5B9BD5'/><rect x='430' y='50' width='120' height='11' fill='#FFCB05'/><rect x='418' y='69' width='144' height='23' fill='#5B9BD5'/><rect x='430' y='75' width='120' height='11' fill='#FFCB05'/><rect x='418' y='94' width='144' height='23' fill='#5B9BD5'/><rect x='430' y='100' width='120' height='11' fill='#FFCB05'/><path d='M240 86h110m-11-9l11 9-11 9' stroke='#FFCB05' stroke-width='4' fill='none'/><text x='110' y='172' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>세 면을 감쌈</text><text x='490' y='172' fill='#FFCB05' font-size='22' font-weight='700' text-anchor='middle'>얇은 판의 네 면을 감쌈</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "쉬지 않는 투자",
+   "d": "2016년부터 10년 동안 공장과 장비에 쓴 돈",
+   "g": {
+    "t": "br",
+    "h": "10년 누적 설비투자 (bil 대만달러)",
+    "r": [
+     [
+      "2016~20년",
+      1942,
+      "1,942",
+      "b"
+     ],
+     [
+      "2021~25년",
+      5100,
+      "5,100",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "g",
+   "n": "공장 짓는 시간",
+   "d": "결정부터 양산까지 몇 년, 미국 2공장은 2027년 3분기 양산 목표",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2025.9,
+      "2025년",
+      "2나노 양산"
+     ],
+     [
+      2027.6,
+      "27년 3분기",
+      "미국 2공장",
+      1
+     ],
+     [
+      2028.3,
+      "28년 상반기",
+      "대만 3나노 증설"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "연간 설비투자, TSMC와 인텔",
+   "u": "bil USD",
+   "k": "line",
+   "x": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "TSMC",
+     [
+      11,
+      10,
+      15,
+      18,
+      30,
+      35,
+      31,
+      29,
+      41
+     ]
+    ],
+    [
+     "인텔",
+     [
+      12,
+      15,
+      16,
+      14,
+      19,
+      25,
+      26,
+      24,
+      15
+     ]
+    ]
+   ],
+   "lo": 0
+  },
+  {
+   "t": "rw",
+   "h": "매출과 위탁생산 시장 전망",
+   "u": "bil USD",
+   "v": [
+    [
+     2022,
+     76
+    ],
+    [
+     2023,
+     69
+    ],
+    [
+     2024,
+     90
+    ],
+    [
+     2025,
+     122
+    ],
+    [
+     2026,
+     176,
+     1
+    ]
+   ],
+   "to": 2032,
+   "gr": [
+    20,
+    12
+   ],
+   "ref": [
+    [
+     360,
+     "2026년 시장",
+     "b"
+    ],
+    [
+     470,
+     "2027년 전망",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1046179/000162828026025362/tsm-20251231.htm",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001046179.json",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0000050863.json",
+  "https://tomshardware.com/tech-industry/semiconductors/tsmc-begins-quietly-volume-production-of-2nm-class-chips-first-gaa-transistor-for-tsmc-claims-up-to-15-percent-improvement-at-iso-power"
+ ],
+ "memo": "시장 크기는 시장조사 회사 아이디씨 추정(칩 포장·검사까지 넣은 넓은 정의)을 검색으로 확인. 옛 공정 주문의 자회사 이전은 대만 보도를 검색 결과로 확인. 설비투자 달러 금액은 연말 환율 환산이라 회사 발표와 조금 다름. 구조 그림은 이해를 돕는 단순화. 2나노 불량률 비교는 2차 자료뿐이라 넣지 않음. 증권거래위원회·EDINET 밖의 주소는 페이지를 직접 열지 못하고 검색 결과로만 본 것."
+}

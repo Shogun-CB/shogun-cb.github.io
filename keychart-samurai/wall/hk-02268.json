@@ -1,0 +1,203 @@
+{
+ "h": "우시의 ADC 공장을 똑같이 짓기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "y",
+   "n": "시장 자리",
+   "d": "매출의 절반은 여러 작은 회사 몫",
+   "g": {
+    "t": "wf",
+    "h": "세계 ADC 위탁 매출 점유율, 2022년",
+    "p": [
+     [
+      "우시",
+      10,
+      "y"
+     ],
+     [
+      "다른 상위 4곳",
+      40,
+      "b"
+     ],
+     [
+      "그 밖",
+      50,
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "독성 밀폐 설비",
+   "d": "가장 독한 5등급 물질을 가두면서 주사제의 무균도 지키는 설비",
+   "g": {
+    "t": "sv",
+    "h": 190,
+    "g": "<rect x='150' y='34' width='300' height='112' fill='#2b2519' stroke='#ED7D31' stroke-width='4'/><text x='300' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>같은 방에서 두 가지를 동시에</text><circle cx='250' cy='72' r='8' fill='#ED7D31'/><circle cx='290' cy='66' r='8' fill='#ED7D31'/><circle cx='330' cy='74' r='8' fill='#ED7D31'/><circle cx='270' cy='98' r='8' fill='#ED7D31'/><circle cx='312' cy='98' r='8' fill='#ED7D31'/><circle cx='350' cy='92' r='8' fill='#ED7D31'/><circle cx='232' cy='96' r='8' fill='#ED7D31'/><text x='300' y='136' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>독성 물질</text><path d='M162 84H212M202 75L212 84L202 93' fill='none' stroke='#ED7D31' stroke-width='4'/><path d='M160 66V102' fill='none' stroke='#fff' stroke-width='5'/><path d='M438 84H390M400 75L390 84L400 93' fill='none' stroke='#5B9BD5' stroke-width='4'/><path d='M440 66V102' fill='none' stroke='#fff' stroke-width='5'/><text x='70' y='76' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>독성 가루</text><text x='70' y='104' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>밖으로 차단</text><text x='530' y='76' fill='#5B9BD5' font-size='23' font-weight='800' text-anchor='middle'>세균·먼지</text><text x='530' y='104' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>안으로 차단</text><text x='300' y='180' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>작업자 보호와 주사제 무균을 한 설비에서 해결</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "공장 짓는 돈",
+   "d": "앞으로 5년 증설 계획이 지금 한 해 매출보다 큼",
+   "g": {
+    "t": "br",
+    "h": "금액 (bil CNY)",
+    "r": [
+     [
+      "26~30년 증설",
+      8,
+      "8.0",
+      "p"
+     ],
+     [
+      "25년 매출",
+      5.9,
+      "5.9",
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "아직 약함",
+   "c": "x",
+   "n": "판매용 생산",
+   "d": "328건 중 대부분이 임상 전후 단계, 판매용은 2건",
+   "g": {
+    "t": "st",
+    "s": [
+     "전임상|166건",
+     "1상|105건",
+     "2상|25건",
+     "3상|30건",
+     "!판매|2건"
+    ]
+   }
+  },
+  {
+   "t": "변수",
+   "c": "b",
+   "n": "미국 규제",
+   "d": "미국 정부가 우려 기업과의 거래를 제한하는 법, 명단은 아직 발표 전",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2025.96,
+      "25년 12월",
+      "법 제정"
+     ],
+     [
+      2026.45,
+      "26년 6월",
+      "우시앱텍, 다른 명단에"
+     ],
+     [
+      2026.96,
+      "26년 12월",
+      "명단 기한 넘김",
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "우시의 세계 ADC 위탁 매출 점유율",
+   "u": "%",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "우시",
+     [
+      2,
+      5,
+      10,
+      15,
+      22,
+      24
+     ]
+    ]
+   ],
+   "s": "2025년은 24% 이상"
+  },
+  {
+   "t": "rw",
+   "h": "우시 ADC 연매출과 세계 ADC 위탁 시장",
+   "u": "bil CNY",
+   "v": [
+    [
+     2020,
+     0.1
+    ],
+    [
+     2021,
+     0.31
+    ],
+    [
+     2022,
+     0.99
+    ],
+    [
+     2023,
+     2.1
+    ],
+    [
+     2024,
+     4.1
+    ],
+    [
+     2025,
+     5.9
+    ],
+    [
+     2026,
+     8.1,
+     1
+    ]
+   ],
+   "to": 2033,
+   "gr": [
+    35,
+    25
+   ],
+   "ref": [
+    [
+     77,
+     "30년 시장 전망",
+     "y"
+    ],
+    [
+     25,
+     "25년 시장 규모",
+     "x"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0824/2026082401213.pdf",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0424/2026042400906.pdf",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2023/1117/10971365/sehk23102900087.pdf",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2024/0429/2024042902904.pdf",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0324/2025032401212.pdf"
+ ],
+ "memo": "점유율은 2020년부터만 공개돼 6점(회사가 2021년에 사업을 합침). 2023·2024년 점유율(14.8·21.7%)은 회사 발표자료를 옮긴 검색 요약. 2030년 시장 11 bil USD는 상장서류의 조사기관 예측을 7.0위안으로 환산. 2025년 시장 25는 매출÷24% 자체 계산. 2026년 매출은 원화 전망 증가율로 환산. 명단 미발표는 26.12.20 보도 기준. 판매 2건 외에 공정검증 21건은 단계와 별도."
+}
