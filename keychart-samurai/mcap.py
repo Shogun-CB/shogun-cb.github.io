@@ -17,12 +17,13 @@ Y = "https://query1.finance.yahoo.com"
 UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Safari/537.36"
 EU = {"ABBN": "ABBN.SW", "ADS": "ADS.DE", "BANB": "BANB.SW", "ENR": "ENR.DE", "HM.B": "HM-B.ST", "IFX": "IFX.DE", "ITX": "ITX.MC", "LONN": "LONN.SW", "SIE": "SIE.DE"}
 KQ = {"196170"}
+BAD = {"eu:ABBN"}                             # 스위스프랑 시총을 달러로 읽어 틀린 곳
 W0 = date(2016, 12, 26)                       # 첫 주 월요일
 
 
 def sym(k):
     m, c = k.split(":")
-    return {"us": c.replace(".", "-"), "jp": c + ".T", "hk": c.lstrip("0").zfill(4) + ".HK", "kr": c + (".KQ" if c in KQ else ".KS"), "eu": EU.get(c), "y": c}[m]
+    return {"us": c.replace(".", "-"), "jp": c + ".T", "hk": c.lstrip("0").zfill(4) + ".HK", "kr": c + (".KQ" if c in KQ else ".KS"), "eu": EU.get(c), "y": {"ROG.SW": "RO.SW"}.get(c, c)}[m]
 
 
 class Stop(Exception):
@@ -88,7 +89,7 @@ def main():
     t = build.get(build.ES)
     i = t.index(">", t.index('<script id="payload"')) + 1
     d = json.loads(t[i:t.index("</script>", i)])
-    cap = {k: v["m"] * v["k"] for k, v in (d.get("ann") or {}).items() if v.get("m") and v.get("k")}      # 원
+    cap = {k: v["m"] * v["k"] for k, v in (d.get("ann") or {}).items() if v.get("m") and v.get("k") and k not in BAD}      # 원
     now = (date.today() - W0).days // 7
     done = 0
     for k in keys:
@@ -110,6 +111,10 @@ def main():
             return next((m[x] for x in range(i, max(-1, i - 6), -1) if x in m), None) or m[min(m, key=lambda x: abs(x - i))]
         for c in {"KRW", cur} - {"USD"} - set(fx):
             fx[c] = chart(c + "=X")[0]
+            for x in sorted(fx[c])[1:-1]:     # 한 주만 튄 틀린 환율
+                a, b = fx[c].get(x - 1), fx[c].get(x + 1)
+                if a and b and .9 < a / b < 1.1 and not .9 < fx[c][x] / a < 1.1:
+                    fx[c][x] = (a + b) / 2
         return at(fx["KRW"]) / (1 if cur == "USD" else at(fx[cur]))
     try:
         for k in need:
@@ -120,6 +125,16 @@ def main():
                     if a and b and .7 < a / b < 1.4 and not .4 < p[i] / a < 2.5:
                         p[i] = (a + b) / 2
                 last, L, c = max(p), SH.get(k), cap.get(k)
+                if k in S and not c:          # 옛 값은 두고 그 뒤 몇 주만 주가와 환율로 이어 붙인다
+                    i0, w = S[k]
+                    j = i0 + len(w) - 1
+                    if j not in p or not w[-1]:
+                        print("이을 주 없음", k)
+                        continue
+                    b = w[-1] / p[j] / rate(cur, j)
+                    w += [float(f"{b * p.get(i, p.get(i - 1, p[last])) * rate(cur, i):.4g}") for i in range(j + 1, last + 1)]
+                    new += 1
+                    continue
                 if not L or not c:
                     raw = shares(sym(k))
                     if not raw and not c:
