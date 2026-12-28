@@ -595,6 +595,96 @@ def ahead(rev, n, q):
 
 
 # ── 회사 하나 ──────────────────────────────────────────────────
+HOLD = json.loads((HERE / "info/holders.json").read_text(encoding="utf-8"))   # 어닝사무라이에 주주 표가 없는 회사
+WHO = json.loads((HERE / "info/who.json").read_text(encoding="utf-8"))        # 주주 이름: [화면 이름, 누구인지]
+
+
+def info(c, d, out, root):
+    """화면 맨 위 기본정보: 시가총액, 직전~차차기년도 실적과 PER·PBR·PSR, 주요 주주, 분기 GPM·OPM. 셈은 어닝사무라이 상세창과 같음"""
+    k, n = c["k"], out["n"]
+    F, fin, o = d["ann"].get(k), d["fin"][k], {}
+    if F and F.get("y"):
+        m, K = (out.get("px") or {}).get("cap") or F.get("m"), F["k"]
+        if not m:
+            cap = next((x[11] for x in d["rows"] if f"{x[9]}:{x[1]}" == k and x[11]), None)
+            m = cap * 1e9 * d["rates"]["KRW"] / K if cap else None
+        y = [[*x] for x in F["y"][:2]]
+        a, b = y[0], y[1] if len(y) > 1 else None
+        shares = F["m"] / F["p"] if F.get("p") and F.get("m") else b[3] / b[4] if b and b[3] and b[4] else None
+        base, off = (b[0], 0) if b else (a[0], 1)
+        end = lambda j: f"{int(base[:4]) + j}{base[4:]}"
+        mo = lambda x: int(x[:4]) * 12 + int(x[5:7])
+        col = [[a[0], a[1], a[2], a[3]], [b[0], b[1], b[2], b[3]] if b else [end(1), None, None, None]]
+        for j in (1, 2):
+            e = end(j + off)
+            eps = F["n"][1] if j == 1 and F.get("n") else None
+            if eps is None:
+                eps = next((q[1] for q in F.get("q") or [] if abs(mo(q[0]) - mo(e)) <= 1), None)
+            col.append([e, F["n"][0] if j == 1 and F.get("n") else None, None, eps * shares if eps is not None and shares else None])
+        G = (d.get("fcst") or {}).get(k)
+        if G and G.get("end") and G["end"][:7] == col[1][0][:7]:
+            for i, x in ((1, "rev"), (2, "opi"), (3, "ni")):
+                if col[1][i] is None:
+                    col[1][i] = G.get(x)
+        for x in F.get("b") or []:
+            q = next((q for q in col[1:] if int(q[0][:4]) == x[0]), None)
+            if q:
+                for i in (1, 2, 3):
+                    if x[i] is not None and (q is not col[1] or q[i] is None):
+                        q[i] = x[i]
+        eq, pbr = F.get("e"), []
+        for j, q in enumerate(col):                         # 앞날 자본 = 지금 자본 + 예상 순이익
+            if j:
+                eq = eq + q[3] if eq and q[3] is not None else None
+            pbr.append(m / eq if m and eq and eq > 0 else None)
+        won = lambda v: None if v is None else round(v * K / 1e8)
+        rt = lambda v: None if v is None else round(v, 1)
+        rows = [["매출", [won(q[1]) for q in col]], ["영업이익", [won(q[2]) for q in col]], ["순이익", [won(q[3]) for q in col]]]
+        if m:
+            rows += [["PER", [None if q[3] is None else "적자" if q[3] <= 0 else rt(m / q[3]) for q in col]], ["PBR", [rt(v) for v in pbr]],
+                     ["PSR", [rt(m / q[1]) if q[1] else None for q in col]]]
+            o["cap"] = round(m * K / 1e8)
+        w = max(i for i in range(4) if any(x[1][i] is not None for x in rows)) + 1
+        o["y"] = [q[0][2:7].replace("-", ".") for q in col[:w]]
+        o["r"] = [[a, v[:w]] for a, v in rows if any(x is not None for x in v[:w])]
+    H = (d.get("holders") or {}).get(k)
+    H = H if H and H.get("rows") else HOLD.get(k)
+    if H:
+        L = []
+        for x in H["rows"]:
+            nm, sub = x["n"], x.get("s")
+            if nm in WHO:
+                nm, sub = WHO[nm][0], sub or WHO[nm][1]
+            elif (q := re.match(r"(.+?)\((.+)\)(.*)$", nm)):
+                nm, sub = q[1] + q[3], sub or q[2].replace("·", ", ").replace("CEO", "대표").replace("공동창업자", "공동 창업자")
+            if nm == "창업자 일가" and root:
+                sub = (root.get("mp") or next((p for p in root["pp"] if "창업" in p["r"]), {"n": ""}))["n"]
+            if x["p"] < 1 and L:                        # 1%가 안 되는 줄은 창업자·경영진이 따로 없을 때만
+                if not x.get("f") or H.get("mg"):
+                    continue
+            sub = re.sub(r" 겸 CEO|·?CEO|, CEO", lambda q: "대표" if q.start() == 0 else ", 대표", sub or "")
+            L.append([nm, sub, x["p"], "신규" if x.get("new") else x.get("d"), int(bool(x.get("f"))), x.get("v")])
+        g = H.get("mg") or {}
+        o["h"] = L[:5 if g.get("p") else 6]
+        if g.get("p"):
+            o["mg"] = [g["p"], g.get("n")]
+        o["ha"] = H["asof"][2:7].replace("-", ".")
+    op, rv = line([p for p in fin["points"] if qn(p[0]) is not None], 2, n), out["rev"]
+    s = (out.get("deep") or {}).get("s") or {}
+    o["o"] = s["opm"][:n] if s.get("opm") and len([v for v in s["opm"] if v is not None]) >= len([v for v in op if v is not None]) else [round(a / b * 100, 1) if a is not None and b else None for a, b in zip(op, rv)]
+    g = fin.get("gpm")
+    if g:
+        v = [None] * n
+        for i, ch in enumerate(g[1], qn(g[0])):
+            if ch != "." and 0 <= i < n:
+                v[i] = (ord(ch) - 0x400) / 2
+        o["g"] = v
+    f = HERE / f"ev/{k.replace(':', '-')}.json"         # 주가 차트에 표시할 큰 사건
+    if f.exists():
+        o["ev"] = json.loads(f.read_text(encoding="utf-8"))
+    return o
+
+
 def company(c, d, px, inv, names, capex, today, old=None):
     global YR
     YR = 2 if c.get("half") else 4
@@ -673,6 +763,7 @@ def company(c, d, px, inv, names, capex, today, old=None):
             out["deep"]["mk1"] = {x: v for x, v in json.loads((HERE / f"mk1/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x != "src"}
         if (HERE / f"base/{k.replace(':', '-')}.json").exists():   # 사업의 핵심·경쟁·성장 방향
             out["deep"]["base"] = json.loads((HERE / f"base/{k.replace(':', '-')}.json").read_text(encoding="utf-8"))
+        out["deep"]["inf"] = info(c, d, out, out["deep"].get("root"))
     return out
 
 
