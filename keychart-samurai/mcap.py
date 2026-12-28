@@ -23,7 +23,7 @@ W0 = date(2016, 12, 26)                       # 첫 주 월요일
 
 def sym(k):
     m, c = k.split(":")
-    return {"us": c.replace(".", "-"), "jp": c + ".T", "hk": c.lstrip("0").zfill(4) + ".HK", "kr": c + (".KQ" if c in KQ else ".KS"), "eu": EU.get(c), "y": {"ROG.SW": "RO.SW"}.get(c, c)}[m]
+    return {"us": c.replace(".", "-"), "jp": c + ".T", "tw": c + ".TW", "hk": c.lstrip("0").zfill(4) + ".HK", "kr": c + (".KQ" if c in KQ else ".KS"), "eu": EU.get(c), "y": {"ROG.SW": "RO.SW"}.get(c, c)}[m]
 
 
 class Stop(Exception):
@@ -80,7 +80,27 @@ def shares(s):
     return norm(sorted(a.items()))
 
 
+def taiwan():
+    """대만 회사의 어제 종가를 data/tw.json 에 (어닝사무라이 주가 표와 같은 칸)"""
+    f = HERE / "data/tw.json"
+    T = json.loads(f.read_text()) if f.exists() else {}
+    for k in [c["k"] for c in json.loads((HERE / "companies.json").read_text(encoding="utf-8")) if c["k"].startswith("tw:")]:
+        try:
+            r = get(f"{Y}/v8/finance/chart/{sym(k)}?range=1y&interval=1d")["chart"]["result"][0]
+            L = [((date(1970, 1, 1) + timedelta(seconds=t + 28800)).isoformat(), c) for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if c]
+            v = [c for _, c in L]
+            ch = lambda n: round((v[-1] / v[max(0, len(v) - 1 - n)] - 1) * 100, 1)
+            T[k] = [L[-1][0], round(v[-1], 2), ch(21), ch(63), ch(9999), ch(126), 0, round((1 - v[-1] / max(v)) * 100, 1), 0]
+        except Stop:
+            print("야후가 막아 대만 주가를 못 받음")
+            break
+        except Exception as e:
+            print("못 받음", k, repr(e)[:90])
+    f.write_text(json.dumps(T, separators=(",", ":")))
+
+
 def main():
+    taiwan()
     P = json.loads((HERE / "mcap/peers.json").read_text())
     SH = json.loads((HERE / "mcap/sh.json").read_text())
     f = HERE / "data/mcap.json"

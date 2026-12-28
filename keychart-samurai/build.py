@@ -82,6 +82,25 @@ def load_px(keys):
     return {k: v for p in parts for k, v in p.items() if k in keys}
 
 
+PCUR = {"jp": "JPY", "us": "USD", "hk": "HKD", "tw": "TWD"}      # 주가 통화
+
+
+def taiwan(d, px, keys):
+    """대만 회사는 어닝사무라이에 없어 tw/회사.json(공시로 채운 실적·예상)을 쓴다. 주가는 mcap.py 가 받아 둔 data/tw.json"""
+    P, C = read_json("data/tw.json", {}), {}
+    for k in sorted(k for k in keys if k.startswith("tw:")):
+        x = read_json(f"tw/{k[3:]}.json", None)
+        if not x:
+            continue
+        d["fin"][k], a = x["fin"], {**x["ann"], "k": d["rates"]["KRW"] / d["rates"][x["fin"]["cur"]]}
+        d["ann"][k], C[k] = a, x.get("cons")
+        for y in x.get("days", []):
+            d["rows"].append([y, k[3:], x["name"], *[""] * 6, "tw", "", None])
+        if k in P:
+            px[k] = P[k]
+    return C
+
+
 # ── 분기 ───────────────────────────────────────────────────────
 B0 = 16                                  # 모든 분기 배열의 첫 칸 = 2016년 1분기
 YR = 4                                   # 한 해에 몇 번 실적을 내나. 반기만 내는 홍콩 회사는 2 (companies.json 의 "half")
@@ -434,7 +453,7 @@ def lanes(k, e, b, d, today):
         v = t0.get(ql(i), ttm(ni, i)) if i >= 0 else ttm(ni, i)
         if v is not None and shares(i):
             eps[i] = v / shares(i)
-    px_cur = {"jp": "JPY", "us": "USD", "hk": "HKD"}[k[:2]]
+    px_cur = PCUR[k[:2]]
     def fx(i, cur):
         if cur == px_cur:
             return 1
@@ -515,7 +534,7 @@ def market(k, o, d, dates, px, est, eps, today):
         kind, L, W = lanes(k, e, eps.get(k), d, today)
         out = {"w0": e["w0"], "w": e["w"], "rx": react(e, done)[-12:], "kind": kind, "e": L, "m": W}
         fc = d["fin"][k]["cur"]                              # 1년 뒤 결산의 예상 이익으로 본 PER
-        r = d["fx"].get(fc) if fc != {"jp": "JPY", "us": "USD", "hk": "HKD"}[k[:2]] else None
+        r = d["fx"].get(fc) if fc != PCUR[k[:2]] else None
         r = (r[max(r)] if r else 1) / (7.8 if k[:2] == "hk" and fc != "HKD" else 1)
         v = per_next(d["ann"].get(k), [0, e["d"][-1][1]], today, r)
         v = v and {"us:TSM": v / 5, "hk:06160": v * d["fx"]["CNY"][max(d["fx"]["CNY"])]}.get(k, v)   # 예탁증서 5주, 위안 기준
@@ -642,7 +661,7 @@ def info(c, d, out, root):
         rt = lambda v: None if v is None else round(v, 1)
         rows = [["매출", [won(q[1]) for q in col]], ["영업이익", [won(q[2]) for q in col]], ["순이익", [won(q[3]) for q in col]]]
         if m:
-            rows += [] if F.get("noper") else [["PER", [None if q[3] is None else "적자" if q[3] <= 0 else rt(m / q[3]) for q in col]], ["PBR", [rt(v) for v in pbr]],
+            rows += [["PSR", [rt(m / q[1]) if q[1] else None for q in col]]] if F.get("psr") else [] if F.get("noper") else [["PER", [None if q[3] is None else "적자" if q[3] <= 0 else rt(m / q[3]) for q in col]], ["PBR", [rt(v) for v in pbr]],
                      ["PSR", [rt(m / q[1]) if q[1] else None for q in col]]]
             o["cap"] = round(m * K / 1e8)
         w = max(i for i in range(4) if any(x[1][i] is not None for x in rows)) + 1
@@ -858,6 +877,7 @@ def main():
     today = datetime.now(KST).date().isoformat()
     more = {p[0] for v in read_json("mcap/peers.json", {}).values() for p in v}
     d, px = load_es(keys | PEERS | more), load_px(keys | PEERS)
+    twc = taiwan(d, px, keys | more)
     for k, x in read_json("info/fix.json", {}).items():      # 원자료의 연간 칸이 틀린 회사. 원자료의 직전 결산이 "was" 와 달라지면 저절로 꺼진다
         F = d["ann"].get(k)
         if k in keys and (F["y"][0][0] if F and F.get("y") else None) == x["was"]:
@@ -899,6 +919,8 @@ def main():
     except Exception as e:
         nq = {}
         print("! 매출 전망", e)
+    nq.update({k: v for k, v in twc.items() if v})
+    nq.update({k: x["cons"] for k, x in read_json("info/fix.json", {}).items() if x.get("cons") and (d["ann"].get(k) or {}).get("fixed")})
     prev = {c["k"]: c for c in read_json("data/site.json", {}).get("cos", [])}
     cos, bad = [], 0
     for c in cfg:

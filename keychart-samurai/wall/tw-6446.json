@@ -1,0 +1,165 @@
+{
+ "h": "2주 주사 인터페론을 따라 만들기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "값싼 알약",
+   "d": "환자 대부분은 먼저 복제 알약과 사혈로 치료",
+   "g": {
+    "t": "br",
+    "h": "미국 1년 약값, 할인 전 정가",
+    "r": [
+     [
+      "베스레미",
+      27.1,
+      "27만 달러",
+      "y"
+     ],
+     [
+      "밈릴로",
+      21.8,
+      "22만 달러",
+      "b"
+     ],
+     [
+      "하이드록시유레아",
+      0.3,
+      "수백 달러",
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "2주 가는 인터페론",
+   "d": "단백질의 한 자리에만 긴 사슬을 붙여 약효를 2주로 늘림",
+   "g": {
+    "t": "sv",
+    "h": 170,
+    "g": "<text x='6' y='34' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='start'>베스레미</text><rect x='180' y='16' width='16' height='24' fill='#FFCB05'/><text x='594' y='34' fill='#fff' font-size='22' font-weight='800' text-anchor='end'></text><text x='6' y='78' fill='#5B9BD5' font-size='22' font-weight='800' text-anchor='start'>밈릴로</text><rect x='180' y='60' width='16' height='24' fill='#5B9BD5'/><rect x='383' y='60' width='16' height='24' fill='#5B9BD5'/><text x='594' y='78' fill='#fff' font-size='22' font-weight='800' text-anchor='end'></text><text x='6' y='122' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='start'>먹는 알약</text><rect x='180' y='104' width='9' height='24' fill='#8A97A3'/><rect x='209' y='104' width='9' height='24' fill='#8A97A3'/><rect x='238' y='104' width='9' height='24' fill='#8A97A3'/><rect x='267' y='104' width='9' height='24' fill='#8A97A3'/><rect x='296' y='104' width='9' height='24' fill='#8A97A3'/><rect x='325' y='104' width='9' height='24' fill='#8A97A3'/><rect x='354' y='104' width='9' height='24' fill='#8A97A3'/><rect x='383' y='104' width='9' height='24' fill='#8A97A3'/><rect x='412' y='104' width='9' height='24' fill='#8A97A3'/><rect x='441' y='104' width='9' height='24' fill='#8A97A3'/><rect x='470' y='104' width='9' height='24' fill='#8A97A3'/><rect x='499' y='104' width='9' height='24' fill='#8A97A3'/><rect x='528' y='104' width='9' height='24' fill='#8A97A3'/><rect x='557' y='104' width='9' height='24' fill='#8A97A3'/><text x='594' y='122' fill='#fff' font-size='22' font-weight='800' text-anchor='end'></text><text x='180' y='160' fill='#fff' font-size='22' font-weight='800' text-anchor='start'>첫날</text><text x='594' y='160' fill='#fff' font-size='22' font-weight='800' text-anchor='end'>2주</text>"
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "p",
+   "n": "허가와 독점 기간",
+   "d": "혈소판증가증은 희귀약으로 지정돼 미국에서 7년 독점",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2021.9,
+      "21년 11월",
+      "첫 번째 병 허가"
+     ],
+     [
+      2026.7,
+      "26년 8월",
+      "두 번째 병 허가",
+      1
+     ]
+    ],
+    "b": [
+     [
+      2026.7,
+      2033.7,
+      "두 번째 병 7년 독점",
+      "g"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "환자를 모은 임상",
+   "d": "희귀병 환자를 모아 병마다 비교 임상을 다시 해야 함",
+   "g": {
+    "t": "st",
+    "s": [
+     "2009|첫 임상",
+     "2019|유럽 허가",
+     "2021|미국 허가",
+     "2026|둘째 병 허가"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "g",
+   "n": "다른 방식의 새 약",
+   "d": "인터페론이 아닌 약이 같은 환자를 두고 경쟁",
+   "g": {
+    "t": "nt",
+    "c": "같은 환자|혈액내과",
+    "s": [
+     "밈릴로|다케다",
+     "자카피|인사이트",
+     "새 항체|인사이트"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "파마에센티아 연매출, 달러 환산",
+   "u": "mil USD",
+   "v": [
+    [
+     2021,
+     23.6
+    ],
+    [
+     2022,
+     95.7
+    ],
+    [
+     2023,
+     163.5
+    ],
+    [
+     2024,
+     302.5
+    ],
+    [
+     2025,
+     504.2
+    ],
+    [
+     2026,
+     885,
+     1
+    ]
+   ],
+   "to": 2030,
+   "gr": [
+    57,
+    30
+   ],
+   "ref": [
+    [
+     3093,
+     "자카피 25년",
+     "b"
+    ],
+    [
+     1000,
+     "회사 목표",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://us.pharmaessentia.com/state-pricing-notification/",
+  "https://news.gbimonthly.com/tw/invest/show.php?num=81170",
+  "https://udn.com/news/story/7241/9763958",
+  "https://mopsov.twse.com.tw/nas/STR/644620260812E001.pdf"
+ ],
+ "memo": "2026년은 1~3분기 실제와 4Q26 증권사 예상의 합. 특허 만료는 조사기관 글이 2034년으로 적었으나 특허 문서로 확인하지 못해 화면에 넣지 않음. 자카피 매출은 골수섬유증·이식 합병증 포함."
+}

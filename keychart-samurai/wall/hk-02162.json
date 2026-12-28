@@ -1,0 +1,131 @@
+{
+ "h": "캉웨다와 같은 표적 약이 늘어나는 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "공격할 표적",
+   "d": "같은 수용체를 막는 약을 중국 회사 5곳 이상이 허가 신청",
+   "g": {
+    "t": "nt",
+    "c": "같은 표적|IL-4 수용체",
+    "s": [
+     "듀피젠트|사노피",
+     "카타이치바트|삼생국건",
+     "텔리치바트|지샹진타이",
+     "만도치바트|아케소",
+     "!캉웨다|키메드"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "먼저 받은 허가",
+   "d": "국산 경쟁 약보다 2년 넘게 먼저 허가받아 병원에 들어감",
+   "g": {
+    "t": "sv",
+    "h": 190,
+    "g": "<path d='M20 150H580' stroke='#8A97A3' stroke-width='3' fill='none'/><text x='40' y='180' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>24년</text><text x='215' y='180' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>25년</text><text x='390' y='180' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>26년</text><text x='555' y='180' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>27년</text><rect x='160' y='40' width='420' height='38' fill='#ED7D31'/><text x='370' y='67' fill='#0f1419' font-size='23' font-weight='800' text-anchor='middle'>캉웨다 판매, 병원 2,200곳</text><text x='150' y='67' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='end'>24.9 허가</text><rect x='410' y='94' width='170' height='38' fill='none' stroke='#8A97A3' stroke-width='3' stroke-dasharray='8 6'/><text x='495' y='121' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>허가 심사</text><text x='400' y='121' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='end'>국산 경쟁 약, 26.2 신청</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "병별 임상",
+   "d": "병마다 따로 3상을 마쳐야 하는 규제, 캉웨다는 5개 완료",
+   "g": {
+    "t": "st",
+    "s": [
+     "아토피|24.9",
+     "콧속 물혹|24.12",
+     "비염|25.2",
+     "청소년|26.10",
+     "!결절성 양진|26.12"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "보험·필수약",
+   "d": "26년 9월부터 공공병원이 먼저 써야 하는 필수의약품",
+   "g": {
+    "t": "fw",
+    "s": [
+     "보험 적용|26년 1월",
+     "필수약 시행|26년 9월",
+     "!병원 2,200곳|26년 9월"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "y",
+   "n": "값 차이",
+   "d": "국산 약이 허가받으면 보험 협상에서 다시 값 경쟁",
+   "g": {
+    "t": "gr",
+    "s": [
+     "듀피젠트보다|31% 낮은 값",
+     "26년 1월에|이미 43% 인하",
+     "!국산 약 허가 뒤|다시 협상"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "키메드 연매출과 듀피젠트 중국 매출",
+   "u": "mil CNY",
+   "v": [
+    [
+     2021,
+     110
+    ],
+    [
+     2022,
+     100
+    ],
+    [
+     2023,
+     354
+    ],
+    [
+     2024,
+     428
+    ],
+    [
+     2025,
+     716
+    ],
+    [
+     2026,
+     1120,
+     1
+    ]
+   ],
+   "to": 2030,
+   "gr": [
+    30,
+    15
+   ],
+   "ref": [
+    [
+     1841,
+     "듀피젠트 24년",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0922/2026092200562.pdf",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1016/2026101600041.pdf",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/1227/2026122700133.pdf",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0429/2026042901166.pdf"
+ ],
+ "memo": "특허 만료 연도는 공시에서 확인하지 못해 넣지 않음. 26년 매출 1,120은 궈투증권 예상. 듀피젠트 중국 24년 매출은 병원 조사기관 집계를 인용한 기사. 키메드 매출에는 기술수출 수입 포함."
+}

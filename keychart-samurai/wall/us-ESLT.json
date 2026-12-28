@@ -1,0 +1,218 @@
+{
+ "h": "로켓포를 산 나라가 회사를 바꾸기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "일반 155밀리 포탄",
+   "d": "규격이 같아 여러 나라 회사가 생산, 가격과 납기로 경쟁",
+   "g": {
+    "t": "gr",
+    "s": [
+     "라인메탈",
+     "비에이이",
+     "케이엔디에스",
+     "풍산"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "발사대에 묶인 로켓",
+   "d": "발사대를 도입한 군은 훈련과 정비를 여기에 맞추고 로켓을 계속 구매",
+   "g": {
+    "t": "sv",
+    "h": 206,
+    "g": "<text x='6' y='26' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='start'>한 발사대에서 쏘는 로켓과 사거리</text><rect x='6' y='44' width='150' height='150' fill='#1f2933' stroke='#FFCB05' stroke-width='3'/><text x='81' y='112' fill='#fff' font-size='24' font-weight='800' text-anchor='middle'>발사대</text><text x='81' y='142' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='middle'>트럭 1대</text><path d='M156 66H176M156 119H176M156 172H176' stroke='#fff' stroke-width='3'/><rect x='180' y='48' width='110' height='36' fill='#6FB59A'/><text x='300' y='74' fill='#fff' font-size='22' font-weight='800' text-anchor='start'>중거리형 80킬로</text><rect x='180' y='101' width='206' height='36' fill='#FFCB05'/><text x='396' y='127' fill='#fff' font-size='22' font-weight='800' text-anchor='start'>엑스트라 150킬로</text><rect x='180' y='154' width='412' height='36' fill='#5B9BD5'/><text x='386' y='180' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>프레데터 호크 300킬로</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "y",
+   "n": "이스라엘군과 개발",
+   "d": "국방부 개발비로 만든 장비를 군이 먼저 쓰고, 그다음 수출",
+   "g": {
+    "t": "fw",
+    "s": [
+     "국방부 개발비",
+     "군 시험",
+     "!2025년 12월|방공 레이저 인도",
+     "수출"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "현지 공장",
+   "d": "유럽은 자기 나라 생산을 요구, 공장과 허가에 몇 년 필요",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2026.96,
+      "26년 12월",
+      "독일 계약",
+      1
+     ],
+     [
+      2029.2,
+      "2029년",
+      "독일 양산"
+     ]
+    ],
+    "b": [
+     [
+      2027.0,
+      2030.9,
+      "이스라엘산 납품 계약 4년",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "이스라엘산 거부",
+   "d": "정치 때문에 계약을 취소하거나 입찰에서 빼는 나라가 존재",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2023.4,
+      "2023년",
+      "네덜란드 구매"
+     ],
+     [
+      2025.4,
+      "2025년",
+      "스페인 취소",
+      1
+     ],
+     [
+      2026.96,
+      "26년 12월",
+      "독일 구매"
+     ]
+    ],
+    "b": []
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "수주잔고 ÷ 최근 1년 매출",
+   "u": "배",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "26.9"
+   ],
+   "L": [
+    [
+     "엘빗 시스템즈",
+     [
+      2.6,
+      2.2,
+      2.4,
+      2.6,
+      2.7,
+      3.0,
+      3.3,
+      3.5,
+      3.7
+     ]
+    ]
+   ],
+   "s": "3.7배는 지금 매출로 3.7년치 일감. 독일 계약 4.9 bil USD는 빠진 값"
+  },
+  {
+   "t": "rw",
+   "h": "엘빗 연매출과 라인메탈",
+   "u": "bil USD",
+   "v": [
+    [
+     2016,
+     3.3
+    ],
+    [
+     2017,
+     3.4
+    ],
+    [
+     2018,
+     3.7
+    ],
+    [
+     2019,
+     4.5
+    ],
+    [
+     2020,
+     4.7
+    ],
+    [
+     2021,
+     5.3
+    ],
+    [
+     2022,
+     5.5
+    ],
+    [
+     2023,
+     6.0
+    ],
+    [
+     2024,
+     6.8
+    ],
+    [
+     2025,
+     7.9
+    ],
+    [
+     2026,
+     9.2,
+     1
+    ],
+    [
+     2027,
+     10.7,
+     1
+    ]
+   ],
+   "to": 2032,
+   "gr": [
+    17,
+    10
+   ],
+   "ref": [
+    [
+     14.5,
+     "라인메탈 26년 전망",
+     "b"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://thedefensepost.com/2026/12/20/extra-missile-elbits-long-range-artillery-rocket-explained/",
+  "https://www.edrmagazine.eu/elbit-systems-awarded-contracts-totaling-approximately-5-billion-to-supply-surface-to-surface-missiles-to-the-german-armed-forces-and-establish-a-missile-production-line-in-germany",
+  "https://defense-update.com/20261217_europuls.html",
+  "https://www.israeldefense.co.il/en/node/67302"
+ ],
+ "memo": "라인메탈 2026년 매출 전망 13.2 bil EUR(2026-11-05 발표)를 12월 독일 계약에 쓰인 환율 1.095로 환산한 약 14.5 bil USD. 프레데터 호크 300km 는 회사 제품 설명."
+}
