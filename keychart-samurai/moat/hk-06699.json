@@ -58,6 +58,16 @@
    "h": "투명장치 매출 YoY, 엔젤얼라인과 얼라인",
    "u": "%",
    "x": [
+    "1H18",
+    "2H18",
+    "1H19",
+    "2H19",
+    "1H20",
+    "2H20",
+    "1H21",
+    "2H21",
+    "1H22",
+    "2H22",
     "1H23",
     "2H23",
     "1H24",
@@ -70,6 +80,16 @@
     [
      "엔젤얼라인",
      [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      -8,
       0,
       21,
       43,
@@ -82,6 +102,16 @@
     [
      "얼라인",
      [
+      36,
+      null,
+      18,
+      21,
+      -19,
+      25,
+      104,
+      25,
+      1,
+      -11,
       1,
       8,
       2,
@@ -92,7 +122,7 @@
      ]
     ]
    ],
-   "s": ""
+   "s": "엔젤얼라인은 상장 뒤부터, 달러 환산"
   }
  ],
  "h": "200만 건을 옮겨 본 설계, 얼라인의 절반 값",
@@ -123,7 +153,9 @@
   "https://news.qq.com/rain/a/20260729A02MG000",
   "https://finance.sina.com.cn/jjxw/2026-07-16/doc-inihyqhe4471163.shtml",
   "https://finance.eastmoney.com/a/202609013861226010.html",
-  "https://investor.aligntech.com/news-releases/news-release-details/align-technology-announces-third-quarter-2022-financial-results"
+  "https://investor.aligntech.com/news-releases/news-release-details/align-technology-announces-third-quarter-2022-financial-results",
+  "https://www.sec.gov/Archives/edgar/data/1097149/000109714923000013/algn-20221231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1097149/000109714921000007/algn-20201231.htm"
  ],
  "fig": [
   {
@@ -197,5 +229,49 @@
    ],
    "w": 110
   }
+ ],
+ "fx": [
+  [
+   "g",
+   "중국 투명교정 케이스 급증",
+   2020.5,
+   2021.5
+  ],
+  [
+   "o",
+   "상하이 봉쇄로 케이스 감소",
+   2022.0,
+   2022.75
+  ],
+  [
+   "o",
+   "중국 대량구매, 낙찰가 24% 인하",
+   2023.0,
+   2029.0
+  ],
+  [
+   "g",
+   "유럽·브라질·호주 케이스 43% 증가",
+   2023.5,
+   2029.0
+  ],
+  [
+   "o",
+   "유럽 17개국 일부 기능 판매 금지",
+   2026.75,
+   2028.0
+  ],
+  [
+   "g",
+   "신소재·어린이용 새 장치 6종",
+   2027.0,
+   2029.0
+  ],
+  [
+   "o",
+   "얼라인 특허 소송, 미국 판매 위험",
+   2027.25,
+   2029.0
+  ]
  ]
 }

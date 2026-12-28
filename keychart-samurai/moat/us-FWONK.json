@@ -98,6 +98,9 @@
     "2017",
     "2018",
     "2019",
+    "2020",
+    "2021",
+    "2022",
     "2023",
     "2024",
     "2025",
@@ -110,6 +113,9 @@
       407,
       409,
       416,
+      null,
+      269,
+      570,
       600,
       650,
       675,
@@ -117,7 +123,7 @@
      ]
     ]
    ],
-   "s": "",
+   "s": "2020년은 무관중 경기라 제외",
    "k": "bar",
    "lo": 0
   }
@@ -149,7 +155,9 @@
   "https://www.sec.gov/Archives/edgar/data/1560385/000110465926020653/lmca-20251231x10k.htm",
   "https://www.sec.gov/Archives/edgar/data/1560385/000155837025001830/lmca-20241231x10k.htm",
   "https://www.sec.gov/Archives/edgar/data/1560385/000155837019001329/lmca-20181231x10k.htm",
-  "https://www.sec.gov/Archives/edgar/data/1560385/000110465926123344/lmca-20260930x10q.htm"
+  "https://www.sec.gov/Archives/edgar/data/1560385/000110465926123344/lmca-20260930x10q.htm",
+  "https://www.formula1.com/en/latest/article/formula-1-announces-tv-race-attendance-and-digital-audience-figures-for-2021.1YDpVJIOHGNuok907sWcKW",
+  "https://gpdestinations.com/formula-1-confirms-total-attendance-of-5-7-million-in-2022/"
  ],
  "fig": [
   {
@@ -246,5 +254,49 @@
    ],
    "w": 110
   }
+ ],
+ "fx": [
+  [
+   "o",
+   "코로나로 경주와 관중 중단",
+   2020.0,
+   2021.25
+  ],
+  [
+   "g",
+   "경주 재개와 넷플릭스 팬 증가",
+   2021.25,
+   2022.75
+  ],
+  [
+   "g",
+   "라스베이거스 대회 직접 개최",
+   2023.75,
+   2024.75
+  ],
+  [
+   "g",
+   "오토바이 경주 모토GP 인수",
+   2025.5,
+   2026.5
+  ],
+  [
+   "g",
+   "루이비통 모회사 등 대형 후원 계약",
+   2025.0,
+   2029.0
+  ],
+  [
+   "o",
+   "중동 대회 두 곳 취소",
+   2026.25,
+   2027.0
+  ],
+  [
+   "o",
+   "한 해 24번이 한계인 경주 수",
+   2024.0,
+   2029.0
+  ]
  ]
 }

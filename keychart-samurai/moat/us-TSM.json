@@ -60,9 +60,24 @@
  ],
  "p": [
   {
-   "h": "위탁생산 점유율, TSMC과 삼성전자",
+   "h": "위탁생산 점유율, TSMC·삼성전자·중국 SMIC·대만 UMC",
    "u": "%",
    "x": [
+    "1Q21",
+    "2Q21",
+    "3Q21",
+    "4Q21",
+    "1Q22",
+    "2Q22",
+    "3Q22",
+    "4Q22",
+    "1Q23",
+    "2Q23",
+    "3Q23",
+    "4Q23",
+    "1Q24",
+    "2Q24",
+    "3Q24",
     "4Q24",
     "1Q25",
     "2Q25",
@@ -76,6 +91,21 @@
     [
      "TSMC",
      [
+      55,
+      53,
+      53,
+      52,
+      54,
+      53,
+      56,
+      59,
+      60,
+      56,
+      58,
+      61,
+      62,
+      62,
+      65,
       67,
       68,
       70,
@@ -89,6 +119,21 @@
     [
      "삼성전자",
      [
+      17,
+      17,
+      17,
+      18,
+      16,
+      17,
+      16,
+      16,
+      10,
+      12,
+      12,
+      11,
+      11,
+      12,
+      9,
       8,
       8,
       7,
@@ -98,9 +143,65 @@
       6,
       5
      ]
+    ],
+    [
+     "중국 SMIC",
+     [
+      5,
+      5,
+      5,
+      5,
+      6,
+      6,
+      5,
+      5,
+      5,
+      6,
+      5,
+      5,
+      6,
+      6,
+      6,
+      6,
+      6,
+      5,
+      5,
+      5,
+      5,
+      5,
+      5
+     ]
+    ],
+    [
+     "대만 UMC",
+     [
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      7,
+      6,
+      6,
+      7,
+      6,
+      5,
+      6,
+      5,
+      5,
+      5,
+      5,
+      4,
+      4,
+      4,
+      4,
+      4,
+      4
+     ]
     ]
    ],
-   "s": ""
+   "s": "삼성전자 2022년까지는 자체 칩 매출 포함"
   },
   {
    "h": "칩 위탁생산 3사 GPM",
@@ -205,7 +306,19 @@
  "src": [
   "대만 공시 재무제표 2330·2303",
   "SEC EDGAR 글로벌파운드리 20-F",
-  "StockNow NYSE:TSM 2026-04-16·2026-10-15 실적 발표"
+  "StockNow NYSE:TSM 2026-04-16·2026-10-15 실적 발표",
+  "https://www.trendforce.com/presscenter/news/20210831-10914.html",
+  "https://www.trendforce.com/presscenter/news/20220314-11159.html",
+  "https://www.trendforce.com/presscenter/news/20220927-11398.html",
+  "https://www.trendforce.com/presscenter/news/20230313-11612.html",
+  "https://www.trendforce.com/presscenter/news/20230905-11827.html",
+  "https://www.trendforce.com/presscenter/news/20240312-12072.html",
+  "https://www.trendforce.com/presscenter/news/20240902-12279.html",
+  "https://www.trendforce.com/presscenter/news/20250310-12510.html",
+  "https://www.trendforce.com/presscenter/news/20250901-12691.html",
+  "https://www.trendforce.com/presscenter/news/20260312-12965.html",
+  "https://www.trendforce.com/presscenter/news/20260909-13225.html",
+  "https://www.trendforce.com/presscenter/news/20261210-13349.html"
  ],
  "fig": [
   {
@@ -321,5 +434,49 @@
     }
    ]
   }
+ ],
+ "fx": [
+  [
+   "g",
+   "5세대폰용 7나노 칩 수요",
+   2019.75,
+   2021
+  ],
+  [
+   "g",
+   "세계 칩 부족",
+   2020.75,
+   2022.75
+  ],
+  [
+   "o",
+   "휴대폰·PC 칩 재고 조정",
+   2022.75,
+   2023.95
+  ],
+  [
+   "g",
+   "엔비디아·구글 AI 칩 주문",
+   2023.75,
+   2028
+  ],
+  [
+   "g",
+   "비싼 2나노 칩 양산",
+   2026.25,
+   2028
+  ],
+  [
+   "g",
+   "해마다 오르는 웨이퍼 값",
+   2024,
+   2028
+  ],
+  [
+   "o",
+   "생산 장비 부족에 묶인 증설",
+   2026.25,
+   2028
+  ]
  ]
 }

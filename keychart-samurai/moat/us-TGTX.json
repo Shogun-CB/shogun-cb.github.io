@@ -135,6 +135,9 @@
    "h": "다발경화증 약 매출 YoY, 브리움비와 케심프타",
    "u": "%",
    "x": [
+    "1Q24",
+    "2Q24",
+    "3Q24",
     "4Q24",
     "1Q25",
     "2Q25",
@@ -148,6 +151,9 @@
     [
      "브리움비",
      [
+      null,
+      null,
+      232,
       160,
       137,
       91,
@@ -161,18 +167,21 @@
     [
      "케심프타",
      [
+      66,
+      63,
+      28,
       48,
-      null,
-      null,
-      null,
+      41,
+      35,
+      46,
       29,
-      null,
-      null,
+      29,
+      32,
       21
      ]
     ]
    ],
-   "s": ""
+   "s": "브리움비는 1Q24 547%, 2Q24 354%라 3Q24부터 표시"
   }
  ],
  "h": "병원 의자에 앉는 시간을 절반으로",
@@ -208,7 +217,9 @@
   "https://assets.roche.com/f/176343/x/042f4a071d/appendix-tables-q3-2026.pdf",
   "https://www.ucb.com/sites/default/files/2025-07/ucb_half-year_2025_report-en-final.pdf",
   "https://reports.ucb.com/IAR_2025_Financial_Statements.pdf",
-  "StockNow NASDAQ:TGTX 재무"
+  "StockNow NASDAQ:TGTX 재무",
+  "https://prod1.novartis.com/sites/novartis_com/files/q1-2026-media-release-en.pdf",
+  "https://novartis.com/sites/novartiscom/files/2024-10-interim-financial-report-en.pdf"
  ],
  "fig": [
   {
@@ -296,5 +307,49 @@
    ],
    "w": 110
   }
+ ],
+ "fx": [
+  [
+   "g",
+   "림프종 약 유코닉 판매",
+   2021.1,
+   2022.3
+  ],
+  [
+   "o",
+   "안전성 문제로 림프종 약 중단",
+   2022.3,
+   2023.0
+  ],
+  [
+   "g",
+   "다발경화증 약 브리움비 미국 출시",
+   2023.0,
+   2025.5
+  ],
+  [
+   "o",
+   "로슈 10분 주사에 맞선 할인",
+   2024.75,
+   2029.0
+  ],
+  [
+   "o",
+   "집에서 맞는 케심프타 선호",
+   2025.0,
+   2028.0
+  ],
+  [
+   "g",
+   "처음 치료받는 환자 25에서 40%로",
+   2026.0,
+   2029.0
+  ],
+  [
+   "g",
+   "집에서 맞는 브리움비 주사 출시",
+   2028.0,
+   2029.0
+  ]
  ]
 }

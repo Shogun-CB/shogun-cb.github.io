@@ -102,9 +102,13 @@
    "s": "매년 1월 말~2월 초 회사 발표. 아이폰·아이패드·맥 등 합계, 2017년은 발표 없음"
   },
   {
-   "h": "세계 스마트폰 출하 점유율, 애플·삼성·샤오미",
+   "h": "세계 스마트폰 출하 점유율, 애플·삼성·샤오미·화웨이",
    "u": "%",
    "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
     "2020",
     "2021",
     "2022",
@@ -116,6 +120,10 @@
     [
      "애플",
      [
+      15,
+      15,
+      15,
+      14,
       16,
       17,
       19,
@@ -127,6 +135,10 @@
     [
      "삼성",
      [
+      21,
+      22,
+      21,
+      22,
       20,
       20,
       22,
@@ -138,6 +150,10 @@
     [
      "샤오미",
      [
+      null,
+      6,
+      8,
+      9,
       11,
       14,
       13,
@@ -145,9 +161,24 @@
       14,
       13
      ]
+    ],
+    [
+     "화웨이",
+     [
+      9,
+      10,
+      15,
+      18,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+     ]
     ]
    ],
-   "s": ""
+   "s": "IDC 집계. 화웨이는 상위 5위였던 2019년까지"
   }
  ],
  "h": "폰을 바꾸면 사진·메시지·워치까지 다 바꿔야 함",
@@ -196,7 +227,9 @@
   "https://www.macrumors.com/2024/02/01/apple-2-2-billion-active-devices/",
   "https://www.macrumors.com/2025/01/30/apple-active-devices-worldwide-record/",
   "https://www.macrumors.com/2026/01/29/apple-2-5-billion-active-devices/",
-  "https://techcrunch.com/2021/05/18/android-now-powers-3b-devices"
+  "https://techcrunch.com/2021/05/18/android-now-powers-3b-devices",
+  "https://www.telecomtv.com/content/devices/apple-passes-samsung-to-capture-the-top-position-in-the-worldwide-smartphone-market-while-overall-shipments-decline-6-3-in-the-fourth-quarter-according-to-idc-29765/",
+  "https://www.fonearena.com/blog/303695/worldwide-smartphone-shipments-2019-idc-counterpoint.html"
  ],
  "fig": [
   {
@@ -309,5 +342,49 @@
     }
    ]
   }
+ ],
+ "fx": [
+  [
+   "o",
+   "중국 아이폰 판매 부진",
+   2018.75,
+   2019.75
+  ],
+  [
+   "g",
+   "첫 5G 아이폰과 재택 기기 수요",
+   2020.75,
+   2021.75
+  ],
+  [
+   "o",
+   "팬데믹 구매 이후 교체 공백",
+   2022.75,
+   2024.0
+  ],
+  [
+   "g",
+   "아이폰17 교체와 중국 28% 반등",
+   2025.75,
+   2026.75
+  ],
+  [
+   "o",
+   "앱 수수료 인하, 서비스 10%로 둔화",
+   2026.25,
+   2028.75
+  ],
+  [
+   "g",
+   "접는 아이폰, 2,000달러 가격대",
+   2026.75,
+   2028.75
+  ],
+  [
+   "o",
+   "한꺼번에 몰린 교체 이후 공백",
+   2027.0,
+   2028.75
+  ]
  ]
 }
