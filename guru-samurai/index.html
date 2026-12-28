@@ -326,6 +326,9 @@ function funds(p){const id=decodeURIComponent(location.hash.slice(1)).split('/')
   c.append($(`<table class="gt who1"><colgroup><col style="width:${by3(82,150,176)}px"><col><col style="width:${by3(64,84,104)}px"><col class="wide" style="width:${by3(0,84,104)}px"></colgroup><thead><tr><th></th><th></th><th>보유 기간</th><th class="wide">3년 수익(연)</th></tr></thead>${STY.map(s=>[s,A.filter(f=>f.g==s)]).filter(e=>e[1].length).map(([s,L])=>`<tbody><tr class="hd"><th colspan="${phone()?3:4}">${s}</th></tr>${L.map(f=>`<tr><th>${fn(f.id,by3(80,146,172),by3(14.5,18,21))}${old(f)?`<small>${f.q}까지</small>`:''}</th><td class="ds">${f.d}</td><td class="n">${hold(f.hp)}</td><td class="n wide">${f.r[1]==null?'':f.r[1]+'%'}</td></tr>`).join('')}</tbody>`).join('')}</table>`));c.end()};
  b.onclick=()=>list(!l.firstChild);sg(A);document.fonts?.ready.then(()=>g.isConnected&&!i.value&&sg(A));list(0);fund(p,cur)}
 
+/* 운용자산(AUM). 해마다 한 번 내는 투자자문사 신고(aum.py)와 같은 때의 13F 금액을 나란히 */
+let AU;const aum=(s,N,id,v)=>{const h=$('<div></div>');s.append(h);(AU??=file('aum.json').catch(()=>({}))).then(D=>{const d=D[id];if(!d||!s.isConnected||Object.keys(d).length<2)return;const x=Object.keys(d),a=x.map(q=>d[q]),b=x.map(q=>v.tot[v.q.indexOf(q)]??null),[u,k]=Math.max(...a)>=9950?['bil USD',1e3]:usd([a]);
+ card(h,`${N} AUM`,'단위: '+u,'미국 증권거래위원회 Form ADV, 13F-HR',{x,all:1,def:40,defm:15,grp:'aum'+id,h:360,hm:330,zero:1,u:' '+u,f:x=>''+(x<9.95?+x.toFixed(1):Math.round(x)),s:[{n:'AUM',c:B,v:a.map(x=>x/k)},{n:'미국 상장주식',c:Y,v:b.map(x=>x==null?null:x/k)}].filter(s=>s.v.some(x=>x!=null))})})};
 /* 총액이 변한 까닭. g: 앞 분기 총액 × 그 종목들의 수익률, l: 상장 등으로 공시에 새로 잡힌 금액(update.py 의 add), m: 나머지, 곧 사고판 금액 */
 const PART=[['g','투자손익',Y],['m','자금 유출입',G],['l','새 상장',V]],sgn=x=>{x=Math.abs(x)<9.95?+x.toFixed(1):Math.round(x);return(x>0?'+':'')+(x||0)};
 const split=(v,k)=>v.q.map((_,i)=>{const p=v.tot[i-1],t=v.tot[i];if(!i||p==null||t==null||v.ret[i]==null)return null;const g=p*v.ret[i]/100/k,l=(v.add[i]||0)/k;return{g,l,m:(t-p)/k-g-l}});
@@ -365,7 +368,7 @@ function fund(p,f){const s=sec(p,f.n,[f.o,f.w].filter((x,i,a)=>x!=f.n&&(!i||x!=a
  let z=n;while(z>1&&v.ret[z-1]==null)z--;let a=z;while(a>1&&v.ret[a-1]!=null)a--;if(z-a>=4){const u=[100],m=[100];for(let i=a;i<z;i++){u.push(u.at(-1)*(1+v.ret[i]/100));m.push(m.at(-1)*(1+v.spy[i]/100))}
   const X=q.slice(a-1,z),ok=X.map((x,i)=>!phone()||X.length<=13||!i||i==X.length-1||x[0]=='4'),cut=L=>L.filter((_,i)=>ok[i]);
   card(s,`${N} 공시한 종목을 그대로 들고 갔다면`,`단위: ${q[a-1]} 말 = 100`,SEC,{x:cut(X),h:420,hm:400,def:40,defm:40,whole:1,f:int,s:[{n:f.n,c:Y,v:cut(u)},{n:'S&P 500',c:B,v:cut(m)}]})}
- if(n>1){const[u,k]=Math.max(...v.tot)>=9950?['bil USD',1e3]:usd([v.tot]);total(s,`${N} 보유 주식 총액`,u,k,v);
+ if(n>1){const[u,k]=Math.max(...v.tot)>=9950?['bil USD',1e3]:usd([v.tot]);total(s,`${N} 미국 상장주식 보유액`,u,k,v);aum(s,N,f.id,v);
   for(const[k,m]of[['call','콜옵션'],['put','풋옵션']])if(v[k].slice(phone()?-14:-40).some(x=>x>0)){const[u,d]=usd([v[k]]);card(s,`${N} ${m}`,'단위: '+u,SEC,{x:q,bar:1,all:1,def:40,defm:14,h:300,hm:270,u:' '+u,wide:u=='mil USD'?1:0,s:[{n:m,c:k=='call'?O:P,v:v[k].map(x=>x?x/d:null)}]})}}
  notes(p,f,v)}).catch(fail(s))}
 
@@ -408,7 +411,9 @@ const notes=(p,f,v)=>foot(p,[...(v?[['제출',`${v.q.at(-1)} 보유분은 ${v.da
  ...(v&&v.h&&qk(v.h.q[0])<qk('1Q18')?[['1Q18 앞','옛 공시를 종목 번호로 이어 붙인 것. 합병이나 인수로 주식이 바뀐 것도 산 것이나 판 것으로 나올 수 있음. 선이 끊긴 곳은 그 분기 공시가 없거나 읽을 수 없는 곳']]:[]),
  ['신규매수','앞 분기에 없던 종목. 그 분기에 상장한 종목은 상장 전부터 들고 있던 주식도 이때 처음 공시에 나와서 여기 들어감'],
  ['합병·상폐 등','인수되거나 상장폐지돼 사라진 종목과, 들고 있던 회사가 합쳐지거나 쪼개지면서 받은 주식, 우선주나 전환사채가 바뀐 주식, 상장 전부터 들고 있다가 나중에야 공시에 나온 주식. 산 것으로 세지 않음'],
- ['총액 변화','투자손익: 앞 분기말에 들고 있던 종목이 이번 분기말까지 오르내린 금액. 새 상장: 그 분기에 상장한 종목과, 상장 전부터 들고 있다가 이때 공시에 처음 잡힌 주식의 분기말 금액. 공모 때 산 것도 들어감. 자금 유출입: 총액이 변한 것에서 이 둘을 뺀 나머지로, 산 금액에서 판 금액을 뺀 것. 고객 돈이 들어오거나 나간 것은 여기에 섞여 있고, 현금으로 사고판 것이나 주식을 투자자에게 나눠 준 것과 13F로는 구분이 안 됨'],
+ ['AUM','고객 돈과 자기 돈을 합쳐 굴리는 전체 자산. 투자자문사가 해마다 한 번 내는 Form ADV의 금액으로, 해외 주식·채권·비상장 주식·현금도 들어가고 빌린 돈을 빼지 않음. TCI처럼 등록하지 않고 신고만 하는 곳은 사모펀드 총자산 합. 버크셔·엔비디아 같은 일반 회사와 드러켄밀러·소로스처럼 자기 돈만 굴리는 곳은 신고 의무가 없어 AUM이 없음'],
+ ['미국 상장주식 보유액','13F에 적힌 분기말 금액. 해외 주식·채권·비상장 주식·현금·공매도는 없음. 옵션과 자기 회사 주식은 뺌'],
+ ['보유액 변화','투자손익: 앞 분기말에 들고 있던 종목이 이번 분기말까지 오르내린 금액. 새 상장: 그 분기에 상장한 종목과, 상장 전부터 들고 있다가 이때 공시에 처음 잡힌 주식의 분기말 금액. 공모 때 산 것도 들어감. 자금 유출입: 총액이 변한 것에서 이 둘을 뺀 나머지로, 산 금액에서 판 금액을 뺀 것. 고객 돈이 들어오거나 나간 것은 여기에 섞여 있고, 현금으로 사고판 것이나 주식을 투자자에게 나눠 준 것과 13F로는 구분이 안 됨'],
  ['보유 기간','최근 3년 동안 분기마다 포트폴리오의 몇 %를 갈아탔는지에서 거꾸로 셈. 분기에 25%씩 갈아타면 1년. 공시를 낸 기간보다 길게는 안 셈. 짧을수록 공시가 나올 때 이미 바뀌었을 수 있음'],
  ['수익','분기말에 공시한 종목을 다음 분기말까지 그대로 들고 갔다고 보고 셈. 배당, 공매도, 옵션, 분기 안 매매는 안 들어가서 펀드의 실제 성적과 다름'],
  ...(v&&[...v.call,...v.put].some(x=>x>0)?[['옵션','계약이 걸린 주식 전체 금액이라 실제 넣은 돈보다 큼']]:[]),

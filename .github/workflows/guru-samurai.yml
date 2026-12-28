@@ -6,7 +6,7 @@ on:
     - cron: "7 0-3,12-23 13-17 2,5,8,11 *"    # 13F 마감 무렵(분기말 45일 뒤)에는 매시간
   workflow_dispatch:
   push:
-    paths: ["guru-samurai/update.py", "guru-samurai/ko.json", ".github/workflows/guru-samurai.yml"]
+    paths: ["guru-samurai/update.py", "guru-samurai/aum.py", "guru-samurai/ko.json", ".github/workflows/guru-samurai.yml"]
 permissions:
   contents: write
 concurrency:
@@ -27,11 +27,16 @@ jobs:
       - name: 공시 받기
         id: up
         run: python3 -u guru-samurai/update.py
+      # 달마다 한 번 새로 나온다. 못 받아도 보유 종목은 올린다
+      - name: 운용자산 받기
+        if: always() && steps.up.outcome != 'skipped'
+        continue-on-error: true
+        run: python3 -u guru-samurai/aum.py
       # 한 곳이 실패해도 나머지에서 받은 것은 올린다
       - name: 올리기
         if: always() && steps.up.outcome != 'skipped'
         run: |
-          F="guru-samurai/f guru-samurai/v guru-samurai/q guru-samurai/guru.json guru-samurai/stock.json guru-samurai/cusip.json guru-samurai/split.json guru-samurai/corp.json"
+          F="guru-samurai/f guru-samurai/v guru-samurai/q guru-samurai/guru.json guru-samurai/stock.json guru-samurai/cusip.json guru-samurai/split.json guru-samurai/corp.json guru-samurai/aum.json"
           git add $F
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
