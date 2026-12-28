@@ -30,6 +30,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from update import get
 
 DATA = os.path.join(os.path.dirname(os.path.abspath(__file__)), "security.json")
+OK = DATA.replace(".json", "_ok.json")            # 자료마다 마지막으로 성공한 날
 NOW = datetime.datetime.now(datetime.timezone.utc)
 BR = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140 Safari/537.36", "Accept": "text/html,application/pdf,*/*"}
 CO = {"팔로알토": "PANW", "포티넷": "FTNT", "크라우드스트라이크": "CRWD", "지스케일러": "ZS", "옥타": "OKTA", "센티넬원": "S"}
@@ -801,19 +802,37 @@ def arr_zs(d): arr(d, "지스케일러")
 def arr_s(d): arr(d, "센티넬원")
 
 
+ALL = ["ransom", "ai", "stocks", "kev", "cve", "aicve", "npm", "leak", "taiwan", "health", "fund", "short", "cyins", "coin", "kevco", "kr", "cov", "covpay", "ddos", "cpa", "arr_panw", "arr_crwd", "arr_zs", "arr_s"]
+
+
 def main():
+    """잠깐 끊긴 곳은 1분 뒤 한 번 더 받는다. 그래도 안 되면 마지막 성공에서 이틀까지는 경고로만 남기고 다음 날 다시 받는다. 더 길거나 다른 까닭이면 실패다"""
+    import re
     raw = open(DATA, encoding="utf-8").read() if os.path.exists(DATA) else "{}"
-    bad = []
-    for name in sys.argv[1:] or ["ransom", "ai", "stocks", "kev", "cve", "aicve", "npm", "leak", "taiwan", "health", "fund", "short", "cyins", "coin", "kevco",
-                                 "kr", "cov", "covpay", "ddos", "cpa", "arr_panw", "arr_crwd", "arr_zs", "arr_s"]:
-        d = json.loads(raw)
-        try:
-            globals()[name](d)
-            raw = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
-            print(name, "확인 완료")
-        except Exception as e:
-            bad.append(name); print("::error::%s 갱신 실패 (기존 값 유지): %s" % (name, e))
+    ok = json.load(open(OK, encoding="utf-8")) if os.path.exists(OK) else {}
+    bad, todo = [], sys.argv[1:] or ALL
+    for turn in (1, 2):
+        again = []
+        for name in todo:
+            d = json.loads(raw)
+            try:
+                globals()[name](d)
+                raw = json.dumps(d, ensure_ascii=False, separators=(",", ":"))
+                ok[name] = NOW.strftime("%Y-%m-%d")
+                print(name, "확인 완료", flush=True)
+            except Exception as e:
+                net = re.search(r"timed out|urlopen|Connection|RemoteDisconnected|HTTP Error 5\d\d|rate limit exceeded|Timeout \d+ms", "%r %s" % (e, e))
+                soft = net and ok.get(name, "") >= (NOW - datetime.timedelta(days=2)).strftime("%Y-%m-%d")
+                if turn == 1 and net:
+                    again.append(name)
+                elif not soft:
+                    bad.append(name)
+                print("::%s::%s 갱신 실패 (기존 값 유지, 마지막 성공 %s): %s" % ("warning" if soft or name in again else "error", name, ok.get(name), e), flush=True)
+        if not again:
+            break
+        time.sleep(60); todo = again
     open(DATA, "w", encoding="utf-8").write(raw)
+    json.dump(ok, open(OK, "w", encoding="utf-8"), indent=0, sort_keys=True)
     sys.exit(1 if bad else 0)
 
 
