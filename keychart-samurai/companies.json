@@ -134,5 +134,6 @@
  {"k": "us:CVNA", "by": "seg", "third": "opi", "name": "카바나", "img": "CVNA-pickup", "desc": "온라인 중고차 판매", "g": "소비", "names": {"중고차 판매": "소매 중고차", "도매 판매 & 매출": "도매·경매", "제품 & 서비스 기타": "할부·보험 등"}},
  {"k": "us:GMAB", "by": "seg", "third": "opi", "name": "젠맙", "img": "GMAB-card", "desc": "항체 항암제·로열티", "g": "바이오", "names": {"순 제품 매출": "엡킨리 등 직접 판매", "공동개발 수익": "티브닥 이익 분배", "환급 수익": "연구비 정산", "라이선스 매출": "계약금", "마일스톤 수익": "단계별 기술료"}},
  {"k": "us:NU", "by": "deep", "third": "opi", "name": "누홀딩스", "img": "NU-card", "desc": "중남미 인터넷은행", "g": "그밖", "names": {}},
- {"k": "us:GLBE", "by": "seg", "third": "opi", "name": "글로벌이", "img": "GLBE-card", "desc": "해외 판매 대행", "g": "그밖", "names": {"풀필먼트": "배송·처리(풀필먼트)", "서비스 수수료": "서비스 수수료"}}
+ {"k": "us:GLBE", "by": "seg", "third": "opi", "name": "글로벌이", "img": "GLBE-card", "desc": "해외 판매 대행", "g": "그밖", "names": {"풀필먼트": "배송·처리(풀필먼트)", "서비스 수수료": "서비스 수수료"}},
+ {"k": "us:TTWO", "by": "seg", "third": "opi", "name": "테이크투", "img": "TTWO-card", "desc": "GTA·NBA2K", "g": "소비", "names": {"PC 및 기타 제품": "PC·기타"}}
 ]
