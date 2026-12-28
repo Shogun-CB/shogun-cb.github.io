@@ -1,0 +1,188 @@
+{
+ "h": "가는 기판 드릴을 만들기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "보통 드릴",
+   "d": "굵고 짧은 드릴은 중국 회사도 싸게 대량 생산",
+   "g": {
+    "t": "br",
+    "h": "드릴 한 개 평균 값, 25년 (CNY)",
+    "r": [
+     [
+      "유니온툴",
+      3.25,
+      "3.25",
+      "y"
+     ],
+     [
+      "탑포인트",
+      1.68,
+      "1.68",
+      "x"
+     ],
+     [
+      "진저우",
+      1.46,
+      "1.46",
+      "x"
+     ],
+     [
+      "딩타이",
+      1.22,
+      "1.22",
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "가늘고 긴 모양",
+   "d": "두꺼운 기판을 뚫으려면 굵기는 그대로, 길이만 늘려야 해 쉽게 부러짐",
+   "k": 1,
+   "g": {
+    "t": "sv",
+    "h": 212,
+    "g": "<text x='140' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>짧은 드릴</text><text x='440' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>같은 굵기, 긴 드릴</text><rect x='30' y='100' width='220' height='58' fill='#22303a'/><rect x='30' y='101.7' width='220' height='1.9' fill='#5B9BD5'/><rect x='30' y='106.5' width='220' height='1.9' fill='#5B9BD5'/><rect x='30' y='111.4' width='220' height='1.9' fill='#5B9BD5'/><rect x='30' y='116.2' width='220' height='1.9' fill='#5B9BD5'/><rect x='30' y='121.0' width='220' height='1.9' fill='#5B9BD5'/><rect x='30' y='125.9' width='220' height='1.9' fill='#5B9BD5'/><rect x='30' y='130.7' width='220' height='1.9' fill='#5B9BD5'/><rect x='30' y='135.5' width='220' height='1.9' fill='#5B9BD5'/><rect x='30' y='140.4' width='220' height='1.9' fill='#5B9BD5'/><rect x='30' y='145.2' width='220' height='1.9' fill='#5B9BD5'/><rect x='30' y='150.0' width='220' height='1.9' fill='#5B9BD5'/><rect x='30' y='154.9' width='220' height='1.9' fill='#5B9BD5'/><rect x='91' y='38' width='18' height='18' fill='#C9D2D9'/><path d='M91 56L96.0 64L104.0 64L109 56Z' fill='#C9D2D9'/><path d='M96.0 64H104.0V123L100 128L96.0 123Z' fill='#FFCB05'/><path d='M96.0 72L104.0 67' stroke='#7a5f00' stroke-width='2'/><path d='M96.0 83L104.0 78' stroke='#7a5f00' stroke-width='2'/><path d='M96.0 94L104.0 89' stroke='#7a5f00' stroke-width='2'/><path d='M96.0 105L104.0 100' stroke='#7a5f00' stroke-width='2'/><rect x='171' y='38' width='18' height='18' fill='#C9D2D9'/><path d='M171 56L176.0 64L184.0 64L189 56Z' fill='#C9D2D9'/><path d='M176.0 64H184.0V123L180 128L176.0 123Z' fill='#FFCB05'/><path d='M176.0 72L184.0 67' stroke='#7a5f00' stroke-width='2'/><path d='M176.0 83L184.0 78' stroke='#7a5f00' stroke-width='2'/><path d='M176.0 94L184.0 89' stroke='#7a5f00' stroke-width='2'/><path d='M176.0 105L184.0 100' stroke='#7a5f00' stroke-width='2'/><rect x='320' y='72' width='250' height='104' fill='#22303a'/><rect x='320' y='74.0' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='79.8' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='85.6' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='91.4' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='97.1' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='102.9' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='108.7' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='114.5' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='120.2' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='126.0' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='131.8' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='137.6' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='143.4' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='149.1' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='154.9' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='160.7' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='166.5' width='250' height='2.3' fill='#ED7D31'/><rect x='320' y='172.2' width='250' height='2.3' fill='#ED7D31'/><rect x='371' y='38' width='18' height='18' fill='#C9D2D9'/><path d='M371 56L376.0 64L384.0 64L389 56Z' fill='#C9D2D9'/><path d='M376.0 64H384.0V171L380 176L376.0 171Z' fill='#FFCB05'/><path d='M376.0 72L384.0 67' stroke='#7a5f00' stroke-width='2'/><path d='M376.0 83L384.0 78' stroke='#7a5f00' stroke-width='2'/><path d='M376.0 94L384.0 89' stroke='#7a5f00' stroke-width='2'/><path d='M376.0 105L384.0 100' stroke='#7a5f00' stroke-width='2'/><path d='M376.0 116L384.0 111' stroke='#7a5f00' stroke-width='2'/><path d='M376.0 127L384.0 122' stroke='#7a5f00' stroke-width='2'/><path d='M376.0 138L384.0 133' stroke='#7a5f00' stroke-width='2'/><path d='M376.0 149L384.0 144' stroke='#7a5f00' stroke-width='2'/><path d='M376.0 160L384.0 155' stroke='#7a5f00' stroke-width='2'/><path d='M466 64L474 64L486 118L478 122Z' fill='#FFCB05'/><rect x='461' y='38' width='18' height='18' fill='#C9D2D9'/><path d='M461 56L466 64L474 64L479 56Z' fill='#C9D2D9'/><path d='M482 128L490 125L484 172L478 174Z' fill='#E8748A'/><text x='530' y='58' fill='#E8748A' font-size='23' font-weight='800' text-anchor='middle'>부러짐</text><text x='140' y='196' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>얇은 기판, 12층</text><text x='440' y='204' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>AI 서버 기판, 18층 이상</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "자체 제작 설비",
+   "d": "드릴 깎는 기계를 직접 만들어 새 라인에 투입",
+   "g": {
+    "t": "fw",
+    "s": [
+     "기계 개발",
+     "기계 제작",
+     "드릴 생산",
+     "!개선 반영"
+    ],
+    "lp": "생산 결과로 기계를 다시 개선"
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "b",
+   "n": "공장 증설 기간",
+   "d": "건물과 설비를 갖추는 데 여러 해. 가장 늦은 부지는 2030년",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2025.8,
+      "25년 10월",
+      "설비 투자"
+     ],
+     [
+      2027.5,
+      "27년 6월",
+      "제6공장 준공",
+      1
+     ],
+     [
+      2028.9,
+      "28년 12월",
+      "설비 완료"
+     ],
+     [
+      2030.3,
+      "2030년",
+      "새 부지"
+     ]
+    ],
+    "b": []
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "g",
+   "n": "중국의 추격",
+   "d": "딩타이가 판매량을 2년 새 61% 늘려 유니온툴의 2.8배",
+   "g": {
+    "t": "br",
+    "h": "드릴 판매량, 한 해 (백만 개)",
+    "r": [
+     [
+      "딩타이 23년",
+      703,
+      "703",
+      "x"
+     ],
+     [
+      "딩타이 24년",
+      811,
+      "811",
+      "x"
+     ],
+     [
+      "딩타이 25년",
+      1132,
+      "1,132",
+      "g"
+     ],
+     [
+      "유니온툴 25년",
+      400,
+      "400",
+      "y"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "유니온툴 증설 일정, 투자금은 JPY",
+   "y": [
+    2025,
+    2031.5
+   ],
+   "r": [
+    [
+     "나가오카 설비",
+     "28.12 완료, 28 bil",
+     2025.75,
+     2029,
+     "설비 투자",
+     "y"
+    ],
+    [
+     "나가오카 제6공장",
+     "27.6 준공, 6.2 bil",
+     2025.7,
+     2027.5,
+     "건설",
+     "o"
+    ],
+    [
+     "미쓰케 제4공장",
+     "28.2 준공",
+     2026.8,
+     2028.15,
+     "건설",
+     "b"
+    ],
+    [
+     "세키하라 새 부지",
+     "2030년 준공",
+     2028.5,
+     2030.9,
+     "건설",
+     "g"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www2.jpx.co.jp/disc/62780/140120261110571539.pdf",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0630/2026063000041.pdf",
+  "https://www2.jpx.co.jp/disc/62780/140120261013549845.pdf"
+ ],
+ "memo": "개당 값은 투자설명서의 매출을 판매량으로 나눈 계산. 200백만 개는 회사 설명회 보도. 미쓰케·세키하라 시작 시기는 그림 위치만 대략."
+}

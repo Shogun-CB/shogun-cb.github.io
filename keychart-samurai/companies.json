@@ -161,5 +161,6 @@
  {"k": "us:PWR", "hq": 1, "by": "deep", "third": "opi", "name": "콴타서비스", "img": "PWR-card", "desc": "송전선·전력 설비 시공", "g": "그밖", "names": {}},
  {"k": "us:P", "by": "seg", "third": "opi", "name": "에버퓨어", "img": "CSCO-server-room", "desc": "기업용 플래시 저장장치", "g": "그밖", "names": {"제품": "저장장치 판매", "서비스": "구독 서비스"}},
  {"k": "jp:6407", "by": "seg", "third": "opi", "name": "시케이디", "img": "6407-card", "desc": "공장·반도체용 밸브", "g": "그밖", "names": {"기기 부문": "공장·반도체 부품", "자동기계 부문": "자동기계"}, "sm": ["기기 부문", "자동기계 부문"]},
- {"k": "us:JBL", "by": "deep", "third": "opi", "name": "자빌", "img": "JBL-card", "desc": "AI 서버·랙 위탁생산", "g": "그밖", "ai": 1}
+ {"k": "us:JBL", "by": "deep", "third": "opi", "name": "자빌", "img": "JBL-card", "desc": "AI 서버·랙 위탁생산", "g": "그밖", "ai": 1},
+ {"k": "jp:6278", "by": "seg", "third": "opi", "name": "유니온툴", "img": "6278-card", "desc": "회로기판 구멍 뚫는 드릴", "g": "그밖", "names": {}, "sm": ["아시아", "일본", "유럽", "북미"]}
 ]
