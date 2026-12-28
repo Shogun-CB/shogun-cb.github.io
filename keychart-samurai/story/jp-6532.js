@@ -28,7 +28,7 @@ PG['jp:6532']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
    (r.ev||[]).forEach(([i,t,dy])=>{if(i<a||i>b)return;const w=wd(t,z),X=g.x(i),e=X-8-w>4;s+=HL(X,top-z*.6,X,y0,'#fff',1.3,'4 4')+T(e?X-6:X+6,top+(dy||0)*(z+6)+z*.4,t,z,'#fff',e?'end':'start',700,' class="ln"')});
    top=y0+(r.gap??(neg?4:10))});
   return{s,h:top,R:R0,tip:i=>(o.lab||ql)(i)+Q.flatMap(r=>r.L.map(l=>N0(l.V[i])?'':row(l.n,(r.f||f)(l.V[i])+(l.d!=null&&i>=l.d?' 전망':''),l.c))).join('')}}});
- const ky=pnl([{k:'l',L:[{n:'매출',V:RY.slice(0,44),c:BL,d:43},{n:'컨설턴트 수',V:CR.slice(0,44).map((v,i)=>i==43?34.001:v),c:YL,w:5,d:43}],f:v=>v===34.001?'32~36%':pc(v)+'%',lo:8,h:[250,300]}],{n:44,a0:24,lab:i=>ql(i)+(i>L0?'E':'')});
+ const ky=pnl([{k:'l',L:[{n:'매출',V:RY.slice(0,44),c:BL,d:43},{n:'컨설턴트 수',V:CR.slice(0,44).map((v,i)=>i==43?34.001:v),c:YL,w:5,d:43,j:1}],f:v=>v===34.001?'32~36%':pc(v)+'%',lo:-3,h:[250,300]}],{n:44,a0:24,lab:i=>ql(i)+(i>L0?'E':'')});
  /* 매출 YoY = 평균 컨설턴트 수 + 1인당 매출. 로그 비중으로 나눔 */
  const C=S.cons.slice();C[30]=3257;const D=[],av=(x,y)=>(x+y)/2;for(let i=33;i<=42;i++){const c1=av(C[i-1],C[i]),h1=c1/av(C[i-5],C[i-4]),r1=RV[i]/RV[i-4],k=(r1-1)*100/Math.log(r1);D[i]=[k*Math.log(h1),k*Math.log(r1/h1)]}
  const FY=[2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];

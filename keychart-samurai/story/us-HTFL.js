@@ -1,5 +1,5 @@
 /* 하트플로우: 매출이 빨라진 몫이 새 검사 플라크에서 나왔는지, 다음 분기에도 늘어나는지 */
-PG['us:HTFL']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',M=v=>N0(v)?null:v/1e6,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`,nt=t=>`<div class="nt">${t}</div>`,q=qi,E0=q('3Q26'),Q4=E0+1,a0=q('1Q24'),a1=q('1Q25'),rv=S.rev;
+PG['us:HTFL']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',M=v=>N0(v)?null:v/1e6,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`,nt=t=>`<div class="nt">${t}</div>`,q=qi,E0=q('3Q26'),Q4=E0+1,a0=q('1Q23'),a1=q('1Q25'),y0=q('1Q24'),rv=S.rev;
  /* 날짜 축을 같이 쓰는 칸들. k: l 선, b 막대(여럿이면 나란히), s 쌓은 막대. 선 끝에 이름과 지금 값, d 번호부터 점선(전망) */
  const pnl=(Q,o={})=>A.qt({n:o.n,a0:o.a0||0,lab:o.lab||ql,lg:o.lg,draw:(a,b,W,off)=>{const m=W<500,z=m?12:16,Z=m?13:18,wd=(t,k)=>[...String(t)].reduce((q,c)=>q+(c>'가'?.92:c==' '||c=='.'||c==','?.29:c=='%'?.7:.6),0)*k,Rs=Q.map(r=>({...r,f:r.f||(v=>f(v)),L:r.L.filter(l=>!off||!off.has(l.n))})),lst=l=>{let i=b;while(i>a&&N0(l.V[i]))i--;return i},R0=o.r?o.r[m?0:1]:Math.max(m?4:6,...Rs.flatMap(r=>r.k=='b'&&r.L.length>1||r.k=='s'?[]:r.L.map(l=>r.k=='l'?Math.max(wd(l.n,Z),wd(r.f(l.V[lst(l)]),Z))+(m?7:12):0))),g=grd(W-R0,a,b);let s='',top=2;
   Rs.forEach(r=>{const h=r.h[m?0:1],I=[];for(let i=a;i<=b;i++)I.push(i);if(r.t){s+=T(10,top+Z,r.t,m?14:18,'#fff','start');top+=Z+5}top+=z*1.5;const y0=top+h,al=r.k=='s'?I.flatMap(i=>[r.L.reduce((q,l)=>q+Math.max(0,l.V[i]||0),0),r.L.reduce((q,l)=>q+Math.min(0,l.V[i]||0),0)]):r.L.flatMap(l=>cut(l.V,g)),lo=r.lo!=null?r.lo:Math.min(0,...al),hi=Math.max(...al),neg=lo<0,y=sc(lo,hi,top,y0-(neg?z*1.2:0)),yz=neg?y(0):y0,BX=[];
@@ -13,17 +13,17 @@ PG['us:HTFL']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',M=v=>N0(v)?null:v/1e6,se
    (r.ev||[]).forEach(([i,t,dy])=>{if(i<a||i>b)return;const w=wd(t,z),X=g.x(i),e=X-8-w>4;s+=HL(X,top-z*.6,X,y0,'#fff',1.3,'4 4')+T(e?X-6:X+6,top+(dy||0)*(z+6)+z*.4,t,z,'#fff',e?'end':'start',700,' class="ln"')});
    top=y0+(r.gap??(neg?4:10))});
   return{s,h:top,R:R0,tip:i=>(o.lab||ql)(i)+Q.flatMap(r=>r.L.map(l=>N0(l.V[i])?'':row(l.n,(r.f||f)(l.V[i])+(l.d!=null&&i>=l.d?' 전망':''),l.c))).join('')}}});
- const ser=(o,k=1)=>{const r=Array(Q4+1).fill(null);for(const t in o)r[q(t)]=o[t]*k;return r},n0=v=>f(Math.round(v)),pl=ser(X.pl),RV=Array.from({length:Q4+1},(_,i)=>i==Q4?X.g4:M(rv[i])),ot=RV.map((v,i)=>N0(v)?null:v-(pl[i]||0)),yo=RV.map((v,i)=>i<a1||N0(v)||N0(RV[i-4])?null:(v/RV[i-4]-1)*100),qq=RV.map((v,i)=>i<=a0||N0(v)||N0(RV[i-1])?null:v-RV[i-1]);
+ const ser=(o,k=1)=>{const r=Array(Q4+1).fill(null);for(const t in o)r[q(t)]=o[t]*k;return r},n0=v=>f(Math.round(v)),pl=ser(X.pl),RV=Array.from({length:Q4+1},(_,i)=>i==Q4?X.g4:M(rv[i])),ot=RV.map((v,i)=>N0(v)?null:v-(pl[i]||0)),yo=RV.map((v,i)=>i<y0||N0(v)||N0(RV[i-4])?null:(v/RV[i-4]-1)*100),qq=RV.map((v,i)=>i<=a0||N0(v)||N0(RV[i-1])?null:v-RV[i-1]);
  const lb=i=>ql(i)+(i==Q4?'E':'');
  /* 키차트 */
- const key=pnl([{t:'플라크 매출, 2025년은 연간 1.4',k:'b',L:[{n:'플라크 매출',V:pl.map((v,i)=>i>=a1&&i<q('1Q26')?null:v),c:YL,d:Q4}],f:v=>v<10?v.toFixed(1):n0(v),h:[88,100]},{t:'전 분기보다 늘어난 전체 매출',k:'b',L:[{n:'늘어난 매출',V:qq,c:BL,d:Q4}],f:v=>v<10?v.toFixed(1):n0(v),h:[112,125]}],{n:Q4+1,a0:q('1Q25'),lab:lb});
+ const key=pnl([{t:'플라크 매출, 2025년은 연간 1.4',k:'b',L:[{n:'플라크 매출',V:pl.map((v,i)=>i>=a1&&i<q('1Q26')?null:v),c:YL,d:Q4}],f:v=>v<10?v.toFixed(1):n0(v),h:[88,100]},{t:'전 분기보다 늘어난 전체 매출',k:'b',L:[{n:'늘어난 매출',V:qq,c:BL,d:Q4}],f:v=>v<10?v.toFixed(1):n0(v),h:[112,125]}],{n:Q4+1,a0:q('2Q23'),lab:lb});
  /* 지역별 YoY */
  const us=S.usa,it=S.intl,yy=B=>Array.from({length:E0+1},(_,i)=>i<a1||N0(B[i])||N0(B[i-4])?null:(B[i]/B[i-4]-1)*100),geo=pnl([{k:'l',L:[{n:'미국',V:yy(us),c:YL},{n:'해외',V:yy(it),c:BL}],f:v=>pc(v)+'%',lo:0,h:[210,250]}],{n:E0+1,a0:a1});
  /* 가속 몫 */
- const pc4=pl.map((v,i)=>N0(v)?null:v/RV[i-4]*100),dec=pnl([{k:'s',L:[{n:'기존 검사와 해외',V:yo.map((v,i)=>N0(v)?null:v-(pc4[i]||0)),c:BL,d:Q4},{n:'플라크',V:pc4,c:YL,d:Q4}],f:v=>pc(v),h:[250,300]}],{n:Q4+1,a0:a1,lab:lb,lg:[['기존 검사와 해외',BL],['플라크, 점선은 4Q26 회사 전망',YL]]});
+ const pc4=pl.map((v,i)=>N0(v)?null:v/RV[i-4]*100),dec=pnl([{k:'s',L:[{n:'기존 검사와 해외',V:yo.map((v,i)=>N0(v)?null:v-(pc4[i]||0)),c:BL,d:Q4},{n:'플라크',V:pc4,c:YL,d:Q4}],f:v=>pc(v),h:[250,300]}],{n:Q4+1,a0:y0,lab:lb,lg:[['기존 검사와 해외',BL],['플라크, 점선은 4Q26 회사 전망',YL]]});
  /* 건수 */
- const cy=ser(X.csy),ps=Array(E0+1).fill(null);for(const t in X.cs){const i=q(t);ps[i]=rv[i]/X.cs[t];ps[i-4]=rv[i-4]/(X.cs[t]/(1+X.csy[t]/100))}
- const cas=pnl([{t:'YoY (%)',k:'l',L:[{n:'검사 건수',V:cy.slice(0,E0+1),c:YL},{n:'매출',V:yo.slice(0,E0+1),c:BL}],f:v=>pc(v)+'%',lo:20,h:[130,150]},{t:'1건당 매출 (USD)',k:'b',L:[{n:'1건당 매출',V:ps,c:GN}],f:n0,h:[95,110]}],{n:E0+1,a0:a1});
+ const cq=ser(X.cs),cy=cq.map((v,i)=>N0(v)||N0(cq[i-4])?null:(v/cq[i-4]-1)*100),ps=cq.slice(0,E0+1).map((v,i)=>N0(v)||N0(rv[i])?null:rv[i]/v);
+ const cas=pnl([{t:'YoY (%)',k:'l',L:[{n:'검사 건수',V:cy.slice(0,E0+1),c:YL},{n:'매출',V:yo.slice(0,E0+1),c:BL}],f:v=>pc(v)+'%',lo:20,h:[130,150]},{t:'1건당 매출 (USD)',k:'b',L:[{n:'1건당 매출',V:ps,c:GN}],f:n0,h:[95,110]}],{n:E0+1,a0:a0});
  const fee=pnl([{k:'l',L:[{n:'기존 검사',V:[997,1017,877,851],c:BL},{n:'플라크',V:[null,951,951,951],c:YL},{n:'심장 CT',V:[175,357,356,399],c:GN}],f:n0,lo:0,h:[230,270]}],{n:4,lab:i=>(2024+i)+'년'});
  /* 전망과 보험: 날짜 축 */
  const D=['25.10','26.03','26.05','26.08','26.11'],gd=pnl([{t:'26년 매출 전망 (mil USD)',k:'b',L:[{n:'매출 전망',V:[null,...X.gt],c:BL}],f:n0,h:[82,95]},{t:'26년 플라크 매출 전망 (mil USD)',k:'b',L:[{n:'플라크 전망',V:[null,...X.gp],c:YL}],f:n0,h:[72,85]},{t:'플라크 보험이 되는 미국 가입자 (%)',k:'b',L:[{n:'보험 되는 가입자',V:[57,75,null,78,82],c:GN}],f:v=>v+'%',h:[62,75]}],{n:5,lab:i=>D[i]});
@@ -31,7 +31,7 @@ PG['us:HTFL']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',M=v=>N0(v)?null:v/1e6,se
  return sec('병원 CT 사진을 받아 1건마다 과금',A.old('biz','환자부터 결제까지, 검사 한 건의 과정'))
  +sec('57% 중 25%p가 플라크, 나머지는 32%',box('매출 YoY를 만든 몫','%p, 막대 위는 전체 YoY %',dec+nt('몫은 계산. 2025년 플라크 매출은 연간 1.4 mil USD뿐이라 따로 나누지 않음. 플라크를 빼면 39%에서 32%로 둔화, 인수 없음'))+box('지역별 매출 YoY','%',geo))
  +sec('4Q26 전망 74, 전 분기보다 1% 증가',A.key('플라크 매출과 전 분기 대비 전체 매출 증가액','mil USD, 점선은 회사 전망 중간값',key,'8월 급등은 증가액 11, 11월 급락은 전망 0.6'))
- +sec('건수는 두 배 가까이, 1건당 매출은 17% 하락',box('수익 인식 검사 건수와 1건당 매출','전체 검사',cas+nt('2025년 1건당 매출은 건수 증가율로 계산, 4Q25 건수는 자료 없음'))+box('메디케어가 병원에 주는 검사비, 병원 외래','USD, 1건',fee+nt('2026년 기존 검사 14% 인하, 2027년 3% 추가 인하 확정. CT 촬영비는 두 배 넘게 인상')))
+ +sec('건수는 두 배 가까이, 1건당 매출은 17% 하락',box('수익 인식 검사 건수와 1건당 매출','전체 검사',cas+nt('1건당 매출 = 분기 매출 / 분기 건수. 심장 혈류 검사와 플라크 검사를 함께 하면 2건'))+box('메디케어가 병원에 주는 검사비, 병원 외래','USD, 1건',fee+nt('2026년 기존 검사 14% 인하, 2027년 3% 추가 인하 확정. CT 촬영비는 두 배 넘게 인상')))
  +sec('보험 82%, 전망도 8개월 새 세 번 상향',box('회사 연간 전망과 플라크 보험 적용','발표한 달',gd+nt('플라크 검사 계정은 2025년 말 489곳, 2026년 말 전망은 1,300곳')))
  +sec('경쟁 검사 둘과 동시에 소송',box('하트플로우와 겹치는 상대','',`<div class="who" style="margin-top:4px">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
  +sec('4Q26은 1년 새 50% 증가 전망',A.old('now','4Q26 회사 전망과 증권사 예상'))

@@ -27,8 +27,8 @@ PG['us:NBIX']=A=>{const S=A.S,LN=' class="ln"',sec=(t,b)=>`<div class="sec">${t}
   return{s:s+labs(B.sort((a,b)=>a.x-b.x),m?11.5:14,7),h}};
  const e=A.li(S.ig),a0=S.cr.findIndex(v=>!N0(v)),q=(V,i)=>(V[i]||0)/S.ig[i]*100;
  const key=PN({n:e+1,a0,P:[{k:'stack',v:1,F:pct,h:[330,300],L:[['크레네시티',S.cr.map((v,i)=>N0(v)?null:q(S.cr,i)),YL],['바이캣',S.vy.map((v,i)=>N0(v)?null:q(S.vy,i)),OR]]}]});
- const AU=[145,174,201,282,155,204,260,344,170,308,339,408,282,407,435,518,396,495,601,725,559,676,727],IG=S.ig.slice(20,43).map(v=>v/1e6);
- const gap=A.put(W=>LC(W,AU.map((_,i)=>ql(20+i)),[['인그레자',PU,IG],['오스테도',BL,AU,{dn:1}]],{f:pc,u:' mil USD',h:330,bg:(x,y)=>`<path d="${IG.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join('')}${AU.map((v,i)=>[i,v]).reverse().map(p=>`L${x(p[0])} ${y(p[1])}`).join('')}Z" fill="${PU}" opacity=".18"/>`}));
+ const AU=[null,null,null,30,44,62,68,74,96,105,136,122,161,168,186,145,174,201,282,155,204,260,344,170,308,339,408,282,407,435,518,396,495,601,725,559,676,727],G0=qi('2Q17');
+ const gap=PN({n:43,a0:G0,P:[{k:'line',F:v=>pc(v),h:[330,300],lo:0,L:[['인그레자',S.ig.slice(0,43).map(v=>N0(v)?null:v/1e6),PU],['오스테도',[...Array(G0).fill(null),...AU],BL]]}]});
  return sec('몸이 멋대로 움직이는 병과 희귀 호르몬병',A.old('biz','뇌와 호르몬의 희귀병 약을 파는 미국 제약사'))
  +sec('한 약뿐이던 매출, 2년 새 세 약으로',A.old('brk'))
  +sec('2029년 약값 인하분, 새 약이 이미 채움',A.key('인그레자 매출 대비 새 약 두 개의 매출, 분기','%',key+'<div class="nt">2029년 1월 인그레자 약값 38% 인하, 메디케어 판매에만 적용. 바이캣은 인수 뒤 매출만</div>','38% 아래로 다시 내려가면 2029년 인하분을 못 메움'))

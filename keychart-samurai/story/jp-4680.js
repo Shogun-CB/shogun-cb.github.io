@@ -30,15 +30,15 @@ gap=A.put(W=>{const m=W<500,n=a1.length,h=m?330:390,r=m?84:138,x=lx(0,n-1,m?6:10
  pk(a1,YL,m?[3,n-3]:[3,7,35,n-3],1);pk(a2,GN,[14,28],1);
  const X=x(n-1)+(m?8:13),Z=m?13.5:18;for(const[a,c,t]of[[a1,YL,'라운드원'],[a2,GN,'이온판타지']])s+=`<circle cx="${x(n-1)}" cy="${y(a[n-1])}" r="${m?4:6}" fill="${c}"/>`+T(X,y(a[n-1])-2,t,Z,c,'start')+T(X,y(a[n-1])+Z+2,pc(a[n-1])+'%',Z+5,c,'start');
  for(let i=0;i<n;i++){const t=mn(i);if(t.endsWith('.1'))s+=T(Math.max(m?14:30,x(i)),h-7,m?"’"+t.slice(0,2):'20'+t.slice(0,2)+'.1',z,'#fff','middle',700);s+=R(x(i)-(W-r)/n/2,0,(W-r)/n,h-20,'transparent',` data-t="${mn(i)}월<br>라운드원 ${pc(a1[i])}%<br>이온판타지 ${pc(a2[i])}%"`)}return{s,h}}),
-yo=k=>S[k].map((v,i)=>i>=32&&!N0(v)&&S[k][i-4]?(v/S[k][i-4]-1)*100:null),ks=[S.arc,S.bow,S.kar,S.spo],
+yo=k=>S[k].map((v,i)=>(i<17||i>26)&&!N0(v)&&S[k][i-4]?(v/S[k][i-4]-1)*100:null),ks=[S.arc,S.bow,S.kar,S.spo],
 pl=qls({ser:[['크레인·오락',yo('arc'),YL,'크레인'],['노래방',yo('kar'),OR],['스포차',yo('spo'),GN],['볼링',yo('bow'),BL]],a0:32,zero:1,h:350,hm:310,pd:.22}),
-us=qls({ser:[['일본 OPM',S.jpm,YL],['미국 OPM',S.usm,PU]],a0:28,lo:0,hi:31,h:310,hm:260}),
+us=qls({ser:[['일본 OPM',S.jpm,YL],['미국 OPM',S.usm,PU]],a0:28,lo:-7,hi:31,zero:1,h:310,hm:260}),
 gg=xy({x0:2023,x1:2026,lo:0,hi:450,h:240,hm:230,r:170,rm:90,f:pc,u:'곳',tk:yt(2023,2026),tx:v=>v+'년 1월',ser:[{n:'기고',c:'#FF7A6B',w:5,fill:1,p:[[2023,246],[2024,262],[2025,339],[2026,419]]}]}),
 e=A.li(S.jp),J=S.jp[e]/300e6*(S.jp[e]>1e9?1:1e6),q=S.arc[e]+S.bow[e]+S.kar[e]+S.spo[e];
 return sec('하루 놀이를 한 건물에서 해결',rp(A.old('biz','볼링장·오락실·노래방을 합친 일본 대형 놀이 시설'),{T:pc(J),a:pc(J*S.arc[e]/q),w:pc(J*S.bow[e]/q),s:pc(J*S.spo[e]/q),k:pc(J*S.kar[e]/q),O:pc(S.jpm[e]),C:pc(100-S.jpm[e])}))
 +sec('일본 매출의 절반을 넘는 크레인·오락',A.old('brk'))
 +sec('올봄부터 이온판타지와 격차 확대',A.key('일본 기존 매장 매출 YoY, 월별','%',gap,'노란 간격이 다시 좁아지면 과자·생필품 구역 효과 종료'))
-+sec('크레인 손님이 노래방·스포차까지 이용',box('놀이별 매출 YoY, 일본 매장 분기','%',pl))
++sec('크레인 손님이 노래방·스포차까지 이용',box('놀이별 매출 YoY, 일본 매장 분기','%',pl+'<div class="nt">코로나 휴업과 그 뒤 비교가 안 되는 2Q20~3Q22는 비움</div>'))
 +sec('일본은 29%, 미국은 10%로 벌어진 OPM',box('일본·미국 OPM, 분기','%',us))
 +sec('기고는 3년 새 매장 173곳 추가',box('기고의 일본 오락 매장 수, 1월 말','곳',gg+who([['기고','#FF7A6B','일본, 도심 오락실과 크레인 전문점','인수와 개점으로 419곳(2026.1). 역 앞 크레인 손님이 겹침'],['이온판타지',GN,'일본, 이온 쇼핑몰 안 오락실','생필품 크레인으로 같은 부모 손님을 유치'],['데이브앤버스터스',PU,'미국, 식당을 겸한 대형 오락실','기준 매장 224곳, 기존 매장 매출 3% 감소(3Q26)']])))
 +sec('크레인 호조에 11월 연간 전망 상향',A.old('now')+A.old('price','주가·영업이익·PER'))

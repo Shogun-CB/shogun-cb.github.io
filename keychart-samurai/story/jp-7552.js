@@ -1,4 +1,6 @@
 PG['jp:7552']=A=>{const{S,o,c,N,X}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`;
+ /* OPM 옛 분기(4Q16~3Q18)는 유가증권보고서·분기보고서 누계로 계산해 hist 에 둔 값 */
+ [['장난감·카드',S.smtoo],['게임',S.smgao],['캡슐토이',S.smamo],['영상·음악',S.smvio]].forEach(([k,V])=>{const l=A.c.sm&&A.c.sm.L.find(l=>l[0]==k);V&&l&&V.forEach((v,i)=>{if(!N0(v)&&N0(l[1][i])&&i<l[1].length)l[1][i]=v})});
  /* 연도 축을 나눠 쓰는 칸: [이름,색,값,글자,'bar'|'line'] 모두 위로 자람 */
  const yp=(K,P,o={})=>A.put(W=>{const m=W<500,n=K.length,z=m?14:19,lz=m?13:18,st=(W-12)/n,x=i=>6+st*(i+.5);let s='',y0=0;P.forEach(([nm,c,V,F,ty],k)=>{const ph=m?(o.hm||[])[k]||95:(o.h||[])[k]||120,tp=y0+z+lz*2,bt=tp+ph,mx=Math.max(...V),mn=Math.min(...V),y=ty=='bar'?sc(0,mx,tp,bt):sc(mn-(mx-mn)*.12,mx,tp,bt-6);s+=T(2,y0+z,nm,z,c,'start');
    if(ty!='bar')s+=PT(V.map((v,i)=>(i?'L':'M')+x(i)+' '+y(v)).join(''),c,m?3.5:4.5);

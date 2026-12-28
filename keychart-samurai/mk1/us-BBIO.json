@@ -1,0 +1,39 @@
+{
+ "t": "애트러비 매출이 전 분기보다 늘어난 금액, 미국",
+ "u": "mil USD",
+ "f": "bar",
+ "n": "늘어난 금액",
+ "s": {
+  "4Q24": 2.9,
+  "1Q25": 33.9,
+  "2Q25": 34.8,
+  "3Q25": 36.6,
+  "4Q25": 37.9,
+  "1Q26": 34.6,
+  "2Q26": 41.8,
+  "3Q26": 30.9
+ },
+ "e": {
+  "4Q26": 27.5
+ },
+ "era": [
+  [
+   "2Q19",
+   "심장병 약 3상"
+  ],
+  [
+   "3Q23",
+   "FDA 승인"
+  ],
+  [
+   "4Q24",
+   "애트러비 증가액"
+  ]
+ ],
+ "d": "3Q26에 31로 줄자 회사도 4Q26 전망을 25~30으로 제시",
+ "src": [
+  "이 회사 deep·hist 자료(회사 분기 보도자료·data.sec.gov) 애트러비 미국 순매출 4Q24(출시)~3Q26 의 전 분기 대비 차이, 계산. 4Q24 는 출시 첫 분기 매출 그대로",
+  "4Q26 은 회사가 3Q26 콜에서 말한 분기 25~30 mil USD 의 중간값",
+  "https://finviz.com/news/412333/bridgebio-beats-as-bayer-milestone-flatters-the-quarter-but-slowing-attruby-adds-become-the-debate-ahead-of-three-pdufas"
+ ]
+}

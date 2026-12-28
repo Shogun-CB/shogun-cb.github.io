@@ -1,7 +1,9 @@
 PG['jp:7936']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`,usd=(A.cy(2020,1)!=1);
+ /* OPM 옛 분기(4Q16~3Q18)는 유가증권보고서·분기보고서 누계로 계산해 hist 에 둔 값 */
+ [['일본 지역',S.smj],['유럽 지역',S.smw]].forEach(([k,V])=>{const l=A.c.sm&&A.c.sm.L.find(l=>l[0]==k);V&&l&&V.forEach((v,i)=>{if(!N0(v)&&N0(l[1][i])&&i<l[1].length)l[1][i]=v})});
  /* 사업별 이익 = 매출 × OPM, 최근 1년 합 */
  const G=[['러닝화',S.run,S.runm,BL],['스포츠스타일',S.sps,S.spsm,OR],['오니츠카타이거',S.ot,S.otm,YL]].map(g=>[g[0],t4(A.cv(g[1].map((v,i)=>N0(v)||N0(g[2][i])?null:v*g[2][i]/100))),g[3]]),e=A.li(G[0][1]),U=A.u(G[0][1]);
- const riv=A.qt({n:e+1,a0:19,draw:(a,b,W,off)=>{const g=grd(W,a,b),H=g.m?340:380,z=g.m?12:16,Q=G.filter(q=>!off.has(q[0])),sum=i=>Q.reduce((t,q)=>t+(q[1][i]||0),0);let mx=1;for(let i=a;i<=b;i++)mx=Math.max(mx,sum(i));const y=sc(0,mx,z*2+6,H-4);let s='',base=i=>0;
+ const riv=A.qt({n:e+1,a0:19,fx:1,draw:(a,b,W,off)=>{const g=grd(W,a,b),H=g.m?340:380,z=g.m?12:16,Q=G.filter(q=>!off.has(q[0])),sum=i=>Q.reduce((t,q)=>t+(q[1][i]||0),0);let mx=1;for(let i=a;i<=b;i++)mx=Math.max(mx,sum(i));const y=sc(0,mx,z*2+6,H-4);let s='',base=i=>0;
   Q.forEach(q=>{const lo=base,hi=i=>lo(i)+q[1][i];let up='',dn='';for(let i=a;i<=b;i++){up+=(i==a?'M':'L')+g.x(i)+' '+y(hi(i));dn='L'+g.x(i)+' '+y(lo(i))+dn}s+=PT(up+dn+'Z','#0f1419',1.5,q[2]);
    for(let i=a;i<=b;i++){const h=y(lo(i))-y(hi(i)),st=g.m?4:2;if((b-i)%st==0&&h>z+4&&(i==b||i<b-(g.m?3:2)))s+=i==b?T(g.x(i)-5,y(lo(i)+q[1][i]/2)+z*.36,f(q[1][i]/U[0]),z+6,INK,'end'):T(Math.max(14,g.x(i)),y(lo(i)+q[1][i]/2)+z*.36,f(q[1][i]/U[0]),z,INK)}
    const j=b-(g.m?6:7);if(j>a&&y(lo(j))-y(hi(j))>z*2.6);base=hi});

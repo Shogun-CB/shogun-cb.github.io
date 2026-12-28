@@ -1,0 +1,48 @@
+{
+ "t": "오벨리티 한 주 신규 처방, 미국",
+ "u": "건",
+ "f": "bar",
+ "n": "신규 처방",
+ "s": {
+  "4Q22": 600,
+  "1Q23": 1150,
+  "2Q23": 1310,
+  "3Q23": 1230,
+  "4Q23": 1310,
+  "1Q24": 1400.0,
+  "2Q24": 1850.0,
+  "3Q24": 2000.0,
+  "4Q24": 2000.0,
+  "1Q25": 2000.0,
+  "2Q25": 2300.0,
+  "3Q25": 2500.0,
+  "4Q25": 2750.0,
+  "1Q26": 2400.0,
+  "2Q26": 3000.0,
+  "3Q26": 3500.0
+ },
+ "era": [
+  [
+   "4Q16",
+   "우울증 약 임상"
+  ],
+  [
+   "1Q20",
+   "3상 실패와 심사"
+  ],
+  [
+   "4Q22",
+   "신규 처방"
+  ]
+ ],
+ "d": "새로 시작한 환자 수. 2Q25까지는 분기 신규 환자를 주 단위로 나눈 값",
+ "src": [
+  "분기 신규 환자를 13주로 나눈 계산: 1Q23 15,000명, 2Q23 17,000, 3Q23 16,000, 4Q23 17,000. 4Q22 는 6,000명을 출시 뒤 10주로 나눔. 모두 회사 콜",
+  "https://www.fool.com/earnings/call-transcripts/2023/02/27/axsome-therapeutics-axsm-q4-2022-earnings-call-tra/",
+  "https://www.fool.com/earnings/call-transcripts/2023/05/08/axsome-therapeutics-axsm-q1-2023-earnings-call-tra/",
+  "https://finance.yahoo.com/news/axsome-therapeutics-inc-nasdaq-axsm-162153238.html",
+  "https://www.fool.com/earnings/call-transcripts/2023/11/06/axsome-therapeutics-axsm-q3-2023-earnings-call-tra/",
+  "https://www.fool.com/earnings/call-transcripts/2024/02/20/axsome-therapeutics-axsm-q4-2023-earnings-call-tra/",
+  "이 회사 deep·hist 자료(회사 분기 보도자료·data.sec.gov) 1Q24~3Q26. 1Q24~2Q25 는 13주 나눈 값, 4Q25 는 12월 초 한 주, 나머지는 회사가 말한 주 평균"
+ ]
+}

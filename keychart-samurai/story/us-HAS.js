@@ -15,7 +15,7 @@ PG['us:HAS']=A=>{const wd=(t,z)=>[...(t+'')].reduce((s,q)=>s+(/[가-힣]/.test(q
   return{s,h}});
  const M=t4(S.mg),V=t4(S.rev),e=A.li(M),a0=M.findIndex(v=>!N0(v)),sh=i=>M[i]/V[i]*100;
  /* 회사 매출 안에 매직을 겹침 */
- const nest=A.qt({n:e+1,a0,draw:(a,b,W)=>{const g=grd(W,a,b),m=g.m,h=m?340:390,Y=sc(0,Math.max(...cut(V,g)),30,h-6),z=m?12.5:18,ar=U=>{let d=`M${g.x(a)} ${h-6}`;for(let i=a;i<=b;i++)d+=`L${g.x(i)} ${Y(U[i])}`;return d+`L${g.x(b)} ${h-6}Z`};let s=PT(ar(V),'none',0,'#3f6f9f',.75)+PT(ar(M),'none',0,YL,.95);
+ const nest=A.qt({fx:1,n:e+1,a0,draw:(a,b,W)=>{const g=grd(W,a,b),m=g.m,h=m?340:390,Y=sc(0,Math.max(...cut(V,g)),30,h-6),z=m?12.5:18,ar=U=>{let d=`M${g.x(a)} ${h-6}`;for(let i=a;i<=b;i++)d+=`L${g.x(i)} ${Y(U[i])}`;return d+`L${g.x(b)} ${h-6}Z`};let s=PT(ar(V),'none',0,'#3f6f9f',.75)+PT(ar(M),'none',0,YL,.95);
   for(let i=a;i<=b;i++){const l=i==b,k=(b-i)%(m?3:2)==0;s+=`<rect class="hl" data-st="1" data-k="${i}" x="${g.x(i)-g.sw/2}" y="${Y(V[i])}" width="${g.sw}" height="${h-6-Y(V[i])}" fill="transparent"/>`;if(!k)continue;const an=l?'end':i==a?'start':'middle',x=g.x(i)+(l?-4:i==a?5:0);s+=T(l?x+4:x,Y(V[i])-(m?8:11),f(V[i]/1e9),z+(l?4:0),'#fff',an)+T(x,Y(M[i])-(m?7:10),pct(sh(i)),z+(l?(m?8:12):2),'#fff',an)+T(x,Y(M[i])+z+(m?6:9),f(M[i]/1e9),z+(l?3:0),INK,an)}
   s+=T(g.x(a)+(m?10:18),Y(V[a]*.72),'해즈브로 전체 매출',m?15:24,'#cfe0f1','start')+T(g.x(a)+(m?10:18),h-(m?18:24),'매직 매출',m?15:24,INK,'start');return{s,h,tip:i=>ql(i)+' 최근 1년'+row('전체 매출',f(V[i]/1e9)+' bil USD')+row('매직 매출',f(M[i]/1e9)+' bil USD',YL)+row('매직 비중',pct(sh(i)))}}});
  const Z=(a,...v)=>v.map((q,i)=>[a+i,q]),mg=[2022,2023,2024,2025].map(y=>[y,[0,1,2,3].reduce((t,q)=>t+S.mg[(y-2016)*4+q],0)/1e9]);

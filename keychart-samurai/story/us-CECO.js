@@ -14,8 +14,8 @@ PG['us:CECO']=A=>{const S=A.S,LN=' class="ln"',M=v=>N0(v)?null:v/1e6,sec=(t,b)=>
    top=y0+(r.gap??(neg?4:10))});
   return{s,h:top,R:R0,tip:i=>(o.lab||ql)(i)+Q.flatMap(r=>r.L.map(l=>N0(l.V[i])?'':row(l.n,(r.f||f)(l.V[i])+(l.d!=null&&i>=l.d?' 전망':''),l.c))).join('')}}});
  /* 키차트: 서몬을 뺀 몫(노랑·초록)과 서몬(파랑)을 쌓은 분기 막대. 2Q26·3Q26 의 서몬 뺀 값은 부문 수주와 회사가 밝힌 성장률로 계산 */
- const KQ=(X,V,c,H0,say,hh)=>A.qt({n:E0+1,a0:q(NW?'1Q23':'1Q18'),lg:[['서몬을 뺀 세코',c],['서몬(2026년 6월 합병)',BL]],draw:(a,b,W,off)=>{const g=grd(W,a,b),m=g.m,h=hh[m?0:1],o1=!off.has('서몬을 뺀 세코'),o2=!off.has('서몬(2026년 6월 합병)'),I=[];for(let i=a;i<=b;i++)I.push(i);const vx=i=>o1?nz(M(X[i])):0,vt=i=>o2&&!N0(V[i])?Math.max(0,M(V[i])-M(X[i])):0,y=sc(0,Math.max(...I.map(i=>vx(i)+vt(i))),26,h-6);let s='',lb='';
-  I.forEach(i=>{const v=vx(i),t=vt(i),w=g.sw*.86,x=g.x(i),n=f(Math.round(v)),z=Math.min(m?14:18,g.sw/(n.length*.68)),st=z<(m?10.5:12)?Math.ceil((m?11:12.5)*n.length*.62/g.sw):1,Z=Math.max(z,m?11:12.5);if(v){s+=HB(i,x-w/2,y(v),w,y(0)-y(v),c);if(t<1&&(E0-i)%st==0)lb+=T(x,y(v)-5,n,Z,c,'middle',800,LN)}
+ const KQ=(X,V,c,H0,say,hh)=>A.qt({n:E0+1,a0:q(NW?'1Q23':'1Q16'),lg:[['서몬을 뺀 세코',c],['서몬(2026년 6월 합병)',BL]],draw:(a,b,W,off)=>{const g=grd(W,a,b),m=g.m,h=hh[m?0:1],o1=!off.has('서몬을 뺀 세코'),o2=!off.has('서몬(2026년 6월 합병)'),I=[];for(let i=a;i<=b;i++)I.push(i);const vx=i=>o1?nz(M(X[i])):0,vt=i=>o2&&!N0(V[i])?Math.max(0,M(V[i])-M(X[i])):0,y=sc(0,Math.max(...I.map(i=>vx(i)+vt(i))),26,h-6);let s='',lb='';
+  I.forEach(i=>{const v=vx(i),t=vt(i),w=g.sw*.86,x=g.x(i),n=f(Math.round(v)),z=Math.min(m?14:18,g.sw/(n.length*.68)),st=z<(m?10.5:12)?Math.ceil((m?11:12.5)*Math.max(3,n.length)*.62/g.sw):1,Z=Math.max(z,m?11:12.5);if(v){s+=HB(i,x-w/2,y(v),w,y(0)-y(v),c);if(t<1&&(E0-i)%st==0)lb+=T(x,y(v)-5,n,Z,c,'middle',800,LN)}
    if(t>=1){s+=HB(i,x-w/2,y(v+t),w,y(v)-y(v+t),BL)}});
   /* 합병 뒤 두 분기는 왼쪽 빈자리에 크게 적음 */
   if(b==E0&&o1&&o2&&a<=q('1Q24')){const L=m?17:26,z=m?13:21,x=m?8:14;say.forEach((r,j)=>{lb+=r.map((p,k)=>k?'':T(x,20+j*L+(m?0:6),p[0],z,p[1],'start',800,LN)).join('')})}

@@ -1,4 +1,6 @@
 PG['jp:7453']=A=>{const{S}=A,nf=A.o.base.now.f,now=()=>A.old('now',nf.h+` <small>(${nf.u})</small>`).replace(/<h3 class="rh">.*?<\/h3>/,''),why=()=>A.why().replace(/(<section class="gosp"><h2>).*?<\/h2>/,'$1매출 YoY, 회사 전체 <small>(%)</small></h2>'),sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`;
+ /* OPM 옛 분기(4Q16~3Q18)는 유가증권보고서·분기보고서 누계로 계산해 hist 에 둔 값 */
+ [['일본',S.smj],['동아시아',S.sme],['동남아·오세아니아',S.sms],['유럽·미국',S.smw]].forEach(([k,V])=>{const l=A.c.sm&&A.c.sm.L.find(l=>l[0]==k);V&&l&&V.forEach((v,i)=>{if(!N0(v)&&N0(l[1][i])&&i<l[1].length)l[1][i]=v})});
  /* 여러 선: 끝에 이름과 지금 값, 겹치는 값은 뺌 */
  const mln=(L,K,o={})=>A.put((W,off)=>{const m=W<500,h=o.h?o.h[m?0:1]:m?290:350,Q=L.filter(l=>!off.has(l[0])),n=K.length,nw=Math.max(...L.map(l=>l[0].length)),r=m?nw*13+18:nw*19+26,l0=m?20:32,x=i=>l0+(W-l0-r)*i/(n-1),al=L.flatMap(l=>l[1]).filter(v=>v!=null),hi=Math.max(...al),lo=Math.min(o.zero?0:1e9,...al),y=sc(lo-(hi-lo)*(o.zero&&lo>=0?0:.1),hi+(hi-lo)*.04,m?26:34,h-(m?36:46)),z=m?13:18,F=o.f||(v=>pc(v)+(o.u||'')),B=[];let s='';
   if(lo<0)s+=HL(0,y(0),x(n-1),y(0),'#4a5b69',2,'5 6');const st=Math.ceil((o.st||(m?40:62))/((W-l0-r)/(n-1)));K.forEach((k,i)=>{if((n-1-i)%st==0)s+=T(x(i),h-8,m?String(k).replace(/^20(\d\d)$/,"’$1"):k,m?12.5:17,'#fff','middle',700)});

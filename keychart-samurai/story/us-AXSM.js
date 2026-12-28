@@ -51,7 +51,7 @@ PG['us:AXSM']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',sec=(t,b)=>`<div class="
   s+=PT('M'+GT.map((v,i)=>x(i)+' '+yy(v[0])).join('L'),VI,m?3:4.5);GT.forEach(([v,l],i)=>{s+=`<circle cx="${x(i)}" cy="${yy(v)}" r="${m?3.5:5.5}" fill="${VI}"${dt(ql(g0+i)+row('할인율',l,VI))}/>`;const up=v>0;if(!m)s+=i==8?T(x(8)+14,yy(v)+6,l,17,VI,'start'):T(x(i),yy(v)+(up?-11:23),l,16.5,VI);else if([0,2,4,6,8].includes(i))s+=i==8?T(W-2,yy(v)+17,l,11.5,VI,'end'):T(i?x(i):4,yy(v)+(up?-8:17),l,11.5,VI,i?'middle':'start');s+=T(x(i),h-5,ql(g0+i),m?10.5:15,'#fff','middle',700)});
   return{s,h}});
  /* 재고 */
- const IV=S.rev.map((_,i)=>X.inv[ql(i)]?X.inv[ql(i)]*1e6:null),IM=S.rev.map((_,i)=>X.inv[ql(i)]&&X.cg[ql(i)]&&i>=qi('1Q23')?X.inv[ql(i)]/X.cg[ql(i)]*3:null),RV=S.rev.map((v,i)=>i>=qi('1Q23')?v:null);
+ const IV=S.rev.map((_,i)=>X.inv[ql(i)]?X.inv[ql(i)]*1e6:null),IM=S.rev.map((_,i)=>X.inv[ql(i)]&&X.cg[ql(i)]&&i>=qi('3Q22')?X.inv[ql(i)]/X.cg[ql(i)]*3:null),RV=S.rev.map((v,i)=>i>=qi('2Q22')?v:null);
  /* 경쟁 약 */
  const c0=qi('3Q24'),V3=[['스프라바토',BL,X.spr],['캡리타',GN,X.cap],['오벨리티',YL,X.cap.map((_,i)=>mi(S.auv[c0+i]))]],GY=['38%','66%','53%'],riv=A.put((W,off)=>{const m=W<500,h=m?330:380,rm=m?76:170,n=9,g=(W-rm-6)/n,x=i=>6+g*(i+.5),b=h-(m?22:28),y=sc(0,580,m?24:30,b),z=m?11.5:17.5;let s='';
   V3.forEach(([nm,c,V],j)=>{if(off.has(nm))return;let d='',on=0;V.forEach((v,i)=>{if(N0(v)){on=0;return}d+=(on?'L':'M')+x(i)+' '+y(v);on=1});s+=PT(d,c,j==2?(m?4:6):(m?2.8:4));
@@ -66,7 +66,7 @@ PG['us:AXSM']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',sec=(t,b)=>`<div class="
  +sec('초조 신규 처방 넉 달 만에 세 배 이상',box('오벨리티 65세 이상 한 달 신규 처방, 미국','건',old+'<div class="nt">회사는 65세 이상을 초조 환자로 봄. 5~8월은 회사가 말한 값이 없어 비움</div>')
   +box('오벨리티 영업인력과 분기 새 처방 의사','명',wr))
  +sec('매출이 처방보다 빨리 증가, 할인율은 하락',box('오벨리티 매출 YoY와 처방 YoY, 할인율','%',gtn+'<div class="nt">할인율은 회사가 콜에서 말한 구간. 4Q26은 조금 상승, 2027년은 2026년과 비슷하다는 회사 전망</div>')
-  +box('분기 매출과 재고, 재고 개월수',A.u(A.cv(S.rev))[1]+', 막대는 개월수',A.inv({rv:RV,inv:IV,mo:IM,a0:qi('1Q23'),name:'재고'})+'<div class="nt">3Q26 재고 YoY 79%, 매출 YoY 52%. 도매상 재고는 약 2주로 변화 없음(회사). 회사 창고 재고가 는 이유는 확인 못 함</div>'))
+  +box('분기 매출과 재고, 재고 개월수',A.u(A.cv(S.rev))[1]+', 막대는 개월수',A.inv({rv:RV,inv:IV,mo:IM,a0:qi('2Q22'),name:'재고'})+'<div class="nt">3Q26 재고 YoY 79%, 매출 YoY 52%. 도매상 재고는 약 2주로 변화 없음(회사). 회사 창고 재고가 는 이유는 확인 못 함</div>'))
  +sec('적응증을 더한 캡리타도 함께 가속',box('우울증·초조 약 분기 매출, 미국','mil USD',riv+'<div class="nt">캡리타는 2025년 11월 우울증 추가 치료로 승인 확대. 1Q25는 인수 전이라 비움, 2024년은 인수 전 회사 전체 매출. 오벨리티 복제약은 테바와 합의한 2038년 9월 말부터 가능, 소아 독점권을 받으면 2039년 3월 말</div>')+who([['룬드벡·오츠카',OR,'렉설티, 초조의 유일한 경쟁 승인 약','덴마크·일본 회사. 항정신병약, 처방의 26%가 치매 초조','2026년 9개월 매출 5,071 mil DKK, 환율 빼고 13% 증가'],['존슨앤드존슨',GN,'캡리타, 우울증 약에 더해 먹는 약','미국 회사. 2025년 4월 인트라셀룰러 인수로 확보','3Q26 398 mil USD, 분기 증가액은 37 mil USD'],['존슨앤드존슨',BL,'스프라바토, 병원에서 쓰는 코 분무','약이 듣지 않는 우울증에 사용','3Q26 미국 559 mil USD, 오벨리티의 2.7배'],['제논',GR,'아제투칼너, 개발 중인 우울증 알약','캐나다 회사. 2026년 12월 16일 3상 성공, 주가 25% 상승','부작용 중단 19.8%로 가짜 약 1.7%보다 많음. FDA 논의는 1Q27']]))
  +sec('4Q26, 신규 처방은 최고 EPS 예상은 하향',A.old('now','분기 EPS'))
  +sec('6월 최고가 뒤 44% 하락, PSR은 절반 이하',A.old('price','주가·영업이익·PSR'))
