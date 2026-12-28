@@ -1,0 +1,89 @@
+{
+ "h": "우루과이에서 태어난 신흥국 결제 회사",
+ "tl": [
+  [
+   "2016",
+   "아스트로페이 창업자들이 새로 설립"
+  ],
+  [
+   "2021",
+   "나스닥 상장"
+  ],
+  [
+   "2022",
+   "공매도 보고서에 주가 반토막",
+   0
+  ],
+  [
+   "2023",
+   "메르카도리브레 재무 책임자 영입",
+   1
+  ],
+  [
+   "2024",
+   "대형 고객 수수료 인하로 이익 감소",
+   0
+  ],
+  [
+   "2025",
+   "이사회 과반을 외부 이사로 교체"
+  ]
+ ],
+ "ceo": [
+  [
+   "세바스티안 카노비치",
+   2016,
+   2023,
+   "전 아스트로페이 대표"
+  ],
+  [
+   "페드로 아른트",
+   2023,
+   null,
+   "전 메르카도리브레"
+  ]
+ ],
+ "pp": [
+  {
+   "n": "안드레스 브수로브스키",
+   "r": "공동 창업자, 의장",
+   "b": "아스트로페이 공동 창업",
+   "o": "17%",
+   "s": "대표는 맡지 않고 외부에 맡김"
+  },
+  {
+   "n": "세르히오 포겔",
+   "r": "공동 창업자, 자문",
+   "b": "아스트로페이 공동 창업",
+   "o": "17%",
+   "s": "2023년 공동 사장으로 복귀",
+   "im": "p-us-DLO-1"
+  },
+  {
+   "n": "페드로 아른트",
+   "r": "대표",
+   "b": "메르카도리브레 재무 책임자",
+   "o": "",
+   "s": "수수료 낮추고 결제량 확대",
+   "im": "p-us-DLO-2"
+  }
+ ],
+ "who": {
+  "아디옌": {
+   "o": "",
+   "l": "네덜란드 상장 ADYEN",
+   "d": "대형 기업용 결제 대행"
+  },
+  "스트라이프": {
+   "o": "",
+   "l": "비상장",
+   "d": "온라인 가게 결제 대행"
+  }
+ },
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1846832/000207097926000113/dlo-20251231.htm",
+  "https://dlocal.gcs-web.com/news-releases/news-release-details/dlocal-completes-transition-majority-independent-board",
+  "https://pymnts.com/markets/2022/latams-dlocal-shares-drop-50-after-muddy-waters-questions-disclosures",
+  "https://dlocal.com/press-release/dlocal-appoints-pedro-arnt-as-co-chief-executive-officer-alongside-sebastian-kanovich/"
+ ]
+}

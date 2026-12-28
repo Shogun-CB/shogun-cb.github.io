@@ -1,0 +1,85 @@
+{
+ "h": "섞지 않고 바로 쏘는 주사로 시작한 회사",
+ "tl": [
+  [
+   "2005",
+   "섞지 않는 주사 기술로 텍사스 창업"
+  ],
+  [
+   "2018",
+   "나스닥 상장"
+  ],
+  [
+   "2019",
+   "저혈당 응급 주사 지보크 허가"
+  ],
+  [
+   "2021",
+   "스트롱브리지 인수, 쿠싱 약 확보",
+   1
+  ],
+  [
+   "2022",
+   "인수 뒤 적자 지속",
+   0
+  ],
+  [
+   "2025",
+   "쿠싱 약 판매로 첫 연간 흑자",
+   1
+  ]
+ ],
+ "ceo": [
+  [
+   "폴 에딕",
+   2017,
+   2024,
+   "제약 경영인"
+  ],
+  [
+   "존 섀넌",
+   2024,
+   null,
+   "운영 책임자 출신"
+  ]
+ ],
+ "pp": [
+  {
+   "n": "스티븐 프레스트렐스키",
+   "r": "공동 창업자",
+   "b": "당뇨약 회사 아밀린 연구 임원",
+   "o": "",
+   "s": "물 없는 액체 주사 기술 발명"
+  },
+  {
+   "n": "존 섀넌",
+   "r": "대표 겸 의장",
+   "b": "의료기기사 대표, 박스터",
+   "o": "",
+   "s": "쿠싱 약 영업사원 대폭 증원"
+  }
+ ],
+ "who": {
+  "코셉트": {
+   "o": "",
+   "l": "미국 상장 CORT",
+   "d": "쿠싱증후군 약 1위"
+  },
+  "이스투리사": {
+   "o": "레코르다티",
+   "l": "모회사 2026년 상장폐지",
+   "d": "쿠싱증후군 먹는 약"
+  },
+  "코르럼": {
+   "o": "코셉트",
+   "l": "모회사 미국 상장 CORT",
+   "d": "쿠싱증후군 먹는 약"
+  }
+ },
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1867096/000186709626000021/xers-20260423.htm",
+  "https://www.businesswire.com/news/home/20240708688946/en/Xeris-Biopharma-Announces-CEO-Succession-Plan",
+  "https://www.renaissancecapital.com/IPO-Center/News/57248/Xeris-Pharmaceuticals-prices-upsized-$86-million-IPO-at-$15-midpoint",
+  "https://en.ilsole24ore.com/art/recordatis-takeover-bid-rises-by-9193-per-cent-the-share-is-set-to-be-delisted-AJU26fAC"
+ ]
+}
