@@ -38,8 +38,11 @@ def main():
         try:
             r = json.loads(get(f"https://data.sec.gov/submissions/CIK{int(j['cik']):010d}.json"))["filings"]["recent"]
         except Exception as e:
-            print("못 받음", p.name, repr(e)[:120])
+            j["err"] = f"{date.today()} {type(e).__name__} {str(e)[:120]}"      # 왜 못 받았는지 남김. 화면에는 안 나옴
+            p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+            print("못 받음", p.name, j["err"])
             continue
+        j.pop("err", None)
         F = {a: x for a, x in j.get("f", {}).items() if x[0] >= lo}
         for a, k, d, doc in zip(r["accessionNumber"], r["form"], r["filingDate"], r["primaryDocument"]):
             if k != "4" or d < lo or a in F:

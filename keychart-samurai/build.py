@@ -840,7 +840,7 @@ def company(c, d, px, inv, names, capex, today, old=None):
             out["deep"]["ext"] = {x: v for x, v in json.loads((HERE / f"ext/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo")}
         for z in ("seen", "ins"):   # 소식별 주가 반영 정도, 경영진 매매(insup.py)
             if (HERE / f"{z}/{k.replace(':', '-')}.json").exists():
-                out["deep"][z] = {x: v for x, v in json.loads((HERE / f"{z}/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo", "f", "cik")}
+                out["deep"][z] = {x: v for x, v in json.loads((HERE / f"{z}/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo", "f", "cik", "err")}
         if (HERE / f"tone/{k.replace(':', '-')}.json").exists():   # 컨콜 여러 분기를 이어 읽은 칸(말 바뀜, 전망 대 실제)
             out["deep"]["tone"] = {x: v for x, v in json.loads((HERE / f"tone/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo")}
         if (HERE / f"call/{k.replace(':', '-')}.json").exists():   # 최근 컨콜 핵심 발언, 다음에 확인할 기대와 걱정
