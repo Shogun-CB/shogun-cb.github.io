@@ -1,0 +1,71 @@
+{
+ "h": "이명 치료를 찾던 대학 연구에서 시작",
+ "tl": [
+  [
+   "2007",
+   "댈러스에서 세 사람이 창업"
+  ],
+  [
+   "2013",
+   "뇌졸중 환자 첫 임상"
+  ],
+  [
+   "2021",
+   "비비스팀 FDA 승인",
+   1
+  ],
+  [
+   "2022",
+   "53 mil USD 투자, 새 대표 취임"
+  ],
+  [
+   "2023",
+   "메디케어 추가 지급과 본격 판매",
+   1
+  ],
+  [
+   "2026",
+   "나스닥 상장, 공모 150 mil USD",
+   1
+  ],
+  [
+   "2026",
+   "미국 뇌졸중 재활 지침에 포함",
+   1
+  ]
+ ],
+ "ceo": [
+  [
+   "리처드 푸스트",
+   2022,
+   null,
+   "의료기기 영업 출신"
+  ]
+ ],
+ "pp": [
+  {
+   "n": "리처드 푸스트",
+   "r": "대표",
+   "b": "애보트 혈관 사업부 영업·마케팅 책임자",
+   "s": "상장 서류 기준 52세"
+  },
+  {
+   "n": "나브저 엔지니어",
+   "r": "공동 창업자, 최고과학책임자",
+   "b": "텍사스대 댈러스 뇌 연구원",
+   "s": "이명에서 뇌졸중으로 전환"
+  },
+  {
+   "n": "윌 로셀리니",
+   "r": "공동 창업자, 첫 대표",
+   "b": "대학 기술을 사업화",
+   "s": "2007년 두 사람과 함께 창업"
+  }
+ ],
+ "who": {},
+ "src": [
+  "https://neurotechreports.com/pages/MicroTransponder_profile.html",
+  "https://neurotechreports.com/news/mobia-medical-from-application-evolution-to-ipo-to-commercialization",
+  "https://rehabpub.com/conditions/neurological/stroke-neurological/microtransponder-raises-53m-appoints-new-ceo/"
+ ]
+}

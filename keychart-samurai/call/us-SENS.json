@@ -1,0 +1,137 @@
+{
+ "h": "내년 매출 100 넘는다는 확신, 남은 걱정은 현금",
+ "say": [
+  {
+   "k": "내년 100 mil USD",
+   "q": "내년에는 확실히 매출 100 mil USD 회사가 될 것",
+   "w": "재무책임자 릭 설리번",
+   "d": "2026-11-09",
+   "r": 2,
+   "u": 1,
+   "g": {
+    "t": "연간 매출 (mil USD)",
+    "f": "b",
+    "y": [
+     [
+      "2017",
+      6.4
+     ],
+     [
+      "2018",
+      18.9
+     ],
+     [
+      "2019",
+      21.3
+     ],
+     [
+      "2020",
+      4.9
+     ],
+     [
+      "2021",
+      13.7
+     ],
+     [
+      "2022",
+      16.4
+     ],
+     [
+      "2023",
+      22.4
+     ],
+     [
+      "2024",
+      22.5
+     ],
+     [
+      "2025",
+      35.3
+     ],
+     [
+      "2026E",
+      69.2
+     ]
+    ],
+    "nx": [
+     "회사 말, 27년",
+     100
+    ]
+   }
+  },
+  {
+   "k": "프리덤 뒤 현금 플러스",
+   "q": "프리덤 출시 직후 현금흐름이 균형에 도달할 것으로 예상",
+   "w": "재무책임자 릭 설리번",
+   "d": "2026-11-09",
+   "u": 0,
+   "g": {
+    "t": "분기 영업현금흐름 (mil USD)",
+    "f": "b",
+    "s": "ocf",
+    "a": "1Q24",
+    "m": 1000000
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-03-03",
+   -18,
+   "비용 전망 확대"
+  ],
+  [
+   "2026-05-01",
+   -23,
+   "주당 5달러 증자"
+  ],
+  [
+   "2026-08-07",
+   36,
+   "예상 상회"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-03",
+   "27년 첫 매출 전망",
+   [
+    "105 넘는 전망,",
+    "현금 지출 감소"
+   ],
+   [
+    "100 근처 전망,",
+    "1분기 급감"
+   ]
+  ],
+  [
+   "2027 상반기",
+   "프리덤 임상 신청",
+   [
+    "예정대로 신청,",
+    "중반 본시험"
+   ],
+   [
+    "제미니처럼",
+    "일정이 밀림"
+   ]
+  ],
+  [
+   "2027 하반기",
+   "1년 환자 재구매",
+   [
+    "75% 넘는 비율,",
+    "광고비 절감"
+   ],
+   [
+    "패치로 복귀,",
+    "새 환자에 의존"
+   ]
+  ]
+ ],
+ "src": [
+  "https://stockanalysis.com/stocks/sens/transcripts/726669-q3-2026/",
+  "https://uk.investing.com/news/stock-market-news/senseonics-at-stifel-2026-healthcare-conference-growth-plan-gains-traction-93CH-4972933"
+ ],
+ "memo": "we will certainly be a $100 million company next year / our annual reorder rate remains ahead of where we expected it to be at this point in the product's life cycle / Patient retention has also remained in line with our expectations / we expect to reach cash flow breakeven shortly after the launch of Freedom"
+}

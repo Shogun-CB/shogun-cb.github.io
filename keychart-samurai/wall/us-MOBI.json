@@ -1,0 +1,119 @@
+{
+ "h": "새 회사가 따라오려면 임상부터 여러 해",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "자극기 자체",
+   "d": "미주신경 자극기는 뇌전증 치료용으로 이미 널리 사용",
+   "g": {
+    "t": "fw",
+    "s": [
+     "가슴에 자극기",
+     "목에 전극",
+     "리바노바도 판매"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "임상과 승인",
+   "d": "첫 뇌졸중 임상에서 FDA 승인까지 8년",
+   "g": {
+    "t": "st",
+    "s": [
+     "초기 임상|13년",
+     "3상 시작|17년",
+     "!FDA 승인|21년",
+     "2년 추적 발표|26년"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "동작과 맞춘 자극",
+   "d": "치료사가 동작 순간에 자극하는 방법을 3상으로 증명",
+   "g": {
+    "t": "sv",
+    "h": 174,
+    "g": "<text x='16' y='30' fill='#8A97A3' font-size='22' font-weight='800'>팔 동작</text><path d='M110 24 H560' stroke='#33414d' stroke-width='2'/><rect x='150' y='10' width='46' height='28' fill='#5B9BD5'/><rect x='270' y='10' width='46' height='28' fill='#5B9BD5'/><rect x='390' y='10' width='46' height='28' fill='#5B9BD5'/><rect x='510' y='10' width='46' height='28' fill='#5B9BD5'/><text x='16' y='84' fill='#FFCB05' font-size='22' font-weight='800'>자극</text><path d='M110 78 H560' stroke='#33414d' stroke-width='2'/><rect x='162' y='60' width='14' height='36' fill='#FFCB05'/><path d='M169 38 V60' stroke='#fff' stroke-width='2' stroke-dasharray='4 4'/><rect x='282' y='60' width='14' height='36' fill='#FFCB05'/><path d='M289 38 V60' stroke='#fff' stroke-width='2' stroke-dasharray='4 4'/><rect x='402' y='60' width='14' height='36' fill='#FFCB05'/><path d='M409 38 V60' stroke='#fff' stroke-width='2' stroke-dasharray='4 4'/><rect x='522' y='60' width='14' height='36' fill='#FFCB05'/><path d='M529 38 V60' stroke='#fff' stroke-width='2' stroke-dasharray='4 4'/><text x='150' y='128' fill='#fff' font-size='22' font-weight='700'>움직이는 순간마다 0.5초</text><text x='150' y='162' fill='#6FB59A' font-size='22' font-weight='800'>그 동작의 뇌 연결을 강화</text>"
+   }
+  },
+  {
+   "t": "커지는 중",
+   "c": "b",
+   "n": "지급과 지침",
+   "d": "메디케어 지급 등급과 재활 지침에 모두 포함",
+   "g": {
+    "t": "gr",
+    "s": [
+     "병원 지급|약 45천 USD",
+     "27년 등급|유지 확정",
+     "재활 지침|26년 8월",
+     "!상업 보험|대부분 미보장"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "비비스팀과 뒤따르는 이식 치료의 임상 기간",
+   "y": [
+    2013,
+    2029
+   ],
+   "r": [
+    [
+     "비비스팀 초기",
+     "38명",
+     2013.1,
+     2016.95,
+     "완료",
+     "b"
+    ],
+    [
+     "비비스팀 3상",
+     "108명",
+     2017.5,
+     2021.65,
+     "승인까지",
+     "y"
+    ],
+    [
+     "비비스팀 등록연구",
+     "1,000명 목표",
+     2023.2,
+     2029,
+     "진행 중",
+     "g"
+    ],
+    [
+     "베일러 무선 자극",
+     "42명",
+     2021.75,
+     2027.0,
+     "진행 중",
+     "p"
+    ],
+    [
+     "엔스파이어 뇌 자극",
+     "202명",
+     2023.1,
+     2027.05,
+     "진행 중",
+     "o"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://clinicaltrials.gov/study/NCT05701280",
+  "https://clinicaltrials.gov/study/NCT04534556",
+  "https://neurotechreports.com/news/mobia-medical-from-application-evolution-to-ipo-to-commercialization"
+ ],
+ "memo": "막대 끝은 임상 등록 사이트의 주요 측정 완료일(예상 포함), 비비스팀 3상은 FDA 승인 시점까지. 특허 만료 연도는 찾지 못해 뺌. 동작·자극 그림은 원리를 보인 것으로 실제 간격이 아님."
+}

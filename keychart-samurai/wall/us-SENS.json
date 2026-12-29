@@ -1,0 +1,133 @@
+{
+ "h": "패치 회사가 1년짜리를 바로 내기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "2주짜리 패치",
+   "d": "유럽에는 10일, 14일, 21일짜리 패치형 혈당 센서가 이미 여러 종류",
+   "g": {
+    "t": "fw",
+    "s": [
+     "바늘로 찌름",
+     "상처가 아묾",
+     "새 패치로 교체"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "피부 밑에서 1년",
+   "d": "상처가 닫힌 몸 안에서 빛으로 혈당을 재는 센서를 1년 유지",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<text x='150' y='24' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='middle'>붙이는 센서</text><rect x='20' y='74' width='260' height='16' fill='#e2b48f'/><rect x='20' y='90' width='260' height='72' fill='#8f4b3c'/><rect x='112' y='46' width='76' height='28' rx='10' fill='#cfd6dc'/><path d='M150 74 V130' stroke='#fff' stroke-width='5'/><text x='150' y='190' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>피부에 구멍, 약 2주</text><text x='450' y='24' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>에버센스</text><rect x='320' y='74' width='260' height='16' fill='#e2b48f'/><rect x='320' y='90' width='260' height='72' fill='#8f4b3c'/><rect x='412' y='46' width='76' height='28' rx='14' fill='#5b6b78'/><rect x='404' y='116' width='92' height='22' rx='11' fill='#FFCB05'/><circle cx='482' cy='127' r='6' fill='#5B9BD5'/><path d='M436 98 Q450 108 464 98' stroke='#fff' stroke-width='3' fill='none'/><text x='450' y='190' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>피부가 닫힌 채 1년</text>"
+   }
+  },
+  {
+   "t": "통과 가능",
+   "c": "b",
+   "n": "사용 기간 허가",
+   "d": "90일에서 365일까지 6년. 펌프와 연결 가능한 등급은 세 회사",
+   "g": {
+    "t": "st",
+    "s": [
+     "90일|18년",
+     "180일|22년",
+     "!365일|24년"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "삽입할 사람",
+   "d": "의사가 직접 안 해도 되도록 계약 간호사가 찾아가 삽입",
+   "g": {
+    "t": "gr",
+    "s": [
+     "계약 간호사|100명 이상",
+     "삽입 비중|약 40%",
+     "처방 의사|5,000명 이상"
+    ]
+   }
+  },
+  {
+   "t": "약한 곳",
+   "c": "p",
+   "n": "자본과 규모",
+   "d": "덱스콤 한 분기 매출이 센소닉스 한 해 매출의 약 20배",
+   "g": {
+    "t": "br",
+    "h": "3Q26 매출 (mil USD)",
+    "r": [
+     [
+      "덱스콤",
+      1345,
+      "1,345",
+      "x"
+     ],
+     [
+      "센소닉스",
+      20,
+      "20",
+      "y"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "연구개발비, 12년 합계 367",
+   "u": "mil USD",
+   "k": "bar",
+   "x": [
+    "2014",
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "연구개발비",
+     [
+      13,
+      18,
+      26,
+      31,
+      32,
+      38,
+      20,
+      27,
+      40,
+      49,
+      41,
+      32
+     ],
+     "g"
+    ]
+   ],
+   "s": "매출이 거의 없던 때부터 한 기술에 지출"
+  }
+ ],
+ "src": [
+  "센소닉스 분기·연간 보고서(3Q25~3Q26)",
+  "센소닉스 2026년 11월 투자자 자료",
+  "https://stockanalysis.com/stocks/sens/transcripts/726669-q3-2026/",
+  "https://uk.investing.com/news/stock-market-news/senseonics-at-canaccord-genuity-forum-growth-margin-gains-and-pipeline-93CH-4975391"
+ ],
+ "memo": "센서 단면은 원리를 보인 그림으로 실제 치수가 아님."
+}

@@ -1,0 +1,124 @@
+{
+ "h": "용량 계산법은 지키지만 모양의 차이는 사라지는 중",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "혈당 센서 연결",
+   "d": "덱스컴과 애봇 센서는 경쟁 펌프에도 똑같이 연결",
+   "g": {
+    "t": "fw",
+    "s": [
+     "덱스컴·애봇 센서",
+     "혈당 값 전송",
+     "여러 회사 펌프"
+    ]
+   }
+  },
+  {
+   "t": "통과 가능",
+   "c": "b",
+   "n": "패치 펌프 허가",
+   "d": "26년 가을 석 달 사이 세 회사가 FDA 허가를 확보",
+   "g": {
+    "t": "st",
+    "s": [
+     "민트|26년 9월",
+     "!모비|26년 11월",
+     "!핏|26년 11월"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "몸무게만 넣는 계산",
+   "d": "의사가 용량을 설정하지 않아 펌프를 다루지 않던 의원도 처방 가능",
+   "g": {
+    "t": "sv",
+    "h": 194,
+    "g": "<text x='110' y='26' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='middle'>다른 자동 펌프</text><rect x='10' y='42' width='200' height='38' rx='6' fill='none' stroke='#8A97A3' stroke-width='3'/><text x='110' y='69' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>시간대별 용량</text><rect x='10' y='90' width='200' height='38' rx='6' fill='none' stroke='#8A97A3' stroke-width='3'/><text x='110' y='117' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>탄수화물 비율</text><rect x='10' y='138' width='200' height='38' rx='6' fill='none' stroke='#8A97A3' stroke-width='3'/><text x='110' y='165' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>인슐린 민감도</text><text x='325' y='26' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>아이렛</text><rect x='260' y='90' width='130' height='38' rx='6' fill='none' stroke='#FFCB05' stroke-width='3'/><text x='325' y='117' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>몸무게</text><path d='M402 109 h32 m-12 -10 l12 10 l-12 10' fill='none' stroke='#FFCB05' stroke-width='4'/><text x='448' y='98' fill='#5B9BD5' font-size='22' font-weight='800' text-anchor='start'>5분마다</text><text x='448' y='130' fill='#5B9BD5' font-size='22' font-weight='800' text-anchor='start'>용량 계산</text>"
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "보스턴대 특허",
+   "d": "보스턴대가 빌려준 특허와 자체 특허. 25년 로열티는 매출의 약 3%",
+   "g": {
+    "t": "gr",
+    "s": [
+     "미국 등록|67건",
+     "해외 등록|107건",
+     "만료|26~42년",
+     "로열티|3.2 mil USD"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "약국 보험 계약",
+   "d": "출시 때 살 수 있는 보험 가입자는 민트보다 모비가 더 많음",
+   "g": {
+    "t": "gr",
+    "s": [
+     "민트 출시 때|약 40%",
+     "민트 27년 말|50% 이상",
+     "!모비 지금|약 50%"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "특허가 남은 기간과 제품별 판매 시작 시기",
+   "y": [
+    2023,
+    2043
+   ],
+   "r": [
+    [
+     "미국 특허",
+     "26~42년 만료",
+     2023,
+     2042,
+     "마지막 만료 42년",
+     "y"
+    ],
+    [
+     "아이렛",
+     "23년 5월부터",
+     2023.4,
+     2042,
+     "판매 중",
+     "b"
+    ],
+    [
+     "민트",
+     "27년 1분기부터",
+     2027.1,
+     2042,
+     "약국 전용",
+     "g"
+    ],
+    [
+     "모비와 핏",
+     "27년 상반기부터",
+     2027.3,
+     2042,
+     "튜브 없음, 착용 7일",
+     "o"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "베타 바이오닉스 2025년 연간 보고서",
+  "https://www.mobihealthnews.com/news/beta-bionics-mint-patch-pump-gets-fda-clearance",
+  "https://www.fiercebiotech.com/medtech/fda-clears-minimed-fit-tubeless-insulin-pump"
+ ],
+ "memo": "몸무게만으로 시작한다는 차이는 회사 10-K 의 'as far as we are aware' 표현. 모비 약국 보장 50%는 탠덤 발표 검색 발췌."
+}
