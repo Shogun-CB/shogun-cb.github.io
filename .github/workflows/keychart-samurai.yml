@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["keychart-samurai/build.py", "keychart-samurai/template.html", "keychart-samurai/companies.json", "keychart-samurai/deep/**", "keychart-samurai/eye/**", "keychart-samurai/base/**", "keychart-samurai/key.js", "keychart-samurai/story/**", "keychart-samurai/hist/**", "keychart-samurai/root/**", "keychart-samurai/info/**", "keychart-samurai/ev/**", "keychart-samurai/moat/**", "keychart-samurai/mk1/**", "keychart-samurai/path/**", "keychart-samurai/tw/**", "keychart-samurai/wall/**", "keychart-samurai/ext/**", "keychart-samurai/tone/**", "keychart-samurai/seen/**", "keychart-samurai/ins/**", "keychart-samurai/insup.py", "keychart-samurai/call/**", "keychart-samurai/mcap.py", "keychart-samurai/mcap/**", "keychart-samurai/extup.py", ".github/workflows/keychart-samurai.yml"]
+    paths: ["keychart-samurai/build.py", "keychart-samurai/template.html", "keychart-samurai/companies.json", "keychart-samurai/deep/**", "keychart-samurai/eye/**", "keychart-samurai/base/**", "keychart-samurai/key.js", "keychart-samurai/story/**", "keychart-samurai/hist/**", "keychart-samurai/root/**", "keychart-samurai/info/**", "keychart-samurai/ev/**", "keychart-samurai/moat/**", "keychart-samurai/mk1/**", "keychart-samurai/path/**", "keychart-samurai/tw/**", "keychart-samurai/wall/**", "keychart-samurai/ext/**", "keychart-samurai/tone/**", "keychart-samurai/seen/**", "keychart-samurai/ins/**", "keychart-samurai/insup.py", "keychart-samurai/call/**", "keychart-samurai/mcap.py", "keychart-samurai/mcap/**", "keychart-samurai/extup.py", "keychart-samurai/px.py", ".github/workflows/keychart-samurai.yml"]
 permissions:
   contents: write
 concurrency:
@@ -16,7 +16,7 @@ concurrency:
 jobs:
   keychart:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -33,6 +33,10 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: python3 -u keychart-samurai/insup.py
+      - name: 주가와 사건 칸의 10년치 주가
+        continue-on-error: true
+        timeout-minutes: 7
+        run: python3 -u keychart-samurai/px.py
       - name: 목록에 쓰는 작은 사진
         continue-on-error: true
         timeout-minutes: 3
@@ -42,18 +46,20 @@ jobs:
       - name: 올리기
         run: |
           D=keychart-samurai
-          git add $D/data $D/ext $D/ins $D/co $D/img/s $D/index.html
+          git add $D/data $D/ext $D/ins $D/px $D/co $D/img/s $D/index.html
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp $D/data/mcap.json /tmp/mcap.json 2>/dev/null || true
+          cp -r $D/px /tmp/px 2>/dev/null || true
           for i in 1 2 3 4; do
             git commit -qm "키차트사무라이: 자료 갱신"
             git push -q origin HEAD:$GITHUB_REF_NAME && exit 0
             git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
             cp /tmp/mcap.json $D/data/mcap.json 2>/dev/null || true
+            mkdir -p $D/px && cp /tmp/px/*.json $D/px/ 2>/dev/null || true
             python3 -u $D/build.py       # 그 사이 화면이 바뀌었으면 새 화면으로 다시 만든다
-            git add $D/data $D/ext $D/ins $D/co $D/img/s $D/index.html
+            git add $D/data $D/ext $D/ins $D/px $D/co $D/img/s $D/index.html
             if git diff --cached --quiet; then exit 0; fi
           done
           exit 1
