@@ -641,11 +641,16 @@ def info(c, d, out, root):
         end = lambda j: f"{int(base[:4]) + j}{base[4:]}"
         mo = lambda x: int(x[:4]) * 12 + int(x[5:7])
         col = [[a[0], a[1], a[2], a[3]], [b[0], b[1], b[2], b[3]] if b else [end(1), None, None, None]]
+        near = lambda e: next((q[1] for q in F.get("q") or [] if abs(mo(q[0]) - mo(e)) <= 1), None)
         for j in (1, 2):
             e = end(j + off)
             eps = F["n"][1] if j == 1 and F.get("n") else None
             if eps is None:
-                eps = next((q[1] for q in F.get("q") or [] if abs(mo(q[0]) - mo(e)) <= 1), None)
+                eps = near(e)
+                v = near(col[2][0]) if j == 2 else None      # 차차기: 차기 예상이 표의 값과 비슷한(같은 기준의) 회사만, 그 증가율로 잇는다
+                if j == 2:
+                    ok = eps and v and eps > 0 and v > 0 and F.get("n") and F["n"][1] and .85 <= v / F["n"][1] <= 1.18
+                    eps = F["n"][1] * eps / v if ok else None
             col.append([e, F["n"][0] if j == 1 and F.get("n") else None, None, eps * shares if eps is not None and shares else None])
         G = (d.get("fcst") or {}).get(k)
         if G and G.get("end") and G["end"][:7] == col[1][0][:7]:
@@ -671,7 +676,7 @@ def info(c, d, out, root):
                      ["PSR", [rt(m / q[1]) if q[1] else None for q in col]]]
             o["cap"] = round(m * K / 1e8)
         w = max(i for i in range(4) if any(x[1][i] is not None for x in rows)) + 1
-        if w == 4 and col[3][1] is None:                    # 매출 예상이 없는 차차기년도는 빈칸투성이라 뺌
+        if w == 4 and col[3][1] is None and col[3][3] is None:
             w = 3
         o["y"] = [q[0][2:7].replace("-", ".") for q in col[:w]]
         o["r"] = [[a, v[:w]] for a, v in rows if any(x is not None for x in v[:w])]
