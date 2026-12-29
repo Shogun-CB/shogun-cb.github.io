@@ -82,7 +82,7 @@ def load_px(keys):
     return {k: v for p in parts for k, v in p.items() if k in keys}
 
 
-PCUR = {"jp": "JPY", "us": "USD", "hk": "HKD", "tw": "TWD", "se": "SEK", "ch": "CHF"}      # 주가 통화
+PCUR = {"jp": "JPY", "us": "USD", "hk": "HKD", "tw": "TWD", "se": "SEK", "ch": "CHF", "be": "EUR"}      # 주가 통화
 
 
 def taiwan(d, px, keys):
@@ -436,7 +436,7 @@ def react(e, days):
 
 def near_fx(d, cur, m=None):
     """1달러에 그 나라 돈 얼마. 유럽처럼 보고 통화(달러)와 주가 통화가 다른 회사용"""
-    r = d["fx"][cur] if cur in ("SEK", "CHF") else {"": 1}
+    r = d["fx"][cur] if cur in ("SEK", "CHF", "EUR") else {"": 1}
     return r.get(m) or r[max(r)]
 
 
@@ -808,7 +808,7 @@ def company(c, d, px, inv, names, capex, today, old=None):
     if p:
         out["px"] = {"d": p[0], "p": p[1], "hi": p[7]}
         if a and a.get("m") and a.get("p"):
-            q = p[1] / near_fx(d, PCUR[k[:2]]) if k[:2] in ("ch", "se") and fin["cur"] == "USD" else p[1]   # 주가 통화와 보고 통화가 다른 회사
+            q = p[1] / near_fx(d, PCUR[k[:2]]) if k[:2] in ("ch", "se", "be") and fin["cur"] == "USD" else p[1]   # 주가 통화와 보고 통화가 다른 회사
             out["px"]["cap"] = a["m"] * q / a["p"]
             e = next((y for y in a["y"] if y[5]), None)
             if e and e[4]:
