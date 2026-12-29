@@ -24,7 +24,7 @@ def get(u):
     except urllib.error.HTTPError as e:
         b = e.read()
         b = gzip.decompress(b) if e.headers.get("Content-Encoding") == "gzip" else b
-        raise RuntimeError(f"{e.code} {re.sub(r'<[^>]+>|[^ -~]+', ' ', b.decode('utf-8', 'ignore'))}") from None
+        raise RuntimeError(f"{e.code} {re.sub(r'(?s)<(style|script).*?</[a-z]+>|<[^>]+>|[^ -~]+', ' ', b.decode('utf-8', 'ignore'))}") from None
 
 
 def form4(x):
@@ -47,7 +47,11 @@ def main():
         try:
             r = json.loads(get(f"https://data.sec.gov/submissions/CIK{int(j['cik']):010d}.json"))["filings"]["recent"]
         except Exception as e:
-            j["err"] = f"{date.today()} {type(e).__name__} {' '.join(str(e).split())[:500]}"      # 왜 못 받았는지 남김. 화면에는 안 나옴
+            try:
+                ip = urllib.request.urlopen("https://api.ipify.org", timeout=10).read().decode()       # 문의할 때 필요한 서버 주소
+            except Exception:
+                ip = "?"
+            j["err"] = f"{ip} {date.today()} {type(e).__name__} {' '.join(str(e).split())[:1500]}"      # 왜 못 받았는지 남김. 화면에는 안 나옴
             p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             print("못 받음", p.name, j["err"])
             continue
