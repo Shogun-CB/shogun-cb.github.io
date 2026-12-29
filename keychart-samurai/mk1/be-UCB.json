@@ -1,0 +1,39 @@
+{
+ "t": "빔젤릭스 반기 매출",
+ "u": "mil EUR",
+ "f": "bar",
+ "n": "빔젤릭스",
+ "s": {
+  "2H21": 4,
+  "1H22": 10,
+  "2H22": 25,
+  "1H23": 52,
+  "2H23": 96,
+  "1H24": 215,
+  "2H24": 392,
+  "1H25": 799,
+  "2H25": 1428,
+  "1H26": 1528
+ },
+ "era": [
+  [
+   "2H21",
+   "유럽 건선 판매"
+  ],
+  [
+   "2H23",
+   "미국 건선 판매"
+  ],
+  [
+   "2H24",
+   "화농땀샘염 허가"
+  ]
+ ],
+ "d": "1H26 매출이 예상보다 조금 낮은 7월에 하락, 미국 판매 호조를 밝힌 10월에 상승",
+ "src": [
+  "회사 반기·연간 발표, 하반기는 연간에서 상반기를 뺀 값",
+  "https://stockanalysis.com/quote/ebr/UCB/transcripts/571591-h1-2026/",
+  "https://chatnetzero.ai/pdf/UCB_Integrated_2025.pdf",
+  "https://www.thepharmaletter.com/biotech-news/ucb-shares-surge-more-than-21-after-second-guidance-upgrade-on-bimzelx-strength"
+ ]
+}

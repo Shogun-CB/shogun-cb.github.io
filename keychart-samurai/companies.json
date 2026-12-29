@@ -174,5 +174,11 @@
  {"k": "hk:02162", "by": "seg", "third": "opi", "half": 1, "name": "키메드 바이오사이언스", "img": "2162-card", "desc": "아토피·비염 항체 주사", "g": "바이오", "names": {"의약품 판매": "약 판매", "기술이전·협업": "기술수출·협업"}},
  {"from": "4Q22", "ert": {"2026-03-24": "pre", "2026-05-14": "pre"}, "old": "유럽 판권 계약금", "k": "us:FENC", "by": "seg", "third": "opi", "name": "페넥 파마슈티컬스", "img": "FENC-card", "desc": "항암제 난청 막는 주사", "g": "바이오", "names": {"라이선스": "유럽 판권 계약금", "기타 매출": "유럽 이연수익"}},
  {"k": "se:CAMX", "by": "deep", "third": "opi", "name": "카무루스", "img": "CAMX-pen", "desc": "마약성 진통제 중독 치료 주사", "g": "바이오", "names": {}, "hq": 1},
- {"k": "ch:GALD", "by": "deep", "third": "opi", "half": 1, "name": "갈더마", "img": "GALD-card", "desc": "보톡스류·필러·피부약", "g": "소비", "names": {}}
+ {"k": "ch:GALD", "by": "deep", "third": "opi", "half": 1, "name": "갈더마", "img": "GALD-card", "desc": "보톡스류·필러·피부약", "g": "소비", "names": {}},
+ {"k": "us:LSCC", "by": "deep", "third": "opi", "name": "래티스", "img": "LSCC-card", "desc": "서버 감시·보안용 칩", "g": "그밖", "ai": 1, "names": {}, "old": "라이선스"},
+ {"from": "3Q24", "k": "us:ROIV", "by": "seg", "third": "opi", "name": "로이반트", "img": "ROIV-card", "desc": "먹는 피부근염 약과 신약 개발", "g": "바이오", "names": {"제품": "리스라야", "라이선스 마일스톤 및 기타 수익": "기술료 등"}},
+ {"k": "us:VIA", "by": "geo", "third": "opi", "name": "비아 트랜스포테이션", "img": "VIA-van", "desc": "도시 대중교통 배차·운행", "g": "그밖", "names": {"기타 지역": "영국 등 기타"}},
+ {"k": "us:IOT", "by": "geo", "third": "opi", "name": "삼사라", "img": "IOT-card", "desc": "트럭·중장비 카메라와 운행 관리", "g": "그밖", "names": {"미국": "미국", "비 미국": "미국 밖"}},
+ {"k": "jp:2820", "by": "deep", "third": "opi", "name": "야마미", "img": "2820-card", "desc": "두부·튀김두부 대량 생산", "g": "소비", "names": {}, "gfix": 1},
+ {"k": "be:UCB", "by": "deep", "third": "opi", "half": 1, "name": "유씨비", "img": "UCB-card", "desc": "건선·뇌전증 약", "g": "바이오", "names": {}}
 ]

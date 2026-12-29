@@ -1,0 +1,165 @@
+{
+ "h": "서버가 켜질 때 먼저 켜지는 칩의 자리",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "작은 칩 만들기",
+   "d": "작은 프로그래머블 칩은 여러 회사가 판매, 알테라도 새 제품 발표",
+   "g": {
+    "t": "gr",
+    "s": [
+     "AMD 자일링스",
+     "알테라",
+     "마이크로칩",
+     "래티스"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "부팅을 맡는 자리",
+   "d": "서버의 전원 순서와 펌웨어 검사를 맡아 고장이 나면 서버 전체가 멈추는 자리",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<text x='300' y='26' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>서버 전원을 누른 직후 순서</text><rect x='4' y='44' width='172' height='96' fill='#1f2933' stroke='#FFCB05' stroke-width='3'/><text x='90' y='82' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>래티스 칩</text><text x='90' y='114' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>가장 먼저 켜짐</text><path d='M180 92H208m-10-8l10 8-10 8' stroke='#fff' stroke-width='4' fill='none'/><rect x='214' y='44' width='172' height='96' fill='#1f2933' stroke='#ED7D31' stroke-width='3'/><text x='300' y='82' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>펌웨어 검사</text><text x='300' y='114' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>변조되면 정지</text><path d='M390 92H418m-10-8l10 8-10 8' stroke='#fff' stroke-width='4' fill='none'/><rect x='424' y='44' width='172' height='96' fill='#1f2933' stroke='#5B9BD5' stroke-width='3'/><text x='510' y='82' fill='#5B9BD5' font-size='23' font-weight='800' text-anchor='middle'>CPU·GPU</text><text x='510' y='114' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>순서대로 켜짐</text><text x='300' y='182' fill='#6FB59A' font-size='23' font-weight='800' text-anchor='middle'>켜진 뒤에는 전원·온도·팬 센서를 계속 감시</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "y",
+   "n": "옛 칩도 계속 판매",
+   "d": "설계에 들어간 칩은 오래 사용, 26년 매출의 약 75%가 옛 세대",
+   "g": {
+    "t": "br",
+    "h": "새 세대 칩 매출 비중 (%)",
+    "r": [
+     [
+      "2024년",
+      15,
+      "약 15",
+      "x"
+     ],
+     [
+      "2026년",
+      25,
+      "25 초과",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "g",
+   "n": "칩과 펌웨어 결합",
+   "d": "AMI 인수로 부팅 펌웨어까지 함께 판매, 부팅 펌웨어 사업의 75%가 서버용",
+   "g": {
+    "t": "fw",
+    "s": [
+     "부팅 칩|래티스",
+     "부팅 펌웨어|AMI",
+     "!함께 설계|2026년부터"
+    ]
+   }
+  },
+  {
+   "t": "위험 요인",
+   "c": "p",
+   "n": "고객이 직접 통합",
+   "d": "과거 기지국에서는 물량이 커지자 전용 칩으로 대체된 사례. 서버도 같은 위험",
+   "g": {
+    "t": "fw",
+    "s": [
+     "적은 물량|범용 칩 사용",
+     "물량 증가|비용 비교",
+     "!전용 칩으로 대체"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "래티스 연매출과 비교 기준",
+   "u": "bil USD",
+   "v": [
+    [
+     2016,
+     0.43
+    ],
+    [
+     2017,
+     0.39
+    ],
+    [
+     2018,
+     0.4
+    ],
+    [
+     2019,
+     0.4
+    ],
+    [
+     2020,
+     0.41
+    ],
+    [
+     2021,
+     0.52
+    ],
+    [
+     2022,
+     0.66
+    ],
+    [
+     2023,
+     0.74
+    ],
+    [
+     2024,
+     0.51
+    ],
+    [
+     2025,
+     0.52
+    ],
+    [
+     2026,
+     1.0,
+     1
+    ]
+   ],
+   "to": 2033,
+   "gr": [
+    30
+   ],
+   "ref": [
+    [
+     1.5,
+     "알테라 24년",
+     "x"
+    ],
+    [
+     3,
+     "30년 회사 목표",
+     "y"
+    ],
+    [
+     3.5,
+     "AMD 임베디드",
+     "b"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "래티스 실적 콜 2Q26, 3Q26",
+  "래티스 콘퍼런스 발표 2026년 1월, 5월, 8월",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0000855658.json"
+ ],
+ "memo": "2026년 매출은 세 분기 실적과 4Q26 회사 전망 중간값의 합. 알테라 2024년 매출 1.5 bil USD는 로이터 보도. AMD 임베디드 25년은 네 분기 공시 합"
+}

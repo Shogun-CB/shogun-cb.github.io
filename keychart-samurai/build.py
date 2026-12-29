@@ -423,12 +423,12 @@ def px_day(book, k, p, e):
     e["w"][i] = float(f"{p[1]:.5g}")
 
 
-def react(e, days):
-    """실적 발표 전날 종가 -> 발표 다음 거래일 종가 (%). 장전·장후 어느 쪽에 내도 반응이 들어온다."""
+def react(e, days, am=False):
+    """실적 발표 전날 종가 -> 발표 다음 거래일 종가 (%). 장전·장후 어느 쪽에 내도 반응이 들어온다. am=장 열기 전에 내는 유럽 회사는 그날 종가."""
     out, D = [], e["d"]
     for x in sorted(days):
         a = next((v for d, v in reversed(D) if d < x), None)
-        b = next((v for d, v in D if d > x), None)
+        b = next((v for d, v in D if d > x or am and d == x), None)
         if a and b and D[0][0] < x:
             out.append([x, round((b / a - 1) * 100, 1)])
     return out
@@ -538,7 +538,7 @@ def market(k, o, d, dates, px, est, eps, today):
     out = {}
     if e:
         kind, L, W = lanes(k, e, eps.get(k), d, today)
-        out = {"w0": e["w0"], "w": e["w"], "rx": react(e, done)[-12:], "kind": kind, "e": L, "m": W}
+        out = {"w0": e["w0"], "w": e["w"], "rx": react(e, done, k[:2] in ("se", "ch", "be"))[-12:], "kind": kind, "e": L, "m": W}
         fc = d["fin"][k]["cur"]                              # 1년 뒤 결산의 예상 이익으로 본 PER
         r = d["fx"].get(fc) if fc != PCUR[k[:2]] else None
         r = (r[max(r)] if r else 1) / (1 if fc == PCUR[k[:2]] else 7.8 if k[:2] == "hk" else near_fx(d, PCUR[k[:2]]))
@@ -566,6 +566,8 @@ def market(k, o, d, dates, px, est, eps, today):
         if kind != "eps":                                    # 적자 회사는 이익 대신 최근 1년 매출과 PSR
             out["sv"] = op_lane(k, o, d, eps.get(k) or {}, (date.fromisoformat(e["w0"]) + timedelta(days=7 * (len(e["w"]) - 1))).isoformat(), "rev")
         v = [x for x in W if x]
+        if m.pop("nom", 0):                                 # 매출이 이제 막 생겨 PSR 이 뜻 없는 회사
+            out["m"], v = [None] * len(W), []
         if len(v) > 100:
             out["pos"] = [v[-1], sorted(v)[len(v) // 2], round(sum(x <= v[-1] for x in v) / len(v) * 100)]
     a = d["ann"].get(k) or {}                                # 다음 결산(1년 앞) 증권사 예상 주당순이익
@@ -733,6 +735,8 @@ def info(c, d, out, root):
                 v[i] = (ord(ch) - 0x400) / 2
         if c.get("hq"):
             v = [a if a is not None else b for a, b in zip(v, s.get("gmr") or s.get("gpm") or [None] * n)]
+        if c.get("gfix"):                               # 원자료 GPM 에 틀린 분기가 있는 회사: hist 의 gpm 이 먼저
+            v = [b if b is not None else a for a, b in zip(v, s.get("gpm") or [None] * n)]
         o["g"] = v
     f = HERE / f"ev/{k.replace(':', '-')}.json"         # 주가 차트에 표시할 큰 사건
     if f.exists():

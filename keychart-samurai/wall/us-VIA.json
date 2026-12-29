@@ -1,0 +1,116 @@
+{
+ "h": "도시 교통망을 새로 맡기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "배차 앱",
+   "d": "지도와 길 계산만으로 합승 앱은 작은 회사도 제작 가능",
+   "g": {
+    "t": "fw",
+    "s": [
+     "지도 자료",
+     "합승 길 계산",
+     "승객 앱"
+    ]
+   }
+  },
+  {
+   "t": "통과 가능",
+   "c": "b",
+   "n": "공공 입찰",
+   "d": "정부 돈을 받는 계약이라 조건이 많지만 준비하면 참가 가능",
+   "g": {
+    "t": "gr",
+    "s": [
+     "입찰|제안서와 가격",
+     "안전|기사 교육과 보험",
+     "장애인|휠체어 차량",
+     "보고|연방 교통 통계"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "운영 실적",
+   "d": "버스까지 넘겨받아 굴려 본 도시가 있어야 다음 도시가 맡김",
+   "g": {
+    "t": "sv",
+    "h": 192,
+    "g": "<rect x='4' y='6' width='176' height='38' fill='none' stroke='#5B9BD5' stroke-width='3'/><text x='92' y='33' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>노선버스</text><line x1='180' y1='25' x2='252' y2='94' stroke='#5B9BD5' stroke-width='3'/><rect x='4' y='52' width='176' height='38' fill='none' stroke='#5B9BD5' stroke-width='3'/><text x='92' y='79' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>부르는 밴</text><line x1='180' y1='71' x2='252' y2='94' stroke='#5B9BD5' stroke-width='3'/><rect x='4' y='98' width='176' height='38' fill='none' stroke='#6FB59A' stroke-width='3'/><text x='92' y='125' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>장애인 이동</text><line x1='180' y1='117' x2='252' y2='94' stroke='#6FB59A' stroke-width='3'/><rect x='4' y='144' width='176' height='38' fill='none' stroke='#B58BD9' stroke-width='3'/><text x='92' y='171' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>정비·기사 관리</text><line x1='180' y1='163' x2='252' y2='94' stroke='#B58BD9' stroke-width='3'/><rect x='252' y='52' width='130' height='84' fill='#FFCB05'/><text x='317' y='88' fill='#161d25' font-size='27' font-weight='800' text-anchor='middle'>비아</text><text x='317' y='118' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>한 계약</text><line x1='386' y1='94' x2='422' y2='94' stroke='#FFCB05' stroke-width='4'/><path d='M414 84 L428 94 L414 104' fill='none' stroke='#FFCB05' stroke-width='4'/><rect x='432' y='40' width='164' height='108' fill='none' stroke='#FFCB05' stroke-width='3'/><text x='514' y='72' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>수폴스 운영</text><text x='514' y='103' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>이용객 증가</text><text x='514' y='134' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>옆 도시 계약</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "다년 계약",
+   "d": "첫 만남부터 운행까지 약 1년, 한 번 맡기면 2~3년",
+   "g": {
+    "t": "st",
+    "s": [
+     "9~10개월|영업과 입찰",
+     "2~3개월|도입",
+     "!2~3년|운행 뒤 연장"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "자율주행 차",
+   "d": "기사 없는 차가 퍼지면 운행을 맡는 회사의 몫이 달라질 수 있음",
+   "g": {
+    "t": "nt",
+    "c": "자율주행 차",
+    "s": [
+     "비아|챈들러 일부 배정",
+     "비프|노선 셔틀",
+     "!웨이모|차와 앱 보유",
+     "리프트 앱|내슈빌"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "비아가 분기마다 쓰는 연구개발비",
+   "u": "mil USD",
+   "x": [
+    "3Q24",
+    "4Q24",
+    "1Q25",
+    "2Q25",
+    "3Q25",
+    "4Q25",
+    "1Q26",
+    "2Q26",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "연구개발비",
+     [
+      22.2,
+      21.4,
+      21.3,
+      22.7,
+      23.1,
+      25.1,
+      24.5,
+      26.1,
+      26.2
+     ]
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "비아 실적 컨콜 1Q26·3Q26",
+  "비아 분기 보고서(10-Q) 3Q25~3Q26",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001603015.json"
+ ],
+ "memo": "연구개발비 분기 금액은 3Q24부터 공시. 영업 9~10개월, 도입 2~3개월은 회사 설명."
+}

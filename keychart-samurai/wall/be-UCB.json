@@ -1,0 +1,186 @@
+{
+ "h": "빔젤릭스와 같은 주사를 만들기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "건선 새 주사",
+   "d": "효과 좋은 주사와 먹는 약이 이미 많아 값과 보험 조건으로 경쟁",
+   "g": {
+    "t": "gr",
+    "s": [
+     "스카이리치",
+     "트렘피어",
+     "코센틱스",
+     "탈츠",
+     "소틱투|먹는 약"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "신호 두 개 차단",
+   "d": "항체 하나로 닮은 염증 신호 A와 F를 모두 붙잡는 구조",
+   "g": {
+    "t": "sv",
+    "h": 204,
+    "g": "<rect x='300' y='6' width='294' height='190' rx='10' fill='#3a2228'/><text x='447' y='34' text-anchor='middle' fill='#fff' font-size='22' font-weight='800'>염증이 난 피부·관절</text><circle cx='70' cy='56' r='26' fill='#ED7D31'/><text x='70' y='65' text-anchor='middle' fill='#161d25' font-size='24' font-weight='800'>A</text><circle cx='70' cy='150' r='26' fill='#B58BD9'/><text x='70' y='159' text-anchor='middle' fill='#161d25' font-size='24' font-weight='800'>F</text><path d='M98 56H206M98 150H206' stroke='#8A97A3' stroke-width='5'/><path d='M214 28V178' stroke='#FFCB05' stroke-width='12' stroke-linecap='round'/><path d='M330 74H400' stroke='#5B9BD5' stroke-width='10'/><text x='412' y='82' fill='#5B9BD5' font-size='22' font-weight='800'>코센틱스 A만</text><path d='M330 122H400M330 142H400' stroke='#FFCB05' stroke-width='10'/><text x='412' y='140' fill='#FFCB05' font-size='22' font-weight='800'>빔젤릭스 A·F</text><text x='316' y='182' fill='#fff' font-size='22' font-weight='700'>F도 고름·통증에 관여</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "직접 비교 임상",
+   "d": "경쟁 약과 맞붙어 이긴 결과를 병마다 새로 쌓아야 하는 과정",
+   "g": {
+    "t": "st",
+    "s": [
+     "휴미라|건선",
+     "스텔라라|건선",
+     "코센틱스|건선",
+     "스카이리치|건선성 관절염"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "y",
+   "n": "긴 특허 기간",
+   "d": "다음 큰 특허 만료는 33년 핀테플라, 빔젤릭스는 37년",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2023.8,
+      "23년",
+      "미국 허가"
+     ],
+     [
+      2033.8,
+      "33년",
+      "핀테플라 만료"
+     ],
+     [
+      2037.5,
+      "37년",
+      "빔젤릭스 만료",
+      1
+     ]
+    ],
+    "b": [
+     [
+      2023.8,
+      2037.5,
+      "빔젤릭스 특허 기간",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "화농땀샘염 선점",
+   "d": "같은 신호를 막는 소넬로키맙과 먹는 약이 허가를 준비",
+   "g": {
+    "t": "fw",
+    "s": [
+     "26년|주사 3종 경쟁",
+     "27년 9월|소넬로키맙 결정",
+     "!그 뒤|먹는 약 등 3상"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "빔젤릭스 연매출과 회사 최대 전망",
+   "u": "bil EUR",
+   "v": [
+    [
+     2023,
+     0.148
+    ],
+    [
+     2024,
+     0.607
+    ],
+    [
+     2025,
+     2.227
+    ],
+    [
+     2026,
+     3.5,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    20,
+    10
+   ],
+   "ref": [
+    [
+     7,
+     "회사 최대 전망",
+     "y"
+    ],
+    [
+     5,
+     "화농땀샘염 30년",
+     "g"
+    ],
+    [
+     15.5,
+     "스카이리치 25년",
+     "b"
+    ]
+   ]
+  },
+  {
+   "t": "gt",
+   "h": "주요 약의 특허 기간",
+   "y": [
+    2015,
+    2039
+   ],
+   "r": [
+    [
+     "브리비액트",
+     "뇌전증",
+     2016,
+     2026.2,
+     "미국 만료",
+     "p"
+    ],
+    [
+     "핀테플라",
+     "희귀 뇌전증",
+     2020,
+     2033.9,
+     "33년까지",
+     "o"
+    ],
+    [
+     "빔젤릭스",
+     "건선·화농땀샘염",
+     2021.6,
+     2037.5,
+     "37년까지",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://stockanalysis.com/quote/ebr/UCB/transcripts/571591-h1-2026/",
+  "https://chatnetzero.ai/pdf/UCB_Integrated_2025.pdf",
+  "https://www.thepharmaletter.com/biotech-news/ucb-shares-surge-more-than-21-after-second-guidance-upgrade-on-bimzelx-strength",
+  "https://www.dermatologytimes.com/view/hidradenitis-suppurativa-in-2026-new-guidelines-emerging-therapies-and-a-shift-toward-earlier-intervention"
+ ],
+ "memo": "스카이리치 25년 17,562 mil USD를 25년 평균 환율 1.13으로 나눠 15.5 bil EUR. 26년 3.5는 7월 회사가 편안하다고 답한 시장 예상(10월 상향 전). 화농땀샘염 30년 5 bil EUR는 회사 시장 전망."
+}

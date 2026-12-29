@@ -1,0 +1,160 @@
+{
+ "h": "먹는 피부근염 약이 드문 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "빌려 온 약",
+   "d": "화이자가 만든 성분을 도입, 순매출의 10%대 로열티 지급",
+   "g": {
+    "t": "fw",
+    "s": [
+     "화이자|성분 개발",
+     "!프리오반트|미국·일본 판권",
+     "리스라야|26년 8월 허가"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "두 신호 동시 차단",
+   "d": "염증을 부르는 두 효소를 알약 하나로 함께 막는 방식",
+   "g": {
+    "t": "sv",
+    "h": 182,
+    "g": "<text x='150' y='24' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>한 가지만 막는 약</text><text x='450' y='24' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>리스라야</text><path d='M300 6V178' stroke='#5B6B78' stroke-width='2'/><rect x='30' y='46' width='104' height='44' fill='#8A97A3'/><text x='82' y='76' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>야크1</text><rect x='166' y='46' width='104' height='44' fill='#ED7D31'/><text x='218' y='76' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>티크2</text><path d='M82 90v44M218 90v44m-9-11l9 11 9-11' stroke='#ED7D31' stroke-width='4' fill='none'/><rect x='62' y='104' width='40' height='10' fill='#fff'/><text x='150' y='168' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>염증 신호 일부 통과</text><rect x='330' y='46' width='104' height='44' fill='#8A97A3'/><text x='382' y='76' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>야크1</text><rect x='466' y='46' width='104' height='44' fill='#8A97A3'/><text x='518' y='76' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>티크2</text><path d='M382 90v24M518 90v24' stroke='#8A97A3' stroke-width='4'/><rect x='352' y='110' width='60' height='12' fill='#FFCB05'/><rect x='488' y='110' width='60' height='12' fill='#FFCB05'/><text x='450' y='168' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>두 신호를 함께 차단</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "느린 임상",
+   "d": "환자가 드물고 병세가 들쭉날쭉해 많은 약이 이 병 임상에서 실패",
+   "g": {
+    "t": "st",
+    "s": [
+     "241명 모집|여러 나라",
+     "52주 투약|가짜 약과 비교",
+     "!3상 성공|25년 9월"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "특허 기간",
+   "d": "성분 특허 두 건의 만료는 2035년 8월",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2026.65,
+      "26년 8월",
+      "FDA 허가"
+     ],
+     [
+      2035.63,
+      "35년 8월",
+      "특허 만료",
+      1
+     ]
+    ],
+    "b": [
+     [
+      2026.65,
+      2035.63,
+      "성분 특허",
+      "g"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "경쟁 진입",
+   "c": "b",
+   "n": "다음 주사약",
+   "d": "비브가르트가 근염 3상에 성공, 피부근염 환자군은 통계 기준에 못 미쳤다는 보도",
+   "g": {
+    "t": "br",
+    "h": "3상 증상 개선 점수, 가짜 약과의 차이 (점)",
+    "r": [
+     [
+      "리스라야",
+      15,
+      "15",
+      "y"
+     ],
+     [
+      "비브가르트",
+      15,
+      "15, 근염 전체",
+      "b"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "리스라야 보호 기간",
+   "y": [
+    2026,
+    2036.4
+   ],
+   "r": [
+    [
+     "성분 특허",
+     "미국 두 건",
+     2026.65,
+     2035.63,
+     "35년 8월까지",
+     "o"
+    ]
+   ]
+  },
+  {
+   "t": "ch",
+   "h": "분기 연구개발비",
+   "u": "mil USD",
+   "k": "bar",
+   "x": [
+    "3Q24",
+    "4Q24",
+    "1Q25",
+    "2Q25",
+    "3Q25",
+    "4Q25",
+    "1Q26",
+    "2Q26",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "로이반트",
+     [
+      143,
+      142,
+      145,
+      153,
+      165,
+      165,
+      199,
+      202,
+      146
+     ]
+    ]
+   ],
+   "s": "자회사 전체 합계, 이뮤노반트 포함"
+  }
+ ],
+ "src": [
+  "https://pharsight.greyb.com/ingredient/brepocitinib-tosylate-patent-expiration",
+  "https://www.pfizer.com/news/press-release/press-release-detail/roivant-and-pfizer-unveil-priovant-therapeutics-and-ongoing",
+  "https://clinicaltrials.gov",
+  "openFDA 리스라야 라벨"
+ ],
+ "memo": "특허 만료는 특허 추적 사이트의 두 건(US11197867, US9663526) 2035-08-19. 기간 연장이나 추가 특허, 희귀약 독점은 확인 못 해 넣지 않음. 로열티는 2022년 6월 콜 'tiered sub-teens royalty'. 비브가르트와 직접 비교 임상은 없음. 두 시험은 환자 구성이 다름."
+}

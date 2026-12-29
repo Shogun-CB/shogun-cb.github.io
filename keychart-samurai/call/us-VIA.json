@@ -1,0 +1,141 @@
+{
+ "h": "독일은 바닥 확인, 미국은 다시 가속",
+ "say": [
+  {
+   "k": "미국 42% 증가",
+   "q": "성장은 특히 미국에서 강했음. 42% 늘어 매출의 77%",
+   "w": "재무책임자 클라라 페인",
+   "d": "2026-11-09",
+   "r": 13,
+   "u": 1,
+   "g": {
+    "t": "미국 매출 YoY (%)",
+    "f": "l",
+    "s": "usy",
+    "a": "3Q25"
+   }
+  },
+  {
+   "k": "큰 도시 123곳",
+   "q": "연 1백만 달러가 넘는 고객 123곳, 1년 새 41% 증가",
+   "w": "재무책임자 클라라 페인",
+   "d": "2026-11-09",
+   "r": 13,
+   "u": 1,
+   "g": {
+    "t": "연 1백만 달러 이상 고객 (곳)",
+    "f": "l",
+    "y": [
+     [
+      "2024-06",
+      61
+     ],
+     [
+      "2024-12",
+      72
+     ],
+     [
+      "2025-06",
+      84
+     ],
+     [
+      "2025-09",
+      87
+     ],
+     [
+      "2025-12",
+      94
+     ],
+     [
+      "2026-06",
+      114
+     ],
+     [
+      "2026-09",
+      123
+     ]
+    ],
+    "tm": 1
+   }
+  },
+  {
+   "k": "독일은 안정",
+   "q": "독일 시장은 안정되는 중, 다시 늘어날 첫 신호가 보임",
+   "p": [
+    "2026-05-12",
+    "독일은 고객의 예산 압박으로 역풍이 계속"
+   ],
+   "w": "재무책임자 클라라 페인",
+   "d": "2026-11-09",
+   "u": 1,
+   "g": {
+    "t": "독일 매출 (mil USD)",
+    "f": "b",
+    "s": "de",
+    "a": "3Q24",
+    "m": 1000000
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-05-12",
+   -17,
+   "독일 부진"
+  ],
+  [
+   "2026-11-09",
+   13,
+   "미국 42% 증가"
+  ],
+  [
+   "2026-12-04",
+   -5,
+   "재무책임자 사임"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02",
+   "2027년 매출 전망",
+   [
+    "매출 23% 넘는",
+    "증가 제시"
+   ],
+   [
+    "4Q26 흑자",
+    "전환 실패"
+   ]
+  ],
+  [
+   "2027-03-02",
+   "재무책임자 교체",
+   [
+    "전망 넘는 실적",
+    "그대로 유지"
+   ],
+   [
+    "2027년 전망",
+    "낮춰 재출발"
+   ]
+  ],
+  [
+   "2027-05",
+   "1Q27 독일 매출",
+   [
+    "1년 만에 다시",
+    "증가로 전환"
+   ],
+   [
+    "도시 예산에",
+    "감소 지속"
+   ]
+  ]
+ ],
+ "src": [
+  "비아 3Q26 실적 컨콜(InvestingWiki 220727)",
+  "비아 1Q26 실적 컨콜(InvestingWiki 136297)",
+  "비아 실적 컨콜 4Q25·2Q26"
+ ],
+ "memo": "Our growth was particularly strong in the U.S., which grew 42% year-over-year and represented 77% of revenue in Q3. / We ended the quarter with 123 customers generating Platform Annual Run-Rate Revenue of over $1 million, a 41% increase / we are seeing a stabilization of the German market, and are starting to see the first signs of potential returning to growth / (5월) we continued to face headwinds in Germany as our customers continue to navigate a sustained constrained budgetary environment. 4Q24 72곳, 3Q25 87곳은 회사가 밝힌 증가율로 계산."
+}

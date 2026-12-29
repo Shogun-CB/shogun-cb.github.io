@@ -1,0 +1,224 @@
+{
+ "h": "빔젤릭스 전망은 상향, 하반기 순가격은 하락 예고",
+ "say": [
+  {
+   "k": "최대 7 bil EUR 이상",
+   "q": "최소 7 bil EUR로 높인 빔젤릭스 최대 매출 전망을 공유하게 돼 기쁨",
+   "w": "최고상업책임자 피오나 뒤 몽소",
+   "d": "2026-07-30",
+   "r": -14,
+   "u": 1,
+   "g": {
+    "t": "빔젤릭스 매출 (mil EUR)",
+    "f": "b",
+    "y": [
+     [
+      "1H22",
+      10
+     ],
+     [
+      "2H22",
+      25
+     ],
+     [
+      "1H23",
+      52
+     ],
+     [
+      "2H23",
+      96
+     ],
+     [
+      "1H24",
+      215
+     ],
+     [
+      "2H24",
+      392
+     ],
+     [
+      "1H25",
+      799
+     ],
+     [
+      "2H25",
+      1428
+     ],
+     [
+      "1H26",
+      1528
+     ]
+    ]
+   }
+  },
+  {
+   "k": "하반기 순가격 하락",
+   "q": "하반기에 순가격 압박이 더해지고, 물량 효과는 쌓이는 데 더 오래 걸림",
+   "w": "재무책임자 상드린 뒤푸르",
+   "d": "2026-07-30",
+   "r": -14,
+   "u": 0,
+   "g": {
+    "t": "조정 EBITDA 이익률 (%)",
+    "f": "l",
+    "y": [
+     [
+      "1H22",
+      28
+     ],
+     [
+      "2H22",
+      17
+     ],
+     [
+      "1H23",
+      31
+     ],
+     [
+      "2H23",
+      21
+     ],
+     [
+      "1H24",
+      23
+     ],
+     [
+      "2H24",
+      24
+     ],
+     [
+      "1H25",
+      30
+     ],
+     [
+      "2H25",
+      38
+     ],
+     [
+      "1H26",
+      41
+     ]
+    ]
+   }
+  },
+  {
+   "k": "브리비액트 미국 80% 감소",
+   "q": "미국은 특허 만료 뒤 12개월 동안 매출 80%, 유럽은 50% 감소를 예상",
+   "w": "재무책임자 상드린 뒤푸르",
+   "d": "2026-07-30",
+   "u": 0,
+   "g": {
+    "t": "브리비액트 매출 (mil EUR)",
+    "f": "b",
+    "y": [
+     [
+      "1H21",
+      166
+     ],
+     [
+      "2H21",
+      189
+     ],
+     [
+      "1H22",
+      225
+     ],
+     [
+      "2H22",
+      260
+     ],
+     [
+      "1H23",
+      273
+     ],
+     [
+      "2H23",
+      303
+     ],
+     [
+      "1H24",
+      328
+     ],
+     [
+      "2H24",
+      358
+     ],
+     [
+      "1H25",
+      377
+     ],
+     [
+      "2H25",
+      381
+     ],
+     [
+      "1H26",
+      327
+     ]
+    ]
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-02-26",
+   -8,
+   "26년 첫 전망"
+  ],
+  [
+   "2026-07-30",
+   -14,
+   "하반기 이익"
+  ],
+  [
+   "2026-10-22",
+   22,
+   "전망 재상향"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02-25",
+   "27년 첫 전망",
+   [
+    "빔젤릭스 물량이",
+    "가격 하락 상쇄"
+   ],
+   [
+    "매출 증가율",
+    "12% 아래 전망"
+   ]
+  ],
+  [
+   "2027 상반기",
+   "청소년 결과",
+   [
+    "화농땀샘염",
+    "청소년까지 확대"
+   ],
+   [
+    "효과나 안전성",
+    "기대에 미달"
+   ]
+  ],
+  [
+   "2027-09",
+   "경쟁 약 결정",
+   [
+    "소넬로키맙",
+    "허가 지연"
+   ],
+   [
+    "허가로 신규",
+    "환자 점유율 하락"
+   ]
+  ]
+ ],
+ "src": [
+  "https://stockanalysis.com/quote/ebr/UCB/transcripts/571591-h1-2026/",
+  "https://chatnetzero.ai/pdf/UCB_Integrated_2025.pdf",
+  "https://www.thepharmaletter.com/biotech-news/ucb-shares-surge-more-than-21-after-second-guidance-upgrade-on-bimzelx-strength",
+  "https://www.dermatologytimes.com/view/hidradenitis-suppurativa-in-2026-new-guidelines-emerging-therapies-and-a-shift-toward-earlier-intervention"
+ ],
+ "memo": "7/30 Fiona du Monceau: I'm really happy to share with you our revised peak sales potential of at least EUR 7 billion. Sandrine Dufour: This is expected to create additional net price pressure in the second half, while the related volume benefits will take more time to build and contribute positively to growth. / We expect to see in the U.S. an 80% decline in sales over the 12 months from the loss of exclusivity and 50% decline in Europe. 지난 전망 최소 4 bil EUR는 26년 7월 이전 회사 전망. 2/26 하락 이유는 기사로 확인하지 못해 사건 이름만 적음. 소넬로키맙 FDA 결정일 2027-09-30은 더마톨로지타임스."
+}
