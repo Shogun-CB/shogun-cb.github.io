@@ -1,0 +1,136 @@
+{
+ "h": "페드마크 복제약이 2033년까지 막힌 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "오래된 성분",
+   "d": "티오황산나트륨은 해독제로 예전부터 쓰던 물질",
+   "g": {
+    "t": "fw",
+    "s": [
+     "티오황산나트륨|오래된 해독제",
+     "!난청 예방용 주사|22년 9월 허가"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "맞는 시간",
+   "d": "항암 효과를 지키려면 시간을 두고 맞아야 하고, 임상으로 확인한 간격은 6시간",
+   "g": {
+    "t": "sv",
+    "h": 180,
+    "g": "<text x='150' y='22' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>너무 일찍 맞으면</text><text x='450' y='22' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>6시간 뒤에 맞으면</text><path d='M20 100h260' stroke='#5B6B78' stroke-width='3' fill='none'/><circle cx='44' cy='100' r='17' fill='#5B9BD5'/><text x='44' y='72' fill='#5B9BD5' font-size='22' font-weight='800' text-anchor='middle'>항암제</text><path d='M320 100h260' stroke='#5B6B78' stroke-width='3' fill='none'/><circle cx='344' cy='100' r='17' fill='#5B9BD5'/><text x='344' y='72' fill='#5B9BD5' font-size='22' font-weight='800' text-anchor='middle'>항암제</text><circle cx='98' cy='100' r='17' fill='#8A97A3'/><text x='128' y='72' fill='#fff' font-size='22' font-weight='800' text-anchor='start'>예방약</text><circle cx='474' cy='100' r='17' fill='#FFCB05'/><text x='474' y='72' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>페드마크</text><text x='409' y='134' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>6시간</text><text x='150' y='166' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>항암 효과까지 줄 우려</text><text x='450' y='166' fill='#6FB59A' font-size='22' font-weight='800' text-anchor='middle'>귀에 남은 독성만 중화</text>"
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "소송 합의",
+   "d": "복제약을 신청한 시플라와 2026년 3월 합의, 조건에 따라 앞당겨질 수 있음",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2026.2,
+      "26년 3월",
+      "시플라 합의"
+     ],
+     [
+      2033.67,
+      "33년 9월",
+      "복제약 가능",
+      1
+     ]
+    ],
+    "b": [
+     [
+      2026.2,
+      2033.67,
+      "복제약 판매 못 함",
+      "g"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "다른 급여 코드",
+   "d": "보험 청구 코드가 페드마크만 따로 있어 싼 같은 성분 약으로 바꿔 청구하지 못함",
+   "g": {
+    "t": "gr",
+    "s": [
+     "!페드마크|전용 코드",
+     "호프 제품|다른 코드"
+    ]
+   }
+  },
+  {
+   "t": "약한 곳",
+   "c": "y",
+   "n": "허가 범위",
+   "d": "FDA 허가는 전이 없는 소아 암까지, 젊은 성인은 학회 권고로 처방",
+   "g": {
+    "t": "st",
+    "s": [
+     "소아|FDA 허가",
+     "!15~39세|학회 권고",
+     "40세 이상|권고 없음"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "페드마크 특허와 독점 기간",
+   "y": [
+    2022,
+    2041.5
+   ],
+   "r": [
+    [
+     "미국 희귀약 독점",
+     "소아 난청 예방",
+     2022.72,
+     2029.72,
+     "29년 9월까지",
+     "b"
+    ],
+    [
+     "시플라 합의",
+     "복제약 판매 금지",
+     2026.2,
+     2033.67,
+     "33년 9월까지",
+     "g"
+    ],
+    [
+     "미국 특허",
+     "6건",
+     2022.72,
+     2039.5,
+     "2039년 7월까지",
+     "o"
+    ],
+    [
+     "유럽 독점",
+     "소아 전용 허가",
+     2023.45,
+     2033.45,
+     "2033년까지",
+     "p"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1211583/000110465926036182/fencf-20251231x10k.htm",
+  "https://dailymed.nlm.nih.gov/dailymed/search.cfm?query=pedmark"
+ ],
+ "memo": "특허 띠의 시작은 등록일이 아니라 FDA 허가일. 2024년 매출은 유럽 판권 계약금 18 mil USD 포함."
+}

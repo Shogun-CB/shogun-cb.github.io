@@ -82,20 +82,20 @@ def load_px(keys):
     return {k: v for p in parts for k, v in p.items() if k in keys}
 
 
-PCUR = {"jp": "JPY", "us": "USD", "hk": "HKD", "tw": "TWD"}      # 주가 통화
+PCUR = {"jp": "JPY", "us": "USD", "hk": "HKD", "tw": "TWD", "se": "SEK", "ch": "CHF"}      # 주가 통화
 
 
 def taiwan(d, px, keys):
-    """대만 회사는 어닝사무라이에 없어 tw/회사.json(공시로 채운 실적·예상)을 쓴다. 주가는 mcap.py 가 받아 둔 data/tw.json"""
+    """대만·유럽 회사와 일부 미국 회사는 어닝사무라이에 없어 tw/회사.json(공시로 채운 실적·예상)을 쓴다. 주가는 mcap.py 가 받아 둔 data/tw.json"""
     P, C = read_json("data/tw.json", {}), {}
-    for k in sorted(k for k in keys if k.startswith("tw:")):
+    for k in sorted(k for k in keys if (HERE / f"tw/{k[3:]}.json").exists()):
         x = read_json(f"tw/{k[3:]}.json", None)
         if not x:
             continue
         d["fin"][k], a = x["fin"], {**x["ann"], "k": d["rates"]["KRW"] / d["rates"][x["fin"]["cur"]]}
         d["ann"][k], C[k] = a, x.get("cons")
         for y in x.get("days", []):
-            d["rows"].append([y, k[3:], x["name"], *[""] * 6, "tw", "", None])
+            d["rows"].append([y, k[3:], x["name"], *[""] * 6, k[:2], "", None])
         if k in P:
             px[k] = P[k]
     return C
@@ -434,6 +434,12 @@ def react(e, days):
     return out
 
 
+def near_fx(d, cur, m=None):
+    """1달러에 그 나라 돈 얼마. 유럽처럼 보고 통화(달러)와 주가 통화가 다른 회사용"""
+    r = d["fx"][cur] if cur in ("SEK", "CHF") else {"": 1}
+    return r.get(m) or r[max(r)]
+
+
 def lanes(k, e, b, d, today):
     """최근 1년 주당순이익(적자가 길었던 회사는 주당매출)과 그것으로 나눈 주간 배수. -> 종류, [[쓸 수 있는 날, 값]], 주간 배수"""
     b, a, fin = b or {}, d["ann"].get(k) or {}, d["fin"][k]
@@ -459,7 +465,7 @@ def lanes(k, e, b, d, today):
             return 1
         r = d["fx"].get(cur) or {"": 1}
         r = r.get(fxm(i)) or r[max(r)]
-        return r / 7.8 if px_cur == "HKD" else r
+        return r / (7.8 if px_cur == "HKD" else near_fx(d, px_cur, fxm(i)))
     ec = b.get("qcur") or b.get("cur") or px_cur
     for q, v in b.get("eps", {}).items():                    # 최근 1년 주당순이익을 바로 적어 둔 회사
         eps[qn(q)] = v / fx(qn(q), ec)
@@ -535,7 +541,7 @@ def market(k, o, d, dates, px, est, eps, today):
         out = {"w0": e["w0"], "w": e["w"], "rx": react(e, done)[-12:], "kind": kind, "e": L, "m": W}
         fc = d["fin"][k]["cur"]                              # 1년 뒤 결산의 예상 이익으로 본 PER
         r = d["fx"].get(fc) if fc != PCUR[k[:2]] else None
-        r = (r[max(r)] if r else 1) / (7.8 if k[:2] == "hk" and fc != "HKD" else 1)
+        r = (r[max(r)] if r else 1) / (1 if fc == PCUR[k[:2]] else 7.8 if k[:2] == "hk" else near_fx(d, PCUR[k[:2]]))
         v = per_next(d["ann"].get(k), [0, e["d"][-1][1]], today, r)
         v = v and {"us:TSM": v / 5, "hk:06160": v * d["fx"]["CNY"][max(d["fx"]["CNY"])]}.get(k, v)   # 예탁증서 5주, 위안 기준
         if (read_json("data/eps.json", {}).get(k) or {}).get("q"):
@@ -717,19 +723,29 @@ def company(c, d, px, inv, names, capex, today, old=None):
     k = c["k"]
     fin = d["fin"][k]
     pts = [p for p in fin["points"] if qn(p[0]) is not None and p[1] is not None]
+    if c.get("from"):                    # 판매를 시작한 분기부터만 보여 줌
+        pts = [p for p in pts if qn(p[0]) >= qn(c["from"])]
+        fin = {**fin, "points": pts}
     n = max(qn(p[0]) for p in pts) + 1
     out = {"k": k, "name": c.get("name") or names[k][0], "desc": c.get("desc") or d["descKo"].get(k, ""), "cur": fin["cur"], "n": n,
            "rev": line(pts, 1, n), "third": c["third"], "g": c["g"], "img": c["img"], **({"ai": 1} if c.get("ai") else {}), **({"half": 1} if c.get("half") else {})}
     old_q = read_json(f"hist/{k.replace(':', '-')}.json", {}).get("s", {}) if c.get("hq") else {}      # hq: 원자료에 빠진 옛 분기를 hist 의 매출·영업이익·GPM 으로 채운다
     fill = lambda a, x: [v if v is not None else old_q.get(x, {}).get(ql(i)) for i, v in enumerate(a)]
     out["rev"] = fill(out["rev"], "rev")
+    if c.get("ert"):                     # 원자료의 발표 시각(장전·장후)이 틀린 날
+        out["ert"] = c["ert"]
     if c["by"] == "deep":                # 분기 자료가 어닝사무라이에 없으면 deep/회사.json 의 stacks["seg"]·s 에서 읽는다
         o = json.loads((HERE / f"deep/{k.replace(':', '-')}.json").read_text(encoding="utf-8"))
         L = [(x[0], o["s"][x[1]]) for x in o["stacks"]["seg"]]
         s = {"names": [x for x, _ in L], "pts": [[ql(i), *(v.get(ql(i)) for _, v in L)] for i in range(n)]}
     else:
         s = d[c["by"]][k]
+        if c.get("from"):
+            s = {**s, "pts": [p for p in s["pts"] if (qn(p[0]) or -1) >= qn(c["from"])]}
     out["seg"] = split(s, n, c.get("names", {}))
+    for x in out["seg"]:
+        if x[0] == "옛 구분" and c.get("old"):
+            x[0] = c["old"]
     if k in d["geo"] and c["by"] != "geo" and any(0 <= (qn(q[0]) or -1) < n for q in d["geo"][k]["pts"]):   # 반기로만 나온 지역 자료는 분기 축에 못 얹음
         out["geo"] = split(d["geo"][k], n, c.get("names", {}))
     if c.get("sm"):                      # 지역별·사업별 이익률. "새 이름|옛 이름"은 이어서 한 줄로
@@ -769,7 +785,8 @@ def company(c, d, px, inv, names, capex, today, old=None):
     if p:
         out["px"] = {"d": p[0], "p": p[1], "hi": p[7]}
         if a and a.get("m") and a.get("p"):
-            out["px"]["cap"] = a["m"] * p[1] / a["p"]
+            q = p[1] / near_fx(d, PCUR[k[:2]]) if k[:2] in ("ch", "se") and fin["cur"] == "USD" else p[1]   # 주가 통화와 보고 통화가 다른 회사
+            out["px"]["cap"] = a["m"] * q / a["p"]
             e = next((y for y in a["y"] if y[5]), None)
             if e and e[4]:
                 out["px"]["eps"], out["px"]["fy"] = e[4], e[0][:7]

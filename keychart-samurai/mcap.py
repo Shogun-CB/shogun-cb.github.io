@@ -23,7 +23,7 @@ W0 = date(2016, 12, 26)                       # 첫 주 월요일
 
 def sym(k):
     m, c = k.split(":")
-    return {"us": c.replace(".", "-"), "jp": c + ".T", "tw": c + ".TW", "hk": c.lstrip("0").zfill(4) + ".HK", "kr": c + (".KQ" if c in KQ else ".KS"), "eu": EU.get(c), "y": {"ROG.SW": "RO.SW"}.get(c, c)}[m]
+    return {"us": c.replace(".", "-"), "jp": c + ".T", "tw": c + ".TW", "se": c + ".ST", "ch": c + ".SW", "hk": c.lstrip("0").zfill(4) + ".HK", "kr": c + (".KQ" if c in KQ else ".KS"), "eu": EU.get(c), "y": {"ROG.SW": "RO.SW"}.get(c, c)}[m]
 
 
 class Stop(Exception):
@@ -81,10 +81,10 @@ def shares(s):
 
 
 def taiwan():
-    """대만 회사의 어제 종가를 data/tw.json 에 (어닝사무라이 주가 표와 같은 칸)"""
+    """대만·유럽 회사와 어닝사무라이에 없는 회사의 어제 종가를 data/tw.json 에 (어닝사무라이 주가 표와 같은 칸)"""
     f = HERE / "data/tw.json"
     T = json.loads(f.read_text()) if f.exists() else {}
-    for k in [c["k"] for c in json.loads((HERE / "companies.json").read_text(encoding="utf-8")) if c["k"].startswith("tw:")]:
+    for k in [c["k"] for c in json.loads((HERE / "companies.json").read_text(encoding="utf-8")) if (HERE / f"tw/{c['k'][3:]}.json").exists()]:
         try:
             r = get(f"{Y}/v8/finance/chart/{sym(k)}?range=1y&interval=1d")["chart"]["result"][0]
             L = [((date(1970, 1, 1) + timedelta(seconds=t + 28800)).isoformat(), c) for t, c in zip(r["timestamp"], r["indicators"]["quote"][0]["close"]) if c]
