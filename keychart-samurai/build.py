@@ -711,6 +711,8 @@ def info(c, d, out, root):
                 nm, sub = WHO[nm][0], sub or WHO[nm][1]
             elif (q := re.match(r"(.+?)\((.+)\)(.*)$", nm)):
                 nm, sub = q[1] + q[3], sub or q[2].replace("·", ", ").replace("CEO", "대표").replace("공동창업자", "공동 창업자")
+            if len(WHO.get(nm, [])) > 2:                   # 셋째 값이 있으면 설명까지 바꿈
+                nm, sub = WHO[nm][:2]
             if nm == "창업자 일가" and root:
                 sub = (root.get("mp") or next((p for p in root["pp"] if "창업" in p["r"]), {"n": ""}))["n"]
             if x["p"] < 1 and L:                        # 1%가 안 되는 줄은 창업자·경영진이 따로 없을 때만

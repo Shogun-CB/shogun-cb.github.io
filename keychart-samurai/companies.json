@@ -191,5 +191,7 @@
  {"k": "jp:4475", "by": "seg", "third": "opi", "name": "헨게", "img": "4475-card", "desc": "기업 로그인·이메일 보안 구독", "g": "그밖", "names": {"HENNGE One": "헨게 원", "프로페셔널 서비스 및 기타 사업": "전문 서비스·기타"}},
  {"k": "us:BBNX", "by": "deep", "third": "opi", "name": "베타 바이오닉스", "img": "BBNX-card", "desc": "자동 인슐린 펌프", "g": "바이오", "names": {}, "gfix": 1},
  {"k": "us:MOBI", "hq": 1, "by": "deep", "third": "opi", "name": "모비아메디컬", "img": "MOBI-card", "desc": "뇌졸중 팔 재활용 신경 자극기", "g": "바이오", "names": {}},
- {"k": "us:SENS", "by": "deep", "third": "opi", "name": "센소닉스", "img": "SENS-card", "desc": "피부 밑 1년짜리 혈당 측정기", "g": "바이오", "names": {}, "gfix": 1}
+ {"k": "us:SENS", "by": "deep", "third": "opi", "name": "센소닉스", "img": "SENS-card", "desc": "피부 밑 1년짜리 혈당 측정기", "g": "바이오", "names": {}, "gfix": 1},
+ {"k": "hk:00325", "by": "deep", "third": "opi", "half": 1, "name": "블로키", "img": "325-card", "desc": "트랜스포머·울트라맨 조립 장난감", "g": "소비", "names": {}},
+ {"k": "jp:6946", "by": "seg", "third": "opi", "name": "일본아비오닉스", "img": "6946-card", "desc": "함정 표시 장비 등 방위 전자기기", "g": "그밖", "names": {"정보 시스템": "정보시스템"}}
 ]

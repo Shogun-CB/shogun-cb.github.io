@@ -1,0 +1,30 @@
+{
+ "t": "해외 반기 매출",
+ "u": "mil CNY",
+ "f": "bar",
+ "n": "해외 매출",
+ "s": {
+  "2H24": 53,
+  "1H25": 111,
+  "2H25": 207,
+  "1H26": 366
+ },
+ "era": [
+  [
+   "2H24",
+   "아시아가 가장 큼"
+  ],
+  [
+   "2H25",
+   "미주가 가장 큼"
+  ]
+ ],
+ "d": "해외 매출 3.3배를 밝힌 8월 발표 다음 날 20% 상승",
+ "src": [
+  "회사 반기·연간 발표, 하반기는 연간에서 상반기를 뺀 값",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0812/2026081201207.pdf",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2026/0313/2026031301543.pdf",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0822/2025082202062.pdf",
+  "https://www1.hkexnews.hk/listedco/listconews/sehk/2025/0321/2025032101645.pdf"
+ ]
+}
