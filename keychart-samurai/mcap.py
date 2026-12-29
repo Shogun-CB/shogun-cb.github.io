@@ -23,7 +23,7 @@ W0 = date(2016, 12, 26)                       # 첫 주 월요일
 
 def sym(k):
     m, c = k.split(":")
-    return {"us": c.replace(".", "-"), "jp": c + ".T", "tw": c + ".TW", "se": c + ".ST", "ch": c + ".SW", "be": c + ".BR", "hk": c.lstrip("0").zfill(4) + ".HK", "kr": c + (".KQ" if c in KQ else ".KS"), "eu": EU.get(c), "y": {"ROG.SW": "RO.SW"}.get(c, c)}[m]
+    return {"us": c.replace(".", "-"), "jp": c + ".T", "tw": c + ".TW", "se": c + ".ST", "ch": c + ".SW", "be": c + ".BR", "au": c + ".AX", "hk": c.lstrip("0").zfill(4) + ".HK", "kr": c + (".KQ" if c in KQ else ".KS"), "eu": EU.get(c), "y": {"ROG.SW": "RO.SW"}.get(c, c)}[m]
 
 
 class Stop(Exception):

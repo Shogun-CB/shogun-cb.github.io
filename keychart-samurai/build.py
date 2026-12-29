@@ -82,7 +82,7 @@ def load_px(keys):
     return {k: v for p in parts for k, v in p.items() if k in keys}
 
 
-PCUR = {"jp": "JPY", "us": "USD", "hk": "HKD", "tw": "TWD", "se": "SEK", "ch": "CHF", "be": "EUR"}      # 주가 통화
+PCUR = {"jp": "JPY", "us": "USD", "hk": "HKD", "tw": "TWD", "se": "SEK", "ch": "CHF", "be": "EUR", "au": "AUD"}      # 주가 통화
 
 
 def taiwan(d, px, keys):
@@ -436,7 +436,7 @@ def react(e, days, am=False):
 
 def near_fx(d, cur, m=None):
     """1달러에 그 나라 돈 얼마. 유럽처럼 보고 통화(달러)와 주가 통화가 다른 회사용"""
-    r = d["fx"][cur] if cur in ("SEK", "CHF", "EUR") else {"": 1}
+    r = d["fx"][cur] if cur in ("SEK", "CHF", "EUR", "AUD") else {"": 1}
     return r.get(m) or r[max(r)]
 
 
@@ -538,7 +538,7 @@ def market(k, o, d, dates, px, est, eps, today):
     out = {}
     if e:
         kind, L, W = lanes(k, e, eps.get(k), d, today)
-        out = {"w0": e["w0"], "w": e["w"], "rx": react(e, done, k[:2] in ("se", "ch", "be"))[-12:], "kind": kind, "e": L, "m": W}
+        out = {"w0": e["w0"], "w": e["w"], "rx": react(e, done, k[:2] in ("se", "ch", "be", "au"))[-12:], "kind": kind, "e": L, "m": W}
         fc = d["fin"][k]["cur"]                              # 1년 뒤 결산의 예상 이익으로 본 PER
         r = d["fx"].get(fc) if fc != PCUR[k[:2]] else None
         r = (r[max(r)] if r else 1) / (1 if fc == PCUR[k[:2]] else 7.8 if k[:2] == "hk" else near_fx(d, PCUR[k[:2]]))
