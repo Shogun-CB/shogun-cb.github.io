@@ -1,0 +1,165 @@
+{
+ "h": "큰 병원 그룹의 판독 화면을 바꾸기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "일반 뷰어",
+   "d": "영상 파일을 여는 프로그램은 여러 회사가 만들어 작은 병원에 판매",
+   "g": {
+    "t": "gr",
+    "s": [
+     "세크트라",
+     "지이",
+     "필립스",
+     "머지",
+     "인텔레라드"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "서버에서 바로 그림",
+   "d": "영상 파일은 서버에 남고 의사 화면에는 그려진 그림만 오는 방식",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<text x='4' y='28' fill='#8A97A3' font-size='22' font-weight='800'>경쟁 제품</text><rect x='4' y='42' width='120' height='44' rx='6' fill='#34424e'/><text x='64' y='72' text-anchor='middle' fill='#fff' font-size='22' font-weight='800'>원본 6GB</text><path d='M130 64H170' stroke='#8A97A3' stroke-width='5'/><rect x='176' y='42' width='96' height='44' rx='6' fill='#34424e'/><text x='224' y='72' text-anchor='middle' fill='#fff' font-size='22' font-weight='800'>압축</text><path d='M278 64H318' stroke='#8A97A3' stroke-width='5' stroke-dasharray='7 6'/><rect x='324' y='42' width='130' height='44' rx='6' fill='#34424e'/><text x='389' y='72' text-anchor='middle' fill='#fff' font-size='22' font-weight='800'>파일 전송</text><path d='M460 64H486' stroke='#8A97A3' stroke-width='5' stroke-dasharray='7 6'/><text x='492' y='72' fill='#ED7D31' font-size='22' font-weight='800'>받은 뒤 열림</text><text x='4' y='128' fill='#FFCB05' font-size='22' font-weight='800'>비자지</text><rect x='4' y='142' width='268' height='46' rx='6' fill='#FFCB05'/><text x='138' y='173' text-anchor='middle' fill='#161d25' font-size='22' font-weight='800'>원본은 서버에 그대로</text><path d='M278 165H318' stroke='#FFCB05' stroke-width='5'/><rect x='324' y='142' width='130' height='46' rx='6' fill='#6FB59A'/><text x='389' y='173' text-anchor='middle' fill='#161d25' font-size='22' font-weight='800'>화면만</text><path d='M460 165H486' stroke='#FFCB05' stroke-width='5'/><text x='492' y='173' fill='#FFCB05' font-size='22' font-weight='800'>바로 열림</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "멈추지 않는 교체",
+   "d": "진료를 계속하며 병원 수십 곳의 판독 화면을 차례로 바꾸는 일",
+   "g": {
+    "t": "st",
+    "s": [
+     "24년 11월|계약",
+     "25년 10월|첫 병원 묶음",
+     "26년 7월|87% 가동",
+     "26년 10월|모두 가동"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "y",
+   "n": "긴 계약",
+   "d": "새 고객은 5~10년 계약, 26년 만기 6건은 모두 5년 연장",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2024.9,
+      "24년 11월",
+      "트리니티"
+     ],
+     [
+      2026.95,
+      "26년 12월",
+      "애드버킷",
+      1
+     ],
+     [
+      2036.9,
+      "36년 12월",
+      "노스웰 만기"
+     ]
+    ],
+    "b": [
+     [
+      2026.95,
+      2036.9,
+      "노스웰 10년 계약",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "클라우드 앞선 시간",
+   "d": "세크트라 클라우드 매출이 늘고 지이는 인텔레라드를 사들여 추격",
+   "g": {
+    "t": "br",
+    "h": "세크트라 클라우드 반복 매출 (mil SEK)",
+    "r": [
+     [
+      "25년 4월 결산",
+      591,
+      "591",
+      "b"
+     ],
+     [
+      "26년 4월 결산",
+      916,
+      "916",
+      "y"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "gt",
+   "h": "최근 큰 계약의 기간",
+   "y": [
+    2024,
+    2037
+   ],
+   "r": [
+    [
+     "트리니티",
+     "330 mil AUD",
+     2024.9,
+     2034.9,
+     "10년",
+     "b"
+    ],
+    [
+     "콜로라도대",
+     "170 mil AUD",
+     2025.5,
+     2035.5,
+     "10년",
+     "g"
+    ],
+    [
+     "뉴욕시 병원",
+     "128 mil AUD",
+     2026.9,
+     2036.9,
+     "10년",
+     "p"
+    ],
+    [
+     "노스웰",
+     "185 mil AUD",
+     2026.96,
+     2036.96,
+     "10년",
+     "o"
+    ],
+    [
+     "애드버킷",
+     "288 mil AUD",
+     2026.97,
+     2033.97,
+     "7년",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "회사 26년 6월 결산 발표자료(26-08-18), bulletin.webull.com/qbd/announcement/20260818/499501741/",
+  "https://stockanalysis.com/quote/asx/PME/transcripts/802692-bell-potter-healthcare-conference/",
+  "https://communications.sectra.com/news-press-releases/news-item/252927D41F9D9489"
+ ],
+ "memo": "원본 6GB는 회사 자료의 고해상도 유방 촬영 용량. 세크트라 25년 4월 결산 591은 916을 증가율 55%로 나눈 값. 계약 기간은 서명일부터 그린 것이고 실제 시작은 가동 뒤일 수 있음."
+}

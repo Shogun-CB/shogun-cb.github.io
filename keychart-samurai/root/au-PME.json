@@ -1,0 +1,89 @@
+{
+ "h": "의사와 시스템 분석가가 1983년 세운 병원 소프트웨어 회사",
+ "tl": [
+  [
+   "1983",
+   "멜버른에서 병원 접수 소프트웨어로 시작"
+  ],
+  [
+   "2000",
+   "호주 증시 상장",
+   1
+  ],
+  [
+   "2009",
+   "베를린 개발팀을 둔 비자지 이미징 인수",
+   1
+  ],
+  [
+   "2020",
+   "뉴욕대 병원 7년 25 mil AUD 계약",
+   1
+  ],
+  [
+   "2024",
+   "트리니티헬스 10년 330 mil AUD 계약",
+   1
+  ],
+  [
+   "2026",
+   "한 반기에 새 계약 799 mil AUD",
+   1
+  ]
+ ],
+ "ceo": [
+  [
+   "샘 휴퍼트",
+   1983,
+   null,
+   "공동 창업자, 의사 출신"
+  ]
+ ],
+ "pp": [
+  {
+   "n": "샘 휴퍼트",
+   "r": "공동 창업자·대표",
+   "b": "멜버른 동네 의사로 일하다 84년 말 회사에 전념",
+   "o": "지분 약 22%",
+   "s": "의대 졸업",
+   "by": "",
+   "im": "PME-hupert"
+  },
+  {
+   "n": "앤서니 홀",
+   "r": "공동 창업자·이사",
+   "b": "시스템 분석가 출신, 제품 개발을 이끎",
+   "o": "지분 약 22%",
+   "s": "",
+   "by": "1955년경 출생 (71세)"
+  }
+ ],
+ "who": {
+  "세크트라": {
+   "o": "",
+   "l": "스웨덴 상장 SECT B",
+   "d": "영상 보관·판독 소프트웨어, 미국 고객 만족도 1위"
+  },
+  "지이헬스케어": {
+   "o": "",
+   "l": "미국 상장 GEHC",
+   "d": "영상 장비 회사, 26년 3월 인텔레라드 인수"
+  },
+  "필립스": {
+   "o": "",
+   "l": "네덜란드 상장 PHIA",
+   "d": "영상 장비와 뷰팩스 소프트웨어"
+  },
+  "머러티브": {
+   "o": "",
+   "l": "비상장",
+   "d": "아이비엠 의료 사업에서 분리된 회사, 머지 판매"
+  }
+ },
+ "src": [
+  "https://stockhead.com.au/health/from-wine-to-8-75-billion-success-story-pro-medicus-is-embracing-ai-after-40-years-at-forefront-of-medical-imaging",
+  "https://hellostake.com/au/blog/under-the-spotlight/pro-medicus-pme",
+  "https://diagnosticimaging.com/view/industry-news-visage-takes-down-under-look",
+  "https://www.forbes.com.au/profile/anthony-hall/"
+ ]
+}

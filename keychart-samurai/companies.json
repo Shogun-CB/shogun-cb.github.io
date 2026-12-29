@@ -180,5 +180,9 @@
  {"k": "us:VIA", "by": "geo", "third": "opi", "name": "비아 트랜스포테이션", "img": "VIA-van", "desc": "도시 대중교통 배차·운행", "g": "그밖", "names": {"기타 지역": "영국 등 기타"}},
  {"k": "us:IOT", "by": "geo", "third": "opi", "name": "삼사라", "img": "IOT-card", "desc": "트럭·중장비 카메라와 운행 관리", "g": "그밖", "names": {"미국": "미국", "비 미국": "미국 밖"}},
  {"k": "jp:2820", "by": "deep", "third": "opi", "name": "야마미", "img": "2820-card", "desc": "두부·튀김두부 대량 생산", "g": "소비", "names": {}, "gfix": 1},
- {"k": "be:UCB", "by": "deep", "third": "opi", "half": 1, "name": "유씨비", "img": "UCB-card", "desc": "건선·뇌전증 약", "g": "바이오", "names": {}}
+ {"k": "be:UCB", "by": "deep", "third": "opi", "half": 1, "name": "유씨비", "img": "UCB-card", "desc": "건선·뇌전증 약", "g": "바이오", "names": {}},
+ {"k": "au:PME", "by": "deep", "third": "opi", "half": 1, "name": "프로메디쿠스", "img": "PME-card", "desc": "병원 영상 판독 소프트웨어", "g": "바이오", "names": {}},
+ {"k": "se:BONEX", "by": "deep", "third": "opi", "name": "본서포트", "img": "BONEX-kit", "desc": "항생제가 든 주사형 뼈 대체재", "g": "바이오", "names": {}},
+ {"k": "us:CBLL", "by": "seg", "third": "opi", "name": "세리벨", "img": "CBLL-card", "desc": "응급실용 뇌파 머리띠", "g": "바이오", "names": {"제품": "머리띠", "구독": "구독료"}},
+ {"k": "jp:6570", "by": "deep", "third": "opi", "name": "교와코퍼레이션", "img": "6570-card", "desc": "지방 인형뽑기 오락실·카드·스퀴즈", "g": "소비", "names": {}, "gfix": 1}
 ]

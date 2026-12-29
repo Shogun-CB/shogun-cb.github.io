@@ -1,0 +1,31 @@
+{
+ "h": "5년 안에 받을 확정 매출이 1년 새 948에서 1,340으로",
+ "x": [
+  {
+   "k": "bars",
+   "h": "앞으로 5년 확정 매출 624 → 948 → 1,340",
+   "un": "mil AUD, 계약에 적힌 최소 금액",
+   "r": [
+    [
+     "24년 8월",
+     624
+    ],
+    [
+     "25년 8월",
+     948
+    ],
+    [
+     "26년 8월",
+     1340
+    ]
+   ],
+   "nt": "26년 하반기에 새로 딴 799 mil AUD는 아직 빠진 숫자. 회사는 매출·이익 전망을 내지 않음",
+   "s": "6월 결산 발표 3회"
+  }
+ ],
+ "src": [
+  "회사 26년 6월 결산 발표자료(26-08-18), bulletin.webull.com/qbd/announcement/20260818/499501741/",
+  "https://stockanalysis.com/quote/asx/PME/transcripts/555496-h2-2026/",
+  "https://stockanalysis.com/quote/asx/PME/transcripts/202517-h2-2024/"
+ ]
+}

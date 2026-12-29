@@ -1,0 +1,183 @@
+{
+ "h": "747개 병원의 응급실을 다시 뚫기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "뇌파 측정",
+   "d": "전극으로 뇌파를 재는 검사는 오래된 방식, 장비 회사가 많음",
+   "g": {
+    "t": "fw",
+    "s": [
+     "전극 붙이기",
+     "신호 녹음",
+     "전문의 판독"
+    ]
+   }
+  },
+  {
+   "t": "통과 가능",
+   "c": "b",
+   "n": "FDA 허가",
+   "d": "용도와 나이대마다 따로 허가. 내터스도 25년 12월 비슷한 용도 획득",
+   "g": {
+    "t": "st",
+    "s": [
+     "성인 발작",
+     "소아",
+     "신생아",
+     "!섬망"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "병원 안 정착",
+   "k": 1,
+   "d": "심사와 교육을 거쳐 밤에도 간호사가 쓰는 검사로 자리 잡아야 반복 구매",
+   "g": {
+    "t": "sv",
+    "h": 192,
+    "g": "<rect x='4' y='6' width='176' height='38' fill='none' stroke='#5B9BD5' stroke-width='3'/><text x='92' y='33' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>구매 심사</text><line x1='180' y1='25' x2='252' y2='94' stroke='#5B9BD5' stroke-width='3'/><rect x='4' y='52' width='176' height='38' fill='none' stroke='#5B9BD5' stroke-width='3'/><text x='92' y='79' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>전산 보안</text><line x1='180' y1='71' x2='252' y2='94' stroke='#5B9BD5' stroke-width='3'/><rect x='4' y='98' width='176' height='38' fill='none' stroke='#6FB59A' stroke-width='3'/><text x='92' y='125' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>간호사 교육</text><line x1='180' y1='117' x2='252' y2='94' stroke='#6FB59A' stroke-width='3'/><rect x='4' y='144' width='176' height='38' fill='none' stroke='#B58BD9' stroke-width='3'/><text x='92' y='171' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>진료 지침</text><line x1='180' y1='163' x2='252' y2='94' stroke='#B58BD9' stroke-width='3'/><rect x='252' y='52' width='130' height='84' fill='#FFCB05' stroke='#FFCB05' stroke-width='3'/><text x='317' y='88' fill='#161d25' font-size='24' font-weight='800' text-anchor='middle'>병원 한 곳</text><text x='317' y='118' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>도입</text><line x1='386' y1='94' x2='422' y2='94' stroke='#FFCB05' stroke-width='4'/><path d='M414 84 L428 94 L414 104' fill='none' stroke='#FFCB05' stroke-width='4'/><rect x='432' y='40' width='164' height='108' fill='none' stroke='#FFCB05' stroke-width='3'/><text x='514' y='72' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>응급실</text><text x='514' y='103' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>중환자실</text><text x='514' y='134' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>다른 병동</text>"
+   }
+  },
+  {
+   "t": "시간 확보 중",
+   "c": "g",
+   "n": "특허 소송",
+   "d": "이기면 내터스 제품 수입 금지, 지면 같은 머리띠와 계속 경쟁",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2025.5,
+      "25년 7월",
+      "소송 시작"
+     ],
+     [
+      2026.55,
+      "26년 7월",
+      "일부 비침해"
+     ],
+     [
+      2027.04,
+      "27년 1월",
+      "예비판정",
+      1
+     ],
+     [
+      2027.8,
+      "27년 5월",
+      "최종 목표"
+     ]
+    ],
+    "b": []
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "내터스 진입",
+   "d": "병원에 뇌파 장비를 이미 깔아 둔 회사가 응급용으로 확장",
+   "g": {
+    "t": "fw",
+    "s": [
+     "25년 5월|머리띠 출시",
+     "25년 12월|용도 확대 허가",
+     "!26년 12월|다음 세대 공개"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "미국 급성기 병원 가운데 세리벨을 쓰는 비율",
+   "u": "%",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2Q24",
+    "3Q24",
+    "4Q24",
+    "1Q25",
+    "2Q25",
+    "3Q25",
+    "4Q25",
+    "1Q26",
+    "2Q26",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "쓰는 비율",
+     [
+      7.5,
+      8.4,
+      8.8,
+      9.3,
+      9.7,
+      10.2,
+      10.8,
+      11.3,
+      11.9,
+      12.4
+     ]
+    ]
+   ],
+   "s": "약 6,000곳 기준. 병원 안에서는 검사가 필요한 환자의 약 30%에 사용"
+  },
+  {
+   "t": "rw",
+   "h": "세리벨 매출과 미국 시장 크기",
+   "u": "mil USD",
+   "v": [
+    [
+     2022,
+     26
+    ],
+    [
+     2023,
+     45
+    ],
+    [
+     2024,
+     65
+    ],
+    [
+     2025,
+     89
+    ],
+    [
+     2026,
+     116,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    30,
+    20
+   ],
+   "ref": [
+    [
+     2500,
+     "발작 시장",
+     "y"
+    ],
+    [
+     3500,
+     "섬망 더하면",
+     "g"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.webull.com/news/15862206364163072",
+  "https://www.roic.ai/quote/CBLL/transcripts/2026-year/1-quarter",
+  "https://xtalks.com/fda-clears-natus-brainwatch-for-bedside-detection-of-electrographic-status-epilepticus-4541"
+ ],
+ "memo": "시장 크기 2.5 bil USD(발작), 1.0 bil USD(섬망)는 회사 추정. 소송 최종 목표일 2027-05-14. 병원 도입 절차 네 가지는 회사가 말한 교육·진료 지침·연방 보안 인증과 일반 구매 절차를 묶은 그림. tl 점 위치는 글자가 겹치지 않게 조금 벌림."
+}

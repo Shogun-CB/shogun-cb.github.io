@@ -1,0 +1,109 @@
+{
+ "h": "침투는 초기, 지급 상향 효과는 천천히",
+ "say": [
+  {
+   "k": "침투율은 아직 낮음",
+   "q": "시장 침투율은 낮지만 빠르게 오르는 중, 앞으로 여러 해 확장 여지",
+   "w": "대표 토르비에른 셸드",
+   "d": "2026-10-22",
+   "r": 24,
+   "u": 1,
+   "g": {
+    "t": "세라멘트 G 미국 매출 (mil SEK)",
+    "f": "b",
+    "s": "g",
+    "a": "1Q23",
+    "m": 1000000
+   }
+  },
+  {
+   "k": "가속 단정은 금물",
+   "q": "한 분기일 뿐, 계속될 가속으로 보면 안 된다고 생각",
+   "w": "재무책임자 호칸 요한손",
+   "d": "2026-10-22",
+   "u": 0,
+   "g": {
+    "t": "미국 G 분기 증가액 (mil SEK)",
+    "f": "b",
+    "s": "gadd",
+    "a": "2Q23",
+    "m": 1000000
+   }
+  },
+  {
+   "k": "지급 상향은 천천히",
+   "q": "메디케어 결정은 매우 반갑지만 단기 영향을 과장하면 안 됨",
+   "w": "재무책임자 호칸 요한손",
+   "d": "2026-10-22",
+   "u": 0,
+   "g": {
+    "t": "미국 매출 YoY (%)",
+    "f": "l",
+    "s": "nay",
+    "a": "1Q24"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-10-22",
+   24,
+   "매출 39% 증가"
+  ],
+  [
+   "2026-12-17",
+   -9,
+   "문구 삭제 논란"
+  ],
+  [
+   "2026-12-21",
+   -13,
+   "새 제품 지연"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02-16",
+   "4Q26 실적과 전망",
+   [
+    "매출 YoY 37%",
+    "27년 30%대 전망"
+   ],
+   [
+    "27년 전망",
+    "30% 아래"
+   ]
+  ],
+  [
+   "2027 상반기",
+   "세라멘트 V 회의",
+   [
+    "동물 실험만으로",
+    "다시 신청 합의"
+   ],
+   [
+    "새 임상 요구",
+    "일정 추가 지연"
+   ]
+  ],
+  [
+   "2028 상반기",
+   "세라멘트 V 신청",
+   [
+    "심사 150일",
+    "28년 말 허가"
+   ],
+   [
+    "방출 자료 또",
+    "부족하다는 지적"
+   ]
+  ]
+ ],
+ "src": [
+  "https://www.roic.ai/quote/BONEX.ST/transcripts",
+  "https://efn.se/bonesupport-fortsatter-nedat-andringar-en-rutinoversyn",
+  "https://www.placera.se/analys/bonesupport-fda-satter-krokben-2026-12-22",
+  "https://attachment.news.eu.nasdaq.com/"
+ ],
+ "memo": "low but rapidly increasing market penetration, creating significant room for expansion for many years to come / it's just one month, I do not think that you should see this as a sustained acceleration (문맥은 분기) / We are super happy to have CMS, but I don't think anyone should exaggerate the impact in the very short term. FDA 회의는 회사가 2027년 초로 밝힘. 150일 심사는 플라세라 분석. 주가는 BONEX.ST 종가"
+}
