@@ -1,0 +1,35 @@
+{
+ "h": "현금 4 bil USD 위에서 첫 약 판매 시작",
+ "x": [
+  {
+   "k": "bars",
+   "h": "현금과 투자자산",
+   "un": "분기 말, bil USD",
+   "r": [
+    [
+     "4Q25",
+     4.5
+    ],
+    [
+     "1Q26",
+     4.3
+    ],
+    [
+     "2Q26",
+     3.9
+    ],
+    [
+     "3Q26",
+     4.2
+    ]
+   ],
+   "nt": "3분기는 모더나에서 받은 현금 포함. 첫 약 리스라야는 출시 5주 매출 31 mil USD",
+   "np": 1,
+   "s": "실적 발표문 4회"
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=ROIV&type=8-K",
+  "SEC 8-K EX-99.1"
+ ]
+}
