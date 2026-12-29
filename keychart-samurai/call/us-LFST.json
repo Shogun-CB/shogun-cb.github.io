@@ -1,0 +1,185 @@
+{
+ "h": "25% 성장 뒤, 2027년은 전산 교체로 둔화",
+ "say": [
+  {
+   "k": "내년 성장은 하단",
+   "q": "전산 교체로 2027년 매출 증가는 10%대 중반의 아래쪽",
+   "w": "재무책임자 라이언 맥그로티",
+   "d": "2026-11-05",
+   "r": -6,
+   "u": 0,
+   "g": {
+    "t": "매출 YoY (%)",
+    "f": "l",
+    "s": "revy",
+    "a": "2Q21"
+   }
+  },
+  {
+   "k": "1인당 진료 5% 증가",
+   "q": "작년에 크게 는 뒤에도, 상담사 1인당 진료 건수 5% 증가",
+   "w": "재무책임자 라이언 맥그로티",
+   "d": "2026-11-05",
+   "r": -6,
+   "u": 1,
+   "g": {
+    "t": "상담사 1인당 분기 진료 (건)",
+    "f": "b",
+    "y": [
+     [
+      "1Q22",
+      285
+     ],
+     [
+      "2Q22",
+      277
+     ],
+     [
+      "3Q22",
+      268
+     ],
+     [
+      "4Q22",
+      269
+     ],
+     [
+      "1Q23",
+      287
+     ],
+     [
+      "2Q23",
+      282
+     ],
+     [
+      "3Q23",
+      273
+     ],
+     [
+      "4Q23",
+      273
+     ],
+     [
+      "1Q24",
+      283
+     ],
+     [
+      "2Q24",
+      284
+     ],
+     [
+      "3Q24",
+      277
+     ],
+     [
+      "4Q24",
+      277
+     ],
+     [
+      "1Q25",
+      280
+     ],
+     [
+      "2Q25",
+      289
+     ],
+     [
+      "3Q25",
+      293
+     ],
+     [
+      "4Q25",
+      298
+     ],
+     [
+      "1Q26",
+      302
+     ],
+     [
+      "2Q26",
+      309
+     ],
+     [
+      "3Q26",
+      308
+     ]
+    ]
+   }
+  },
+  {
+   "k": "단가 상승은 둔화",
+   "q": "2027년 진료 단가 인상은 한 자릿수 초중반으로 시작",
+   "w": "재무책임자 라이언 맥그로티",
+   "d": "2026-11-05",
+   "r": -6,
+   "u": 0,
+   "g": {
+    "t": "진료 1건당 매출 (USD)",
+    "f": "b",
+    "s": "rpv",
+    "a": "1Q22"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-05-07",
+   20,
+   "연간 전망 상향"
+  ],
+  [
+   "2026-05-08",
+   -13,
+   "대주주 매도"
+  ],
+  [
+   "2026-11-05",
+   -6,
+   "2027 성장 둔화"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02 말",
+   "2027년 매출 전망",
+   [
+    "시장 예상",
+    "14% 증가 충족"
+   ],
+   [
+    "교체 비용",
+    "30 mil USD"
+   ]
+  ],
+  [
+   "2027-05",
+   "첫 지역 전산 결과",
+   [
+    "상담사 200명",
+    "차질 없이 이전"
+   ],
+   [
+    "진료 건수 감소,",
+    "확대 일정 지연"
+   ]
+  ],
+  [
+   "2027-12 말",
+   "전산 교체 완료",
+   [
+    "2028년 성장률",
+    "10%대 중반"
+   ],
+   [
+    "상담사 이탈로",
+    "매출 감소"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 220732",
+  "StockNow news 1281171",
+  "StockNow news 1282182",
+  "https://www.barchart.com/story/news/1809484/lifestance-health-group-lfst-stock-trades-down-here-is-why"
+ ],
+ "memo": "we expect revenue growth to be toward the lower end of our long-term mid-teens range due to the EHR implementation / I would expect the growth rate for next year to be similar to this year, to be meaningfully above our overall book of business / the right range ... is low to mid-single digits, like overall from a rate perspective || Our visits per average clinician were impressive once again, increasing 5% year-over-year, even after strong improvements in Q3 of last year. 차트는 매출÷진료당 매출÷평균 상담사 수로 계산"
+}

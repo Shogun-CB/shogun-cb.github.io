@@ -1,0 +1,159 @@
+{
+ "h": "AI 신약 실험 수요로 가속, 프로바이오는 아직 적자",
+ "t": "최근 회사 발표의 핵심 발언",
+ "say": [
+  {
+   "k": "2035년 매출 4 bil USD",
+   "q": "2035년 매출 최소 4 bil USD, OPM 20% 이상이 목표",
+   "p": [
+    "2025-11-12",
+    "2035년 매출 3 bil USD 목표"
+   ],
+   "w": "회사 투자자의 날 발표",
+   "d": "2026-10-30",
+   "u": 1,
+   "g": {
+    "t": "연 매출 (mil USD)",
+    "f": "b",
+    "y": [
+     [
+      "2022",
+      508
+     ],
+     [
+      "2023",
+      554
+     ],
+     [
+      "2024",
+      594
+     ],
+     [
+      "2025",
+      960
+     ]
+    ],
+    "nx": [
+     "2035 목표",
+     4000
+    ],
+    "nf": 1
+   }
+  },
+  {
+   "k": "AI가 실험 수요를 키움",
+   "q": "AI가 생명과학을 바꾸며 실험 검증과 개발 서비스 수요가 증가",
+   "w": "순환 대표 사오웨이후이",
+   "d": "2026-08-18",
+   "i": "p-hk-01548-1",
+   "u": 1,
+   "g": {
+    "t": "생명과학 매출 YoY (%)",
+    "f": "l",
+    "s": "lsy",
+    "a": "3Q17"
+   }
+  },
+  {
+   "k": "프로바이오 27년 흑자",
+   "q": "주문 증가와 운영 효율로 2027년 조정 EBITDA 흑자를 예상",
+   "w": "회사 실적 발표문",
+   "d": "2026-08-18",
+   "u": 1,
+   "g": {
+    "t": "프로바이오 영업이익 (mil USD)",
+    "f": "b",
+    "tm": 1,
+    "y": [
+     [
+      "1H23",
+      -6
+     ],
+     [
+      "2H23",
+      -24
+     ],
+     [
+      "1H24",
+      -19
+     ],
+     [
+      "2H24",
+      -25
+     ],
+     [
+      "1H25",
+      -31
+     ],
+     [
+      "1H26",
+      -24
+     ]
+    ]
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-09-04",
+   -13,
+   "자회사 분할 상장"
+  ],
+  [
+   "2026-09-17",
+   14,
+   "릴리와 AI 협력"
+  ],
+  [
+   "2026-10-13",
+   -16,
+   "미국 경쟁사 급락"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-03",
+   "2026년 연간 실적",
+   [
+    "AI 신약 매출 하반기",
+    "100 mil USD 초과"
+   ],
+   [
+    "AI 고객 주문이 줄어",
+    "성장률 26% 미달"
+   ]
+  ],
+  [
+   "2027-08",
+   "프로바이오 1H27",
+   [
+    "영업 적자가 줄어",
+    "EBITDA 흑자 접근"
+   ],
+   [
+    "적자가 이어져",
+    "분할 상장 지연"
+   ]
+  ],
+  [
+   "2027",
+   "단백질 생산 10배",
+   [
+    "AI 신약 회사 주문이",
+    "새 설비를 채움"
+   ],
+   [
+    "가동률이 낮아",
+    "생명과학 GPM 하락"
+   ]
+  ]
+ ],
+ "src": [
+  "https://cn.chinadaily.com.cn/a/202610/30/WS6ae45f5ee4b09a165c792ae6.html",
+  "https://quartr.com/events/genscript-biotech-1548-investor-day-2025-presentation_Fg1F2P6x",
+  "https://www.aap.com.au/aapreleases/cision20260818ae28577/",
+  "https://m.sfccn.com/2026/9-4/1NMDE1MjZfMjIzMTQ1NA.html",
+  "https://scmp.com/business/china-business/article/3378846/genscript-shares-surge-13-hong-kong-ai-drug-discovery-fuels-reports-expansion"
+ ],
+ "memo": "10/30 투자자의 날: 面向2035年，提出实现至少40亿美元收入、20%以上经营利润率. 지난해 11/12: targeting $3B revenue and over 20% operating margin by 2035(쿼터 요약). 사오웨이후이(Sherry Shao): AI reshapes life sciences and increases demand for experimental validation and development services. 프로바이오: expectation of achieving positive adjusted EBITDA by 2027. 연 매출은 레전드 제외, 2025년은 기술료 포함. 프로바이오 2H25 영업이익은 값이 없어 비움. 10/13 하락 이유는 트위스트 급락과 금리 우려를 든 보도. 생산 10배는 홍콩 신문이 옮긴 중국 매체 보도. 하반기 100 mil USD는 사이트 기존 값으로 이번에 원문을 못 찾음."
+}

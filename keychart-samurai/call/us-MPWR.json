@@ -1,0 +1,131 @@
+{
+ "h": "증설이 먼저, 2027년 숫자는 아직",
+ "say": [
+  {
+   "k": "둔화 신호 없음",
+   "q": "앞으로 몇 년은 폭발적인 성장기, 느려질 신호는 안 보임",
+   "w": "대표 마이클 싱",
+   "i": "p-us-MPWR-1",
+   "d": "2026-10-29",
+   "r": 1,
+   "u": 1,
+   "g": {
+    "t": "AI 서버용 매출 (mil USD)",
+    "f": "b",
+    "s": "ed",
+    "a": "1Q22",
+    "m": 1000000
+   }
+  },
+  {
+   "k": "능력 8 bil USD",
+   "q": "2027년 하반기에는 연 매출 8 bil USD를 만들 능력",
+   "w": "재무책임자 토니 밸로",
+   "d": "2026-10-29",
+   "r": 1,
+   "u": 1,
+   "g": {
+    "t": "만들 수 있는 연 매출 (bil USD)",
+    "f": "b",
+    "y": [
+     [
+      "2023",
+      2
+     ],
+     [
+      "2025",
+      4
+     ],
+     [
+      "2026",
+      6
+     ],
+     [
+      "2027E",
+      8
+     ]
+    ]
+   }
+  },
+  {
+   "k": "GPM은 천천히",
+   "q": "GPM은 55~60%가 가장 알맞고, 그 안에서 천천히 확대",
+   "w": "재무책임자 토니 밸로",
+   "d": "2026-10-29",
+   "r": 1,
+   "u": 0,
+   "g": {
+    "t": "조정 GPM (%)",
+    "f": "l",
+    "s": "gmp",
+    "a": "1Q22"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-07-31",
+   8,
+   "3분기 전망 상향"
+  ],
+  [
+   "2026-11-05",
+   -10,
+   "기술주 매도"
+  ],
+  [
+   "2026-11-09",
+   17,
+   "반도체 반등"
+  ],
+  [
+   "2026-12-17",
+   11,
+   "중국 수출"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02",
+   "4Q26 실적",
+   [
+    "매출 YoY 80%",
+    "2027년 상향"
+   ],
+   [
+    "AI 서버 매출",
+    "전 분기 정체"
+   ]
+  ],
+  [
+   "2027 하반기",
+   "능력 8 bil USD",
+   [
+    "매출 YoY 51%",
+    "공급 여유"
+   ],
+   [
+    "주문 둔화",
+    "남는 재고"
+   ]
+  ],
+  [
+   "2027-12",
+   "800볼트 전원",
+   [
+    "첫 매출",
+    "2028년 확대"
+   ],
+   [
+    "도입 지연",
+    "2028년으로"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 219270",
+  "StockNow 174620",
+  "https://finance.yahoo.com/m/9f922fbd-4079-38b8-ac32-fbbf1a136a45/story.html"
+ ],
+ "memo": "I see this explosive growth period in the next few years ... We do not see any signs to slow down / We expect to have $8 billion of capacity in place by the second half of 2027 / During the capacity constraint, we do not gouge our customers / 55%-60% is the sweet spot for sure. And within that being kind of slow and methodical about expansion (Balow 10-29)"
+}

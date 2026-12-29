@@ -1,0 +1,19 @@
+{
+"h": "바다는 순항, 강은 보상권 여파 확인",
+"say": [
+{"k": "2027년 요금 목표 하향", "q": "현재로서는 한 자릿수 초중반, 남은 보상권과 좌석을 감안", "p": ["2026-08-19", "2027년 목표는 그대로 한 자릿수 중반"], "w": "재무책임자 린 반", "d": "2026-11-17", "u": 0,
+ "g": {"t": "하룻밤 순매출 YoY (%)", "f": "l", "s": "ntu", "a": "1Q24", "y": [["2027E", 3]]}},
+{"k": "예약에도 온 저수위", "q": "저수위가 라인강·다뉴브강의 평소 예약 흐름에도 영향", "p": ["2026-08-19", "저수위가 예약에 영향을 준다고 보지 않음"], "w": "재무책임자 린 반", "d": "2026-11-17", "u": 0,
+ "g": {"t": "다음 시즌 예약 요금 YoY (%)", "f": "l", "s": "nby", "a": "1Q24"}},
+{"k": "바다는 이미 77% 판매", "q": "여러 일이 있었지만 손님들은 2027년 여행을 계속 기대", "w": "대표 리아 탈락탁", "d": "2026-11-17", "i": "p-us-VIK-2", "u": 1,
+ "g": {"t": "바다 크루즈 매출 (mil USD)", "f": "b", "s": "oce", "a": "1Q23", "m": 1000000}}
+],
+"pa": [["2026-08-19", -8, "유럽 저수위"], ["2026-11-18", 6, "2027년 예약"]],
+"ro": [
+["2027-03 초", "저수위 피해액 확정", ["2027년 좌석", "75% 넘게 판매"], ["4Q26 피해도", "100 mil USD 이상"]],
+["2027-05", "2028년 첫 예약률", ["좌석이 늘어도", "예약 요금 YoY 8%"], ["보상권 빼고도", "강 요금 둔화"]],
+["2027-07", "여름 라인강 수위", ["정상 운항으로", "탑승률 95% 회복"], ["2년 연속 저수위", "취소·보상 반복"]]
+],
+"src": ["StockNow 223898", "StockNow 180307", "StockNow 뉴스 2388624"],
+"memo": "11/17 CFO: 'We are trying to be mindful of both, and as of right now, we are saying we believe it will be in the low to mid-single-digit range.' / 'the low water disruption also affected our normal booking cadence for Rhine, Main, and Danube itineraries.' 8/19 CFO: 'we do not believe low water is impacting our bookings' / 'our goal remains mid-single-digit yield growth for 2027'. CEO: 'the 77% sold in Ocean shows that despite what is happening, guests are continuing to look forward to traveling in 2027.'"
+}

@@ -1,0 +1,156 @@
+{
+ "h": "기존 매장도 경쟁도 변화 없다는 회사",
+ "say": [
+  {
+   "k": "증가분 3분의 2는 수량",
+   "q": "동일점포 증가의 3분의 2는 판매량. 나머지는 상품 구성이고 자체 가격 인상은 0%에 가까움",
+   "w": "재무책임자 에두아르도 피수토",
+   "d": "2026-11-03",
+   "r": 10,
+   "u": 1,
+   "g": {
+    "t": "동일점포 매출 YoY (%)",
+    "f": "l",
+    "s": "sss",
+    "a": "1Q23"
+   }
+  },
+  {
+   "k": "소매협회와 21%p 차이",
+   "q": "경쟁사 움직임은 보고 있으나 특별한 변화 없음. 새 손님은 계속 증가",
+   "w": "대표 앤서니 하툼",
+   "d": "2026-11-03",
+   "r": 10,
+   "i": "p-us-TBBB-1",
+   "u": 1,
+   "g": {
+    "t": "소매협회 평균과 동일점포 차이 (%p)",
+    "f": "l",
+    "y": [
+     [
+      "4Q23",
+      9
+     ],
+     [
+      "1Q24",
+      7
+     ],
+     [
+      "2Q24",
+      7
+     ],
+     [
+      "3Q24",
+      9
+     ],
+     [
+      "4Q24",
+      9
+     ],
+     [
+      "1Q25",
+      13
+     ],
+     [
+      "2Q25",
+      15
+     ],
+     [
+      "3Q25",
+      17
+     ],
+     [
+      "4Q25",
+      15
+     ],
+     [
+      "1Q26",
+      15
+     ],
+     [
+      "2Q26",
+      20
+     ],
+     [
+      "3Q26",
+      21
+     ]
+    ]
+   }
+  },
+  {
+   "k": "이익률 0.8%p 상승",
+   "q": "물류센터를 4곳 더 열고도 조정 EBITDA 이익률은 1년 전보다 0.8%p 상승",
+   "w": "재무책임자 에두아르도 피수토",
+   "d": "2026-11-03",
+   "r": 10,
+   "u": 1,
+   "g": {
+    "t": "조정 EBITDA 이익률 (%)",
+    "f": "l",
+    "s": "aem",
+    "a": "4Q24"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-05-28",
+   -9,
+   "주식 공모"
+  ],
+  [
+   "2026-08-13",
+   16,
+   "동일점포 20%"
+  ],
+  [
+   "2026-11-03",
+   10,
+   "흑자 전환"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-03",
+   "4Q26 실적",
+   [
+    "2027년 동일점포",
+    "16% 이상 제시"
+   ],
+   [
+    "새 매장 590곳",
+    "목표 미달"
+   ]
+  ],
+  [
+   "2027-05",
+   "1Q27 실적",
+   [
+    "매출 36% 증가"
+   ],
+   [
+    "물류센터 비용에",
+    "이익률 하락"
+   ]
+  ],
+  [
+   "2027-08",
+   "2Q27 실적",
+   [
+    "손님당 구매",
+    "5개 이상"
+   ],
+   [
+    "20% 기저에",
+    "동일점포 둔화"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 222984",
+  "StockNow 176984",
+  "https://clearygottlieb.com/news-and-insights/news-listing/bbb-foods-497-million-primary-and-secondary-follow-on-offering"
+ ],
+ "memo": "11/3 CFO: 'two-thirds is coming from volume, which is the number of tickets and price per ticket, and the balance is price. And within price, the vast majority comes from mix ... internal inflation is very, very low, actually close to zero.' 8/13 Hatoum: 'All we need to do is sell one more item per customer, and you can see that number significantly increasing.' 11/3 Hatoum: 'We haven't seen anything notable ... Still are gaining new customers.' 'gap of more than 21 percentage points versus ANTAD'. 11/3 CFO: 'The adjusted EBITDA margin increased by 83 basis points year over year.' 5월 28일 하락은 32.5 USD 공모(최대 주주 매각 포함) 시점과 일치."
+}

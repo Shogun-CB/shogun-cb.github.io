@@ -1,0 +1,19 @@
+{
+"h":"점유율은 오르는데, GPM은 계속 하락",
+"say":[
+{"k":"늘어난 거래의 절반","q":"2025년 이후 미국 온라인 쇼핑 증가분의 절반 가까이 차지, 점유율은 14%","w":"사장 할리 핀켈스타인","d":"2026-11-03","u":1,"i":"p-us-SHOP-1",
+"g":{"t":"상점 판매액 YoY (%)","f":"l","s":"gmvy","a":"1Q22"}},
+{"k":"AI로 팔려도 같은 수익","q":"AI에서 시작해 우리 상점에서 사면 회사가 버는 돈은 똑같음","w":"재무책임자 제프 호프마이스터","d":"2026-11-03","u":1,
+"g":{"t":"판매액 대비 매출 비율 (%)","f":"l","s":"take","a":"1Q19"}},
+{"k":"4분기도 GPM 하락","q":"4분기 매출은 30%대 초반, 매출총이익은 20%대 후반 증가 예상","w":"재무책임자 제프 호프마이스터","d":"2026-11-03","r":-9,"u":0,
+"g":{"t":"GPM (%)","f":"l","s":"gmp","a":"1Q19"}}
+],
+"pa":[["2026-05-05",-16,"2Q 둔화 전망"],["2026-08-05",17,"매출 34% 증가"],["2026-11-03",-9,"판매액 미달"]],
+"ro":[
+["2027-02","4Q26 실적",["판매액 증가율","30%대로 회복"],["연휴 24% 증가","둔화가 이어짐"]],
+["2027-05","구독 GPM",["AI 비서 비용 절감","구독 GPM 80%"],["AI 사용이 늘며","80% 밑돌기 지속"]],
+["2027-08","2Q27 실적",["AI 주문이 새로","매출에 보탬"],["작년 34% 성장이","높은 비교 기준"]]
+],
+"src":["StockNow 220235","StockNow 242100","StockNow 뉴스 2176144(11/3)","StockNow 뉴스 1496437(8/5)","StockNow 뉴스 1269582(5/5)","StockNow 뉴스 2765532(블랙프라이데이 +24%)"],
+"memo":"Finkelstein 11/3: we have captured nearly half of all incremental e-comm in the U.S., despite only being 14%. / Hoffmeister 11/3: if you start on Muse ... which leads to a merchant which is using Shopify, then the economics to us are exactly the same. / Hoffmeister: We expect Q4 revenue growth in the low 30s. We expect gross profit dollars to grow in the high 20s. 구독 GPM 80%는 11/3 질문(두 분기 연속 하회)과 답에서."
+}

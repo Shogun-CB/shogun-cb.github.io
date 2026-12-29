@@ -1,0 +1,122 @@
+{
+ "h": "매직은 계속 크나, 2027년은 게임 제작비가 부담",
+ "say": [
+  {
+   "k": "옛 카드도 작년 넘음",
+   "q": "10월 초에 이미 2025년 한 해 옛 카드 매출을 넘어섬",
+   "w": "재무책임자 지나 괴터",
+   "d": "2026-10-20",
+   "u": 1,
+   "g": {
+    "t": "매직 카드 매출 (mil USD)",
+    "f": "b",
+    "s": "mg",
+    "a": "1Q22",
+    "m": 1000000
+   },
+   "r": 11
+  },
+  {
+   "k": "줄어도 수요 탓 아님",
+   "q": "매출이 조금 줄어드는 분기는 출하 시기 문제일 뿐, 수요 신호가 아님",
+   "w": "대표 크리스 콕스",
+   "d": "2026-10-20",
+   "u": 0,
+   "g": {
+    "t": "매직 매출 YoY (%)",
+    "f": "l",
+    "s": "mgy",
+    "a": "1Q23",
+    "y": [
+     [
+      "4Q26E",
+      -4
+     ]
+    ]
+   },
+   "r": 11,
+   "i": "p-us-HAS-1"
+  },
+  {
+   "k": "OPM은 30%대 후반",
+   "q": "게임 제작비 상각이 내년 이익률에 가장 큰 부담, 65%는 2Q27에 반영",
+   "w": "재무책임자 지나 괴터",
+   "d": "2026-10-20",
+   "u": 0,
+   "g": {
+    "t": "카드·게임 부문 OPM (%)",
+    "f": "l",
+    "s": "wzm",
+    "a": "1Q20",
+    "y": [
+     [
+      "2027E",
+      38
+     ]
+    ]
+   },
+   "r": 11
+  }
+ ],
+ "pa": [
+  [
+   "2026-05-20",
+   -9,
+   "성장 둔화 경고"
+  ],
+  [
+   "2026-07-21",
+   9,
+   "매직 32% 증가"
+  ],
+  [
+   "2026-10-20",
+   11,
+   "매직 34% 증가"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02",
+   "2027년 매직 전망",
+   [
+    "10% 이상 성장",
+    "제시"
+   ],
+   [
+    "한 자릿수 성장",
+    "그대로"
+   ]
+  ],
+  [
+   "2027-04-07",
+   "게임 엑소더스 출시",
+   [
+    "찜 100만 건이",
+    "판매로 연결"
+   ],
+   [
+    "초기 판매 부진",
+    "제작비 손실"
+   ]
+  ],
+  [
+   "2027-07",
+   "2Q27 실적",
+   [
+    "상각을 빼면",
+    "OPM 40%대 유지"
+   ],
+   [
+    "상각 65% 반영",
+    "OPM 급락"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 216488",
+  "StockNow 182942",
+  "StockNow 뉴스 2026-06-23 (5월 20일 하락 이유)"
+ ],
+ "memo": "our backlist contribution in 2026 year to date ... has already surpassed what we saw in 2025 / occasionally we are going to have a quarter that is down modestly, but ... that is not a demand signal. That is just a timing of when we ship / single biggest thing that will weigh on our margins next year that will keep it in the high 30s is that amortization expense; 65% of that cost come through (Q2). 4Q26E -4: Magic \"low single digits, mid-single digits\" down. / [수정] 2026-05-20: 운송·수지 비용 약 30 mil USD 증가와 4분기 게임 부문 성장 둔화를 회사가 경고(뉴스 2026-06-23)"
+}

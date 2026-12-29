@@ -1,0 +1,19 @@
+{
+"h":"AI 주문은 계속 느는데, GPM은 65%까지",
+"say":[
+{"k":"둔화 조짐 전혀 없음","q":"초대형 고객이 늦추거나 줄이려는 조짐은 전혀 보이지 않음","w":"재무책임자 마크 패터슨","d":"2026-12-09","u":1,
+"g":{"t":"제품 주문 YoY (%)","f":"l","s":"oa","a":"1Q19"}},
+{"k":"AI 주문은 비공개로","q":"주문은 분기마다 들쭉날쭉할 것, 그래서 매출만 공개하기로 결정","w":"대표 척 로빈스","d":"2026-11-12","i":"p-us-CSCO-1","r":-6,"u":0,
+"g":{"t":"초대형 고객 AI 주문 (bil USD)","f":"b","y":[["1Q25",0.6],["2Q25",0.8],["3Q25",1.3],["4Q25",2.1],["1Q26",1.9],["2Q26",4.0]]}},
+{"k":"연간 GPM 65% 아래","q":"65%에 조금 못 미치는 연간 GPM이 합리적인 예상","p":["2026-08-12","이번 회계연도 GPM에 약간의 부담"],"w":"재무책임자 마크 패터슨","d":"2026-11-12","u":0,
+"g":{"t":"조정 GPM (%)","f":"l","s":"gma","a":"3Q24","y":[["4Q26E",65.5]]}}
+],
+"pa":[["2026-02-12",-12,"메모리값 상승"],["2026-11-13",-6,"GPM 하락"]],
+"ro":[
+["2027-02-10","4Q26 실적",["GPM 66%","전 분기보다 상승"],["GPM 65%","메모리값 더 부담"]],
+["2027-08","내년 AI 매출 전망",["올해 9 bil USD","그 위로 증가"],["작년에 받은 주문이","매출로 다 소진"]],
+["2027-12","구형 스위치 종료",["지원 끝난 6천번대","새 장비로 교체"],["값 인상 전에","미리 산 뒤 공백"]]
+],
+"src":["StockNow 222635","StockNow 242672","StockNow 180101","StockNow 뉴스 2320044(11/13)","StockNow 뉴스 956224(2/12)"],
+"memo":"Patterson 12/9: we are not seeing any indication of any slowdown or pullback from the hyperscalers whatsoever. / Robbins 11/12: it is going to be lumpy ... That is why we made the decision just to go to the revenue side. / Patterson 11/12: most have expectations of a full-year gross margin of just shy of 65%, and I think that's a reasonable expectation. / 8/12: slight gross margin headwind as we move through FY 2027. / 12/9: the 4Ks are going end-of-life here this month, and the 6Ks will be a year from now. AI 주문 막대는 시스코 회계 분기를 달력에 맞춘 회사 발표값."
+}

@@ -1,0 +1,19 @@
+{
+"h": "OPM 18% 회복 시점은 약속 없음",
+"say": [
+{"k": "OPM 회복 시점 미정", "q": "2025년 OPM 18% 수준을 말하기는 아직 이름. 장기로는 도달하겠지만 시점은 정하지 않음", "w": "재무책임자 페르난도 아라우호", "d": "2026-12-01", "u": 0,
+ "g": {"t": "OPM (%)", "f": "l", "s": "opx", "a": "1Q24"}},
+{"k": "기증자 줄어도 성장", "q": "미국 사후 기증자가 6% 줄었지만 간과 심장에서 점유율을 높여 3Q26 매출이 최고 기록", "w": "대표 왈리드 하사네인", "d": "2026-11-05", "r": 28, "u": 1,
+ "g": {"t": "분기 매출 (mil USD)", "f": "b", "s": "rev", "a": "1Q24", "m": 1000000}},
+{"k": "심장·폐는 2027년", "q": "심장과 폐는 아직 큰 성장을 만들지 못함. 2027년에 나올 전망이고 그다음은 신장", "w": "대표 왈리드 하사네인", "d": "2026-12-01", "u": 0,
+ "g": {"t": "미국 심장 매출 (mil USD)", "f": "b", "s": "hrt", "a": "1Q24"}}
+],
+"pa": [["2026-05-06", -23, "1Q26 이익 급감"], ["2026-11-06", 28, "연간 매출 상향"]],
+"ro": [
+["2027-02", "2027년 매출 전망", ["20% 넘는", "성장 제시"], ["연초마다 하는", "보수적 전망"]],
+["2027-05", "심장·폐 임상 매출", ["1,050명 등록", "빠르게 진행"], ["병원 심사에", "등록 지연"]],
+["2027 하반기", "신장 장비 첫 환자", ["연 3만 건", "새 시장 진입"], ["개발비 증가에", "OPM 회복 지연"]]
+],
+"src": ["StockNow 220027", "StockNow 234693", "StockNow 234686", "StockNow 뉴스 2026-05-06, 2026-11-06"],
+"memo": "12/1 Fernando(18% 회복 질문에): 'it is probably too soon for us to talk about that level ... in the long term, we will be in that space, but I don't want to put a timeline.' 11/5 Waleed: 'record revenue performance, which was driven primarily by market share gains in liver and heart ... despite ... lower overall U.S. deceased donor volume that was down 6% in 3Q 2026.' 12/1 Waleed: 'heart and lungs are not generating significant growth to us yet. We see that coming in 2027. We see kidney coming after that.' 11/17: 'The first patient we are targeting second half of 2027, not first half of 2027.' 2027년 전망은 처음에 보수적으로 낸다고 11/17·12/1에 반복."
+}

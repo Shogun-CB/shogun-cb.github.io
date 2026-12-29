@@ -1,0 +1,19 @@
+{
+"h":"손님은 더 빨리 늘고, 1인 지출은 약해짐",
+"say":[
+{"k":"더 빨라진 손님 증가","q":"매출 증가의 3분의 2가 손님 증가, 그 속도도 빨라지는 중","w":"재무책임자 미카 웨어","d":"2026-10-28","r":12,"u":1,
+"g":{"t":"칠리스 손님 수 YoY (%)","f":"l","s":"trf","a":"1Q22"}},
+{"k":"기본은 2~3% 성장","q":"기존점 2~3% 성장을 기본으로 잡음, 새 평균은 아직 찾는 중","p":["2026-08-12","남은 한 해 기존점 한 자릿수 중반 성장"],"w":"재무책임자 미카 웨어","d":"2026-09-17","u":0,
+"g":{"t":"칠리스 기존점 매출 YoY (%)","f":"l","s":"cmp","a":"1Q22","y":[["4Q26E",5]]}},
+{"k":"줄어든 술·디저트","q":"10월 1인 주문액 소폭 감소, 늘어난 손님이 그 이상 메움","w":"재무책임자 미카 웨어","d":"2026-10-28","u":0,
+"g":{"t":"주문 구성이 매출에 준 영향 (%p)","f":"l","s":"mix","a":"1Q22"}}
+],
+"pa":[["2025-10-29",-7,"매출 전망 미달"],["2026-04-29",14,"손님 회복"],["2026-10-28",12,"손님 6% 증가"]],
+"ro":[
+["2027-01-27","4Q26 실적",["작년 11월 급증에도","손님 수 플러스"],["기존점 5%에","못 미치는 성장"]],
+["2027-04","치킨 출시 1년",["빅 크리스피 손님이","단골로 정착"],["출시 효과가 끝나","손님 증가 둔화"]],
+["2027-08","2028년 이익 전망",["한 주 줄어도","EPS 두 자릿수 증가"],["추가 한 주의 EPS","0.7달러 소멸"]]
+],
+"src":["StockNow 222570","StockNow 225487","StockNow 173653","StockNow 뉴스 2109661(10/28, 53번째 주 0.70달러)","StockNow 뉴스 697450(2025-10-29)","StockNow 뉴스 1250553(2026-04-29)"],
+"memo":"Ware 10/28: Our traffic is two-thirds of our same-store sales right now. So our traffic is accelerating. / in October our mix has gone a little bit negative, but our traffic has more than made up for that / alcohol and dessert. 투자자의 날: 2%-3% same store sales, that seems highly achievable, so let us just count that as the base case; still trying to figure out what does that new normalized run rate look like. 2~3%는 3년 목표(4~6%)의 바탕이고 올해 전망(한 자릿수 중반)은 유지됨. 4Q26E 5%는 회사의 mid single digit 전망."
+}

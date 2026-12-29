@@ -1,0 +1,129 @@
+{
+"h": "젭바운드를 넘은 새 약, 남은 부담은 약값",
+"say": [
+{
+"k": "29% 감량",
+"q": "레타트루타이드, 당뇨 없는 비만 환자에서 체중 28.9% 감량",
+"w": "심장대사 사장 켄 커스터",
+"d": "2026-12-07",
+"u": 1,
+"g": {
+"t": "비만약 임상 체중 감량률, 허가·발표 연도 (%)",
+"f": "b",
+"y": [
+[
+"21년 위고비",
+16.1
+],
+[
+"23년 젭바운드",
+22.5
+],
+[
+"26년 파운다요",
+12.4
+],
+[
+"26년 레타트루타이드",
+28.9
+]
+]
+}
+},
+{
+"k": "판매량이 이끈 34%",
+"q": "미국 매출 34% 증가, 젭바운드·마운자로 판매량 덕",
+"w": "재무책임자 루카스 몬타르세",
+"d": "2026-10-29",
+"r": 7,
+"u": 1,
+"g": {
+"t": "미국 판매량 YoY (%)",
+"f": "b",
+"s": "vol",
+"a": "1Q23"
+}
+},
+{
+"k": "2027년도 약값 하락",
+"q": "2027년에도 실제 받는 약값은 하락, 판매량이 더 크게 증가",
+"w": "재무책임자 루카스 몬타르세",
+"d": "2026-10-29",
+"r": 7,
+"u": 0,
+"g": {
+"t": "미국 약값 YoY (%)",
+"f": "b",
+"s": "pri",
+"a": "1Q23"
+}
+}
+],
+"pa": [
+[
+"2026-02-04",
+10,
+"2026 매출 전망"
+],
+[
+"2026-02-05",
+-8,
+"49달러 알약"
+],
+[
+"2026-10-29",
+7,
+"연간 전망 상향"
+]
+],
+"ro": [
+[
+"2027-02",
+"2027년 매출 전망",
+[
+"시장 예상",
+"17% 증가 충족"
+],
+[
+"미국 약값",
+"10%대 하락"
+]
+],
+[
+"1Q27",
+"새 비만약 승인 신청",
+[
+"29% 감량 약의",
+"FDA 심사 시작"
+],
+[
+"손발 저림 9%,",
+"중단 환자 증가"
+]
+],
+[
+"2027-12",
+"메디케어 시범 종료",
+[
+"2028년부터",
+"정식 보험 적용"
+],
+[
+"75만 명의",
+"월 50달러 종료"
+]
+]
+],
+"src": [
+"StockNow 234547",
+"StockNow 175516",
+"StockNow 115979",
+"StockNow news 930485",
+"StockNow news 934322",
+"https://www.hcplive.com/view/triumph-5-retatrutide-tops-tirzepatide-on-weight-loss-in-obesity",
+"https://medical.lilly.com/us/products/answers/how-did-zepbound-tirzepatide-compare-with-placebo-for-weight-reduction-in-people-without-diabetes-163853",
+"https://www.healio.com/news/endocrinology/20250214/adults-with-obesity-lost-227-of-body-weight-with-combination-glp1amylin-analog",
+"https://investor.lilly.com/news-releases/news-release-details/lillys-oral-glp-1-orforglipron-delivers-weight-loss-average-273"
+],
+"memo": "Retatrutide delivering 28.9% body weight lowering ... These data are a new high watermark in obesity (사회자가 \"President, Lilly Cardiometabolic Health, Ken Custer\"로 소개한 뒤의 발표) / in the U.S. today, only one in 10 who could benefit from our medicines receive it / we expect net realized price to be a headwind, more than offset by volume growth || Retatrutide delivering 28.9% body weight lowering, very consistent with what we saw in TRIUMPH-1 / U.S. revenue increased 34% in Q3, primarily driven by volume growth from Zepbound and Mounjaro. 감량률은 모두 약을 끝까지 썼을 때 기준, 서로 다른 임상(68~80주, 최고 용량). 젭바운드는 같은 임상(TRIUMPH-5)에서는 23.5%"
+}

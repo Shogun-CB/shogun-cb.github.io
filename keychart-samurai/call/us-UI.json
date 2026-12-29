@@ -1,0 +1,109 @@
+{
+"h": "기업용 장비가 성장 주도, 부품값·공급은 회사도 경고",
+"t": "최근 실적 발표문의 핵심 발언",
+"say": [
+{
+"k": "기업용 장비가 주도",
+"q": "매출 증가는 기업용 장비와 통신사 장비가 모두 늘어난 덕분",
+"w": "회사 발표문",
+"d": "2026-11-06",
+"r": 15,
+"u": 1,
+"g": {
+"t": "기업용 장비 매출 YoY (%)",
+"f": "b",
+"s": "enty",
+"a": "1Q22"
+}
+},
+{
+"k": "부품값 부담",
+"q": "부품값이 더 오를 수 있어 가까운 시기 GPM에 부담",
+"w": "회사 발표문",
+"d": "2026-11-06",
+"r": 15,
+"u": 0,
+"g": {
+"t": "GPM (%)",
+"f": "l",
+"s": "gpm",
+"a": "1Q21"
+}
+},
+{
+"k": "공급 부족",
+"q": "공급 부족이 이어지면 주문을 다 못 채워 매출에 악영향 가능",
+"w": "회사 발표문",
+"d": "2026-11-06",
+"r": 15,
+"u": 0,
+"g": {
+"t": "재고 (mil USD)",
+"f": "b",
+"s": "inv",
+"a": "1Q21",
+"m": 1000000
+}
+}
+],
+"pa": [
+[
+"2025-11-07",
+-19,
+"성장 둔화 우려"
+],
+[
+"2026-02-06",
+8,
+"예상 넘은 실적"
+],
+[
+"2026-11-06",
+15,
+"매출 40% 증가"
+]
+],
+"ro": [
+[
+"2027-02",
+"4Q26 실적",
+[
+"시장 예상",
+"매출 YoY 20%"
+],
+[
+"메모리값 상승",
+"GPM 하락"
+]
+],
+[
+"2027-05",
+"1Q27 실적",
+[
+"낮은 기저",
+"매출 YoY 34%"
+],
+[
+"부품 부족",
+"출하 지연"
+]
+],
+[
+"2027-09-30",
+"자사주 매입 만료",
+[
+"500 mil USD",
+"한도 연장"
+],
+[
+"대표 93% 보유",
+"유통주식 감소"
+]
+]
+],
+"src": [
+"SEC:0001511737-26-000076",
+"SEC:0001511737-26-000074"
+],
+"memo": "컨콜을 하지 않는 회사라 실적 발표문 사용. 'Component costs may continue to rise, and availability may remain constrained... near-term pressure on our gross profit margins' / 'ongoing supply constraints could limit our ability to meet customer demand and negatively impact our revenues' / 매출 증가는 'increase in revenue from both our Enterprise Technology and Service Provider Technology platforms'."
+}

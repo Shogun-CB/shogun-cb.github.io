@@ -1,0 +1,110 @@
+{
+"h": "하이퍼스케일러 증가, 제품값은 인하",
+"say": [
+{
+"k": "하이퍼스케일러 계약",
+"q": "계약 물량 변동 없음, 2028년 중반 넘어까지 보임",
+"w": "재무책임자 타렉 로비아티",
+"d": "2026-12-10",
+"u": 1,
+"g": {
+"t": "남은 계약 (bil USD)",
+"f": "b",
+"s": "rpo",
+"a": "1Q23",
+"m": 1000000000
+}
+},
+{
+"k": "제품값 인하",
+"q": "4분기 초부터 대부분 모델의 제품값을 평균 인하",
+"w": "대표 찰스 잔카를로",
+"d": "2026-11-18",
+"r": 5,
+"u": 0,
+"g": {
+"t": "제품 GPM (%)",
+"f": "l",
+"s": "gmpr",
+"a": "1Q23"
+}
+},
+{
+"k": "비싸서 필요한 만큼만",
+"q": "값이 올라 고객은 꼭 필요한 만큼만 구매, 수요는 쌓이는 중",
+"w": "대표 찰스 잔카를로",
+"d": "2026-11-18",
+"r": 5,
+"u": 0,
+"g": {
+"t": "제품 매출 YoY (%)",
+"f": "l",
+"s": "psy",
+"a": "1Q24"
+}
+}
+],
+"pa": [
+[
+"2025-12-03",
+-27,
+"이익 재투자"
+],
+[
+"2026-05-28",
+-15,
+"GPM 정체"
+],
+[
+"2026-11-20",
+-13,
+"제품값 인하"
+]
+],
+"ro": [
+[
+"2027-02 말",
+"2027년 매출 전망",
+[
+"시장 예상 7.3",
+"bil USD 웃돎"
+],
+[
+"값 인하로 7.1",
+"bil USD에 그침"
+]
+],
+[
+"2027-05",
+"값 인상 1년 뒤",
+[
+"미뤄 둔 구매가",
+"물량으로 회복"
+],
+[
+"YoY 40%대에서",
+"빠르게 둔화"
+]
+],
+[
+"2027",
+"두 번째 대형 고객",
+[
+"GPM 75~85%",
+"매출 추가"
+],
+[
+"데이터센터 공사",
+"지연으로 연기"
+]
+]
+],
+"src": [
+"StockNow 184891",
+"StockNow 250702",
+"StockNow 251769",
+"https://siliconangle.com/2025/12/02/shares-pure-storage-sink-earnings-results-fail-impress/",
+"https://www.quiverquant.com/news/Everpure+Slides+as+Investors+Weigh+Post-Earnings+Pullback%2C+Pricing+Risks"
+],
+"memo": "We have very good visibility … well into calendar year 2028. We have contractual commitments with the hyperscalers, and these are unchanged / At the beginning of this Q4, we were able to reduce our product prices on average for most models / higher prices have caused customers to only purchase what they actually need … Demand is building up, waiting for prices to come down. 옛 퓨어스토리지."
+}

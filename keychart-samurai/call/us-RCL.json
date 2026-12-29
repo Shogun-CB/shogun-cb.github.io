@@ -1,0 +1,19 @@
+{
+"h": "예약은 늘었지만 요금 인상은 하반기 몫",
+"say": [
+{"k":"2027년 예약 더 강함","q":"2027년 출항 예약은 10%대 후반 증가, 요금도 최고 수준","p":["2026-07-28","2027년 요금 수준은 말하기 이름"],"w":"대표 제이슨 리버티","d":"2026-10-27","r":6,"i":"p-us-RCL-1","u":1,
+"g":{"t":"고객 예약금 YoY (%)","f":"l","s":"depy","a":"1Q24"}},
+{"k":"전망 17.90달러 그대로","q":"소란이 많은 해였지만 처음 전망도 17.90달러, 지금도 17.90달러","w":"대표 제이슨 리버티","d":"2026-10-27","r":6,"i":"p-us-RCL-1","u":1,
+"g":{"t":"최근 1년 EPS (USD)","f":"b","s":"epst","a":"4Q23","y":[["4Q26E",17.9]]}},
+{"k":"1분기 2%p 역풍","q":"요금 상승은 하반기에 몰리고 1분기는 약 2%p 역풍","w":"재무책임자 나프탈리 홀츠","d":"2026-10-27","r":6,"u":0,
+"g":{"t":"하룻밤 순수입 YoY (%)","f":"l","s":"nyy","a":"1Q24","y":[["4Q26E",4.5]]}}
+],
+"pa":[["2025-10-28",-9,"2026년 전망 실망"],["2026-01-29",19,"2026년 전망 상회"],["2026-12-18",6,"카니발 예약 호조"]],
+"ro":[
+["2027-01-28","2027년 EPS 전망",["EPS 20달러대","하룻밤 수입 2% 이상"],["연료비 상승에","20달러 목표 미달"]],
+["1Q27","샌들스 인수 마무리",["첫해부터","이익에 소폭 보탬"],["3 bil USD 지출에","늘어나는 빚"]],
+["2027-08","히어로호 첫 출항",["새 배 요금으로","하반기 수입 반등"],["카리브해 공급 과잉","요금 할인 확대"]]
+],
+"src":["StockNow 218456","StockNow 174240","https://stockstory.org/us/stocks/nyse/rcl/news/why-up-down/why-is-royal-caribbean-stock-rocketing-higher-today"],
+"memo":"bookings for 2027 sailings up in the high teens / book position ... record rates. initial guide midpoint $17.90, we have a midpoint of $17.90. We expect yield growth to be weighted towards the second half as Q1 faces approx 200bp structural headwinds. 4Q26 yield 4.2-4.7%. Jul: too early to think through what the yield handle will be. Sandals close early 2027. StockNow 다음 실적 2027-01-28"
+}

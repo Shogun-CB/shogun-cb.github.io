@@ -1,0 +1,124 @@
+{
+"h": "새 환자는 분기 1,000명, 경쟁약 임박",
+"say": [
+{
+"k": "분기 새 환자 1,000명",
+"q": "앞으로 매 분기 새 환자 1,000명 이상 확보할 것",
+"w": "대표 얀 미켈센",
+"d": "2026-09-15",
+"i": "p-us-ASND-1",
+"u": 1,
+"g": {
+"t": "요비패스 매출 (mil EUR)",
+"f": "b",
+"s": "yo",
+"a": "1Q25",
+"m": 1000000
+}
+},
+{
+"k": "먹는 약 부작용 지적",
+"q": "먹는 왜소증 약의 뇌 발달 부작용도 심사에 반영 요청",
+"w": "대표 얀 미켈센",
+"d": "2026-11-17",
+"i": "p-us-ASND-1",
+"u": 0,
+"g": {
+"t": "유비웰 등록 환자 (명)",
+"f": "b",
+"y": [
+[
+"2026-04",
+60
+],
+[
+"2026-06",
+170
+],
+[
+"2026-07",
+220
+],
+[
+"2026-10",
+340
+]
+],
+"tm": 1
+}
+},
+{
+"k": "판매 조직 거의 완성",
+"q": "판매 조직은 거의 완성, 큰돈 더 들어갈 일 없음",
+"w": "재무책임자 스콧 스미스",
+"d": "2026-11-12",
+"r": 3,
+"u": 1,
+"g": {
+"t": "영업비용 (mil EUR)",
+"f": "b",
+"s": "ox",
+"a": "1Q24",
+"m": 1000000
+}
+}
+],
+"pa": [
+[
+"2026-09-15",
+-10,
+"비만약 부담"
+],
+[
+"2026-08-31",
+6,
+"특허 분쟁 합의"
+]
+],
+"ro": [
+[
+"2027-02-04",
+"먹는 왜소증 약 심사",
+[
+"경쟁약 허가가",
+"미뤄짐"
+],
+[
+"승인되면 주사약",
+"새 환자 감소"
+]
+],
+[
+"2027-02-10",
+"2027년 매출 전망",
+[
+"시장 예상 YoY 48%",
+"웃도는 전망"
+],
+[
+"새 환자가 1,000명",
+"아래로 감소"
+]
+],
+[
+"2027-09",
+"유비웰 영아 임상",
+[
+"2세 아래까지",
+"대상 확대"
+],
+[
+"효과가 약하면",
+"복스조고 우위"
+]
+]
+],
+"src": [
+"StockNow 226761",
+"StockNow 239675",
+"StockNow 222857",
+"https://timothysykes.com/news/ascendis-pharma-a-s-asnd-news-2026_08_31/",
+"https://www.rttnews.com/3691214/ascendis-pharma-stock-falls-13-over-share-repurchase-program-authorization.aspx"
+],
+"memo": "we will have more than 1,000 patients every quarter going forward / We just ask, take into consideration the scientific elements ... When you have an inhibition of this receptor, you basically are building in a non-expected development of the brain / I don't see large developments in our commercial SG&A infrastructure. 09-15 하락: 노보 노디스크와 협력 종료로 비만약 개발비를 혼자 부담한다는 걱정. 08-31 상승: 바이오마린과 유비웰 특허 분쟁을 끝내는 합의(8-30 발표)."
+}

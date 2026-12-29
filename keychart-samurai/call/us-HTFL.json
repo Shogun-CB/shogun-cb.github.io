@@ -1,0 +1,169 @@
+{
+ "h": "플라크 확대, 급증은 없다는 대표",
+ "say": [
+  {
+   "k": "급격한 증가는 없음",
+   "q": "플라크 검사 이용은 꾸준히 늘 전망. 앞으로 한 번에 크게 뛰는 일은 기대하지 않음",
+   "w": "대표 존 파쿼",
+   "d": "2026-11-12",
+   "r": -19,
+   "i": "p-us-HTFL-2",
+   "u": 0,
+   "g": {
+    "t": "플라크 검사 매출 (mil USD)",
+    "f": "b",
+    "y": [
+     [
+      "1Q26",
+      3.2
+     ],
+     [
+      "2Q26",
+      7.8
+     ],
+     [
+      "3Q26",
+      11.8
+     ],
+     [
+      "4Q26E",
+      13.7
+     ]
+    ]
+   }
+  },
+  {
+   "k": "GPM 85%로 가는 중",
+   "q": "2028년쯤 GPM 85%로 가는 길에 있다고 크게 확신",
+   "w": "재무책임자 비크람 버게세",
+   "d": "2026-11-12",
+   "r": -19,
+   "u": 1,
+   "g": {
+    "t": "조정 GPM (%)",
+    "f": "l",
+    "y": [
+     [
+      "3Q24",
+      76
+     ],
+     [
+      "4Q24",
+      75
+     ],
+     [
+      "2Q25",
+      76
+     ],
+     [
+      "3Q25",
+      77
+     ],
+     [
+      "4Q25",
+      80
+     ],
+     [
+      "2Q26",
+      83
+     ],
+     [
+      "3Q26",
+      84
+     ],
+     [
+      "2028E",
+      85
+     ]
+    ]
+   }
+  },
+  {
+   "k": "보험 적용 82%",
+   "q": "보험 적용 가입자 82%. 1년 추적 자료까지 나와 보험사에 낼 근거는 더 강해짐",
+   "w": "대표 존 파쿼",
+   "d": "2026-12-01",
+   "i": "p-us-HTFL-2",
+   "u": 1,
+   "g": {
+    "t": "플라크 검사 보험 적용 비율 (%)",
+    "f": "l",
+    "tm": 1,
+    "y": [
+     [
+      "2025-10",
+      57
+     ],
+     [
+      "2026-03",
+      75
+     ],
+     [
+      "2026-08",
+      78
+     ],
+     [
+      "2026-11",
+      82
+     ]
+    ]
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-08-14",
+   36,
+   "연간 전망 상향"
+  ],
+  [
+   "2026-11-13",
+   -19,
+   "4분기 성장 둔화"
+  ]
+ ],
+ "ro": [
+  [
+   "1Q27",
+   "플라크 값 인상",
+   [
+    "시장 예상보다",
+    "10% 넘게 높은 값"
+   ],
+   [
+    "높은 값에",
+    "이용 증가 둔화"
+   ]
+  ],
+  [
+   "2027-03",
+   "2027년 매출 전망",
+   [
+    "25% 넘는",
+    "성장 제시"
+   ],
+   [
+    "기존 검사 값",
+    "하락 지속"
+   ]
+  ],
+  [
+   "2027 하반기",
+   "플라크 추적 검사",
+   [
+    "같은 환자",
+    "반복 검사"
+   ],
+   [
+    "엘루시드와",
+    "경쟁 확대"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 223094",
+  "StockNow 246115",
+  "https://finviz.com/news/422364/heartflow-beats-big-and-raises-again-as-plaque-ramps-but-a-51-run-leaves-little-room-for-the-implied-q4-slowdown"
+ ],
+ "memo": "11/12 John: 'we're going to continue to see steady utilization gains from here, but I wouldn't expect huge hockey stick type events moving forward.' 11/12 Vikram: 'I do feel a high degree of conviction that we are on this path to 85% gross margins in that 2028 timeframe.' 12/1 John(보험 상환 위험 질문에): 'we're now at 82% total covered lives ... Our dossier of clinical data is only getting stronger ... that's as strong as it's ever been.' 플라크 값: 'we do anticipate pricing upside in Q1, a little north of 10% versus consensus'. GPM 1Q25·1Q26은 확인 못 해 비움. 12/1: 'this one-year data on DECIDE ... also making its way to payers.' 2025-11-13(-13%)은 이유를 원문으로 확인하지 못해 뺌."
+}

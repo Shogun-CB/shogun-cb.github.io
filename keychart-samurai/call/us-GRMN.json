@@ -1,0 +1,115 @@
+{
+ "h": "주문은 밀리고, 비싼 메모리가 이익을 깎는 회사",
+ "say": [
+  {
+   "k": "상상을 앞선 주문",
+   "q": "화면 없는 밴드 주문, 상상했던 어떤 수준보다 앞섬",
+   "w": "대표 클리프 펨블",
+   "d": "2026-07-29",
+   "r": 16,
+   "i": "p-us-GRMN-3",
+   "u": 1,
+   "g": {
+    "t": "피트니스 매출 (mil USD)",
+    "f": "b",
+    "s": "fitv",
+    "a": "1Q19"
+   }
+  },
+  {
+   "k": "GPM, 과거 수준으로",
+   "q": "비싼 메모리 탓에 2027년 GPM은 과거 범위로 돌아갈 것",
+   "p": [
+    "2026-04-29",
+    "마진을 지킬 것, 뒤로 가는 것은 목표가 아님"
+   ],
+   "w": "대표 클리프 펨블",
+   "d": "2026-10-28",
+   "r": -6,
+   "i": "p-us-GRMN-3",
+   "u": 0,
+   "g": {
+    "t": "GPM (%)",
+    "f": "l",
+    "s": "gm",
+    "a": "1Q19"
+   }
+  },
+  {
+   "k": "벤츠 납품은 연초",
+   "q": "벤츠 조종석 컴퓨터가 2027년 큰 성장을 이끌 것",
+   "w": "대표 클리프 펨블",
+   "d": "2026-10-28",
+   "i": "p-us-GRMN-3",
+   "u": 1,
+   "g": {
+    "t": "완성차 부품 매출 (mil USD)",
+    "f": "b",
+    "s": "oemv",
+    "a": "1Q22"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2025-10-29",
+   -11,
+   "등산 시계 감소"
+  ],
+  [
+   "2026-07-29",
+   16,
+   "연간 전망 상향"
+  ],
+  [
+   "2026-10-28",
+   -6,
+   "2027 GPM 하락"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02-17",
+   "2027년 GPM 전망",
+   [
+    "GPM 59% 유지,",
+    "EPS 두 자릿수 증가"
+   ],
+   [
+    "메모리값에",
+    "EPS 6% 증가 그침"
+   ]
+  ],
+  [
+   "2027-04",
+   "1Q27 벤츠 매출",
+   [
+    "20% 줄던 완성차",
+    "매출의 반등"
+   ],
+   [
+    "이익 적은 매출이",
+    "GPM을 더 낮춤"
+   ]
+  ],
+  [
+   "2027-10",
+   "3Q27 등산 시계",
+   [
+    "밴드·새 시계로",
+    "증가 이어짐"
+   ],
+   [
+    "20% 늘었던",
+    "등산 시계의 둔화"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 218708",
+  "StockNow 173696",
+  "StockNow 127580",
+  "https://fool.com/investing/2026/10/28/why-garmin-stock-dropped-after-record-results"
+ ],
+ "memo": "definitely ahead of anything that we had imagined (CIRQA) / we expect our consolidated gross margin profile will return to a historical range / It's not our goal to go backwards / Mercedes-Benz, which we expect will drive significant growth in 2027 ... early in the year"
+}

@@ -1,0 +1,19 @@
+{
+"h": "AI 결제는 기회, 1Q27이 성장률 저점",
+"say": [
+{"k": "AI가 결제를 쪼갬", "q": "AI가 거래를 나눠 결제하면 건수 증가가 빨라질 가능성", "w": "재무책임자 크리스 서", "d": "2026-12-01", "u": 1,
+ "g": {"t": "결제 처리 매출 (bil USD)", "f": "b", "s": "s2", "a": "1Q20", "m": 1000000000}},
+{"k": "1Q27이 성장 저점", "q": "1~3월 분기가 저점, 연간 매출은 두 자릿수 초반 성장", "w": "재무책임자 크리스 서", "d": "2026-10-27", "u": 0,
+ "g": {"t": "매출 YoY (%)", "f": "l", "s": "revy", "a": "4Q22", "y": [["4Q26E", 12], ["1Q27E", 10]]}},
+{"k": "결제액 25% 재계약", "q": "대형 고객 여러 곳 포함, 결제액의 25%가 재계약", "w": "재무책임자 크리스 서", "d": "2026-10-27", "u": 0,
+ "g": {"t": "은행에 돌려준 비율 (%)", "f": "l", "s": "incr", "a": "1Q19"}}
+],
+"pa": [["2026-02-23", -5, "AI 결제 우회"], ["2026-04-29", 8, "YoY 17%"]],
+"ro": [
+["2027-01-28", "연말 미국 결제액", ["연휴 소비 10% 증가,", "매출 YoY 12%"], ["은행에 줄 돈이", "매출보다 빨리 늚"]],
+["2027-04", "1Q27 성장률 저점", ["시장 예상 YoY 10%", "지키고 반등"], ["큰 은행 재계약에", "한 자릿수 성장"]],
+["2027-07", "토큰 요금 인상 반영", ["AI 결제 보안 요금이", "새 매출로"], ["월드컵 매출이 빠진", "높은 비교 기준"]]
+],
+"src": ["StockNow 233329", "StockNow 215489", "https://thedefiant.io/credit-card-stocks-fall-after-citrini-ai-report", "https://www.fool.com/investing/2026/04/29/why-visa-stock-is-up-today/"],
+"memo": "there is a likelihood that transaction growth accelerates as agents intelligently split transactions / Q2 being the growth low point as a result of lapping the very strong performance last year / around 25% of our payments volume to be renewed, including renewals with several large clients. 가격 인상 효과는 회계연도 하반기(4~9월) 집중이라고 발언."
+}

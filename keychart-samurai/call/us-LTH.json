@@ -1,0 +1,97 @@
+{
+ "h": "경기 영향 없다는 회사, 확장 자금은 새 주식",
+ "say": [
+  {
+   "k": "이보다 좋은 때는 없었음",
+   "q": "성장 기회 부족은 가장 나중에 할 걱정",
+   "w": "대표 바람 아크라디",
+   "d": "2026-10-29",
+   "u": 1,
+   "g": {
+    "t": "운영 중인 클럽 (곳)",
+    "f": "b",
+    "s": "cen",
+    "a": "4Q20"
+   },
+   "r": 5,
+   "i": "p-us-LTH-1"
+  },
+  {
+   "k": "경기 영향 없음",
+   "q": "고객이 구매를 줄이지 않음, 어떤 영향도 안 보임",
+   "w": "대표 바람 아크라디",
+   "d": "2026-10-29",
+   "u": 1,
+   "g": {
+    "t": "회원 1명당 매출 YoY (%)",
+    "f": "l",
+    "s": "army",
+    "a": "4Q22"
+   },
+   "r": 5,
+   "i": "p-us-LTH-1"
+  }
+ ],
+ "pa": [
+  [
+   "2026-05-05",
+   12,
+   "연간 전망 상향"
+  ],
+  [
+   "2026-10-29",
+   5,
+   "회비 매출 증가"
+  ],
+  [
+   "2026-12-08",
+   -4,
+   "신주 850만 주"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02-24",
+   "2027년 전망 발표",
+   [
+    "같은 클럽 매출",
+    "8% 이상 증가"
+   ],
+   [
+    "회비 인상 효과",
+    "둔화"
+   ]
+  ],
+  [
+   "2027-05",
+   "대형 클럽 7곳 첫 성적",
+   [
+    "매출 YoY 12%와",
+    "회원 5% 증가"
+   ],
+   [
+    "개장 비용에",
+    "OPM 하락"
+   ]
+  ],
+  [
+   "2027",
+   "새 클럽 14곳 개장",
+   [
+    "정가 회원으로",
+    "빠른 채움"
+   ],
+   [
+    "공사비 부담에",
+    "신주 또 발행"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 219086",
+  "StockNow 47289",
+  "StockNow 133596",
+  "https://finance.yahoo.com/markets/stocks/articles/life-time-stock-drops-3-232739395.html"
+ ],
+ "memo": "But right now, the last concern I have is lack of growth opportunities. We've never seen anything better. / I don't think they're shying away from buying things still. So we're not seeing any impact. / We basically choose the lowest cost of capital, to grow our business. / 2025-11-04 should we be buying some stock back... all options are on the table. / 2026-12-07 신주 850만 주 공모. 4Q26에 7곳 개장, 27년 14곳(대부분 공사 중). 매출 예상 1Q27 +12%"
+}

@@ -1,0 +1,129 @@
+{
+ "h": "내년 30%대 성장을 석 달 먼저 꺼낸 회사",
+ "say": [
+  {
+   "k": "내년도 30%대 중반",
+   "q": "2027년에도 매출은 30%대 중반 증가, 이익률도 상승",
+   "w": "재무책임자 오렐리앵 놀프",
+   "d": "2026-12-08",
+   "r": 18,
+   "u": 1,
+   "g": {
+    "t": "매출 YoY (%)",
+    "f": "l",
+    "s": "revy",
+    "a": "1Q24"
+   }
+  },
+  {
+   "k": "새 계약 4.4 bil USD",
+   "q": "1년간 새로 계약한 예약액 4.4 bil USD, 72% 증가",
+   "w": "재무책임자 오렐리앵 놀프",
+   "d": "2026-12-08",
+   "r": 18,
+   "u": 1,
+   "g": {
+    "t": "새로 계약한 예약액, 최근 1년 (bil USD)",
+    "f": "l",
+    "y": [
+     [
+      "2025-07",
+      2.5
+     ],
+     [
+      "2025-10",
+      2.6
+     ],
+     [
+      "2026-07",
+      4.0
+     ],
+     [
+      "2026-10",
+      4.4
+     ]
+    ],
+    "tm": 1
+   }
+  },
+  {
+   "k": "요금 비율은 하락",
+   "q": "대기업이 빨리 늘면 매출은 늘고 요금 비율은 하락",
+   "w": "재무책임자 오렐리앵 놀프",
+   "d": "2026-12-08",
+   "r": 18,
+   "u": 0,
+   "g": {
+    "t": "예약 1천 USD당 매출 (USD)",
+    "f": "l",
+    "s": "yld",
+    "a": "4Q24"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-03-26",
+   43,
+   "매출 35% 증가"
+  ],
+  [
+   "2026-09-10",
+   -22,
+   "영업비용 증가"
+  ],
+  [
+   "2026-12-09",
+   18,
+   "내년 전망 공개"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-03",
+   "2027년 매출 전망",
+   [
+    "매출 34% 넘는",
+    "증가 제시"
+   ],
+   [
+    "영업 비용에",
+    "이익률 정체"
+   ]
+  ],
+  [
+   "2027-06",
+   "1Q27 고객 이전",
+   [
+    "영국 고객도",
+    "새 앱으로 이전"
+   ],
+   [
+    "요금 비율",
+    "68 USD 하회"
+   ]
+  ],
+  [
+   "2027-09",
+   "2Q27 새 계약 가동",
+   [
+    "계약 4.4 bil",
+    "예약으로 전환"
+   ],
+   [
+    "출장 감축에",
+    "예약 시작 지연"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 226755",
+  "StockNow 200589",
+  "StockNow news 1634207",
+  "StockNow news (2026-03-27, 2026-12-10)",
+  "https://www.fool.com/investing/2026/09/10/why-navan-stock-is-plummeting-today/",
+  "https://www.tikr.com/blog/navan-stock-dropped-17-on-q2-earnings-heres-what-drove-the-decline",
+  "https://tickeron.com/blogs/why-is-navan-inc-navn-stock-down-20-93-today-16524/"
+ ],
+ "memo": "we believe we will grow revenue in the mid-30s range year over year again next year / Most of the work in terms of selling to new customers to get to next year's growth has already been done / you're going to actually see our revenue going up and our yield going down (회사 회계연도 2028 = 달력 2027년 2월~2028년 1월) || we signed $4.4 billion of new signed GBV through our sales-led motion, up 72% year over year. 09-10 급락은 영업비용·영업손실 증가(여러 매체)"
+}

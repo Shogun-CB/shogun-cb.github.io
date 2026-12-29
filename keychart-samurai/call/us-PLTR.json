@@ -1,0 +1,19 @@
+{
+"h": "수요는 넘치고, 새 계약은 짧아짐",
+"say": [
+{"k": "계약 기간 짧아짐", "q": "1,000만 USD 넘는 계약도 기간은 평소보다 짧음. 앞으로는 길어지고 커질 전망", "w": "사업총괄 라이언 테일러", "d": "2026-11-02", "r": -2, "u": 0,
+ "g": {"t": "미국 기업 계약금액 YoY (%)", "f": "l", "s": "tcvy", "a": "3Q24"}},
+{"k": "수요를 다 못 채움", "q": "수요를 도저히 다 채울 수 없음. 설득이 필요한 고객까지 찾을 이유 없음", "w": "대표 앨릭스 카프", "d": "2026-11-02", "r": -2, "i": "p-us-PLTR-1", "u": 1,
+ "g": {"t": "미국 기업 매출 YoY (%)", "f": "l", "s": "uscy", "a": "1Q23", "y": [["4Q26E", 140]]}},
+{"k": "한번 쓰면 안 떠남", "q": "앤트로픽과는 서로 돕는 관계. 팔란티어를 쓴 고객은 되돌아가지 않음", "w": "대표 앨릭스 카프", "d": "2026-11-02", "r": -2, "i": "p-us-PLTR-1", "u": 1,
+ "g": {"t": "기존 고객 지출, 1년 전 대비 (%)", "f": "l", "s": "ndr", "a": "3Q23"}}
+],
+"pa": [["2026-02-04", -12, "높은 주가 우려"], ["2026-08-04", 29, "연간 전망 상향"], ["2026-11-05", -10, "계약 둔화 우려"]],
+"ro": [
+["2027-02", "4Q26 실적", ["미국 기업 계약", "11%에서 반등"], ["짧은 계약 늘어", "계약금액 감소"]],
+["2027-05", "1Q27 실적", ["매출 67% 넘게", "성장"], ["남은 계약 정체로", "매출 둔화"]],
+["2027 하반기", "짧은 계약의 갱신", ["더 길고 큰", "계약으로 전환"], ["앤트로픽에", "고객 이탈"]]
+],
+"src": ["StockNow 219732", "StockNow 175588", "https://www.fool.com/investing/2026/08/04/why-palantir-technologies-stock-skyrocketed-higher/"],
+"memo": "11/2 Ryan Taylor: 'We signed multiple eight-figure deals in the quarter that were shorter in duration than usual ... over time, we expect both the duration and size of these contracts to increase.' 11/2 Karp: 'we really cannot satiate demand. ... We do not need the people who are not convinced.' 'We are actually in a symbiotic relationship with them commercially' 'once you go Palantir, you do not go back.' 11/2 CFO: 미국 기업 TCV 1.463 bil USD +11%. eight-figure = 1,000만 USD 이상. 2027년 하반기 갱신은 짧은 계약(1년 안팎 추정)에 따른 추정."
+}

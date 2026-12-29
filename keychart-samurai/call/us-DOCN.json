@@ -1,0 +1,19 @@
+{
+"h": "2027년 60% 성장, GPM은 먼저 하락",
+"say": [
+{"k": "2027년 60% 넘게 성장", "q": "2027년 매출 전망은 50% 이상에서 60% 이상으로 상향. 지금보다 자신 있던 적 없음", "p": ["2026-05-05", "2027년 매출 50% 이상 성장"], "w": "대표 패디 스리니바산", "d": "2026-11-03", "r": 1, "i": "p-us-DOCN-1", "u": 1,
+ "g": {"t": "매출 YoY (%)", "f": "l", "y": [["1Q25", 14], ["2Q25", 14], ["3Q25", 16], ["4Q25", 18], ["1Q26", 22], ["2Q26", 29], ["3Q26", 40], ["4Q26E", 45], ["2027E", 60]]}},
+{"k": "GPM 당분간 하락 압력", "q": "새 데이터센터 임차료와 감가상각이 먼저 반영. GPM은 당분간 눌리지만 높일 방법 있음", "w": "재무책임자 맷 스타인포트", "d": "2026-12-10", "u": 0,
+ "g": {"t": "GPM (%)", "f": "l", "s": "gmp", "a": "1Q22"}},
+{"k": "유상증자 1 bil USD", "q": "장비는 리스로 조달이 기본. 유상증자 한도는 급하지 않을 때 만들어 두는 편이 나음", "w": "재무책임자 맷 스타인포트", "d": "2026-12-10", "u": 0,
+ "g": {"t": "리스로 들인 장비 (mil USD)", "f": "b", "s": "fl", "a": "1Q25", "m": 1000000}}
+],
+"pa": [["2026-05-05", 40, "2027년 전망 상향"], ["2026-10-14", -15, "코어위브 빚 우려"], ["2026-11-05", -16, "AI 서버주 급락"]],
+"ro": [
+["2027-02-23", "4Q26 실적", ["2027년 60%", "전망 재확인"], ["GPM 47%", "아래 제시"]],
+["2027 상반기", "유상증자 여부", ["리스만으로", "장비 조달"], ["1 bil USD 발행에", "주식 수 증가"]],
+["2027 하반기", "75MW 데이터센터", ["예정보다 빨리", "가동"], ["가동 지연에", "60% 성장 미달"]]
+],
+"src": ["StockNow 219798", "StockNow 251948", "StockNow 133535", "https://siliconangle.com/2026/10/14/shares-of-oracle-neoclouds-drop-on-coreweave-debt-concerns/"],
+"memo": "11/3 Paddy: 'we are increasing our outlook from 50% plus to 60% or more' 'I have never been more confident in where DigitalOcean is headed.' 12/10 Matt: 'Gross margin, it will be pressured in the near term, but we have levers to improve that.' 'Doing it when you don't need it is a better time than doing it when you absolutely needed to have it.' 'our primary strategy is to fund our equipment using equipment finance'. 11/5 하락 이유는 회사 새 소식 없이 마이크로소프트의 외부 데이터센터 투자 재검토 보도에 따른 AI 서버 임대주 급락."
+}

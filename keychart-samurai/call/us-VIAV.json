@@ -1,0 +1,138 @@
+{
+ "h": "분기 매출 500 mil USD 시점, 1년 앞당김",
+ "say": [
+  {
+   "k": "매출 목표 앞당김",
+   "q": "2027년 말로 봤던 분기 매출 500 mil USD, 2026년 말로 앞당김",
+   "p": [
+    "2026-08-05",
+    "500 mil USD는 2027년 안에 가능"
+   ],
+   "w": "대표 올레그 하이킨",
+   "d": "2026-11-04",
+   "r": -10,
+   "u": 1,
+   "g": {
+    "t": "매출 (mil USD)",
+    "f": "b",
+    "s": "rev",
+    "a": "1Q20",
+    "m": 1000000.0
+   }
+  },
+  {
+   "k": "데이터센터 거의 2배",
+   "q": "데이터센터 매출은 1년 전의 거의 2배",
+   "w": "대표 올레그 하이킨",
+   "d": "2026-11-04",
+   "r": -10,
+   "u": 1,
+   "g": {
+    "t": "데이터센터 매출 (mil USD)",
+    "f": "b",
+    "y": [
+     [
+      "2Q25",
+      63
+     ],
+     [
+      "3Q25",
+      86
+     ],
+     [
+      "4Q25",
+      131
+     ],
+     [
+      "1Q26",
+      154
+     ],
+     [
+      "2Q26",
+      177
+     ],
+     [
+      "3Q26",
+      190
+     ]
+    ]
+   }
+  },
+  {
+   "k": "이익률은 매출이 좌우",
+   "q": "OPM을 끌어올리는 가장 큰 힘은 매출 증가",
+   "w": "대표 올레그 하이킨",
+   "d": "2026-11-04",
+   "r": -10,
+   "u": 1,
+   "g": {
+    "t": "조정 OPM (%)",
+    "f": "l",
+    "s": "aop",
+    "a": "4Q23"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-03-06",
+   -10,
+   "시에나 급락 여파"
+  ],
+  [
+   "2026-04-30",
+   15,
+   "데이터센터 호조"
+  ],
+  [
+   "2026-06-22",
+   12,
+   "중형주 지수 편입"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-01",
+   "1Q27 매출 전망",
+   [
+    "1Q27 매출",
+    "522 mil USD 상회"
+   ],
+   [
+    "인수 효과 끝나",
+    "YoY 둔화"
+   ]
+  ],
+  [
+   "2027-03-15",
+   "엔비디아 개발자 행사",
+   [
+    "광 내장 스위치",
+    "적용 확대"
+   ],
+   [
+    "양산 시점",
+    "뒤로 밀림"
+   ]
+  ],
+  [
+   "2027 하반기",
+   "1.6T 대량 출하",
+   [
+    "1.6T 출하량",
+    "800G 추월"
+   ],
+   [
+    "정점 뒤 시험",
+    "장비 주문 감소"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 220423, 173980",
+  "https://www.trefis.com/articles/592720/viavi-solutions-stock-10-cienas-post-earnings-slump-hits-sector/2026-03-07",
+  "StockNow news (2026-04-30, 06-22)",
+  "https://www.nvidia.com/gtc/home.html"
+ ],
+ "memo": "We thought we'll hit $500 million run rate the end of next calendar year ... now it's pulled in to the end of this calendar year / We made our first shipments this quarter ... sizable segment in a couple years, north of $100 million / still very early innings ... 1.6 peak will be probably sometime in the second half of next year. 2026-11-05 하락 이유는 뉴스에서 확인 안 됨 || data center is, I mean, like almost 2X (growth rates) / The single biggest driver of expansion of operating margins is the top-line growth. 데이터센터 매출은 시험 사업 매출×회사가 밝힌 비중"
+}

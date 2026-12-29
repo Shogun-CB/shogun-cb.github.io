@@ -622,6 +622,8 @@ def ahead(rev, n, q):
 
 # ── 회사 하나 ──────────────────────────────────────────────────
 HOLD = json.loads((HERE / "info/holders.json").read_text(encoding="utf-8"))   # 어닝사무라이에 주주 표가 없는 회사
+ALIAS = read_json("alias.json", {})                         # 첫 화면 검색용 영문·별칭
+EQ = read_json("info/eq.json", {})
 Y3 = json.loads((HERE / "info/y3.json").read_text(encoding="utf-8"))
 WHO = json.loads((HERE / "info/who.json").read_text(encoding="utf-8"))        # 주주 이름: [화면 이름, 누구인지]
 
@@ -678,16 +680,17 @@ def info(c, d, out, root):
                         a0, v = col[j][i], Z[j][i - 1]
                         if v is not None and (j > 1 or z.get("f") or a0 is None or i > 1 and not .75 <= v / (a0 or 1e-9) <= 1.33):
                             col[j][i] = v
-        eq, pbr = F.get("e"), []
+        eq, pbr = F.get("e") if F.get("e") is not None else EQ.get(k), []
+        neg = eq is not None and eq <= 0                    # 지금 자본이 마이너스면 자본잠식
         for j, q in enumerate(col):                         # 앞날 자본 = 지금 자본 + 예상 순이익
             if j:
                 eq = eq + q[3] if eq and q[3] is not None else None
-            pbr.append(m / eq if m and eq and eq > 0 else None)
+            pbr.append(m / eq if m and eq and eq > 0 else "자본잠식" if neg else None)
         won = lambda v: None if v is None else round(v * K / 1e8)
         rt = lambda v: None if v is None else round(v, 1)
         rows = [["매출", [won(q[1]) for q in col]], ["영업이익", [won(q[2]) for q in col]], ["순이익", [won(q[3]) for q in col]]]
         if m:
-            rows += [["PSR", [rt(m / q[1]) if q[1] else None for q in col]]] if F.get("psr") else [] if F.get("noper") else [["PER", [None if q[3] is None else "적자" if q[3] <= 0 else rt(m / q[3]) for q in col]], ["PBR", [rt(v) for v in pbr]],
+            rows += [["PSR", [rt(m / q[1]) if q[1] else None for q in col]]] if F.get("psr") else [] if F.get("noper") else [["PER", [None if q[3] is None else "적자" if q[3] <= 0 else rt(m / q[3]) for q in col]], ["PBR", [v if isinstance(v, str) else rt(v) for v in pbr]],
                      ["PSR", [rt(m / q[1]) if q[1] else None for q in col]]]
             o["cap"] = round(m * K / 1e8)
         w = max(i for i in range(4) if any(x[1][i] is not None for x in rows)) + 1
@@ -748,7 +751,7 @@ def company(c, d, px, inv, names, capex, today, old=None):
         fin = {**fin, "points": pts}
     n = max(qn(p[0]) for p in pts) + 1
     out = {"k": k, "name": c.get("name") or names[k][0], "desc": c.get("desc") or d["descKo"].get(k, ""), "cur": fin["cur"], "n": n,
-           "rev": line(pts, 1, n), "third": c["third"], "g": c["g"], "img": c["img"], **({"ai": 1} if c.get("ai") else {}), **({"half": 1} if c.get("half") else {})}
+           "rev": line(pts, 1, n), "third": c["third"], "g": c["g"], "img": c["img"], **({"a": ALIAS[c["k"]]} if c["k"] in ALIAS else {}), **({"ai": 1} if c.get("ai") else {}), **({"half": 1} if c.get("half") else {})}
     old_q = read_json(f"hist/{k.replace(':', '-')}.json", {}).get("s", {}) if c.get("hq") else {}      # hq: 원자료에 빠진 옛 분기를 hist 의 매출·영업이익·GPM 으로 채운다
     fill = lambda a, x: [v if v is not None else old_q.get(x, {}).get(ql(i)) for i, v in enumerate(a)]
     out["rev"] = fill(out["rev"], "rev")

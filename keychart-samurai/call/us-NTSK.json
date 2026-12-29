@@ -1,0 +1,113 @@
+{
+ "h": "순증 ARR 최대, 2027년 중반 흑자 예상",
+ "say": [
+  {
+   "k": "여러 제품 쓰는 고객",
+   "q": "제품 4개 이상 쓰는 고객이 약 61%, 내년에도 늘 것",
+   "w": "대표 산자이 베리",
+   "d": "2026-12-02",
+   "r": 31,
+   "u": 1,
+   "g": {
+    "t": "제품 4개 이상 쓰는 고객 (%)",
+    "f": "l",
+    "s": "p4",
+    "a": "4Q24"
+   }
+  },
+  {
+   "k": "2027년 중반 흑자",
+   "q": "2027년 중반 흑자 전환, 잉여현금은 크게 늘 전망",
+   "w": "재무책임자 그레그 키치너",
+   "d": "2026-12-07",
+   "u": 1,
+   "g": {
+    "t": "조정 OPM (%)",
+    "f": "b",
+    "s": "aop",
+    "a": "4Q24"
+   }
+  },
+  {
+   "k": "4분기 증가폭 축소",
+   "q": "4분기 순증 ARR은 늘지만, 전 분기 대비 증가폭은 예년보다 작을 것",
+   "p": [
+    "2026-06-03",
+    "순증 ARR은 하반기에 빨라질 것"
+   ],
+   "w": "재무책임자 그레그 키치너",
+   "d": "2026-12-07",
+   "u": 0,
+   "g": {
+    "t": "순증 ARR (mil USD)",
+    "f": "b",
+    "s": "nna",
+    "a": "1Q24",
+    "m": 1000000.0
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-03-12",
+   -21,
+   "매출 둔화 전망"
+  ],
+  [
+   "2026-06-04",
+   -19,
+   "순증 ARR 감소"
+  ],
+  [
+   "2026-12-03",
+   31,
+   "순증 ARR 최대"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-03",
+   "2027년 매출 전망",
+   [
+    "매출 22% 넘는",
+    "증가 제시"
+   ],
+   [
+    "4Q26 순증 ARR",
+    "증가폭 축소"
+   ]
+  ],
+  [
+   "2027-06",
+   "1Q27 흑자 시점",
+   [
+    "순증 ARR 34",
+    "mil USD 상회"
+   ],
+   [
+    "서버·메모리",
+    "가격 상승"
+   ]
+  ],
+  [
+   "2027 하반기",
+   "지스케일러 인수 완료",
+   [
+    "지스케일러 고객",
+    "이동 수혜"
+   ],
+   [
+    "크라우드스트라이크",
+    "묶음 할인 판매"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 225567, 251767, 148334",
+  "https://fool.com/investing/2026/06/04/why-netskope-stock-crashed-today",
+  "https://www.csoonline.com/article/4252013/crowdstrike-buys-missing-network-piece-in-43-9b-zscaler-deal.html",
+  "https://www.tikr.com/blog/netskope-ntsk-stock-plunges-17-following-disappointing-earnings-guidance",
+  "https://www.rttnews.com/3630363/netskope-shares-fall-23-after-q4-results.aspx"
+ ],
+ "memo": "a handful of customers saw value quicker than we initially expected and accelerated purchases / We expect to be profitable towards the middle of next year ... free cash flow expanding considerably / we still expect it to be a sequential increase from Q3, but maybe not quite as large ... as we've seen in the past / Jun: net new ARR acceleration will happen in that second half || We have now over 61% or so of our customers with four-plus products, and that grew from last year and it will grow again next year. 03-12 급락은 연간 매출 전망 23% 증가(4Q 32%)"
+}

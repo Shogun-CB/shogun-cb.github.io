@@ -1,0 +1,19 @@
+{
+"h": "수요는 충분, 남은 문제는 품절과 GPM",
+"say": [
+{"k": "수요가 공급 크게 앞섬", "q": "지금 수요가 공급을 크게 앞지르고 있음", "w": "대표 트리나 스피어", "d": "2026-11-05", "i": "p-us-FIGS-2", "u": 1,
+ "g": {"t": "활성 고객 (만 명)", "f": "b", "s": "cu", "a": "1Q21"}},
+{"k": "품절은 4Q26이 최악", "q": "내년 2분기까지 영향, 가장 심한 때는 4분기", "p": ["2026-08-06", "공급 문제는 늘 관리해 왔고 지금도 같음"], "w": "대표 트리나 스피어", "d": "2026-11-05", "i": "p-us-FIGS-2", "u": 0,
+ "g": {"t": "매출 YoY (%)", "f": "l", "s": "revy", "a": "2Q22", "y": [["4Q26E", 15]]}},
+{"k": "정상 GPM은 67.5%", "q": "올해 정상 GPM은 67.5% 안팎, 내년도 비슷한 범위", "w": "재무책임자 세라 아우트레드", "d": "2026-11-05", "u": 0,
+ "g": {"t": "GPM (%)", "f": "l", "s": "gm", "a": "1Q21", "y": [["2027E", 67.5]]}}
+],
+"pa": [["2026-02-27", 24, "YoY 33%"], ["2026-05-08", -24, "둔화 전망"], ["2026-08-07", 27, "연간 전망 상향"]],
+"ro": [
+["2027-02-25", "2027년 매출 전망", ["시장 예상 11%를", "넘는 성장률"], ["33% 늘었던 1년 전", "탓에 성장 둔화"]],
+["2027-05", "1Q27 재고 회복", ["품절로 놓친 매출", "다시 회복"], ["시장 예상 YoY 12%", "반토막 성장"]],
+["2027-08", "관세 환급 빠진 2Q27", ["요르단 공백 종료,", "GPM 67% 유지"], ["75%였던 GPM,", "이익 YoY 감소"]]
+],
+"src": ["StockNow 221167", "StockNow 177159", "https://www.tikr.com/blog/figs-stock-jumped-27-on-its-q2-beat-the-raised-guide-did-the-real-work", "https://www.fool.com/investing/2026/05/08/why-figs-stock-crashed-today/"],
+"memo": "Our demand is far outstripping our supply right now. / We'll see some impact all the way through Q2 of next year, but the worst of it is in Q4. / normalized rate this year would be in that 67.5-ish, and we'll kind of be in that range for next year. 2027-08은 2Q27 실적 추정 월(지난 2년 8월 6~7일 발표). 시장 예상: FY27 865 mil USD(+11%), 1Q27 +12%"
+}

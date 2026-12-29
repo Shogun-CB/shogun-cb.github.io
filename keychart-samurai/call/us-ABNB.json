@@ -1,0 +1,147 @@
+{
+ "h": "다시 빨라진 예약, 남은 확인은 AI 비서와 지속성",
+ "say": [
+  {
+   "k": "성장 모드로 복귀",
+   "q": "성장 모드로 돌아왔고, 이 흐름은 계속됨",
+   "p": [
+    "2026-02-12",
+    "2026년 매출은 10%대 초반 이상 늘 전망"
+   ],
+   "w": "대표 브라이언 체스키",
+   "d": "2026-11-05",
+   "r": 12,
+   "i": "p-us-ABNB-1",
+   "u": 1,
+   "g": {
+    "t": "매출 YoY (%)",
+    "f": "l",
+    "s": "revy",
+    "a": "1Q23"
+   }
+  },
+  {
+   "k": "예약 66%가 앱에서",
+   "q": "앱 예약 숙박일 29% 증가, 전체 숙박일의 66%가 앱에서 예약",
+   "w": "대표 브라이언 체스키",
+   "d": "2026-11-05",
+   "r": 12,
+   "i": "p-us-ABNB-1",
+   "u": 1,
+   "g": {
+    "t": "앱으로 잡은 숙박일 비중 (%)",
+    "f": "l",
+    "y": [
+     [
+      "2023-03",
+      49
+     ],
+     [
+      "2023-09",
+      53
+     ],
+     [
+      "2024-03",
+      54
+     ],
+     [
+      "2025-03",
+      58
+     ],
+     [
+      "2025-06",
+      59
+     ],
+     [
+      "2026-03",
+      63
+     ],
+     [
+      "2026-06",
+      64
+     ],
+     [
+      "2026-09",
+      66
+     ]
+    ],
+    "tm": 1
+   }
+  },
+  {
+   "k": "나중 결제 빼면 13%",
+   "q": "나중 결제 효과를 빼면 숙박일 증가는 약 13%",
+   "w": "재무책임자 엘리 머츠",
+   "d": "2026-11-05",
+   "u": 0,
+   "g": {
+    "t": "예약된 숙박일 YoY (%)",
+    "f": "l",
+    "s": "ntz",
+    "a": "1Q23"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-08-07",
+   17,
+   "연간 전망 상향"
+  ],
+  [
+   "2026-09-23",
+   -8,
+   "메타 AI 비서"
+  ],
+  [
+   "2026-11-06",
+   12,
+   "매출 YoY 19%"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02-11",
+   "2027년 매출 전망",
+   [
+    "시장 예상 12%를",
+    "넘는 증가 전망"
+   ],
+   [
+    "나중 결제 효과가",
+    "끝나며 둔화"
+   ]
+  ],
+  [
+   "2027 상반기",
+   "자체 AI 여행 비서",
+   [
+    "여행 전체를",
+    "앱 안에서 예약"
+   ],
+   [
+    "외부 AI 비서로",
+    "예약이 옮겨감"
+   ]
+  ],
+  [
+   "2027-08",
+   "2Q27 월드컵 기저",
+   [
+    "호텔 비중",
+    "10% 돌파"
+   ],
+   [
+    "월드컵 특수가",
+    "빠져 증가 둔화"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 221174",
+  "StockNow 177182",
+  "StockNow 57523",
+  "StockNow news 2228365"
+ ],
+ "memo": "Airbnb is back in growth mode, and it is here to stay / nearly half a million bookings a day, and a very non-material number of bookings happen on Muse and Instinct / excluding the impact of RNPL, nights and seats booked growth was approximately 13% || Our nights booked in our app grew 29%, and now 66% of our total nights booked are in our app / Feb: We expect revenue growth to accelerate to at least low double digits in 2026 (원문 확인) / 자체 비서: expect in the first half of next year"
+}

@@ -1,0 +1,145 @@
+{
+ "h": "모토GP 성장 준비, 남은 걱정은 중동",
+ "say": [
+  {
+   "k": "2027년 모토GP 가속",
+   "q": "2027년 모토GP 성장을 앞당길 중요한 토대를 놓았음",
+   "w": "대표 데릭 창",
+   "d": "2026-11-05",
+   "r": 8,
+   "i": "p-us-FWONK-1",
+   "u": 1,
+   "g": {
+    "t": "모토GP 매출 (mil USD)",
+    "f": "b",
+    "s": "mog",
+    "a": "1Q25",
+    "m": 1000000
+   }
+  },
+  {
+   "k": "내년 귀빈석 거의 매진",
+   "q": "요청이 많아 내년 귀빈석은 거의 다 나감",
+   "w": "포뮬러원 대표 스테파노 도메니칼리",
+   "d": "2026-11-05",
+   "i": "p-us-FWONK-2",
+   "u": 1,
+   "g": {
+    "t": "귀빈석·라이선스 매출 (mil USD)",
+    "f": "b",
+    "s": "oth",
+    "a": "1Q22",
+    "m": 1000000
+   }
+  },
+  {
+   "k": "중동은 날마다 점검",
+   "q": "솔직히 중동 상황은 날마다 지켜보는 중",
+   "w": "대표 데릭 창",
+   "d": "2026-11-05",
+   "i": "p-us-FWONK-1",
+   "u": 0,
+   "g": {
+    "t": "포뮬러원 분기 대회 수 (번)",
+    "f": "b",
+    "y": [
+     [
+      "1Q25",
+      2
+     ],
+     [
+      "2Q25",
+      9
+     ],
+     [
+      "3Q25",
+      6
+     ],
+     [
+      "4Q25",
+      7
+     ],
+     [
+      "1Q26",
+      3
+     ],
+     [
+      "2Q26",
+      5
+     ],
+     [
+      "3Q26",
+      7
+     ],
+     [
+      "4Q26E",
+      8
+     ]
+    ]
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-03-04",
+   -4,
+   "이란 전쟁"
+  ],
+  [
+   "2026-05-07",
+   5,
+   "매출 53% 증가"
+  ],
+  [
+   "2026-11-05",
+   8,
+   "의결권 정리"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02 말",
+   "4Q26 실적",
+   [
+    "2027년 매출",
+    "YoY 11%"
+   ],
+   [
+    "팀에 줄 몫이",
+    "더 빨리 증가"
+   ]
+  ],
+  [
+   "2027-03-14",
+   "바레인 개막전",
+   [
+    "24번 모두 개최"
+   ],
+   [
+    "중동 대회",
+    "또 취소"
+   ]
+  ],
+  [
+   "2027-11",
+   "인수 방어 만료",
+   [
+    "한 종류 주식",
+    "인수 제안"
+   ],
+   [
+    "인수 기대가",
+    "사라짐"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 220894",
+  "https://abcnews.com/Sports/wireStory/formula-1-schedules-2027-season-opening-race-bahrain-136487194",
+  "https://the-race.com/business/liberty-media-founder-john-malone-sells-voting-power-f1-parent-company/",
+  "https://www.irishexaminer.com/business/companies/arid-41805203.html",
+  "SEC:0001104659-26-123344",
+  "SEC:0001560385-26-000028-2"
+ ],
+ "memo": "helps us effectively control our own destiny moving forward / for the next year, our capacity is almost gone because there is such a request / we are monitoring the situation, frankly, on a daily basis / I feel confident that we've laid important building blocks to accelerating the sport's growth in 2027 (Chang 11-05)"
+}

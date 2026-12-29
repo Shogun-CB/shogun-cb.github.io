@@ -1,0 +1,108 @@
+{
+ "h": "결제액 77% 증가, 매출총이익은 28% 증가",
+ "say": [
+  {
+   "k": "단가 하락 둔화",
+   "q": "결제 단가 하락은 느려지는 중, 바닥은 아직 아님",
+   "w": "대표 페드로 아른트",
+   "d": "2026-11-12",
+   "i": "p-us-DLO-2",
+   "u": 1,
+   "g": {
+    "t": "결제액 대비 이익 (%)",
+    "f": "l",
+    "s": "take",
+    "a": "1Q21"
+   }
+  },
+  {
+   "k": "4분기 환율 부담",
+   "q": "환율 탓에 4분기 매출총이익 증가율이 6%p 낮아질 전망",
+   "w": "대표 페드로 아른트",
+   "d": "2026-11-12",
+   "i": "p-us-DLO-2",
+   "u": 0,
+   "g": {
+    "t": "매출총이익 YoY (%)",
+    "f": "l",
+    "s": "gpy",
+    "a": "1Q23"
+   }
+  },
+  {
+   "k": "투자 시기는 끝",
+   "q": "투자 시기는 지나갔고, 앞으로는 이익률을 높일 차례",
+   "w": "대표 페드로 아른트",
+   "d": "2026-11-12",
+   "i": "p-us-DLO-2",
+   "u": 1,
+   "g": {
+    "t": "영업이익 ÷ 매출총이익 (%)",
+    "f": "b",
+    "s": "opgp",
+    "a": "1Q23"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2025-11-13",
+   -7,
+   "결제 단가 하락"
+  ],
+  [
+   "2026-03-19",
+   9,
+   "결제액 70% 증가"
+  ],
+  [
+   "2026-05-15",
+   -13,
+   "순이익 10% 감소"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-03",
+   "2027년 이익 전망",
+   [
+    "매출총이익",
+    "20%대 중반 증가"
+   ],
+   [
+    "브라질·멕시코",
+    "환율 부담 지속"
+   ]
+  ],
+  [
+   "2027-05",
+   "1Q27 세금 기저",
+   [
+    "작년 세금 빠져",
+    "순이익 반등"
+   ],
+   [
+    "결제액 증가율",
+    "60% 하회"
+   ]
+  ],
+  [
+   "2027",
+   "아시아 사업 성과",
+   [
+    "아시아가 매출의",
+    "7~9% 차지"
+   ],
+   [
+    "인허가 지연,",
+    "채용 비용 증가"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 223134",
+  "https://stocktwits.com/news-articles/markets/equity/dlo-stock-tumbles-on-q1-profit-miss-retail-turns-bullish-on-undervalued-stock/cZXlYOOReSC",
+  "StockNow news (2025-11-13, 2026-03-20)"
+ ],
+ "memo": "I wouldn't say we've hit the bottom in terms of take rate compression, but ... the declines are beginning to slow down / FX headwinds in Brazil, Mexico, and Argentina during Q4 ... 6 percentage points of swing on our year-on-year gross profit growth / the investment cycle is behind us, and now it's more about continued expansion of margins"
+}

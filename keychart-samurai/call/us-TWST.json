@@ -1,0 +1,116 @@
+{
+"h": "AI 신약용 매출 100, 투자비 증가",
+"say": [
+{
+"k": "AI 신약 100 mil USD",
+"q": "연간 전망에 AI 신약 매출 100 mil USD 반영",
+"w": "재무책임자 애덤 라포니스",
+"d": "2026-11-12",
+"r": -7,
+"u": 1,
+"g": {
+"t": "AI 신약 매출 (mil USD)",
+"f": "b",
+"y": [
+[
+"2025-09",
+21.5
+],
+[
+"2026-09",
+59.1
+],
+[
+"2027-09E",
+100
+]
+]
+}
+},
+{
+"k": "생산 능력 매주 확대",
+"q": "AI용 생산 능력은 매주 늘고, 느는 대로 바로 판매",
+"w": "대표 에밀리 르프루스트",
+"d": "2026-11-12",
+"r": -7,
+"u": 1,
+"g": {
+"t": "유전자 출하 (천 개)",
+"f": "b",
+"s": "gen",
+"a": "2Q23"
+}
+},
+{
+"k": "2년간 설비 150 투자",
+"q": "앞으로 2년간 설비에 약 150 mil USD 투자",
+"w": "재무책임자 애덤 라포니스",
+"d": "2026-11-12",
+"r": -7,
+"u": 0,
+"g": {
+"t": "조정 EBITDA (mil USD)",
+"f": "b",
+"s": "eb",
+"a": "4Q23"
+}
+}
+],
+"pa": [
+[
+"2026-08-19",
+23,
+"앤트로픽 협력"
+],
+[
+"2026-11-12",
+-7,
+"AI 성장 둔화"
+]
+],
+"ro": [
+[
+"2027-02-01",
+"AI 신약 주문",
+[
+"연간 100 mil USD",
+"전망 상향"
+],
+[
+"매출이 시장 예상",
+"YoY 26% 미달"
+]
+],
+[
+"2027-05",
+"조정 EBITDA 흑자",
+[
+"3개 분기 연속",
+"흑자"
+],
+[
+"설비 투자로",
+"다시 적자"
+]
+],
+[
+"2027 하반기",
+"DNA 생산 능력",
+[
+"하루 5,000만 개로",
+"주문 소화"
+],
+[
+"AI 고객 주문 줄면",
+"설비 남음"
+]
+]
+],
+"src": [
+"StockNow 219678",
+"StockNow 239143",
+"https://www.sahmcapital.com/news/content/why-did-twist-bioscience-twst-shares-jump-today-2026-08-20",
+"https://finviz.com/news/421897/twist-bioscience-beats-and-exits-fy26-at-28-growth-but-an-in-line-fy27-guide-implies-slower-growth-ahead"
+],
+"memo": "initial full-year revenue guidance assumes $100 million in AI drug discovery revenue / On AI, yes, capacity is being added every week… as we add capacity, we unleash our sales team to go sell it / 2년간 설비 약 150 mil USD. 회계연도는 9월 끝."
+}

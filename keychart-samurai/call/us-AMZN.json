@@ -1,0 +1,120 @@
+{
+ "h": "클라우드는 40%대 성장, 현금은 적자",
+ "say": [
+  {
+   "k": "클라우드 2년 더 40%",
+   "q": "2027년과 2028년 모두 40%가 넘게 성장할 수 있음",
+   "w": "대표 앤디 재시",
+   "d": "2026-10-29",
+   "u": 1,
+   "g": {
+    "t": "클라우드 매출 YoY (%)",
+    "f": "l",
+    "s": "awsy",
+    "a": "1Q20",
+    "nx": [
+     "2027년 회사 전망",
+     40
+    ]
+   },
+   "p": [
+    "2026-04-29",
+    "150 bil USD에서 28% 성장도 쉽지 않음"
+   ],
+   "r": -1,
+   "i": "p-us-AMZN-2"
+  },
+  {
+   "k": "투자는 나눠서 못 함",
+   "q": "25년에 나눠 쓰면 편하겠지만 지금은 그럴 수 없음",
+   "w": "대표 앤디 재시",
+   "d": "2026-10-29",
+   "u": 0,
+   "g": {
+    "t": "최근 1년 잉여현금흐름 (bil USD)",
+    "f": "b",
+    "s": "fct",
+    "m": 1000000000.0,
+    "a": "4Q20"
+   },
+   "r": -1,
+   "i": "p-us-AMZN-2"
+  },
+  {
+   "k": "AI는 아직 마진 낮음",
+   "q": "AI 마진은 기존보다 낮고, 부품값은 예측할 수 없음",
+   "w": "재무책임자 브라이언 올사브스키",
+   "d": "2026-10-29",
+   "u": 0,
+   "g": {
+    "t": "클라우드 OPM (%)",
+    "f": "l",
+    "s": "awm",
+    "a": "1Q20"
+   },
+   "r": -1
+  }
+ ],
+ "pa": [
+  [
+   "2026-02-06",
+   -6,
+   "200 bil 투자"
+  ],
+  [
+   "2026-07-31",
+   15,
+   "클라우드 37%"
+  ],
+  [
+   "2026-11-04",
+   6,
+   "투자 지연 기대"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02-04",
+   "2027년 투자액 발표",
+   [
+    "클라우드 40%에",
+    "투자 증가 둔화"
+   ],
+   [
+    "올해 220 bil USD",
+    "훌쩍 넘김"
+   ]
+  ],
+  [
+   "2027 하반기",
+   "새 자체 AI칩 가동",
+   [
+    "엔비디아 칩보다",
+    "원가 절감"
+   ],
+   [
+    "양산이 늦어",
+    "마진 하락"
+   ]
+  ],
+  [
+   "2027 말",
+   "AI칩 외부 판매",
+   [
+    "칩 매출이",
+    "새로 생김"
+   ],
+   [
+    "자체 클라우드에",
+    "쓸 칩 부족"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 219266",
+  "StockNow 250064",
+  "https://finance.yahoo.com/markets/stocks/articles/amazon-climbs-5-upgrade-fuels-165737997.html",
+  "https://finance.yahoo.com/m/6e7b2703-9d64-34ac-8f19-13aa8b152560/story.html"
+ ],
+ "memo": "we believe that AWS can grow north of 40% in each of 2027 and in 2028. / Would it be more convenient if ... you could spread the CapEx over 25 years? Yeah... but that's not the world that we live in. / core and AI margins... still lower, so there is going to be that mix issue... component pricing... We cannot predict it. 11-04 상승은 선거 결과로 데이터센터 건설이 늦춰질 수 있다는 기대(StockNow 뉴스 11-05)"
+}

@@ -1,0 +1,116 @@
+{
+ "h": "높은 기저 위에서 20% 성장이 이어질까",
+ "say": [
+  {
+   "k": "내년 최소 15~20%",
+   "q": "인수를 뺀 2027년 조정 EBITDA는 적어도 15~20% 증가 예상",
+   "w": "재무책임자 제니퍼 핍스",
+   "d": "2026-10-30",
+   "r": 11,
+   "u": 1,
+   "g": {
+    "t": "조정 EBITDA YoY (%)",
+    "f": "l",
+    "s": "ebty",
+    "a": "1Q25",
+    "y": [
+     [
+      "4Q26E",
+      26
+     ]
+    ]
+   }
+  },
+  {
+   "k": "올해 나온 약이 더 좋음",
+   "q": "올해 나온 약은 첫해 성과가 작년에 나온 약보다 더 좋음",
+   "w": "대표 존 루소",
+   "d": "2026-10-30",
+   "u": 0,
+   "g": {
+    "t": "공급 약국 제한 약 (개)",
+    "f": "b",
+    "s": "ldd",
+    "a": "2Q24"
+   },
+   "r": 11
+  },
+  {
+   "k": "건당 이익은 결과값",
+   "q": "처방 건당 이익은 약 구성의 결과일 뿐, 이익 금액 증가에 집중",
+   "p": [
+    "2026-07-31",
+    "남은 한 해 건당 이익은 꽤 안정적일 것"
+   ],
+   "w": "재무책임자 제니퍼 핍스",
+   "d": "2026-11-10",
+   "u": 0,
+   "g": {
+    "t": "처방 건당 매출총이익 (USD)",
+    "f": "l",
+    "s": "gps",
+    "a": "3Q24"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-07-31",
+   -18,
+   "이익률 정체"
+  ],
+  [
+   "2026-10-30",
+   11,
+   "전망 상향"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-01-01",
+   "약값 인하 확대",
+   [
+    "이번에 줄 이익은",
+    "올해의 절반"
+   ],
+   [
+    "보험사 보전 없어",
+    "이익 추가 감소"
+   ]
+  ],
+  [
+   "2027-02-26",
+   "2027년 회사 전망",
+   [
+    "EBITDA 20%",
+    "이상 증가 제시"
+   ],
+   [
+    "15% 하단 제시",
+    "성장 둔화"
+   ]
+  ],
+  [
+   "2027",
+   "복제약 출시",
+   [
+    "값은 낮아져도",
+    "이익률은 상승"
+   ],
+   [
+    "출시가 밀리거나",
+    "매출만 감소"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 219380",
+  "StockNow 234456",
+  "StockNow 225335",
+  "StockNow 뉴스 2135007(10/30)",
+  "StockNow 174893",
+  "StockNow 226312",
+  "StockNow 뉴스 1484574(7/31 당일, 이익률 정체와 비용 구조 우려)"
+ ],
+ "memo": "10/30 콜: 듀이클러 소개 뒤 루소 발표, 핍스에게 넘김(\"turn the call over to Jen Phipps\")과 \"turn it back to Jon\" 사이 발언이라 핍스로 확인: we still expect 2027 organic adjusted EBITDA growth of at least 15%-20% next year. / 같은 콜 루소 답변: The drugs that have come to market in 2026 are performing really well. In their first year, they are actually outperforming the drugs that we launched in 2025. / Phipps 11/10: we are really focused on driving absolute dollar growth and see that really as an output. / 7/31 콜 루소 답변: GP per script... As we look to the rest of the year, we think that is a pretty stable level. / 약값 인하법 2차 적용 2027-01-01, 회사는 2027년 타격을 2026년의 절반쯤으로 봄(9/10 콜). 복제약 전환은 later in the year라고만 말해 2027로 적음."
+}

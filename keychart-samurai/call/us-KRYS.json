@@ -1,0 +1,19 @@
+{
+"h": "해외는 자신, 미국 새 환자는 눈높이 하향",
+"say": [
+{"k":"해외가 미국보다 커짐","q":"앞으로 2~3년, 바이주벡 매출에서 해외 몫이 미국보다 커질 것","w":"대표 크리시 크리슈난","d":"2026-11-17","i":"p-us-KRYS-1","u":1,
+"g":{"t":"해외 매출 (mil USD)","f":"b","y":[["3Q25",5],["1Q26",29],["2Q26",28],["3Q26",32]]}},
+{"k":"새 승인 30~45건","q":"30건이 바닥은 아님, 앞으로 30~45건 사이 예상","p":["2026-09-10","최근 몇 분기는 40~45건 흐름"],"w":"대표 크리시 크리슈난","d":"2026-11-17","i":"p-us-KRYS-1","u":0,
+"g":{"t":"미국 분기 새 보험 승인 (건)","f":"b","s":"nw","a":"1Q24"}},
+{"k":"투약률 50~60%","q":"오래 높던 투약률이 분명히 내려가는 중, 지금 50~60% 정도","p":["2024-11-04","매주 투약률 87%로 높은 수준 유지"],"w":"대표 크리시 크리슈난","d":"2026-11-17","i":"p-us-KRYS-1","u":0,
+"g":{"t":"매주 바르는 환자 비율 (%)","f":"l","tm":1,"y":[["2024-06",90],["2024-09",87],["2025-03",83],["2025-06",82],["2026-11",55]]}}
+],
+"pa":[["2026-05-04",8,"해외 매출 호조"],["2026-08-03",-8,"유럽 약값 부담"],["2026-11-02",-11,"눈 시험 지연"]],
+"ro":[
+["2027-02","눈 상처 약 3상 종료",["곧이어 첫 결과","두 번째 제품 확보"],["환자 16명뿐인 시험","차이 못 보일 위험"]],
+["2027 상반기","폐 유전자약 중간 결과",["반복 투여에도","폐 기능 개선"],["환자 6명 자료로","효과 판단 어려움"]],
+["2027","각막염 시험 결과",["하루 한 번으로","기존 약 대체"],["환자 모집이","또 늦어질 가능성"]]
+],
+"src":["StockNow 240071","StockNow 226488","StockNow 219672","https://www.tikr.com/blog/krystal-biotech-sinks-11-despite-q3-beat-as-eye-trial-enrollment-progressed-slower-than-initially-anticipated"],
+"memo":"I would not take 30 as a floor ... we expect somewhere between 30 and 45. / Compliance was very high for a long time, and it's definitely on its way down. We're maybe in the 50%-60%. (차트 55는 가운데값) / excited about ROW business over next 2-3 years and expect it to be a bigger factor of the overall VYJUVEK launch more than U.S. / 9월: trending at about 40 to 45. 해외 매출 4Q25는 자료 없어 빠짐"
+}

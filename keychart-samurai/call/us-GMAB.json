@@ -1,0 +1,110 @@
+{
+ "h": "2027년에도 이익 증가, 엡킨리 신청은 늦어짐",
+ "say": [
+  {
+   "k": "2027년 이익 증가 약속",
+   "q": "2027년 영업이익을 늘리겠다고 약속했고, 지킬 준비가 잘 됨",
+   "w": "재무책임자 앤서니 파가노",
+   "d": "2026-11-05",
+   "u": 1,
+   "g": {
+    "t": "영업이익 (mil USD)",
+    "f": "b",
+    "s": "op",
+    "a": "1Q21",
+    "m": 1000000
+   },
+   "r": -4
+  },
+  {
+   "k": "엡킨리 매출 47% 증가",
+   "q": "9개월 매출 491 mil USD로 47% 증가, 림프종 이중항체 중 처방 1위",
+   "w": "상업총괄 브래드 베일리",
+   "d": "2026-11-05",
+   "u": 1,
+   "g": {
+    "t": "엡킨리 매출 (mil USD)",
+    "f": "b",
+    "s": "ep",
+    "a": "1Q24"
+   },
+   "r": -4
+  },
+  {
+   "k": "매출은 전망 상단",
+   "q": "2026년 매출은 전망 4,325~4,525 mil USD의 윗부분으로 예상",
+   "w": "재무책임자 앤서니 파가노",
+   "d": "2026-11-05",
+   "u": 1,
+   "g": {
+    "t": "매출 (mil USD)",
+    "f": "b",
+    "s": "rev",
+    "a": "1Q21",
+    "m": 1000000
+   },
+   "r": -4
+  }
+ ],
+ "pa": [
+  [
+   "2026-10-05",
+   11,
+   "림프종 3상 성공"
+  ],
+  [
+   "2026-10-28",
+   28,
+   "두경부암 3상 성공"
+  ],
+  [
+   "2026-12-04",
+   -5,
+   "엡킨리 신청 지연"
+  ]
+ ],
+ "ro": [
+  [
+   "2027 초",
+   "두경부암 추가 3상",
+   [
+    "두 번째 3상도",
+    "생존 기간 연장"
+   ],
+   [
+    "생존 결과가",
+    "첫 3상보다 약함"
+   ]
+  ],
+  [
+   "2027-02",
+   "2027년 전망 공개",
+   [
+    "영업이익 증가",
+    "전망 제시"
+   ],
+   [
+    "출시 비용으로",
+    "이익 정체"
+   ]
+  ],
+  [
+   "2027",
+   "자체 신약 첫 출시",
+   [
+    "난소암·두경부암",
+    "약 FDA 승인"
+   ],
+   [
+    "심사 지연, 2029년",
+    "로열티 감소"
+   ]
+  ]
+ ],
+ "src": [
+  "젠맙 3Q26 콜 전문 2026-11-05 (fool.com)",
+  "젠맙 공시 2026-12-04",
+  "StockNow 뉴스 2026-12-18"
+ ],
+ "memo": "3Q26 콜 전문(발언자 이름 표시)에서 인용. Pagano: when we thought about 2027, we committed to deliver operating profit growth ... we are very well positioned to deliver these important 2027 financial commitments / Bailey: EPKINLY is the most prescribed bispecific antibody in lymphoma globally ... Sales grew to $491 million in the first nine months, representing a 47% increase / Pagano: we now expect revenue to be in the upper part of that range. 엡킨리 미국 신청 지연은 12-04 공시. 두경부암 2·3차 3상은 expecting early next year, 출시는 potential launches in 2027"
+}

@@ -1,0 +1,111 @@
+{
+"h": "인수 빼고도 30% 성장, 2027년 전망은 21%로 시작",
+"say": [
+{
+"k": "2027년은 평소식 전망",
+"q": "인수 제외 21% 성장은 평소처럼 보수적, 추가 요인은 2월에 설명",
+"w": "재무책임자 크리스 그라이너",
+"d": "2026-12-02",
+"u": 0,
+"g": {
+"t": "인수 제외 매출 YoY (%)",
+"f": "b",
+"s": "xg",
+"a": "4Q23",
+"nx": [
+"2027 전망",
+21
+],
+"nf": 1
+}
+},
+{
+"k": "더 쓰는 큰 고객",
+"q": "초대형 고객당 매출 지금까지 최고, 절반이 AI 비서 아테나를 도입",
+"w": "대표 데이비드 스타인버그",
+"d": "2026-11-09",
+"r": 8,
+"u": 1,
+"g": {
+"t": "초대형 고객당 분기 매출 (mil USD)",
+"f": "l",
+"s": "ar",
+"a": "1Q24"
+}
+},
+{
+"k": "경쟁사 합병은 기회",
+"q": "세일즈포스의 브레이즈 통합에 최대 2년, 우리에게 큰 이점",
+"w": "대표 데이비드 스타인버그",
+"d": "2026-11-09",
+"r": 8,
+"u": 1,
+"g": {
+"t": "초대형 고객 수 (곳)",
+"f": "b",
+"s": "sc",
+"a": "4Q21"
+}
+}
+],
+"pa": [
+[
+"2025-11-05",
+19,
+"예상 넘은 실적"
+],
+[
+"2025-11-13",
+-10,
+"AI주 매도"
+],
+[
+"2026-08-05",
+12,
+"전망 상향"
+]
+],
+"ro": [
+[
+"2027-02",
+"2027년 공식 전망",
+[
+"인수 제외 성장",
+"21%보다 상향"
+],
+[
+"올해 27%에서",
+"큰 폭 둔화"
+]
+],
+[
+"2027-03",
+"아테나 정식 출시",
+[
+"고객당 매출",
+"2 mil USD 초과"
+],
+[
+"써 보는 고객만",
+"늘고 매출 미미"
+]
+],
+[
+"2027 하반기",
+"팔란티어 제휴 매출",
+[
+"연 매출 100 mil",
+"추가 시작"
+],
+[
+"고객 데이터",
+"동의 소송 확대"
+]
+]
+],
+"src": [
+"StockNow 219982",
+"StockNow 251540"
+],
+"memo": "12/2 그라이너: '21% year-over-year revenue growth, excluding Tealium... business as usual revenue guidance, and we will use the February earnings call to discuss how our various growth drivers can contribute upside'. 11/9 스타인버그: 'highest ARPU per Super-Scaled Customer that we have ever seen... driven by the 50% of those customers that had adopted Athena'. 경쟁사 합병: 'incredible advantage for Zeta... up to two years to integrate it'."
+}

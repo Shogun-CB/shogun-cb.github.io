@@ -1,0 +1,131 @@
+{
+"h": "계약이 GPM 80%를 지켜 주나, 걱정은 중국 증산",
+"say": [
+{
+"k": "최저가로도 GPM 80%",
+"q": "장기계약은 최저 가격으로만 팔아도 해마다 GPM 80% 이상",
+"w": "재무책임자 루이스 비소소",
+"d": "2026-11-19",
+"u": 1,
+"g": {
+"t": "GPM (%)",
+"f": "l",
+"s": "gmp",
+"a": "3Q23"
+}
+},
+{
+"k": "더 달라는 고객",
+"q": "고객들이 추론용 낸드를 적게 잡았다며 더 달라고 요청",
+"w": "재무책임자 루이스 비소소",
+"d": "2026-11-19",
+"u": 1,
+"g": {
+"t": "데이터센터 매출 (mil USD)",
+"f": "b",
+"s": "dc",
+"a": "3Q24",
+"m": 1000000
+}
+},
+{
+"k": "중국 양쯔메모리",
+"q": "양쯔메모리는 만만찮은 회사, 계속 커지며 중국 시장을 차지할 것",
+"w": "대표 데이비드 고클러",
+"d": "2026-11-19",
+"i": "p-us-SNDK-2",
+"u": 0,
+"g": {
+"t": "양쯔메모리 낸드 점유율 (%)",
+"f": "l",
+"y": [
+[
+"2Q25",
+11
+],
+[
+"3Q25",
+10
+],
+[
+"4Q25",
+12
+],
+[
+"1Q26",
+14
+],
+[
+"2Q26",
+14
+],
+[
+"3Q26",
+13
+]
+]
+}
+}
+],
+"pa": [
+[
+"2026-07-30",
+26,
+"AI 수요 기대"
+],
+[
+"2026-11-05",
+-22,
+"AI 규제 걱정"
+],
+[
+"2026-11-27",
+16,
+"메모리주 반등"
+]
+],
+"ro": [
+[
+"2027-01 말",
+"4Q26 실적",
+[
+"매출 12.4 bil",
+"GPM 85% 유지"
+],
+[
+"소비자 제품",
+"매출 더 감소"
+]
+],
+[
+"2027-07",
+"2028 회계연도 시작",
+[
+"물량 3분의 2",
+"이미 계약"
+],
+[
+"남은 3분의 1",
+"값 하락 노출"
+]
+],
+[
+"2027 하반기",
+"중국 새 공장 증산",
+[
+"AI 수요가",
+"새 물량 흡수"
+],
+[
+"공급 과잉",
+"낸드 값 하락"
+]
+]
+],
+"src": [
+"StockNow 241031",
+"StockNow 241056",
+"https://www.trendforce.com/news/2026/09/24/news-cxmt-ymtc-ramp-memory-capacity-but-chinas-ai-cloud-boom-could-soak-up-new-supply-through-2027/"
+],
+"memo": "11/19 비소소: 'The floor pricing for those contracts, we said in aggregate, will deliver at least 80% gross margin for every single year.' / 'Customers come back and say things like, We underestimated the demand, the NAND needs for inference, or, We need more.' 고클러: 'YMTC is a formidable company. I think my base case is they are going to continue to grow and consume the China market.' 11/5 하락: AI·데이터센터 규제 걱정과 메모리주 매도. 점유율은 사이트 기존 자료."
+}

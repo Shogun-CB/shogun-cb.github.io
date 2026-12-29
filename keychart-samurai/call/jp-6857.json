@@ -1,0 +1,14 @@
+{"h":"시장은 연 50% 성장, 부품값이 OPM을 깎음","t":"최근 결산설명회의 핵심 발언",
+"say":[
+{"k":"연 50%, 둔화 없음","q":"검사 장비 시장은 연 50% 안팎 성장, 지금 둔화는 안 보임","w":"회사 설명회 답변","d":"2026-10-28","r":6,"u":1,
+"g":{"t":"연산칩 검사 장비 매출 (bil JPY)","f":"b","s":"soc","a":"1Q20","m":1000000000}},
+{"k":"점유율 70% 위로","q":"가까운 시일에 70%나 그 위에 이를 수 있다는 확신이 커짐","w":"회사 설명회 답변","d":"2026-10-28","r":6,"u":1,
+"g":{"t":"연산칩 검사 장비 점유율 (%)","f":"l","y":[["2022",58],["2023",59],["2024",56],["2025",66]]}},
+{"k":"부품값은 계속 역풍","q":"DRAM 등 부품값 상승이 하반기 OPM 하락의 큰 이유","w":"회사 설명회 답변","d":"2026-10-28","r":6,"u":0,
+"g":{"t":"OPM, 4Q26부터 회사 전망 (%)","f":"l","s":"opm","a":"1Q20","y":[["4Q26E",50],["1Q27E",50]]}}],
+"pa":[["2025-10-29",22,"이익 전망 상향"],["2026-07-30",11,"이익 전망 상향"],["2026-10-15",-15,"미국 물가 상승"]],
+"ro":[["2027-01-27","2027년 시장 전망",["검사 장비 시장","또 50% 이상 성장"],["전망 성장률이","30%대로 하락"]],
+["2027-05","새 3개년 계획",["연 2만 대 생산","목표 확정"],["2028년 이익 증가","11%로 둔화"]],
+["1Q28","연 1만 대 생산",["원래 목표보다","1년 앞서 달성"],["DRAM 부족으로","장비 출하 지연"]]],
+"src":["https://www.advantest.com/document/ja/investors/ir-library/result/JE_BIZ_261028_QA.pdf","https://www.advantest.com/document/en/investors/ir-library/briefing/JE_IR Fireside_Chat_QA_20261112.pdf","https://www.ebc.com/jp/forex/315984.html"],
+"memo":"A1: Tester TAM has grown at an annual average of about 50% or slightly above ... at the moment, we do not see that slowing. A2: Recent results have increased our confidence that share can reach 70% or potentially higher in the near future. A5: Higher DRAM and other component costs are a major reason operating margin is expected to decline and will remain a headwind. 하반기 OPM 50%는 연간 전망에서 상반기를 뺀 계산(회사 표현 low 50% range). 1만 대는 목표가 FY2028 말에서 약 1년 앞당김(확정 일정 아님, 11/12 대담). 점유율 2022·2023은 사이트 자료. 11월 급락 날들은 이유를 확인하지 못해 뺌. 2025-10-29, 2026-07-30은 실적 발표 다음 날."}

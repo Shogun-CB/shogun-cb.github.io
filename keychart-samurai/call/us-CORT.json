@@ -1,0 +1,100 @@
+{
+ "h": "쿠싱 약은 다시 성장, 3월에 신약 결정",
+ "say": [
+  {
+   "k": "쿠싱 약 다시 성장",
+   "q": "쿠싱 사업은 성장 중, 실제 환자가 많다는 인식이 퍼지는 덕분",
+   "w": "대표 조지프 벨라노프",
+   "d": "2026-11-03",
+   "u": 1,
+   "g": {
+    "t": "쿠싱 약 매출 YoY (%)",
+    "f": "l",
+    "s": "cuy",
+    "a": "1Q19"
+   },
+   "r": -3
+  },
+  {
+   "k": "좋은 실적에도 전망 유지",
+   "q": "연간 전망 1.1~1.2 bil USD의 중간값이 회사의 최선 추정",
+   "w": "재무책임자 아타박 모카리",
+   "d": "2026-11-03",
+   "u": 0,
+   "g": {
+    "t": "분기 매출 (mil USD)",
+    "f": "b",
+    "s": "rev",
+    "a": "1Q21",
+    "m": 1000000,
+    "nx": [
+     "4Q26E",
+     389,
+     "339~439"
+    ],
+    "nf": 1
+   },
+   "r": -3
+  }
+ ],
+ "pa": [
+  [
+   "2025-12-31",
+   -50,
+   "쿠싱 신약 거절"
+  ],
+  [
+   "2026-07-30",
+   27,
+   "난소암 약 호조"
+  ],
+  [
+   "2026-10-23",
+   -20,
+   "경쟁 약 3상 성공"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02",
+   "2027년 매출 전망",
+   [
+    "매출 YoY 47%",
+    "이상 제시"
+   ],
+   [
+    "난소암 약 분기",
+    "90 mil 아래"
+   ]
+  ],
+  [
+   "2027-03-17",
+   "쿠싱 신약 결정",
+   [
+    "라벨 협의 끝",
+    "두 번째에 승인"
+   ],
+   [
+    "간 손상 문구나",
+    "두 번째 거절"
+   ]
+  ],
+  [
+   "2027 말",
+   "추가 암 임상 결과",
+   [
+    "췌장암 등으로",
+    "사용 환자 확대"
+   ],
+   [
+    "임상 실패하면",
+    "난소암에 의존"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 218830",
+  "StockNow 뉴스 2026-12-11 (FDA 심사 90일 연장)"
+ ],
+ "memo": "we feel very confident in our goal of actually becoming the market leader and achieving the $1 billion potential / the midpoint of the range is our best thinking ... reiterated our guidance range / they asked us not for any new data, but to perform a specific analysis ... The results were very positive. 4Q 전망 = 연간 전망 1,100~1,200에서 3분기 누적 761을 뺀 값. / [수정] Belanoff: Our Cushing's syndrome business is growing, driven by increasing awareness of hypercortisolism's true prevalence. Trials: These trials will all produce results by the end of next year"
+}

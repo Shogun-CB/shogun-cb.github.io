@@ -1,0 +1,199 @@
+{
+ "h": "마시 4분기 20% 넘는 증가, 2027년은 신중한 출발",
+ "say": [
+  {
+   "k": "마시 20% 넘게 증가",
+   "q": "4분기 마시 증가율 전망, 10%대 후반에서 20% 이상으로 상향",
+   "w": "재무책임자 조 마라",
+   "d": "2026-11-05",
+   "r": 14,
+   "i": "p-us-VCEL-2",
+   "u": 1,
+   "g": {
+    "t": "마시 매출 YoY (%)",
+    "f": "l",
+    "y": [
+     [
+      "1Q21",
+      17
+     ],
+     [
+      "2Q21",
+      76
+     ],
+     [
+      "3Q21",
+      -2
+     ],
+     [
+      "4Q21",
+      8
+     ],
+     [
+      "1Q22",
+      9
+     ],
+     [
+      "2Q22",
+      8
+     ],
+     [
+      "3Q22",
+      30
+     ],
+     [
+      "4Q22",
+      24
+     ],
+     [
+      "1Q23",
+      32
+     ],
+     [
+      "2Q23",
+      27
+     ],
+     [
+      "3Q23",
+      21
+     ],
+     [
+      "4Q23",
+      22
+     ],
+     [
+      "1Q24",
+      18
+     ],
+     [
+      "2Q24",
+      21
+     ],
+     [
+      "3Q24",
+      19
+     ],
+     [
+      "4Q24",
+      21
+     ],
+     [
+      "1Q25",
+      15
+     ],
+     [
+      "2Q25",
+      21
+     ],
+     [
+      "3Q25",
+      25
+     ],
+     [
+      "4Q25",
+      23
+     ],
+     [
+      "1Q26",
+      22
+     ],
+     [
+      "2Q26",
+      23
+     ],
+     [
+      "3Q26",
+      21
+     ]
+    ]
+   }
+  },
+  {
+   "k": "시장 예상이 출발점",
+   "q": "2027년 전망은 시장 예상 수준이 출발점, 앞서가지 않을 것",
+   "w": "재무책임자 조 마라",
+   "d": "2026-11-05",
+   "r": 14,
+   "i": "p-us-VCEL-2",
+   "u": 0,
+   "g": {
+    "t": "매출 YoY (%)",
+    "f": "l",
+    "s": "revy",
+    "a": "1Q22"
+   }
+  },
+  {
+   "k": "화상 전망 54 mil",
+   "q": "화상 치료 연간 매출 전망, 46~50에서 약 54 mil USD로 상향",
+   "w": "재무책임자 조 마라",
+   "d": "2026-11-05",
+   "r": 14,
+   "i": "p-us-VCEL-2",
+   "u": 1,
+   "g": {
+    "t": "화상 치료 매출 (mil USD)",
+    "f": "b",
+    "s": "bu",
+    "a": "1Q21",
+    "m": 1000000.0
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2025-11-06",
+   4,
+   "마시 25% 증가"
+  ],
+  [
+   "2026-11-05",
+   14,
+   "연간 전망 상향"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-01-01",
+   "경쟁 수술 코드 적용",
+   [
+    "생검 증가로",
+    "마시 20% 유지"
+   ],
+   [
+    "아길리시 수술",
+    "보험 청구 쉬움"
+   ]
+  ],
+  [
+   "2027-02 말",
+   "2027년 매출 전망",
+   [
+    "매출 15% 넘는",
+    "증가 제시"
+   ],
+   [
+    "정부 비축 매출",
+    "빠지며 둔화"
+   ]
+  ],
+  [
+   "2027 하반기",
+   "마시 영국 출시",
+   [
+    "전문 병원 12곳",
+    "판매 시작"
+   ],
+   [
+    "보험 가격 협의로",
+    "출시 지연"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 219019",
+  "StockNow news (2026-11-07, 11-25)",
+  "https://finviz.com/news/416855/vericel-reports-third-quarter-2026-financial-results-and-raises-full-year-financial-guidance"
+ ],
+ "memo": "we started the fourth quarter with the strongest biopsy month since launch in October / we are not going to get ahead of ourselves ... where consensus is, that is probably a pretty good starting point / had the highest number of Epicel biopsies of the year in October. 내린 날은 이유가 확인된 날이 없어 비움 || Instead of pointing to kind of the high teens, we are pointing to 20% plus / raising full-year burn care revenue guidance to approximately $54 million from $46 million-$50 million"
+}

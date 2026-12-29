@@ -1,0 +1,115 @@
+{
+ "h": "선거 충격 닷새 뒤, 2027년 매출 40% 증가 제시",
+ "say": [
+  {
+   "k": "2027년 매출 2.2 bil",
+   "q": "2027년 매출 약 2.2 bil USD, EBITDA 500 mil USD 예상",
+   "w": "대표 토드 글리슨",
+   "d": "2026-11-09",
+   "r": 19,
+   "i": "p-us-CECO-1",
+   "u": 1,
+   "g": {
+    "t": "서몬 뺀 매출 (mil USD)",
+    "f": "b",
+    "s": "lg",
+    "a": "1Q21",
+    "m": 1000000.0
+   }
+  },
+  {
+   "k": "취소율 0.5% 미만",
+   "q": "수주잔고는 자금과 허가를 갖춘 공사, 취소율 0.5% 미만",
+   "w": "대표 토드 글리슨",
+   "d": "2026-11-09",
+   "r": 19,
+   "i": "p-us-CECO-1",
+   "u": 1,
+   "g": {
+    "t": "수주잔고 (bil USD)",
+    "f": "b",
+    "s": "blg",
+    "a": "1Q21",
+    "m": 1000000000.0
+   }
+  },
+  {
+   "k": "2027년 수주 20% 증가",
+   "q": "2027년 수주는 20% 넘게 늘고, 연중 매출보다 많을 전망",
+   "w": "대표 토드 글리슨",
+   "d": "2026-11-09",
+   "r": 19,
+   "i": "p-us-CECO-1",
+   "u": 1,
+   "g": {
+    "t": "분기 수주 (mil USD)",
+    "f": "b",
+    "s": "ob",
+    "a": "1Q21",
+    "m": 1000000.0
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-02-24",
+   -23,
+   "서몬 인수 발표"
+  ],
+  [
+   "2026-11-05",
+   -17,
+   "건설 규제 우려"
+  ],
+  [
+   "2026-11-09",
+   19,
+   "2027 전망 발표"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02 말",
+   "연말 수주잔고",
+   [
+    "수주잔고",
+    "2.2 bil 넘김"
+   ],
+   [
+    "데이터센터",
+    "발전 공사 취소"
+   ]
+  ],
+  [
+   "2027-05",
+   "1Q27 서몬 뺀 매출",
+   [
+    "서몬 빼도",
+    "30% 증가"
+   ],
+   [
+    "서몬 난방 설비",
+    "판매 감소"
+   ]
+  ],
+  [
+   "2027-06-01",
+   "서몬 합병 1년",
+   [
+    "비용 절감 목표",
+    "70% 달성"
+   ],
+   [
+    "합병 효과 빠져",
+    "성장률 하락"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 220666",
+  "StockNow 234954",
+  "https://www.tikr.com/blog/ceco-environmental-stock-plunges-23-following-thermon-acquisition-do-analysts-see-a-recovery-in-2026",
+  "StockNow news (2026-11-04, 11-12)"
+ ],
+ "memo": "we expect approximately $500 million of adjusted EBITDA on approximately $2.2 billion of revenue / Our backlog consists of funded, permitted, and active projects. debooking rates ... below one-half of 1% / policy changes following the election ... and sentiment around AI and data center investment all warrant attention || We expect orders to grow 20% or more with a strong book-to-bill ratio throughout the year / capture approximately 70% or more of the target by the first anniversary (서몬 인수일 6월 1일)"
+}

@@ -1,0 +1,28 @@
+{
+"h": "중국 판매는 두 배 증가, 해외는 미국 결정 대기",
+"t": "최근 회사·머크 콜의 핵심 발언",
+"say": [
+{"k": "의약품 매출 112% 증가", "q": "상반기 의약품 매출 657 mil CNY, 작년보다 112% 증가", "w": "회사 실적 발표문", "d": "2026-08-17", "r": 4, "u": 1, "g": {"t": "의약품 매출 (mil CNY)", "f": "b", "y": [["2H24", 52], ["1H25", 310], ["2H25", 233], ["1H26", 657]]}},
+{"k": "폐암에서 더 공격적으로", "q": "켈룬의 폐암 3상 결과가 더 공격적으로 나설 자신감을 줌", "p": ["2026-08-04", "앞선 약이 있어 폐암은 차별화가 필요"], "w": "머크 연구 총괄 딘 리", "d": "2026-09-09", "u": 1, "g": {"t": "폐암 임상 진행·사망 위험 감소 (%)", "f": "b", "y": [["25년 6월 3차 치료", 70], ["25년 10월 2차 치료", 51], ["26년 6월 1차 치료", 65], ["26년 10월 1차 치료", 51]]}}
+],
+"pa": [
+["2026-07-08", -7, "할인 증자"],
+["2026-11-23", 5, "위암 생존 연장"]
+],
+"ro": [
+["2027-01-01", "폐암 2차 보험 적용", ["보험 적응증", "5개에서 8개로"], ["약값 인하 폭이", "환자 증가보다 큼"]],
+["2027-03", "2026년 제품 매출", ["하반기 의약품 매출", "657 mil CNY 초과"], ["기술료가 줄어", "본업 적자 확대"]],
+["2027-06-15", "자궁내막암 FDA 결정", ["첫 미국 승인과", "로열티 시작"], ["심사 연장으로", "해외 매출 지연"]]
+],
+"src": [
+"https://pubmed.ncbi.nlm.nih.gov/40473437/",
+"StockNow 225727",
+"StockNow 115241",
+"StockNow 244917",
+"https://www.onclive.com/view/trofuse-015-meets-primary-os-end-point-with-sac-tmt-in-third-line-or-later-gastroesophageal-adenocarcinoma",
+"https://hk.investing.com/news/stock-market-news/article-1612800",
+"https://www.onclive.com/view/optitrop-lung05-shows-pfs-benefit-with-first-line-sac-tmt-plus-pembrolizumab-in-pd-l1-nsclc",
+"https://www.fiercepharma.com/pharma/merck-kelun-workhorse-adc-posts-major-tumor-progression-benefit-pd-l1-negative-nsclc"
+],
+"memo": "8/17 중간실적 발표: 藥品銷售總額 人民幣657.04百萬元, 同比增長112%. 최소 두 배 발언은 원문 확인이 안 돼 삭제. 9/9 웰스파고 딘 리: 'very compelling data across the PD-1 standard. I think that gives us great confidence in moving our sac-TMT into lung and being more aggressive about it.' 8/4: 'In breast and lung, we've said that we need to be differentiated.' 위험 감소는 1에서 PFS 위험비를 뺀 값(폐암 3번은 2상 0.30, 4번 0.49, 5번 0.35, 6번 0.49). 발표: 3번 2025-06 BMJ, 4번 2025-10 ESMO, 5번 2026-06 ASCO, 6번 2026-10 ESMO"
+}

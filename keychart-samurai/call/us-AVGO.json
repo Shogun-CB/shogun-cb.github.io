@@ -1,0 +1,19 @@
+{
+"h": "AI 매출은 상향, GPM과 고객 자금이 변수",
+"say": [
+{"k": "GPM은 고정이 아님", "q": "GPM이 그대로일 것으로 보지 말 것, 앞으로 달라짐", "p": ["2026-03-04", "AI 제품이 더 나가도 GPM은 영향 없음"], "w": "대표 혹 탄", "d": "2026-12-09", "i": "p-us-AVGO-1", "u": 0,
+ "g": {"t": "조정 GPM (%)", "f": "l", "s": "gma", "a": "4Q21", "y": [["4Q26E", 71]]}},
+{"k": "40곳 중 60%만 계산", "q": "2028년 데이터센터 약 40곳 중 60%쯤 가동된다고 판단", "w": "대표 혹 탄", "d": "2026-12-09", "r": 2, "i": "p-us-AVGO-1", "u": 1,
+ "g": {"t": "AI 반도체 매출 (bil USD)", "f": "b", "y": [["2024", 12], ["2025", 20], ["2026", 58], ["2027E", 125], ["2028E", 230]]}},
+{"k": "보증 50 bil USD", "q": "보증액은 1.5 bil USD, 2027년 말에는 약 50 bil USD", "p": ["2026-09-08", "이것은 순환 금융이 아님"], "w": "재무책임자 에이미 튜너", "d": "2026-12-09", "u": 0,
+ "g": {"t": "고객 임대 보증액 (bil USD)", "f": "b", "y": [["2024", 0], ["2025", 0], ["2026", 1.5], ["2027E", 50]]}}
+],
+"pa": [["2026-06-04", -13, "AI 전망 동결"], ["2026-11-20", -12, "구글 주문 축소"], ["2026-12-11", 9, "칩 주식 반등"]],
+"ro": [
+["2027-03-03", "11~1월 분기 실적", ["AI 매출", "26 bil USD 넘김"], ["GPM 71%", "아래로 하락"]],
+["2027 하반기", "랙 안 스위치 매출", ["AI칩 옆 스위치로", "매출 추가"], ["구글이 미디어텍", "칩 비중 확대"]],
+["2027-12", "2028년 AI 매출 목표", ["230 bil USD", "목표 재확인"], ["고객 자금난에", "보증이 손실로"]]
+],
+"src": ["StockNow 225566", "StockNow 92029", "StockNow 226546", "StockNow 뉴스 2758374"],
+"memo": "12/9 Hock: 'don't assume the gross margin will be static. It won't be.' 3/4 Hock: 'We will not be affected by the gross margin and by more and more AI products going out.' 12/9 Hock: 'about 40 sites ... maybe 60% is how we judge it to be deployed.' 12/9 CFO: 'Our exposure was $1.5 billion at November 1, 2026, and is expected to be approximately $50 billion at the end of fiscal 2027.' 9/8 Hock: 'This is not circular financing.' 회계연도는 11~10월."
+}

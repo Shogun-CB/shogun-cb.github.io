@@ -1,0 +1,19 @@
+{
+"h": "각막 약 급증, 녹내장 약은 보험 제한",
+"say": [
+{"k": "2027년 매출 1 bil USD", "q": "메디케어 제한이 그대로 확정돼도 1 bil USD 가능", "w": "사장 조 길리엄", "d": "2026-10-28", "r": 34, "u": 1,
+ "g": {"t": "매출 (mil USD)", "f": "b", "s": "rev", "a": "1Q23", "m": 1000000, "y": [["4Q26E", 233], ["1Q27E", 223]]}},
+{"k": "에피옥사 첫 분기 53", "q": "전용 보험 코드가 생긴 뒤 첫 분기에 53 mil USD", "w": "사장 조 길리엄", "d": "2026-10-28", "r": 34, "u": 1,
+ "g": {"t": "각막 매출 (mil USD)", "f": "b", "s": "cn", "a": "1Q23", "m": 1000000}},
+{"k": "아이도즈 보험 지연", "q": "남은 메디케어 창구 두 곳의 시술비 진전은 기대 이하", "w": "사장 조 길리엄", "d": "2026-11-10", "u": 0,
+ "g": {"t": "아이도즈 매출 (mil USD)", "f": "b", "s": "id", "a": "1Q25", "m": 1000000}}
+],
+"pa": [["2026-10-29", 34, "내년 1 bil"], ["2026-04-30", 23, "연간 전망 상향"]],
+"ro": [
+["2027-01-24", "아이도즈 보험 제한", ["제한 뒤에도 분기", "76 mil USD 유지"], ["레이저·안약 실패", "환자만 쓰며 감소"]],
+["2027-02-16", "4Q26 에피옥사 매출", ["시장 예상 75", "mil USD 웃돎"], ["보험 사전 승인이", "길어 환자 대기"]],
+["2027-12", "진료실용 아이도즈", ["미국 승인으로", "수술실 밖 판매"], ["승인돼도 보험", "코드가 없음"]]
+],
+"src": ["StockNow 218798", "StockNow 235865", "StockNow 235923", "https://www.ibtimes.com.au/glaukos-shares-jump-record-sales-raised-forecast-1877578", "https://www.aao.org/advocacy/news/medicare-administrative-contractors-release-final-intraocular-drug-eluting-system"],
+"memo": "we've really factored in all the scenarios, including scenarios where the LCD is ... finalized close to as proposed today / The $53 million ... our first quarter with the J-code having been formally established / We haven't made the progress that I would have hoped on the professional fee side with those remaining holdout MACs. 4Q26 에피옥사 75 mil USD는 11-10 행사에서 애널리스트가 말한 시장 예상."
+}

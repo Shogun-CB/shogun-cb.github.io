@@ -1,0 +1,19 @@
+{
+"h": "매출 먼저, GPM은 나중이라는 회사",
+"say": [
+{"k": "낮은 이익률도 감수", "q": "AI 이익률이 기존 사업만큼 오를 때까지 1~2년 기다리면, 그 일감은 이미 다른 회사 차지", "w": "재무책임자 브래드 플로어링", "d": "2026-12-09", "u": 0,
+ "g": {"t": "조정 제품 GPM (%)", "f": "l", "s": "agp", "a": "1Q24"}},
+{"k": "순매출유지율 129%", "q": "기존 고객이 계속 사용을 늘려 순매출유지율 129%로 상승. 이번 성장은 오래갈 전망", "w": "대표 스리다르 라마스와미", "d": "2026-12-02", "r": -5, "u": 1,
+ "g": {"t": "순매출유지율 (%)", "f": "l", "s": "nrr", "a": "3Q24"}},
+{"k": "계약은 사용량 따라", "q": "고객은 최근 사용량을 보고 계약 크기를 정함. 3Q26 사용량 대비 계약 비율은 만족스러운 수준", "w": "재무책임자 브래드 플로어링", "d": "2026-12-02", "r": -5, "u": 0,
+ "g": {"t": "계약 잔고 YoY (%)", "f": "l", "s": "rpoy", "a": "1Q24"}}
+],
+"pa": [["2026-05-28", 36, "연간 전망 상향"], ["2026-09-03", 17, "AI 제품 성장"], ["2026-12-03", -5, "AI 이익률 부담"]],
+"ro": [
+["2027-02", "4Q26 실적", ["제품 매출", "41% 넘게 증가"], ["조정 제품 GPM", "72% 아래"]],
+["2027-05", "1Q27 실적", ["AI 이익률 개선에", "GPM 반등"], ["34% 기저에", "매출 둔화"]],
+["2028-02", "4Q27 실적", ["분기 순이익", "흑자 달성"], ["AI 비용에", "흑자 지연"]]
+],
+"src": ["StockNow 225570", "StockNow 235315", "StockNow 189203", "StockNow 뉴스 2026-09-03, 2026-12-03"],
+"memo": "분기 표기는 사이트 기준(회사 회계 3Q FY27 = 3Q26). 12/9 Brad: 'If we wait until AI gives us the same contribution margin as our traditional sort of core workloads, then we're waiting maybe a year or two years, in which case those workloads are sitting then with someone else.' 12/2 Sridhar: 'net revenue retention increasing to 129%. This growth is durable ... Existing customers continue to expand.' 12/2 Brad: 'customers reference their trailing consumption to inform their contract size ... we're pleased with the ratio that we observed in Q3.' 'we now expect non-GAAP product gross margin of 73.5% for the year.' 'on track for GAAP profitability in Q4 fiscal 2028.' 재무책임자는 12월 1일자로 교체."
+}

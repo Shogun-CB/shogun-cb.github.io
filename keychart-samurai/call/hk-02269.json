@@ -1,0 +1,127 @@
+{
+ "h": "프로젝트는 충분, 남은 확인은 대량 생산",
+ "say": [
+  {
+   "k": "다음 1,000건은 6년",
+   "q": "첫 1,000건까지 15년, 다음 1,000건은 5~6년이면 될 것",
+   "w": "대표 천즈성",
+   "d": "2026-08-26",
+   "r": -3,
+   "i": "p-hk-02269-2",
+   "u": 1,
+   "g": {
+    "t": "맡은 프로젝트 수 (건)",
+    "f": "b",
+    "s": "prj",
+    "a": "1Q17"
+   }
+  },
+  {
+   "k": "시험 생산 급증",
+   "q": "허가 신청 전 시험 생산이 2024년 16건, 작년 28건, 올해 34건",
+   "w": "대표 천즈성",
+   "d": "2026-08-26",
+   "r": -3,
+   "i": "p-hk-02269-2",
+   "u": 1,
+   "g": {
+    "t": "허가 신청 전 시험 생산 (건)",
+    "f": "b",
+    "y": [
+     [
+      "2022",
+      11
+     ],
+     [
+      "2023",
+      16
+     ],
+     [
+      "2024",
+      16
+     ],
+     [
+      "2025",
+      28
+     ],
+     [
+      "2026E",
+      34
+     ]
+    ]
+   }
+  },
+  {
+   "k": "공장 확대가 급선무",
+   "q": "새 프로젝트와 상업 생산 수요가 예상보다 빨라 증설을 앞당김",
+   "w": "대표 천즈성",
+   "d": "2026-12-02",
+   "i": "p-hk-02269-2",
+   "u": 1,
+   "g": {
+    "t": "상업 생산 프로젝트 (건)",
+    "f": "b",
+    "s": "com",
+    "a": "3Q18"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-01-19",
+   -5,
+   "대주주 지분 매각"
+  ],
+  [
+   "2026-11-04",
+   12,
+   "위탁생산 업황 회복"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-03",
+   "2026년 연간 실적",
+   [
+    "2027년 매출 전망",
+    "20% 이상 증가"
+   ],
+   [
+    "생산 매출 증가",
+    "30%에 미달"
+   ]
+  ],
+  [
+   "2Q27",
+   "미국 규제 세부 지침",
+   [
+    "명단에서 빠지고",
+    "북미 계약 증가"
+   ],
+   [
+    "북미 매출 58%에",
+    "거래 제한"
+   ]
+  ],
+  [
+   "2027",
+   "항저우 새 공장 가동",
+   [
+    "원액 생산능력 20%",
+    "확대"
+   ],
+   [
+    "투자비가 먼저 늘어",
+    "현금 감소"
+   ]
+  ]
+ ],
+ "src": [
+  "https://ng.investing.com/news/stock-market-news/earnings-call-transcript-wuxi-biologics-lifts-h1-2026-growth-outlook-93CH-2675473",
+  "https://www.druckfin.com/en/articles/wuxi-biologics-raises-growth-guidance-to-20-23-as-diamond-funnel-nears-1000-proj-20260826",
+  "https://en.prnasia.com/releases/apac/wuxi-biologics-expands-global-manufacturing-network-with-hangzhou-site-acquisition-to-meet-strong-market-demand-increasing-ds-capacity-by-20-and-dp-facilities-to-21-558894.shtml (검색 요약)",
+  "https://news.10jqka.com.cn/20260116/c674058822.shtml",
+  "https://stock.10jqka.com.cn/20261104/c681451876.shtml"
+ ],
+ "memo": "The first 1,000 asset took us 15 years. The next 1,000 asset may only be five to six years. / next 3 years, our manufacturing growth CAGR will be 30%. That basically means that next year will grow much faster than this year. / PPQ: 2022 only about 10, 11. 2023, 16. 2024, 16. By 2025, become 28. This year, we are already doing 34. 12.2 발언은 보도자료의 검색 요약으로만 확인. 규제 지침 2Q27은 사이트의 기존 자료."
+}

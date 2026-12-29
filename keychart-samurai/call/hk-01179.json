@@ -1,0 +1,116 @@
+{
+"h": "수수료 전망은 상향, 폐점과 투자는 증가",
+"say": [
+{
+"k": "올해 매출 9~10% 증가",
+"q": "매출 전망을 또 상향, 가맹 매출은 22~23% 증가 예상",
+"p": [
+"2026-03-18",
+"올해 매출은 2~6% 증가 예상"
+],
+"w": "재무책임자 아서 위",
+"d": "2026-11-16",
+"r": 6,
+"u": 1,
+"g": {
+"t": "가맹 매출 YoY (%)",
+"f": "l",
+"s": "fry",
+"a": "1Q22"
+}
+},
+{
+"k": "폐점, 연초 계획보다 많음",
+"q": "올해는 먼저 나서서 문 닫는 호텔을 늘릴 것",
+"p": [
+"2026-03-18",
+"올해도 새 호텔 2,200~2,300곳, 높은 수준 유지"
+],
+"w": "대표 진후이",
+"d": "2026-11-16",
+"u": 0,
+"g": {
+"t": "가맹 호텔 수 YoY (%)",
+"f": "l",
+"s": "hfy",
+"a": "1Q20"
+}
+},
+{
+"k": "투자와 수익의 균형",
+"q": "수익을 챙기면서 핵심 경쟁력에 필요한 투자를 집행할 것",
+"w": "재무책임자 아서 위",
+"d": "2026-11-16",
+"u": 0,
+"g": {
+"t": "OPM (%)",
+"f": "l",
+"s": "opm",
+"a": "1Q23"
+},
+"r": 6
+}
+],
+"pa": [
+[
+"2026-03-19",
+-4,
+"낮은 전망"
+],
+[
+"2026-08-18",
+11,
+"주주환원"
+],
+[
+"2026-11-17",
+6,
+"전망 상향"
+]
+],
+"ro": [
+[
+"2027-02",
+"춘절 객실당 매출",
+[
+"방값 상승 폭",
+"확대"
+],
+[
+"오래된 호텔",
+"객실 매출 감소"
+]
+],
+[
+"2027-03-19",
+"2027년 개점 계획",
+[
+"2,200곳 이상",
+"새 호텔"
+],
+[
+"폐점이 늘어",
+"순증 둔화"
+]
+],
+[
+"2027-05",
+"1Q27 OPM",
+[
+"투자 늘려도",
+"25% 이상"
+],
+[
+"판매비 증가로",
+"이익 둔화"
+]
+]
+],
+"src": [
+"StockNow 223725",
+"StockNow 62299",
+"StockNow 176221",
+"https://www.cnfin.com/gs-lb/detail/20260319/4388213_1.html (검색 요약)"
+],
+"memo": "Q3: 'We now expect our group full year 2026 revenue to grow 9%-10%... M&F revenue to increase by 22%-23%' / 'This year, we will proactively increase the number of hotel closures. The total closure for the full year probably will be slightly higher than the guidance announced in the year beginning.' / 재무책임자 'while balancing our profit performance, we will make necessary investments to enhance our core competencies' (사회자가 재무책임자로 소개한 순서에서 한 말). 3/18: 'group revenue to grow 2%-6%', 'We guided to open 2,200-2,300 new hotels'. 8/17: 3년 25억 달러 주주환원"
+}

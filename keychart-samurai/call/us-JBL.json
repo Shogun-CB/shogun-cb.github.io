@@ -1,0 +1,111 @@
+{
+ "h": "AI 매출 전망을 석 달 만에 28 bil USD로 상향",
+ "say": [
+  {
+   "k": "2027년 뒤에도 성장",
+   "q": "성장이 느려질 조짐은 없음, 비율은 낮아져도 2027년 뒤까지 보임",
+   "w": "대표 마이크 다스투어",
+   "d": "2026-12-16",
+   "u": 1,
+   "g": {
+    "t": "AI·인프라 매출 YoY (%)",
+    "f": "l",
+    "s": "iiy",
+    "a": "4Q24"
+   },
+   "r": 21,
+   "p": [
+    "2026-09-30",
+    "2028년도 비슷할지는 아직 모름"
+   ]
+  },
+  {
+   "k": "OPM 목표는 7% 이상",
+   "q": "6.5%만 생각하는 것이 아님, 이미 7%와 그 이상을 보고 있음",
+   "w": "대표 마이크 다스투어",
+   "d": "2026-12-16",
+   "u": 1,
+   "g": {
+    "t": "조정 OPM (%)",
+    "f": "l",
+    "s": "cpm",
+    "a": "2Q19",
+    "nx": [
+     "2027E",
+     6.5
+    ]
+   },
+   "r": 21
+  },
+  {
+   "k": "GPM은 공장 가동에 눌림",
+   "q": "새 공장 가동 비용이 한 분기에 몰림, 하반기 GPM은 9% 초중반",
+   "w": "재무책임자 그레그 헤바드",
+   "d": "2026-12-16",
+   "u": 0,
+   "g": {
+    "t": "GPM (%)",
+    "f": "l",
+    "s": "gmp",
+    "a": "1Q19"
+   },
+   "r": 21
+  }
+ ],
+ "pa": [
+  [
+   "2026-09-14",
+   -6,
+   "목표주가 하향"
+  ],
+  [
+   "2026-12-16",
+   21,
+   "AI 전망 상향"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-03",
+   "2월 분기 실적",
+   [
+    "인프라 매출",
+    "7,500 mil USD"
+   ],
+   [
+    "조정 OPM",
+    "6.3% 미달"
+   ]
+  ],
+  [
+   "2027-06",
+   "5월 분기 실적",
+   [
+    "새 공장 가동",
+    "GPM 9% 회복"
+   ],
+   [
+    "재고 10 bil USD",
+    "에서 더 증가"
+   ]
+  ],
+  [
+   "2027-09",
+   "2028년 첫 전망",
+   [
+    "세 번째 대형사",
+    "물량 본격 반영"
+   ],
+   [
+    "AI 매출 성장률",
+    "92%에서 급락"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 228902",
+  "StockNow 200501",
+  "StockNow 뉴스 2026-09-15 (골드만 목표주가 하향)"
+ ],
+ "memo": "We don't see any of this growth slowing. Now, the percentages might slow down ... we have visibility beyond 2027 / We now expect core operating margin of approximately 6.5% ... we're not just thinking of 6.5%, we're already looking at 7% and beyond / startup costs and new programs ramp with new facilities, all happening in Q1 ... low to mid-nines in the back half. 9-30: Am I saying 2028 will be similar? Maybe. I do not know at this stage. AI 매출 전망 22.1에서 27.6 bil USD. / [수정] we're not just thinking of 6.5%, we're already looking at 7% and beyond. 11-05 하락은 이유 근거가 없어 뺌"
+}

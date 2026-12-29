@@ -1,0 +1,112 @@
+{
+ "h": "주문은 넘치는데, 해외 공장이 GPM을 깎음",
+ "say": [
+  {
+   "k": "둔화 징후 없음",
+   "q": "AI칩 연 50%대 후반 성장 전망보다 더 높을 것",
+   "w": "회장 웨이저자",
+   "d": "2026-10-15",
+   "u": 1,
+   "g": {
+    "t": "AI·서버용 칩 매출 YoY (%)",
+    "f": "l",
+    "s": "hpcy",
+    "a": "1Q19"
+   },
+   "p": [
+    "2026-01-15",
+    "AI 수요가 진짜인지 나도 매우 불안"
+   ],
+   "r": -2,
+   "i": "p-us-TSM-1"
+  },
+  {
+   "k": "남에게 줄 몫은 없음",
+   "q": "모든 주문을 잡을 것, 남에게 남겨 줄 생각 없음",
+   "w": "회장 웨이저자",
+   "d": "2026-10-15",
+   "u": 1,
+   "g": {
+    "t": "설비투자 (bil USD)",
+    "f": "b",
+    "s": "cx",
+    "a": "1Q20"
+   },
+   "i": "p-us-TSM-1"
+  },
+  {
+   "k": "해외 공장 부담 3~4%p",
+   "q": "지금 2%p인 GPM 하락 폭, 몇 년 안에 3~4%p로 확대",
+   "w": "재무책임자 황런자오",
+   "d": "2026-10-15",
+   "u": 0,
+   "g": {
+    "t": "GPM (%)",
+    "f": "l",
+    "s": "gm",
+    "a": "1Q20"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-11-05",
+   -11,
+   "AI 투자 우려"
+  ],
+  [
+   "2026-11-20",
+   -10,
+   "AI주 동반 매도"
+  ],
+  [
+   "2026-11-23",
+   14,
+   "젠슨 황 복귀"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-01-14",
+   "2027년 투자액 발표",
+   [
+    "올해 최대치인",
+    "64 bil USD 초과"
+   ],
+   [
+    "신중한 계획에",
+    "매출 YoY 38% 미달"
+   ]
+  ],
+  [
+   "2027 상반기",
+   "새 3나노 공장 가동",
+   [
+    "부족한 물량 해소,",
+    "매출로 바로 연결"
+   ],
+   [
+    "초기 비용에",
+    "GPM 65% 아래"
+   ]
+  ],
+  [
+   "2027",
+   "2나노 생산 두 배",
+   [
+    "애플·AI칩 주문이",
+    "새 물량 모두 채움"
+   ],
+   [
+    "AI 고객 자금난에",
+    "남는 공장 발생"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 216137",
+  "StockNow 58520",
+  "https://finance.yahoo.com/m/f4727ecf-ee21-32d7-b896-93932de0febc/story.html"
+ ],
+ "memo": "Whether it is a high 50 CAGR, it does not matter. It probably will be higher. We did not see any sign of slowdown. / Jan: you try to ask whether the AI demand is real or not. I'm also very nervous about it. / We have no intention to leave food on the table for others, and we want to capture every piece of business possible. / overseas dilution closer to 2% ... widen to 3%-4% in the next few years. 11-05 중간선거 결과와 AI 투자 둔화 우려로 반도체주 급락, 11-23 젠슨 황 엔비디아 CEO 복귀"
+}

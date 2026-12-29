@@ -1,0 +1,112 @@
+{
+ "h": "30% 성장은 자신, 새 모델은 2027년 과제",
+ "say": [
+  {
+   "k": "30%보다 빠르게",
+   "q": "소비자 앱·쇼핑 광고는 세 자릿수 성장, 이것 없이도 30% 성장 가능",
+   "w": "대표 애덤 포루기",
+   "d": "2026-11-04",
+   "u": 1,
+   "g": {
+    "t": "매출 YoY (%)",
+    "f": "l",
+    "s": "revy",
+    "a": "1Q21"
+   },
+   "r": 31,
+   "i": "p-us-APP-1"
+  },
+  {
+   "k": "전망을 거의 매번 넘음",
+   "q": "16분기 가운데 14번은 회사 전망 상단을 적지 않은 차이로 넘음",
+   "w": "대표 애덤 포루기",
+   "d": "2026-11-04",
+   "u": 1,
+   "g": {
+    "t": "매출 회사 전망 초과율 (%)",
+    "f": "b",
+    "s": "bt",
+    "a": "2Q23"
+   },
+   "r": 31,
+   "i": "p-us-APP-1"
+  },
+  {
+   "k": "1분기는 더 약해짐",
+   "q": "쇼핑 광고가 커질수록 4분기는 더 크고 1분기는 더 어려워짐",
+   "w": "대표 애덤 포루기",
+   "d": "2026-11-04",
+   "u": 0,
+   "g": {
+    "t": "매출 QoQ 증가액 (mil USD)",
+    "f": "b",
+    "s": "qoq",
+    "a": "1Q23",
+    "m": 1000000
+   },
+   "r": 31,
+   "i": "p-us-APP-1"
+  }
+ ],
+ "pa": [
+  [
+   "2026-02-12",
+   -20,
+   "AI 경쟁 우려"
+  ],
+  [
+   "2026-08-06",
+   -20,
+   "모델 개선 지연"
+  ],
+  [
+   "2026-11-05",
+   31,
+   "매출 전망 초과"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02",
+   "4Q26 실적",
+   [
+    "매출 2,391",
+    "mil USD 이상"
+   ],
+   [
+    "1분기 매출",
+    "QoQ 감소 전망"
+   ]
+  ],
+  [
+   "2027-05",
+   "1Q27 실적",
+   [
+    "매출 YoY",
+    "32% 이상"
+   ],
+   [
+    "쇼핑 광고 비수기",
+    "매출 예상 미달"
+   ]
+  ],
+  [
+   "2027",
+   "새 모델 적용",
+   [
+    "전체 광고에 적용",
+    "성장 다시 가속"
+   ],
+   [
+    "적용이 밀리면",
+    "성장 둔화"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 220493",
+  "StockNow 251893",
+  "StockNow 176484"
+ ],
+ "memo": "the consumer side is growing triple digits ... just not something that we need in order to hit that 30% / It'll take time. It's not a couple weeks, it's not a couple months, but it's one of the main priorities for 2027 / as we get more deep into e-commerce, we should see bigger Q4s followed by tougher Q1s. 8-05: Our pace of meaningful model improvement was lighter than normal. 증권사 2027년 매출 YoY 예상 27%. / [수정] 14 out of 16 that we have beaten the high end of our guidance and not by an immaterial amount. 새 모델은 one of the main priorities for 2027(12-08)뿐이라 날짜를 2027로"
+}

@@ -1,0 +1,103 @@
+{
+ "h": "R2는 잘 팔림, 자동차 흑자는 연말에나",
+ "say": [
+  {
+   "k": "R2가 R1을 넘어섬",
+   "q": "온전한 첫 분기에 R2가 R1과 배송밴보다 많이 팔림",
+   "w": "임시 재무책임자 데릭 멀비",
+   "d": "2026-10-29",
+   "u": 1,
+   "g": {
+    "t": "차량 인도 (대)",
+    "f": "b",
+    "s": "dlv",
+    "a": "3Q21",
+    "nx": [
+     "4Q26 회사 전망",
+     26693
+    ]
+   },
+   "r": 6
+  },
+  {
+   "k": "4Q 전체는 흑자 아님",
+   "q": "12월 말에 흑자로 진입, 분기 전체 흑자는 기대 말 것",
+   "w": "임시 재무책임자 데릭 멀비",
+   "d": "2026-10-29",
+   "u": 0,
+   "g": {
+    "t": "자동차 매출총이익 (mil USD)",
+    "f": "b",
+    "s": "agp",
+    "m": 1000000.0,
+    "a": "1Q24"
+   },
+   "p": [
+    "2026-03-03",
+    "연말이면 R2와 자동차 모두 흑자"
+   ],
+   "r": 6
+  }
+ ],
+ "pa": [
+  [
+   "2026-02-13",
+   27,
+   "인도 전망 상향"
+  ],
+  [
+   "2026-07-07",
+   -18,
+   "신주 발행"
+  ],
+  [
+   "2026-11-02",
+   8,
+   "R2 주문 호조"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02",
+   "2027년 인도 전망",
+   [
+    "R2 생산 확대로",
+    "매출 YoY 52%"
+   ],
+   [
+    "공장 투자 증가로",
+    "현금 적자 확대"
+   ]
+  ],
+  [
+   "2027 상반기",
+   "자율주행 전체 배포",
+   [
+    "기능 보고 사는",
+    "고객 증가"
+   ],
+   [
+    "배포가 늦거나",
+    "구독자 증가 둔화"
+   ]
+  ],
+  [
+   "2027 말",
+   "저가 R2 출시",
+   [
+    "45,000 USD 가격에",
+    "새 고객 확보"
+   ],
+   [
+    "싼 모델 비중에",
+    "다시 적자"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 219281",
+  "StockNow 241791",
+  "https://www.morningstar.com/news/business-wire/20260827254756/rivian-announces-cfo-transition-plan"
+ ],
+ "memo": "In its first full quarter of sales, R2 outsold R1 and our commercial vans. / we intend to exit the quarter at an automotive gross profit, so I would not expect the full quarter. / by mid-2027, we will have full deployment for all of our Autonomy+ customers; 2027 is the year of Rivian Autonomy. 11-02 상승은 R2 수요 평가와 투자의견 상향(StockNow 뉴스)"
+}

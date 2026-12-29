@@ -1,0 +1,95 @@
+{
+ "h": "경쟁사 고객까지 옮겨 옴, GPM은 정체",
+ "say": [
+  {
+   "k": "경쟁사 고객이 이동",
+   "q": "올해 넘어온 고객사가 이전 모든 해를 합친 것보다 많음",
+   "w": "대표 대니얼 페레즈",
+   "d": "2026-11-02",
+   "u": 1,
+   "g": {
+    "t": "고객사 (개)",
+    "f": "b",
+    "s": "cl",
+    "a": "2Q24"
+   },
+   "r": 1,
+   "i": "p-us-HNGE-1"
+  },
+  {
+   "k": "GPM 목표는 85%",
+   "q": "치료 인력을 뽑는 중, 내년 GPM 85% 초과는 목표 아님",
+   "w": "대표 대니얼 페레즈",
+   "d": "2026-11-02",
+   "u": 0,
+   "g": {
+    "t": "GPM (%)",
+    "f": "l",
+    "s": "gm",
+    "a": "1Q24"
+   },
+   "i": "p-us-HNGE-1"
+  }
+ ],
+ "pa": [
+  [
+   "2025-11-05",
+   -15,
+   "순손실 전환"
+  ],
+  [
+   "2026-02-11",
+   17,
+   "2026년 전망"
+  ],
+  [
+   "2026-05-06",
+   10,
+   "연간 전망 상향"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02-10",
+   "2027년 매출 전망",
+   [
+    "매출 YoY",
+    "27%를 넘김"
+   ],
+   [
+    "단가 동결로",
+    "27% 아래 제시"
+   ]
+  ],
+  [
+   "1Q27",
+   "편두통 치료 시작",
+   [
+    "900만 명 중",
+    "이용자 빠르게 확보"
+   ],
+   [
+    "신청만 많고",
+    "실제 이용은 저조"
+   ]
+  ],
+  [
+   "2027",
+   "여름 장 질환 치료",
+   [
+    "세 번째 치료로",
+    "고객당 매출 증가"
+   ],
+   [
+    "매출은 2028년,",
+    "인력비가 먼저 증가"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 219977",
+  "StockNow 119649",
+  "https://finviz.com/news/221556/hinge-health-hnge-sheds-15-after-swinging-to-net-loss"
+ ],
+ "memo": "More clients switched to us from competitors this year than maybe all other years combined. / we are hiring care team members, and we're not aiming for a gross margin above 85% next year. / 편두통 bulk launch 1Q27, 9 million lives, 800 clients (8월 450개사 5백만). ASP roughly flat again in 2027. 장 질환 통합 프로그램은 'targeted for the summer of 2027'(219977)"
+}

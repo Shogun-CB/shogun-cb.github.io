@@ -1,0 +1,127 @@
+{
+ "h": "수요는 그대로, 시장이 묻는 것은 회사 통제",
+ "say": [
+  {
+   "k": "내년 매출 75% 성장",
+   "q": "2027년 매출은 75% 성장 예상, 수요와 공급이 함께 늘어난 결과",
+   "w": "재무책임자 콜레트 크레스",
+   "d": "2026-11-17",
+   "u": 1,
+   "g": {
+    "t": "매출 YoY (%)",
+    "f": "l",
+    "s": "revy",
+    "a": "1Q21",
+    "y": [
+     [
+      "2027E",
+      75
+     ]
+    ]
+   },
+   "r": -3,
+   "i": "p-us-NVDA-2",
+   "p": [
+    "2026-08-26",
+    "공급이 모자라 약 70% 성장"
+   ]
+  },
+  {
+   "k": "GPM은 4분기가 바닥",
+   "q": "4분기 71~72%가 바닥, 2027년은 72~73%로 회복",
+   "w": "재무책임자 콜레트 크레스",
+   "d": "2026-11-17",
+   "u": 0,
+   "g": {
+    "t": "GPM (%)",
+    "f": "l",
+    "s": "gmp",
+    "a": "1Q21",
+    "y": [
+     [
+      "4Q26E",
+      72
+     ]
+    ]
+   },
+   "r": -3,
+   "i": "p-us-NVDA-2"
+  },
+  {
+   "k": "부품 구매 약정 390",
+   "q": "3분기 구매 약정을 390 bil USD로 늘림, 장기 수요에 대한 자신감",
+   "w": "재무책임자 콜레트 크레스",
+   "d": "2026-11-17",
+   "u": 1,
+   "g": {
+    "t": "부품 구매 약정 (bil USD)",
+    "f": "b",
+    "s": "supb",
+    "a": "3Q25"
+   },
+   "r": -3,
+   "i": "p-us-NVDA-2"
+  }
+ ],
+ "pa": [
+  [
+   "2026-11-05",
+   -9,
+   "AI 규제 우려"
+  ],
+  [
+   "2026-11-23",
+   31,
+   "황 대표 복귀"
+  ],
+  [
+   "2026-12-04",
+   -8,
+   "보고서 제출 지연"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-01",
+   "새 칩 수출 규정",
+   [
+    "위치 확인 기능",
+    "탑재로 마무리"
+   ],
+   [
+    "동남아 판매까지",
+    "제한 확대"
+   ]
+  ],
+  [
+   "2027-02-24",
+   "실적과 연간 감사",
+   [
+    "매출 130 이상",
+    "감사 의견 적정"
+   ],
+   [
+    "내부통제 부적정",
+    "벌금 충당금"
+   ]
+  ],
+  [
+   "2027-03-15",
+   "개발자회의",
+   [
+    "루빈 다음 칩",
+    "일정 그대로"
+   ],
+   [
+    "칩 대여로 전환",
+    "고객과 경쟁"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 224700",
+  "StockNow 241524",
+  "StockNow 183018"
+ ],
+ "memo": "We had originally indicated about 70% growth ... now we are increasing that to 75% / We expect Q4 to mark the bottom of gross margins before improving to the 72%-73% range in fiscal year 2028 / demand still exceeds right now our supply levels ... we are going to work right now to make sure we understand more about all of those different types of demands after ... export controls. 8/26: Customers forecasts point to our growth doubling next year. 11-23 +31.5. 새 수출 규정은 12-17 러트닉 상무장관 상원 증언 \"앞으로 몇 주 안\" 근거. / [수정] In Q3, our purchase commitments increased to $390 billion, reflecting our confidence in the long-term sustainability of demand"
+}

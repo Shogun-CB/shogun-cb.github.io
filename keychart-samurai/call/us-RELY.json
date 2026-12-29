@@ -1,0 +1,19 @@
+{
+"h": "2027년 성장률, 전망 범위의 하단",
+"say": [
+{"k": "2027년은 10%대 후반", "q": "2027년 매출 증가율은 10%대 후반, 지금은 그 하단으로 예상. 송금세 첫해와 비교하는 부담이 있음", "w": "재무책임자 비카스 메타", "d": "2026-11-04", "r": -20, "u": 0,
+ "g": {"t": "매출 YoY (%)", "f": "l", "s": "revy", "a": "1Q24"}},
+{"k": "고객 수보다 송금액", "q": "활성 고객 증가율은 예전만큼 중요하지 않음. 가장 중요한 것은 송금액 증가율", "w": "재무책임자 비카스 메타", "d": "2026-12-01", "u": 0,
+ "g": {"t": "활성 고객 YoY (%)", "f": "l", "s": "cuy", "a": "1Q24"}},
+{"k": "고객당 송금액 최고", "q": "중요한 것은 고객 수보다 고객의 질. 고액 송금과 기업 고객 덕에 한 명당 송금액이 최고 기록", "w": "재무책임자 비카스 메타", "d": "2026-11-04", "r": -20, "u": 1,
+ "g": {"t": "활성 고객당 분기 송금액 (USD)", "f": "b", "s": "volc", "a": "1Q24"}}
+],
+"pa": [["2025-11-06", -25, "2026년 성장 둔화"], ["2026-02-19", 26, "첫 연간 흑자"], ["2026-11-05", -20, "2027년 성장 둔화"]],
+"ro": [
+["2027-02", "2027년 매출 전망", ["18% 넘는", "성장 제시"], ["11월에 말한", "하단도 미달"]],
+["2027-03-29", "인터멕스 인수 재판", ["웨스턴유니온의", "인수 무산"], ["합쳐진 경쟁사가", "수수료 인하"]],
+["2027-05", "1Q27 실적", ["매출 18% 증가"], ["송금세 기저에", "고객 증가 둔화"]]
+],
+"src": ["StockNow 217991", "StockNow 240142", "StockNow 뉴스 2025-11-06, 2026-02-20, 2026-11-05"],
+"memo": "11/4 Vikas: 'We expect revenue growth to be in the high teens range for next year ... we face a tough comp associated with the initial implementation of the 1% remittance tax. Therefore, we currently expect revenue growth to be at the lower end of this range.' 11/4 Q&A: 'it's about the quality of QAU rather than just the QAU number, and that's what helped us to get to a record send per QAU.' 12/1 UBS: 'The QAU growth is not as relevant as it was. Instead ... the volume growth is the most important point.' 1Q27·2027 매출 예상 18%는 사이트에 있던 증권사 예상치."
+}

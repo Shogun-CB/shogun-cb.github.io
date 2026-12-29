@@ -1,0 +1,117 @@
+{
+ "h": "이익은 늘지만 연체도 늘고, 정치에 흔들림",
+ "say": [
+  {
+   "k": "위험을 일부러 늘림",
+   "q": "초기 연체 증가는 의도적으로 대출 위험을 넓힌 결과",
+   "w": "재무책임자 롭 리빙스턴",
+   "d": "2026-11-12",
+   "u": 0,
+   "g": {
+    "t": "15~90일 연체율 (%)",
+    "f": "l",
+    "s": "npet",
+    "a": "3Q25"
+   },
+   "r": 12
+  },
+  {
+   "k": "비용은 4Q에 증가",
+   "q": "영업비용 비율은 4Q에 상승, 그래도 올해 19%대 유지",
+   "w": "재무책임자 롭 리빙스턴",
+   "d": "2026-11-12",
+   "u": 0,
+   "g": {
+    "t": "매출 대비 영업비용 비율 (%)",
+    "f": "b",
+    "s": "effn",
+    "a": "2Q25",
+    "nx": [
+     "2031년 목표",
+     15
+    ]
+   },
+   "r": 12
+  },
+  {
+   "k": "2031년 ROE 40% 이상",
+   "q": "고객당 월 매출 30 USD, ROE 40% 초과가 2031년 목표",
+   "w": "재무책임자 롭 리빙스턴",
+   "d": "2026-12-08",
+   "u": 1,
+   "g": {
+    "t": "ROE (%)",
+    "f": "l",
+    "s": "roe",
+    "a": "1Q23",
+    "nx": [
+     "2031년 목표",
+     40
+    ]
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-10-05",
+   13,
+   "야당 후보 선전"
+  ],
+  [
+   "2026-10-26",
+   -17,
+   "룰라 재선"
+  ],
+  [
+   "2026-12-09",
+   8,
+   "2031년 목표"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02",
+   "4Q 연체율·비용",
+   [
+    "연체율 7.3%에서",
+    "하락 전환"
+   ],
+   [
+    "비용 비율 상승과",
+    "연체 증가 겹침"
+   ]
+  ],
+  [
+   "2027-07-01",
+   "카드 한도 규제 시행",
+   [
+    "기존 고객 중심이라",
+    "영향 적음"
+   ],
+   [
+    "카드 한도 축소로",
+    "대출 증가 둔화"
+   ]
+  ],
+  [
+   "2027 말",
+   "미국 사업 비용",
+   [
+    "비용 부담 1%p 안에서",
+    "고객 확보"
+   ],
+   [
+    "초기 비용만 늘고",
+    "대출 손실 발생"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 208900",
+  "StockNow 225924",
+  "https://braziljournal.com/nubank-projeta-roe-acima-de-40-acao-dispara",
+  "https://www.infomoney.com.br/?p=3594857",
+  "https://meutudo.com.br/blog/noticias/2026/11/26/bc-aprova-nova-reducao-do-limite-do-cartao-para-quem-usa-rotativo-com-frequencia-entenda"
+ ],
+ "memo": "intentional risk expansions being the other factor that's primarily driving the increase. / we are expecting still a step-up in Q4... for the full year between 19% and 19.5%, lower than what we guided before. / 2031 goals: $30 ARPAC, 15% efficiency ratio, ROE above 40%. 10-26 브라질 대선 룰라 승리, 10-05 1차 투표에서 보우소나루 선두. 11-13 상승은 3Q26 실적. 12-08은 본인이 My name is Rob Livingston, Chief Financial Officer로 소개. 카드 한도 축소는 중앙은행 11-25 발표, 2027-07-01 시행(현지 보도). 미국 사업은 2026-09-10 시작, 비용 영향은 2026·2027년 각각 100bp 이내(208900)"
+}

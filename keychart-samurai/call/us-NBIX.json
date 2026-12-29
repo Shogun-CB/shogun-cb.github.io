@@ -1,0 +1,102 @@
+{
+ "h": "인그레자는 건재, 바이캣은 아직 늦음",
+ "say": [
+  {
+   "k": "2027년도 매출 증가",
+   "q": "처방량이 두 자릿수로 늘어 2027년 인그레자 매출도 또 늘 것",
+   "w": "재무책임자 매트 애버네시",
+   "d": "2026-11-02",
+   "r": 13,
+   "u": 1,
+   "g": {
+    "t": "인그레자 매출 YoY (%)",
+    "f": "l",
+    "s": "igy",
+    "a": "1Q22"
+   }
+  },
+  {
+   "k": "다른 약이 30%",
+   "q": "매출의 약 30%가 인그레자 말고 다른 약에서 나옴",
+   "w": "대표 카일 가노",
+   "d": "2026-11-17",
+   "u": 1,
+   "g": {
+    "t": "매출 중 인그레자 비중 (%)",
+    "f": "l",
+    "s": "igs",
+    "a": "1Q23"
+   }
+  },
+  {
+   "k": "바이캣은 좀 더 늦게",
+   "q": "다시 늘기는 하겠지만 조금 더 늦어질 수 있음",
+   "w": "판매책임자 에릭 베네비치",
+   "d": "2026-11-02",
+   "u": 0,
+   "g": {
+    "t": "바이캣 매출 (mil USD)",
+    "f": "b",
+    "s": "va",
+    "a": "2Q25",
+    "m": 1000000
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-02-12",
+   -10,
+   "낮은 전망"
+  ],
+  [
+   "2026-11-03",
+   13,
+   "인그레자 상향"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02",
+   "4Q26 실적",
+   [
+    "2027년 매출",
+    "YoY 15%"
+   ],
+   [
+    "바이캣 매출",
+    "107 mil 아래"
+   ]
+  ],
+  [
+   "2027 하반기",
+   "우울증 3상",
+   [
+    "2상 효과를",
+    "다시 확인"
+   ],
+   [
+    "가짜약 효과로",
+    "차이 없음"
+   ]
+  ],
+  [
+   "2027-11",
+   "정부 약값 공개",
+   [
+    "25%대 할인",
+    "불확실성 끝"
+   ],
+   [
+    "34% 가까운",
+    "할인"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 219203",
+  "StockNow 239683",
+  "StockNow 252514"
+ ],
+ "memo": "we do expect that underlying momentum to lead to, again, double-digit volume growth for 2027 / We call it a divot, not a hole or a cliff / we do anticipate a return to growth, but it might be a little bit more delayed / we expect continued double-digit INGREZZA volume growth to more than offset ... net pricing headwinds, supporting another year of revenue growth (Abernethy 11-02) / Approximately 30% of our revenue comes from medicines other than INGREZZA (Gano 11-17)"
+}

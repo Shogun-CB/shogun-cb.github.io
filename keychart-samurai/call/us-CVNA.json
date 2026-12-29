@@ -1,0 +1,107 @@
+{
+"h": "판매 39% 증가, 대당 이익은 감소",
+"say": [
+{
+"k": "EBITDA 13.5% 목표",
+"q": "목표 13.5%까지 가는 길은 아주 분명, 천천히 도달",
+"w": "대표 어니 가르시아 3세",
+"d": "2026-10-28",
+"r": 16,
+"i": "p-us-CVNA-1",
+"u": 1,
+"g": {
+"t": "조정 EBITDA 이익률 (%)",
+"f": "l",
+"s": "ebm",
+"a": "1Q25"
+}
+},
+{
+"k": "8분기 연속 40% 성장",
+"q": "정체된 중고차 시장에서 8분기 연속 약 40% 성장",
+"w": "대표 어니 가르시아 3세",
+"d": "2026-10-28",
+"r": 16,
+"i": "p-us-CVNA-1",
+"u": 1,
+"g": {
+"t": "소매 판매 대수 YoY (%)",
+"f": "l",
+"s": "uny",
+"a": "1Q23"
+}
+},
+{
+"k": "금리·기름값 부담",
+"q": "기름값과 금리가 대당 이익을 약 200 USD 깎음",
+"w": "대표 어니 가르시아 3세",
+"d": "2026-10-28",
+"r": 16,
+"i": "p-us-CVNA-1",
+"u": 0,
+"g": {
+"t": "대당 이익 (USD)",
+"f": "b",
+"s": "gpu",
+"a": "1Q24"
+}
+}
+],
+"pa": [
+[
+"2026-01-28",
+-14,
+"공매도 보고서"
+],
+[
+"2026-10-29",
+16,
+"판매 39% 증가"
+]
+],
+"ro": [
+[
+"2027-02",
+"4Q26 대당 이익",
+[
+"1년 전 6,427",
+"USD 웃돎"
+],
+[
+"금리 할인으로",
+"대당 이익 감소"
+]
+],
+[
+"2027-03",
+"세금 환급 철 판매",
+[
+"시장 예상 연 매출",
+"YoY 27% 유지"
+],
+[
+"환급 줄면 판매",
+"40%대에서 둔화"
+]
+],
+[
+"2027",
+"신차 판매 확대",
+[
+"스텔란티스 매장",
+"7곳에서 추가"
+],
+[
+"정비 거점 늘며",
+"대당 비용 증가"
+]
+]
+],
+"src": [
+"StockNow 218852",
+"StockNow 220900",
+"https://www.bloomberg.com/news/articles/2026-01-28/carvana-targeted-by-short-seller-gotham-sending-shares-tumbling",
+"https://stocktwits.com/news-articles/markets/equity/why-is-cvna-stock-rising-8-overnight/cZUQO5PR9be"
+],
+"memo": "goal of 13.5% EBITDA margin… path there is extremely clear… slowly but surely / 8 consecutive quarters of approximately 40% growth in an industry that's flat / gas prices and interest rates, which impacted us to the tune of about $200 per unit. 회사는 4Q26부터 분기 전망을 내지 않기로 함."
+}

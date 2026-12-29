@@ -1,0 +1,181 @@
+{
+ "h": "수주는 충분, 부족한 것은 상업 생산 경험",
+ "say": [
+  {
+   "k": "매출 전망은 그대로",
+   "q": "모든 시설의 가동률이 높아 성장률 전망을 더 올리기는 쉽지 않음",
+   "w": "재무책임자 마이클",
+   "d": "2026-08-25",
+   "r": 15,
+   "u": 0,
+   "g": {
+    "t": "매출 YoY (%)",
+    "f": "l",
+    "y": [
+     [
+      "1H23",
+      202
+     ],
+     [
+      "2H23",
+      71
+     ],
+     [
+      "1H24",
+      68
+     ],
+     [
+      "2H24",
+      111
+     ],
+     [
+      "1H25",
+      62
+     ],
+     [
+      "2H25",
+      36
+     ],
+     [
+      "1H26",
+      37
+     ]
+    ]
+   }
+  },
+  {
+   "k": "시험 생산 21건 확보",
+   "q": "한 프로젝트에만 집중하지 말 것, 허가 전 시험 생산만 이미 21건 계약",
+   "w": "재무책임자 마이클",
+   "d": "2026-08-25",
+   "r": 15,
+   "u": 1,
+   "g": {
+    "t": "허가 전 시험 생산 (건)",
+    "f": "b",
+    "y": [
+     [
+      "2H23",
+      5
+     ],
+     [
+      "1H24",
+      9
+     ],
+     [
+      "2H24",
+      8
+     ],
+     [
+      "1H25",
+      11
+     ],
+     [
+      "2H25",
+      18
+     ],
+     [
+      "1H26",
+      21
+     ]
+    ]
+   }
+  },
+  {
+   "k": "올해 새 계약 80건",
+   "q": "상반기에만 51건 계약, 올해 전체로는 최소 80건 예상",
+   "w": "대표 지미 리",
+   "d": "2026-08-25",
+   "r": 15,
+   "u": 1,
+   "g": {
+    "t": "새 통합 개발 계약 (건)",
+    "f": "b",
+    "y": [
+     [
+      "1H24",
+      26
+     ],
+     [
+      "2H24",
+      27
+     ],
+     [
+      "1H25",
+      37
+     ],
+     [
+      "2H25",
+      33
+     ],
+     [
+      "1H26",
+      51
+     ]
+    ]
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2025-10-10",
+   -7,
+   "미국 규제 우려"
+  ],
+  [
+   "2026-08-25",
+   15,
+   "수주잔고 50% 증가"
+  ],
+  [
+   "2026-11-04",
+   13,
+   "동종사 실적 호조"
+  ]
+ ],
+ "ro": [
+  [
+   "2027 초",
+   "싱가포르 공장 수주",
+   [
+    "다국적 제약사",
+    "상업 물량 계약"
+   ],
+   [
+    "고객 점검이 길어",
+    "공장 가동률 부진"
+   ]
+  ],
+  [
+   "2027-03",
+   "2027년 매출 전망",
+   [
+    "매출 YoY",
+    "30~35% 유지"
+   ],
+   [
+    "싱가포르 비용에",
+    "GPM 36% 하회"
+   ]
+  ],
+  [
+   "2027 상반기",
+   "우시 완제 라인 승인",
+   [
+    "생산 여력 늘어",
+    "매출 전망 상향"
+   ],
+   [
+    "승인이 늦어져",
+    "가동률 한계 지속"
+   ]
+  ]
+ ],
+ "src": [
+  "https://www.investing.com/news/transcripts/earnings-call-transcript-wuxi-xdc-h1-2026-profit-tops-rmb-1-billion-as-stock-jumps-15-93CH-4875552",
+  "https://wuxixdc.com/wp-content/uploads/CN_WuXi_XDC_2026_Interim_Results.pdf",
+  "https://stock.10jqka.com.cn/20261104/c681451876.shtml",
+  "https://news.bgov.com/ip-law/senate-targets-chinese-biotech-investments-in-defense-bill"
+ ],
+ "memo": "마이클: all of our capacities are actually running a high utilization ratio. That is why it is actually not that easy for us to further increase the growth guidance / don't focus on just one project... we already signed 21 PPQ projects(머크 상업 물량이 다른 회사로 간 이유를 묻는 질문에 대한 답: we haven't built our track record in M stage yet). 지미 리: This year, first half alone, we signed 51... anticipating at least 80. 싱가포르: hopefully, more significant backlogs will start to build up by early next year. 재무책임자 성은 원문에 없어 이름만 적음. 2025-10-10은 미국 상원이 중국 바이오 제한 조항을 담은 국방수권법을 통과시킨 다음 날(그날 회사 기사는 못 찾음)."
+}

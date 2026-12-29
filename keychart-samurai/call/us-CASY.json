@@ -1,0 +1,17 @@
+{
+"h": "피자는 신기록, 기름 마진은 정상으로 복귀",
+"say": [
+{"k": "가장 성공한 신제품", "q": "팬 피자는 내가 온 뒤로 가장 성공한 출시", "w": "대표 대런 레벨레즈", "d": "2026-12-09", "r": 2, "i": "p-us-CASY-1", "u": 1,
+ "g": {"t": "조리식품 기존점 YoY (%)", "f": "l", "s": "ppc", "a": "1Q21"}},
+{"k": "50센트에서 40센트대", "q": "기름 마진이 50센트대에서 40센트대로 온 것은 정상", "p": ["2026-06-24", "3년 계획의 평균은 갤런당 40센트대 중반"], "w": "대표 대런 레벨레즈", "d": "2026-12-09", "r": 2, "i": "p-us-CASY-1", "u": 0,
+ "g": {"t": "기름 1갤런 마진 (센트)", "f": "l", "s": "cpg", "a": "1Q19"}}
+],
+"pa": [["2026-06-10", 20, "기름 마진 급등"], ["2026-09-09", -14, "기존점 둔화"]],
+"ro": [
+["2027-03-08", "겨울 분기 기름 마진", ["11월 50센트 중반,", "EPS 예상 5.7달러"], ["12월 40센트대로", "내려온 마진"]],
+["2027-04 말", "윙 1,600곳 판매", ["먼저 판 곳처럼", "윙 매출 50% 증가"], ["새 지역 반응이", "첫 지역보다 약함"]],
+["2027-06", "새 회계연도 이익 전망", ["시장 예상 EPS", "9% 증가 웃돌기"], ["기름 마진 47센트", "넘긴 높은 기준"]]
+],
+"src": ["StockNow 226659", "StockNow 206927", "https://www.proactiveinvestors.com/companies/news/1098302", "https://www.fool.com/investing/2026/06/10/why-caseys-general-stores-stock-popped-today/"],
+"memo": "if not the most successful product launch we've had, it's among the most successful, and certainly the most successful since I've been around here. / going from 50s to 40s is that this is just normal. 매장 안 기존점 3.2%로 예상 3.8% 하회(9월). 새 지역 윙: It hasn't been as strong as it was in the first wave."
+}
