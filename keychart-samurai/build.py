@@ -950,7 +950,8 @@ def pack(site, story, dump):
     for c in site["cos"]:
         k, m = c["k"], c.get("deep") or {}
         use = [k] + [p[0] for p in c["pe"]] if c.get("pe") else []          # 시가총액을 견주는 회사 것까지 같이 담는다
-        s = "coPut(%s,%s,%s);\n%s\n" % (dump(c), dump({x: cap["s"][x] for x in use if x in cap["s"]}), dump({x: pf[x] for x in use if x in pf}), story.get(k, ""))
+        px = read_json(f"px/{k.replace(':', '-')}.json", None)               # 10년치 주가(px.py). 아직 없는 새 회사는 화면이 서버에 묻는다
+        s = "coPut(%s,%s,%s%s);\n%s\n" % (dump(c), dump({x: cap["s"][x] for x in use if x in cap["s"]}), dump({x: pf[x] for x in use if x in pf}), "" if px is None else ",0" if "no" in px else "," + dump(px), story.get(k, ""))
         f = k.replace(":", "-") + ".js"
         out[f], v[k] = s, hashlib.md5(s.encode()).hexdigest()[:8]
         cos.append({**{x: c[x] for x in LIST if x in c}, **({"th": 1} if (q := HERE / f"img/{c['img']}.jpg").exists() and small.get(c["img"]) == hashlib.md5(q.read_bytes()).hexdigest()[:12] else {}),
