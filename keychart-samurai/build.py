@@ -4,6 +4,7 @@
 재고와 설비투자만 여기서 받는다: 미국 = SEC, 일본 = TDnet 결산단신 첨부 재무상태표(완제품).
 회사 추가는 companies.json 에 한 줄, 깊은 화면은 deep/회사.json.
 """
+import hashlib
 import io
 import json
 import math
@@ -922,6 +923,53 @@ def peer_fin(cos, d):
     return {k: v for k, v in out.items() if v}
 
 
+LITE = True          # False 면 예전처럼 모든 회사를 index.html 하나에 통째로 싣는다
+LIST = ("k", "name", "desc", "a", "g", "img", "ai", "half", "n", "rev", "fw", "cur")     # 목록·찾기·매출 가속이 쓰는 칸. 거기서 새 칸을 쓰면 여기에도 적는다
+
+
+def others(keys, story):
+    """그림 코드가 다른 회사 자료를 꺼내 쓰는 회사: {회사: [먼저 받을 회사]}. D.cos.find(c=>c.k=='us:NVDA') 꼴만 알아보고, 다르게 꺼내면 모든 회사를 받게 한다."""
+    code, js = dict(story), (HERE / "key.js").read_text(encoding="utf-8")
+    for q in re.finditer(r"^KEY\['([^']+)'\]=.*?(?=^KEY\['|\Z)", js, re.S | re.M):
+        code[q[1]] = code.get(q[1], "") + "\n" + q[0]
+    out = {}
+    for k, s in code.items():
+        L = [x for _, x in re.findall(r"D\.cos\.find\((\w+)=>\1\.k===?'([^']+)'\)", s)]
+        if k in keys and "D.cos" in s:
+            out[k] = sorted((set(L) & keys if len(L) == s.count("D.cos") else keys) - {k})
+    return out
+
+
+def pack(site, story, dump):
+    """첫 화면을 가볍게: index.html 에는 목록에 쓰는 칸만 남기고, 나머지는 회사마다 co/회사.js 로 나눈다(누르거나 첫 화면이 뜬 뒤 받는다)."""
+    D, out, small = HERE / "co", {}, read_json("img/s/src.json", {})      # small: 작은 사진을 만들 때의 큰 사진 지문(thumb.py)
+    D.mkdir(exist_ok=True)
+    cap, pf, cos, v = site.get("cap") or {"w0": None, "s": {}}, site["pf"], [], {}
+    for c in site["cos"]:
+        k, m = c["k"], c.get("deep") or {}
+        use = [k] + [p[0] for p in c["pe"]] if c.get("pe") else []          # 시가총액을 견주는 회사 것까지 같이 담는다
+        s = "coPut(%s,%s,%s);\n%s\n" % (dump(c), dump({x: cap["s"][x] for x in use if x in cap["s"]}), dump({x: pf[x] for x in use if x in pf}), story.get(k, ""))
+        f = k.replace(":", "-") + ".js"
+        out[f], v[k] = s, hashlib.md5(s.encode()).hexdigest()[:8]
+        cos.append({**{x: c[x] for x in LIST if x in c}, **({"th": 1} if (q := HERE / f"img/{c['img']}.jpg").exists() and small.get(c["img"]) == hashlib.md5(q.read_bytes()).hexdigest()[:12] else {}),
+                    "deep": {"mkt": {"n": (m.get("mkt") or {}).get("n")}, **({"base": {"go": {"d": m["base"]["go"]["d"]}}} if m.get("base") else {})}})
+    for f, s in out.items():
+        if not (D / f).exists() or (D / f).read_text(encoding="utf-8") != s:
+            (D / f).write_text(s, encoding="utf-8")
+    for f in D.glob("*.js"):                                 # 빠진 회사
+        if f.name not in out:
+            f.unlink()
+    return {"day": site["day"], "cos": cos, "cap": {"w0": cap["w0"], "s": {}}, "pf": {}, "v": v, "dep": others(set(v), story)}
+
+
+def page(site, dump):
+    """site(= data/site.json) -> index.html"""
+    t = (HERE / "template.html").read_text(encoding="utf-8")
+    st = {p.stem.replace("-", ":", 1): p.read_text(encoding="utf-8") for p in sorted((HERE / "story").glob("*.js"))}
+    d = dump(pack(site, st, dump) if LITE else site)
+    (HERE / "index.html").write_text(t.replace("__STORY__", "" if LITE else "\n".join(st.values())).replace("__KEY__", (HERE / "key.js").read_text(encoding="utf-8")).replace("__DATA__", d.replace("</", "<\\/")), encoding="utf-8")
+
+
 def main():
     cfg = read_json("companies.json", [])
     keys = {c["k"] for c in cfg}
@@ -1003,18 +1051,20 @@ def main():
     YR = 4
     dump = lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":"))
     cap = caps(cos)
-    site = dump({"day": today, "cos": cos, "cap": cap, "pf": peer_fin(cos, d)})
+    whole = {"day": today, "cos": cos, "cap": cap, "pf": peer_fin(cos, d)}
+    site = dump(whole)
     (HERE / "data/inv.json").write_text(json.dumps(inv, ensure_ascii=False, indent=0), encoding="utf-8")
     (HERE / "data/px.json").write_text(json.dumps(book, separators=(",", ":")), encoding="utf-8")
     (HERE / "data/eps.json").write_text(json.dumps(eps, separators=(",", ":")), encoding="utf-8")
     (HERE / "data/est.json").write_text(json.dumps(est, ensure_ascii=False, indent=0), encoding="utf-8")
     (HERE / "data/capex.json").write_text(json.dumps(capex, ensure_ascii=False, indent=0), encoding="utf-8")
     (HERE / "data/site.json").write_text(site, encoding="utf-8")
-    t = (HERE / "template.html").read_text(encoding="utf-8")
-    st = "\n".join(p.read_text(encoding="utf-8") for p in sorted((HERE / "story").glob("*.js")))
-    (HERE / "index.html").write_text(t.replace("__STORY__", st).replace("__KEY__", (HERE / "key.js").read_text(encoding="utf-8")).replace("__DATA__", site.replace("</", "<\\/")), encoding="utf-8")
+    page(whole, dump)
     print(f"{len(cos)}개 회사, 실패 {bad}")
 
 
 if __name__ == "__main__":
-    main()
+    if sys.argv[1:] == ["page"]:           # 자료는 새로 받지 않고 화면만 다시 만든다(template.html·key.js·story 를 고쳐 볼 때)
+        page(read_json("data/site.json", {}), lambda x: json.dumps(x, ensure_ascii=False, separators=(",", ":")))
+    else:
+        main()

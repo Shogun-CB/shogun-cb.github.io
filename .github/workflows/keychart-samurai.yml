@@ -33,12 +33,16 @@ jobs:
         continue-on-error: true
         timeout-minutes: 6
         run: python3 -u keychart-samurai/insup.py
+      - name: 목록에 쓰는 작은 사진
+        continue-on-error: true
+        timeout-minutes: 3
+        run: python3 keychart-samurai/thumb.py || (python3 -m pip install -q --break-system-packages pillow && python3 keychart-samurai/thumb.py)
       - name: 만들기
         run: python3 -u keychart-samurai/build.py
       - name: 올리기
         run: |
           D=keychart-samurai
-          git add $D/data $D/ext $D/ins $D/index.html
+          git add $D/data $D/ext $D/ins $D/co $D/img/s $D/index.html
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -49,7 +53,7 @@ jobs:
             git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
             cp /tmp/mcap.json $D/data/mcap.json 2>/dev/null || true
             python3 -u $D/build.py       # 그 사이 화면이 바뀌었으면 새 화면으로 다시 만든다
-            git add $D/data $D/ext $D/ins $D/index.html
+            git add $D/data $D/ext $D/ins $D/co $D/img/s $D/index.html
             if git diff --cached --quiet; then exit 0; fi
           done
           exit 1

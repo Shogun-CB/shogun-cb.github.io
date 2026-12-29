@@ -32,7 +32,7 @@ def main(v):
         pxs = (d / "pxs.js").read_text(encoding="utf-8") if (d / "pxs.js").exists() else ""
         D["rep"] = 1
     else:
-        D = json.loads(re.search(r'<script id="data"[^>]*>(.*?)</script>', (H / "index.html").read_text(encoding="utf-8"), re.S)[1])
+        D = json.loads((H / "data/site.json").read_text(encoding="utf-8"))         # index.html 에는 목록에 쓰는 칸만 있다
         D["cos"] = [c for c in D["cos"] if c["k"] == v[0]]
         if not D["cos"]:
             raise SystemExit("사이트에 없는 회사: " + v[0])
