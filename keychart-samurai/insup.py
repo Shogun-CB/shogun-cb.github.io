@@ -1,21 +1,30 @@
 """경영진 장내 매매(Form 4)를 ins/회사.json 에 달마다 모은다. 미국 증권거래위원회 공개 자료, 키 없음.
 ins/us-XXX.json 이 있는 회사만 돈다. 새 회사는 {"cik": 숫자, "m": {}, "b": [], "f": {}} 만 넣어 두면 된다.
 P(장내 매수)·S(장내 매도)만 센다. 옵션 행사·보상·세금 원천은 뺀다. f 는 이미 읽은 신고서라 다시 안 받는다."""
+import gzip
 import json
 import re
 import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-UA = {"User-Agent": "Keychart Samurai parkcb96@naver.com"}
+UA = {"User-Agent": "Keychart Samurai parkcb96@naver.com", "Accept-Encoding": "gzip, deflate"}      # 증권거래위원회가 안내한 형식
 
 
 def get(u):
     time.sleep(.13)
-    return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=20).read()
+    try:
+        with urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=20) as r:
+            b = r.read()
+            return gzip.decompress(b) if r.headers.get("Content-Encoding") == "gzip" else b
+    except urllib.error.HTTPError as e:
+        b = e.read()
+        b = gzip.decompress(b) if e.headers.get("Content-Encoding") == "gzip" else b
+        raise RuntimeError(f"{e.code} {re.sub(r'<[^>]+>|[^ -~]+', ' ', b.decode('utf-8', 'ignore'))}") from None
 
 
 def form4(x):
@@ -38,7 +47,7 @@ def main():
         try:
             r = json.loads(get(f"https://data.sec.gov/submissions/CIK{int(j['cik']):010d}.json"))["filings"]["recent"]
         except Exception as e:
-            j["err"] = f"{date.today()} {type(e).__name__} {str(e)[:120]}"      # 왜 못 받았는지 남김. 화면에는 안 나옴
+            j["err"] = f"{date.today()} {type(e).__name__} {' '.join(str(e).split())[:500]}"      # 왜 못 받았는지 남김. 화면에는 안 나옴
             p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             print("못 받음", p.name, j["err"])
             continue
