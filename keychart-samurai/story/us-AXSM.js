@@ -55,8 +55,8 @@ PG['us:AXSM']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',sec=(t,b)=>`<div class="
  /* 경쟁 약 */
  const c0=qi('3Q24'),V3=[['스프라바토',BL,X.spr],['캡리타',GN,X.cap],['오벨리티',YL,X.cap.map((_,i)=>mi(S.auv[c0+i]))]],GY=['38%','66%','53%'],riv=A.put((W,off)=>{const m=W<500,h=m?330:380,rm=m?76:170,n=9,g=(W-rm-6)/n,x=i=>6+g*(i+.5),b=h-(m?22:28),y=sc(0,580,m?24:30,b),z=m?11.5:17.5;let s='';
   V3.forEach(([nm,c,V],j)=>{if(off.has(nm))return;let d='',on=0;V.forEach((v,i)=>{if(N0(v)){on=0;return}d+=(on?'L':'M')+x(i)+' '+y(v);on=1});s+=PT(d,c,j==2?(m?4:6):(m?2.8:4));
-   V.forEach((v,i)=>{if(N0(v))return;s+=`<circle cx="${x(i)}" cy="${y(v)}" r="${m?3:5}" fill="${c}"${dt(ql(c0+i)+row(nm,pc(v)+' mil USD',c))}/>`;if(i<n-1&&!off.has(nm))s+=T(x(i),y(v)+(j==2?(m?17:25):-(m?8:12)),pc(v),z,c,'middle',800,LN)});
-   s+=T(x(8)+(m?8:14),y(V[8])-(m?2:3),nm,m?13:19,c,'start')+T(x(8)+(m?8:14),y(V[8])+(m?14:21),pc(V[8])+(m?'':', YoY '+GY[j]),m?13.5:19,c,'start')});
+   V.forEach((v,i)=>{if(N0(v))return;s+=`<circle cx="${x(i)}" cy="${y(v)}" r="${m?3:5}" fill="${c}"${dt(ql(c0+i)+row(nm,pc(v)+' mil USD'+(i==8?', YoY '+GY[j]:''),c))}/>`;if(!off.has(nm))s+=T(x(i),y(v)+(j==2?(m?17:25):-(m?8:12)),pc(v),z,c,'middle',800,LN)});
+   s+=T(x(8)+(m?8:14),y(V[8])+(m?5:7),nm,m?13:19,c,'start')});
   for(let i=0;i<n;i++)s+=T(x(i),h-4,ql(c0+i),m?10.5:15,'#fff','middle',700);
   return{s:s+HL(6,b,W-rm,b,'#fff',1.5),h}},V3);
  return sec('우울증 약에 치매 초조를 더한 회사',A.old('biz','오벨리티 한 알로 우울증과 치매 초조를 치료'))
