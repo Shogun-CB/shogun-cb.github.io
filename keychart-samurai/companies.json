@@ -184,5 +184,9 @@
  {"k": "au:PME", "by": "deep", "third": "opi", "half": 1, "name": "프로메디쿠스", "img": "PME-card", "desc": "병원 영상 판독 소프트웨어", "g": "바이오", "names": {}},
  {"k": "se:BONEX", "by": "deep", "third": "opi", "name": "본서포트", "img": "BONEX-kit", "desc": "항생제가 든 주사형 뼈 대체재", "g": "바이오", "names": {}},
  {"k": "us:CBLL", "by": "seg", "third": "opi", "name": "세리벨", "img": "CBLL-card", "desc": "응급실용 뇌파 머리띠", "g": "바이오", "names": {"제품": "머리띠", "구독": "구독료"}},
- {"k": "jp:6570", "by": "deep", "third": "opi", "name": "교와코퍼레이션", "img": "6570-card", "desc": "지방 인형뽑기 오락실·카드·스퀴즈", "g": "소비", "names": {}, "gfix": 1}
+ {"k": "jp:6570", "by": "deep", "third": "opi", "name": "교와코퍼레이션", "img": "6570-card", "desc": "지방 인형뽑기 오락실·카드·스퀴즈", "g": "소비", "names": {}, "gfix": 1},
+ {"k": "us:CARL", "by": "deep", "third": "opi", "name": "칼스메드", "img": "CARL-card", "desc": "환자 맞춤 척추 케이지", "g": "바이오", "names": {}, "gfix": 1},
+ {"k": "us:RCEL", "by": "deep", "third": "opi", "name": "아비타메디컬", "img": "RCEL-card", "desc": "화상에 뿌리는 피부 세포 키트", "g": "바이오", "names": {}, "old": "정부 계약"},
+ {"k": "jp:4258", "by": "deep", "third": "opi", "name": "아미야", "img": "4258-card", "desc": "기업 접속 기록 분석·통신망 보안", "g": "그밖", "names": {}},
+ {"k": "jp:4475", "by": "seg", "third": "opi", "name": "헨게", "img": "4475-card", "desc": "기업 로그인·이메일 보안 구독", "g": "그밖", "names": {"HENNGE One": "헨게 원", "프로페셔널 서비스 및 기타 사업": "전문 서비스·기타"}}
 ]

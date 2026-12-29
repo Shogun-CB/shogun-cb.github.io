@@ -1,0 +1,108 @@
+{
+ "h": "매출은 새 고점, 여름 효과는 한 번 더 확인",
+ "say": [
+  {
+   "k": "같은 속도로 증가",
+   "q": "우리가 지금까지 늘어 온 속도로 계속 나아가며 성장",
+   "w": "대표 캐리 밴스",
+   "d": "2026-11-05",
+   "r": 6,
+   "u": 1,
+   "g": {
+    "t": "분기 매출 (mil USD)",
+    "f": "b",
+    "s": "rev",
+    "a": "3Q24",
+    "m": 1000000
+   }
+  },
+  {
+   "k": "여름 효과 약 1",
+   "q": "3분기에 물량과 계절로 늘어난 몫은 어림잡아 약 1 mil USD, 여름을 한 번 더 봐야 이해",
+   "w": "대표 캐리 밴스",
+   "d": "2026-11-05",
+   "u": 0,
+   "g": {
+    "t": "리셀 매출, 전분기 대비 (%)",
+    "f": "l",
+    "s": "rlq",
+    "a": "2Q23"
+   }
+  },
+  {
+   "k": "비용은 그대로",
+   "q": "영업비용은 그대로 두고 매출을 늘려 내년에 현금을 만들 계획",
+   "w": "재무책임자 데이비드 오툴",
+   "d": "2026-11-05",
+   "u": 1,
+   "g": {
+    "t": "분기 영업비용 (mil USD)",
+    "f": "b",
+    "s": "oxv",
+    "a": "3Q24",
+    "m": 1000000
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2025-10-17",
+   -26,
+   "대표 교체"
+  ],
+  [
+   "2026-08-07",
+   64,
+   "전망 상향"
+  ],
+  [
+   "2026-08-18",
+   25,
+   "퍼미아덤 임상"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-01-01",
+   "전국 단일 지급액 시행",
+   [
+    "코드 4개로 단순화,",
+    "지급 문의 감소"
+   ],
+   [
+    "병원 청구 전환 동안",
+    "사용 감소"
+   ]
+  ],
+  [
+   "2027-02",
+   "2027년 첫 매출 전망",
+   [
+    "예상 115 근처,",
+    "코힐릭스 확대"
+   ],
+   [
+    "4Q26이 3Q26보다",
+    "낮고 전망 미달"
+   ]
+  ],
+  [
+   "2027-08",
+   "2Q27 실적",
+   [
+    "분기 매출 28 넘고",
+    "현금 증가"
+   ],
+   [
+    "높아진 기저에",
+    "매출 YoY 20% 아래"
+   ]
+  ]
+ ],
+ "src": [
+  "https://www.webull.com/news/15873511331306496",
+  "https://www.roic.ai/quote/RCEL/transcripts/2026-year/2-quarter",
+  "https://finviz.com/news/383139"
+ ],
+ "memo": "We're going to continue to march and grow at a rate that I think we have been growing (Vance) / if I had to ballpark it in Q3, I'd say it's about a million bucks ... due to just kind of higher volume and seasonality. I think we need another summer to really understand (Vance) / we're going to keep operating expenses flat and grow revenue so that we can generate cash next year (O'Toole). 27년 매출 예상 115는 증권사 평균."
+}

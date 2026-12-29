@@ -1,0 +1,180 @@
+{
+ "h": "세포를 뿌리는 치료를 따라 하기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "기존 피부이식",
+   "d": "외과의라면 누구나 하는 수술. 리셀을 안 써도 치료는 가능",
+   "g": {
+    "t": "fw",
+    "s": [
+     "피부 절제",
+     "그물로 늘림",
+     "상처에 이식"
+    ]
+   }
+  },
+  {
+   "t": "통과 가능",
+   "c": "b",
+   "n": "진피 지지체",
+   "d": "허가가 간단하고 먼저 자리 잡은 회사가 여럿, 코힐릭스는 후발",
+   "g": {
+    "t": "st",
+    "s": [
+     "인테그라",
+     "폴리노보",
+     "!코힐릭스"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "허가와 임상",
+   "k": 1,
+   "d": "사람 세포를 다루는 3등급 기기, 나이와 상처마다 임상과 추가 허가",
+   "g": {
+    "t": "sv",
+    "h": 192,
+    "g": "<rect x='4' y='6' width='176' height='38' fill='none' stroke='#5B9BD5' stroke-width='3'/><text x='92' y='33' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>임상시험</text><line x1='180' y1='25' x2='252' y2='94' stroke='#5B9BD5' stroke-width='3'/><rect x='4' y='52' width='176' height='38' fill='none' stroke='#5B9BD5' stroke-width='3'/><text x='92' y='79' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>FDA 3등급 허가</text><line x1='180' y1='71' x2='252' y2='94' stroke='#5B9BD5' stroke-width='3'/><rect x='4' y='98' width='176' height='38' fill='none' stroke='#6FB59A' stroke-width='3'/><text x='92' y='125' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>효소와 키트</text><line x1='180' y1='117' x2='252' y2='94' stroke='#6FB59A' stroke-width='3'/><rect x='4' y='144' width='176' height='38' fill='none' stroke='#B58BD9' stroke-width='3'/><text x='92' y='171' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>전용 청구 코드</text><line x1='180' y1='163' x2='252' y2='94' stroke='#B58BD9' stroke-width='3'/><rect x='252' y='52' width='130' height='84' fill='#FFCB05' stroke='#FFCB05' stroke-width='3'/><text x='317' y='88' fill='#161d25' font-size='24' font-weight='800' text-anchor='middle'>리셀</text><text x='317' y='118' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>한 키트</text><line x1='386' y1='94' x2='422' y2='94' stroke='#FFCB05' stroke-width='4'/><path d='M414 84 L428 94 L414 104' fill='none' stroke='#FFCB05' stroke-width='4'/><rect x='432' y='40' width='164' height='108' fill='none' stroke='#FFCB05' stroke-width='3'/><text x='514' y='72' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>성인 화상</text><text x='514' y='103' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>소아 화상</text><text x='514' y='134' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>외상·수술</text>"
+   }
+  },
+  {
+   "t": "시간 확보 중",
+   "c": "g",
+   "n": "특허",
+   "d": "미국 특허 6건이 2034년부터 2043년까지 차례로 만료",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2018.7,
+      "18년 9월",
+      "첫 허가"
+     ],
+     [
+      2027,
+      "지금",
+      "판매 8년",
+      1
+     ],
+     [
+      2034,
+      "2034년",
+      "첫 만료"
+     ],
+     [
+      2043,
+      "2043년",
+      "마지막 만료"
+     ]
+    ],
+    "b": []
+   }
+  },
+  {
+   "t": "제도에 좌우",
+   "c": "p",
+   "n": "의사 지급액",
+   "d": "25년에는 약점, 27년 1월부터 전국 단일 금액이 정해져 사용 부담 감소",
+   "g": {
+    "t": "fw",
+    "s": [
+     "25년 1월|지역별 심사",
+     "26년 3월|7곳 모두 공시",
+     "!27년 1월|전국 단일"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "회사가 잡은 미국 시장에서 차지한 비율",
+   "u": "%",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "4Q23",
+    "1Q24",
+    "2Q24",
+    "3Q24",
+    "4Q24",
+    "1Q25",
+    "2Q25",
+    "3Q25",
+    "4Q25",
+    "1Q26",
+    "2Q26",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "침투율",
+     [
+      3.9,
+      3.9,
+      4.2,
+      4.6,
+      4.9,
+      5.5,
+      5.8,
+      5.6,
+      5.5,
+      5.6,
+      5.8,
+      6.5
+     ]
+    ]
+   ],
+   "s": "최근 네 분기 매출을 화상·외상 집중 시장 1.3 bil USD로 나눈 계산"
+  },
+  {
+   "t": "rw",
+   "h": "아비타메디컬 매출과 집중 시장 크기",
+   "u": "mil USD",
+   "v": [
+    [
+     2022,
+     34
+    ],
+    [
+     2023,
+     50
+    ],
+    [
+     2024,
+     64
+    ],
+    [
+     2025,
+     72
+    ],
+    [
+     2026,
+     93,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    30,
+    20
+   ],
+   "ref": [
+    [
+     1300,
+     "집중 시장",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "아비타메디컬 2025년 10-K, 3Q26 10-Q",
+  "https://www.webull.com/news/15873511331306496"
+ ],
+ "memo": "시장 크기 1.3 bil USD는 회사 추정(핵심 화상·외상센터 약 200곳). 2026년 93은 회사 전망 가운데 값. 특허 만료는 10-K."
+}

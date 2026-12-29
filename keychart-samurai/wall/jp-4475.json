@@ -1,0 +1,197 @@
+{
+ "h": "회사 로그인 관리를 바꾸기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "로그인 통합 기술",
+   "d": "여러 회사가 비슷한 기능을 판매, 값은 한 명당 월 몇백 엔부터",
+   "g": {
+    "t": "br",
+    "h": "한 명당 월 요금 (엔)",
+    "r": [
+     [
+      "헨게 아이디피",
+      400,
+      "400",
+      "y"
+     ],
+     [
+      "엔트라 P1",
+      1049,
+      "1,049",
+      "b"
+     ],
+     [
+      "엔트라 P2",
+      1499,
+      "1,499",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "전 직원 재설정",
+   "d": "직원마다 기기 인증서와 접속 규칙을 심어 두어 교체하려면 전부 다시 설정",
+   "g": {
+    "t": "sv",
+    "h": 182,
+    "g": "<rect x='4' y='14' width='150' height='118' fill='none' stroke='#5B9BD5' stroke-width='3'/><text x='79' y='64' fill='#fff' font-size='24' font-weight='800' text-anchor='middle'>직원</text><text x='79' y='98' fill='#5B9BD5' font-size='22' font-weight='800' text-anchor='middle'>평균 806명</text><line x1='154' y1='73' x2='214' y2='73' stroke='#fff' stroke-width='3'/><rect x='214' y='14' width='172' height='118' fill='#FFCB05'/><text x='300' y='50' fill='#161d25' font-size='25' font-weight='800' text-anchor='middle'>헨게 원</text><text x='300' y='84' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>기기 인증서</text><text x='300' y='114' fill='#161d25' font-size='22' font-weight='800' text-anchor='middle'>접속 규칙</text><line x1='386' y1='73' x2='446' y2='32' stroke='#6FB59A' stroke-width='3'/><line x1='386' y1='73' x2='446' y2='73' stroke='#6FB59A' stroke-width='3'/><line x1='386' y1='73' x2='446' y2='114' stroke='#6FB59A' stroke-width='3'/><rect x='446' y='15' width='150' height='34' fill='none' stroke='#6FB59A' stroke-width='3'/><text x='521' y='40' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>메일</text><rect x='446' y='56' width='150' height='34' fill='none' stroke='#6FB59A' stroke-width='3'/><text x='521' y='81' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>회계</text><rect x='446' y='97' width='150' height='34' fill='none' stroke='#6FB59A' stroke-width='3'/><text x='521' y='122' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>화상회의</text><text x='300' y='168' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>교체하면 이 연결을 전부 다시 설정</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "미리 연결한 서비스",
+   "d": "일본 회사가 쓰는 업무 프로그램을 하나씩 연결해 둔 수",
+   "g": {
+    "t": "br",
+    "h": "한 번에 로그인되는 서비스 (개)",
+    "r": [
+     [
+      "25년 11월",
+      429,
+      "429",
+      "g"
+     ],
+     [
+      "26년 11월",
+      502,
+      "502",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "b",
+   "n": "마이크로소프트",
+   "d": "오피스 구독에 로그인 관리 포함, 헨게 값이 오를수록 비교 대상",
+   "g": {
+    "t": "gr",
+    "s": [
+     "오피스 구독|엔트라 포함 상품",
+     "!헨게 원|메일 보안까지 한 계약"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "아직 안 쓰는 회사",
+   "d": "상장사 네 곳 중 세 곳 이상은 아직 고객이 아님",
+   "g": {
+    "t": "wf",
+    "h": "도쿄 상장사 중 헨게 고객, 26년 9월",
+    "p": [
+     [
+      "헨게 고객",
+      22,
+      "y"
+     ],
+     [
+      "아직 안 쓰는 회사",
+      78,
+      "x"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "헨게 원 이용 회사 수",
+   "u": "곳",
+   "k": "bar",
+   "lo": 0,
+   "x": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "L": [
+    [
+     "이용 회사",
+     [
+      1176,
+      1428,
+      1667,
+      1952,
+      2213,
+      2610,
+      2951,
+      3427,
+      4058
+     ]
+    ]
+   ],
+   "s": "각 해 9월 말"
+  },
+  {
+   "t": "ch",
+   "h": "분기 연구개발비",
+   "u": "mil JPY",
+   "k": "bar",
+   "lo": 0,
+   "x": [
+    "4Q22",
+    "1Q23",
+    "2Q23",
+    "3Q23",
+    "4Q23",
+    "1Q24",
+    "2Q24",
+    "3Q24",
+    "4Q24",
+    "1Q25",
+    "2Q25",
+    "3Q25",
+    "4Q25",
+    "1Q26",
+    "2Q26",
+    "3Q26"
+   ],
+   "L": [
+    [
+     "연구개발비",
+     [
+      74,
+      87,
+      84,
+      90,
+      90,
+      100,
+      104,
+      106,
+      110,
+      123,
+      124,
+      158,
+      138,
+      149,
+      85,
+      124
+     ]
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www2.jpx.co.jp/disc/44750/140120261102562462.pdf",
+  "https://www2.jpx.co.jp/disc/44750/140120251016574691.pdf",
+  "https://www.microsoft.com/ja-jp/security/microsoft-entra-pricing"
+ ],
+ "memo": "상장사 이용 비율 21.7%는 회사 설명 자료."
+}
