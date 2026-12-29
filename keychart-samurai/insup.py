@@ -70,7 +70,7 @@ def main():
             sp += s * plan
             if b:
                 B[d] = B.get(d, 0) + b
-        j.update(f=F, m={k: [round(x, 2) for x in M[k]] for k in sorted(M)}, b=[[d, round(v, 2)] for d, v in sorted(B.items())])
+        j.update(d=date.today().isoformat(), f=F, m={k: [round(x, 2) for x in M[k]] for k in sorted(M)}, b=[[d, round(v, 2)] for d, v in sorted(B.items())])
         if sa:
             j["pl"] = round(sp / sa * 100)
         p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
