@@ -10,6 +10,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
 from collections import defaultdict
+from datetime import date, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -99,7 +100,42 @@ def indeed():
     merge("jp-6098.json", "미국 인디드 구인 공고 수 YoY", qyoy(D), qkey, 5)
 
 
-for f in (taiwan, census, indeed):
+def npm():
+    """개발자 도구 다운로드(npm 공개 집계). 받은 달의 하루 평균을 통째로 바꿔 넣는다. 이번 달은 열흘이 지나야 붙인다."""
+    today = date.today()
+    for f, h, pkg, yoy in (("us-NET.json", "랭글러 다운로드, 일평균", "wrangler", 0),
+                           ("us-PLTR.json", "앱 개발 도구 다운로드, 일평균", "@osdk/client", 0),
+                           ("us-SNOW.json", "자바스크립트용 연결 도구 다운로드 YoY", "snowflake-sdk", 1)):
+        try:
+            D = {}
+            for a, b in ((800, 401), (400, 1)):
+                u = f"https://api.npmjs.org/downloads/range/{today - timedelta(a)}:{today - timedelta(b)}/{pkg}"
+                for x in json.loads(get(u))["downloads"]:
+                    if x["downloads"]:
+                        D[tuple(map(int, x["day"].split("-")))] = x["downloads"]
+            if yoy:
+                merge(f, h, {q: v for q, v in qyoy(D).items() if qkey(q) >= qkey(f"{(today.month + 2) // 3}Q{today.year % 100:02d}") - 3}, qkey, 60)
+                continue
+            p = HERE / "ext" / f
+            j = json.loads(p.read_text())
+            x = next(x for x in j["x"] if x["h"] == h)
+            R, S = dict(map(tuple, x["r"])), defaultdict(list)
+            for (y, m, _), v in D.items():
+                S[f"{y}-{m:02d}"].append(v)
+            for ym, v in S.items():
+                if len(v) >= 10 and ym >= f"{today.year - 1}-{today.month:02d}":
+                    n = sum(v) / len(v) / x["m"]
+                    R[ym] = round(n) if n >= 9.95 else round(n, 1)
+            r = [[k, R[k]] for k in sorted(R)]
+            if r != x["r"]:
+                x["r"] = r
+                p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
+                print("고침", f, h, r[-1])
+        except Exception as e:
+            print("못 받음 npm", pkg, repr(e)[:150])
+
+
+for f in (taiwan, census, indeed, npm):
     try:
         f()
     except Exception as e:               # 한 곳이 막혀도 화면은 만들어야 한다
