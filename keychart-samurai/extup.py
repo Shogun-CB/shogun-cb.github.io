@@ -67,11 +67,11 @@ def mkey(s):
 
 def taiwan():
     J = json.loads(get("https://openapi.twse.com.tw/v1/opendata/t187ap05_L"))
-    for code, f, name in (("2317", "us-NVDA.json", "폭스콘"), ("2330", "us-TSM.json", "TSMC")):
+    for code, f, name in (("2317", "us-NVDA.json", "폭스콘"), ("2330", "us-TSM.json", "TSMC"), ("3231", "us-DELL.json", "위스트론")):
         r = next(r for r in J if r["公司代號"] == code)
         ym = f"{int(r['資料年月'][:-2]) + 1911}-{r['資料年月'][-2:]}"
         v, w = float(r["營業收入-當月營收"]) / 1e6, float(r["營業收入-去年當月營收"]) / 1e6
-        merge(f, f"{name} 월매출", {ym: round(v) if v >= 1000 or code == "2317" else round(v, 1)}, mkey, 30)
+        merge(f, f"{name} 월매출", {ym: round(v) if v >= 1000 or code in ("2317", "3231") else round(v, 1)}, mkey, 30)
         merge(f, f"{name} 월매출 YoY", {ym: round((v / w - 1) * 100, 1)}, mkey, 3)
 
 
@@ -105,6 +105,8 @@ def npm():
     today = date.today()
     for f, h, pkg, yoy in (("us-NET.json", "랭글러 다운로드, 일평균", "wrangler", 0),
                            ("us-PLTR.json", "앱 개발 도구 다운로드, 일평균", "@osdk/client", 0),
+                           ("us-SHOP.json", "쇼피파이 개발 도구 다운로드, 일평균", "@shopify/cli", 0),
+                           ("us-APP.json", "앱러빈 광고 연결 도구 다운로드, 일평균", "react-native-applovin-max", 0),
                            ("us-SNOW.json", "자바스크립트용 연결 도구 다운로드 YoY", "snowflake-sdk", 1)):
         try:
             D = {}
