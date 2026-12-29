@@ -622,6 +622,7 @@ def ahead(rev, n, q):
 
 # ── 회사 하나 ──────────────────────────────────────────────────
 HOLD = json.loads((HERE / "info/holders.json").read_text(encoding="utf-8"))   # 어닝사무라이에 주주 표가 없는 회사
+Y3 = json.loads((HERE / "info/y3.json").read_text(encoding="utf-8"))
 WHO = json.loads((HERE / "info/who.json").read_text(encoding="utf-8"))        # 주주 이름: [화면 이름, 누구인지]
 
 
@@ -635,6 +636,9 @@ def info(c, d, out, root):
             cap = next((x[11] for x in d["rows"] if f"{x[9]}:{x[1]}" == k and x[11]), None)
             m = cap * 1e9 * d["rates"]["KRW"] / K if cap else None
         y = [[*x] for x in F["y"][:2]]
+        z = Y3.get(k) or {}                                 # 방금 끝난 해의 실적이 연간 자료에 아직 없는 회사
+        if z.get("act") and len(y) == 1 and y[0][0][:7] < z["act"][0][:7]:
+            y = [z["act"]]
         a, b = y[0], y[1] if len(y) > 1 else None
         shares = F["m"] / F["p"] if F.get("p") and F.get("m") else b[3] / b[4] if b and b[3] and b[4] else None
         base, off = (b[0], 0) if b else (a[0], 1)
@@ -663,6 +667,17 @@ def info(c, d, out, root):
                 for i in (1, 2, 3):
                     if x[i] is not None and (q is not col[1] or q[i] is None):
                         q[i] = x[i]
+        z = Y3.get(k)                                       # 증권사 예상(당해~차차기): [매출, 영업이익, 순이익]. 매출이 표의 당해(없으면 차기)와 맞을 때만
+        if z and z["cur"] in d["rates"]:
+            fx = d["rates"][fin["cur"]] / d["rates"][z["cur"]]
+            Z = [[None if v is None else v * fx for v in z["y"].get(q[0][:4]) or [None] * 3] for q in col]
+            chk = next(((q[1], w[0]) for q, w in zip(col[1:], Z[1:]) if q[1] and w[0]), None)
+            if z.get("f") or chk is None or .85 <= chk[1] / chk[0] <= 1.15:
+                for j in (1, 2, 3):
+                    for i in (1, 2, 3):
+                        a0, v = col[j][i], Z[j][i - 1]
+                        if v is not None and (j > 1 or z.get("f") or a0 is None or i > 1 and not .75 <= v / (a0 or 1e-9) <= 1.33):
+                            col[j][i] = v
         eq, pbr = F.get("e"), []
         for j, q in enumerate(col):                         # 앞날 자본 = 지금 자본 + 예상 순이익
             if j:
