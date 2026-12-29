@@ -10,7 +10,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-UA = {"User-Agent": "keychart-samurai shogun-cb@users.noreply.github.com"}
+UA = {"User-Agent": "Keychart Samurai parkcb96@naver.com"}
 
 
 def get(u):
