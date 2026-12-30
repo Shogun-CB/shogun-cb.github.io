@@ -1,0 +1,82 @@
+{
+ "h": "AI 대체 걱정에 두 번 급락, 유지율은 95% 그대로",
+ "ev": [
+  [
+   "2026-02-03",
+   "AI 대체 걱정",
+   0,
+   -10
+  ],
+  [
+   "2026-04-09",
+   "앤트로픽 새 제품",
+   0,
+   -9
+  ],
+  [
+   "2026-06-01",
+   "젠슨 황 AI 발언",
+   0,
+   12
+  ],
+  [
+   "2026-11-04",
+   "실적",
+   1,
+   20
+  ]
+ ],
+ "hope": {
+  "n": "현장 서류를 대신하는 AI",
+  "L": [
+   [
+    "2026-07-23",
+    1,
+    "제품 출시",
+    "디지털 동료 묶음"
+   ]
+  ],
+  "x": [
+   "고객 사용",
+   "도입 초기"
+  ]
+ },
+ "fear": {
+  "n": "AI가 소프트웨어를 대신",
+  "L": [
+   [
+    "2026-04-09",
+    1,
+    "AI 제품 공개",
+    "앤트로픽 에이전트"
+   ]
+  ],
+  "x": [
+   "고객 이탈",
+   "총유지율 95%"
+  ]
+ },
+ "src": [
+  [
+   "2026-02-03 급락",
+   "https://www.barchart.com/story/news/37387322/unity-intuit-twilio-freshworks-and-procore-technologies-shares-are-falling-what-you-need-to-know"
+  ],
+  [
+   "2026-04-09 급락",
+   "https://www.financialcontent.com/article/stockstory-2026-4-9-dynatrace-wix-procore-technologies-intuit-and-bill-stocks-trade-down-what-you-need-to-know"
+  ],
+  [
+   "2026-06-01 소프트웨어 급등",
+   "https://invezz.com/news/2026/06/01/now-ibm-software-stocks-surge-as-huang-eases-ai-fears-analysts-see-more-upside/"
+  ],
+  [
+   "도입 초기",
+   "회사 컨콜 2026-11-04"
+  ],
+  [
+   "총유지율 95%",
+   "회사 분기 보고서 2026-09-30"
+  ]
+ ],
+ "memo": "2월·4월 보도는 프로코어 이름이 나옴(검색 결과 요약으로 확인, 본문은 막힘). 6월 1일 보도는 소프트웨어 업종 전체 상승이고 프로코어 이름은 없음"
+}

@@ -1,0 +1,135 @@
+{
+ "h": "현장 사람 모두가 쓰는 기록을 만드는 조건",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "현장 앱 하나",
+   "d": "사진·일지·도면 보기 하나만 하는 앱은 많음",
+   "g": {
+    "t": "gr",
+    "s": [
+     "오토데스크",
+     "트림블",
+     "전문 앱",
+     "자체 개발"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "여러 회사가 함께 쓰는 기록",
+   "d": "한 공사에 모인 여러 회사가 같은 화면을 쓰면 한 곳만 바꾸기 어려움",
+   "g": {
+    "t": "sv",
+    "h": 176,
+    "g": "<text x='110' y='30' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='middle'>건물주</text><rect x='20' y='44' width='180' height='50' fill='#161d25' stroke='#5B9BD5' stroke-width='3'/><text x='110' y='77' fill='#5B9BD5' font-size='22' font-weight='800' text-anchor='middle'>공사비 확인</text><text x='300' y='30' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='middle'>종합건설사</text><rect x='210' y='44' width='180' height='50' fill='#2e2a18' stroke='#FFCB05' stroke-width='3'/><text x='300' y='77' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>구독료 냄</text><text x='490' y='30' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='middle'>협력사</text><rect x='400' y='44' width='180' height='50' fill='#161d25' stroke='#6FB59A' stroke-width='3'/><text x='490' y='77' fill='#6FB59A' font-size='22' font-weight='800' text-anchor='middle'>도면·질문</text><path d='M110 94V118M300 94V118M490 94V118' stroke='#8A97A3' stroke-width='3'/><rect x='20' y='118' width='560' height='50' fill='#161d25' stroke='#fff' stroke-width='2'/><text x='300' y='151' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>한 공사의 도면·변경·대금을 같은 기록으로</text>"
+   }
+  },
+  {
+   "t": "교체 비용",
+   "c": "g",
+   "n": "공사 도중 교체",
+   "d": "몇 년 걸리는 공사가 끝나야 옛 기록까지 옮길 수 있음",
+   "g": {
+    "t": "st",
+    "s": [
+     "진행 중 공사",
+     "기록 이전",
+     "현장 교육",
+     "회계 연결"
+    ]
+   }
+  },
+  {
+   "t": "규모",
+   "c": "b",
+   "n": "쌓인 공사 자료",
+   "d": "고객이 1년에 맡기는 공사 금액이 1조 달러를 넘음",
+   "g": {
+    "t": "br",
+    "h": "연 10만 달러 이상 고객 (곳)",
+    "r": [
+     [
+      "2017",
+      230,
+      "230",
+      "x"
+     ],
+     [
+      "2021",
+      1111,
+      "1,111",
+      "b"
+     ],
+     [
+      "3Q26",
+      2968,
+      "2,968",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "사람이 하던 서류 업무",
+   "d": "다른 회사 AI도 현장 서류를 읽고 정리하는 기능을 확대",
+   "g": {
+    "t": "fw",
+    "s": [
+     "AI 회사|에이전트 공개",
+     "오토데스크|설계 자료 보유",
+     "!기능 차이 축소"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "프로코어 연 매출과 비교 기준",
+   "u": "bil USD",
+   "v": [
+    [
+     2023,
+     0.95
+    ],
+    [
+     2024,
+     1.15
+    ],
+    [
+     2025,
+     1.32
+    ],
+    [
+     2026,
+     1.56,
+     1
+    ]
+   ],
+   "to": 2032,
+   "gr": [
+    17,
+    14
+   ],
+   "ref": [
+    [
+     4.07,
+     "오토데스크 건설 부문",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1611052/000161105226000003/pcor-20260930.htm",
+  "https://www.sec.gov/Archives/edgar/data/1611052/000119312521169297/d564161d424b4.htm",
+  "오토데스크 실적 자료의 건축·건설 부문 최근 4개 분기 합계"
+ ],
+ "memo": "가로 17%, 14%는 직접 가정"
+}
