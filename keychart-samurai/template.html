@@ -416,7 +416,7 @@ function driver(P){const L=P[0][1].length;let e=L-1;while(e>0&&P.every(p=>N0(p[1
  return(sh>100?`${j(top[0],'이','가')} 성장을 이끌고, 나머지는 합쳐서 줄어듦`:`늘어난 매출의 ${sh}%가 ${top[0]}`)+at}
 const RG=[['3~4부 초입',0,4,'#7ED0A2'],['5부 중턱',5,5,'#5B9BD5'],['6부 중턱 넘음',6,6,'#FFCB05'],['7부 정상 가까움',7,7,'#F2A33A'],['8부 정상 부근',8,8,'#ED7D31'],['9부 꺾이는 중',9,10,'#D9605A']],GP=[['소비','소비·브랜드'],['바이오','바이오·헬스'],['그밖','']];let AI=0;
 /* 목록 사진: 작게 줄인 것(img/s, thumb.py)이 있으면 그것 */
-const im=c=>`img/${c.th?'s/':''}${c.img}.jpg`;
+const im=c=>c.th?`img/s/${c.img}.webp`:`img/${c.img}.jpg`;
 const pick=(a,b,g)=>D.cos.filter(c=>c.g==g&&(AI>1||!!c.ai==!!AI)&&c.deep.mkt.n>=a&&c.deep.mkt.n<=b),order=()=>RG.flatMap(([,a,b])=>GP.flatMap(([g])=>pick(a,b,g)));
 /* 매출 YoY 가 석 분기에 걸쳐 빨라진 회사: 최근 값 15% 이상, 두 분기 전보다 5%p 이상 높고 직전 분기보다 낮지 않음 */
 const yo8=c=>{const s=c.half?2:4,r=[...c.rev];while(r.length&&N0(r.at(-1)))r.pop();return r.map((v,i)=>i>=s&&!N0(v)&&r[i-s]>0?(v/r[i-s]-1)*100:null).slice(-12)},fast=c=>{const y=yo8(c),[a,b,z]=y.slice(-3);return!N0(a)&&!N0(b)&&!N0(z)&&z>=15&&z>=b&&(z>=a+5||(([p,q,r])=>!N0(r)&&p>=z+5&&q>=p&&r>=q)(fwy(c)))};
@@ -989,8 +989,8 @@ const coGet=(c,low)=>COF[c.k]||(COF[c.k]=fetch(COU(c),{cache:'force-cache',prior
 coTag=c=>new Promise((ok,no)=>{const s=document.createElement('script');s.src=COU(c);s.onload=()=>c.on?ok():no();s.onerror=no;document.head.append(s)}),
 coRun=(c,b)=>{delete COF[c.k];if(!c.on){const s=document.createElement('script');s.textContent=new TextDecoder().decode(b);document.head.append(s);s.remove()}if(!c.on)throw 0},
 coNeed=L=>Promise.all(L.map(c=>navigator.webdriver||location.protocol=='file:'?coTag(c):coGet(c).then(b=>coRun(c,b)).catch(()=>c.on||coTag(c))));
-/* 미리 받기: 보이는 차례대로 넷씩. 데이터 아끼기를 켠 기기는 안 받는다 */
-function coAll(){if(!D.v||navigator.webdriver||location.protocol=='file:'||navigator.connection?.saveData)return;const L=[...new Set([...order(),...D.cos])];let bad=0;const next=()=>{let c;while((c=L.shift())&&!need(c));if(c&&bad<3)coGet(c,1).catch(()=>bad++).then(next)};for(let i=0;i<4;i++)next()}
+/* 미리 받기: 보이는 차례대로 넷씩. 폰은 앞의 24곳만, 데이터 아끼기를 켠 기기는 안 받는다 */
+function coAll(){if(!D.v||navigator.webdriver||location.protocol=='file:'||navigator.connection?.saveData)return;const L=[...new Set([...order(),...D.cos])].slice(0,innerWidth<=600?24:1e4);let bad=0;const next=()=>{let c;while((c=L.shift())&&!need(c));if(c&&bad<3)coGet(c,1).catch(()=>bad++).then(next)};for(let i=0;i<4;i++)next()}
 const near=e=>{const a=D.v&&e.target.closest?.('a[href^="#"]'),k=a&&a.getAttribute('href').slice(1).replace('-',':'),c=k&&D.cos.find(x=>x.k==k);if(c&&location.protocol!='file:')miss(c).forEach(x=>coGet(x).catch(()=>{}))};
 addEventListener('pointerdown',near,{passive:true});addEventListener('pointerover',near,{passive:true});
 function route(){tip.style.display='none';const k=location.hash.slice(1).replace('-',':'),c=D.cos.find(x=>x.k==k);

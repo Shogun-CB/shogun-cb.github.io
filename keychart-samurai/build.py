@@ -1006,7 +1006,22 @@ def others(keys, story):
     return out
 
 
-def pack(site, story, dump):
+def keys_of(js):
+    """key.js -> (다 같이 쓰는 코드, {회사: 그 회사만 쓰는 KEY 그림}). 회사 그림은 co/회사.js 로 보내 첫 화면이 받을 글자를 줄인다"""
+    own, rest, k = {}, [], None
+    for x in js.split("\n"):
+        if m := re.match(r"KEY\['([^']+)'\]=", x):
+            k = m[1]
+        elif re.match(r"(const|let|var|function)\b|/[*/]", x):
+            k = None
+        if k:
+            own[k] = own.get(k, "") + x + "\n"
+        else:
+            rest.append(x)
+    return "\n".join(rest), own
+
+
+def pack(site, story, dump, own):
     """첫 화면을 가볍게: index.html 에는 목록에 쓰는 칸만 남기고, 나머지는 회사마다 co/회사.js 로 나눈다(누르거나 첫 화면이 뜬 뒤 받는다)."""
     D, out, small = HERE / "co", {}, read_json("img/s/src.json", {})      # small: 작은 사진을 만들 때의 큰 사진 지문(thumb.py)
     D.mkdir(exist_ok=True)
@@ -1015,7 +1030,7 @@ def pack(site, story, dump):
         k, m = c["k"], c.get("deep") or {}
         use = [k] + [p[0] for p in c["pe"]] if c.get("pe") else []          # 시가총액을 견주는 회사 것까지 같이 담는다
         px = read_json(f"px/{k.replace(':', '-')}.json", None)               # 10년치 주가(px.py). 아직 없는 새 회사는 화면이 서버에 묻는다
-        s = "coPut(%s,%s,%s%s);\n%s\n" % (dump(c), dump({x: cap["s"][x] for x in use if x in cap["s"]}), dump({x: pf[x] for x in use if x in pf}), "" if px is None else ",0" if "no" in px else "," + dump(px), story.get(k, ""))
+        s = "coPut(%s,%s,%s%s);\n%s\n" % (dump(c), dump({x: cap["s"][x] for x in use if x in cap["s"]}), dump({x: pf[x] for x in use if x in pf}), "" if px is None else ",0" if "no" in px else "," + dump(px), own.get(k, "") + story.get(k, ""))
         f = k.replace(":", "-") + ".js"
         out[f], v[k] = s, hashlib.md5(s.encode()).hexdigest()[:8]
         cos.append({**{x: c[x] for x in LIST if x in c}, **({"th": 1} if (q := HERE / f"img/{c['img']}.jpg").exists() and small.get(c["img"]) == hashlib.md5(q.read_bytes()).hexdigest()[:12] else {}),
@@ -1033,8 +1048,10 @@ def page(site, dump):
     """site(= data/site.json) -> index.html"""
     t = (HERE / "template.html").read_text(encoding="utf-8")
     st = {p.stem.replace("-", ":", 1): p.read_text(encoding="utf-8") for p in sorted((HERE / "story").glob("*.js"))}
-    d = dump(pack(site, st, dump) if LITE else site)
-    (HERE / "index.html").write_text(t.replace("__STORY__", "" if LITE else "\n".join(st.values())).replace("__KEY__", (HERE / "key.js").read_text(encoding="utf-8")).replace("__DATA__", d.replace("</", "<\\/")), encoding="utf-8")
+    js = (HERE / "key.js").read_text(encoding="utf-8")
+    rest, own = keys_of(js)
+    d = dump(pack(site, st, dump, own) if LITE else site)
+    (HERE / "index.html").write_text(t.replace("__STORY__", "" if LITE else "\n".join(st.values())).replace("__KEY__", rest if LITE else js).replace("__DATA__", d.replace("</", "<\\/")), encoding="utf-8")
 
 
 def main():
