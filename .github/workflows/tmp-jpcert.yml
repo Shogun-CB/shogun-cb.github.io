@@ -1,0 +1,23 @@
+name: 임시 JPCERT 확인
+on: {push: {paths: [".github/workflows/tmp-jpcert.yml"]}}
+permissions: {contents: read}
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pypdf cryptography
+      - run: |
+          cd tech-samurai; cat > /tmp/t.py <<'P'
+          import sys,io,re,unicodedata; sys.path.insert(0,'.')
+          from security import get,BR
+          from pypdf import PdfReader
+          for u in ("pr/2024/IR_Report2024Q1","pr/2025/IR_Report2024Q4","qr/2025/QR_FY2025-Q1","qr/2026/QR_FY2026-Q2"):
+              r=PdfReader(io.BytesIO(get("https://www.jpcert.or.jp/"+u+".pdf",headers=BR,timeout=90)))
+              for i,g in enumerate(r.pages[:20]):
+                  t=re.sub(r"\s+"," ",unicodedata.normalize("NFKC",g.extract_text() or ""))
+                  for m in re.finditer("改ざん",t):
+                      if re.search(r"\d",t[m.end():m.end()+6]): print("@@",u,i,repr(t[max(0,m.start()-150):m.end()+60]))
+          P
+          python3 /tmp/t.py
