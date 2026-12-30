@@ -7,6 +7,7 @@
 import hashlib
 import io
 import json
+import os
 import math
 import re
 import sys
@@ -23,6 +24,20 @@ ES = "https://cbturbomax.github.io/Earning-Samurai-Calendar/"
 RAW = "https://raw.githubusercontent.com/CBturbomax/Earning-Samurai-Calendar/main/data/"
 PEERS = {"us:MA", "us:DECK", "us:PANW", "us:ANET", "us:SN", "kr:278470", "us:NVO", "us:ONON", "kr:000660"}         # 깊은 화면에서 비교하는 회사
 KST = timezone(timedelta(hours=9))
+
+
+def once(url):
+    """어닝사무라이 자료는 깃허브에서 한 번 올릴 때 mcap.py 와 이 파일이 같은 것을 두 번 읽는다. 처음 받은 것을 그 작업이 끝날 때까지 다시 쓴다."""
+    t = os.environ.get("RUNNER_TEMP")
+    p = t and Path(t) / ("es-" + hashlib.sha1(url.encode()).hexdigest())
+    if p and p.exists():
+        return p.read_text(encoding="utf-8")
+    b = get(url)
+    if p:
+        q = p.with_suffix(f".{os.getpid()}")
+        q.write_text(b, encoding="utf-8")
+        q.replace(p)
+    return b
 
 
 def get(url, binary=False):
@@ -78,7 +93,7 @@ def lz_no(key, n):                       # 어닝사무라이 realtime/pack.py �
 
 def load_es(keys):
     """어닝사무라이 페이지 속 자료. 통짜로 실린 판과 회사별 조각(data/co)으로 나뉜 판을 둘 다 읽는다."""
-    t = get(ES)
+    t = once(ES)
     i = t.index(">", t.index('<script id="payload"')) + 1
     d = json.loads(t[i:t.index("</script>", i)])
     z = d.get("lz")
@@ -86,8 +101,10 @@ def load_es(keys):
         n = len(z["v"])
         for x in z["per"]:
             d[x] = {}
-        for j in sorted({lz_no(k, n) for k in keys}):
-            for k, o in json.loads(get(f"{ES}data/co/{j:02x}.json?v={z['v'][j]}")).items():
+        with ThreadPoolExecutor(6) as ex:
+            parts = list(ex.map(lambda j: json.loads(once(f"{ES}data/co/{j:02x}.json?v={z['v'][j]}")), sorted({lz_no(k, n) for k in keys})))
+        for part in parts:
+            for k, o in part.items():
                 for x, v in o.items():
                     d[x][k] = v
     if "rowz" in d:                      # 캘린더 줄: 칸별 배열로 접힌 것을 편다
@@ -102,7 +119,7 @@ def load_es(keys):
 def load_px(keys):
     """{종목: [기준일, 종가, …, 52주 고점보다 몇 % 아래, …]}"""
     with ThreadPoolExecutor(6) as ex:
-        parts = ex.map(lambda i: json.loads(get(f"{RAW}px_s{i}.json"))["px"], range(6))
+        parts = ex.map(lambda i: json.loads(once(f"{RAW}px_s{i}.json"))["px"], range(6))
     return {k: v for p in parts for k, v in p.items() if k in keys}
 
 

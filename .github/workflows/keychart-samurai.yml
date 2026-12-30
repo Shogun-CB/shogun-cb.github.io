@@ -57,10 +57,18 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           cp $D/data/mcap.json /tmp/mcap.json 2>/dev/null || true
           cp -r $D/px /tmp/px 2>/dev/null || true
+          BASE=$(git rev-parse HEAD)
           for i in 1 2 3 4; do
             git commit -qm "키차트사무라이: 자료 갱신"
             git push -q origin HEAD:$GITHUB_REF_NAME && exit 0
-            git fetch -q origin $GITHUB_REF_NAME && git reset -q --hard FETCH_HEAD
+            git fetch -q --depth=50 origin $GITHUB_REF_NAME
+            # 새로 받은 외부 지표와 경영진 매매도 살린다. 그 사이 사람이 고친 파일은 사람 것을 쓴다
+            rm -rf /tmp/keep && mkdir -p /tmp/keep
+            for f in $(git diff --name-only $BASE HEAD -- $D/ext $D/ins $D/data/ran-extup.txt $D/data/ran-insup.txt); do
+              if [ -f $f ] && git diff --quiet $BASE FETCH_HEAD -- $f; then cp --parents $f /tmp/keep/; fi
+            done
+            git reset -q --hard FETCH_HEAD && cp -r /tmp/keep/. .
+            BASE=$(git rev-parse HEAD)
             cp /tmp/mcap.json $D/data/mcap.json 2>/dev/null || true
             mkdir -p $D/px && cp /tmp/px/*.json $D/px/ 2>/dev/null || true
             python3 -u $D/build.py       # 그 사이 화면이 바뀌었으면 새 화면으로 다시 만든다
