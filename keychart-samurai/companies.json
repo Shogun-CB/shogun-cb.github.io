@@ -193,5 +193,6 @@
  {"k": "us:MOBI", "hq": 1, "by": "deep", "third": "opi", "name": "모비아메디컬", "img": "MOBI-card", "desc": "뇌졸중 팔 재활용 신경 자극기", "g": "바이오", "names": {}},
  {"k": "us:SENS", "by": "deep", "third": "opi", "name": "센소닉스", "img": "SENS-card", "desc": "피부 밑 1년짜리 혈당 측정기", "g": "바이오", "names": {}, "gfix": 1},
  {"k": "hk:00325", "by": "deep", "third": "opi", "half": 1, "name": "블로키", "img": "325-card", "desc": "트랜스포머·울트라맨 조립 장난감", "g": "소비", "names": {}},
- {"k": "jp:6946", "by": "seg", "third": "opi", "name": "일본아비오닉스", "img": "6946-card", "desc": "함정 표시 장비 등 방위 전자기기", "g": "그밖", "names": {"정보 시스템": "정보시스템"}}
+ {"k": "jp:6946", "by": "seg", "third": "opi", "name": "일본아비오닉스", "img": "6946-card", "desc": "함정 표시 장비 등 방위 전자기기", "g": "그밖", "names": {"정보 시스템": "정보시스템"}},
+ {"k": "us:OKTA", "by": "seg", "third": "opi", "name": "옥타", "img": "OKTA-card", "desc": "직원·고객 로그인 관리", "g": "그밖", "names": {"구독·발행 부수": "구독", "테크놀로지 서비스": "전문 서비스"}}
 ]
