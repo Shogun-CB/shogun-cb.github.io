@@ -62,7 +62,7 @@ def oi_rows(ts, a, b):
     t = re.search(r'(?s)<table[^>]*class="tinytable".*?</table>', h)
     if not t:
         raise RuntimeError("표가 없음 " + " ".join(re.sub(r"<[^>]+>", " ", h).split())[:200])
-    tx = lambda x: " ".join(html.unescape(re.sub(r"<[^>]+>", "", x)).split())
+    tx = lambda x: " ".join(html.unescape(re.sub(r"""<(?:"[^"]*"|'[^']*'|[^>"'])*>""", "", x)).split())      # 종목 칸은 태그 속성 안에 또 태그가 들어 있다
     H, R = [tx(x) for x in re.findall(r"(?s)<th[^>]*>(.*?)</th>", t[0])], []
     ix = {n: H.index(n) for n in ("X", "Filing Date", "Trade Date", "Ticker", "Insider Name", "Title", "Trade Type", "Price", "Qty", "Value")}
     num = lambda x: abs(float(re.sub(r"[^\d.]", "", x) or 0))
@@ -106,6 +106,9 @@ def oi_main():
             m[k == "S"] += v / 1e6
             if k == "P":
                 G[t][1][fd] = G[t][1].get(fd, 0) + v / 1e6
+        if R and not any(M for M, _ in G.values()) and not ex:
+            print("종목 이름을 못 읽음", ts[:3], R[0])
+            continue
         for t in ts:
             j, (M, B) = J[t], G[t]
             for k, v in M.items():
