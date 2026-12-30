@@ -3,6 +3,7 @@
   python3 keychart-samurai/draft.py us:OKTA                 주가가 크게 움직인 날, 분기 실적, 외부 지표 후보
   python3 keychart-samurai/draft.py us:NEW --px 주가.csv     아직 px/ 에 없는 회사. 한 줄에 날짜,종가
   python3 keychart-samurai/draft.py check [us:OKTA ...]     call/ 에 적힌 주가 사건의 %가 실제 주가와 맞는지 (안 적으면 전부)
+  python3 keychart-samurai/draft.py weak [us:OKTA ...]      매출 구성과 수주잔고가 부실한 회사 (안 적으면 전부)
 왜 움직였는지, 톤이 어떻게 바뀌었는지, 시장이 무엇을 기대하고 걱정하는지는 여기서 정하지 않는다. 컨콜을 읽고 직접 쓴다."""
 import json
 import re
@@ -117,10 +118,34 @@ def check(keys):
     print(f"주가 사건 {n}개 중 안 맞는 것 {bad}개")
 
 
+def weak(keys):
+    """매출 구성이 없거나, 최근 분기가 빠졌거나, 과거가 매출 기록의 절반도 안 되는 회사. 수주잔고는 그것을 그리는 회사만 본다"""
+    cnt, last = lambda v: sum(x is not None for x in v), lambda v: max((i for i, x in enumerate(v) if x is not None), default=-1)
+    n = 0
+    for c in rd("data/site.json")["cos"]:
+        if keys and c["k"] not in keys:
+            continue
+        R, T = c["rev"], []
+        L = [("매출 구성", [v for _, v in c.get("seg") or []])] + ([("수주잔고", [c.get("x") or []])] if c["third"] == "ord" else [])
+        for t, V in L:
+            if not V or t == "매출 구성" and len(V) < 2:
+                T.append(t + " 없음(사업이 하나뿐인지 확인)")
+            elif max(map(last, V)) < last(R):
+                T.append(f"{t} 최근 분기 빠짐({qn(Q0 + max(map(last, V)))}까지)")
+            elif max(map(cnt, V)) < cnt(R) * .5:
+                T.append(f"{t} 과거가 짧음({max(map(cnt, V))}/{cnt(R)}개 분기)")
+        if T:
+            n += 1
+            print(c["k"], c["name"], "|", ", ".join(T))
+    print("부실한 회사", n, "곳")
+
+
 a = sys.argv[1:]
 if not a:
     sys.exit(__doc__)
 if a[0] == "check":
     check(a[1:])
+elif a[0] == "weak":
+    weak(a[1:])
 else:
     draft(a[0], a[a.index("--px") + 1] if "--px" in a else None)
