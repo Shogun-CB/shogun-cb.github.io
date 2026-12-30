@@ -458,6 +458,11 @@ def react(e, days, am=False):
     return out
 
 
+def unsplit(r):
+    """시가총액을 잰 날 뒤로 주가가 몇 배가 됐나. 그 사이 주식 분할·병합으로 주가만 n분의 1(n배)이 됐으면 되돌린다(주식 수는 아직 옛것)."""
+    return r * round(1 / r) if r < .6 else r / round(r) if r > 1.9 else r
+
+
 def near_fx(d, cur, m=None):
     """1달러에 그 나라 돈 얼마. 유럽처럼 보고 통화(달러)와 주가 통화가 다른 회사용"""
     r = d["fx"][cur] if cur in ("SEK", "CHF", "EUR", "AUD") else {"": 1}
@@ -671,6 +676,8 @@ def info(c, d, out, root):
         shares = F["m"] / F["p"] if F.get("p") and F.get("m") else b[3] / b[4] if b and b[3] and b[4] else None
         base, off = (b[0], 0) if b else (a[0], 1)
         end = lambda j: f"{int(base[:4]) + j}{base[4:]}"
+        if b and shares and F.get("n") and F["n"][1] and b[3] and b[4] and b[4] > 0 and not .75 <= b[3] / (b[4] * shares) <= 1.33:
+            b[3] = b[4] * shares                            # 당해만 일반 회계 순이익이고 차기부터 조정 EPS 인 회사: 차기와 같은 기준으로
         mo = lambda x: int(x[:4]) * 12 + int(x[5:7])
         col = [[a[0], a[1], a[2], a[3]], [b[0], b[1], b[2], b[3]] if b else [end(1), None, None, None]]
         near = lambda e: next((q[1] for q in F.get("q") or [] if abs(mo(q[0]) - mo(e)) <= 1), None)
@@ -839,7 +846,7 @@ def company(c, d, px, inv, names, capex, today, old=None):
         out["px"] = {"d": p[0], "p": p[1], "hi": p[7]}
         if a and a.get("m") and a.get("p"):
             q = p[1] / near_fx(d, PCUR[k[:2]]) if k[:2] in ("ch", "se", "be") and fin["cur"] == "USD" else p[1]   # 주가 통화와 보고 통화가 다른 회사
-            out["px"]["cap"] = a["m"] * q / a["p"]
+            out["px"]["cap"] = a["m"] * unsplit(q / a["p"])
             e = next((y for y in a["y"] if y[5]), None)
             if e and e[4]:
                 out["px"]["eps"], out["px"]["fy"] = e[4], e[0][:7]
@@ -892,6 +899,15 @@ def caps(cos):
     except FileNotFoundError:
         return None
     use, n = {}, len(CH) ** 2 - 1
+    now = (datetime.now(KST).date() - date.fromisoformat(m["w0"])).days // 7
+    for c in cos:                                            # 마지막 값은 기본정보의 시가총액과 같게. 많이 다르면 어느 한쪽이 틀린 것이라 로그에 남긴다
+        v, x = m["s"].get(c["k"]), ((c.get("deep") or {}).get("inf") or {}).get("cap")
+        if v and x and v[1][-1]:
+            if .6 < x / v[1][-1] < 1.7:
+                if v[0] + len(v[1]) - 1 >= now - 1:
+                    v[1][-1] = x
+            else:
+                print("!! 시가총액이 다름", c["k"], "기본정보", x, "비교 차트", v[1][-1])
     for c in cos:
         L = [p for p in peers.get(c["k"], []) if p[0] in m["s"]]
         c.pop("pe", None)
@@ -1008,7 +1024,10 @@ def main():
     for k, x in read_json("info/fix.json", {}).items():      # 원자료의 연간 칸이 틀린 회사. 원자료의 직전 결산이 "was" 와 달라지면 저절로 꺼진다
         F = d["ann"].get(k)
         if k in keys and (F["y"][0][0] if F and F.get("y") else None) == x["was"]:
-            d["ann"][k] = {**(F or {}), **x["ann"]}
+            d["ann"][k] = {**(F or {}), **x.get("ann", {})}
+            for i, v in enumerate(x.get("y0") or []):       # 직전 결산의 매출·영업이익·순이익만 바로잡기
+                if v is not None:
+                    d["ann"][k]["y"] = [[*d["ann"][k]["y"][0][:i + 1], v, *d["ann"][k]["y"][0][i + 2:]], *d["ann"][k]["y"][1:]]
     names = {}
     for r in d["rows"]:
         k = f"{r[9]}:{r[1]}"

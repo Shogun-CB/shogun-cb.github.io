@@ -106,16 +106,24 @@ def main():
     f = HERE / "data/mcap.json"
     S = json.loads(f.read_text())["s"] if f.exists() else {}
     keys = sorted({k for k, v in P.items() if v} | {p[0] for v in P.values() for p in v})
-    t = build.get(build.ES)
-    i = t.index(">", t.index('<script id="payload"')) + 1
-    d = json.loads(t[i:t.index("</script>", i)])
+    d = build.load_es(set(keys))
     cap = {k: v["m"] * v["k"] for k, v in (d.get("ann") or {}).items() if v.get("m") and v.get("k") and k not in BAD}      # 원
+    for k, p in build.load_px(set(keys)).items():        # 시가총액을 잰 날 뒤로 움직인 주가만큼 맞춘다
+        v = d["ann"].get(k) or {}
+        if k in cap and v.get("p") and p[1] and k[:2] in ("us", "jp", "hk"):
+            r = build.unsplit(p[1] / v["p"])
+            if .5 < r < 2:
+                cap[k] *= r
     now = (date.today() - W0).days // 7
     done = 0
     for k in keys:
         if k in S and k in cap:
             i0, w = S[k]
             v = float(f"{cap[k] / 1e8:.4g}")
+            z = next((f for f in (10, 100, 1000, .1, .01, .001) if w[-1] and .8 < v / w[-1] / f < 1.25), 0)
+            if z:                                        # 자릿수가 틀린 채 들어간 회사는 통째로 바로잡는다
+                print("자릿수 고침", k, w[-1], v)
+                w[:] = [x and float(f"{x * z:.4g}") for x in w]
             if w[-1] and not .4 < v / w[-1] < 2.5:       # 한 번에 이만큼 달라지면 원자료 오류로 보고 둔다
                 print("안 붙임", k, w[-1], v)
                 continue
