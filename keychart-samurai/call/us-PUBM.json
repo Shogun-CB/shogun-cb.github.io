@@ -1,0 +1,106 @@
+{
+ "h": "성장은 돌아왔고, 구글 효과는 아직 0",
+ "say": [
+  {
+   "k": "구글 판결 효과",
+   "q": "새 구매자가 나타나는 것과 같고, 다른 구매자 몫을 빼앗지 않음",
+   "w": "재무책임자 스티브 판텔릭",
+   "d": "2026-12-09",
+   "u": 1,
+   "g": {
+    "t": "매출 YoY (%)",
+    "f": "l",
+    "s": "ty",
+    "a": "1Q24"
+   }
+  },
+  {
+   "k": "매출의 거의 3분의 2",
+   "q": "고부가 채널이 매출의 거의 3분의 2, 50% 넘게 증가",
+   "w": "대표 라지브 고엘",
+   "d": "2026-11-09",
+   "u": 1,
+   "g": {
+    "t": "신사업 비중 (%)",
+    "f": "l",
+    "s": "em",
+    "a": "2Q25"
+   }
+  },
+  {
+   "k": "오픈에이아이 제휴",
+   "q": "우리에게 새로운 성장 분야, 이번 제휴에 기대가 큼",
+   "w": "대표 라지브 고엘",
+   "d": "2026-11-09",
+   "u": 1,
+   "g": {
+    "t": "정치 광고 뺀 매출 (mil USD)",
+    "f": "b",
+    "s": "xp",
+    "a": "1Q25",
+    "m": 1000000
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2025-11-11",
+   43,
+   "예상 넘은 실적"
+  ],
+  [
+   "2026-02-27",
+   15,
+   "매출 전망 초과"
+  ],
+  [
+   "2026-08-07",
+   32,
+   "매출 11% 증가"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02",
+   "27년 첫 전망",
+   [
+    "매출 YoY",
+    "7%보다 상향"
+   ],
+   [
+    "정치 광고",
+    "빈자리 부각"
+   ]
+  ],
+  [
+   "2027-05",
+   "1Q27 실적",
+   [
+    "선거 없이도",
+    "9% 증가"
+   ],
+   [
+    "조정 이익",
+    "다시 적자"
+   ]
+  ],
+  [
+   "2027",
+   "구글 판결 이행",
+   [
+    "구글 광고주",
+    "새 수요 유입"
+   ],
+   [
+    "항소와",
+    "이행 지연"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 221126",
+  "StockNow 245104",
+  "https://techpolicy.press/a-deep-dive-into-the-antitrust-remedies-that-spared-googles-ad-tech-business"
+ ],
+ "memo": "12/9 판텔릭: 'that's like having a new buyer show up in the ecosystem that doesn't take away from another buyer'. 11/9: 'Nearly two-thirds of our revenue now comes from high-value channels and formats, which grew more than 50%'. 11/9: 'On OpenAI, yes, it's a new category of growth for us, and we're excited about our partnership with them'. 오픈에이아이 매출 기여 숫자는 발표 없음."
+}

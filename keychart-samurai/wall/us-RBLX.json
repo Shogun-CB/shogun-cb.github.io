@@ -1,0 +1,145 @@
+{
+ "h": "이용자와 창작자를 한꺼번에 옮기기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "게임 만드는 도구",
+   "d": "유니티, 언리얼에 이어 말로 만드는 AI 도구까지 제작은 점점 쉬워짐",
+   "g": {
+    "t": "fw",
+    "s": [
+     "글로 설명",
+     "AI가 장면 제작",
+     "게임 공개"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "친구와 창작자 묶음",
+   "d": "친구가 있어야 놀고, 이용자가 있어야 창작자가 벌어 둘을 같이 옮겨야 함",
+   "g": {
+    "t": "sv",
+    "h": 190,
+    "g": "<rect x='4' y='30' width='160' height='86' fill='#1f2b36' stroke='#FFCB05' stroke-width='3'/><text x='84' y='66' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>친구</text><text x='84' y='98' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>같은 앱에 모임</text><path d='M172 73H212M202 63l12 10-12 10' stroke='#fff' stroke-width='4' fill='none'/><rect x='220' y='30' width='160' height='86' fill='#1f2b36' stroke='#ED7D31' stroke-width='3'/><text x='300' y='66' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>창작자</text><text x='300' y='98' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>1년 1.7 bil</text><path d='M388 73H428M418 63l12 10-12 10' stroke='#fff' stroke-width='4' fill='none'/><rect x='436' y='30' width='160' height='86' fill='#1f2b36' stroke='#6FB59A' stroke-width='3'/><text x='516' y='66' fill='#6FB59A' font-size='23' font-weight='800' text-anchor='middle'>새 게임</text><text x='516' y='98' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>계속 바뀜</text><path d='M516 122V150H84V124M74 136l10-14 10 14' stroke='#8A97A3' stroke-width='4' fill='none'/><text x='300' y='178' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>재미있는 게임이 나오면 친구를 다시 부름</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "동시에 수천만 접속",
+   "d": "인기 게임 하나에 25백만 명이 동시에 들어와도 버티는 서버",
+   "g": {
+    "t": "gr",
+    "s": [
+     "하루 이용자|138백만 명",
+     "!하루 이용시간|한 명 2.7시간",
+     "기기|휴대폰·PC·게임기",
+     "이용 국가|180곳 넘음"
+    ]
+   }
+  },
+  {
+   "t": "비용 부담",
+   "c": "p",
+   "n": "어린이 안전",
+   "d": "얼굴로 나이를 확인하고 채팅을 나누는 장치. 넣은 뒤 채팅과 새 이용자가 감소",
+   "g": {
+    "t": "gr",
+    "s": [
+     "연령 확인|64%",
+     "미국|75%",
+     "!안전 소송|200건 넘음",
+     "합의비 누적|140 mil USD"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "g",
+   "n": "결제 통로",
+   "d": "결제의 절반 가까이가 애플과 구글을 거침. 직접 결제가 늘며 수수료율은 하락",
+   "g": {
+    "t": "br",
+    "h": "2025년 매출 중 앱스토어 비중 (%)",
+    "r": [
+     [
+      "애플",
+      29,
+      "29%",
+      "x"
+     ],
+     [
+      "구글",
+      15,
+      "15%",
+      "g"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "예약금과 세계 게임 콘텐츠 시장",
+   "u": "bil USD",
+   "v": [
+    [
+     2019,
+     0.69
+    ],
+    [
+     2020,
+     1.88
+    ],
+    [
+     2021,
+     2.73
+    ],
+    [
+     2022,
+     2.87
+    ],
+    [
+     2023,
+     3.52
+    ],
+    [
+     2024,
+     4.37
+    ],
+    [
+     2025,
+     6.79
+    ],
+    [
+     2026,
+     7.0,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    20,
+    12
+   ],
+   "ref": [
+    [
+     18,
+     "시장의 10%",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "로블록스 주주 서한 1Q26·3Q26",
+  "로블록스 연간보고서 2025(10-K)",
+  "StockNow news 1636783"
+ ],
+ "memo": "시장의 10%는 회사 목표. 25년 10월 주주 서한의 세계 게임 콘텐츠 시장 180 bil USD 로 계산해 18. 게임별 최고 동시접속은 보도·집계 사이트 숫자."
+}

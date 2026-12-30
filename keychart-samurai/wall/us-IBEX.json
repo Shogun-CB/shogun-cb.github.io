@@ -1,0 +1,208 @@
+{
+ "h": "시작은 쉽고, 큰 고객 물량을 지키기는 어려움",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "전화 상담 센터",
+   "d": "사람과 전화가 있으면 시작 가능, 세계 곳곳에 업체 다수",
+   "g": {
+    "t": "nt",
+    "c": "상담|대행",
+    "s": [
+     "콘센트릭스",
+     "텔레퍼포먼스",
+     "태스크유에스",
+     "티티이씨",
+     "알로리카"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "나란히 비교받는 성적",
+   "d": "고객 대부분이 여러 대행사를 함께 쓰며 성적이 좋은 곳에 물량을 더 줌",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<text x='150' y='24' fill='#8A97A3' font-size='23' font-weight='800' text-anchor='middle'>기존 대행사</text><text x='450' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>아이벡스</text><circle cx='70' cy='66' r='17' fill='#f1c9a5'/><path d='M44 114 q0 -28 26 -28 q26 0 26 28 Z' fill='#5b6b78'/><path d='M51 64 a19 19 0 0 1 38 0' fill='none' stroke='#fff' stroke-width='4'/><rect x='47' y='62' width='7' height='13' rx='3' fill='#fff'/><path d='M51 75 q2 9 12 9' fill='none' stroke='#fff' stroke-width='3'/><circle cx='150' cy='66' r='17' fill='#f1c9a5'/><path d='M124 114 q0 -28 26 -28 q26 0 26 28 Z' fill='#5b6b78'/><path d='M131 64 a19 19 0 0 1 38 0' fill='none' stroke='#fff' stroke-width='4'/><rect x='127' y='62' width='7' height='13' rx='3' fill='#fff'/><path d='M131 75 q2 9 12 9' fill='none' stroke='#fff' stroke-width='3'/><circle cx='230' cy='66' r='17' fill='#f1c9a5'/><path d='M204 114 q0 -28 26 -28 q26 0 26 28 Z' fill='#5b6b78'/><path d='M211 64 a19 19 0 0 1 38 0' fill='none' stroke='#fff' stroke-width='4'/><rect x='207' y='62' width='7' height='13' rx='3' fill='#fff'/><path d='M211 75 q2 9 12 9' fill='none' stroke='#fff' stroke-width='3'/><circle cx='370' cy='66' r='17' fill='#f1c9a5'/><path d='M344 114 q0 -28 26 -28 q26 0 26 28 Z' fill='#FFCB05'/><path d='M351 64 a19 19 0 0 1 38 0' fill='none' stroke='#fff' stroke-width='4'/><rect x='347' y='62' width='7' height='13' rx='3' fill='#fff'/><path d='M351 75 q2 9 12 9' fill='none' stroke='#fff' stroke-width='3'/><circle cx='450' cy='66' r='17' fill='#f1c9a5'/><path d='M424 114 q0 -28 26 -28 q26 0 26 28 Z' fill='#FFCB05'/><path d='M431 64 a19 19 0 0 1 38 0' fill='none' stroke='#fff' stroke-width='4'/><rect x='427' y='62' width='7' height='13' rx='3' fill='#fff'/><path d='M431 75 q2 9 12 9' fill='none' stroke='#fff' stroke-width='3'/><circle cx='530' cy='66' r='17' fill='#f1c9a5'/><path d='M504 114 q0 -28 26 -28 q26 0 26 28 Z' fill='#FFCB05'/><path d='M511 64 a19 19 0 0 1 38 0' fill='none' stroke='#fff' stroke-width='4'/><rect x='507' y='62' width='7' height='13' rx='3' fill='#fff'/><path d='M511 75 q2 9 12 9' fill='none' stroke='#fff' stroke-width='3'/><path d='M262 90 H330' stroke='#ED7D31' stroke-width='7'/><path d='M326 78 L346 90 L326 102 Z' fill='#ED7D31'/><text x='150' y='146' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='middle'>같은 문의를 나눠 받음</text><text x='450' y='146' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>해결률·만족도로 비교</text><text x='300' y='184' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>성적이 좋은 쪽으로 상담 물량 이동</text>"
+   }
+  },
+  {
+   "t": "중간 장벽",
+   "c": "y",
+   "n": "해외 센터와 교육",
+   "d": "필리핀·파키스탄 등 6개국 30개 센터를 26년 6월 말 운영",
+   "g": {
+    "t": "ln",
+    "h": "미국 밖 센터 매출",
+    "u": "mil USD",
+    "x": [
+     "3Q22",
+     "4Q22",
+     "1Q23",
+     "2Q23",
+     "3Q23",
+     "4Q23",
+     "1Q24",
+     "2Q24",
+     "3Q24",
+     "4Q24",
+     "1Q25",
+     "2Q25",
+     "3Q25",
+     "4Q25",
+     "1Q26",
+     "2Q26",
+     "3Q26"
+    ],
+    "L": [
+     [
+      "아시아",
+      [
+       51,
+       59,
+       56,
+       55,
+       57,
+       65,
+       61,
+       62,
+       64,
+       74,
+       72,
+       72,
+       77,
+       86,
+       82,
+       82,
+       87
+      ],
+      "b"
+     ],
+     [
+      "중남미",
+      [
+       38,
+       43,
+       38,
+       37,
+       36,
+       38,
+       35,
+       35,
+       34,
+       36,
+       35,
+       35,
+       37,
+       39,
+       36,
+       35,
+       36
+      ],
+      "g"
+     ]
+    ],
+    "z": 1
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "b",
+   "n": "의료·결제 보안",
+   "d": "환자 정보와 카드 정보를 다루려면 보안 인증과 교육을 통과",
+   "g": {
+    "t": "fw",
+    "s": [
+     "보안|인증",
+     "상담원|전문 교육",
+     "!환자·카드|정보 상담"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "쉬운 문의 처리",
+   "d": "배송 조회나 예약 변경은 AI가 바로 답해 사람 수가 덜 중요해짐",
+   "g": {
+    "t": "fw",
+    "s": [
+     "배송 조회|예약 변경",
+     "AI가|바로 답변",
+     "!사람 통화|감소"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "연매출과 콘센트릭스 매출",
+   "u": "bil USD",
+   "v": [
+    [
+     2018,
+     0.34
+    ],
+    [
+     2019,
+     0.37
+    ],
+    [
+     2020,
+     0.41
+    ],
+    [
+     2021,
+     0.44
+    ],
+    [
+     2022,
+     0.49
+    ],
+    [
+     2023,
+     0.52
+    ],
+    [
+     2024,
+     0.51
+    ],
+    [
+     2025,
+     0.56
+    ],
+    [
+     2026,
+     0.64
+    ],
+    [
+     2027,
+     0.73,
+     1
+    ]
+   ],
+   "to": 2040,
+   "gr": [
+    14,
+    10
+   ],
+   "ref": [
+    [
+     9.8,
+     "콘센트릭스 매출",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "아이벡스 2026년 연간 보고서",
+  "아이벡스 실적 콜 2025~2026년"
+ ],
+ "memo": "2027은 회사 전망 가운데 값, 6월 결산. 성장선 14%와 10%는 단순 계산이고 예상이 아님."
+}

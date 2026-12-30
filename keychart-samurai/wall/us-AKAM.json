@@ -1,0 +1,225 @@
+{
+ "h": "거점 4,000개를 새로 까는 데 걸리는 시간",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "영상·파일 전송",
+   "d": "값으로 고르는 상품이라 큰 고객이 쉽게 나눠 쓰거나 직접 만듦",
+   "g": {
+    "t": "ln",
+    "h": "전송 매출, 아카마이",
+    "u": "mil USD",
+    "x": [
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "L": [
+     [
+      "전송",
+      [
+       1873,
+       1669,
+       1542,
+       1318,
+       1257
+      ],
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "도시마다 놓인 서버",
+   "d": "통신사 건물 수천 곳과 하나씩 계약해 얻은 자리",
+   "g": {
+    "t": "sv",
+    "h": 190,
+    "g": "<text x='120' y='26' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>보통 클라우드</text><text x='455' y='26' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>아카마이</text><rect x='8' y='38' width='226' height='108' rx='0' fill='#161d25' stroke='#8A97A3' stroke-width='2'/><rect x='316' y='34' width='276' height='112' rx='0' fill='#161d25' stroke='#FFCB05' stroke-width='2'/><rect x='88' y='66' width='66' height='52' rx='0' fill='#5B9BD5' stroke='none' stroke-width='2'/><circle cx='340' cy='58' r='8' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='388' cy='44' r='8' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='436' cy='62' r='8' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='484' cy='46' r='8' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='532' cy='60' r='8' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='572' cy='92' r='8' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='360' cy='98' r='8' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='412' cy='108' r='8' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='468' cy='98' r='8' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='520' cy='114' r='8' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='338' cy='130' r='8' fill='#FFCB05' stroke='none' stroke-width='2'/><circle cx='560' cy='134' r='8' fill='#FFCB05' stroke='none' stroke-width='2'/><text x='120' y='176' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>큰 데이터센터 몇 곳</text><text x='455' y='176' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>130개국 4,000곳</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "은행·쇼핑몰 앞단",
+   "d": "이미 모든 방문자가 지나가는 자리라 보안을 바꾸면 사이트 전체를 다시 점검",
+   "g": {
+    "t": "nt",
+    "c": "은행 웹사이트|아카마이 통과",
+    "s": [
+     "화면 전송",
+     "!공격 차단",
+     "가짜 접속 차단",
+     "프로그램 통로 보안"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "g",
+   "n": "전기와 자리",
+   "d": "27년에 쓸 데이터센터 자리가 모자라 새 고객을 거절할 정도",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2026.73,
+      "26년 9월",
+      "앤트로픽 계약",
+      0
+     ],
+     [
+      2027.6,
+      "27년 하반기",
+      "일부 가동",
+      0
+     ],
+     [
+      2028.95,
+      "28년 말",
+      "전부 가동",
+      1
+     ]
+    ],
+    "b": [
+     [
+      2026.73,
+      2028.95,
+      "설비 확보·설치",
+      "g"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "y",
+   "n": "대형 전용 계약",
+   "d": "한 고객만 쓰는 설비는 다른 클라우드 회사도 지을 수 있음",
+   "g": {
+    "t": "fw",
+    "s": [
+     "AI 회사가 물량 제시",
+     "여러 클라우드와 협상",
+     "!값과 납기로 결정"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "해외 매출 비중, 아카마이",
+   "u": "%",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "해외",
+     [
+      38,
+      41,
+      44,
+      47,
+      47,
+      48,
+      48,
+      49
+     ]
+    ]
+   ],
+   "s": "여러 나라에 깔린 망이 만든 매출"
+  },
+  {
+   "t": "rw",
+   "h": "아카마이 매출과 회사 전망",
+   "u": "bil USD",
+   "v": [
+    [
+     2016,
+     2.3
+    ],
+    [
+     2017,
+     2.5
+    ],
+    [
+     2018,
+     2.7
+    ],
+    [
+     2019,
+     2.9
+    ],
+    [
+     2020,
+     3.2
+    ],
+    [
+     2021,
+     3.5
+    ],
+    [
+     2022,
+     3.6
+    ],
+    [
+     2023,
+     3.8
+    ],
+    [
+     2024,
+     4.0
+    ],
+    [
+     2025,
+     4.2
+    ],
+    [
+     2026,
+     4.5,
+     1
+    ]
+   ],
+   "to": 2032,
+   "gr": [
+    20,
+    8
+   ],
+   "ref": [
+    [
+     7,
+     "28년 회사 전망",
+     "y"
+    ],
+    [
+     3,
+     "클라우드플레어 26년",
+     "x"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "StockNow 221101",
+  "StockNow 242639",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001086222.json"
+ ],
+ "memo": "거점 수·나라 수는 26-11 컨콜 표현. 약 100MW 는 95~105MW 의 가운데. 전송 매출은 2025년까지 옛 분류. 27년 자리 부족은 12-01 콘퍼런스에서 재무책임자가 한 말."
+}
