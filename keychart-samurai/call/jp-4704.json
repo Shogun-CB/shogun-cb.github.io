@@ -1,0 +1,116 @@
+{
+ "h": "ARR은 회복, 목표와 이익 약속은 후퇴",
+ "say": [
+  {
+   "k": "15% 목표는 불확실",
+   "q": "두 자릿수를 지향하지만 15%가 될지는 말할 수 없음",
+   "p": [
+    "2026-02-18",
+    "26년 ARR 15% 증가가 목표"
+   ],
+   "w": "2월 운영책임자, 8월 재무책임자",
+   "d": "2026-08-13",
+   "r": -15,
+   "u": 0,
+   "g": {
+    "t": "기업용 ARR YoY (%)",
+    "f": "l",
+    "s": "eay",
+    "a": "3Q24"
+   }
+  },
+  {
+   "k": "3년 계획 발표 중단",
+   "q": "3년 뒤를 예상하기 매우 어려워 1년 전망만 제시",
+   "p": [
+    "2026-05-14",
+    "이익률을 해마다 조금씩 올릴 계획"
+   ],
+   "w": "5월 운영책임자, 11월 재무책임자",
+   "d": "2026-11-12",
+   "u": 0,
+   "g": {
+    "t": "OPM (%)",
+    "f": "l",
+    "s": "omp",
+    "a": "1Q23"
+   }
+  },
+  {
+   "k": "옛 제품 감소 지속",
+   "q": "비전원은 늘지만 옛 사업은 줄고, 감소는 계속될 것",
+   "w": "재무책임자 네기 마헨드라",
+   "d": "2026-11-12",
+   "r": 8,
+   "u": 0,
+   "g": {
+    "t": "비전원 ARR YoY (%)",
+    "f": "l",
+    "s": "v1a",
+    "a": "2Q25"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-04-16",
+   10,
+   "앤트로픽 제휴"
+  ],
+  [
+   "2026-08-14",
+   -15,
+   "이익 전망 하향"
+  ],
+  [
+   "2026-11-13",
+   8,
+   "ARR 회복"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02",
+   "4Q26 실적",
+   [
+    "기업용 ARR",
+    "10% 도달"
+   ],
+   [
+    "감원 비용에",
+    "이익 미달"
+   ]
+  ],
+  [
+   "2027-02",
+   "27년 전망",
+   [
+    "OPM 20%대",
+    "복귀 제시"
+   ],
+   [
+    "AI 투자 지속",
+    "이익 정체"
+   ]
+  ],
+  [
+   "2027-08",
+   "2Q27 실적",
+   [
+    "비용 급증 뒤",
+    "이익 반등"
+   ],
+   [
+    "엔 효과 끝",
+    "매출 둔화"
+   ]
+  ]
+ ],
+ "src": [
+  "https://www.roic.ai/quote/4704.T/transcripts/2026-year/2-quarter",
+  "https://www.roic.ai/quote/4704.T/transcripts/2026-year/3-quarter",
+  "https://www.roic.ai/quote/4704.T/transcripts/2025-year/4-quarter",
+  "https://www.roic.ai/quote/4704.T/transcripts/2026-year/1-quarter"
+ ],
+ "memo": "8/13 Negi 'what we are saying is that we would like to aim for double digit ... we cannot say whether it's going to be 15% or not'. 2/18 Simzer 'We are targeting 15% year-over-year growth in ARR for 2026'(기업용). 11/12 Negi 'it's very difficult to forecast what's going to happen in three years', 'we are going to provide you with a single-year guidance'. 5/14 Simzer 'it is our intention to gradually increase the operating margin over time'. 11/12 Negi 'Because the Vision One is growing, but the legacy businesses are declining. This legacy is going to continue declining'. 6월 5일 +7%, 10월 22일 +9%, 12월 11일 -7%는 이유를 적은 기사를 못 찾아 뺌."
+}
