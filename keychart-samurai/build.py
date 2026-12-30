@@ -866,7 +866,7 @@ def company(c, d, px, inv, names, capex, today, old=None):
             out["deep"]["ext"] = {x: v for x, v in json.loads((HERE / f"ext/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo", "mo")}
         for z in ("seen", "ins"):   # 소식별 주가 반영 정도, 경영진 매매(insup.py)
             if (HERE / f"{z}/{k.replace(':', '-')}.json").exists():
-                out["deep"][z] = {x: v for x, v in json.loads((HERE / f"{z}/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo", "cik", "err") and (x != "f" or z == "seen")}
+                out["deep"][z] = {x: v for x, v in json.loads((HERE / f"{z}/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("memo", "cik", "err", "pd") and (x != "src" or z == "ins") and (x != "f" or z == "seen")}
         if "f" in out["deep"].get("seen", {}):
             out["deep"]["seen"] = seen_rows(k, out["deep"]["seen"]["f"])
         if (HERE / f"tone/{k.replace(':', '-')}.json").exists():   # 컨콜 여러 분기를 이어 읽은 칸(말 바뀜, 전망 대 실제)
