@@ -78,6 +78,38 @@ def seen_rows(k, F):
     return {"r": R + [{**x, "fw": 1} for x in F], "s": "거래소 종가"}
 
 
+def px_days(k):
+    """px/ 에 줄여 둔 주가를 [날짜, 종가] 로 편다"""
+    p, L, a, b = read_json("px/" + k.replace(":", "-") + ".json", {}), [], 0, 0
+    for x, y in zip(p.get("d", []), p.get("c", [])):
+        a, b = a + x, b + y
+        L.append([(date(1970, 1, 1) + timedelta(days=a)).isoformat(), b / p["s"]])
+    return L
+
+
+def day_move(P, d):
+    """d 또는 그 뒤 첫 거래일의 주가 변화(%)"""
+    i = next((i for i, p in enumerate(P) if p[0] >= d), 0)
+    return (P[i][1] / P[i - 1][1] - 1) * 100 if i and P[i - 1][1] else None
+
+
+def issue(k):
+    """최근 이슈(issue/회사.json). 그날 주가와 주가 차트는 여기서 채워 날마다 새로워진다."""
+    w, P = read_json("issue/" + k.replace(":", "-") + ".json", None), px_days(k)
+    if not w:
+        return None
+    for x in w["x"]:
+        if x.get("e") and P:
+            r = day_move(P, x.pop("e"))
+            if r and abs(r) >= 3:
+                x["r"] = int(abs(r) + .5) * (1 if r > 0 else -1)
+        g = x["g"]
+        if g["f"] == "p":
+            g["P"] = [[d, float(f"{v:.5g}")] for d, v in P if d >= g.get("a", (datetime.now(KST).date() - timedelta(days=180)).isoformat())]
+            g["K"] = [[*q, int((day_move(P, q[0]) or 0) + 100.5) - 100] for q in g.pop("k", [])]
+    return {z: w[z] for z in ("h", "d", "x")}
+
+
 def read_json(p, default):
     p = HERE / p
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
@@ -903,6 +935,8 @@ def company(c, d, px, inv, names, capex, today, old=None):
             out["deep"]["tone"] = {x: v for x, v in json.loads((HERE / f"tone/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo")}
         if (HERE / f"call/{k.replace(':', '-')}.json").exists():   # 최근 컨콜 핵심 발언, 다음에 확인할 기대와 걱정
             out["deep"]["call"] = {x: v for x, v in json.loads((HERE / f"call/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo")}
+        if (w := issue(k)):                # 최근 이슈
+            out["deep"]["issue"] = w
         if (HERE / f"mk1/{k.replace(':', '-')}.json").exists():   # 시장이 보는 지표 하나와 그 10년
             out["deep"]["mk1"] = {x: v for x, v in json.loads((HERE / f"mk1/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x != "src"}
         if (HERE / f"base/{k.replace(':', '-')}.json").exists():   # 사업의 핵심·경쟁·성장 방향

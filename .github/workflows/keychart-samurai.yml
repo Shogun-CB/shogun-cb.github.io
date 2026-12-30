@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["keychart-samurai/build.py", "keychart-samurai/template.html", "keychart-samurai/companies.json", "keychart-samurai/deep/**", "keychart-samurai/eye/**", "keychart-samurai/base/**", "keychart-samurai/key.js", "keychart-samurai/story/**", "keychart-samurai/hist/**", "keychart-samurai/root/**", "keychart-samurai/info/**", "keychart-samurai/ev/**", "keychart-samurai/moat/**", "keychart-samurai/mk1/**", "keychart-samurai/path/**", "keychart-samurai/tw/**", "keychart-samurai/wall/**", "keychart-samurai/ext/**", "keychart-samurai/tone/**", "keychart-samurai/seen/**", "keychart-samurai/ins/**", "keychart-samurai/insup.py", "keychart-samurai/call/**", "keychart-samurai/mcap.py", "keychart-samurai/mcap/**", "keychart-samurai/extup.py", "keychart-samurai/px.py", ".github/workflows/keychart-samurai.yml"]
+    paths: ["keychart-samurai/build.py", "keychart-samurai/template.html", "keychart-samurai/companies.json", "keychart-samurai/deep/**", "keychart-samurai/eye/**", "keychart-samurai/base/**", "keychart-samurai/key.js", "keychart-samurai/story/**", "keychart-samurai/hist/**", "keychart-samurai/root/**", "keychart-samurai/info/**", "keychart-samurai/ev/**", "keychart-samurai/moat/**", "keychart-samurai/mk1/**", "keychart-samurai/path/**", "keychart-samurai/tw/**", "keychart-samurai/wall/**", "keychart-samurai/ext/**", "keychart-samurai/tone/**", "keychart-samurai/seen/**", "keychart-samurai/issue/**", "keychart-samurai/ins/**", "keychart-samurai/insup.py", "keychart-samurai/call/**", "keychart-samurai/mcap.py", "keychart-samurai/mcap/**", "keychart-samurai/extup.py", "keychart-samurai/px.py", ".github/workflows/keychart-samurai.yml"]
 permissions:
   contents: write
 concurrency:
@@ -39,6 +39,9 @@ jobs:
         continue-on-error: true
         timeout-minutes: 7
         run: python3 -u keychart-samurai/px.py
+      - name: 최근 이슈를 다시 쓸 회사
+        continue-on-error: true
+        run: python3 keychart-samurai/issue.py todo
       - name: 목록에 쓰는 작은 사진
         continue-on-error: true
         timeout-minutes: 3
