@@ -99,7 +99,7 @@ def oi_main():
             if t not in G or (t, td, k, pr, q) in dup:           # 같은 거래를 여러 사람이 함께 신고한 것은 한 번만
                 continue
             dup.add((t, td, k, pr, q))
-            if t != "ANET" and (ro.strip() == "10%" or FUND.search(nm)):
+            if t != "ANET" and (("10%" in ro and not re.search(r"Dir|CEO|CFO|COO|CTO|Pres|Chair|Officer|VP|GC|Founder", ro)) or FUND.search(nm)):
                 ex.add(t)
                 continue
             m = G[t][0].setdefault(fd[:7], [0, 0])

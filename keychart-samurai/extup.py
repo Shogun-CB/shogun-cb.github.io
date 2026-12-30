@@ -158,7 +158,7 @@ def own(code):
         v = re.search(r"売上高 (\d+\.\d) \d+\.\d \d+\.\d", h)
         y, k = int(m[1]), int(m[2])
         out[f"{y - (k >= 9)}-{k:02d}"] = [float(v[1]), 100.0]
-    elif code == "4680":                      # 라운드원 일본 매출, 백만 엔
+    elif code == "4680":                      # 라운드원 일본 매출. 공시는 백만 엔, 여기는 엔
         from pypdf import PdfReader
         h = get("https://www.round1-group.co.jp/ir/financial-affairs/sales").decode("utf-8", "ignore")
         for u in re.findall(r'href="([^"]+uriage[^"]*\.pdf)"', h)[:2]:
@@ -166,7 +166,7 @@ def own(code):
             m = re.search(r"（(\d{4}) ?年 ?[3３] ?月期） ?(\d+) ?月の売上", x)
             v = re.search(r"総売上 ?([\d,]+) ?[+＋△-]", x)
             y, k = int(m[1]), int(m[2])
-            out[f"{y - (k >= 4)}-{k:02d}"] = [float(v[1].replace(",", "")), None]
+            out[f"{y - (k >= 4)}-{k:02d}"] = [float(v[1].replace(",", "")) * 1e6, None]
     return out
 
 
