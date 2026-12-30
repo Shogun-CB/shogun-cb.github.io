@@ -358,7 +358,7 @@ def deep(c, out, pts, d, inv, px, capex, today, old=None):
 
     def table(kind, name):
         z = d[kind][k]
-        return line(z["pts"], next(i for i, x in enumerate(z["names"]) if x == name or x.startswith(name + "(")) + 1, N)
+        return line(z["pts"], min((x != name, i) for i, x in enumerate(z["names"]) if x == name or x.startswith(name + "("))[1] + 1, N)
 
     def gm():
         a, g = [None] * N, d["fin"][k]["gpm"]                 # 글자 하나 = 0.5%p 단위
