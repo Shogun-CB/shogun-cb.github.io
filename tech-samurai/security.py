@@ -741,8 +741,7 @@ def kr(d):
 def jpcert(d):
     """분기 보고서의 '카테고리별 인시던트 건수' 표에서 'Web サイト改ざん' 줄(석 달, 합계)을 읽는다.
     석 달을 더해 합계와 같고 표의 달 이름이 그 분기와 맞을 때만 넣는다. 보고서는 분기가 끝나고 2~6주 뒤에 나온다"""
-    import re, unicodedata, urllib.parse
-    from pypdf import PdfReader
+    import re, subprocess, tempfile, unicodedata, urllib.parse
     o = d.get("jpcert") or {"x": [], "v": []}
     B, urls = "https://www.jpcert.or.jp", None
     while True:
@@ -763,7 +762,9 @@ def jpcert(d):
                 raise RuntimeError("보고서 목록이 %d개뿐" % len(urls))
         if (y, m) not in urls:
             wait("jpcert", q, 50); break
-        t = " ".join(g.extract_text() or "" for g in PdfReader(io.BytesIO(get(urls[y, m], headers=BR, timeout=90, tries=3))).pages[:20])
+        with tempfile.NamedTemporaryFile(suffix=".pdf") as f:      # pypdf 는 24년 2분기부터의 보고서에서 일본어를 못 읽는다
+            f.write(get(urls[y, m], headers=BR, timeout=90, tries=3)); f.flush()
+            t = subprocess.run(["pdftotext", "-layout", "-l", "20", f.name, "-"], capture_output=True, text=True, check=True).stdout
         t = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", t))
         r = None
         for f in re.finditer(r"Web ?サイト改ざん ([\d,]+) ([\d,]+) ([\d,]+) ([\d,]+)", t):
@@ -772,7 +773,7 @@ def jpcert(d):
             if sum(n[:3]) == n[3] and h and [int(v) for v in h[-1]] == [m, m + 1, m + 2]:
                 r = n[:3]; break
         if not r:
-            raise RuntimeError("%s 표를 못 읽음: %s" % (q, urls[y, m]))
+            raise RuntimeError("%s 표를 못 읽음: %s %r" % (q, urls[y, m], t[max(0, t.find("DoS/DDoS") - 300):][:330]))
         print("jpcert", q, r, flush=True)
         o["x"] += ["%d-%02d" % (y, m + i) for i in range(3)]; o["v"] += r
     d["jpcert"] = o
