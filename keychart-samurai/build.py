@@ -1109,7 +1109,7 @@ def guide(k, src, pts):
     if h.get("off"):
         return None
     if h.get("q"):                       # 다음 분기 전망만 내는 회사: {"4Q26": [전망, 실제], ...}
-        return {"m": h["m"], "u": h.get("u"), "keep": h.get("keep"), "q": h["q"]}
+        return {"m": h["m"], "u": h.get("u"), "keep": h.get("keep"), "nt": h.get("nt"), "q": h["q"]}
     s, R = {f: dict(v) for f, v in (src.get(k) or {}).items() if f[0] != "_"}, dict((src.get(k) or {}).get("_r") or {})
     for f, v in (h.get("fy") or {}).items():
         s[f] = {**s.get(f, {}), **v}
@@ -1160,7 +1160,7 @@ def guide(k, src, pts):
         out += it
     if len(m) == 2 and out and all(x[4] is None for x in out if x[0] == out[-1][0] and x[2] != "a"):    # 영업이익 전망을 안 내는 회사는 매출만
         m, out = m[:1], [x[:4] for x in out]
-    return {"m": m, "u": h.get("u"), "keep": h.get("keep"), "c": out} if sum(x[2] != "a" for x in out) > 1 else None
+    return {"m": m, "u": h.get("u"), "keep": h.get("keep"), "nt": h.get("nt"), "c": out} if sum(x[2] != "a" for x in out) > 1 else None
 
 
 def ql4(day):
