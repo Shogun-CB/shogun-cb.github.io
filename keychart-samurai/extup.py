@@ -244,7 +244,7 @@ def quarter():
                     FD[code] = {m: sum(v) / len(v) for m, v in D.items()}
                 for m, v in FD[code].items():
                     w = FD[code].get(f"{int(m[:4]) - 1}{m[4:]}")
-                    if w and m >= "2021-01":
+                    if w and m >= j.get("lo", "2021-01"):        # lo: 이 달부터만 그림
                         j["mo"][m] = [round(v, 3), round(w, 3)]
         except Exception as e:
             print("못 받음", p.name, repr(e)[:150])
