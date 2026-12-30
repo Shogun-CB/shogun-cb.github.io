@@ -1,0 +1,123 @@
+{
+ "h": "석 달 새 33% 상승, 어벤저스 흥행",
+ "d": "2026-12-31",
+ "x": [
+  {
+   "k": "석 달 새 33% 상승",
+   "q": "10월부터 오르다 11월 실적 다음 날 목표가 상향 10곳. 21년 고점보다는 33% 낮음",
+   "d": "2026-12-24",
+   "e": "2026-12-24",
+   "u": 1,
+   "g": {
+    "t": "주가 (USD)",
+    "f": "p",
+    "a": "2026-09-01",
+    "k": [
+     [
+      "2026-11-04",
+      "미디어주 동반 상승"
+     ],
+     [
+      "2026-11-18",
+      "목표가 줄상향"
+     ],
+     [
+      "2026-12-18",
+      "어벤저스 개봉"
+     ]
+    ]
+   }
+  },
+  {
+   "k": "어벤저스 흥행 2위 출발",
+   "q": "개봉 주말은 엔드게임 다음, 두 주 누적 1.5 bil USD. 미국 둘째 주말은 68% 감소",
+   "d": "2026-12-28",
+   "u": 1,
+   "g": {
+    "t": "",
+    "f": "w",
+    "w": "br",
+    "h": "세계 개봉 주말 흥행 (mil USD)",
+    "r": [
+     [
+      "엔드게임, 19년",
+      1200,
+      "1,200",
+      "b"
+     ],
+     [
+      "둠스데이, 26년",
+      975,
+      "975",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "k": "홍콩·상하이 파크 부진",
+   "q": "해외 파크 영업이익이 두 분기 연속 1년 전보다 감소. 회사는 27.9기에도 이어진다고 예상",
+   "d": "2026-11-17",
+   "e": "2026-11-17",
+   "u": 0,
+   "g": {
+    "t": "해외 파크 영업이익 (mil USD)",
+    "f": "b",
+    "y": [
+     [
+      "1Q24",
+      292
+     ],
+     [
+      "2Q24",
+      435
+     ],
+     [
+      "3Q24",
+      299
+     ],
+     [
+      "4Q24",
+      420
+     ],
+     [
+      "1Q25",
+      225
+     ],
+     [
+      "2Q25",
+      422
+     ],
+     [
+      "3Q25",
+      375
+     ],
+     [
+      "4Q25",
+      428
+     ],
+     [
+      "1Q26",
+      227
+     ],
+     [
+      "2Q26",
+      369
+     ],
+     [
+      "3Q26",
+      347
+     ]
+    ]
+   }
+  }
+ ],
+ "src": [
+  "https://247wallst.com/investing/2026/11/26/disney-stock-just-closed-at-its-highest-level-since-april-2022/",
+  "https://www.globalbankingandfinance.com/walt-disney-dis-rises-2026-11-04/",
+  "https://www.khaleejtimes.com/entertainment/avengers-doomsday-worldwide-box-office-15-billion-christmas",
+  "https://au.variety.com/2026/film/news/avengers-doomsday-global-box-office-opening-second-biggest-43880/",
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm",
+  "https://www.spokesman.com/stories/2026/feb/02/disney-shares-slump-as-its-theme-parks-see-fewer-i/"
+ ]
+}

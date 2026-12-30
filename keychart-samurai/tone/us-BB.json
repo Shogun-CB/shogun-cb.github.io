@@ -1,0 +1,113 @@
+{
+ "h": "큐닉스 매출, 전망을 11분기 내리 넘김",
+ "x": [
+  {
+   "k": "over",
+   "h": "큐닉스 분기 매출, 회사 전망과 실제",
+   "un": "mil USD",
+   "r": [
+    [
+     "2Q24",
+     50,
+     53.2
+    ],
+    [
+     "3Q24",
+     52,
+     54.7
+    ],
+    [
+     "4Q24",
+     58,
+     62.3
+    ],
+    [
+     "1Q25",
+     62.5,
+     65.8
+    ],
+    [
+     "2Q25",
+     53,
+     57.5
+    ],
+    [
+     "3Q25",
+     57.5,
+     63.1
+    ],
+    [
+     "4Q25",
+     68,
+     68.7
+    ],
+    [
+     "1Q26",
+     74,
+     78.7
+    ],
+    [
+     "2Q26",
+     62,
+     72.3
+    ],
+    [
+     "3Q26",
+     72.5,
+     80.3
+    ],
+    [
+     "4Q26",
+     85,
+     92.7
+    ],
+    [
+     "1Q27",
+     87,
+     null
+    ]
+   ],
+   "nt": "전망은 석 달 전 회사가 낸 범위의 가운데 값",
+   "s": "회사 실적 발표문",
+   "z": "다음 전망"
+  },
+  {
+   "k": "stair",
+   "h": "27년 2월 결산 영업현금흐름 전망",
+   "un": "mil USD",
+   "r": [
+    [
+     "4월",
+     100,
+     "첫 전망"
+    ],
+    [
+     "9월",
+     115,
+     "상향"
+    ],
+    [
+     "12월",
+     107,
+     "하향"
+    ]
+   ],
+   "nt": "매출과 이익 전망은 올렸지만 현금 전망만 낮춤",
+   "s": "회사 실적 발표문"
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000164/q3fy27ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000112/q2fy27ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000071/q1fy27ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000029/q4fy26ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023525000196/q3fy26ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023525000173/q2fy26ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023525000127/q1fy26ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023525000065/q4fy25ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023524000152/q3fy25ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023524000121/q2fy25ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023524000092/q1fy25ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023524000053/q4fy24ex-991.htm"
+ ]
+}

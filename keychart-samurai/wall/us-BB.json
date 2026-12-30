@@ -1,0 +1,147 @@
+{
+ "h": "완성차가 큐닉스를 쉽게 못 바꾸는 이유",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "운영체제 만들기",
+   "d": "리눅스는 누구나 받아 고쳐 쓰는 공개 프로그램",
+   "g": {
+    "t": "fw",
+    "s": [
+     "리눅스|공짜로 받음",
+     "완성차가|직접 개발",
+     "안전 기능엔|추가 검증"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "안전 인증 구조",
+   "d": "핵심부가 작고 인증을 먼저 받아, 고객 차에 얹어도 인증이 유효",
+   "g": {
+    "t": "sv",
+    "h": 164,
+    "g": "<rect x='4' y='6' width='282' height='150' fill='#1d2731' stroke='#8A97A3' stroke-width='2'/><rect x='314' y='6' width='282' height='150' fill='#1d2731' stroke='#ED7D31' stroke-width='3'/><text x='145' y='36' fill='#8A97A3' font-size='24' font-weight='800' text-anchor='middle'>리눅스</text><rect x='20' y='50' width='250' height='92' fill='#33414d'/><text x='145' y='80' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>주행 보조·화면·음악</text><text x='145' y='108' fill='#C5CED6' font-size='22' font-weight='700' text-anchor='middle'>핵심부 하나에 모두 연결</text><text x='145' y='134' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>바뀔 때마다 다시 증명</text><text x='455' y='36' fill='#ED7D31' font-size='24' font-weight='800' text-anchor='middle'>큐닉스</text><rect x='330' y='50' width='78' height='50' fill='#2a3642' stroke='#ED7D31' stroke-width='2'/><text x='369' y='82' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>제동</text><rect x='416' y='50' width='78' height='50' fill='#2a3642' stroke='#ED7D31' stroke-width='2'/><text x='455' y='82' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>화면</text><rect x='502' y='50' width='78' height='50' fill='#2a3642' stroke='#ED7D31' stroke-width='2'/><text x='541' y='82' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>음악</text><rect x='330' y='108' width='250' height='36' fill='#ED7D31'/><text x='455' y='133' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>인증받은 작은 핵심부</text>"
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "b",
+   "n": "설계 확정까지",
+   "d": "한 차종에 정해지면 2~3년 개발 뒤 로열티, 생산 끝까지 유지",
+   "g": {
+    "t": "st",
+    "s": [
+     "개발|라이선스",
+     "설계 확정",
+     "2~3년|차 개발",
+     "!생산|대당 로열티"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "y",
+   "n": "이미 달린 차",
+   "d": "완성차 45곳 넘게 쓰고, 차 매출 상위 10곳은 모두 고객",
+   "g": {
+    "t": "br",
+    "h": "큐닉스가 달린 차 (백만 대)",
+    "r": [
+     [
+      "2020",
+      175,
+      "175",
+      "x"
+     ],
+     [
+      "2025",
+      255,
+      "255",
+      "x"
+     ],
+     [
+      "2026",
+      275,
+      "275",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "낮은 장벽",
+   "c": "p",
+   "n": "자동차 밖",
+   "d": "공장·물류 로봇은 윈드리버와 그린힐스가 먼저 자리 잡은 시장",
+   "g": {
+    "t": "gr",
+    "s": [
+     "윈드리버|공장·항공",
+     "그린힐스|안전 등급",
+     "리눅스|일반 로봇",
+     "!큐닉스|지금 넓히는 중"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "큐닉스 연 매출과 23년에 낸 목표",
+   "u": "mil USD",
+   "v": [
+    [
+     2020,
+     130
+    ],
+    [
+     2021,
+     178
+    ],
+    [
+     2022,
+     206
+    ],
+    [
+     2023,
+     215
+    ],
+    [
+     2024,
+     236
+    ],
+    [
+     2025,
+     268
+    ],
+    [
+     2026,
+     332,
+     1
+    ]
+   ],
+   "to": 2027,
+   "gr": [
+    10
+   ],
+   "ref": [
+    [
+     355,
+     "23년에 낸 목표",
+     "o"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000166/bbry-20261130.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000039/bbry-20260228.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000164/q3fy27ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023523000083/pressrelease-analystsummit.htm"
+ ],
+ "memo": "큐닉스 연 매출은 2월 결산 분기 합(예: 26년 2월 결산은 2025). 목표 355는 23년 5월 투자자 행사에서 낸 26년 2월 결산 사물인터넷 매출 340~370의 가운데, 실제 268. 2020년 175 mil 대는 2020년보다 100 mil 넘게 늘었다는 회사 설명으로 계산."
+}

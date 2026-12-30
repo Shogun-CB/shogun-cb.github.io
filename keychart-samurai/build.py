@@ -784,7 +784,8 @@ def info(c, d, out, root):
         w = max(i for i in range(4) if any(x[1][i] is not None for x in rows)) + 1
         if w == 4 and col[3][1] is None and col[3][3] is None:
             w = 3
-        o["y"] = [q[0][2:7].replace("-", ".") for q in col[:w]]
+        ym = lambda x: divmod(mo(x) - 1 - (len(x) > 9 and int(x[8:10]) <= 7), 12)   # 52주 결산이 다음 달 첫 주에 끝나면 앞 달 결산
+        o["y"] = ["%02d.%02d" % (ym(q[0])[0] % 100, ym(q[0])[1] + 1) for q in col[:w]]
         o["r"] = [[a, v[:w]] for a, v in rows if any(x is not None for x in v[:w])]
     H = (d.get("holders") or {}).get(k)
     H = H if H and H.get("rows") else HOLD.get(k)

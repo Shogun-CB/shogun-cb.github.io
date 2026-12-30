@@ -229,5 +229,13 @@
 "us:SAIL": "sailpoint 세일 신원 관리 거버넌스 권한 보안 토마브라보 identity",
 "jp:8697": "japan exchange group jpx 日本取引所グループ 일본거래소그룹 일본거래소 일본증권거래소 도쿄증권거래소 도쿄증시 東証 tse 오사카거래소 大阪取引所 토픽스 topix 야마지 히로미 山道裕己 거래소 8697",
 "jp:4373": "simplex holdings 심플렉스홀딩스 심플렉스 xspear consulting 크로스피아 엑스피어 가네코 히데키 金子英樹 금융 전산 시스템 구축 일본 si 컨설팅 sbi 4373",
-"us:TKO": "tko 티케이오그룹 ufc 유에프씨 wwe 더블유더블유이 격투기 프로레슬링 레슬매니아 pbr 온로케이션 img 주파 복싱 데이나 화이트"
+"us:TKO": "tko 티케이오그룹 ufc 유에프씨 wwe 더블유더블유이 격투기 프로레슬링 레슬매니아 pbr 온로케이션 img 주파 복싱 데이나 화이트",
+"us:DIS": "disney 월트디즈니 디즈니플러스 훌루 hulu 이에스피엔 espn 마블 픽사 스타워즈 디즈니랜드 디즈니월드 크루즈 테마파크 어벤저스",
+"us:EXPO": "expo exponent 엑스포넌트 사고 조사 고장 분석 공학 컨설팅 화재 원인 배터리 시험 소송 전문가 증언 페일리어 failure analysis 캐서린 코리건 멘로파크",
+"us:CHEF": "chef chefs warehouse 셰프스웨어하우스 더셰프스웨어하우스 특수 식재료 식자재 유통 고급 식당 레스토랑 육류 앨런브러더스",
+"us:CBOE": "cboe global markets 씨보글로벌마켓츠 씨보 시보 시카고옵션거래소 chicago board options exchange spx vix 빅스 변동성지수 0dte 당일만기 배츠 bats 크레이그 도너휴 craig donohue 거래소",
+"jp:2705": "ootoya 오오토야 오토야 일본 가정식 정식 외식 식당 콜로와이드",
+"jp:6869": "sysmex シスメックス 시스멕스 시스맥스 혈액검사 혈구 분석기 진단 시약 히노토리 hinotori 메디카로이드 알츠하이머 고베 체외진단 6869",
+"jp:4911": "shiseido 시세이도 자생당 클레드뽀보떼 나스 엘릭시르 아네사 드렁크엘리펀트 화장품",
+"us:BB": "bb blackberry 리서치인모션 rim qnx 큐닉스 자동차 운영체제 휴대폰 로봇 피지컬 ai"
 }

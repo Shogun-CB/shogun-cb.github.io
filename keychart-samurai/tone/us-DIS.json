@@ -1,0 +1,74 @@
+{
+ "h": "자사주 매입 목표를 한 해 두 번 올림",
+ "x": [
+  {
+   "k": "bars",
+   "h": "자사주 매입, 실제와 목표",
+   "un": "bil USD",
+   "r": [
+    [
+     "24.9기 실제",
+     3.0
+    ],
+    [
+     "25.9기 실제",
+     3.5
+    ],
+    [
+     "26.9기 처음 목표",
+     7
+    ],
+    [
+     "26년 5월 목표",
+     8
+    ],
+    [
+     "26년 8월 목표",
+     9
+    ],
+    [
+     "26.9기 실제",
+     9.0
+    ],
+    [
+     "27.9기 목표",
+     9
+    ]
+   ],
+   "nt": "27.9기 목표는 26.9기 실제와 같은 크기",
+   "s": "실적 발표문"
+  },
+  {
+   "k": "over",
+   "h": "다음 분기 부문 영업이익, 회사 전망과 실제",
+   "un": "bil USD",
+   "r": [
+    [
+     "2Q26",
+     5.3,
+     5.56
+    ],
+    [
+     "3Q26",
+     4.9,
+     4.97
+    ],
+    [
+     "4Q26",
+     5.4,
+     null
+    ]
+   ],
+   "z": "다음 전망",
+   "s": "실적 발표문"
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000056/fy2026_q3xerxex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000036/fy2026_q2xprxex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000018/fy2026_q1xprxex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448925000154/fy2025_q4xprxex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448924000275/fy2024_q4xprxex991.htm"
+ ]
+}

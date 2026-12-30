@@ -1,0 +1,126 @@
+{
+ "h": "장비를 베껴도 검사실은 그대로인 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "혈구 세는 장비",
+   "d": "여러 회사가 만들고, 중국산은 값도 낮음",
+   "g": {
+    "t": "gr",
+    "s": [
+     "마인드레이",
+     "다나허 베크만쿨터",
+     "애보트",
+     "!시스멕스"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "교체 때 다시 선택",
+   "d": "미국에서 장비를 바꿀 때 100대 가운데 99대가 같은 회사 제품",
+   "g": {
+    "t": "br",
+    "h": "미국 혈구 장비 교체 100대의 행선지 (대)",
+    "r": [
+     [
+      "시스멕스",
+      99,
+      "99",
+      "y"
+     ],
+     [
+      "경쟁사",
+      1,
+      "1",
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "전용 시약",
+   "d": "장비마다 정해진 시약만 사용, 1년 30억 건의 검사에 소비",
+   "g": {
+    "t": "sv",
+    "h": 150,
+    "g": "<rect x='4' y='34' width='150' height='74' fill='none' stroke='#5B9BD5' stroke-width='3'/><text x='79' y='66' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>장비</text><text x='79' y='94' fill='#5B9BD5' font-size='22' font-weight='800' text-anchor='middle'>매출 21%</text><path d='M160 71h52m-13-10l13 10-13 10' stroke='#fff' stroke-width='3' fill='none'/><rect x='220' y='14' width='200' height='114' fill='#FFCB05'/><text x='320' y='64' fill='#161d25' font-size='24' font-weight='800' text-anchor='middle'>전용 시약</text><text x='320' y='96' fill='#161d25' font-size='24' font-weight='800' text-anchor='middle'>매출 60%</text><path d='M426 71h52m-13-10l13 10-13 10' stroke='#fff' stroke-width='3' fill='none'/><text x='540' y='66' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>검사</text><text x='540' y='94' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>30억 건</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "정비 인력",
+   "d": "검사실은 하루도 멈출 수 없어 고장 대응이 빠른 곳을 선택. 190여 나라에 판매망",
+   "g": {
+    "t": "fw",
+    "s": [
+     "장비 고장",
+     "!현장 정비",
+     "검사 재개"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "g",
+   "n": "중국의 고급 장비 자리",
+   "d": "검사비가 내려가면 값이 낮은 현지 제품이 유리",
+   "g": {
+    "t": "st",
+    "s": [
+     "묶음 처방 금지, 25년",
+     "재고 축소, 25~26년",
+     "!검사 가격 통일, 26년 8월"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "보수 서비스 매출",
+   "u": "bil JPY",
+   "x": [
+    "18.3",
+    "19.3",
+    "20.3",
+    "21.3",
+    "22.3",
+    "23.3",
+    "24.3",
+    "25.3",
+    "26.3"
+   ],
+   "L": [
+    [
+     "보수 서비스",
+     [
+      31,
+      35,
+      38,
+      39,
+      47,
+      54,
+      61,
+      68,
+      69
+     ]
+    ]
+   ],
+   "s": "3월 결산. 설치된 장비가 늘수록 커지는 매출"
+  }
+ ],
+ "src": [
+  "https://stockanalysis.com/quote/tyo/6869/transcripts/705140-q2-2027/",
+  "EDINET 유가증권보고서 S100YFAW",
+  "회사 26.3월 결산 설명자료 (26년 5월 14일)",
+  "https://www.news.cn/politics/20260814/18375db2c8074230b9332ca97bcbb5b6/c.html"
+ ],
+ "memo": "99%: 사장 발언 'The hematology instruments replacement rate in the U.S. is 99%, out of 100 units, only one will go to a competitor'. 장비 21%·시약 60%는 26년 4~9월 매출 비중."
+}

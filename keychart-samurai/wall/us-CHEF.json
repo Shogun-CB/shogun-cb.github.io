@@ -1,0 +1,191 @@
+{
+ "h": "흔한 재료는 아무나, 특수 식재료는 몇 곳만",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "흔한 식재료 배달",
+   "d": "소금·냉동 감자는 시스코 등 전국 유통사가 더 크게 공급",
+   "g": {
+    "t": "br",
+    "h": "최근 1년 매출 (bil USD)",
+    "r": [
+     [
+      "시스코",
+      85,
+      "85",
+      "b"
+     ],
+     [
+      "유에스푸드",
+      40,
+      "40",
+      "b"
+     ],
+     [
+      "셰프스",
+      4.5,
+      "4.5",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "9만 종 한 트럭",
+   "d": "공급처 4,000곳의 특수 재료를 한 번에 배송, 여러 곳에서 최대 고객",
+   "g": {
+    "t": "sv",
+    "h": 190,
+    "g": "<text x='130' y='24' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>재료마다 다른 업체</text><text x='468' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>셰프스웨어하우스</text><rect x='10' y='40' width='92' height='26' fill='#5B9BD5'/><text x='56' y='60' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>치즈</text><path d='M106 53L186 53' stroke='#8A97A3' stroke-width='3' stroke-dasharray='6 5'/><rect x='10' y='72' width='92' height='26' fill='#ED7D31'/><text x='56' y='92' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>육류</text><path d='M106 85L186 85' stroke='#8A97A3' stroke-width='3' stroke-dasharray='6 5'/><rect x='10' y='104' width='92' height='26' fill='#6FB59A'/><text x='56' y='124' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>청과</text><path d='M106 117L186 117' stroke='#8A97A3' stroke-width='3' stroke-dasharray='6 5'/><rect x='190' y='40' width='66' height='90' fill='none' stroke='#8A97A3' stroke-width='3'/><text x='223' y='93' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>주방</text><rect x='330' y='40' width='30' height='26' fill='#5B9BD5'/><rect x='330' y='72' width='30' height='26' fill='#ED7D31'/><rect x='330' y='104' width='30' height='26' fill='#6FB59A'/><rect x='378' y='58' width='92' height='46' fill='#FFCB05'/><text x='424' y='89' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>트럭</text><path d='M470 70h18l14 16v18h-32z' fill='#FFCB05'/><circle cx='396' cy='110' r='9' fill='#8A97A3'/><circle cx='480' cy='110' r='9' fill='#8A97A3'/><path d='M508 90L524 90' stroke='#FFCB05' stroke-width='4'/><rect x='528' y='40' width='66' height='90' fill='none' stroke='#FFCB05' stroke-width='3'/><text x='561' y='93' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>주방</text><text x='130' y='172' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>주문도 배송도 세 번</text><text x='468' y='172' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>주문 한 번, 주 6일 배송</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "영업 인력 1,100명",
+   "d": "요리를 배운 직원이 재료를 권함, 한 명을 키우는 데 2~3년",
+   "g": {
+    "t": "fw",
+    "s": [
+     "채용|요리 학교·주방",
+     "2~3년 교육|재료 공부",
+     "!셰프 상담|메뉴에 맞춘 재료"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "g",
+   "n": "도시별 물류센터",
+   "d": "미국·캐나다·중동 23개 지역에 44곳",
+   "g": {
+    "t": "br",
+    "h": "물류센터 (곳)",
+    "r": [
+     [
+      "캘리포니아",
+      8,
+      "8",
+      "y"
+     ],
+     [
+      "텍사스",
+      6,
+      "6",
+      "b"
+     ],
+     [
+      "매사추세츠",
+      5,
+      "5",
+      "b"
+     ],
+     [
+      "메릴랜드",
+      4,
+      "4",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "낮은 장벽",
+   "c": "b",
+   "n": "고객 붙잡기",
+   "d": "장기 계약 없이 셰프가 언제든 업체를 바꿀 수 있음",
+   "g": {
+    "t": "wf",
+    "h": "고객별 매출 비중",
+    "p": [
+     [
+      "상위 10곳",
+      6,
+      "b"
+     ],
+     [
+      "나머지 5만 5천 곳",
+      94,
+      "y"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "매출과 2030년 목표",
+   "u": "bil USD",
+   "v": [
+    [
+     2015,
+     1.0
+    ],
+    [
+     2016,
+     1.2
+    ],
+    [
+     2017,
+     1.3
+    ],
+    [
+     2018,
+     1.4
+    ],
+    [
+     2019,
+     1.6
+    ],
+    [
+     2020,
+     1.1
+    ],
+    [
+     2021,
+     1.7
+    ],
+    [
+     2022,
+     2.6
+    ],
+    [
+     2023,
+     3.4
+    ],
+    [
+     2024,
+     3.8
+    ],
+    [
+     2025,
+     4.1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    10,
+    8,
+    5
+   ],
+   "ref": [
+    [
+     6.25,
+     "2030년 회사 목표",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1517175/000151717526000005/chef-20251226.htm",
+  "https://www.sec.gov/Archives/edgar/data/1517175/000151717526000026/pressreleaseex99106262026.htm",
+  "셰프스웨어하우스 3Q26 컨퍼런스콜 2026-10-28"
+ ],
+ "memo": "2030년 목표는 매출 6~6.5 bil USD의 가운데 값. 물류센터는 25년 말 기준 44곳 중 큰 네 주만 표시. 장기 계약이 없다는 내용은 연차보고서의 위험 요인. 유에스푸드·시스코 매출은 26년 9월까지 1년."
+}

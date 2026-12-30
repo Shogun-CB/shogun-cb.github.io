@@ -1,0 +1,93 @@
+{
+ "m": [
+  "매출",
+  "조정 EBITDA"
+ ],
+ "u": [
+  null,
+  null
+ ],
+ "mo": "2",
+ "fy": {
+  "2025-02": {
+   "최초": [
+    601000000.0,
+    5000000.0
+   ],
+   "1Q": [
+    601000000.0,
+    5000000.0
+   ],
+   "2Q": [
+    603500000.0,
+    5000000.0
+   ],
+   "3Q": [
+    521500000.0,
+    65000000.0
+   ],
+   "실제": [
+    534900000.0,
+    84000000.0
+   ]
+  },
+  "2026-02": {
+   "최초": [
+    519000000.0,
+    76500000.0
+   ],
+   "1Q": [
+    523000000.0,
+    79500000.0
+   ],
+   "2Q": [
+    530000000.0,
+    91500000.0
+   ],
+   "3Q": [
+    536000000.0,
+    99000000.0
+   ],
+   "실제": [
+    549100000.0,
+    107100000.0
+   ]
+  },
+  "2027-02": {
+   "최초": [
+    597500000.0,
+    120000000.0
+   ],
+   "1Q": [
+    607500000.0,
+    129000000.0
+   ],
+   "2Q": [
+    626000000.0,
+    149500000.0
+   ],
+   "3Q": [
+    639000000.0,
+    175000000.0
+   ]
+  }
+ },
+ "rv": {},
+ "keep": [
+  0
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000164/q3fy27ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000112/q2fy27ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000071/q1fy27ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000029/q4fy26ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023525000196/q3fy26ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023525000173/q2fy26ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023525000127/q1fy26ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023525000065/q4fy25ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023524000152/q3fy25ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023524000121/q2fy25ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023524000092/q1fy25ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023524000053/q4fy24ex-991.htm"
+ ]
+}

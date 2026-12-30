@@ -1,0 +1,79 @@
+{
+ "m": [
+  "조정 EPS"
+ ],
+ "u": [
+  "USD"
+ ],
+ "mo": "09",
+ "fy": {
+  "2024-09": {
+   "1Q": [
+    4.6
+   ],
+   "2Q": [
+    4.7
+   ],
+   "3Q": [
+    4.89
+   ],
+   "실제": [
+    4.97
+   ]
+  },
+  "2025-09": {
+   "최초": [
+    5.37
+   ],
+   "1Q": [
+    5.37
+   ],
+   "2Q": [
+    5.75
+   ],
+   "3Q": [
+    5.85
+   ],
+   "실제": [
+    5.93
+   ]
+  },
+  "2026-09": {
+   "최초": [
+    6.52
+   ],
+   "1Q": [
+    6.52
+   ],
+   "2Q": [
+    6.88
+   ],
+   "3Q": [
+    6.88
+   ],
+   "실제": [
+    7.02
+   ]
+  },
+  "2027-09": {
+   "최초": [
+    7.54
+   ]
+  }
+ },
+ "rv": {},
+ "keep": [
+  0
+ ],
+ "nt": "회사가 성장률로 준 전망은 전년 EPS에 곱해 계산. '두 자릿수'는 10%, '한 자릿수 후반'은 8%로 계산",
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000065/fy2026_q4xerxex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000056/fy2026_q3xerxex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448926000036/fy2026_q2xprxex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448925000154/fy2025_q4xprxex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448925000135/fy2025_q3xprxex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448925000096/fy2025_q2xprxex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448924000275/fy2024_q4xprxex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1744489/000174448924000079/fy2024_q1xprxex991.htm"
+ ]
+}

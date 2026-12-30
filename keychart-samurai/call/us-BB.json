@@ -1,0 +1,135 @@
+{
+ "h": "큐닉스는 자신, 보안 통신은 뒷걸음 인정",
+ "say": [
+  {
+   "k": "수주잔고 1.2 bil USD",
+   "q": "큐닉스 로열티 수주잔고가 여섯 달 만에 250 mil USD, 26% 넘게 증가",
+   "w": "대표 존 지아마테오",
+   "d": "2026-12-17",
+   "r": 9,
+   "u": 1,
+   "g": {
+    "t": "큐닉스 로열티 수주잔고 (mil USD)",
+    "f": "b",
+    "y": [
+     [
+      "23년 2월",
+      640
+     ],
+     [
+      "24년 2월",
+      815
+     ],
+     [
+      "25년 2월",
+      865
+     ],
+     [
+      "26년 2월",
+      950
+     ],
+     [
+      "26년 8월",
+      1200
+     ]
+    ]
+   }
+  },
+  {
+   "k": "사람 모양 로봇은 먼 일",
+   "q": "사람 모양 로봇은 과열 단계로, 여러 해 뒤의 일. 물류 로봇과 자동 지게차는 지금 벌어지는 일",
+   "w": "큐닉스 사장 존 월",
+   "d": "2026-11-24",
+   "u": 0,
+   "g": {
+    "t": "분기 말 주가 (USD)",
+    "f": "l",
+    "s": "px",
+    "a": "1Q25"
+   }
+  },
+  {
+   "k": "보안 통신은 한 발 뒤로",
+   "q": "이번 분기 보안 통신 구독액은 조금 뒷걸음쳤고, 당연히 만족스럽지 않음",
+   "w": "대표 존 지아마테오",
+   "d": "2026-12-17",
+   "r": 9,
+   "u": 0,
+   "g": {
+    "t": "보안 통신 연간 반복 매출 (mil USD)",
+    "f": "l",
+    "s": "arr",
+    "m": 1000000,
+    "a": "4Q24"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-04-20",
+   13,
+   "엔비디아 협업"
+  ],
+  [
+   "2026-05-22",
+   19,
+   "차 AI 기대"
+  ],
+  [
+   "2026-06-25",
+   20,
+   "전망 상향"
+  ],
+  [
+   "2026-07-16",
+   -14,
+   "급등 뒤 매물"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-01",
+   "가전 전시회",
+   [
+    "로봇·자율주행",
+    "채택 발표"
+   ],
+   [
+    "발표만 있고",
+    "매출은 몇 년 뒤"
+   ]
+  ],
+  [
+   "2027-04",
+   "1Q27 실적",
+   [
+    "28년 2월 결산",
+    "20% 성장 전망"
+   ],
+   [
+    "보안 통신",
+    "추가 감소"
+   ]
+  ],
+  [
+   "2027-05",
+   "투자자의 날",
+   [
+    "여러 해 매출",
+    "목표 제시"
+   ],
+   [
+    "23년 목표도",
+    "크게 미달"
+   ]
+  ]
+ ],
+ "src": [
+  "InvestingWiki 211189",
+  "TD코웬 콘퍼런스 26-11-24",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000164/q3fy27ex-991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023526000110/bbry-20260922.htm",
+  "https://www.sec.gov/Archives/edgar/data/1070235/000107023523000083/pressrelease-analystsummit.htm"
+ ],
+ "memo": "in October, we announced that QNX royalty backlog at the end of Q2 had exceeded $1.2 billion, increasing by more than $250 million, or 26%, in only six months. / Humanoid robots, I think, are on a hype curve ... it is going to be many years in the future ... AMRs, skateboards, automated forklifts ... That is today. (Wall 11-24) / This quarter, we took a little bit of a step back, which obviously we're not happy about it (ARR)"
+}
