@@ -3,8 +3,10 @@
 대만거래소 월매출(폭스콘·TSMC), 미국 인구조사국 데이터센터 건설, 미국 연준 자료실 인디드 공고.
 한 곳을 못 받아도 옛 값을 두고 다음 곳으로 간다."""
 import csv
+import hashlib
 import io
 import json
+import os
 import re
 import time
 import urllib.parse
@@ -265,7 +267,15 @@ def quarter():
             print("고침", p.name, x["r"][-1])
 
 
-for f in (taiwan, census, indeed, npm, launches, quarter):
+def skip():
+    """회사를 올릴 때(push)는 쉰다. 전부 새로 받는 일은 하루 두 번 정해진 시간에 한다. 이 파일을 고쳤을 때는 올릴 때도 돈다"""
+    p, h = HERE / "data/ran-extup.txt", hashlib.sha1(Path(__file__).read_bytes()).hexdigest()
+    if os.environ.get("GITHUB_EVENT_NAME") == "push" and p.exists() and p.read_text() == h:
+        return True
+    p.write_text(h)
+
+
+for f in () if skip() else (taiwan, census, indeed, npm, launches, quarter):
     try:
         f()
     except Exception as e:               # 한 곳이 막혀도 화면은 만들어야 한다

@@ -3,8 +3,10 @@
 ins/us-XXX.json 이 있는 회사만 돈다. 새 회사는 {"cik": 숫자, "m": {}, "b": [], "f": {}} 만 넣어 두면 된다.
 P(장내 매수)·S(장내 매도)만 센다. 옵션 행사·보상·세금 원천은 뺀다. f 는 이미 읽은 신고서라 다시 안 받는다."""
 import gzip
+import hashlib
 import html
 import json
+import os
 import re
 import time
 import urllib.error
@@ -78,6 +80,15 @@ def oi_rows(ts, a, b):
     return R
 
 
+def quick(R=[]):
+    """회사를 올릴 때(push)는 비어 있는 새 회사만 받는다. 전부 새로 받는 일은 하루 두 번 정해진 시간에 한다. 이 파일을 고쳤을 때는 올릴 때도 전부 돈다"""
+    if not R:
+        p, h = HERE / "data/ran-insup.txt", hashlib.sha1(Path(__file__).read_bytes()).hexdigest()
+        R.append(os.environ.get("GITHUB_EVENT_NAME") == "push" and p.exists() and p.read_text() == h)
+        p.write_text(h)
+    return R[0]
+
+
 def oi_main():
     """증권거래위원회가 막힌 날. 이번 달과 지난달을 새로 셈하고, 비어 있는 새 회사는 1년 치를 채운다"""
     T, J = date.today(), {}
@@ -86,6 +97,9 @@ def oi_main():
     p0 = (T.replace(day=1) - timedelta(days=1)).replace(day=1)
     y0 = (T.replace(day=1) - timedelta(days=334)).replace(day=1)
     new, old = [t for t in J if not J[t]["m"]], [t for t in J if J[t]["m"]]
+    if quick():
+        old = []
+        new = [t for t in new if not J[t].get("d")]            # 한 번 물어본 회사는 정해진 시간에만
     jobs = [(old[i:i + 30], p0) for i in range(0, len(old), 30)] + [([t], y0) for t in new]
     for ts, a in jobs:
         time.sleep(3)
@@ -136,6 +150,8 @@ def main():
     lo = (date.today().replace(day=1) - timedelta(days=370)).isoformat()
     for p in sorted((HERE / "ins").glob("us-*.json")):
         j, bad = json.loads(p.read_text(encoding="utf-8")), 0
+        if quick() and (j["m"] or j.get("d")):
+            continue
         try:
             r = json.loads(get(f"https://data.sec.gov/submissions/CIK{int(j['cik']):010d}.json"))["filings"]["recent"]
         except Exception as e:
