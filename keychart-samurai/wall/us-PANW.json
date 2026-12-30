@@ -1,0 +1,187 @@
+{
+ "h": "보안을 통째로 맡기면 못 떠나는 이유",
+ "z": [
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "장비에 얹힌 구독",
+   "d": "방화벽 한 대에 구독이 평균 4개 넘게 붙어, 장비를 바꾸면 전부 다시 구매",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<rect x='150' y='138' width='300' height='46' fill='#2a3642' stroke='#ED7D31' stroke-width='3'/><text x='300' y='169' fill='#fff' font-size='24' font-weight='800' text-anchor='middle'>방화벽 장비 1대</text><rect x='150' y='94' width='146' height='38' fill='#FFCB05'/><text x='223' y='121' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>침입 차단</text><rect x='304' y='94' width='146' height='38' fill='#FFCB05'/><text x='377' y='121' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>악성 파일</text><rect x='150' y='50' width='146' height='38' fill='#5B9BD5'/><text x='223' y='77' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>주소 검사</text><rect x='304' y='50' width='146' height='38' fill='#5B9BD5'/><text x='377' y='77' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>AI 보안</text><rect x='227' y='6' width='146' height='38' fill='#6FB59A'/><text x='300' y='33' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>새 암호</text><text x='74' y='82' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>매년 내는</text><text x='74' y='112' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>구독</text><text x='74' y='169' fill='#ED7D31' font-size='23' font-weight='800' text-anchor='middle'>한 번 구매</text><text x='528' y='97' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>장비를 빼면</text><text x='528' y='127' fill='#fff' font-size='23' font-weight='700' text-anchor='middle'>모두 교체</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "묶음 계약",
+   "d": "다른 회사 계약이 남은 기간은 무료로 쓰게 해 옮겨 오는 부담을 줄임",
+   "g": {
+    "t": "cy",
+    "s": [
+     "방화벽 고객|6.5만 곳",
+     "남은 계약 동안|무료로 사용",
+     "!묶음 전환|3Q26 170건",
+     "1년 뒤 지출|120%"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "g",
+   "n": "옮겨 온 고객 수",
+   "d": "옮긴 고객이 떠나는 비율은 한 자릿수. 26년은 인수한 회사 고객 포함",
+   "g": {
+    "t": "br",
+    "h": "묶음으로 옮긴 고객 (곳)",
+    "r": [
+     [
+      "24년 5월",
+      900,
+      "900",
+      "x"
+     ],
+     [
+      "25년 8월",
+      1450,
+      "1,450",
+      "x"
+     ],
+     [
+      "26년 6월",
+      2280,
+      "2,280",
+      "y"
+     ],
+     [
+      "30년 목표",
+      4000,
+      "4,000",
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "경쟁사도 묶음",
+   "d": "크라우드스트라이크가 지스케일러를 사면 컴퓨터와 접속 보안이 한 회사에",
+   "g": {
+    "t": "fw",
+    "s": [
+     "크라우드스트라이크|컴퓨터 보안",
+     "지스케일러|접속 보안",
+     "!합친 회사|구독액 10 bil USD 이상"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "연구개발비, 팔로알토와 크라우드스트라이크",
+   "u": "mil USD",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "L": [
+    [
+     "팔로알토",
+     [
+      284,
+      347,
+      401,
+      540,
+      768,
+      1140,
+      1418,
+      1604,
+      1809,
+      1984,
+      2552
+     ]
+    ],
+    [
+     "크라우드스트라이크",
+     [
+      null,
+      null,
+      59,
+      85,
+      130,
+      215,
+      371,
+      608,
+      780,
+      1076,
+      1385
+     ]
+    ]
+   ],
+   "s": "팔로알토는 7월, 크라우드스트라이크는 1월 결산"
+  },
+  {
+   "t": "rw",
+   "h": "차세대 보안 1년 구독액과 회사 목표",
+   "u": "bil USD",
+   "v": [
+    [
+     2023,
+     2.95
+    ],
+    [
+     2024,
+     4.2
+    ],
+    [
+     2025,
+     5.6
+    ],
+    [
+     2026,
+     9.1
+    ],
+    [
+     2027,
+     11.5,
+     1
+    ]
+   ],
+   "to": 2032,
+   "gr": [
+    25,
+    15
+   ],
+   "ref": [
+    [
+     20,
+     "2030년 목표",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000023/panw-20260731.htm",
+  "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000030/ex991q127earningsrelease.htm",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001327567.json",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001535527.json",
+  "StockNow 4435 194087 225420"
+ ],
+ "memo": "고객 한 곳 ARR은 24년 5월 콜 설명. 순유지율은 26년 9월 콜. 합친 회사 ARR 10은 크라우드스트라이크 인수 발표 기준."
+}

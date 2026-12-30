@@ -1,0 +1,113 @@
+{
+ "h": "방화벽 수요는 강함, 걱정은 인수 비용",
+ "say": [
+  {
+   "k": "2~3년은 안 멈춤",
+   "q": "AI 직원이 통신량을 늘려 방화벽 수요가 앞으로 2~3년은 안 멈출 것",
+   "w": "대표 니케시 아로라",
+   "d": "2026-12-10",
+   "i": "p-us-PANW-1",
+   "u": 1,
+   "g": {
+    "t": "방화벽 장비 등 제품 매출 YoY (%)",
+    "f": "l",
+    "s": "prody",
+    "a": "1Q23"
+   }
+  },
+  {
+   "k": "공포 직전",
+   "q": "고객들의 내년 보안 예산은 거의 공포에 가까운 분위기",
+   "w": "대표 니케시 아로라",
+   "d": "2026-12-10",
+   "i": "p-us-PANW-1",
+   "u": 1,
+   "g": {
+    "t": "수주잔고 YoY (%)",
+    "f": "l",
+    "s": "rpoy",
+    "a": "1Q23"
+   }
+  },
+  {
+   "k": "원가 상승은 상쇄",
+   "q": "오르는 원가보다 규모와 인수 비용 절감 효과가 더 클 것",
+   "w": "재무책임자 디팍 골레차",
+   "d": "2026-09-01",
+   "u": 0,
+   "g": {
+    "t": "GPM (%)",
+    "f": "l",
+    "s": "gmp",
+    "a": "1Q23"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-02-18",
+   -7,
+   "이익 전망 하향"
+  ],
+  [
+   "2026-05-07",
+   7,
+   "포티넷 호실적"
+  ],
+  [
+   "2026-11-19",
+   6,
+   "연간 전망 상향"
+  ],
+  [
+   "2026-12-03",
+   14,
+   "암호 교체"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02",
+   "4Q26 실적",
+   [
+    "방화벽 수주",
+    "20% 넘는 증가"
+   ],
+   [
+    "부품값에",
+    "GPM 하락"
+   ]
+  ],
+  [
+   "2027-04",
+   "AI 회사 인수 마감",
+   [
+    "AI 학습 매출",
+    "1년 새 확대"
+   ],
+   [
+    "OPM 최대 1%p",
+    "추가 하락"
+   ]
+  ],
+  [
+   "2027-09",
+   "28년 7월 전망",
+   [
+    "인수 빼고도",
+    "15% 넘는 성장"
+   ],
+   [
+    "인수 효과 끝나",
+    "성장률 둔화"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 241796",
+  "StockNow 194087",
+  "StockNow 225420",
+  "https://breakingdefense.com/2026/12/nsa-urges-immediate-shift-to-post-quantum-encryption-for-national-security-systems/"
+ ],
+ "memo": "I don't think it's going to stop for the next two or three years / I think we're bordering on the edge of panic / we anticipate higher cost of goods sold will be more than offset by continued operating leverage as we scale efficiently and deliver on M&A synergies"
+}

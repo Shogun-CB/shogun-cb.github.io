@@ -1,0 +1,111 @@
+{
+ "h": "수량은 회복, 남은 확인은 인수 없는 성장",
+ "say": [
+  {
+   "k": "매출은 증가, 수량은 감소",
+   "q": "값 인상은 전반적으로 성공적. 금액은 늘었지만 수량은 줄었음",
+   "w": "대표 타랑 아민",
+   "d": "2026-08-05",
+   "i": "p-us-ELF-1",
+   "r": 7,
+   "u": 0,
+   "g": {
+    "t": "수량의 매출 기여 (%p)",
+    "f": "b",
+    "s": "vol",
+    "a": "1Q23"
+   }
+  },
+  {
+   "k": "하반기 이익률 10%대 초반",
+   "q": "재투자와 지출 시점 이동을 반영해 하반기 조정 EBITDA 이익률은 10%대 초반 예상",
+   "w": "재무책임자 맨디 필즈",
+   "d": "2026-11-04",
+   "i": "p-us-ELF-2",
+   "r": -3,
+   "u": 0,
+   "g": {
+    "t": "조정 EBITDA 이익률 (%)",
+    "f": "l",
+    "s": "ebm",
+    "a": "2Q22"
+   }
+  },
+  {
+   "k": "해외 25%, 대형사 70%",
+   "q": "최근 1년 해외 비중은 약 25%, 기존 대형사는 약 70%. 이 차이가 가장 큰 기회 중 하나",
+   "w": "대표 타랑 아민",
+   "d": "2026-11-04",
+   "i": "p-us-ELF-1",
+   "r": -3,
+   "u": 1,
+   "g": {
+    "t": "해외 매출 비중 (%)",
+    "f": "l",
+    "s": "its",
+    "a": "1Q20"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2025-11-06",
+   -35,
+   "연간 전망"
+  ],
+  [
+   "2026-02-05",
+   -9,
+   "본업 2% 증가"
+  ],
+  [
+   "2026-08-06",
+   7,
+   "전망 상향"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02",
+   "4Q26 실적",
+   [
+    "매출 12% 증가",
+    "수량 증가 지속"
+   ],
+   [
+    "환급금 재투자로",
+    "EPS 38% 감소"
+   ]
+  ],
+  [
+   "1Q27",
+   "작년 입점 기저",
+   [
+    "봄 신제품으로",
+    "본업 증가 유지"
+   ],
+   [
+    "울타·데엠 입점",
+    "물량이 빠진 비교"
+   ]
+  ],
+  [
+   "2027-05",
+   "다음 해 전망",
+   [
+    "증권사 예상",
+    "매출 9% 증가"
+   ],
+   [
+    "마케팅 확대로",
+    "이익 증가 둔화"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 220420(3Q26 컨콜)",
+  "StockNow 183024(2Q26 컨콜)",
+  "StockNow 113364(1Q26 컨콜)"
+ ],
+ "memo": "Overall pricing action was successful. We grew dollars in the process, but we did see a degradation in units. / we now expect second half adjusted EBITDA margin in the low teens, reflecting both the reinvestments and the timing shift in spend / international accounted for approximately 25% of our net sales, compared to approximately 70% for our legacy peers. We believe this gap represents one of our biggest opportunities / You have to stay tuned for our May call"
+}

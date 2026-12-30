@@ -1,0 +1,130 @@
+{
+ "m": [
+  "매출",
+  "조정 EPS"
+ ],
+ "u": [
+  null,
+  "USD"
+ ],
+ "mo": "7",
+ "fy": {
+  "2023-07": {
+   "최초": [
+    6875000000,
+    1.575
+   ],
+   "1Q": [
+    6880000000,
+    1.703
+   ],
+   "2Q": [
+    6880000000,
+    2.0
+   ],
+   "3Q": [
+    6895000000,
+    2.135
+   ],
+   "실제": [
+    6892700000,
+    2.22
+   ]
+  },
+  "2024-07": {
+   "최초": [
+    8175000000,
+    2.668
+   ],
+   "1Q": [
+    8175000000,
+    2.733
+   ],
+   "2Q": [
+    7975000000,
+    2.75
+   ],
+   "3Q": [
+    8000000000,
+    2.785
+   ],
+   "실제": [
+    8027500000,
+    2.84
+   ]
+  },
+  "2025-07": {
+   "최초": [
+    9125000000,
+    3.123
+   ],
+   "1Q": [
+    9145000000,
+    3.163
+   ],
+   "2Q": [
+    9165000000,
+    3.21
+   ],
+   "3Q": [
+    9180000000,
+    3.27
+   ],
+   "실제": [
+    9221500000,
+    3.34
+   ]
+  },
+  "2026-07": {
+   "최초": [
+    10500000000,
+    3.8
+   ],
+   "1Q": [
+    10520000000,
+    3.85
+   ],
+   "2Q": [
+    11295000000,
+    3.675
+   ],
+   "3Q": [
+    11420000000,
+    3.78
+   ],
+   "실제": [
+    11480000000,
+    3.84
+   ]
+  },
+  "2027-07": {
+   "최초": [
+    14150000000,
+    4.175
+   ],
+   "1Q": [
+    14545000000,
+    4.28
+   ]
+  }
+ },
+ "rv": {},
+ "keep": [
+  0,
+  1
+ ],
+ "nt": "2026년 2월 전망부터 사이버아크·크로노스피어 매출 약 0.76 bil USD 포함. EPS는 주식 분할 반영",
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1327567/000132756722000020/ex991q422earningsrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/1327567/000132756722000035/ex991q123earningsrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/1327567/000132756723000005/ex991q223earningsrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/1327567/000132756723000012/ex991q323earningsrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/1327567/000132756723000020/ex991q423earningsrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/1327567/000132756724000003/ex991q224earningsrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/1327567/000132756724000023/ex991q424earningsrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/1327567/000132756725000024/ex991q425earningsrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000003/ex991q226earningsrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000019/ex991q426earningsrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/1327567/000132756726000030/ex991q127earningsrelease.htm"
+ ]
+}

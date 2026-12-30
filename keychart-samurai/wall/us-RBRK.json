@@ -1,0 +1,135 @@
+{
+ "h": "해킹 뒤에도 믿을 복사본을 만드는 조건",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "자료 복사",
+   "d": "복사본을 만들어 두는 기능은 모든 백업 회사가 판매",
+   "g": {
+    "t": "gr",
+    "s": [
+     "빔",
+     "코헤시티",
+     "컴볼트",
+     "델"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "깨끗한 시점 찾기",
+   "d": "복사본이 있어도 감염 전 시점을 모르면 다시 뚫림",
+   "g": {
+    "t": "sv",
+    "h": 186,
+    "g": "<text x='8' y='24' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='start'>날마다 만든 복사본</text><rect x='8' y='44' width='88' height='58' fill='#161d25' stroke='#6FB59A' stroke-width='3'/><text x='52' y='81' fill='#6FB59A' font-size='22' font-weight='800' text-anchor='middle'>정상</text><rect x='106' y='44' width='88' height='58' fill='#161d25' stroke='#6FB59A' stroke-width='3'/><text x='150' y='81' fill='#6FB59A' font-size='22' font-weight='800' text-anchor='middle'>정상</text><rect x='204' y='44' width='88' height='58' fill='#2e2a18' stroke='#FFCB05' stroke-width='3'/><text x='248' y='81' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>정상</text><rect x='302' y='44' width='88' height='58' fill='#161d25' stroke='#ED7D31' stroke-width='3'/><text x='346' y='81' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>감염</text><rect x='400' y='44' width='88' height='58' fill='#161d25' stroke='#ED7D31' stroke-width='3'/><text x='444' y='81' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>감염</text><rect x='498' y='44' width='88' height='58' fill='#161d25' stroke='#ED7D31' stroke-width='3'/><text x='542' y='81' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>잠김</text><text x='248' y='138' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>여기로 복구</text><text x='444' y='138' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>되돌리면 재감염</text><text x='300' y='174' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>바뀐 기록을 함께 저장해 자동으로 판별</text>"
+   }
+  },
+  {
+   "t": "교체 비용",
+   "c": "g",
+   "n": "복구 훈련과 이전",
+   "d": "몇 년 치 복사본을 옮기고 되살아나는지 시험해야 교체 가능",
+   "g": {
+    "t": "st",
+    "s": [
+     "대상 목록",
+     "복사본 이전",
+     "복구 시험",
+     "옛 제품 종료"
+    ]
+   }
+  },
+  {
+   "t": "시간 소요",
+   "c": "b",
+   "n": "새 제품 키우기",
+   "d": "연 구독 100 mil USD까지 걸린 기간이 제품마다 단축",
+   "g": {
+    "t": "br",
+    "h": "걸린 기간 (년)",
+    "r": [
+     [
+      "클라우드",
+      4.5,
+      "4년 반",
+      "x"
+     ],
+     [
+      "마이크로소프트 365",
+      3.5,
+      "3년 반",
+      "b"
+     ],
+     [
+      "보안 앱",
+      2.5,
+      "2년 반",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "복구 전문 위치",
+   "d": "경쟁사도 신원 복구와 AI 자료 보안을 인수하거나 출시",
+   "g": {
+    "t": "fw",
+    "s": [
+     "빔|1.7 bil USD 인수",
+     "컴볼트|계정 복구 출시",
+     "!제품 차이 축소"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "루브릭 연 매출과 비교 기준",
+   "u": "bil USD",
+   "v": [
+    [
+     2023,
+     0.63
+    ],
+    [
+     2024,
+     0.89
+    ],
+    [
+     2025,
+     1.32
+    ],
+    [
+     2026,
+     1.73,
+     1
+    ]
+   ],
+   "to": 2032,
+   "gr": [
+    25,
+    20
+   ],
+   "ref": [
+    [
+     4.8,
+     "크라우드 25년",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "루브릭 투자자의 날(2026-06-10)",
+  "https://www.veeam.com/news/veeam-acquires-securiti-ai.html",
+  "https://www.sec.gov/Archives/edgar/data/1169561/000116956126000032/q2fy27pressrelease.htm"
+ ],
+ "memo": "크라우드는 크라우드스트라이크 26년 1월 결산 매출 4.81 bil USD. 시간표 그림은 구조 설명용"
+}
