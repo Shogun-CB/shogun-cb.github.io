@@ -7,6 +7,7 @@ import io
 import json
 import re
 import time
+import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
@@ -138,8 +139,73 @@ def npm():
             print("못 받음 npm", pkg, repr(e)[:150])
 
 
+def own(code):
+    """일본 회사가 매달 자기 사이트에 올리는 매출. {달: [올해, 작년]} (전년비만 주는 곳은 작년 = 100)"""
+    out, t = {}, date.today()
+    if code == "3563":                        # 스시로 국내 기존점. 회계연도는 10월에 시작
+        h = get("https://xml.irpocket.com/3563/JS/custom-monthly00a.js").decode("utf-8", "ignore")
+        L = [re.findall(r'"([^"]*)"|(?<=,)\s*(?=,)', x) for x in re.findall(r"'cols': \[(.*?)\]", h)]
+        head, row = L[0], next(x for x in L if x[0] == "既存店売上高")
+        head = [x for x in head if x]
+        y0 = t.year if t.month >= 11 else t.year - 1          # 10월분은 11월에 나온다
+        for m, v in zip(head, row[1:]):
+            k = re.fullmatch(r"(\d+)月", m)
+            if k and v:
+                out[f"{y0 + (int(k[1]) < 10)}-{int(k[1]):02d}"] = [float(v), 100.0]
+    elif code == "9983":                      # 유니클로 일본 기존점과 온라인
+        h = re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", get("https://www.fastretailing.com/jp/ir/monthly/").decode("utf-8", "ignore")))
+        m = re.search(r"(\d{4})年8月期（(\d+)月度）の売上推移速報", h)
+        v = re.search(r"売上高 (\d+\.\d) \d+\.\d \d+\.\d", h)
+        y, k = int(m[1]), int(m[2])
+        out[f"{y - (k >= 9)}-{k:02d}"] = [float(v[1]), 100.0]
+    elif code == "4680":                      # 라운드원 일본 매출, 백만 엔
+        from pypdf import PdfReader
+        h = get("https://www.round1-group.co.jp/ir/financial-affairs/sales").decode("utf-8", "ignore")
+        for u in re.findall(r'href="([^"]+uriage[^"]*\.pdf)"', h)[:2]:
+            x = re.sub(r"\s+", " ", PdfReader(io.BytesIO(get(urllib.parse.urljoin("https://www.round1-group.co.jp/ir/financial-affairs/", u)))).pages[0].extract_text())
+            m = re.search(r"（(\d{4}) ?年 ?[3３] ?月期） ?(\d+) ?月の売上", x)
+            v = re.search(r"総売上 ?([\d,]+) ?[+＋△-]", x)
+            y, k = int(m[1]), int(m[2])
+            out[f"{y - (k >= 4)}-{k:02d}"] = [float(v[1].replace(",", "")), None]
+    return out
+
+
+def hiring(name, C={}):
+    """인디드 채용 공고(업종별, 2020년 2월 = 100). 인디드 하이어링랩이 깃허브에 올리는 파일"""
+    if not C:
+        S = defaultdict(list)
+        for r in csv.DictReader(io.StringIO(get("https://raw.githubusercontent.com/hiring-lab/job_postings_tracker/master/US/job_postings_by_sector_US.csv").decode())):
+            if r["variable"] == "total postings":
+                S[r["display_name"], r["date"][:7]].append(float(r["indeed_job_postings_index"]))
+        for (n, m), v in S.items():
+            C.setdefault(n, {})[m] = sum(v) / len(v)
+    return C[name]
+
+
+def brazil(code):
+    """브라질 중앙은행 시계열"""
+    return {f"{r['data'][6:]}-{r['data'][3:5]}": float(r["valor"]) for r in json.loads(get(f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados?formato=json&dataInicial=01/01/2020"))}
+
+
+def launches():
+    """스페이스엑스 분기 발사 횟수(더 스페이스 데브스 공개 목록). 이번 분기와 지난 분기만 다시 센다"""
+    p, t = HERE / "ext/us-SPCX.json", date.today()
+    j = json.loads(p.read_text())
+    x, k = j["x"][0], t.year * 4 + (t.month - 1) // 3
+    R, day = dict(map(tuple, x["r"])), lambda q: f"{q // 4}-{q % 4 * 3 + 1:02d}-01"
+    for q in (k - 1, k):
+        n = json.loads(get(f"https://ll.thespacedevs.com/2.2.0/launch/previous/?lsp__id=121&net__gte={day(q)}&net__lt={day(q + 1)}&limit=1&mode=list"))["count"]
+        if n:
+            R[f"{q % 4 + 1}Q{q // 4 % 100:02d}"] = n
+    x["r"] = [[q, R[q]] for q in sorted(R, key=qkey)]
+    rev = next(c["rev"] for c in json.loads((HERE / "data/site.json").read_text())["cos"] if c["k"] == "us:SPCX")
+    x["v"]["r"] = [[f"{i % 4 + 1}Q{(8064 + i) // 4 % 100:02d}", round(v / 1e9, 1)] for i, v in enumerate(rev) if v]
+    p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
+    print("스페이스엑스", x["r"][-1])
+
+
 def quarter():
-    """mo(달마다 [올해, 작년 같은 달])가 있는 파일: 새 달을 붙이고 분기 YoY 와 회사 매출 YoY(data/site.json)를 다시 셈. x.q 가 자료 이름(L 대만 종목번호, F 연준 자료실 이름)."""
+    """mo(달마다 [올해, 작년 같은 달])가 있는 파일: 새 달을 붙이고 분기 YoY 와 회사 매출 YoY(data/site.json)를 다시 셈. x.q 가 자료 이름(L 대만 종목번호, F 연준 자료실 이름, H 인디드 채용 업종, B 브라질 중앙은행 번호, J 일본 회사 자체 월매출)."""
     T, FD = {}, {}
     for u in ("https://openapi.twse.com.tw/v1/opendata/t187ap05_L", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"):
         for i in range(3):                    # 대만 장외 거래소는 가끔 끊긴다
@@ -157,12 +223,19 @@ def quarter():
         if "mo" not in j:
             continue
         x, old = j["x"][0], json.dumps(j)
-        kind, code = x["q"].split(" ")
+        kind, code = x["q"].split(" ", 1)
         try:
             if kind == "L":
                 r = T[code]
                 j["mo"][f"{int(r['資料年月'][:-2]) + 1911}-{r['資料年月'][-2:]}"] = [round(float(r["營業收入-當月營收"]) / 1e6, 3), round(float(r["營業收入-去年當月營收"]) / 1e6, 3)]
+            elif kind == "J":
+                for m, (v, w) in own(code).items():
+                    w = w or j["mo"].get(f"{int(m[:4]) - 1}{m[4:]}", [None])[0]
+                    if w:
+                        j["mo"][m] = [v, w]
             else:
+                if code not in FD and kind in "HB":
+                    FD[code] = (hiring if kind == "H" else brazil)(code)
                 if code not in FD:
                     D = defaultdict(list)
                     for a, v in list(csv.reader(io.StringIO(get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd=2020-01-01").decode())))[1:]:
@@ -192,7 +265,7 @@ def quarter():
             print("고침", p.name, x["r"][-1])
 
 
-for f in (taiwan, census, indeed, npm, quarter):
+for f in (taiwan, census, indeed, npm, launches, quarter):
     try:
         f()
     except Exception as e:               # 한 곳이 막혀도 화면은 만들어야 한다
