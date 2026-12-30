@@ -381,7 +381,13 @@ def deep(c, out, pts, d, inv, px, capex, today, old=None):
           "capex": lambda x: arr(capex[x]), "yoy": lambda x: yoy(S[x]), "ttm": lambda x: ttm(S[x]), "rat": lambda a, b, m=100: rat(S[a], S[b], m),
           "sum": lambda *x: [sum(v) if None not in (v := [S[y][i] for y in x]) else None for i in range(N)],
           "hide": lambda x, a, b: [None if qn(a) <= i <= qn(b) else v for i, v in enumerate(S[x])],      # 코로나처럼 비교가 안 되는 구간만 비움
+          "mul": lambda x, m: [v * m if v is not None else None for v in S[x]],
+          "aft": lambda q, f, *a: after(q, f, *a),      # 옮겨 적은 숫자 뒤로 새로 나온 분기만 어닝사무라이에서 이어받는다
           "less": lambda a, b: [x - y if x is not None and y is not None else None for x, y in zip(S[a], S[b])]}
+    def after(q, f, *a):
+        if f in ("seg", "geo", "sop", "ord") and not any(x == a[0] or x.startswith(a[0] + "(") for x in (d[f].get(k) or {}).get("names", [])):
+            return [None] * N                                 # 회사가 구분을 바꿔 이름이 없어진 경우: 멈추지 않고 빈칸으로 두면 draft.py weak 이 잡는다
+        return [v if i > qn(q) else None for i, v in enumerate(do[f](*a))]
     auto = {"rev": ["rev"], "op": ["op"], "revy": ["yoy", "rev"], "opm": ["rat", "op", "rev"], **o.pop("auto")}
     for x, (f, *a) in auto.items():
         S[x] = mix(S.get(x), do[f](*a))

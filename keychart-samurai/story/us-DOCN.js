@@ -59,7 +59,7 @@ PG['us:DOCN']=A=>{const S=A.S,LN=' class="ln"',M=v=>N0(v)?null:v/1e6,sec=(t,b)=>
   const at=[[x(308)-(m?14:26),y(163)+4,'end'],[x(m?392:400),y(m?46:62),'end'],[m?W-4:x(469)+26,y(168),m?'end':'start'],[m?W-4:x(500),y(38),m?'end':'middle']];
   EV.forEach((p,i)=>{const X=x(p[0]),Y=y(at0(p[0])),[tx,ty,an]=at[i],L=i==0?[X,Y,X-(m?10:20),Y]:i==2?[X,Y,X+(m?8:20),y(168)+g*2+6]:[X,Y,X,ty-z];s+=HL(...L,p[1],2)+`<circle cx="${X}" cy="${Y}" r="${m?4:6}" fill="${p[1]}"/>`+[p[2],...p[3]].map((t,k)=>T(tx,ty+k*g,t,z,k?'#fff':p[1],an,800,LN)).join('')});return{s:s+HL(6,b,W-6,b,'#9fb0bd',1.5),h}});
  return sec('월 4달러 서버 회사에 AI 고객이 몰림',A.old('biz','개발자와 AI 회사에 서버를 빌려주는 클라우드'))
- +sec('늘어난 매출의 대부분은 큰 고객',box('고객 크기별 매출과 YoY','mil USD',seg)+box('상위 25개 고객이 차지하는 매출 비중','%',top))
+ +sec('늘어난 매출의 대부분은 큰 고객',box('고객 크기별 매출과 YoY','mil USD',seg)+box('상위 25개 고객이 차지하는 매출 비중','%',top)+A.old('ord'))
  +sec('새 데이터센터를 켤 때마다 AI 매출 급증',A.key('AI 고객 연환산 매출과 가동 데이터센터 용량','mil USD, MW',key,'2027년에 약 75MW 추가. 제때 켜지고 바로 차는지가 관건'))
  +sec('빨라진 22%p는 전부 AI 고객',box('매출 YoY를 만든 몫','%p, 막대 위는 YoY',dec+nt('AI 고객은 AI 제품을 하나라도 쓰는 고객의 전체 매출이라 일반 서버 매출도 포함. 몫은 연환산 매출로 계산, 4Q26은 회사 전망. 가속 구간에 큰 인수 없음')))
  +sec('비용은 리스로 미루고 이익률은 먼저 하락',box('영업현금흐름과 분기에 들인 장비','mil USD',cap+nt('회사 발표 3Q26 잉여현금흐름은 130, 리스 장비까지 빼면 −205(계산). 시작 전 데이터센터 임차 계약도 2,955 mil USD'))+box('매출 대비 GPM·OPM·감가상각','%',mar))

@@ -106,6 +106,16 @@
      "t": "brk",
      "S": "who",
      "h": "고객별 매출과 YoY"
+    },
+    {
+     "t": "duo",
+     "V": "rpo",
+     "R": "rpoy",
+     "a": "수주잔고",
+     "b": "YoY (%)",
+     "h": "수주잔고 {rpo|bn} bil USD, YoY {rpoy|p}",
+     "m": 1,
+     "ord": 1
     }
    ]
   ],
@@ -369,6 +379,14 @@
   "rdvy": [
    "yoy",
    "rdv"
+  ],
+  "rpo": [
+   "ord",
+   "수주잔고"
+  ],
+  "rpoy": [
+   "yoy",
+   "rpo"
   ]
  },
  "mkt": {

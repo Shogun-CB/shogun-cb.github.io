@@ -2,7 +2,7 @@
 PG['se:BONEX']=A=>{const S=A.S,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,b,n)=>`<section><h2>${h}</h2>${b}${n?`<div class="nt">${n}</div>`:''}</section>`;
  const e=A.li(S.rev),QF=e+1,p0=v=>pc(v)+'%',yoy=V=>V.map((v,i)=>N0(v)||!(V[i-4]>0)?null:(v/V[i-4]-1)*100),cut=(V,q)=>V.map((v,i)=>i<qi(q)?null:v),Mn=V=>V.map(v=>N0(v)?null:v/1e6),m0=v=>Math.round(v).toLocaleString('en-US');
  const ng=L=>`<div class="ng">${L.map(q=>`<p><i>${q[0]}</i><b>${q[1]}</b></p>`).join('')}</div>`;
- const kinds=A.pn({n:QF,a0:qi('1Q23'),P:[{t:'매출 (mil SEK)',k:'stack',L:[['세라멘트 G, 미국',Mn(S.g).slice(0,QF),YL],['항생제 없는 세라멘트, 미국',Mn(S.bvf).slice(0,QF),OR],['유럽 등',cut(Mn(S.eu),'1Q23').slice(0,QF),BL]],F:m0,h:[300,280]},{t:'YoY (%)',L:[['세라멘트 G, 미국',S.gy.slice(0,QF),YL],['유럽 등',cut(S.euy,'1Q24').slice(0,QF),BL]],F:p0,h:[200,180]}]});
+ const C0=innerWidth<600?'4Q22':'1Q18',kinds=A.pn({n:QF,a0:qi(C0),P:[{t:'매출 (mil SEK)',k:'stack',L:[['세라멘트 G, 미국',cut(Mn(S.g),C0).slice(0,QF),YL],['항생제 없는 세라멘트, 미국',cut(Mn(S.bvf),C0).slice(0,QF),OR],['유럽 등',cut(Mn(S.eu),C0).slice(0,QF),BL]],F:m0,h:[300,280]},{t:'YoY (%)',L:[['세라멘트 G, 미국',S.gy.slice(0,QF),YL],['유럽 등',cut(S.euy,C0).slice(0,QF),BL]],F:p0,h:[200,180]}]});
  const cer=A.pn({n:QF,a0:qi('3Q24'),P:[{t:'전체 매출 YoY (%)',L:[['고정환율',S.cer.slice(0,QF),GN],['보고 매출',cut(yoy(S.rev),'3Q24').slice(0,QF),'#C9D1D9']],F:p0,lo:0,h:[230,210]}]});
  const add=A.pn({n:QF,a0:qi('2Q23'),P:[{t:'세라멘트 G 미국 매출, 앞 분기보다 늘어난 금액 (mil SEK)',k:'bar',L:[['증가액',Mn(S.gadd).slice(0,QF),YL]],F:m0,h:[210,190]}]});
  const cost=A.pn({n:QF,a0:qi('4Q24'),P:[{t:'매출에서 차지하는 비율 (%)',L:[['유통사 수수료',S.cop.slice(0,QF),OR],['판매비',S.sellp.slice(0,QF),YL],['관리비',S.admp.slice(0,QF),GN],['연구비',S.rdp.slice(0,QF),BL]],F:p0,lo:0,h:[290,270]}]});

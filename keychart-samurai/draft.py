@@ -118,15 +118,41 @@ def check(keys):
     print(f"주가 사건 {n}개 중 안 맞는 것 {bad}개")
 
 
+def backlog(keys):
+    """어닝사무라이에는 있는데 화면에 안 쓰는 수주잔고 {회사: 최근 1년 매출의 몇 배}. 1년 매출의 35% 가 안 되면 볼 게 없어서 뺀다"""
+    import build
+    base, get = build.ES, build.get
+    build.ES = build.RAW.removesuffix("data/")                # 깃허브 원본. 막힌 곳이 없어 어디서 돌려도 받아진다
+    build.get = lambda u, b=False: get(u + "index.html" if u == build.ES else u, b)
+    try:
+        d = build.load_es(set(keys))
+    finally:
+        build.ES, build.get = base, get
+    out = {}
+    for k in keys:
+        s = d.get("ord", {}).get(k)
+        i = next((i for i, x in enumerate(s["names"]) if "잔고" in x), None) if s else None
+        r = [p[1] for p in d["fin"].get(k, {}).get("points", []) if p[1] is not None][-4:]
+        v = [p[i + 1] for p in s["pts"]] if i is not None else []
+        if len(r) == 4 and sum(r) > 0 and sum(x is not None for x in v) >= 8 and any(v[-2:]):
+            out[k] = next(x for x in reversed(v) if x is not None) / sum(r)
+    return {k: x for k, x in out.items() if x >= .35}
+
+
 def weak(keys):
-    """매출 구성이 없거나, 최근 분기가 빠졌거나, 과거가 매출 기록의 절반도 안 되는 회사. 수주잔고는 그것을 그리는 회사만 본다"""
+    """매출 구성이 없거나, 최근 분기가 빠졌거나, 과거가 매출 기록의 절반도 안 되는 회사. 수주잔고는 그리는 회사의 빈 곳과,
+    어닝사무라이에 있는데 화면에 안 쓰는 회사를 본다. 찾아봐도 없던 곳은 info/none.json 의 seg·ord 에 이유를 적으면 다시 안 나온다"""
     cnt, last = lambda v: sum(x is not None for x in v), lambda v: max((i for i, x in enumerate(v) if x is not None), default=-1)
-    n = 0
-    for c in rd("data/site.json")["cos"]:
-        if keys and c["k"] not in keys:
-            continue
-        R, T = c["rev"], []
-        L = [("매출 구성", [v for _, v in c.get("seg") or []])] + ([("수주잔고", [c.get("x") or []])] if c["third"] == "ord" else [])
+    n, none, C = 0, rd("info/none.json", {}), [c for c in rd("data/site.json")["cos"] if not keys or c["k"] in keys]
+    try:
+        more = backlog([c["k"] for c in C])
+    except Exception as e:
+        more = {}
+        print("어닝사무라이 수주잔고는 못 봄:", e)
+    for c in C:
+        R, T, f = c["rev"], [], fn(c["k"])[:-5]
+        L = [("매출 구성", [v for _, v in c.get("seg") or []])] if f not in none.get("seg", {}) else []
+        L += [("수주잔고", [c.get("x") or []])] if c["third"] == "ord" else []
         for t, V in L:
             if not V or t == "매출 구성" and len(V) < 2:
                 T.append(t + " 없음(사업이 하나뿐인지 확인)")
@@ -134,6 +160,9 @@ def weak(keys):
                 T.append(f"{t} 최근 분기 빠짐({qn(Q0 + max(map(last, V)))}까지)")
             elif max(map(cnt, V)) < cnt(R) * .5:
                 T.append(f"{t} 과거가 짧음({max(map(cnt, V))}/{cnt(R)}개 분기)")
+        w = json.dumps([rd("deep/" + fn(c["k"]), {}), rd("eye/" + fn(c["k"]), {}), rd("base/" + fn(c["k"]), {})], ensure_ascii=False)
+        if c["k"] in more and c["third"] != "ord" and '"ord", "수주잔고' not in w and f not in none.get("ord", {}):
+            T.append(f"수주잔고가 1년 매출의 {more[c['k']]:.1f}배인데 화면에 없음(README 의 수주잔고 넣기 참고)")
         if T:
             n += 1
             print(c["k"], c["name"], "|", ", ".join(T))

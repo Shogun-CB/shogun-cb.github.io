@@ -22,7 +22,7 @@ PG['us:NET']=A=>{const{S}=A,PH=q=>innerWidth<600?qi('4Q22'):qi(q),LN=' class="ln
    D.forEach(([Y,p,l])=>s+=T(g.x(l)+(m?8:13),Y,(m?'':(p[4]||p[0])+' ')+pc(p[1][l])+'%',z,p[2],'start',800,m?LN:''));return{s,h,tip:i=>i>E?'':ql(i)+Q.map(p=>N0(p[1][i])?'':row(p[0],pc(p[1][i])+'%',p[2])).join('')}}})};
  const mar=lines([['GPM',S.gmp,BL],['조정 OPM',S.aop,YL,1],['잉여현금흐름률',S.fcm,GN]],'3Q18',[390,340]);
  /* 남은 계약액: 12월 계약은 발표액 */
- const RP=at('3Q19',[.19,.22,.23,.27,.34,.38,.44,.48,.55,.62,.69,.76,.83,.91,.96,1.04,1.08,1.24,1.34,1.42,1.5,1.69,1.86,1.98,2.14,2.5,2.54,2.73,2.88]),R1=v=>f(v,1),
+ const RP=S.rpo.map(v=>N0(v)?null:Math.round(v/1e7)/100),R1=v=>f(v,1),
  rpo=A.qt({n:E+2,a0:PH('3Q19'),lab:i=>i>E?'26.12':ql(i),lg:[['분기 말 남은 계약',BL],['12월 AI 기업 계약',YL]],draw:(a,b,W,off)=>{a=Math.max(a,qi('3Q19'));const g=grd(W,a,b),h=g.m?300:340,y=sc(0,b>E&&!off.has('12월 AI 기업 계약')?11.6:3.2,g.m?20:26,h-8),z=fit(g.m?13:18,g.sw,['2.9']);let s='';
   for(let i=a;i<=Math.min(b,E);i++)s+=HB(i,g.x(i)-g.sw*.42,y(RP[i]),g.sw*.84,y(0)-y(RP[i]),BL)+T(g.x(i),y(RP[i])-6,RP[i].toFixed(1),z,BL,'middle',800,LN);
   if(b>E){const i=E+1,x=g.x(i),w=g.sw*.84;s+=HB(i,x-w/2,y(2.88),w,y(0)-y(2.88),BL)+T(x,y(1.44)+z*.3,'2.9',z*.8,INK);if(!off.has('12월 AI 기업 계약'))s+=HB(i,x-w/2,y(11.53),w,y(2.88)-y(11.53),YL)+T(x,y(7.2)+z*.3,'8.6',z*.8,INK)+T(x-w/2-10,y(10)+6,g.m?'AI 기업 1곳, 7년':'미국 AI 기업 한 곳과 7년 계약',g.m?14:20,YL,'end',800,LN)}

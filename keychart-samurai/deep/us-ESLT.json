@@ -186,6 +186,17 @@
  },
  "stacks": {},
  "auto": {
+  "bklraw": [
+   "ord",
+   "수주잔고"
+  ],
+  "bkl": [
+   "aft",
+   "3Q26",
+   "mul",
+   "bklraw",
+   1e-09
+  ],
   "isr": [
    "geo",
    "이스라엘"

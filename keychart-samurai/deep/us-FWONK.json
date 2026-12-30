@@ -32,6 +32,16 @@
      "t": "brk",
      "S": "pri",
      "h": "포뮬러원 계약 매출과 그 밖 매출"
+    },
+    {
+     "t": "duo",
+     "V": "rpo",
+     "R": "rpoy",
+     "a": "수주잔고",
+     "b": "YoY (%)",
+     "h": "수주잔고 {rpo|bn} bil USD, YoY {rpoy|p}",
+     "m": 1,
+     "ord": 1
     }
    ]
   ],
@@ -503,6 +513,23 @@
    "opm",
    "1Q20",
    "1Q21"
+  ],
+  "rpo": [
+   "ord",
+   "수주잔고"
+  ],
+  "rpoy": [
+   "yoy",
+   "rpo"
+  ],
+  "rpot": [
+   "ttm",
+   "rev"
+  ],
+  "rpox": [
+   "rat",
+   "rpo",
+   "rpot"
   ]
  },
  "stacks": {

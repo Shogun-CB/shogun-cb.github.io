@@ -19,6 +19,16 @@
      "t": "brk",
      "S": "seg",
      "h": "지역별 매출과 YoY"
+    },
+    {
+     "t": "duo",
+     "V": "rpo",
+     "R": "rpoy",
+     "a": "수주잔고",
+     "b": "YoY (%)",
+     "h": "수주잔고 {rpo|bn} bil USD, YoY {rpoy|p}",
+     "m": 1,
+     "ord": 1
     }
    ]
   ],
@@ -89,6 +99,14 @@
   "exy": [
    "yoy",
    "ex"
+  ],
+  "rpo": [
+   "ord",
+   "수주잔고"
+  ],
+  "rpoy": [
+   "yoy",
+   "rpo"
   ]
  },
  "s": {
