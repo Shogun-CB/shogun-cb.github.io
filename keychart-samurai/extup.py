@@ -137,7 +137,58 @@ def npm():
             print("못 받음 npm", pkg, repr(e)[:150])
 
 
-for f in (taiwan, census, indeed, npm):
+def quarter():
+    """mo(달마다 [올해, 작년 같은 달])가 있는 파일: 새 달을 붙이고 분기 YoY 와 회사 매출 YoY(data/site.json)를 다시 셈. x.q 가 자료 이름(L 대만 종목번호, F 연준 자료실 이름)."""
+    T, FD = {}, {}
+    for u in ("https://openapi.twse.com.tw/v1/opendata/t187ap05_L", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"):
+        try:
+            for r in json.loads(get(u)):
+                T[r["公司代號"]] = r
+        except Exception as e:
+            print("못 받음", u[:40], repr(e)[:150])
+    site = HERE / "data/site.json"
+    rev = {c["k"].replace(":", "-"): c["rev"] for c in json.loads(site.read_text())["cos"]} if site.exists() else {}
+    for p in sorted((HERE / "ext").glob("*.json")):
+        j = json.loads(p.read_text())
+        if "mo" not in j:
+            continue
+        x, old = j["x"][0], json.dumps(j)
+        kind, code = x["q"].split(" ")
+        try:
+            if kind == "L":
+                r = T[code]
+                j["mo"][f"{int(r['資料年月'][:-2]) + 1911}-{r['資料年月'][-2:]}"] = [round(float(r["營業收入-當月營收"]) / 1e6, 3), round(float(r["營業收入-去年當月營收"]) / 1e6, 3)]
+            else:
+                if code not in FD:
+                    D = defaultdict(list)
+                    for a, v in list(csv.reader(io.StringIO(get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd=2020-01-01").decode())))[1:]:
+                        if v and v != ".":
+                            D[a[:7]].append(float(v))
+                    FD[code] = {m: sum(v) / len(v) for m, v in D.items()}
+                for m, v in FD[code].items():
+                    w = FD[code].get(f"{int(m[:4]) - 1}{m[4:]}")
+                    if w and m >= "2021-01":
+                        j["mo"][m] = [round(v, 3), round(w, 3)]
+        except Exception as e:
+            print("못 받음", p.name, repr(e)[:150])
+        Q = {}
+        for m, (v, w) in sorted(j["mo"].items()):
+            a = Q.setdefault(int(m[:4]) * 4 + (int(m[5:]) - 1) // 3, [0, 0])
+            a[0] += v
+            a[1] += w
+        nm = lambda q: f"{q % 4 + 1}Q{q // 4 % 100:02d}"
+        x["r"] = [[nm(q), round((a / b - 1) * 100, 1)] for q, (a, b) in sorted(Q.items())]
+        R = rev.get(p.stem)
+        if R:
+            v = [[nm(8064 + i), round((R[i] / R[i - 4] - 1) * 100, 1)] for i in range(4, len(R)) if 8064 + i >= min(Q) and R[i] and R[i - 4]]
+            if len(v) >= len(x["v"]["r"]):
+                x["v"]["r"] = v
+        if json.dumps(j) != old:
+            p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
+            print("고침", p.name, x["r"][-1])
+
+
+for f in (taiwan, census, indeed, npm, quarter):
     try:
         f()
     except Exception as e:               # 한 곳이 막혀도 화면은 만들어야 한다

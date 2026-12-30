@@ -43,6 +43,9 @@ jobs:
         run: python3 keychart-samurai/thumb.py || (python3 -m pip install -q --break-system-packages pillow && python3 keychart-samurai/thumb.py)
       - name: 만들기
         run: python3 -u keychart-samurai/build.py
+      - name: 새 회사에 빠진 칸이 없는지
+        continue-on-error: true
+        run: python3 keychart-samurai/check.py
       - name: 올리기
         run: |
           D=keychart-samurai

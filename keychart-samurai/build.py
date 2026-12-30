@@ -863,7 +863,7 @@ def company(c, d, px, inv, names, capex, today, old=None):
         if (HERE / f"wall/{k.replace(':', '-')}.json").exists():   # 진입장벽
             out["deep"]["wall"] = {x: v for x, v in json.loads((HERE / f"wall/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo")}
         if (HERE / f"ext/{k.replace(':', '-')}.json").exists():   # 외부에서 먼저 보이는 숫자
-            out["deep"]["ext"] = {x: v for x, v in json.loads((HERE / f"ext/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo")}
+            out["deep"]["ext"] = {x: v for x, v in json.loads((HERE / f"ext/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo", "mo")}
         for z in ("seen", "ins"):   # 소식별 주가 반영 정도, 경영진 매매(insup.py)
             if (HERE / f"{z}/{k.replace(':', '-')}.json").exists():
                 out["deep"][z] = {x: v for x, v in json.loads((HERE / f"{z}/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo", "cik", "err") and (x != "f" or z == "seen")}
