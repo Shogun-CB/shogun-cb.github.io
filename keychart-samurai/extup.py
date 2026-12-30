@@ -6,6 +6,7 @@ import csv
 import io
 import json
 import re
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 import zipfile
@@ -141,11 +142,14 @@ def quarter():
     """mo(달마다 [올해, 작년 같은 달])가 있는 파일: 새 달을 붙이고 분기 YoY 와 회사 매출 YoY(data/site.json)를 다시 셈. x.q 가 자료 이름(L 대만 종목번호, F 연준 자료실 이름)."""
     T, FD = {}, {}
     for u in ("https://openapi.twse.com.tw/v1/opendata/t187ap05_L", "https://www.tpex.org.tw/openapi/v1/mopsfin_t187ap05_O"):
-        try:
-            for r in json.loads(get(u)):
-                T[r["公司代號"]] = r
-        except Exception as e:
-            print("못 받음", u[:40], repr(e)[:150])
+        for i in range(3):                    # 대만 장외 거래소는 가끔 끊긴다
+            try:
+                for r in json.loads(get(u)):
+                    T[r["公司代號"]] = r
+                break
+            except Exception as e:
+                print("못 받음", u[:40], repr(e)[:150])
+                time.sleep(8)
     site = HERE / "data/site.json"
     rev = {c["k"].replace(":", "-"): c["rev"] for c in json.loads(site.read_text())["cos"]} if site.exists() else {}
     for p in sorted((HERE / "ext").glob("*.json")):
