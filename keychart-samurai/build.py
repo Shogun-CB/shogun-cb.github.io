@@ -888,7 +888,7 @@ def company(c, d, px, inv, names, capex, today, old=None):
             out["deep"]["wall"] = {x: v for x, v in json.loads((HERE / f"wall/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo")}
         if (HERE / f"ext/{k.replace(':', '-')}.json").exists():   # 외부에서 먼저 보이는 숫자
             out["deep"]["ext"] = {x: v for x, v in json.loads((HERE / f"ext/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo", "mo")}
-        for z in ("seen", "ins"):   # 소식별 주가 반영 정도, 경영진 매매(insup.py)
+        for z in ("seen", "ins", "aix"):   # 소식별 주가 반영 정도, 경영진 매매(insup.py), AI 기대·걱정(유의미한 회사만)
             if (HERE / f"{z}/{k.replace(':', '-')}.json").exists():
                 out["deep"][z] = {x: v for x, v in json.loads((HERE / f"{z}/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("memo", "cik", "err", "pd") and (x != "src" or z == "ins") and (x != "f" or z == "seen")}
         if "f" in out["deep"].get("seen", {}):

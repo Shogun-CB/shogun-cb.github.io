@@ -1,0 +1,87 @@
+{
+ "h": "AI 신약용 DNA 주문이 매출까지 이어짐",
+ "ev": [
+  [
+   "2026-02-02",
+   "실적",
+   1,
+   14
+  ],
+  [
+   "2026-04-14",
+   "아마존 신약 AI",
+   0,
+   14
+  ],
+  [
+   "2026-08-19",
+   "앤트로픽 협력",
+   0,
+   23
+  ],
+  [
+   "2026-09-24",
+   "앤트로픽 수혜 평가",
+   0,
+   16
+  ],
+  [
+   "2026-11-12",
+   "실적",
+   1,
+   -7
+  ]
+ ],
+ "hope": {
+  "n": "AI 신약용 DNA 주문",
+  "L": [
+   [
+    "2025-11-14",
+    2,
+    "고객 주문",
+    "+25 mil USD"
+   ],
+   [
+    "2026-02-02",
+    3,
+    "매출",
+    "DNA YoY +27%"
+   ]
+  ],
+  "x": [
+   "이익",
+   "아직"
+  ]
+ },
+ "src": [
+  [
+   "2025 회계연도 AI 신약 주문 25 mil USD 넘게 증가",
+   "트위스트바이오 컨콜 2025-11-14"
+  ],
+  [
+   "DNA·단백질 제작 +27%, AI가 크게 이끔",
+   "트위스트바이오 컨콜 2026-02-02"
+  ],
+  [
+   "2026-04-14 급등 +14%, 아마존 바이오 디스커버리",
+   "https://www.genomeweb.com/business-news/amazon-bio-discovery-launch-boosts-shares-wet-lab-partners-twist-bioscience-ginkgo"
+  ],
+  [
+   "2026-08-19 급등 +23%, 앤트로픽",
+   "https://www.sahmcapital.com/news/content/why-did-twist-bioscience-twst-shares-jump-today-2026-08-20"
+  ],
+  [
+   "2026-09-24 급등 +16%, 리링크 목표가 상향",
+   "https://www.tikr.com/blog/twist-bioscience-stock-jumped-16-thursday-leerink-says-anthropic-made-it-happen"
+  ],
+  [
+   "AI 신약 매출 59.1 mil USD, YoY +175%, 2027년 100 가정",
+   "트위스트바이오 컨콜 2026-11-12"
+  ],
+  [
+   "2026-11-12 하락 -7%",
+   "https://finviz.com/news/421897/twist-bioscience-beats-and-exits-fy26-at-28-growth-but-an-in-line-fy27-guide-implies-slower-growth-ahead"
+  ]
+ ],
+ "memo": "걱정 칸은 null: AI가 이 회사를 대신한다는 걱정으로 팔린 보도를 못 찾음(10/22 -9% 는 AI 투자비 걱정에 따른 관련주 동반 하락). 10/6 -19%, 10/30 -12%, 11/2 -16%, 11/5 -15%, 12/16 +14% 는 이유를 확인 못 해 뺌. 이익 단계: 2026년 7~9월 분기 첫 조정 EBITDA 흑자지만 회계상 적자이고 AI 덕이라는 회사 말도 못 찾아 넣지 않음. AI 신약 매출 59 mil USD(2026-11-12 공개)는 매출 단계의 최신 숫자."
+}

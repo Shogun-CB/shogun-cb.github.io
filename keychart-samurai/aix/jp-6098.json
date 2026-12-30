@@ -1,0 +1,96 @@
+{
+ "h": "구인 AI는 이익까지 확인, 대체 걱정은 숫자로 안 나타남",
+ "ev": [
+  [
+   "2026-02-13",
+   "AI 대체 우려",
+   0,
+   -10
+  ],
+  [
+   "2026-05-18",
+   "실적",
+   1,
+   17
+  ],
+  [
+   "2026-08-10",
+   "실적",
+   1,
+   23
+  ]
+ ],
+ "hope": {
+  "n": "AI로 구인 광고 단가 상승",
+  "L": [
+   [
+    "2025-09-10",
+    1,
+    "제품 출시",
+    "AI 채용 도우미 2종"
+   ],
+   [
+    "2026-05-15",
+    3,
+    "매출",
+    "공고당 매출 +25%"
+   ],
+   [
+    "2026-08-07",
+    4,
+    "이익",
+    "영업이익 YoY +66%"
+   ]
+  ]
+ },
+ "fear": {
+  "n": "AI가 구인 사이트를 대신",
+  "L": [
+   [
+    "2026-02-04",
+    1,
+    "AI 제품 공개",
+    "앤트로픽 업무 도구"
+   ]
+  ],
+  "x": [
+   "고객 이탈",
+   "미국 매출 +37%"
+  ]
+ },
+ "src": [
+  [
+   "2026-02-09~13 주 -13%, AI 위협 서비스주로 매도",
+   "https://media.rakuten-sec.net/articles/-/51539?page=2"
+  ],
+  [
+   "연초 AI로 약세 뒤 AI 종목으로 재평가",
+   "https://www.nikkei.com/article/DGXZQOUB199540Z10C26A6000000/"
+  ],
+  [
+   "2026-05-18 급등",
+   "https://www.bloomberg.com/news/articles/2026-05-18/recruit-s-shares-jump-as-full-year-outlook-tops-estimates"
+  ],
+  [
+   "2026-08-07 실적, AI가 단가·비용에 준 영향",
+   "https://agora-web.jp/?p=531747"
+  ],
+  [
+   "AI 채용 도우미 공개",
+   "https://www.hr-brew.com/stories/2025/09/10/indeed-releases-two-ai-agents-to-improve-hiring-process-for-ta-and-job-seekers"
+  ],
+  [
+   "공고당 매출 +25%(1Q26)",
+   "사이트 deep/jp-6098.json 의 arp"
+  ],
+  [
+   "미국 매출 +37%, AI 상품이 매출 주도, 회사 컨콜 2026-11-11",
+   "https://recruit-holdings.com/en/ir/library/upload/Recruit_202703Q2_call-transcript_en.html"
+  ],
+  [
+   "앤트로픽 업무 도구 공개와 일본 주가",
+   "https://media.paypay-sec.co.jp/cat2/mj260204_multi"
+  ]
+ ],
+ "memo": "2/13은 그 주 전체 하락(-13%)을 AI 위협으로 설명한 보도만 있고 그날 하루를 따로 설명한 기사는 못 찾음. 2/4 -10%도 큰 하락이지만 회사 이름과 AI를 묶은 보도가 없어 점에서 뺌. 공고당 매출은 미국 기준이며 전부 AI 덕이라고 회사가 말한 것은 아님(AI 상품이 주도했다는 설명). 영업이익 +66%도 단가 인상과 비용 절감이 섞인 숫자."
+}

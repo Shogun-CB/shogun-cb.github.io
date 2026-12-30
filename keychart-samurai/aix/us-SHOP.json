@@ -1,0 +1,96 @@
+{
+ "h": "AI 쇼핑은 주문까지 확인, 판매액도 계속 증가",
+ "ev": [
+  [
+   "2025-09-29",
+   "챗지피티 판매 연결",
+   0,
+   6
+  ],
+  [
+   "2026-02-11",
+   "실적",
+   1,
+   -7
+  ],
+  [
+   "2026-08-05",
+   "실적",
+   1,
+   17
+  ],
+  [
+   "2026-09-22",
+   "메타 쇼핑 AI 제휴",
+   0,
+   7
+  ]
+ ],
+ "hope": {
+  "n": "AI 쇼핑의 판매 연결망",
+  "L": [
+   [
+    "2025-09-29",
+    1,
+    "제품 공개",
+    "챗지피티 판매 연결"
+   ],
+   [
+    "2026-02-11",
+    2,
+    "주문 증가",
+    "AI 검색 주문 15배"
+   ]
+  ],
+  "x": [
+   "매출",
+   "아직"
+  ]
+ },
+ "fear": {
+  "n": "AI가 쇼핑몰을 대신",
+  "L": [
+   [
+    "2026-02-05",
+    1,
+    "AI 제품 공개",
+    "앤트로픽 새 모델"
+   ]
+  ],
+  "x": [
+   "고객 이탈",
+   "판매액 YoY +29%"
+  ]
+ },
+ "src": [
+  [
+   "2025-09-29 상승, 챗지피티 판매 연결",
+   "https://www.thestar.com.my/tech/tech-news/2025/09/30/openai-partners-with-etsy-shopify-on-chatgpt-payment-checkout"
+  ],
+  [
+   "2026-02-05 AI 대체 걱정",
+   "https://finviz.com/news/309949/shopify-upstart-8x8-blackline-and-asure-software-stocks-trade-down-what-you-need-to-know"
+  ],
+  [
+   "2026-02-11 급락, AI 검색 주문 15배",
+   "https://finance.yahoo.com/news/shopify-stock-slides-despite-strong-174345752.html"
+  ],
+  [
+   "2026-02-11 AI 걱정",
+   "https://www.nasdaq.com/articles/why-shopify-popped-and-then-dropped-today"
+  ],
+  [
+   "2026-08-05 실적",
+   "회사 컨콜 2026-08-05"
+  ],
+  [
+   "2026-09-22 급등",
+   "https://247wallst.com/investing/2026/09/22/shopify-spikes-7-meta-eases-as-muse-agent-gains-shop-pay-checkout-amazon-sits-out-the-rally/"
+  ],
+  [
+   "판매액 YoY +29%, AI 주문은 아직 작음",
+   "회사 컨콜 2026-11-03"
+  ]
+ ],
+ "memo": "AI 검색 주문 15배는 2025-01 대비. 2025-09-29는 종가 +6%, 2026-09-21과 22일은 각각 +7%(제휴 발표 21일). 2026-02-05 근거 기사는 장중 -8%로 적었지만 종가는 -2%라 주가 점에는 넣지 않음(기사 날짜에서 7일 전으로 계산한 날). 2026-02-03 -10%는 소프트웨어 동반 급락 날이나 쇼피파이 원인을 바로 적은 보도는 못 찾음."
+}

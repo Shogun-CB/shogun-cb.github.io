@@ -1,0 +1,106 @@
+{
+ "h": "현장 AI는 쓰는 고객까지 확인, 고객 이탈은 없음",
+ "ev": [
+  [
+   "2026-02-23",
+   "AI 대체 걱정",
+   0,
+   -8
+  ],
+  [
+   "2026-03-06",
+   "실적",
+   1,
+   20
+  ],
+  [
+   "2026-03-27",
+   "앤트로픽 모델 유출",
+   0,
+   -7
+  ],
+  [
+   "2026-04-09",
+   "앤트로픽 자율 AI",
+   0,
+   -8
+  ],
+  [
+   "2026-09-14",
+   "AI 개발 중단 요구",
+   0,
+   12
+  ]
+ ],
+ "hope": {
+  "n": "현장 사고를 막는 AI",
+  "L": [
+   [
+    "2026-03-05",
+    1,
+    "제품 공개",
+    "첫 AI 안전 코치"
+   ],
+   [
+    "2026-09-03",
+    2,
+    "고객 사용",
+    "쓰는 고객 1,000곳"
+   ]
+  ],
+  "x": [
+   "매출",
+   "아직"
+  ]
+ },
+ "fear": {
+  "n": "AI가 소프트웨어 대체",
+  "L": [
+   [
+    "2026-04-09",
+    1,
+    "AI 제품 공개",
+    "앤트로픽 자율 AI"
+   ]
+  ],
+  "x": [
+   "고객 이탈",
+   "유지율 115%"
+  ]
+ },
+ "src": [
+  [
+   "2026-02-23 급락",
+   "https://finance.yahoo.com/news/samsara-pegasystems-stocks-trade-down-202543064.html"
+  ],
+  [
+   "2026-03-06 급등",
+   "https://finance.yahoo.com/news/software-stock-shrugging-off-apocalypse-145453534.html"
+  ],
+  [
+   "2026-03-27 급락",
+   "https://finance.yahoo.com/markets/stocks/articles/samsara-zeta-global-clear-secure-204108500.html"
+  ],
+  [
+   "2026-04-09 급락",
+   "https://finance.yahoo.com/markets/stocks/articles/okta-twilio-samsara-stocks-trade-012547578.html"
+  ],
+  [
+   "2026-09-14 급등",
+   "https://finance.yahoo.com/markets/stocks/articles/procore-technologies-bentley-systems-ptc-015530257.html"
+  ],
+  [
+   "첫 AI 안전 코치",
+   "회사 컨콜 2026-03-05"
+  ],
+  [
+   "쓰는 고객 1,000곳, 유지율 115%",
+   "회사 컨콜 2026-09-03"
+  ],
+  [
+   "매출 기여는 아직 이르다",
+   "회사 컨콜 2026-12-03"
+  ]
+ ],
+ "memo": "2026-02-23은 관세 걱정, 2026-04-09는 휴전 불안도 겹침. 유지율 115%는 핵심 고객 기준 약 115%(2026-09 컨콜). 2026-12 컨콜에서 쓰는 고객 2,700곳, 추가 사용권 판매를 시작했지만 매출 숫자는 없음."
+}

@@ -1,0 +1,104 @@
+{
+ "h": "기업용 AI는 매출까지 확인, 고객 이탈은 없음",
+ "ev": [
+  [
+   "2025-02-04",
+   "실적",
+   1,
+   24
+  ],
+  [
+   "2026-02-05",
+   "경쟁 AI 공개",
+   0,
+   -7
+  ],
+  [
+   "2026-04-09",
+   "경쟁 AI 직원 도구",
+   0,
+   -7
+  ],
+  [
+   "2026-08-04",
+   "실적",
+   1,
+   29
+  ]
+ ],
+ "hope": {
+  "n": "기업용 AI 프로그램",
+  "L": [
+   [
+    "2025-02-04",
+    2,
+    "고객 증가",
+    "382곳 YoY +73%"
+   ],
+   [
+    "2025-05-06",
+    3,
+    "매출",
+    "미국 기업 YoY +71%"
+   ]
+  ],
+  "x": [
+   "이익",
+   "AI 몫 확인 전"
+  ]
+ },
+ "fear": {
+  "n": "AI 회사가 직접 경쟁",
+  "L": [
+   [
+    "2026-02-05",
+    1,
+    "AI 제품 공개",
+    "오픈AI 프론티어"
+   ]
+  ],
+  "x": [
+   "고객 이탈",
+   "순유지율 165%"
+  ]
+ },
+ "src": [
+  [
+   "2025-02-04 급등",
+   "회사 컨콜 2025-02-03"
+  ],
+  [
+   "2026-02-05 급락",
+   "https://finance.yahoo.com/news/why-palantir-technologies-pltr-shares-204048378.html"
+  ],
+  [
+   "2026-04-09 급락",
+   "https://finance.yahoo.com/markets/stocks/articles/why-palantir-technologies-pltr-stock-013347703.html"
+  ],
+  [
+   "2026-08-04 급등",
+   "https://finance.yahoo.com/technology/ai/articles/palantir-stock-jumps-30-ai-150200662.html"
+  ],
+  [
+   "2026-11-05 급락(점에서 뺌)",
+   "https://finance.yahoo.com/markets/stocks/articles/palantir-latest-victim-investors-sky-153138203.html"
+  ],
+  [
+   "기업용 AI AIP",
+   "https://fortune.com/2023/05/09/peter-thiel-palantir-unprecedented-demand-ai-artificial-intelligence/"
+  ],
+  [
+   "382곳 YoY +73%",
+   "회사 컨콜 2025-02-03"
+  ],
+  [
+   "미국 기업 YoY +71%",
+   "회사 컨콜 2025-05-05"
+  ],
+  [
+   "순유지율 165%",
+   "회사 컨콜 2026-11-02"
+  ]
+ ],
+ "memo": "382곳은 미국 기업 고객 수, +71%는 25년 1분기 미국 기업 매출이며 26년 3분기는 YoY +148%. 이익은 크게 늘었으나(26년 3분기 조정 OPM 62%) 회사가 AI 덕에 이익이 늘었다고 말한 대목을 못 찾아 비움. 11/5 -10%는 계약액 둔화가 주된 이유이고 AI 모델 회사와의 경쟁은 증권사 분석의 풀이라 점에서 뺌. AIP 첫 공개는 2023-05-08이고 4월 출시로 적은 기사도 있음. 2026-02-04 -12%는 주가 수준 부담 기사라 뺌."
+}
