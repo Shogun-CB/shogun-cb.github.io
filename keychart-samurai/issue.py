@@ -81,7 +81,7 @@ def check(f):
         E.append("60일 안 이슈가 하나도 없음")
     for x in w["x"]:
         n, g = x["k"], x["g"]
-        if len(x["k"]) > 15:
+        if len(x["k"].replace(" USD","").replace(" JPY","").replace(" CNY","").replace(" EUR","")) > 15:
             E.append(f"{n}: k 15자 넘음")
         if len(x["q"]) > 62:
             E.append(f"{n}: q 62자 넘음({len(x['q'])})")

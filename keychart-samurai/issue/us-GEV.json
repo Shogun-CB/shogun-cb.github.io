@@ -1,0 +1,85 @@
+{
+ "h": "주문 전망은 상향, 걱정은 예약 취소와 규제",
+ "d": "2026-12-30",
+ "x": [
+  {
+   "k": "27년 잔고 250 bil USD",
+   "q": "최고경영자가 4분기 가스터빈 계약 전망도 13에서 15~20GW로 상향",
+   "d": "2026-12-03",
+   "e": "2026-12-03",
+   "u": 1,
+   "g": {
+    "t": "전체 수주잔고 (bil USD)",
+    "f": "b",
+    "y": [
+     [
+      "2Q26",
+      176
+     ],
+     [
+      "3Q26",
+      197
+     ],
+     [
+      "2027 전망",
+      250
+     ]
+    ]
+   }
+  },
+  {
+   "k": "소프트뱅크 예약 정리",
+   "q": "AI 단지용 터빈 예약을 일부 줄이고 손실 처리. 버노바는 재무 영향이 없다고 설명",
+   "d": "2026-11-10",
+   "u": 0,
+   "g": {
+    "t": "",
+    "f": "w",
+    "w": "br",
+    "h": "소프트뱅크 손실 (bil USD)",
+    "r": [
+     [
+      "못 돌려받는 선급금",
+      2.85,
+      "2.9",
+      "y"
+     ],
+     [
+      "계약 변경·정산",
+      0.88,
+      "0.9",
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "k": "선거 다음 날 9% 하락",
+   "q": "텍사스 주지사 당선인이 데이터센터 새 허가 중단을 공약. 터빈 수요 감소 걱정",
+   "d": "2026-11-04",
+   "e": "2026-11-04",
+   "u": 0,
+   "g": {
+    "t": "주가 (USD)",
+    "f": "p",
+    "a": "2026-04-01",
+    "k": [
+     [
+      "2026-04-22",
+      "연간 전망 상향"
+     ],
+     [
+      "2026-11-04",
+      "선거 뒤 규제"
+     ]
+    ]
+   }
+  }
+ ],
+ "src": [
+  "https://www.tikr.com/blog/ge-vernova-rises-4-as-ceo-lifts-q4-orders-outlook-sees-250-billion-backlog-in-2027",
+  "https://www.tikr.com/blog/softbank-takes-a-3-7-billion-hit-to-cancel-13-gw-of-turbines-testing-ge-vernova",
+  "https://www.texastribune.org/2026/11/04/data-center-texas-pause-gina-hinojosa-governor-policies/",
+  "https://stocktwits.com/news-articles/markets/equity/gev-stock-gains-ceo-says-2030-2040-could-be-an-even-better-decade/cZtYn8TRBPK"
+ ]
+}

@@ -1,0 +1,84 @@
+{
+ "h": "의사용 화장품 회사 인수, 새 재무책임자는 반년 만에 이직",
+ "d": "2026-12-30",
+ "x": [
+  {
+   "k": "화장품 회사 인수",
+   "q": "조 스킨헬스를 1.5 bil USD에 인수. 40여 나라 거래처 1만6천 곳, 27년 이익률은 조금 하락",
+   "d": "2026-10-14",
+   "u": 1,
+   "g": {
+    "t": "",
+    "f": "w",
+    "w": "br",
+    "h": "인수 회사 규모 (mil USD)",
+    "r": [
+     [
+      "인수 금액",
+      1500,
+      "1,500",
+      "y"
+     ],
+     [
+      "1년 매출",
+      330,
+      "약 330",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "k": "재무책임자, 노보로 이직",
+   "q": "5월에 온 루이지 라코르테를 노보 노디스크가 새 재무책임자로 발표. 인수 마무리 시기와 겹침",
+   "d": "2026-11-04",
+   "u": 0,
+   "g": {
+    "t": "",
+    "f": "w",
+    "w": "fw",
+    "s": [
+     "26년 5월 갈더마 취임",
+     "!11월 노보 이직 발표",
+     "새 재무책임자 필요"
+    ]
+   }
+  },
+  {
+   "k": "이사회 11명으로 확대",
+   "q": "월그린 전 대표와 스트라우만 의장을 새 이사로 선임. 11명 중 8명이 독립 이사",
+   "d": "2026-12-03",
+   "u": 1,
+   "g": {
+    "t": "",
+    "f": "w",
+    "w": "tl",
+    "p": [
+     [
+      2026.2,
+      "26년 3월",
+      "사모펀드 전량 매각",
+      0
+     ],
+     [
+      2026.31,
+      "26년 4월",
+      "로레알 쪽 이사 2명",
+      0
+     ],
+     [
+      2026.92,
+      "26년 12월",
+      "독립 이사 2명 추가",
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "src": [
+  "https://investors.galderma.com/news-releases/news-release-details/galderma-signs-agreement-acquire-zo-skin-health-strengthening",
+  "https://www.morningstar.com/news/business-wire/20261203182615/galderma-shareholders-approve-all-extraordinary-general-meeting-proposals",
+  "https://www.cfodive.com/news/novo-hires-new-cfo-wegovy-pill-hits-new-markets-compensation/873774/"
+ ]
+}

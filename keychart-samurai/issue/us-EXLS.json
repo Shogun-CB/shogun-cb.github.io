@@ -1,0 +1,90 @@
+{
+ "h": "AI 피해주에서 수혜주로, 주가 1년 최고 근처",
+ "d": "2026-12-30",
+ "x": [
+  {
+   "k": "여섯 달 새 70% 상승",
+   "q": "AI가 일감을 뺏는다는 걱정에 급락한 뒤, 연간 전망을 두 번 올리며 1년 최고가",
+   "d": "2026-12-07",
+   "u": 1,
+   "g": {
+    "t": "주가 (USD)",
+    "f": "p",
+    "a": "2026-01-02",
+    "k": [
+     [
+      "2026-02-03",
+      "AI 피해 걱정"
+     ],
+     [
+      "2026-07-29",
+      "전망 상향"
+     ]
+    ]
+   }
+  },
+  {
+   "k": "아이메릿 310 mil USD 인수",
+   "q": "AI 모델을 가르치는 전문가 3만 명 확보. 첫 두 달 매출 15 mil USD",
+   "d": "2026-10-28",
+   "u": 1,
+   "g": {
+    "t": "",
+    "f": "w",
+    "w": "br",
+    "h": "인수 값 (mil USD)",
+    "r": [
+     [
+      "먼저 낸 돈",
+      170,
+      "170",
+      "y"
+     ],
+     [
+      "성과 따라 더 낼 돈",
+      140,
+      "140",
+      "x"
+     ]
+    ]
+   }
+  },
+  {
+   "k": "대표 4.4 mil USD 매도",
+   "q": "보험·의료를 이끈 사장이 떠난 뒤 대표도 주식 10만 주를 평균 44 USD에 매도",
+   "d": "2026-11-24",
+   "u": 0,
+   "g": {
+    "t": "",
+    "f": "w",
+    "w": "tl",
+    "p": [
+     [
+      2026.7,
+      "26년 9월",
+      "사장 퇴사 발표",
+      0
+     ],
+     [
+      2026.8,
+      "26년 10월",
+      "사장 마지막 근무",
+      0
+     ],
+     [
+      2026.9,
+      "26년 11월 24일",
+      "대표 주식 매도",
+      1
+     ]
+    ]
+   }
+  }
+ ],
+ "src": [
+  "https://www.marketbeat.com/instant-alerts/price-exlservice-nasdaq-exls-sets-new-1-year-high-whats-next-2026-12-07/",
+  "https://www.defenseworld.net/2026/12/24/td-cowen-issues-positive-forecast-for-exlservice-nasdaqexls-stock-price.html",
+  "이엑스엘 26년 10월 28일 실적 설명회",
+  "https://www.exlservice.com/about/newsroom/exl-completes-acquisition-of-imerit-accelerating-enterprise-ai-leadership"
+ ]
+}

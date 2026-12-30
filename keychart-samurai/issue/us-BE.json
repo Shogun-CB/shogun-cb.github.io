@@ -1,0 +1,92 @@
+{
+ "h": "스페이스엑스 4.3GW 소식에 이틀 새 40% 상승",
+ "d": "2026-12-30",
+ "x": [
+  {
+   "k": "스페이스엑스 4.3GW",
+   "q": "스페이스엑스가 텍사스 AI 단지에 블룸 연료전지 4.3GW를 쓰겠다고 허가 신청. 계약 발표 전",
+   "d": "2026-11-30",
+   "e": "2026-11-30",
+   "u": 1,
+   "g": {
+    "t": "",
+    "f": "w",
+    "w": "br",
+    "h": "고객별 발전 용량 (GW)",
+    "r": [
+     [
+      "스페이스엑스 신청",
+      4.3,
+      "4.3",
+      "y"
+     ],
+     [
+      "오라클 최대",
+      2.8,
+      "2.8",
+      "b"
+     ],
+     [
+      "일본 엔티티데이터",
+      0.9,
+      "0.9",
+      "b"
+     ],
+     [
+      "구글 와이오밍",
+      0.7,
+      "0.7",
+      "b"
+     ],
+     [
+      "네비우스",
+      0.3,
+      "0.3",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "k": "선거 뒤 하루 16% 하락",
+   "q": "텍사스 주지사 당선인이 데이터센터 허가 중단을 공약. AI 전력 주식 동반 하락",
+   "d": "2026-11-04",
+   "e": "2026-11-05",
+   "u": 0,
+   "g": {
+    "t": "주가 (USD)",
+    "f": "p",
+    "a": "2026-06-01",
+    "k": [
+     [
+      "2026-11-05",
+      "선거 뒤 매도"
+     ]
+    ]
+   }
+  },
+  {
+   "k": "중국 부품 의혹 제기",
+   "q": "탐사 매체가 중국과 연결된 연료전지 부품 컨테이너를 추적해 보도",
+   "d": "2026-11-24",
+   "u": 0,
+   "g": {
+    "t": "",
+    "f": "w",
+    "w": "fw",
+    "s": [
+     "중국 연결 컨테이너",
+     "스칸듐 든 연료전지 부품",
+     "!블룸이 쓰는 창고 도착"
+    ]
+   }
+  }
+ ],
+ "src": [
+  "https://www.asktraders.com/analysis/bloom-energy-stock-surged-on-monday-heres-why/",
+  "https://www.powermag.com/spacex-seeks-texas-air-permit-for-fuel-cells-to-power-planned-starbase-supercomputing-center/",
+  "https://www.benzinga.com/trading-ideas/movers/26/11/63701088/why-is-bloom-energy-stock-surging-on-monday-2",
+  "NTT데이터 26년 11월 5일 보도자료",
+  "https://www.fool.com/investing/2026/11/11/did-midterms-put-ai-data-center-boom-risk/"
+ ]
+}

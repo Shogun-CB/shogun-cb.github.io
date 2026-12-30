@@ -1,0 +1,67 @@
+{
+ "h": "미국 소비가 버티며 사상 최고가",
+ "d": "2026-12-30",
+ "x": [
+  {
+   "k": "7일 연속 올라 최고가",
+   "q": "4분기 들어 24% 상승, 미국 대형주 지수는 3% 하락. 시장 급락 때 안전한 주식으로 주목",
+   "d": "2026-12-24",
+   "e": "2026-12-24",
+   "u": 1,
+   "g": {
+    "t": "주가 (USD)",
+    "f": "p",
+    "a": "2026-09-01",
+    "k": [
+     [
+      "2026-12-24",
+      "사상 최고가"
+     ]
+    ]
+   }
+  },
+  {
+   "k": "연말 소비 5% 증가",
+   "q": "비자가 집계한 미국 연말 쇼핑. 회사가 미리 내놓은 전망 4.5%보다 높음",
+   "d": "2026-12-22",
+   "e": "2026-12-22",
+   "u": 1,
+   "g": {
+    "t": "미국 연말 소매 지출 YoY (%)",
+    "f": "b",
+    "y": [
+     [
+      "2025",
+      4.2
+     ],
+     [
+      "2026",
+      5.0
+     ]
+    ]
+   }
+  },
+  {
+   "k": "가맹점 소송 38 bil USD",
+   "q": "수수료를 5년간 0.1%p 내리는 합의안. 월마트 등 1,000건 넘는 반대가 법원에 접수",
+   "d": "2026-11-16",
+   "e": "2026-11-16",
+   "u": 0,
+   "g": {
+    "t": "",
+    "f": "w",
+    "w": "fw",
+    "s": [
+     "6월 예비 승인",
+     "11월 16일 심리",
+     "!판사 최종 결정 대기"
+    ]
+   }
+  }
+ ],
+ "src": [
+  "https://247wallst.com/investing/2026/12/25/visa-and-mastercard-stocks-just-hit-records-in-a-quarter-when-the-sp-500-is-down/",
+  "https://investor.visa.com/news/news-details/2026/Whats-in-the-Worlds-Shopping-Cart-Visa-Finds-U-S--Holiday-Spending-Grew-5-0/default.aspx",
+  "https://www.pymnts.com/cpi-posts/visa-mastercard-seek-approval-for-38-billion-swipe-fee-settlement/"
+ ]
+}

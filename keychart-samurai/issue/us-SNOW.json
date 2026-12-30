@@ -1,0 +1,79 @@
+{
+ "h": "AI 비서 확산, 경쟁사 가치는 두 배 넘게 높음",
+ "d": "2026-12-30",
+ "x": [
+  {
+   "k": "경쟁사 가치 236 bil USD",
+   "q": "비상장 경쟁사 데이터브릭스가 4 bil USD를 새로 조달. 대표는 상장하겠다고 밝힘",
+   "d": "2026-12-16",
+   "e": "2026-12-17",
+   "u": 0,
+   "g": {
+    "t": "",
+    "f": "w",
+    "w": "br",
+    "h": "기업가치 (bil USD)",
+    "r": [
+     [
+      "데이터브릭스",
+      236,
+      "236",
+      "o"
+     ],
+     [
+      "스노우플레이크",
+      100,
+      "100",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "k": "AI 비서 8,500곳 사용",
+   "q": "직원이 말로 회사 자료를 묻는 코워크. 한 분기에 2,700곳 넘게 추가",
+   "d": "2026-12-02",
+   "u": 1,
+   "g": {
+    "t": "코워크를 쓰는 고객 계정 (곳)",
+    "f": "b",
+    "y": [
+     [
+      "2Q26",
+      5800
+     ],
+     [
+      "3Q26",
+      8500
+     ]
+    ]
+   }
+  },
+  {
+   "k": "올해 매출 전망 상향",
+   "q": "1년 제품 매출 전망을 162 mil USD 올렸지만 다음 날 주가는 5% 하락",
+   "d": "2026-12-02",
+   "e": "2026-12-03",
+   "u": 1,
+   "g": {
+    "t": "올해 제품 매출 전망 (mil USD)",
+    "f": "b",
+    "y": [
+     [
+      "9월",
+      6070
+     ],
+     [
+      "12월",
+      6232
+     ]
+    ]
+   }
+  }
+ ],
+ "src": [
+  "https://247wallst.com/investing/2026/12/17/databricks-is-now-worth-236-billion-and-its-ceo-says-we-will-be-public/",
+  "https://fourweekmba.com/ai-snowflake-lifts-fy27-guide-by-162m-as-cfo-robins-departs/",
+  "https://www.morningstar.com/news/business-wire/20261202990629/snowflake-appoints-brad-floering-as-chief-financial-officer"
+ ]
+}
