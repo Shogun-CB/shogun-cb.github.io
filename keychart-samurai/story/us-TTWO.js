@@ -29,8 +29,8 @@ PG['us:TTWO']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  const cum=A.put(W=>{const m=W<500,z=m?11.5:16,Z=m?12:17,h=m?400:450,RR=m?82:140,x=v=>26+v/8.2*(W-RR-34),y=sc(0,18200,14,h-4);let s='';const col=['#FF8A5B','#fff','#7ED0A2'];
   for(let k=0;k<=8;k++)s+=T(x(k),h+(m?18:23),k?k+'년':'출시',m?12:15,'#fff','middle',700)+HL(x(k),h,x(k),h+5,'#9fb0bd',1);s+=HL(6,h,W-6,h,'#9fb0bd',1.3);
   const RD='#ff6fae',lab=[];for(const[n,c,D]of CV){s+=PT(D.map((p,i)=>(i?'L':'M')+x(p[0])+' '+y(p[1])).join(''),c,m?2.6:3.8);if(D.length<8)D.forEach(p=>s+=`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="${m?3:5}" fill="${c}"/>`);lab.push([y(D.at(-1)[1]),n,D.at(-1)[1],c])}
-  lab.sort((p,q)=>p[0]-q[0]);const G=m?26:21;for(let i=1;i<lab.length;i++)lab[i][0]=Math.max(lab[i][0],lab[i-1][0]+G);for(let i=lab.length-1,l=h-(m?22:14);i>=0;i--){lab[i][0]=Math.min(lab[i][0],l);l=lab[i][0]-G}
-  lab.forEach(([Y,n,v,c])=>s+=m?T(W-RR+2,Y,n,Z,c,'start',800,LN)+T(W-RR+2,Y+13,f(v),Z,c,'start',800,LN):T(W-RR+2,Y+5,n+' '+f(v),Z,c,'start',800,LN));
+  lab.sort((p,q)=>p[0]-q[0]);const G=m?15:21;for(let i=1;i<lab.length;i++)lab[i][0]=Math.max(lab[i][0],lab[i-1][0]+G);for(let i=lab.length-1,l=h-(m?22:14);i>=0;i--){lab[i][0]=Math.min(lab[i][0],l);l=lab[i][0]-G}
+  lab.forEach(([Y,n,v,c])=>{const p=CV.find(q=>q[0]==n)[2].at(-1);s+=T(W-RR+2,Y+5,n,Z,c,'start',800,LN)+T(x(p[0]),n=='바이스시티'?y(v)+Z+(m?3:6):y(v)-(m?7:10),f(v),Z,c,'middle',800,LN)});
   s+=PT(g6.map((p,i)=>(i?'L':'M')+x(p[0])+' '+y(p[1])).join(''),RD,m?4:6);g6.forEach(p=>s+=`<circle cx="${x(p[0])}" cy="${y(p[1])}" r="${m?4:6}" fill="${RD}"/>`);
   Object.entries(SC).forEach(([k,V],j)=>{s+=PT('M'+x(.06)+' '+y(6000)+V.map((v,i)=>'L'+x(.36+i)+' '+y(v)).join(''),RD,m?2:3).replace('/>',' stroke-dasharray="7 6"/>')+T(x(3.36)+(m?5:9),y(V[3])+5,(m?'':'GTA6 ')+k+' '+f(V[3]),z,RD,'start',800,LN)});
   s+=T(x(.06)+(m?8:12),y(6000)+(m?16:24),m?'6,000':'GTA6 3주 6,000',z,RD,'start',800,LN);

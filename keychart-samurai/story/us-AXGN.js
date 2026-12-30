@@ -4,9 +4,9 @@ PG['us:AXGN']=A=>{const S=A.S,x=A.o.hx,sec=(t,b)=>`<div class="sec">${t}</div>`+
  const last=(X,Y,nm,v,c,z)=>T(X,Y,nm,z,c,'start')+T(X,Y+z*1.2,v,z+3,c,'start');
  /* 매출: 막대 = 매출, 위 선 = YoY */
  const rev=A.put(W=>{const m=W<500,a=0,I=[...Array(n-a)].map((_,k)=>a+k),h=m?330:390,rm=m?62:92,g=(W-rm)/I.length,X=i=>(i-a+.5)*g,b=h-26,yt=m?118:140,y=sc(-14,55,24,yt),yb=sc(0,80,yt+24,b);let s=HL(0,y(0),W-rm+4,y(0),GY,1.5,'5 5'),L=[];
-  I.forEach(i=>{const v=S.rev[i]/1e6;s+=R(X(i)-g*.4,yb(v),g*.8,b-yb(v),'#3f6f9f',dt(ql(i)+row('매출',pc(v)+' mil USD')));if((n-1-i)%(m?8:4)==0){s+=T(X(i),h-6,ql(i),m?11.5:15,i==n-1?YL:'#fff','middle',700);if(i!=n-1)L.push({x:X(i),y:yb(v),t:pc(v),c:'#fff'})}});
+  I.forEach(i=>{const v=S.rev[i]/1e6;s+=R(X(i)-g*.4,yb(v),g*.8,b-yb(v),'#3f6f9f',dt(ql(i)+row('매출',pc(v)+' mil USD')));if((n-1-i)%(m?8:4)==0){s+=T(X(i),h-6,ql(i),m?11.5:15,i==n-1?YL:'#fff','middle',700);L.push({x:X(i),y:yb(v),t:pc(v),c:'#fff'})}});
   s+=PT(I.map((i,k)=>(k?'L':'M')+X(i)+' '+y(yo[i])).join(''),YL,m?3:4);const P=[];I.forEach(i=>{s+=`<circle cx="${X(i)}" cy="${y(yo[i])}" r="${m?2.5:4.5}" fill="${YL}"${dt(ql(i)+row('YoY',pct(yo[i]),YL))}/>`;if((n-1-i)%(m?8:4)==0&&i!=n-1)P.push({x:X(i),y:y(yo[i]),t:pct(yo[i]),c:YL,dn:yo[i]<(yo[i-1]??0)&&yo[i]<=yo[i+1]})});
-  s+=labs(L,m?12:15,7)+labs(P,m?12:16,9)+last(X(n-1)+g*.6,y(yo[n-1])-2,'YoY',pct(yo[n-1]),YL,m?13:17)+last(X(n-1)+g*.6,yb(S.rev[n-1]/1e6)+14,'매출',pc(S.rev[n-1]/1e6),BL,m?13:17);return{s,h}});
+  s+=labs(L,m?12:15,7)+labs(P,m?12:16,9)+last(X(n-1)+g*.6,y(yo[n-1])-2,'YoY',pct(yo[n-1]),YL,m?13:17)+T(X(n-1)+g*.6+2,yb(S.rev[n-1]/1e6)+16,'매출',m?13:17,BL,'start');return{s,h}});
  /* 키차트: 영업 인력과 매출 증가율 */
  const Q=Object.keys(x.rep),key=A.put(W=>{const m=W<500,h=m?350:396,rm=m?70:128,g=(W-rm)/Q.length,X=i=>(i+.5)*g,b=h-26,yt=m?112:132,y=sc(0,52,28,yt),yb=sc(0,170,yt+30,b),z=m?12:18;let s='',P=[];
   Q.forEach((q,i)=>{const[t,br]=x.rep[q],w=g*.78,X0=X(i)-w/2,o=t-(br||0);s+=R(X0,yb(o),w,b-yb(o),BL,dt(q+row(br?'손·팔·얼굴 담당':'전체',o+'명',BL)))+T(X(i),(yb(o)+b)/2+z*.36,o,z,INK);if(br){s+=R(X0,yb(t),w,yb(o)-yb(t)-1.5,YL,dt(q+row('유방 담당',br+'명',YL)));{const f=Math.min(z,yb(o)-yb(t)-1);s+=T(X(i),(yb(t)+yb(o))/2+f*.33,br,f,INK)};s+=T(X(i),yb(t)-6,t,z)}s+=T(X(i),h-6,m&&i<Q.length-1?"'"+q.slice(2):q,m?11.5:16,i==Q.length-1?YL:'#fff','middle',700)});
