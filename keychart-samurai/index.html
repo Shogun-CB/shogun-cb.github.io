@@ -969,7 +969,7 @@ function insV(A){const q=A.o.ins,mk=A.o.mk;if(!q||!mk||!mk.w)return'';const dz=q
  return`<div class="sec">${hd}</div><section class="tnn"><h2>경영진 매매 <small>(mil USD)</small></h2><div id="inc"></div><div class="tns"><span>${CD(dz)}까지, 신고한 달 기준${q.b&&q.b.length?', 초록 점은 매수 신고일':''}. 1년 합계 ${B?'매수 '+nf(B)+(S?', ':''):''}${S?'매도 '+nf(S):''}${S&&q.pl?`, 매도의 ${Math.round(q.pl)}%는 미리 정해 둔 계획 매도`:''}${q.nt?'. '+A.X(q.nt):''}</span><span><b>출처</b> ${A.X(q.src||'SEC')}</span></div></section>`}
 function toneV(A){const w=A.o.tone;if(!w)return'';const X=A.X;w.x.forEach((b,i)=>A.run.push(()=>still('tn'+i,W=>TN[b.k](b,W))));
  return`<div class="sec">${X(w.h)}</div>`+w.x.map((b,i)=>`<section class="tnn"><h2>${X(b.h)}${b.un?` <small>(${X(b.un)})</small>`:''}</h2><div id="tn${i}"></div><div class="tns"><span>${X(b.nt||'')}</span><span><b>출처</b> ${X(b.s)}</span></div></section>`).join('')}
-/* 외부에서 먼저 보이는 숫자: 회사가 공시하지 않지만 바깥에서 매일·매주 확인되는 지표. 날짜 축 위에 회사 숫자와 겹쳐 그림 */
+/* 선행지표: 회사가 공시하지 않지만 바깥에서 매일·매주 확인되는 지표. 날짜 축 위에 회사 숫자와 겹쳐 그림 */
 /* 막대로 그리는 외부 지표(b:1): 달마다 하나, 최근 1년은 노랑. 폰은 최근 두 해 */
 function xBar(q,W,nm){if(q.b==2)nm=k=>k;const m=W<500,A0=q.b==2?[...q.r.reduce((M,[k,v])=>{const Q=Math.ceil(k.slice(5)/3)+'Q'+k.slice(2,4),o=M.get(Q)||[];o.push(v);return M.set(Q,o)},new Map)].map(([k,o])=>[k,o.reduce((a,b)=>a+b)/o.length]):q.r,D=q.b==2?A0.slice(-12):A0.slice(m?-20:-36),n=D.length,yr=q.b==2?4:12,w=W/n,h=m?200:270,z=m?13:15.5,mx=Math.max(...D.map(d=>d[1])),t=z*1.7,b0=t+h,F=v=>v>=9.95?Math.round(v).toLocaleString('en-US'):v.toFixed(1),zz=Math.min(m?14:18,(w+1)/Math.max(...D.map(d=>tw0(F(d[1]),1))));let s='';D.forEach((d,i)=>{const y=b0-d[1]/mx*h,c=i>=n-yr?YL:BL;s+=`<rect x="${i*w+1}" y="${y}" width="${w-2}" height="${Math.max(1,b0-y)}" fill="${c}" data-t="${nm(d[0])}<br>${F(d[1])} ${q.u}"/>`;const x=i*w+w/2+z*.36;if(q.b==2)s+=T(i*w+w/2,b0+z*1.5,d[0],m?12:z);else if(!m||(n-1-i)%2==0)s+=`<text transform="translate(${x},${b0+8}) rotate(-90)" font-size="${z}" font-weight="700" fill="#fff" text-anchor="end">${nm(d[0])}</text>`});D.forEach((d,i)=>{const y=b0-d[1]/mx*h,l=tw0(F(d[1]),zz)/2;s+=T(Math.max(l,Math.min(W-l,i*w+w/2)),y-6,F(d[1]),zz,i>=n-yr?YL:'#8FC1EC')});return{s:s+HL(0,b0,W,b0,'#6b7884',1.6),h:b0+z*(q.b==2?2:6.2)}}
 function extV(A){const w=A.o.ext;if(!w)return'';const X=A.X,D=q=>{let m;if(m=/^(\d)Q(\d\d)$/.exec(q))return 2000+ +m[2]+(m[1]-.5)/4;if(m=/^(\d)H(\d\d)$/.exec(q))return 2000+ +m[2]+(m[1]-.5)/2;if(/^\d{4}$/.test(q))return +q+.5;const[a,b,c]=q.split('-');return +a+(b-1+(c?(c-1)/30.5:.5))/12},nm=q=>{let m;return(m=/^20(\d\d)-(\d\d)(?:-(\d\d))?$/.exec(q))?m[1]+'년 '+ +m[2]+'월'+(m[3]?' '+ +m[3]+'일':''):/^\d{4}$/.test(q)?q+'년':q};
@@ -1199,19 +1199,18 @@ if(document.readyState=='complete')setTimeout(coAll,200);else addEventListener('
 /* 읽는 자리 표시와 건너뛰기: 옆 목차(1240px 이상), 좁은 화면은 오른쪽 아래 단추 */
 (()=>{const GN=['한눈에','어떤 회사','핵심 숫자','시장의 시선','깊이 보기','능선'];
 const css=document.createElement('style');css.textContent=`
-#sd{position:fixed;z-index:8;top:50%;transform:translateY(-50%);font-weight:700;user-select:none}
+#sd{position:fixed;z-index:8;top:50%;transform:translateY(-50%);font-weight:700;user-select:none;contain:layout style;will-change:transform}
 #sd a{color:#8A97A3;text-decoration:none;cursor:pointer;display:flex;align-items:center;white-space:nowrap;font-size:14px;letter-spacing:-.02em;transition:color .15s}
 #sd a:hover{color:#fff}#sd a.on{color:#FFCB05}#sd a span{overflow:hidden;text-overflow:ellipsis}
-#sd{right:calc(50vw + 524px)}#sd{width:min(178px,calc(50vw - 540px))}#sd h6{margin:0;font-size:15px;line-height:32px;color:#8A97A3;font-weight:800;cursor:pointer;transition:.15s}#sd h6:hover{color:#fff}#sd h6.on{color:#fff}#sd div{max-height:0;overflow:hidden;transition:max-height .3s}#sd div.on{max-height:460px;margin-bottom:6px}#sd a{height:26px;border-left:2px solid #2a3540;padding-left:12px}#sd a.on{border-color:#FFCB05}
+#sd{right:calc(50vw + 524px)}#sd{width:min(178px,calc(50vw - 540px))}#sd h6{margin:0;font-size:15px;line-height:32px;color:#8A97A3;font-weight:800;cursor:pointer;transition:.15s}#sd h6:hover{color:#fff}#sd h6.on{color:#fff}#sd div{height:0;overflow:hidden;transition:height .22s ease-out}#sd div.on{height:var(--h)}#sd a{height:26px;border-left:2px solid #2a3540;padding-left:12px}#sd a.on{border-color:#FFCB05}
 @media(max-width:1420px){#sd a{font-size:12px;padding-left:8px}#sd h6{font-size:13px}}
 /* 되돌아가기, 좁은 화면 알약 */
-#bk{position:fixed;z-index:9;left:50%;bottom:24px;transform:translateX(-50%);background:#FFCB05;color:#0f1419;font-weight:800;font-size:16px;border:0;padding:10px 18px;cursor:pointer;display:none;font-family:inherit;box-shadow:0 4px 18px #000a}#bk.on{display:block}
 #pl{position:fixed;z-index:9;right:14px;bottom:18px;background:#1f2a34f2;color:#fff;border:1px solid #4a5866;font:800 14px inherit;font-family:inherit;padding:9px 14px;display:none;cursor:pointer}#pl b{color:#FFCB05;margin-right:7px}
 #sh{position:fixed;z-index:9;right:14px;bottom:64px;background:#161d25;border:1px solid #4a5866;max-height:66vh;overflow:auto;padding:8px 0;display:none;min-width:200px}#sh a{display:block;padding:8px 18px;color:#fff;font-weight:700;font-size:15px;text-decoration:none;cursor:pointer}#sh a.on{color:#FFCB05}#sh a.g{border-top:1px solid #2a3540}#sh.on{display:block}
-body.nar #pl.ok{display:block}body.nar #sd{display:none}body.nar #bk{left:14px;transform:none;bottom:18px;font-size:14px;padding:10px 13px}
+body.nar #pl.ok{display:block}body.nar #sd{display:none}
 `;document.head.append(css);
-const el=(t,i)=>{const e=document.createElement(t);e.id=i;document.body.append(e);return e},sd=el('div','sd'),bk=el('button','bk'),pl=el('button','pl'),sh=el('div','sh');
-let I=[],cur=-1,back=null,lock=0;
+const el=(t,i)=>{const e=document.createElement(t);e.id=i;document.body.append(e);return e},sd=el('div','sd'),pl=el('button','pl'),sh=el('div','sh');
+let I=[],P=[],A=[],cur=-1,fly=0;
 const cut=s=>s.replace(/\(.*?\)/g,'').split(/[,，]/)[0].replace(/\s+/g,' ').trim();
 function items(){const R=[],m=document.getElementById('m'),pg=m.querySelector('.pg');if(!pg)return R;const add=(e,n,g)=>e&&R.push({e,n,g});
  add(pg.firstElementChild,'기본정보',0);add(document.getElementById('ipw'),'주가와 사건',0);
@@ -1219,25 +1218,31 @@ function items(){const R=[],m=document.getElementById('m'),pg=m.querySelector('.
  let g=1;B.forEach((b,j)=>{const S=b.s,has=c=>S.find(s=>s.matches(c)),h2=s=>(s?.querySelector('h2')?.firstChild?.textContent||s?.querySelector('h2')?.innerText||'').trim(),t0=h2(S[0]);
   if(has('.nw')&&g>=4&&j<B.length-1)return add(b.h,'다음 분기 전망',4);if(has('.wy'))return add(b.h,b.h.innerText.replace('인가',''),5);
   if(!j)add(b.h,'하는 일',1);else if(has('.pth,.fo'))add(b.h,'걸어온 길',1);else if(has('.wlx'))add(b.h,'진입장벽',1);else if(has('.mo'))add(b.h,'핵심 경쟁력',1);
-  else if(has('.xt'))add(b.h,'먼저 보이는 숫자',2);else if(has('.iss'))add(b.h,'최근 이슈',3);else if(has('.cc')){S.filter(s=>s.matches('.cc')).forEach((s,i)=>add(i?s:b.h,i?'기대와 걱정':'컨콜 핵심 발언',3))}
-  else if(has('.tnn'))add(b.h,/^AI 기대/.test(t0)?'AI 기대·걱정':/^소식별/.test(t0)?'주가 반영 정도':/^경영진/.test(t0)?'경영진 매매':'회사 전망 변화',3);
+  else if(has('.xt'))add(b.h,'선행지표',2);else if(has('.iss'))add(b.h,'최근 이슈',3);else if(has('.cc')){S.filter(s=>s.matches('.cc')).forEach((s,i)=>add(i?s:b.h,i?'기대와 걱정':'컨콜 핵심 발언',3))}
+  else if(has('.tnn'))add(b.h,/^AI 기대/.test(t0)?'AI 영향':/^소식별/.test(t0)?'주가 반영 정도':/^경영진/.test(t0)?'경영진 매매':'가이던스 추이',3);
   else if(/^매출 YoY를 만든 것과 시기별/.test(t0)){add(b.h,'성장 이유',4);g=4}
   else if(g<4)add(b.h,'매출 구성',2);
   else{const p=S.find(s=>/^주가·/.test(h2(s)));p&&p==S[0]?add(b.h,'주가와 PER',5):add(b.h,cut(t0)||cut(b.h.innerText),4)}
   S.forEach(s=>{if(s.matches('.capc'))add(s,'피어 비교',1);if(s.matches('.kc'))add(s,'시장이 보는 지표',2)})});
  return R}
 const Y=e=>e.getBoundingClientRect().top+scrollY;
-function go(i,keep){const t=I[i];if(!t)return;if(!keep&&Math.abs(Y(t.e)-scrollY-70)>300){back={e:I[cur]?.e,d:I[cur]?scrollY-Y(I[cur].e):0,n:I[cur]?.n};bk.textContent='↩ 보던 곳으로 · '+(back.n||'맨 위');bk.classList.add('on');lock=Date.now()+1500}
- const f=b=>scrollTo({top:i?Y(t.e)-64:0,behavior:b});f(matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth');setTimeout(()=>{if(Math.abs(Y(t.e)-scrollY-64)>8&&cur==i)f('auto')},900);sh.classList.remove('on')}
-bk.onclick=()=>{if(back){const b=back;scrollTo({top:b.e?Y(b.e)+b.d:0,behavior:'smooth'});back=null;bk.classList.remove('on')}};
+// 위치는 화면 높이가 바뀔 때만 다시 잼. 스크롤 중에는 잰 값만 씀
+const mea=()=>{P=I.map(x=>Y(x.e))};
+// 먼 곳은 가까이까지 바로 옮긴 뒤 마지막만 부드럽게. 가는 동안 목차는 도착지에 고정
+const stop=()=>{fly=0};['wheel','touchstart','mousedown','keydown'].forEach(n=>addEventListener(n,stop,{passive:true}));
+function go(i){const t=I[i];if(!t)return;sh.classList.remove('on');mark(i);const to=()=>i?Math.min(Y(t.e)-64,document.documentElement.scrollHeight-innerHeight):0,id=fly=performance.now()+Math.random(),far=innerHeight*.45;
+ if(matchMedia('(prefers-reduced-motion:reduce)').matches){scrollTo(0,to());return}
+ let a=scrollY,d=to()-a;if(Math.abs(d)>far*2){a=to()-Math.sign(d)*far;scrollTo(0,a)}
+ let t0=0;const st=n=>{if(fly!=id)return;t0=t0||n;const q=Math.min(1,(n-t0)/320),e=1-(1-q)**3;scrollTo(0,a+(to()-a)*e);q<1?requestAnimationFrame(st):setTimeout(()=>{if(fly==id){fly=0;if(cur<0)upd()}},80)};requestAnimationFrame(st)}
 pl.onclick=()=>{sh.classList.toggle('on');sh.querySelector('.on')?.scrollIntoView({block:'center'})};
 addEventListener('click',e=>{if(!e.target.closest('#sh,#pl'))sh.classList.remove('on')});
 function draw(){cur=-1;sd.style.display=I.length?'':'none';pl.classList.toggle('ok',!!I.length);sh.innerHTML=I.map((x,i)=>`<a data-i="${i}" class="${i&&x.g!=I[i-1].g?'g':''}">${x.n}</a>`).join('');
- sd.innerHTML=GN.map((n,g)=>I.some(x=>x.g==g)?`<h6 data-g="${g}">${n}</h6><div data-g="${g}">${I.map((x,i)=>x.g==g?`<a data-i="${i}" title="${x.n}"><span>${x.n}</span></a>`:'').join('')}</div>`:'').join('');upd(1)}
+ sd.innerHTML=GN.map((n,g)=>I.some(x=>x.g==g)?`<h6 data-g="${g}">${n}</h6><div data-g="${g}" style="--h:${I.filter(x=>x.g==g).length*26+6}px">${I.map((x,i)=>x.g==g?`<a data-i="${i}" title="${x.n}"><span>${x.n}</span></a>`:'').join('')}</div>`:'').join('');A=I.map((x,i)=>[...document.querySelectorAll(`#sd a[data-i="${i}"],#sh a[data-i="${i}"]`)]);mea();upd()}
 [sd,sh].forEach(p=>p.addEventListener('click',e=>{const a=e.target.closest('a'),h=e.target.closest('h6');if(a)go(+a.dataset.i);else if(h)go(I.findIndex(x=>x.g==h.dataset.g))}));
-function upd(f){if(!I.length)return;const L=I.map(x=>x.e.getBoundingClientRect().top),H=document.documentElement.scrollHeight;let k=0;L.forEach((t,i)=>{if(t<innerHeight*.33)k=i});if(scrollY+innerHeight>H-4)k=I.length-1;
- if(k==cur&&!f)return;cur=k;document.querySelectorAll('#sd a,#sh a').forEach(a=>a.classList.toggle('on',a.dataset.i==k));sd.querySelectorAll('h6,div[data-g]').forEach(h=>h.classList.toggle('on',h.dataset.g==I[k].g));pl.innerHTML=`<b>${k+1}/${I.length}</b>${I[k].n}`}
-let rq=0;const tick=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;upd();if(back&&Date.now()>lock){const y=back.e?Y(back.e)+back.d:0;if(Math.abs(scrollY-y)<200){back=null;bk.classList.remove('on')}}})};
-addEventListener('scroll',tick,{passive:true});const nar=()=>document.body.classList.toggle('nar',innerWidth<1240);addEventListener('resize',()=>{nar();upd(1)});nar();
-let T0=0;const re=()=>{clearTimeout(T0);T0=setTimeout(()=>{const N=items();if(N.length!=I.length||N.some((x,i)=>x.e!=I[i].e)){I=N;back=null;bk.classList.remove('on');draw()}},120)};new MutationObserver(re).observe(document.getElementById('m'),{childList:true,subtree:true});re()})();
+function mark(k){if(k==cur)return;const o=I[cur];A[cur]?.forEach(a=>a.classList.remove('on'));A[k].forEach(a=>a.classList.add('on'));if(o?.g!=I[k].g)sd.querySelectorAll('h6,div').forEach(h=>h.classList.toggle('on',h.dataset.g==I[k].g));cur=k;pl.innerHTML=`<b>${k+1}/${I.length}</b>${I[k].n}`}
+function upd(){if(!I.length||fly)return;const y=scrollY+innerHeight*.33;let k=0;P.forEach((t,i)=>{if(t<y)k=i});if(scrollY+innerHeight>HH-4)k=I.length-1;mark(k)}
+let rq=0,HH=1e9;const tick=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;upd()})};
+addEventListener('scroll',tick,{passive:true});const nar=()=>document.body.classList.toggle('nar',innerWidth<1240);addEventListener('resize',nar);nar();
+let T0=0;const re=()=>{clearTimeout(T0);T0=setTimeout(()=>{const N=items();if(N.length!=I.length||N.some((x,i)=>x.e!=I[i].e)){I=N;draw()}},120)};new MutationObserver(re).observe(document.getElementById('m'),{childList:true});re()
+new ResizeObserver(()=>{HH=document.documentElement.scrollHeight;mea();tick();re()}).observe(document.getElementById('m'));})();
 </script></body></html>
