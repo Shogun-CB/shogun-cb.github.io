@@ -1,0 +1,201 @@
+{
+ "h": "88만 품목 즉시 납품을 따라 하기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "g",
+   "n": "표준형 실린더",
+   "d": "규격이 같은 제품을 여러 회사가 팔아 중국에서는 에어택이 바짝 추격",
+   "g": {
+    "t": "nt",
+    "c": "표준형|실린더",
+    "s": [
+     "에스엠씨",
+     "에어택",
+     "시케이디",
+     "페스토"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "쌓아 둔 품목 수",
+   "d": "크기·길이·재질이 다른 부품을 미리 만들어 두어야 주문 즉시 납품 가능",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<text x='78' y='26' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>고객 주문</text><rect x='14' y='70' width='128' height='78' rx='6' fill='#5B9BD5'/><text x='78' y='103' fill='#0f1419' font-size='23' font-weight='800' text-anchor='middle'>멈춘 기계</text><text x='78' y='132' fill='#0f1419' font-size='22' font-weight='700' text-anchor='middle'>부품 1개</text><path d='M152 109H190M180 99l12 10l-12 10' stroke='#fff' stroke-width='4' fill='none'/><text x='318' y='26' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>88만 품목 재고</text><rect x='206' y='44' width='22' height='24' rx='2' fill='#54616d'/><rect x='234' y='44' width='22' height='24' rx='2' fill='#8A97A3'/><rect x='262' y='44' width='22' height='24' rx='2' fill='#6b7a86'/><rect x='290' y='44' width='22' height='24' rx='2' fill='#54616d'/><rect x='318' y='44' width='22' height='24' rx='2' fill='#8A97A3'/><rect x='346' y='44' width='22' height='24' rx='2' fill='#6b7a86'/><rect x='374' y='44' width='22' height='24' rx='2' fill='#54616d'/><rect x='402' y='44' width='22' height='24' rx='2' fill='#8A97A3'/><rect x='206' y='76' width='22' height='24' rx='2' fill='#54616d'/><rect x='234' y='76' width='22' height='24' rx='2' fill='#8A97A3'/><rect x='262' y='76' width='22' height='24' rx='2' fill='#6b7a86'/><rect x='290' y='76' width='22' height='24' rx='2' fill='#54616d'/><rect x='318' y='76' width='22' height='24' rx='2' fill='#8A97A3'/><rect x='346' y='76' width='22' height='24' rx='2' fill='#FFCB05'/><rect x='374' y='76' width='22' height='24' rx='2' fill='#54616d'/><rect x='402' y='76' width='22' height='24' rx='2' fill='#8A97A3'/><rect x='206' y='108' width='22' height='24' rx='2' fill='#54616d'/><rect x='234' y='108' width='22' height='24' rx='2' fill='#8A97A3'/><rect x='262' y='108' width='22' height='24' rx='2' fill='#6b7a86'/><rect x='290' y='108' width='22' height='24' rx='2' fill='#54616d'/><rect x='318' y='108' width='22' height='24' rx='2' fill='#8A97A3'/><rect x='346' y='108' width='22' height='24' rx='2' fill='#6b7a86'/><rect x='374' y='108' width='22' height='24' rx='2' fill='#54616d'/><rect x='402' y='108' width='22' height='24' rx='2' fill='#8A97A3'/><rect x='206' y='140' width='22' height='24' rx='2' fill='#54616d'/><rect x='234' y='140' width='22' height='24' rx='2' fill='#8A97A3'/><rect x='262' y='140' width='22' height='24' rx='2' fill='#6b7a86'/><rect x='290' y='140' width='22' height='24' rx='2' fill='#54616d'/><rect x='318' y='140' width='22' height='24' rx='2' fill='#8A97A3'/><rect x='346' y='140' width='22' height='24' rx='2' fill='#6b7a86'/><rect x='374' y='140' width='22' height='24' rx='2' fill='#54616d'/><rect x='402' y='140' width='22' height='24' rx='2' fill='#8A97A3'/><text x='318' y='192' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>월 매출의 5.5배</text><path d='M440 109H478M468 99l12 10l-12 10' stroke='#fff' stroke-width='4' fill='none'/><text x='540' y='26' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>바로 납품</text><rect x='488' y='70' width='104' height='78' rx='6' fill='#6FB59A'/><text x='540' y='117' fill='#0f1419' font-size='23' font-weight='800' text-anchor='middle'>재가동</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "도면에 남는 부품",
+   "d": "한 번 들어간 부품은 장비 도면을 다시 그릴 때까지 같은 제품을 계속 구매",
+   "g": {
+    "t": "fw",
+    "s": [
+     "장비 도면에 채택",
+     "!같은 부품 재구매",
+     "도면 교체 때 비교"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "직접 파는 조직",
+   "d": "고객 계정 70만 곳을 80개 넘는 나라의 거점 500곳에서 담당",
+   "g": {
+    "t": "gr",
+    "s": [
+     "거점|500곳 넘음",
+     "영업 직원|약 7,000명",
+     "고객 계정|70만 곳"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "y",
+   "n": "먼저 늘린 공장",
+   "d": "수주가 적던 해에도 공장과 창고에 투자를 늘려 지금 주문을 소화",
+   "g": {
+    "t": "ln",
+    "h": "유형자산 투자, 3월 결산",
+    "u": "bil JPY",
+    "x": [
+     "17.3",
+     "18.3",
+     "19.3",
+     "20.3",
+     "21.3",
+     "22.3",
+     "23.3",
+     "24.3",
+     "25.3",
+     "26.3"
+    ],
+    "L": [
+     [
+      "유형자산 투자",
+      [
+       19,
+       24,
+       30,
+       38,
+       28,
+       78,
+       72,
+       102,
+       107,
+       153
+      ],
+      "y"
+     ]
+    ],
+    "z": 1
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "에스엠씨 지역별 점유율",
+   "u": "%",
+   "k": "line",
+   "x": [
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "일본",
+     [
+      64,
+      65,
+      65,
+      65,
+      63,
+      62,
+      62,
+      62,
+      62
+     ]
+    ],
+    [
+     "중화권",
+     [
+      null,
+      null,
+      null,
+      null,
+      43,
+      40,
+      36,
+      35,
+      36
+     ]
+    ],
+    [
+     "세계",
+     [
+      36,
+      37,
+      37,
+      38,
+      39,
+      37,
+      35,
+      35,
+      36
+     ]
+    ],
+    [
+     "북미",
+     [
+      25,
+      26,
+      26,
+      27,
+      32,
+      33,
+      34,
+      32,
+      33
+     ]
+    ],
+    [
+     "유럽",
+     [
+      21,
+      22,
+      22,
+      24,
+      23,
+      23,
+      22,
+      22,
+      22
+     ]
+    ]
+   ],
+   "s": "회계연도, 회사 추정"
+  }
+ ],
+ "src": [
+  "EDINET 에스엠씨 유가증권보고서 2026-06",
+  "TDnet 에스엠씨 결산설명자료 2026-11-13",
+  "TDnet 결산설명자료 2022-05"
+ ],
+ "memo": "에어택 중국 점유율은 증권가 추정 보도(중시신문망 2026). 21회계연도 일본·유럽은 옛 자료 65·24, 새 자료 63·23"
+}

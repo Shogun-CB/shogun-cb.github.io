@@ -1,0 +1,177 @@
+{
+ "h": "AI가 쉬워져도 공장 라인용 카메라는 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "단순 판독·유무 검사",
+   "d": "바코드 하나를 읽는 저가 제품은 중국 업체가 빠르게 확대",
+   "g": {
+    "t": "nt",
+    "c": "단순|바코드 판독",
+    "s": [
+     "하이크로봇",
+     "키엔스",
+     "시크",
+     "제브라",
+     "데이터로직"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "99% 넘는 판정 정확도",
+   "d": "비닐 반사, 구겨진 포장, 매번 다른 모양에서도 틀리지 않아야 라인에 설치",
+   "g": {
+    "t": "sv",
+    "h": 200,
+    "g": "<text x='150' y='24' fill='#8A97A3' font-size='23' font-weight='800' text-anchor='middle'>규칙으로 검사</text><text x='450' y='24' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>예제로 배운 AI 검사</text><path d='M40 44 L48 38 H132 L140 44 V148 L132 154 H48 L40 148 Z' fill='#d9e6ee' fill-opacity='.25' stroke='#d9e6ee' stroke-width='3'/><path d='M58 52 L84 88 M110 46 L124 78' stroke='#fff' stroke-width='5' stroke-linecap='round' opacity='.8'/><circle cx='90' cy='108' r='32' fill='#c98a4b'/><circle cx='80' cy='100' r='4' fill='#6b4420'/><circle cx='100' cy='118' r='4' fill='#6b4420'/><circle cx='98' cy='96' r='4' fill='#6b4420'/><rect x='52' y='46' width='36' height='46' fill='none' stroke='#ED7D31' stroke-width='4'/><path d='M160 44 L168 38 H252 L260 44 V148 L252 154 H168 L160 148 Z' fill='#d9e6ee' fill-opacity='.25' stroke='#d9e6ee' stroke-width='3'/><path d='M178 52 L204 88 M230 46 L244 78' stroke='#fff' stroke-width='5' stroke-linecap='round' opacity='.8'/><circle cx='210' cy='108' r='32' fill='#c98a4b'/><circle cx='200' cy='100' r='4' fill='#6b4420'/><circle cx='220' cy='118' r='4' fill='#6b4420'/><circle cx='218' cy='96' r='4' fill='#6b4420'/><path d='M210 76 L204 94 L216 108 L206 140' stroke='#161d25' stroke-width='5' fill='none'/><rect x='172' y='46' width='36' height='46' fill='none' stroke='#ED7D31' stroke-width='4'/><path d='M340 44 L348 38 H432 L440 44 V148 L432 154 H348 L340 148 Z' fill='#d9e6ee' fill-opacity='.25' stroke='#d9e6ee' stroke-width='3'/><path d='M358 52 L384 88 M410 46 L424 78' stroke='#fff' stroke-width='5' stroke-linecap='round' opacity='.8'/><circle cx='390' cy='108' r='32' fill='#c98a4b'/><circle cx='380' cy='100' r='4' fill='#6b4420'/><circle cx='400' cy='118' r='4' fill='#6b4420'/><circle cx='398' cy='96' r='4' fill='#6b4420'/><path d='M460 44 L468 38 H552 L560 44 V148 L552 154 H468 L460 148 Z' fill='#d9e6ee' fill-opacity='.25' stroke='#d9e6ee' stroke-width='3'/><path d='M478 52 L504 88 M530 46 L544 78' stroke='#fff' stroke-width='5' stroke-linecap='round' opacity='.8'/><circle cx='510' cy='108' r='32' fill='#c98a4b'/><circle cx='500' cy='100' r='4' fill='#6b4420'/><circle cx='520' cy='118' r='4' fill='#6b4420'/><circle cx='518' cy='96' r='4' fill='#6b4420'/><path d='M510 76 L504 94 L516 108 L506 140' stroke='#161d25' stroke-width='5' fill='none'/><rect x='490' y='70' width='40' height='76' fill='none' stroke='#FFCB05' stroke-width='5'/><text x='150' y='186' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>비닐 반사를 불량으로 착각</text><text x='450' y='186' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>깨진 과자만 골라냄</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "y",
+   "n": "기기 안에서 끝나는 판정",
+   "d": "카메라 안의 작은 칩이 8와트로 AI를 돌려 서버 없이 즉시 판정",
+   "g": {
+    "t": "fw",
+    "s": [
+     "촬영",
+     "!기기 안 판정|8와트",
+     "로봇·분류기|바로 작동"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "b",
+   "n": "쌓인 연구개발",
+   "d": "10년 연구개발비 합계 1.2 bil USD, 특허 등록·출원 약 1,400건",
+   "g": {
+    "t": "ln",
+    "h": "연간 연구개발비",
+    "u": "mil USD",
+    "x": [
+     "2016",
+     "2017",
+     "2018",
+     "2019",
+     "2020",
+     "2021",
+     "2022",
+     "2023",
+     "2024",
+     "2025"
+    ],
+    "L": [
+     [
+      "연구개발비",
+      [
+       78,
+       99,
+       116,
+       119,
+       131,
+       135,
+       141,
+       139,
+       140,
+       139
+      ],
+      "b"
+     ]
+    ],
+    "z": 1
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "검사 프로그램 만들기",
+   "d": "전문가가 규칙을 짜던 일을 AI가 대신하며 새 업체도 시작하기 쉬워짐",
+   "g": {
+    "t": "fw",
+    "s": [
+     "전문가가|규칙 작성",
+     "예제 사진|몇 장으로 학습",
+     "!새 고객과|새 경쟁자 증가"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "연매출과 회사가 말한 비전 시장 크기",
+   "u": "bil USD",
+   "v": [
+    [
+     2016,
+     0.52
+    ],
+    [
+     2017,
+     0.77
+    ],
+    [
+     2018,
+     0.81
+    ],
+    [
+     2019,
+     0.73
+    ],
+    [
+     2020,
+     0.81
+    ],
+    [
+     2021,
+     1.04
+    ],
+    [
+     2022,
+     1.01
+    ],
+    [
+     2023,
+     0.84
+    ],
+    [
+     2024,
+     0.91
+    ],
+    [
+     2025,
+     0.99
+    ],
+    [
+     2026,
+     1.15,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    14,
+    10
+   ],
+   "ref": [
+    [
+     7,
+     "지금 비전 시장",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "StockNow 33173 투자자의 날 2025-06",
+  "StockNow 234563 골드만 콘퍼런스 2026-12",
+  "코그넥스 연간 보고서 2016~2025",
+  "제브라 2024년 연간 보고서"
+ ],
+ "memo": "2026 = 회사 전망 가운데 값. 과자 그림은 회사가 콘퍼런스에서 든 예를 옮긴 그림이고 실제 화면이 아님. 성장선 14%는 회사 장기 목표 13~14%, 10%는 회사가 말한 시장 성장률 10~11%."
+}
