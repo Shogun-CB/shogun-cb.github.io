@@ -16,6 +16,7 @@ cyins   마시 글로벌 보험지수: 사이버 보험료 등락률(YoY). 첫 �
 coin    디파이라마: 가상자산 해킹 건수와 피해액(mil USD), 달별
 kevco   kev 목록을 회사별·분기별로 센다
 kr      과기정통부·한국인터넷진흥원 반기 사이버위협 동향 보도자료의 첨부 원문에서 침해사고·랜섬웨어 신고 건수를 읽는다
+jpcert  일본 JPCERT/CC 분기 보고서(PDF)의 표에서 웹사이트 변조 신고 건수를 달별로 읽는다. 18년 1월부터
 cov     코브웨어 분기 보고서(빔 블로그)에서 낸 몸값 평균·중간값을 읽는다
 covpay  코브웨어 분기 보고서의 그림에서 몸값을 낸 비중을 읽는다. 그림이 SVG 면 글자를, 사진이면 선 높이를 잰다(지난 분기가 모두 맞을 때만)
 cpa     체크포인트 월간 보고서에서 조직 한 곳이 일주일에 받는 사이버 공격 수(세계 평균)를 읽는다
@@ -737,6 +738,46 @@ def kr(d):
     d["kr"] = o
 
 
+def jpcert(d):
+    """분기 보고서의 '카테고리별 인시던트 건수' 표에서 'Web サイト改ざん' 줄(석 달, 합계)을 읽는다.
+    석 달을 더해 합계와 같고 표의 달 이름이 그 분기와 맞을 때만 넣는다. 보고서는 분기가 끝나고 2~6주 뒤에 나온다"""
+    import re, unicodedata, urllib.parse
+    from pypdf import PdfReader
+    o = d.get("jpcert") or {"x": [], "v": []}
+    B, urls = "https://www.jpcert.or.jp", None
+    while True:
+        y, m = map(int, o["x"][-1].split("-")) if o["x"] else (2017, 12)
+        y, m = y + m // 12, m % 12 + 1            # 다음 분기의 첫 달
+        q = "%dQ%02d" % ((m + 2) // 3, y % 100)
+        if days(q) < 0:
+            break
+        if urls is None:
+            urls = {}
+            for page in ("/qr/", "/ir/report.html"):       # 25년 4월부터는 앞의 것, 그 전은 뒤의 것
+                h = get(B + page, headers=BR, timeout=40, tries=3).decode("utf-8", "replace")
+                for t in re.findall(r"<tr.*?</tr>", h, re.S):
+                    a, u = re.search(r"(20\d\d)年(\d+)月1日", t), re.search(r'href="([^"]+\.pdf)"', t)
+                    if a and u:
+                        urls.setdefault((int(a[1]), int(a[2])), urllib.parse.urljoin(B + page, u[1]))
+            if len(urls) < 30:
+                raise RuntimeError("보고서 목록이 %d개뿐" % len(urls))
+        if (y, m) not in urls:
+            wait("jpcert", q, 50); break
+        t = " ".join(g.extract_text() or "" for g in PdfReader(io.BytesIO(get(urls[y, m], headers=BR, timeout=90, tries=3))).pages[:20])
+        t = re.sub(r"\s+", " ", unicodedata.normalize("NFKC", t))
+        r = None
+        for f in re.finditer(r"Web ?サイト改ざん ([\d,]+) ([\d,]+) ([\d,]+) ([\d,]+)", t):
+            n = [int(v.replace(",", "")) for v in f.groups()]
+            h = re.findall(r"(\d+) ?月 ?(\d+) ?月 ?(\d+) ?月", t[max(0, f.start() - 300):f.start()])
+            if sum(n[:3]) == n[3] and h and [int(v) for v in h[-1]] == [m, m + 1, m + 2]:
+                r = n[:3]; break
+        if not r:
+            raise RuntimeError("%s 표를 못 읽음: %s" % (q, urls[y, m]))
+        print("jpcert", q, r, flush=True)
+        o["x"] += ["%d-%02d" % (y, m + i) for i in range(3)]; o["v"] += r
+    d["jpcert"] = o
+
+
 def arr(d, n):
     """실적 보도자료 전문에서 연간 반복 매출과 회사 발표 YoY 를 읽는다. 회사 투자자 사이트·배포처를 먼저, 안 되면 실적 모음 사이트"""
     import re
@@ -802,7 +843,7 @@ def arr_zs(d): arr(d, "지스케일러")
 def arr_s(d): arr(d, "센티넬원")
 
 
-ALL = ["ransom", "ai", "stocks", "kev", "cve", "aicve", "npm", "leak", "taiwan", "health", "fund", "short", "cyins", "coin", "kevco", "kr", "cov", "covpay", "ddos", "cpa", "arr_panw", "arr_crwd", "arr_zs", "arr_s"]
+ALL = ["ransom", "ai", "stocks", "kev", "cve", "aicve", "npm", "leak", "taiwan", "health", "fund", "short", "cyins", "coin", "kevco", "kr", "jpcert", "cov", "covpay", "ddos", "cpa", "arr_panw", "arr_crwd", "arr_zs", "arr_s"]
 
 
 def main():
