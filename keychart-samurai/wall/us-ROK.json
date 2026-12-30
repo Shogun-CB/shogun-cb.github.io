@@ -1,0 +1,153 @@
+{
+ "h": "공장 제어기를 다른 회사로 바꾸기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "작은 기계용 제어기",
+   "d": "기계 한 대만 움직이는 저가 제어기는 아시아 회사를 포함해 여러 곳이 제작",
+   "g": {
+    "t": "gr",
+    "s": [
+     "미쓰비시전기",
+     "오므론",
+     "슈나이더",
+     "델타전자"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "쌓인 제어 프로그램",
+   "d": "공장마다 수십 년 쌓인 로크웰용 프로그램. 회사를 바꾸면 새로 짜고 다시 시험",
+   "g": {
+    "t": "sv",
+    "h": 204,
+    "g": "<rect x='6' y='62' width='168' height='80' rx='8' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><text x='90' y='96' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>지금 라인의</text><text x='90' y='126' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>제어 프로그램</text><path d='M178 80H206M197 73l9 7l-9 7' stroke='#ED7D31' stroke-width='3' fill='none'/><path d='M178 124H206M197 117l9 7l-9 7' stroke='#8A97A3' stroke-width='3' fill='none'/><rect x='212' y='14' width='178' height='80' rx='8' fill='#33210f' stroke='#ED7D31' stroke-width='3'/><text x='301' y='48' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>로크웰 새 제어기</text><text x='301' y='78' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>옮겨서 사용</text><rect x='212' y='110' width='178' height='80' rx='8' fill='#161d25' stroke='#8A97A3' stroke-width='3'/><text x='301' y='144' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='middle'>다른 회사 제어기</text><text x='301' y='174' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>처음부터 작성</text><path d='M394 54H420M411 47l9 7l-9 7' stroke='#ED7D31' stroke-width='3' fill='none'/><path d='M394 150H420M411 143l9 7l-9 7' stroke='#8A97A3' stroke-width='3' fill='none'/><text x='510' y='48' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>짧은 교체</text><text x='510' y='78' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>생산 재개</text><text x='510' y='144' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='middle'>생산 중단</text><text x='510' y='174' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>다시 시험</text>"
+   }
+  },
+  {
+   "t": "판매망",
+   "c": "g",
+   "n": "북미 대리점",
+   "d": "대리점이 재고를 갖고 공장에 부품을 공급하고 기술자가 고장을 지원",
+   "g": {
+    "t": "fw",
+    "s": [
+     "로크웰|제어기·구동",
+     "지역 대리점|재고·기술 지원",
+     "!공장|교체·증설"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "구독 소프트웨어",
+   "d": "생산 관리·보안 등 반복 매출 YoY가 계속 하락",
+   "g": {
+    "t": "br",
+    "h": "연간 반복 매출 YoY (%)",
+    "r": [
+     [
+      "4Q23",
+      20,
+      "20",
+      "p"
+     ],
+     [
+      "4Q24",
+      11,
+      "11",
+      "p"
+     ],
+     [
+      "4Q25",
+      7,
+      "7",
+      "p"
+     ],
+     [
+      "3Q26",
+      5,
+      "5",
+      "o"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약한 곳",
+   "c": "b",
+   "n": "북미에 쏠린 매출",
+   "d": "유럽은 지멘스와 슈나이더, 아시아는 일본·중국 회사와 경쟁",
+   "g": {
+    "t": "wf",
+    "h": "지역별 매출 비중, 26.09 결산 (%)",
+    "p": [
+     [
+      "북미",
+      64,
+      "y"
+     ],
+     [
+      "유럽·중동",
+      18,
+      "b"
+     ],
+     [
+      "아시아",
+      12,
+      "g"
+     ],
+     [
+      "중남미",
+      6,
+      "x"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "북미 매출, 9월 결산",
+   "u": "bil USD",
+   "k": "bar",
+   "x": [
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "L": [
+    [
+     "북미",
+     [
+      4.0,
+      3.8,
+      4.1,
+      4.7,
+      5.2,
+      5.1,
+      5.3,
+      5.8
+     ]
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "로크웰오토메이션 투자자의 날(2026-11-18) 콘퍼런스콜",
+  "로크웰오토메이션 10-K·10-Q 지역별 매출",
+  "로크웰오토메이션 콘퍼런스콜 2022~2026"
+ ],
+ "memo": "델타전자·미쓰비시전기·오므론이 제어기를 만드는 점과 프로그램 재사용 구조는 일반 지식. 반복 매출 YoY는 회사 콘퍼런스콜의 유기적 증가율."
+}
