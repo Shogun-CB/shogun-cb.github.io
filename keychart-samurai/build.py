@@ -40,6 +40,29 @@ def get(url, binary=False):
             time.sleep((3, 10, 25, 50)[i])
 
 
+def seen_rows(k, F):
+    """소식별 주가 반영 정도. 지난 소식은 call/ 의 주가 사건과 px/ 주가로 셈(그날 움직인 폭이 지금 얼마나 남았나), 앞으로의 일(F)은 직접 판단한 것."""
+    f = k.replace(":", "-") + ".json"
+    pa, p = read_json("call/" + f, {}).get("pa", []), read_json("px/" + f, {})
+    D, P, a, b = [], [], 0, 0
+    for x, y in zip(p.get("d", []), p.get("c", [])):
+        a, b = a + x, b + y
+        D.append(a)
+        P.append(b)
+    R, lo = [], (datetime.now(KST).date() - timedelta(days=400)).isoformat()
+    for d, m, n in sorted(pa)[-3:]:
+        if d < lo:
+            continue
+        r = {"n": n, "c": "g" if m > 0 else "o", "m": m, "p": d, "e": 1}
+        t = (date.fromisoformat(d) - date(1970, 1, 1)).days
+        i = next((i for i, x in enumerate(D) if x >= t), 0)
+        if i and P[i - 1] and P[i] and m:
+            keep = (P[-1] / P[i - 1] - 1) * 100 / m
+            r.update(k=max(0, min(5, round(keep * 5))), g=round((P[-1] / P[i] - 1) * 100))
+        R.append(r)
+    return {"r": R + [{**x, "fw": 1} for x in F], "s": "거래소 종가"}
+
+
 def read_json(p, default):
     p = HERE / p
     return json.loads(p.read_text(encoding="utf-8")) if p.exists() else default
@@ -843,7 +866,9 @@ def company(c, d, px, inv, names, capex, today, old=None):
             out["deep"]["ext"] = {x: v for x, v in json.loads((HERE / f"ext/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo")}
         for z in ("seen", "ins"):   # 소식별 주가 반영 정도, 경영진 매매(insup.py)
             if (HERE / f"{z}/{k.replace(':', '-')}.json").exists():
-                out["deep"][z] = {x: v for x, v in json.loads((HERE / f"{z}/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo", "f", "cik", "err")}
+                out["deep"][z] = {x: v for x, v in json.loads((HERE / f"{z}/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo", "cik", "err") and (x != "f" or z == "seen")}
+        if "f" in out["deep"].get("seen", {}):
+            out["deep"]["seen"] = seen_rows(k, out["deep"]["seen"]["f"])
         if (HERE / f"tone/{k.replace(':', '-')}.json").exists():   # 컨콜 여러 분기를 이어 읽은 칸(말 바뀜, 전망 대 실제)
             out["deep"]["tone"] = {x: v for x, v in json.loads((HERE / f"tone/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo")}
         if (HERE / f"call/{k.replace(':', '-')}.json").exists():   # 최근 컨콜 핵심 발언, 다음에 확인할 기대와 걱정

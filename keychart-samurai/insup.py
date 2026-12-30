@@ -52,10 +52,12 @@ def main():
             except Exception:
                 ip = "?"
             j["err"] = f"{ip} {date.today()} {type(e).__name__} {' '.join(str(e).split())[:1500]}"      # 왜 못 받았는지 남김. 화면에는 안 나옴
-            p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
             print("못 받음", p.name, j["err"])
+            if "403" in j["err"]:                 # 막힌 날은 한 번만 물어보고 멈춘다. 옛 숫자는 그대로 둔다
+                break
             continue
         j.pop("err", None)
+        j.pop("nt", None)
         F = {a: x for a, x in j.get("f", {}).items() if x[0] >= lo}
         for a, k, d, doc in zip(r["accessionNumber"], r["form"], r["filingDate"], r["primaryDocument"]):
             if k != "4" or d < lo or a in F:
