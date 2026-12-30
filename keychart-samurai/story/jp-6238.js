@@ -13,17 +13,10 @@ PG['jp:6238']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
    (r.ev||[]).forEach(([i,t,dy])=>{if(i<a||i>b)return;const w=wd(t,z),X=g.x(i),e=X-8-w>4;s+=HL(X,top-z*.6,X,y0,'#fff',1.3,'4 4')+T(e?X-6:X+6,top+(dy||0)*(z+6)+z*.4,t,z,'#fff',e?'end':'start',700,' class="ln"')});
    top=y0+(r.gap??(neg?4:10))});
   return{s,h:top,R:R0,tip:i=>(o.lab||ql)(i)+Q.flatMap(r=>r.L.map(l=>N0(l.V[i])?'':row(l.n,(r.f||f)(l.V[i])+(l.d!=null&&i>=l.d?' 전망':''),l.c))).join('')}}});
- const dec=(TT,G,a0,nm)=>A.qt({n:E0+1,a0,lg:G.map(g=>[g[0],g[1]]),draw:(a,b,W,off)=>{a=Math.max(a,a0);const g=grd(W,a,b),h=g.m?330:380,D=[];let hi=5,lo=-5;for(let i=a;i<=b;i++){const v=G.map(k=>off.has(k[0])?null:(k[2](i)-k[2](i-4))/TT[i-4]*100),p=v.reduce((x,k)=>x+Math.max(0,k||0),0),n=v.reduce((x,k)=>x+Math.min(0,k||0),0);D[i]=[v,p,n];hi=Math.max(hi,p);lo=Math.min(lo,n)}
-  const y=sc(lo,hi,28,h-8);let s='',l='';for(let i=a;i<=b;i++){let u=0,d=0;const X=g.x(i)-g.sw*.42,w=g.sw*.84;D[i][0].forEach((v,k)=>{if(v==null)return;const o=v>=0?u:d,t=o+v,Y0=y(Math.max(o,t)),H=Math.abs(y(o)-y(t));s+=HB(i,X,Y0,w,H,G[k][1]);const z=Math.min(g.m?12:18,g.sw*.44,H*.95);if(z>=9&&Math.abs(v)>=1)l+=T(g.x(i),Y0+H/2+z*.36,pc(v),z,INK);if(v>=0)u=t;else d=t});
-   const t=(TT[i]/TT[i-4]-1)*100,F=pc(t)+(g.sw<48?'':'%'),z=Math.min(g.m?13:18,g.sw/(F.length*.6+.15));if(!off.size&&z>=8)l+=T(g.x(i),y(D[i][1])-6,F,z,i==E0?YL:'#fff','middle',800,LN)}
-  return{s:s+HL(6,y(0),W-6,y(0),'#fff',1.5)+l,h,tip:i=>D[i]?ql(i)+` ${nm} YoY ${pc((TT[i]/TT[i-4]-1)*100)}%`+G.map((k,j)=>D[i][0][j]==null?'':row(k[0],pc(D[i][0][j])+'%p',k[1])).join(''):''}}});
-
- const RF=rv.slice(0,E0+1);A.c.fw.forEach((v,k)=>RF[E0+1+k]=v);const yo=V=>V.map((v,i)=>N0(v)||N0(V[i-4])?null:(v/V[i-4]-1)*100),P1=v=>pc(v)+'%',yr=V=>V.map((v,i)=>i<3||[0,1,2,3].some(k=>N0(V[i-k]))?null:V[i]+V[i-1]+V[i-2]+V[i-3]),n1=E0+1;
+ const yo=V=>V.map((v,i)=>N0(v)||N0(V[i-4])?null:(v/V[i-4]-1)*100),P1=v=>pc(v)+'%',yr=V=>V.map((v,i)=>i<3||[0,1,2,3].some(k=>N0(V[i-k]))?null:V[i]+V[i-1]+V[i-2]+V[i-3]),n1=E0+1;
  const SG=[['캐릭터 상품',YL,'chr'],['스티커 사진',BL,'gal'],['게임·애니메이션',PU,'nbz']],sg=SG.map(g=>[g[0],g[1]]);
  const brk=pnl([{k:'s',L:SG.map(g=>({n:g[0],V:mo(S[g[2]]),c:g[1]})),f:fm,h:[210,260]},{t:'캐릭터 상품과 스티커 사진 매출 YoY (%)',k:'l',L:[{n:'캐릭터 상품',V:yo(S.chr),c:YL},{n:'스티커 사진',V:yo(S.gal),c:BL}],f:P1,h:[130,140]}],{n:n1,a0:NW?q('3Q23'):q('4Q21'),lg:sg});
- /* 매출 YoY 기여: 캐릭터 상품을 경품·해외·나머지로 */
- const D5=[['뽑기 경품',YL,i=>S.cra[i]],['해외 판매',OR,i=>S.ovs[i]],['피규어·제비뽑기',GN,i=>S.chr[i]-S.cra[i]-S.ovs[i]],['스티커 사진',BL,i=>S.gal[i]],['게임·애니메이션',PU,i=>S.nbz[i]]],D0=D5.map(d=>[d[0],d[1],i=>{const v=d[2](i);return Number.isFinite(v)?v:0}]),TT=S.chr.map((v,i)=>N0(v)?null:v+S.gal[i]+S.nbz[i]);
- const con=dec(TT,D0,NW?q('4Q24'):q('2Q23'),'매출');
+
  /* 회사 월별 매출: 캐릭터 상품, 2023.4부터 (mil JPY) */
  const MS=[1702,1953,1931,1988,2137,2004,1730,1992,2519,1843,1754,1673,1929,1796,2098,2372,2292,1926,2118,2073,2543,2479,1920,1739,2141,2129,2068,2808,2587,2027,2264,1930,2729,2272,2265,2502,2605,2221,3270,3113,2486,2828,2953,3413],M0=NW?22:12,ml=k=>(i=>String(23+Math.floor((i+3)/12))+'.'+String((i+3)%12+1).padStart(2,'0'))(k+M0),mq=i=>(23+Math.floor((i+3)/12)-16)*4+Math.floor(((i+3)%12)/3),MV=MS.map((v,i)=>us?v/(S.fxq[mq(i)]||fxl):v/1e3),MY=MS.map((v,i)=>i<12?null:(v/MS[i-12]-1)*100);
  const key=pnl([{k:'b',L:[{n:'월 매출',V:MV.slice(M0),c:BL,cf:i=>i==MS.length-1-M0?YL:BL}],f:v=>us?f(Math.round(v)):v.toFixed(1),h:[170,220]},{t:'월 매출 YoY (%)',k:'l',L:[{n:'YoY',V:MY.slice(M0),c:YL}],f:P1,h:[150,190]}],{n:MS.length-M0,a0:0,lab:ml});
@@ -31,14 +24,12 @@ PG['jp:6238']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  const arp=S.pic.map((v,i)=>N0(v)||N0(S.mem[i])?null:v/S.mem[i]/3),pay=pnl([{k:'b',L:[{n:'유료 회원',V:S.mem.map(v=>N0(v)?null:v/1e4),c:BL,cf:i=>i==E0?YL:BL}],f:v=>f(Math.round(v)),h:[170,220]},{t:'회원 한 명당 월 앱 매출 (JPY)',k:'l',lo:300,L:[{n:'회원당',V:arp,c:OR}],f:v=>f(Math.round(v)),h:[120,150]}],{n:n1,a0:NW?q('3Q23'):q('2Q21')});
  const opi=pnl([{k:'l',L:[{n:'스티커 사진',V:mo(yr(S.gap)),c:BL},{n:'캐릭터 상품',V:mo(yr(S.chp)),c:YL,w:5}],f:v=>us?f(Math.round(v)):v.toFixed(1),h:[290,340]}],{n:n1,a0:NW?q('3Q23'):q('1Q21')});
  const gm=pnl([{k:'l',lo:30,L:[{n:'GPM',V:S.gpm,c:YL}],f:P1,h:[190,230]},{t:'1달러 환율, 분기 (엔)',k:'l',lo:90,L:[{n:'엔 환율',V:S.fxq.slice(0,n1),c:OR}],f:v=>f(Math.round(v)),h:[120,150]}],{n:n1,a0:NW?q('3Q23'):q('2Q20')});
- const YF=yo(RF),fw=pnl([{k:'l',L:[{n:'매출 YoY',V:YF,c:YL,w:4.5,d:E0+1}],f:P1,h:[270,320]}],{n:E0+4,a0:NW?q('1Q24'):q('1Q20'),lab:ql});
  const who=[['반다이남코',OR,'일본 상장 7832, 건담·원피스 판권 보유','장난감·카드 매출 735 bil JPY, 최근 1년','반프레스토 피규어 경품을 연 1,800종 넘게 출시. 같은 오락실 납품'],['세가',BL,'세가사미 6460의 자회사, 게임·뽑기 기계','그룹 매출 488 bil JPY, 26.3월 결산','인형·피규어 경품이 겹침. 2025년 2분기에 경품 부진 언급'],['타이토',PU,'스퀘어에닉스 9684의 자회사, 오락실 운영','매출 72.9 bil JPY, 영업이익 5.7, 26.3월 결산','자기 오락실에 자기 경품을 공급. 피규어에서 겹침'],['SK재팬',GN,'일본 상장 7608, 인형 경품과 잡화 도매','매출 16.2 bil JPY, 26.2월 결산','매출의 약 10%는 미국 라운드원. 북미에서도 겹침'],['에이코',GR,'일본 비상장, 경품 제조','매출 비공개','업계 6개사 합동 경품 전시회 참가사']];
  return sec('뽑기 기계 안의 인형과 스티커 사진기를 만드는 회사',A.old('biz','뽑기 경품·스티커 사진기·사진 저장 앱'))
- +sec('증가분 대부분은 뽑기 경품과 해외 판매',box('부문별 분기 매출',UN,brk)+box('매출 YoY를 만든 상품별 몫','%p, 막대 위는 전체 YoY %',con))
+ +sec('매출의 절반 이상이 캐릭터 상품',box('부문별 분기 매출',UN,brk))
  +sec('26년 6월부터 월 매출 3 bil JPY 안팎으로 상승',A.key('캐릭터 상품 월 매출',us?'mil USD':'bil JPY',key,'10% 아래 증가가 두 달 이어지면 경품 수요 둔화 신호'))
  +sec('경품 증가는 업계 전체 현상, SK재팬이 더 빠름',box('뽑기 경품 분기 매출, 후류와 SK재팬',UN,skj+nt('일본 오락실의 경품 게임 매출은 2015년도 190에서 2024년도 418 bil JPY로 증가. SK재팬은 6~8월을 3Q로 표시, 캡슐토이·해외 포함'))+box('경쟁사 규모와 겹치는 곳','',`<div class="who" style="margin-top:4px">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
  +sec('사진 앱은 회원 감소를 이용료 인상으로 만회',box('사진 앱 유료 회원, 분기 말','만 명',pay+nt('2025년 7월부터 이용료를 차례로 통일. 앱 매출을 분기 말 회원으로 나눈 계산')))
  +sec('이익은 아직 스티커 사진이 더 큼',box('부문별 최근 1년 영업이익',UN,opi)+box('GPM','%',gm+nt('경품은 달러로 사 와 엔저면 원가 상승. 경품 비중이 커진 영향도 포함')))
- +sec('4Q26 매출 28% 증가 예상, 10~11월은 38%',`<section class="nw"><h2>매출 YoY, 실적과 앞으로 3개 분기 예상 <small>(%)</small></h2>${fw}<div class="nt">점선은 증권사 예상, 2Q27은 연간 예상에서 나눈 계산</div><div class="ng"><p><i>회사</i><b>27.3월 결산 매출 54 bil JPY, 21% 증가. 11월에 48에서 상향. 영업이익 4.0은 그대로</b></p><p><i>증권사 예상</i><b>매출 증가율 27.3월 21%, 28.3월 5%. 28.3월 EPS는 석 달 새 117엔에서 111엔으로 하향</b></p></div></section>`)
- +sec('25년 4월 저점의 2배, 연고점 근처',A.old('price','주가·영업이익·PER'))
+ +sec('25년 4월 저점의 2배, 연고점 근처',A.old('price','주가·영업이익·PER')+'<div class="nt">회사 전망: 27.3월 결산 매출은 11월에 48에서 54 bil JPY로 상향, 영업이익 4.0은 그대로</div>')
  +A.why()};

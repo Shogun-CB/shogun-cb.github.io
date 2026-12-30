@@ -8,6 +8,5 @@ PG['us:KRYS']=A=>{const sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>
  +sec('매출 넷 중 하나는 이제 해외',A.old('brk'))
  +sec('2024년 말 대비 승인 49%, 미국 매출 4% 증가',A.key('미국 보험 승인 누적과 미국 분기 매출','명, mil USD',key+'<div class="nt">밝은 칸은 그 분기 새 승인. 4Q25 미국 매출은 공개 안 함</div>','아문 환자가 약을 쉬는 비율이 더 늘면 미국은 감소'))
  +sec('수술 없이 집에서 바르는 유일한 유전자 약',box('같은 병의 다른 치료','',`<div style="display:grid;gap:10px">${T2.map(t=>`<div style="display:grid;grid-template-columns:minmax(92px,20%) 1fr;gap:16px;background:#1b232c;padding:12px 16px;align-items:center;word-break:keep-all"><b style="font-size:clamp(19px,2.6vw,26px);color:${t[1]};line-height:1.25">${t[0]}<span style="display:block;color:#fff;font-size:15.5px">${t[2]}</span></b><span style="font-size:clamp(15px,1.8vw,18px);font-weight:600;line-height:1.45">${t[3]}<br><b style="color:${t[1]}">${t[4]}</b></span></div>`).join('')}</div>`))
- +sec('4Q26 25% 증가 예상, 증가분은 해외',A.old('now','4Q26 매출 성장 예상과 회사 전망'))
  +sec('미국이 멈춘 뒤에도 해외 승인에 오른 주가',A.old('price','주가·영업이익·PSR'))
  +A.why()};

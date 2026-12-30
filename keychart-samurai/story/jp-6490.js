@@ -13,7 +13,7 @@ PG['jp:6490']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
    (r.ev||[]).forEach(([i,t,dy])=>{if(i<a||i>b)return;const w=wd(t,z),X=g.x(i),e=X-8-w>4;s+=HL(X,top-z*.6,X,y0,'#fff',1.3,'4 4')+T(e?X-6:X+6,top+(dy||0)*(z+6)+z*.4,t,z,'#fff',e?'end':'start',700,' class="ln"')});
    top=y0+(r.gap??(neg?4:10))});
   return{s,h:top,R:R0,tip:i=>(o.lab||ql)(i)+Q.flatMap(r=>r.L.map(l=>N0(l.V[i])?'':row(l.n,(r.f||f)(l.V[i])+(l.d!=null&&i>=l.d?' 전망':''),l.c))).join('')}}});
- const RF=rv.slice(0,E0+1);A.c.fw.forEach((v,k)=>RF[E0+1+k]=v);const yo=V=>V.map((v,i)=>N0(v)||N0(V[i-4])?null:(v/V[i-4]-1)*100),P1=v=>pc(v)+'%',cut0=(V,q0)=>V.map((v,i)=>i<q0?null:v);
+ const yo=V=>V.map((v,i)=>N0(v)||N0(V[i-4])?null:(v/V[i-4]-1)*100),P1=v=>pc(v)+'%',cut0=(V,q0)=>V.map((v,i)=>i<q0?null:v);
  /* 연간 자료: 3월 결산. i=0 이 lab 의 첫 해 */
  const yl=(y0,x)=>i=>(y0+i)+'.3월'+(x&&i>=x?' 전망':''),am=(y0,V)=>V.map((v,i)=>N0(v)?null:us?A.cy(2000+y0+i,v*1e9)/1e6:v),as=(k,y0,n)=>[...Array(n)].map((_,i)=>{const e=q('1Q'+(y0+i));return S[k].slice(e-3,e+1).reduce((p,v)=>p+v,0)/1e9});
  const SG=[['전자기기, 반도체용 이음관',YL,'sel'],['산업기기, 공장용 누수 방지 부품',BL,'sin']];
@@ -31,7 +31,6 @@ PG['jp:6490']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  const cus=pnl([{k:'b',L:[{n:'스크린에 판 매출',V:am(16,C),c:BL}],f:fm,h:[140,160]},{t:'전체 매출에서 차지하는 비중 (%)',k:'l',lo:0,L:[{n:'비중',V:CS,c:OR}],f:v=>Math.round(v)+'%',h:[90,100]}],{n:11,a0:NW?3:0,lab:yl(16)});
  /* 경쟁사 */
  const a1=q('2Q23'),riv=pnl([{k:'l',L:[{n:'필러',V:cut0(yo(rv),a1),c:YL,w:5},{n:'발카',V:cut0(S.vay,a1),c:GN},{n:'인테그리스',V:cut0(S.eny,a1),c:BL},{n:'이글공업',V:cut0(S.egy,a1),c:OR}],f:P1,h:[290,340]}],{n:E0+1,a0:NW?q('1Q25'):a1});
- const YF=yo(RF),fw=pnl([{k:'l',L:[{n:'매출 YoY',V:YF,c:YL,w:4.5,d:E0+1}],f:P1,h:[290,330],ev:[[q('2Q23'),'단켄 인수 편입',0]].filter(()=>!NW)}],{n:E0+1+A.c.fw.length,a0:NW?q('1Q24'):q('1Q19'),lab:ql});
  const who=[['인테그리스',BL,'미국, 반도체 소재·필터·이음관','3Q26 매출 1,006 mil USD, 25% 증가','자체 이음관을 팔면서 필러 방식 이음부도 사용 계약을 맺고 판매'],['발카',GN,'일본, 개스킷과 불소수지 부품','3Q26 매출 17 bil JPY, 31% 증가','반도체 장비용 밀봉 부품과 공장용 개스킷에서 겹침'],['이글공업',OR,'일본, 회전축을 막는 메커니컬실','2Q26 매출 48 bil JPY, 12% 증가','필러 산업기기 부문과 겹침. 매출은 그 부문의 약 10배']];
  return sec('배와 공장의 누수를 막던 회사, 반도체 배관 부품으로',A.old('biz','반도체 세정 장비용 이음관과 산업용 누수 방지 부품'))
  +sec('전자기기 매출, 1년 새 9.5에서 18 bil JPY',box('부문별 분기 매출',UN,brk+nt('산업기기는 2Q23부터 인수한 단켄실세이코 포함. 회사는 AI용 매출을 따로 공개하지 않음')))
@@ -39,6 +38,5 @@ PG['jp:6490']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  +sec('AI 공장 투자와 필러의 지역별 매출',box('세계 반도체 장비 매출, SEMI 집계와 예상','bil USD',semi+nt('2025년 대만 90%, 한국 26% 증가, 중국은 제자리'))+box('필러 지역별 분기 매출',UN,geo+nt('26.3월 결산 중국 매출 8.9 bil JPY, 47% 증가')))
  +sec('가장 큰 고객은 세정 장비 회사 스크린',box('스크린에 판 매출과 비중',UN+', 3월 결산',cus))
  +sec('이음관은 인테그리스, 산업용은 이글공업과 경쟁',box('누수 방지 부품 회사 분기 매출 YoY','%',riv)+box('경쟁사 규모와 겹치는 곳','',`<div class="who" style="margin-top:4px">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
- +sec('4Q26 62% 증가 예상, 28.3월 결산은 15%',`<section class="nw"><h2>매출 YoY, 실적과 앞으로 분기 예상 <small>(%)</small></h2>${fw}<div class="nt">점선은 증권사 예상, 2Q27은 연간 예상에서 나눈 계산</div><div class="ng"><p><i>회사</i><b>27.3월 결산 매출 90 bil JPY, 51% 증가. 5월 70, 8월 83에서 상향</b></p><p><i>증권사 예상</i><b>매출 증가율 27.3월 55%, 28.3월 15%. 28.3월 EPS는 석 달 새 770엔에서 934엔으로 상향</b></p></div></section>`)
- +sec('10월 고점보다 26% 아래, 회사 전망 기준 PER 13배',A.old('price','주가·영업이익·PER'))
+ +sec('10월 고점보다 26% 아래, 회사 전망 기준 PER 13배',A.old('price','주가·영업이익·PER')+'<div class="nt">회사 전망: 27.3월 결산 매출 90 bil JPY 51% 증가. 5월 70, 8월 83에서 상향</div>')
  +A.why()};

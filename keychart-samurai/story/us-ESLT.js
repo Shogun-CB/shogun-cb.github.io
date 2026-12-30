@@ -38,8 +38,6 @@ PG['us:ESLT']=A=>{const S=A.S,M=v=>N0(v)?null:v/1e6,sec=(t,b)=>`<div class="sec"
  /* 경쟁 */
  const mx=[['','엘빗','라인메탈','한화에어로','사브','라파엘'],['나라','이스라엘<br>상장','독일<br>상장','한국<br>상장','스웨덴<br>상장','이스라엘<br>국영, 비상장'],['3Q26 매출 YoY','17% 증가','36% 증가','7% 감소','30% 증가','비공개'],['엘빗과<br>부딪히는 곳','포탄·로켓포·드론<br>전자전·레이저','155밀리 포탄<br>자주포','천무 로켓포<br>K9 자주포','전자전<br>지휘통제','전차 방어 장비<br>전자전'],['다른 주력','F-35 헬멧<br>야간 투시경','장갑차·군용 트럭','조선·항공 엔진','전투기·잠수함','아이언돔 미사일']];
  const mat=`<div class="tx"><div class="m m6">${mx.map((r,j)=>r.map((v,i)=>`<div class="${i?(j?'':'h ')+(i==1?'y':''):j?'k':'z'}">${v}</div>`).join('')).join('')}</div></div><style>.tx .m6{grid-template-columns:.85fr repeat(5,1fr);font-size:16.5px}@media(max-width:600px){.tx .m6{grid-template-columns:48px repeat(5,1fr);font-size:10.5px;gap:2px;word-break:break-all}.tx .m6 .k{padding-left:2px}.tx .m6>div{padding:5px 1px}.tx .m6 .h{font-size:11.5px}}</style>`;
- /* 앞으로 */
- const FW=(A.c.fw||[null]).map(M),F=[...S.rev.slice(0,n).map(M),...FW],nf=FW.length,est=pnl([{k:'l',L:[{n:'YoY',V:z4(yo(F)),c:YL,d:n}],f:P0,h:[180,220]}],{n:n+nf,a0:q('1Q24')});
  return css+sec('포탄부터 F-35 헬멧까지, 각국 군에 판매',A.old('biz','파는 물건과 실제 계약'))
  +sec('포탄·포·로켓과 전자전이 성장을 주도',A.old('brk'))
  +sec('이스라엘 매출은 전쟁 전의 3.7배, 유럽이 두 번째',A.key('지역별 매출과 YoY','mil USD',key,'이스라엘은 3Q23 230에서 3Q26 845 mil USD로 증가. 2025년 10월 하마스와 휴전한 뒤에도 늘었고, 2026년 2월에는 이란 전쟁이 시작. 유럽은 2022~23년에 크게 늘고 3Q26은 4% 증가'))
@@ -48,6 +46,5 @@ PG['us:ESLT']=A=>{const S=A.S,M=v=>N0(v)?null:v/1e6,sec=(t,b)=>`<div class="sec"
  +sec('이익률은 비용 비중이 낮아지며 상승',box('GPM과 비용 비중','',cost+nt('회사는 매출이 비용보다 빨리 늘었고, 개발비를 받던 레이저가 양산으로 바뀌고, 이익이 남는 주문을 골라 받는다고 설명. 3Q26 연구비는 이스라엘 연구 지원법으로 약 20 mil USD 감소')))
  +sec('독일 계약은 늘어난 이스라엘 매출의 약 30%',box('연간 이스라엘·유럽 매출과 독일 계약, 추정','bil USD',war+nt('이스라엘 매출은 전쟁 전 1년(4Q22~3Q23) 1.0 bil USD, 최근 1년 3.2 bil USD로 2.2 bil USD 증가. 독일 계약은 955 mil USD를 4년, 3,960 mil USD를 10년으로 나눈 값. 독일 공장 양산은 2029년부터라 처음 몇 해는 더 작을 수 있음. 이스라엘 수주잔고는 8.6 bil USD로 최근 1년 매출의 2.7배')))
  +sec('제품마다 다른 회사와 경쟁',box('부딪히는 방산 회사','',mat+nt('라파엘과 이스라엘항공우주산업은 이스라엘 국영 회사. 미국 록히드마틴의 하이마스도 유럽 로켓포 입찰의 경쟁 제품')))
- +sec('2027년 17% 성장 예상',`<section class="nw"><h2>분기 매출 YoY, 점선은 증권사 예상 <small>(%)</small></h2>${est}<div class="ng"><p><i>증권사 예상</i><b>2026년 9.2, 2027년 10.7 bil USD</b></p><p><i>회사</i><b>2027년 매출 10%대 후반 증가, 이익률 상승</b></p></div></section>`)
  +sec('조정 EPS로 본 PER 52배, 2027년 예상으로는 41배',A.old('price','주가·영업이익·PER')+nt('PER은 일회성을 뺀 조정 EPS 최근 1년 15.93달러 기준. 회계 기준 EPS로는 58배'))
  +A.why()};

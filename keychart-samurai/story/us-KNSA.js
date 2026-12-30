@@ -15,6 +15,6 @@ PG['us:KNSA']=A=>{/* 같은 날짜 축에 두 칸: 위는 막대, 아래는 선.
  +sec('약 하나, 나라 하나에서 매출 전부',A.old('brk'))
  +sec('의사 7배, 사용 기간 2배로 쌓인 매출',A.key('아칼리스트 처방 의사 수와 평균 사용 기간, 분기','',key,'의사 증가나 사용 기간이 멈추면 성장도 멈춤'))
  +sec('독점이 끝나는 2028년 3월, 먹는 약이 대기',box('재발 심낭염 약의 독점 기간과 시험 일정','',cal)+box('경쟁약','',`<div class="who" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
- +sec('4Q26 51% 예상, 연구비는 220 mil로 증액',A.old('now','4Q26 매출 성장 예상과 회사 전망'))
+ +sec('4Q26 51% 예상, 연구비는 220 mil로 증액',`<section class="nw"><h2>회사 전망과 증권사 예상</h2>${(A.old('now').match(/<div class="ng">[\s\S]*?<\/div>/)||[''])[0]}</section>`)
  +sec('흑자와 전망 상향이 만든 주가',A.old('price','주가·영업이익·PSR'))
  +A.why()};

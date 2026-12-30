@@ -8,12 +8,7 @@ PG['us:DOCN']=A=>{const S=A.S,LN=' class="ln"',M=v=>N0(v)?null:v/1e6,sec=(t,b)=>
   MW.forEach((v,i)=>{const f=i>7;s+=R(x(i)-w*.4,y2(v),w*.8,b2-y2(v),f?'none':GN,(f?` stroke="${GN}" stroke-width="2.5" stroke-dasharray="6 5"`:'')+dt(K[i]+(f?' 약정':'')+row('용량',v+' MW',GN)));s+=T(x(i),y2(v)-6,v,z,GN);if(ST[i]&&!m)s+=T(x(i),y2(v)+20,ST[i],15,INK)});
   s+=T(x(1.5),(b1+b2)/2+(m?22:26),'미공개',z,'#fff');K.forEach((t,i)=>s+=T(x(i),h-(m?6:7),m&&i>7?t.slice(0,4):t,m?10.5:16,i==7?YL:'#fff','middle',700));
   return{s:s+HL(4,b1,W-4,b1,'#9fb0bd',1.5)+HL(4,b2,W-4,b2,'#9fb0bd',1.5),h}});
- /* 매출 YoY 를 만든 몫(%p). AI 고객 매출은 4Q24 부터만 공개 */
- const rv=S.rev,a0=q('1Q21'),nE=q('4Q26'),P=[];for(let i=a0;i<nE;i++){const p=rv[i-4],t=(rv[i]/p-1)*100;P[i]=N0(S.ai[i])||N0(S.ai[i-4])?{t,u:t}:{t,a:(S.ai[i]-S.ai[i-4])/4/p*100};if(P[i].a!=null)P[i].c=t-P[i].a}P[nE]={t:(349.5e6/rv[nE-4]-1)*100,e:1};
- const L=[['AI 고객','a',YL],['그 밖의 고객','c',BL],['나눠 공개하기 전','u',GR]],dec=A.qt({n:nE+1,a0,lg:L.map(l=>[l[0],l[2]]),draw:(a,b,W,off)=>{a=Math.max(a,a0);const g=grd(W,a,b),h=g.m?320:360,y=sc(0,47,30,h-6);let s='';
-  for(let i=a;i<=b;i++){const d=P[i];if(!d)continue;let u=0;const X=g.x(i)-g.sw*.43,w=g.sw*.86;if(d.e)s+=R(X+1,y(d.t),w-2,y(0)-y(d.t),YL,` fill-opacity=".15" stroke="${YL}" stroke-width="2" stroke-dasharray="5 4"`);else for(const l of [L[1],L[0],L[2]]){const v=d[l[1]];if(N0(v)||off.has(l[0]))continue;const H=y(0)-y(v);s+=HB(i,X,y(u+v),w,H,l[2]);const z=Math.min(g.m?12:20,g.sw*.42);if(l[1]!='u'&&z>=8)s+=T(g.x(i),y(u+v/2)+z*.36,pc(v),z,INK);u+=v}
-   const t=pc(d.t)+'%',z=fit(g.m?13.5:18,g.sw,[t]);if(z>=8&&(g.sw>=26||d.a!=null||d.e||['1Q21','4Q21','4Q22','4Q23','4Q24'].includes(ql(i))))s+=T(g.x(i),y(d.t)-7,t,z,d.e?YL:'#fff','middle',800,LN)}
-  return{s:s+HL(6,y(0),W-6,y(0),'#9fb0bd',1.5),h,tip:i=>P[i]?ql(i)+(P[i].e?' 회사 전망':'')+` YoY ${pc(P[i].t)}%`+(P[i].a!=null?row('AI 고객',pc(P[i].a)+'%p',YL)+row('그 밖의 고객',pc(P[i].c)+'%p',BL):''):''}}});
+ const rv=S.rev;
  /* 장비에 들인 돈: 현금 + 리스(현금흐름표 밖), 선은 영업현금흐름 */
  const c0=q('1Q20'),e0=A.li(S.ocf),cap=A.qt({n:e0+3,lab:i=>i>e0?'':ql(i),a0:c0,lg:[['리스로 들인 장비',OR],['현금으로 산 장비·소프트웨어',BL],['영업현금흐름',YL]],draw:(a,b,W,off)=>{a=Math.max(a,c0);const g=grd(W,a,b),h=g.m?330:385,fo=!off.has('리스로 들인 장비'),y=sc(0,Math.max(...Array.from({length:Math.min(b,e0)-a+1},(_,k)=>(M(S.cx[a+k])||0)+(fo?M(S.fl[a+k])||0:0)),...cut(S.ocf,g).map(M)),28,h-6);let s='',d='',p='';
   const L4=i=>i>e0-4||i%4==3;let lb='';for(let i=a;i<=Math.min(b,e0);i++){const x=g.x(i)-g.sw*.42,w=g.sw*.84,c=off.has('현금으로 산 장비·소프트웨어')?0:M(S.cx[i]),f1=fo?M(S.fl[i])||0:0,z=g.m?12:15,top=y(c+(f1>4?f1:0));s+=HB(i,x,y(c),w,y(0)-y(c),BL);if(f1>4){s+=HB(i,x,y(c+f1),w,y(c)-y(c+f1),OR);lb+=T(g.x(i)-(g.m&&i<e0?3:0),y(c+f1)-6,f(f1),g.m?12:16,OR,'middle',800,LN)}
@@ -60,8 +55,7 @@ PG['us:DOCN']=A=>{const S=A.S,LN=' class="ln"',M=v=>N0(v)?null:v/1e6,sec=(t,b)=>
   EV.forEach((p,i)=>{const X=x(p[0]),Y=y(at0(p[0])),[tx,ty,an]=at[i],L=i==0?[X,Y,X-(m?10:20),Y]:i==2?[X,Y,X+(m?8:20),y(168)+g*2+6]:[X,Y,X,ty-z];s+=HL(...L,p[1],2)+`<circle cx="${X}" cy="${Y}" r="${m?4:6}" fill="${p[1]}"/>`+[p[2],...p[3]].map((t,k)=>T(tx,ty+k*g,t,z,k?'#fff':p[1],an,800,LN)).join('')});return{s:s+HL(6,b,W-6,b,'#9fb0bd',1.5),h}});
  return sec('월 4달러 서버 회사에 AI 고객이 몰림',A.old('biz','개발자와 AI 회사에 서버를 빌려주는 클라우드'))
  +sec('늘어난 매출의 대부분은 큰 고객',box('고객 크기별 매출과 YoY','mil USD',seg)+box('상위 25개 고객이 차지하는 매출 비중','%',top)+A.old('ord'))
- +sec('새 데이터센터를 켤 때마다 AI 매출 급증',A.key('AI 고객 연환산 매출과 가동 데이터센터 용량','mil USD, MW',key,'2027년에 약 75MW 추가. 제때 켜지고 바로 차는지가 관건'))
- +sec('빨라진 22%p는 전부 AI 고객',box('매출 YoY를 만든 몫','%p, 막대 위는 YoY',dec+nt('AI 고객은 AI 제품을 하나라도 쓰는 고객의 전체 매출이라 일반 서버 매출도 포함. 몫은 연환산 매출로 계산, 4Q26은 회사 전망. 가속 구간에 큰 인수 없음')))
+ +sec('새 데이터센터를 켤 때마다 AI 매출 급증',A.key('AI 고객 연환산 매출과 가동 데이터센터 용량','mil USD, MW',key+nt('AI 고객은 AI 제품을 하나라도 쓰는 고객의 전체 매출이라 일반 서버 매출도 포함'),'2027년에 약 75MW 추가. 제때 켜지고 바로 차는지가 관건'))
  +sec('비용은 리스로 미루고 이익률은 먼저 하락',box('영업현금흐름과 분기에 들인 장비','mil USD',cap+nt('회사 발표 3Q26 잉여현금흐름은 130, 리스 장비까지 빼면 −205(계산). 시작 전 데이터센터 임차 계약도 2,955 mil USD'))+box('매출 대비 GPM·OPM·감가상각','%',mar))
  +sec('GPU 거인과 개발자용 서버 사이',box('클라우드 네 곳 분기 매출','mil USD',cmp+nt('아카마이는 클라우드 사업만'))+box('경쟁사 규모와 겹치는 곳','',`<div class="who" style="margin-top:4px">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
  +sec('4Q26, 새 용량 없이 44% 증가 전망',A.old('now'))

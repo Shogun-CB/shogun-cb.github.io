@@ -1,4 +1,4 @@
-PG['jp:7453']=A=>{const{S}=A,nf=A.o.base.now.f,now=()=>A.old('now',nf.h+` <small>(${nf.u})</small>`).replace(/<h3 class="rh">.*?<\/h3>/,''),why=()=>A.why().replace(/(<section class="gosp"><h2>).*?<\/h2>/,'$1매출 YoY, 회사 전체 <small>(%)</small></h2>'),sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`;
+PG['jp:7453']=A=>{const{S}=A,why=()=>A.why().replace(/(<section class="gosp"><h2>).*?<\/h2>/,'$1매출 YoY, 회사 전체 <small>(%)</small></h2>'),sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`;
  /* OPM 옛 분기(4Q16~3Q18)는 유가증권보고서·분기보고서 누계로 계산해 hist 에 둔 값 */
  [['일본',S.smj],['동아시아',S.sme],['동남아·오세아니아',S.sms],['유럽·미국',S.smw]].forEach(([k,V])=>{const l=A.c.sm&&A.c.sm.L.find(l=>l[0]==k);V&&l&&V.forEach((v,i)=>{if(!N0(v)&&N0(l[1][i])&&i<l[1].length)l[1][i]=v})});
  /* 여러 선: 끝에 이름과 지금 값, 겹치는 값은 뺌 */
@@ -23,6 +23,5 @@ PG['jp:7453']=A=>{const{S}=A,nf=A.o.base.now.f,now=()=>A.old('now',nf.h+` <small
  +sec('쉬운 비교를 빼도 버티는 일본, 뛰는 중국',A.key('기존점 매출 YoY, 올해와 작년을 더한 2년 누적','%, 분기',two,'일본 2년 누적이 10% 아래로 내려가면 성장은 중국 하나에 의존'))
  +sec('새 매장은 일본과 동남아, 중국권은 숨 고르기',box('지역별 매장 수, 분기 말','곳',st1))
  +sec('9년 전 절반이던 매출, 니토리를 추월',box('연 매출, 무인양품 8월 결산·니토리 2~3월 결산',us?'bil USD':'bil JPY',rc+sh([['니토리',GN,'일본 최대 가구·침구 체인','26.3월 결산 매출 912 bil JPY, 2% 감소','침구·수납을 더 싼 값에 팖'],['미니소',PU,'캐릭터 소품을 싸게 파는 중국 체인','8,665곳, 3Q26 중국 매출 30% 증가','중국 쇼핑몰의 같은 젊은 손님'],['스탠다드프로덕츠',BL,'다이소가 만든 300엔대 생활용품점','단순한 모양을 무인양품보다 싸게 팖','일본 쇼핑몰에서 가장 비슷한 가게']])))
- +sec('온라인몰이 닫힌 채 맞은 겨울 분기',now())
  +sec('이익 목표를 2년 앞당기며 세 배 오른 주가',A.old('price','주가·영업이익·PER'))
  +why()};

@@ -27,13 +27,6 @@ PG['us:MIRM']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',RD='#FF6B5B',sec=(t,b)=>
   [[X.us,YL,'미국'],[X.ex,BL,'해외']].filter(q=>!off.has(q[2])).forEach(([V,c,nm])=>{const P=[4,5,6,7,8,9,10,11],q=i=>(V[i]/V[i-4]-1)*100;s+=PT('M'+P.map(i=>x(i)+' '+yy(q(i))).join('L'),c,m?3:4.5);P.forEach(i=>{const up=c==BL?i<8:i>=8;s+=dot(x(i),yy(q(i)),m?3:4.5,c)+(i<11?T(x(i),yy(q(i))+(up?-(m?8:12):(m?17:23)),pc(q(i))+'%',z,c,'middle',800,LN):T(x(i)+(m?7:12),yy(q(i))+(m?4:6),pc(q(i))+'%',m?15:22,c,'start'))})});
   X.us.forEach((v,i)=>{const e=X.ex[i];let u=b;[[v,YL,'미국'],[e,BL,'해외']].forEach(([q,c,nm])=>{if(off.has(nm))return;const H=b-y(q);u-=H;s+=R(x(i)-w/2,u,w,H-1,c,dt(ql(c0+i)+row(nm,'약 '+pc(q)+' mil USD',c)));if(H>(m?14:19))s+=T(x(i),u+H/2+(m?4:6),pc(q),z,INK)});if(!off.size)s+=T(x(i),u-(m?5:8),pc(v+e),m?12:19,'#fff');if(!m||i%2)s+=T(x(i),h-5,ql(c0+i),m?11.5:16.5,'#fff','middle',700)});
   return{s:s+HL(4,b,W-rm,b,'#fff',1.5),h}},KN);
- /* 매출 YoY 를 제품별 %p 로 나누고 증권사 예상 세 분기를 이음 */
- const FW=A.c.fw||[],RF=S.rev.slice(0,E0+1);FW.forEach((v,k)=>RF[E0+1+k]=v);
- const pp=A.put(W=>{const m=W<500,a=qi(m?'3Q24':'4Q23'),e=E0+FW.length,n=e-a+1,g=(W-8)/n,x=i=>4+g*(i-a+.5),w=g*.8,z=m?11:16.5,t=m?34:40,h=m?300:360,b=h-(m?20:26),mx=Math.max(...Array(n).fill(0).map((_,j)=>yo(RF,a+j)||0)),y=sc(0,mx*1.04,t,b);let s='';
-  for(let i=a;i<=e;i++){const Y=yo(RF,i),q=ql(i);if(i<=E0){const B=RF[i-4],P=[[S.liv,YL,'리브말리'],[S.bam,GN,'담즙산 약']].map(([V,c,nm])=>[((V[i]||0)-(V[i-4]||0))/B*100,c,nm]);let u=b;P.forEach(([v,c,nm])=>{const H=b-y(Math.max(0,v));u-=H;s+=R(x(i)-w/2,u,w,Math.max(0,H-1),c,dt(q+row(nm,'+'+pc(v)+'%p',c)));if(H>(m?14:19))s+=T(x(i),u+H/2+(m?4:6),pc(v),z,INK)});s+=T(x(i),Math.min(u,y(Y))-(m?6:9),pc(Y)+'%',m?12.5:19,'#fff')}
-   else s+=dash(x(i)-w/2,y(Y),w,b-y(Y),BL,dt(q+row('증권사 예상 YoY',pc(Y)+'%',BL)))+T(x(i),y(Y)-(m?6:9),pc(Y)+'%',m?12.5:19,BL);
-   if(!m||(e-i)%2==0)s+=T(x(i),h-5,q,m?11:15.5,i>E0?BL:'#fff','middle',700)}
-  return{s:s+HL(4,b,W-4,b,'#fff',1.5),h}},[['리브말리',YL],['담즙산 약',GN],['증권사 예상',BL]]);
  /* 리브말리와 빌베이 분기 매출 */
  const v0=qi('1Q24'),LV=X.byl.map((_,i)=>mi(S.liv[v0+i])),BY=X.byl.map((v,i)=>v*X.eur[i]);
  const cmp=A.put(W=>{const m=W<500,n=LV.length,rm=m?84:150,g=(W-rm-(m?14:24))/(n-1),x=i=>(m?14:24)+g*i,h=m?250:264,t=28,b=h-(m?22:28),y=sc(0,140,t,b),z=m?11:16.5;let s='';
@@ -68,7 +61,7 @@ PG['us:MIRM']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',RD='#FF6B5B',sec=(t,b)=>
   return{s:s+HL(4,y(0),W-4,y(0),'#fff',1.5)+T(4,h-(m?41:50),'따로 뺀 인수 연구비',m?13:18,OR,'start'),h}});
  return sec('먹는 가려움 약을 전 세계에 직접 파는 회사',A.old('biz','담즙이 막혀 온몸이 가려운 희귀병의 약')+box('3Q26 매출 100의 쓰임과 병별 환자 수','',biz2))
  +sec('매출의 72%가 리브말리, YoY 45%',box('제품별 분기 매출과 YoY','mil USD',rv+nt('담즙산 약은 몸에서 담즙산을 못 만드는 병의 콜밤과 희귀 지방 대사병의 씨텍슬리. 2023년 8월 트래비어에서 인수')))
- +sec('미국 매출이 1년 만에 64에서 100으로',A.key('리브말리 미국·해외 분기 매출과 YoY','mil USD',key,'실적 발표 뒤 10% 넘게 오른 두 번 모두 매출 예상 상회와 전망 인상')+box('매출 YoY를 제품별로 나눔, 4Q26부터 증권사 예상','%p',pp+nt('4Q23~3Q24의 담즙산 약 몫은 인수 효과. 올해 예상 38%, 내년 예상 22%. 회사는 내년에도 분기마다 10~15 mil USD 증가를 제시')))
+ +sec('미국 매출이 1년 만에 64에서 100으로',A.key('리브말리 미국·해외 분기 매출과 YoY','mil USD',key,'실적 발표 뒤 10% 넘게 오른 두 번 모두 매출 예상 상회와 전망 인상'))
  +sec('가려움 약의 맞상대는 입센 빌베이 하나',box('리브말리와 빌베이 분기 매출, 전 세계','mil USD',cmp)+box('병마다 부딪히는 회사, 미국 기준','○ 판매, △ 준비, × 없음',gd)+who([['빌베이',RD,'입센, 가려움 약 직접 경쟁','같은 방식의 먹는 약. 알라질과 PFIC에서 의사가 둘 중 하나를 선택','26년 7월 담도폐쇄증 3상 실패'],['리나보이',OR,'알파시그마, PBC 가려움','GSK에서 권리를 산 먹는 약, 26년 3월 미국 허가. 매출 공개 자료 없음','위약 대비 가려움 0.7점 감소, 볼릭시바트 중간 결과는 2.5점'],['헵클루덱스',BL,'길리어드, D형 간염 주사약','26년 5월 미국 첫 허가. 유럽은 2020년부터 판매','비어도 새 주사약 3상 성공, 경쟁사 추가 가능'],['리브델지·아이커보',GR,'직접 경쟁이 아닌 PBC 약','길리어드와 입센의 약. 간 손상을 늦추는 치료','볼릭시바트는 가려움을 줄이는 약, 허가 목적이 다름']]))
  +sec('2027년 상반기에 허가 신청 네 건',box('약별 임상·허가·출시 일정','',tl+nt('볼릭시바트 PSC 임상은 위약 대비 가려움 1.64점 감소. FDA는 3상 추가를 권고, 회사는 지금 자료로 신청 예정. 리브말리 복제약 소송 재판은 2028년 9월 18일')))
  +sec('4Q26, 분기 증가액 10이 기준',A.old('now','4Q26'))

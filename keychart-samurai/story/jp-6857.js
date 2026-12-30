@@ -20,9 +20,8 @@ PG['jp:6857']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  const q3=(S.soc[42]/S.soc[38]-1)*100;
  return sec('불량 칩은 일찍 찾을수록 이득',A.old('biz','반도체 불량을 찾는 검사 장비 회사'))
  +sec('AI칩을 만드는 대만이 가장 큰 고객',A.old('brk'))
- +sec(`3Q26 연산칩 검사 장비, 1년 전보다 ${pc(q3)}% 증가`,A.key('연산칩 검사 장비 분기 매출과 YoY',U[1]+', %',sea,'YoY가 0%에 가까워지면 AI칩 검사 수요 정점'))
+ +sec(`3Q26 연산칩 검사 장비, 1년 전보다 ${pc(q3)}% 증가`,A.key('연산칩 검사 장비 분기 매출과 YoY',U[1]+', %',sea+'<div class="nt">27.3월 결산 회사 전망은 매출 1,863, 영업이익 967 bil JPY</div>','YoY가 0%에 가까워지면 AI칩 검사 수요 정점'))
  +sec(`테러다인과 합친 매출 중 ${pc(sh[n])}%`,box('두 회사 분기 매출, 막대는 합계 중 어드밴테스트 비중','bil USD',mir+`<div class="who" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${who.map(w=>`<div style="--c:${w[1]};grid-column:auto"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
  +sec(`같은 검사 장비로 OPM은 ${pc(o1[e]-o2[n])}%p 차이`,box('OPM, 어드밴테스트와 테러다인 최근 1년','%',op))
- +sec('4Q26도 82% 증가 예상, 생산 능력 확대 중',A.old('now','분기 매출 YoY와 증권사 예상'))
  +sec('PER은 2024년보다 낮고 이익은 급증',A.old('price','주가·영업이익·PER'))
  +A.why().replace(/(gosp"[^>]*><h2>).*?<\/small>/,'$1매출 YoY, 회사 전체·점선은 예상 <small>(%)</small>')};

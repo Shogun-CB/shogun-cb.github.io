@@ -1088,6 +1088,86 @@ def page(site, dump):
     (HERE / "index.html").write_text(t.replace("__STORY__", "" if LITE else "\n".join(st.values())).replace("__KEY__", rest if LITE else js).replace("__DATA__", d.replace("</", "<\\/")), encoding="utf-8")
 
 
+def guide_src(keys):
+    """어닝사무라이가 결산단신에서 모은 연간 전망(일본). 못 받으면 지난번 것."""
+    old = read_json("data/guide.json", {})
+    try:
+        g = json.loads(get(RAW + "guide_site.json"))
+        new = {k: g[k] for k in sorted(keys) if k.startswith("jp:") and k in g}
+    except Exception as e:
+        print("! 가이던스", e)
+        return old
+    if len(new) < len(old) * .8:
+        return old
+    (HERE / "data/guide.json").write_text(json.dumps(new, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    return new
+
+
+def guide(k, src, pts):
+    """가이던스 추이. guide/회사.json 이 원자료보다 먼저. 칸 하나 = [결산 끝달, 이름(1Q26·11월 수정·실제), 종류(g 전망 r 수정 a 실제), 값...]"""
+    h = read_json(f"guide/{k.replace(':', '-')}.json", {})
+    if h.get("off"):
+        return None
+    if h.get("q"):                       # 다음 분기 전망만 내는 회사: {"4Q26": [전망, 실제], ...}
+        return {"m": h["m"], "u": h.get("u"), "keep": h.get("keep"), "q": h["q"]}
+    s, R = {f: dict(v) for f, v in (src.get(k) or {}).items() if f[0] != "_"}, dict((src.get(k) or {}).get("_r") or {})
+    for f, v in (h.get("fy") or {}).items():
+        s[f] = {**s.get(f, {}), **v}
+    for f, v in (h.get("rv") or {}).items():
+        R[f] = v
+    for f, x in h.get("cut") or []:      # 원자료가 틀린 칸
+        s.get(f, {}).pop(x, None)
+    if not s:
+        return None
+    cnt = {}
+    for f, v in s.items():
+        cnt[f[5:]] = cnt.get(f[5:], 0) + len(v)
+    mo = h.get("mo") or max(cnt, key=lambda m: (cnt[m], m))
+    P = {p[0]: p for p in pts}
+    out, ST, back = [], ["최초", "1Q", "2Q", "3Q"], {"최초": 12, "1Q": 9, "2Q": 6, "3Q": 3}
+    F = [f for f in sorted(s) if f[5:] == mo or f in (h.get("fy") or {})]
+    m = h.get("m") or ["매출", "영업이익"]
+    while len(F) > 3 and sum(x in s[F[0]] for x in ST) < 2:      # 앞쪽에 전망 하나만 남은 해는 뺀다
+        F.pop(0)
+    for f in F:
+        y, q = int(f[:4]), int(f[5:])
+        it = [(i * 2, "", [f, x, "g", *s[f][x][:len(m)]]) for i, x in enumerate(ST) if s[f].get(x) and any(z is not None for z in s[f][x][:len(m)])]
+        for d_, v in R.get(f) or []:
+            away = y * 12 + q - int(d_[:4]) * 12 - int(d_[5:7])
+            it.append((max([i for i, b in enumerate((10, 7, 4, 1)) if b >= away], default=-1) * 2 + 1, d_, [f, f"{int(d_[5:7])}월 수정", "r", *v[:len(m)]]))
+        it.sort(key=lambda x: x[:2])
+        it = [x[2] for x in it]
+        prev = None
+        for x in list(it):               # 결산단신과 같은 숫자를 다시 적은 수정 공시는 뺀다
+            if x[2] == "r" and prev and x[3:] == prev:
+                it.remove(x)
+            prev = x[3:]
+        for x in it:                     # 이름은 그 전망을 낸 실적 발표의 분기
+            if x[2] == "g":
+                e = y * 12 + q - 1 - back[x[1]]
+                x[1] = ql4(date(e // 12, e % 12 + 1, 28).isoformat())
+        a = (s[f].get("실제") or [None] * len(m))[:len(m)]
+        if not h and m == ["매출", "영업이익"] or h.get("sum"):
+            e = date(y, q, 28).isoformat()
+            i = end_q(e)
+            L = [P.get(ql(j)) for j in range(i - 3, i + 1)]
+            if all(L) and all(p[1] is not None for p in L):
+                b = [sum(p[1] for p in L), sum(p[2] for p in L) if all(p[2] is not None for p in L) else None]
+                a = [x if x is not None else z for x, z in zip(a, b)]
+        a += [None] * (len(m) - len(a))
+        if it and any(x is not None for x in a):
+            it.append([f, "실제", "a", *a])
+        out += it
+    if len(m) == 2 and out and all(x[4] is None for x in out if x[0] == out[-1][0] and x[2] != "a"):    # 영업이익 전망을 안 내는 회사는 매출만
+        m, out = m[:1], [x[:4] for x in out]
+    return {"m": m, "u": h.get("u"), "keep": h.get("keep"), "c": out} if sum(x[2] != "a" for x in out) > 1 else None
+
+
+def ql4(day):
+    d_ = date.fromisoformat(day) - timedelta(days=45)
+    return f"{(d_.month - 1) // 3 + 1}Q{d_.year % 100:02d}"
+
+
 def main():
     cfg = read_json("companies.json", [])
     keys = {c["k"] for c in cfg}
@@ -1142,10 +1222,12 @@ def main():
     nq.update({k: v for k, v in twc.items() if v})
     nq.update({k: x["cons"] for k, x in read_json("info/fix.json", {}).items() if x.get("cons") and (d["ann"].get(k) or {}).get("fixed")})
     prev = {c["k"]: c for c in read_json("data/site.json", {}).get("cos", [])}
-    cos, bad = [], 0
+    cos, bad, GS = [], 0, guide_src(keys)
     for c in cfg:
         try:
             o = company(c, d, px, inv, names, capex, today, (prev.get(c["k"]) or {}).get("deep"))
+            if "deep" in o:
+                o["deep"]["gd"] = guide(c["k"], GS, [] if c.get("half") else d["fin"][c["k"]]["points"])
             q = nq.get(c["k"])
             if c["k"] == "us:GMAB" and q and max([x["rev"] for x in q.get("q", []) if x.get("rev")] or [0]) > 3 * o["rev"][o["n"] - 1]:
                 r = 6.952      # 자료가 덴마크 크로네를 달러로 적음. 2026.12.28 환율

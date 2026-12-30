@@ -14,9 +14,6 @@ PG['us:VCEL']=A=>{const S=A.S,x=A.o.hx,q=qi,NW=innerWidth<600,E0=q('3Q26'),n=E0+
   return{s,h:top,R:R0,tip:i=>(o.lab||ql)(i)+Q.flatMap(r=>r.L.map(l=>N0(l.V[i])?'':row(l.n,(r.f||f)(l.V[i])+(l.d!=null&&i>=l.d?' 전망':''),l.c))).join('')}}});
  /* 사업별 매출과 YoY */
  const bu=mm('bu'),brk=pnl([{t:'분기 매출 (mil USD)',k:'s',L:[{n:'무릎 연골(마시)',V:ma,c:YL},{n:'화상(에피셀·넥소브리드)',V:bu,c:OR}],f:v=>''+Math.round(v),h:[170,200]},{t:'YoY (%)',k:'l',L:[{n:'무릎 연골',V:yo(ma),c:YL},{n:'화상',V:yo(bu),c:OR}],f:P0,h:[150,170]}],{n,a0:NW?q('1Q24'):q('1Q19'),lg:[['무릎 연골(마시)',YL],['화상(에피셀·넥소브리드)',OR]]});
- /* 매출 YoY 를 사업별 %p 로 */
- const TY=yo(rv),pm=ma.map((v,i)=>N0(v)||N0(ma[i-4])?null:(v-ma[i-4])/rv[i-4]*100),pb=TY.map((v,i)=>N0(pm[i])?null:v-pm[i]),d0=NW?q('1Q24'):q('1Q21');
- const dec=pnl([{t:'회사 매출 YoY (%)',k:'l',L:[{n:'전체',V:TY,c:'#fff'}],f:P0,h:[80,95],gap:NW?14:20},{t:'사업별로 보탠 몫 (%p)',k:'l',L:[{n:'무릎 연골',V:pm,c:YL},{n:'화상 둘',V:pb,c:OR}],f:v=>pc(v),h:[150,175]}],{n,a0:d0});
  /* 키차트 */
  const E1=q('4Q26'),gd=at(x.gd,n+1),key=pnl([{t:'분기 매출 (mil USD)',k:'b',L:[{n:'발표 전 회사 전망',V:gd,c:BL},{n:'실제',V:ma,c:YL}],f:R0,h:[180,195]},{t:'마시 매출 YoY (%)',k:'l',L:[{n:'YoY',V:yo([...ma,102]),c:'#fff',d:E1}],f:P0,h:[95,110]}],{n:n+1,a0:NW?q('1Q25'):q('1Q23'),lg:[['발표 전 회사 전망',BL],['실제',YL]]});
  /* 관절경 이수 외과의 */
@@ -41,7 +38,7 @@ PG['us:VCEL']=A=>{const S=A.S,x=A.o.hx,q=qi,NW=innerWidth<600,E0=q('3Q26'),n=E0+
  <div class="c" style="--c:#FFCB05"><h4>미국에서 해마다 수술 대상 6만 명, 마시 이식은 약 3,400건</h4><div class="f"><span>연골 수술 대상</span><div><s style="--k:#5B9BD5;width:80%"></s><u style="--k:#5B9BD5">60,000명</u></div><span>이 중 작은 손상</span><div><s style="--k:#6FB59A;width:26.7%"></s><u style="--k:#6FB59A">20,000명</u></div><span>2025년 이식</span><div><s style="--k:#FFCB05;width:4.6%;padding:0"></s><u style="--k:#FFCB05">약 3,400건, 6%</u></div></div><p style="margin-top:8px">이식 건수는 매출 240 mil USD를 한 번 가격으로 나눈 계산. 회사가 말한 미국 시장은 4 bil USD</p></div></div>`;
  const conv=`<div class="vcl"><div class="f"><span>생검한 환자</span><div><s style="--k:#5B9BD5;width:78%"></s><u style="--k:#5B9BD5">100명</u></div><span>경험 많은 외과의</span><div><s style="--k:#FFCB05;width:39%"></s><u style="--k:#FFCB05">50명 이식</u></div><span>전체 평균</span><div><s style="--k:#ED7D31;width:26%"></s><u style="--k:#ED7D31">33명 이식</u></div></div></div>`;
  return sec('환자 세포로 만드는 새 무릎 연골',A.old('biz','떼어 낸 연골 조각을 공장에서 키워 다시 붙이는 회사')+box('가격과 고객, 매출의 쓰임','',money))
- +sec('무릎 연골이 끌고 화상은 들쭉날쭉',box('사업별 분기 매출과 YoY','',brk)+box('매출 YoY와 사업별 몫','',dec+nt('인수 매출과 환율 효과는 없음. 3Q26 화상 몫 9%p 중 4%p는 미국 정부 비축분')))
+ +sec('무릎 연골이 끌고 화상은 들쭉날쭉',box('사업별 분기 매출과 YoY','',brk+nt('인수 매출과 환율 효과는 없음. 3Q26 화상이 보탠 9%p 중 4%p는 미국 정부 비축분')))
  +sec('회사 전망을 넘긴 분기에 뛰는 주가',A.key('마시 분기 매출, 발표 전 회사 전망과 실제','',key,'2Q25는 54 전망에 53.5로 미달, 주가 14% 하락')+nt('4Q26은 회사 전망 102 mil USD, 21% 증가. 전망은 범위의 중간값이고 숫자를 확인 못 한 4Q23·4Q24는 비움'))
  +sec('관절경을 배운 외과의가 이식의 절반',box('관절경 마시 교육을 마친 외과의','명',art+nt('2025년 말은 900명 이상을 약 1,000명으로 표시. 이 외과의들이 전체 이식의 절반 이상을 담당. 3Q26 작은 과두 손상 수술의 25% 이상이 관절경, 전체 비율은 비공개'))+box('생검한 100명 중 18~24개월 안에 이식받는 환자','',conv+nt('생검에서 이식까지 보통 4~6개월. 생검 수는 비공개이며, 회사는 2026년 증가율이 분기마다 올랐고 10월이 역대 최고였다고 설명')))
  +sec('4분기에 매출의 3분의 1, 이익은 대부분',box('분기 매출과 OPM','',sea+nt('연말이면 환자의 한 해 보험 자기 부담 한도가 이미 차서 추가 지출이 적고, 겨울에 재활하려는 환자도 많음. 이식 수량의 평균 34%가 4분기')))

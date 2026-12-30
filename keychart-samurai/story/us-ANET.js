@@ -30,6 +30,5 @@ PG['us:ANET']=A=>{const{S,o}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h
  +sec('받아 둔 돈보다 많아진 부품 약정',A.key('이연매출과 부품 구매 약정, 분기 말 잔액','bil USD',mir+'<div class="nt">이연매출은 돈을 받고 아직 매출로 잡지 않은 금액</div>','두 잔액이 함께 줄면 2027년 40% 성장 전망도 흔들림'))
  +sec(`고객 두 곳이 매출의 ${two(2025)}%`,box('매출에서 마이크로소프트·메타 비중, 연간','%',cell+`<div class="nt">메타는 10% 미만이라 미공개인 해에는 빠짐</div>`))
  +sec(`2년 반 새 아리스타 ${f(S.rev[n]/S.rev[q])}배, 엔비디아 ${f(14800/3171)}배`,box('네트워크 분기 매출, 1Q24 대비 배수','배',idx+`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px">${who.map(w=>`<div style="border-left:6px solid ${w[1]};padding:2px 0 2px 14px;font-size:17px;font-weight:600;line-height:1.5;word-break:keep-all"><b style="color:${w[1]};font-size:21px">${w[0]}</b><div>${w[2]}</div><div>${w[3]}</div><div>${w[4]}</div></div>`).join('')}</div>`))
- +sec('4Q26 회사 전망도 59% 증가',A.old('now','분기 매출 YoY와 회사 전망'))
- +sec('이익과 주가가 나란히 상승, PER은 63배',A.old('price','주가·영업이익·PER'))
+ +sec('이익과 주가가 나란히 상승, PER은 63배',A.old('price','주가·영업이익·PER')+'<div class="nt">회사 전망: 4Q26 매출 3.9~4.0 bil USD, 조정 OPM 48~49%. 2027년 매출 18.5 bil USD, 그중 AI 연결은 3.5에서 7로 증가</div>')
  +A.why().replace(/(gosp"[^>]*><h2>).*?<\/small>/,'$1매출 YoY, 회사 전체·점선은 예상 <small>(%)</small>')};

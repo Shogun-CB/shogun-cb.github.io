@@ -24,6 +24,5 @@ PG['jp:7936']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  +sec('평상복 이익이 4Q25부터 러닝화를 추월',A.key('사업별 영업이익, 최근 1년 합',U[1]+', 본사 비용 빼기 전',riv,'러닝화 이익은 정체 시작, 스포츠스타일 주문이 꺾이면 성장도 멈춤'))
  +sec('대학 마라톤 점유율 0%에서 29%로 회복',box('하코네 역전 마라톤 출전 선수의 신발 브랜드','%, 매년 1월',hk))
  +sec('세계 러닝화 붐, 뉴발란스가 가장 크게 성장',box('운동화 브랜드 연매출','bil USD, 호카는 이듬해 3월 결산',rc)+box('경쟁사 규모와 겹치는 곳','',`<div class="who" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:4px">${who.map(w=>`<div style="--c:${w[1]};grid-column:auto"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
- +sec('4Q26 매출은 27% 성장으로 반등 예상',A.old('now','이번 분기, 4Q26'))
  +sec('이익은 2년 새 두 배, PER은 5년 최저권',A.old('price','주가·영업이익·PER'))
  +A.why()};

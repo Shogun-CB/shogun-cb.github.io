@@ -23,11 +23,6 @@ PG['us:AXSM']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',sec=(t,b)=>`<div class="
   const y3=sc(30,210,t3-(m?18:22),b3-(m?6:8));s+=PT('M'+YX.map((v,i)=>x(i)+' '+y3(v)).join('L'),VI,m?2.8:4);
   YX.forEach((v,i)=>s+=`<circle cx="${x(i)}" cy="${y3(v)}" r="${m?3:5}" fill="${VI}"/>`+(i<3?T(x(i)+(m?6:10),y3(v)-(m?3:5),pc(v)+(m&&i==2?'':'%'),m?11.5:17,VI,'start',800,LN):T(x(i),y3(v)-(m?7:11),pc(v)+(m?'':'%'),m?11.5:17,VI)));
   return{s:s+T(x(10)+(m?8:14),y3(40)+(m?4:6),m?'YoY %':'총 처방 YoY',m?12:17,VI,'start'),h}});
- /* YoY 기여 */
- const d0=qi('1Q25'),dec=A.put((W,off)=>{const m=W<500,h=m?340:390,n=9,rm=4,g=(W-rm-4)/n,x=i=>4+g*(i+.5),w=g*.76,t=m?30:38,b=h-(m?22:28),y=sc(0,74,t,b),z=m?12:18;let s='';
-  for(let i=0;i<7;i++){const p=mi(S.rev[d0+i-4]);let u=b,sum=0;PR.forEach(([nm,c,k])=>{const v=(mi(S[k][d0+i])-mi(S[k][d0+i-4]))/p*100;sum+=v;if(off.has(nm)||v<.05)return;const H=b-y(v);u-=H;s+=R(x(i)-w/2,u,w,Math.max(1,H-1),c,dt(ql(d0+i)+row(nm,'+'+pc(v)+'%p',c)));if(H>=(m?12:16))s+=T(x(i),u+H/2+(m?4.5:6),'+'+pc(v),z,INK)});if(!off.size)s+=T(x(i),u-(m?7:11),pc((mi(S.rev[d0+i])/p-1)*100)+'%',m?14:21,'#fff');s+=T(x(i),h-4,ql(d0+i),m?11:15,'#fff','middle',700)}
-  [[7,40.8],[8,52.5]].forEach(([i,v])=>s+=dash(x(i)-w/2,y(v),w,b-y(v),OR,dt(ql(d0+i)+row('예상 YoY',pc(v)+'%',OR)))+T(x(i),y(v)-(m?7:11),pc(v)+'%',m?14:21,OR)+T(x(i),(y(v)+b)/2,'예상',m?12:18,OR)+T(x(i),h-4,ql(d0+i),m?11:15,OR,'middle',700));
-  return{s:s+HL(4,b,W-4,b,'#fff',1.5),h}},PR);
  /* 65세 이상 한 달 신규 처방, 달력 */
  const old=A.put(W=>{const m=W<500,h=m?290:340,n=22,g=(W-8)/n,x=i=>4+g*(i+.5),t=m?50:58,b=h-(m?26:32),y=sc(0,3700,t,b),z=m?14:21;let s='';
   s+=dash(x(0)-g*.45,y(1000),g*15.9,b-y(1000),GN,dt('25년 1월~26년 4월'+row('한 달 신규 처방','약 1,000건',GN)))+T(x(7.5),y(1000)-(m?9:13),m?'승인 전 16개월, 월 약 1,000건 유지':'승인 전 16개월, 매달 약 1,000건으로 제자리',m?13.5:20,GN);
@@ -61,8 +56,7 @@ PG['us:AXSM']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',sec=(t,b)=>`<div class="
   return{s:s+HL(6,b,W-rm,b,'#fff',1.5),h}},V3);
  return sec('우울증 약에 치매 초조를 더한 회사',A.old('biz','오벨리티 한 알로 우울증과 치매 초조를 치료'))
  +sec('내년도 올해만큼 성장, 매출의 80%가 오벨리티',box('제품별 매출과 YoY, 연간 YoY','mil USD, YoY는 %',bk+'<div class="nt">3Q26 로열티·기술료 9.7에는 한 번뿐인 마일스톤 8.5 포함, 빼면 YoY 47%. 인수 몫은 없음</div>'))
- +sec('초조 출시 뒤 신규 처방 최고치 경신',A.key('오벨리티 한 주 신규 처방, 분기 총 처방과 YoY, 미국','',key+'<div class="nt">신규 처방은 새로 시작한 환자. 1Q24~2Q25는 분기 신규 환자를 13주로 나눔, 4Q25는 12월 초 한 주</div>','3Q26 콜 질문자 21명 중 12명이 물은 숫자')
-  +box('매출 YoY에 제품별로 보탠 몫','막대 속은 %p',dec+'<div class="nt">계산. 3Q26 52% 가운데 오벨리티 42, 마일스톤 5. 4Q26·1Q27은 증권사 예상</div>'))
+ +sec('초조 출시 뒤 신규 처방 최고치 경신',A.key('오벨리티 한 주 신규 처방, 분기 총 처방과 YoY, 미국','',key+'<div class="nt">신규 처방은 새로 시작한 환자. 1Q24~2Q25는 분기 신규 환자를 13주로 나눔, 4Q25는 12월 초 한 주</div>','3Q26 콜 질문자 21명 중 12명이 물은 숫자'))
  +sec('초조 신규 처방 넉 달 만에 세 배 이상',box('오벨리티 65세 이상 한 달 신규 처방, 미국','건',old+'<div class="nt">회사는 65세 이상을 초조 환자로 봄. 5~8월은 회사가 말한 값이 없어 비움</div>')
   +box('오벨리티 영업인력과 분기 새 처방 의사','명',wr))
  +sec('매출이 처방보다 빨리 증가, 할인율은 하락',box('오벨리티 매출 YoY와 처방 YoY, 할인율','%',gtn+'<div class="nt">할인율은 회사가 콜에서 말한 구간. 4Q26은 조금 상승, 2027년은 2026년과 비슷하다는 회사 전망</div>'))

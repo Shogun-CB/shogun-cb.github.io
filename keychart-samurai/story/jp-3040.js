@@ -51,6 +51,6 @@ PG['jp:3040']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  +sec('영상 전송과 AI 칩은 아직 적자',box('영상·반도체 영업이익',us?'mil USD':'mil JPY',ls+`<div class="ph3" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px">${[['3040-dig','우크라이나에서 멀리 떨어져 조종한 굴착기'],['3040-ctrl','버스 원격 조종실'],['3040-bus','자율주행 시험 버스']].map(p=>`<div><img src="img/${p[0]}.jpg" alt="" style="width:100%;aspect-ratio:4/3;object-fit:cover;display:block"><div class="nt" style="margin:5px 0 0">${p[1]}</div></div>`).join('')}</div>`))
  +sec('미리 받은 돈의 증가 속도, 1년 새 4%에서 13%로',box('계약부채, 분기 말',UN,def+nt('보수료와 구독료를 미리 받은 금액. 앞으로 여러 분기에 나눠 매출로 반영')))
  +sec('27년부터 정부 제도 일정이 이어짐',box('보안 수요를 만드는 제도','흰 점선은 지금',gt+nt('등급제는 큰 회사가 거래처의 보안 수준을 별 개수로 확인하는 제도. 참여는 자율. 26년 10월 정부는 각 부처에 다중 인증 강화도 요청'))+box('1~9월 고객별 매출',UN+', 보수료 제외',pub+nt('26년 민간 23%, 관공서·학교 18% 증가')))
- +sec('헨게·디지털아츠보다 느리던 성장, 26년에 격차 축소',box('매출 YoY','%',pc1)+box('경쟁사와 겹치는 곳','',`<div class="who" style="margin-top:4px">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
+ +sec('헨게·디지털아츠보다 느리던 성장, 26년에 격차 축소',box('매출 YoY, 솔리톤과 경쟁사','%',pc1)+box('경쟁사와 겹치는 곳','',`<div class="who" style="margin-top:4px">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
  +sec('2년여 만에 네 배, PER은 10배에서 25배',A.old('price','주가·영업이익·PER'))
  +A.why()};

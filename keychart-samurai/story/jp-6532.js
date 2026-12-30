@@ -29,11 +29,7 @@ PG['jp:6532']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
    top=y0+(r.gap??(neg?4:10))});
   return{s,h:top,R:R0,tip:i=>(o.lab||ql)(i)+Q.flatMap(r=>r.L.map(l=>N0(l.V[i])?'':row(l.n,(r.f||f)(l.V[i])+(l.d!=null&&i>=l.d?' 전망':''),l.c))).join('')}}});
  const ky=pnl([{k:'l',L:[{n:'매출',V:RY.slice(0,44),c:BL,d:43},{n:'컨설턴트 수',V:CR.slice(0,44).map((v,i)=>i==43?34.001:v),c:YL,w:5,d:43,j:1}],f:v=>v===34.001?'32~36%':pc(v)+'%',lo:-3,h:[250,300]}],{n:44,a0:24,lab:i=>ql(i)+(i>L0?'E':'')});
- /* 매출 YoY = 평균 컨설턴트 수 + 1인당 매출. 로그 비중으로 나눔 */
- const C=S.cons.slice();C[30]=3257;const D=[],av=(x,y)=>(x+y)/2;for(let i=33;i<=42;i++){const c1=av(C[i-1],C[i]),h1=c1/av(C[i-5],C[i-4]),r1=RV[i]/RV[i-4],k=(r1-1)*100/Math.log(r1);D[i]=[k*Math.log(h1),k*Math.log(r1/h1)]}
  const FY=[2017,2018,2019,2020,2021,2022,2023,2024,2025,2026];
- const stk=(g,I,V,h,Lb,id)=>{let hi=1,lo=0;I.forEach(i=>{const v=V(i);hi=Math.max(hi,v.reduce((q,w)=>q+Math.max(0,w),0));lo=Math.min(lo,v.reduce((q,w)=>q+Math.min(0,w),0))});const y=sc(lo,hi,g.m?28:36,h-(Lb?(g.m?26:32):10));let s='';I.forEach(i=>{let p=0,n=0;const v=V(i),X=g.x(i),w=g.sw*.84;v.forEach((q,j)=>{const c=[YL,BL][j],y0=y(q>=0?p:n),y1=y((q>=0?p:n)+q);q>=0?p+=q:n+=q;const hh=Math.abs(y1-y0),t=pc(q);s+=(id?HB(i,X-w/2,Math.min(y0,y1),w,hh,c):R(X-w/2,Math.min(y0,y1),w,hh,c,dt(Lb(i)+` ${['인원','1인당 매출'][j]} ${pc(q)}%p`)));if(hh>13&&pc(q)!='0')s+=T(X,(y0+y1)/2+Math.min(g.m?14:19,hh-1)*.36,t,Math.min(g.m?14:19,hh-1),INK)});const t=pc(p+n)+'%';s+=T(X,y(p)-(g.m?7:9),t,fit(g.m?15:21,g.sw,[t]),'#fff','middle',800,' class="ln"');if(Lb)s+=T(X,h-6,Lb(i),fit(g.m?13:18,g.sw,[Lb(i)]),'#fff','middle',700)});return s+HL(8,y(0),g.W-8,y(0),'#9fb0bd')};
- const dq=A.qt({n:43,a0:33,lg:[['컨설턴트 수',YL],['1인당 매출',BL]],draw:(a,b,W)=>{a=Math.max(a,33);const g=grd(W,a,b),h=g.m?280:320,I=[];for(let i=a;i<=b;i++)if(D[i])I.push(i);return{s:stk(g,I,i=>D[i],h,null,1),h,tip:i=>D[i]?ql(i)+`<br><span style="color:${YL}">●</span> 컨설턴트 수 ${pc(D[i][0])}%p<br><span style="color:${BL}">●</span> 1인당 매출 ${pc(D[i][1])}%p`:''}}});
  /* 1인당 매출과 평균 연봉 */
  const us=A.cy(2020,100)!=100,pr=FY.map(y=>A.cy(y,H.per[y]*1e6)),py=FY.map(y=>H.pay[y]?A.cy(y,H.pay[y]*1e6):null),ps=A.put(W=>{const m=W<500,h=m?280:330,rt=m?92:150,x=i=>(m?22:34)+i*(W-(m?22:34)-rt)/(FY.length-1),dv=us?1e3:1e6,F=v=>f(v/dv),y=sc(0,Math.max(...pr)/dv,m?30:38,h-(m?30:36)),z=m?13.5:19;let s='';
   FY.forEach((q,i)=>{if(!m||i%2)s+=T(x(i),h-6,m?'’'+String(q).slice(2):q+'.2',m?13:17,'#fff','middle',700)});
@@ -42,7 +38,7 @@ PG['jp:6532']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  /* 여러 %선, 끝에 이름과 값 */
  const ml=(P,a0,hh,zero)=>A.qt({n:49,a0,lab:i=>i>L0?'':ql(i),draw:(a,b,W)=>{const g=grd(W,a,b),h=hh[g.m?1:0],V=P.flatMap(p=>cut(p[1],g)),y=sc(Math.min(...V)-(zero?3:0),Math.max(...V),g.m?28:34,h-(g.m?24:30)),e=Math.min(b,L0);let s='';if(Math.min(...V)<0)s+=HL(8,y(0),g.x(e),y(0),'#5f7282',2,'5 6');[...P].reverse().forEach(p=>{s+=line(p[1],g,y,p[2],p[3]?(g.m?4.5:7):(g.m?3:4.5),g.m?3:(p[3]?5:4),pct)});s+=labs(P.map(p=>[p[1],p[2]]),g,y,0,h-2,e,[39,b>L0?41:42],g.m?12:15);
   if(b>L0+1)s+=tags(P.map(p=>[y(p[1][e])-2,p[4]&&g.m?p[4]:p[0],pct(p[1][e]),p[2]]),W,h,g.x(e)+(g.m?9:16));return{s,h,tip:i=>i>L0?'':ql(i)+P.map(p=>N0(p[1][i])?'':`<br><span style="color:${p[2]}">●</span> ${p[0]} ${pct(p[1][i])}`).join('')}}});
- const mar=ml([['GPM',S.gmr,GN],['OPM',S.opm,YL,1],['판관비율',S.sgr,OR]],4,[340,300],1),rv=ml([['베이커런트',S.revy,YL,1],['노무라종합연구소',yy(S.nri),BL,0,'노무라'],['시그막시스',yy(S.sig),PU]],8,[340,300]);
+ const mar=ml([['GPM',S.gmr,GN],['OPM',S.opm,YL,1],['판관비율',S.sgr,OR]],4,[340,300],1);
 
  /* 분기 말 컨설턴트 수와 4Q26 회사 전망 범위 */
  const nq=A.qt({n:44,a0:innerWidth<=600?33:28,lab:i=>ql(i)+(i>L0?'E':''),draw:(a,b,W)=>{a=Math.max(a,28);const g=grd(W,a,b),h=g.m?290:340,y=sc(0,7200,g.m?28:36,h-6),w=g.sw*.84;let s='';for(let i=a;i<=b;i++){const X=g.x(i);if(i>L0){s+=R(X-w/2,y(7000),w,h-6-y(7000),YL,` fill-opacity=".18" stroke="${YL}" stroke-width="2" stroke-dasharray="5 4"`)+R(X-w/2,y(7200),w,y(7000)-y(7200),YL);s+=T(W-4,y(7200)-(g.m?8:11),'7,000~7,200',g.m?14:19,YL,'end',800,' class="ln"');continue}const v=S.cons[i];if(N0(v))continue;const t=v.toLocaleString('en-US'),z=fit(g.m?12.5:17,g.sw*1.05,[t]);s+=HB(i,X-w/2,y(v),w,h-6-y(v),BL);if(g.sw>30||(L0-i)%2==0)s+=T(X,y(v)-7,t,g.sw>30?z:11.5,'#fff','middle',800,' class="ln"')}return{s,h,tip:i=>ql(i)+`<br>컨설턴트 ${i>L0?'7,000~7,200명, 회사 전망':N0(S.cons[i])?'':S.cons[i].toLocaleString('en-US')+'명'}`}}}),
@@ -51,9 +47,8 @@ PG['jp:6532']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  return sec('대기업 AI 도입에 붙는 컨설턴트 6,300명',A.old('biz','대기업에 컨설턴트 팀을 보내 일한 만큼 받는 회사'))
  +sec('인수 없이 27%에서 42%로, 1년 전도 낮지 않음',box('분기 매출과 매출 YoY, 회사 전체',A.u(A.cv(S.rev))[1]+', %',rq+'<div class="nt">1년 전인 3Q25도 매출이 27% 늘어 비교 기준은 낮지 않음. E는 증권사 예상</div>'))
  +sec('사람을 다시 30%대로 늘리자 매출도 급증',A.key('컨설턴트 수 YoY와 매출 YoY, 분기','%, 점선은 전망',ky+'<div class="nt">2025년은 영업 조직으로 재배치해 인원 정체. 4Q26 인원은 회사 전망, 매출은 증권사 예상</div>','회사 발표 1인당 매출 증가는 7%. 40% 성장에는 컨설턴트가 30% 넘게 늘어야 함'))
- +sec('한 분기에 빨라진 12%p 중 8은 사람 수',box('매출 YoY를 만든 몫, 컨설턴트 수와 1인당 매출, 분기','%p, 막대 위는 매출 YoY',dq+'<div class="nt">분기 평균 인원으로 계산. 교육 중인 신입을 빼 회사 발표 1인당 매출(26.3~8월 7% 증가)보다 높게 나옴. 3Q26 영업일은 1년 전보다 하루 많음</div>'))
  +sec('AI가 단가를 깎은 흔적은 아직 없음',box('직원 1인당 연 매출과 평균 연봉, 2월 결산',us?'천 달러':'mil JPY',ps+'<div class="nt">1인당 매출은 평균 직원 수로 계산. 연봉은 지주회사 전환 전인 24.2월 결산까지</div>')+box('GPM, OPM, 판관비율, 분기','%',mar))
- +sec('대형 경쟁사보다 빠르지만 노스샌드는 더 빠름',box('분기 매출 YoY, 일본 상장 컨설팅 세 곳','%',rv)+box('경쟁사 규모와 겹치는 곳','',`<div class="who" style="margin-top:4px">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
+ +sec('대형 경쟁사보다 빠르지만 노스샌드는 더 빠름',box('경쟁사 규모와 겹치는 곳','',`<div class="who" style="margin-top:4px">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
  +sec('7천 명 고용 목표, 한 분기 먼저 달성 예정',now)
  +sec('AI 공포로 반토막, 42% 성장에 3.6배',A.old('price','주가·영업이익·PER'))
  +A.why()};

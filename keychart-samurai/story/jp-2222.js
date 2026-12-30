@@ -1,4 +1,4 @@
-PG['jp:2222']=A=>{/* 사업별 OPM 옛 분기: hist 의 smx */for(const l of A.c.sm.L)Object.entries(A.o.hx.smx[l[0]]||{}).forEach(([q,v])=>{const i=(+q.slice(2)-16)*4+ +q[0]-1;if(N0(l[1][i]))l[1][i]=v});if(A.c.sm.a)A.c.sm.a=0;const{S}=A,nf=A.o.base.now.f,now=()=>A.old('now',nf.h+` <small>(${nf.u})</small>`).replace(/<h3 class="rh">.*?<\/h3>/,''),why=()=>A.why().replace(/(<section class="gosp"><h2>).*?<\/h2>/,'$1매출 YoY, 회사 전체 <small>(%)</small></h2>'),sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`;
+PG['jp:2222']=A=>{/* 사업별 OPM 옛 분기: hist 의 smx */for(const l of A.c.sm.L)Object.entries(A.o.hx.smx[l[0]]||{}).forEach(([q,v])=>{const i=(+q.slice(2)-16)*4+ +q[0]-1;if(N0(l[1][i]))l[1][i]=v});if(A.c.sm.a)A.c.sm.a=0;const{S}=A,why=()=>A.why().replace(/(<section class="gosp"><h2>).*?<\/h2>/,'$1매출 YoY, 회사 전체 <small>(%)</small></h2>'),sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`;
  /* 여러 선: 끝에 이름과 지금 값, 겹치는 값은 뺌 */
  const mln=(L,K,o={})=>A.put((W,off)=>{const m=W<500,h=o.h?o.h[m?0:1]:m?290:350,Q=L.filter(l=>!off.has(l[0])),n=K.length,nw=Math.max(...L.map(l=>l[0].length)),r=m?nw*13+18:nw*19+26,l0=m?20:32,x=i=>l0+(W-l0-r)*i/(n-1),al=L.flatMap(l=>l[1]).filter(v=>v!=null),hi=Math.max(...al),lo=Math.min(o.zero?0:1e9,...al),y=sc(lo-(hi-lo)*(o.zero&&lo>=0?0:.1),hi+(hi-lo)*.04,m?26:34,h-(m?36:46)),z=m?13:18,F=o.f||(v=>pc(v)+(o.u||'')),B=[];let s='';
   if(lo<0)s+=HL(0,y(0),x(n-1),y(0),'#4a5b69',2,'5 6');const st=Math.ceil((m?40:62)/((W-l0-r)/(n-1)));K.forEach((k,i)=>{if((n-1-i)%st==0)s+=T(x(i),h-8,m?String(k).replace(/^20(\d\d)$/,"’$1"):k,m?12.5:17,'#fff','middle',700)});
@@ -29,9 +29,8 @@ PG['jp:2222']=A=>{/* 사업별 OPM 옛 분기: hist 의 smx */for(const l of A.c
  const bx=L=>`<div style="margin-top:16px;border-left:10px solid #7a4a86;padding-left:18px;font-size:clamp(15px,1.5vw,19px);line-height:1.5;word-break:keep-all">${L.map(q=>`<p style="margin:0 0 12px"><b style="color:${q[1]};font-size:1.18em">${q[0]}</b><br>${q[2]}</p>`).join('')}</div>`;
  return sec('전국 어디서나 팔지 않는 것이 상품',A.old('biz','그 지역에서만 파는 선물 과자 회사'))
  +sec('도쿄 슈크레이가 가장 큰 회사',A.old('brk'))
- +sec('관광객이 멈춘 자리를 일본 손님이 채움',A.key('매출 YoY를 만든 몫, 일본 매장·도매와 공항 국제선','%p, 분기',mir,'2월 값 인상 효과가 끝난 뒤에도 일본 몫이 10%p면 성장 유지'))
- +sec('연말에 이익이 몰리고, 그 OPM은 29%',box('분기 OPM','%',cyc))
+ +sec('관광객이 멈춘 자리를 일본 손님이 채움',A.key('매출 성장률 Breakdown, 일본 매장·도매와 공항 국제선','%p',mir,'2월 값 인상 효과가 끝난 뒤에도 일본 몫이 10%p면 성장 유지'))
+ +sec('연말에 이익이 몰리고, 그 OPM은 29%',box('분기 OPM','%',cyc+'<div class="nt">27.3월 결산 회사 전망은 매출 84.5, 영업이익 20.55 bil JPY, 11월에 유지</div>'))
  +sec('같은 선물 과자인데 OPM은 일곱 배',box('OPM, 고토부키 3월 결산·모로조프 1월 결산','%',two)+box('같은 자리에서 파는 선물 과자 세 곳','',bx([['모로조프',PU,'고베의 푸딩·초콜릿 회사. 26.1월 결산 매출 36 bil JPY. 백화점 지하 식품관에서 자리를 두고 경쟁'],['도쿄바나나',YL,'그레이프스톤이 파는 도쿄 대표 선물. 도쿄역·하네다공항에서 코코리스 옆에 진열'],['시로이코이비토',BL,'이시야제과의 홋카이도 초콜릿 쿠키. 신치토세공항에서 르타오와 같은 여행객을 두고 경쟁']])))
- +sec('방일객은 최고치, 중국인은 작년의 절반',now())
  +sec('관광객 기대에 오르고 정체에 쉬어 간 주가',A.old('price','주가·영업이익·PER'))
  +why()};

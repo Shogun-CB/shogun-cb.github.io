@@ -44,6 +44,5 @@ PG['jp:8050']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  +sec('시계가 매출의 3분의 2, 해외가 절반 넘음',A.old('brk'))
  +sec('성장률이 절반으로 줄어도 OPM은 최고',A.key('시계 사업 매출 YoY와 OPM','분기, %',key,'2Q26·3Q26 OPM 21~22%, 표시한 기간 가운데 가장 높음'))
  +sec('8년 전 14배였던 스와치그룹 이익을 추월',box('연간 영업이익, 스와치그룹과 세이코 시계','mil USD, 스와치는 그룹 전체',gap)+box('시계 사업 연매출, 시티즌과 세이코',un+', 4월 시작',cz)+box('경쟁사 규모와 겹치는 곳','',`<div class="who" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:4px">${who.map(w=>`<div style="--c:${w[1]};grid-column:auto"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
- +sec('4Q26, 물건이 모자라 13% 성장 예상',A.old('now','이번 분기, 4Q26'))
- +sec('전망을 47로 올린 다음 날 급락한 주가',box('연간 영업이익, 상반기와 하반기',un+', 4월 시작, 점선은 회사 전망',cum)+A.old('price','주가·영업이익·PER'))
+ +sec('전망을 47로 올린 다음 날 급락한 주가',box('연간 영업이익, 상반기와 하반기',un+', 4월 시작, 점선은 회사 전망',cum)+A.old('price','주가·영업이익·PER')+'<div class="nt">회사 전망: 연 매출 390 bil JPY, 첫 전망 358에서 상향</div>')
  +A.why()};

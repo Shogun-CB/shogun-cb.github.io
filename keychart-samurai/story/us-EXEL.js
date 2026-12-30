@@ -14,6 +14,6 @@ PG['us:EXEL']=A=>{const sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>
  +sec('제네릭까지 3년, 후속 약은 허가 전',A.key('카보메틱스 미국 매출(최근 1년)과 제네릭 시점','bil USD',key,'대장암 허가가 밀리면 2030년 매출 공백을 못 메움'))
  +sec('새 경쟁자 웰리렉, 3년 만에 인라이타 추월',box('신장암 약 세 가지 연간 매출','bil USD',riv)+box('경쟁약','',`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px">${cd.map(q=>`<div style="border:2px solid ${q[1]};padding:11px 14px;font-size:clamp(15px,1.7vw,17px);font-weight:600;line-height:1.42;word-break:keep-all"><b style="color:${q[1]};font-size:1.25em">${q[0]}</b> <span style="font-weight:800">${q[2]}</span><br>${q[3]}</div>`).join('')}</div>`))
  +sec(`주식 23% 줄여 1주당 이익은 ${f(v[5]/v[0])}배`,box('주식 수와 1주당 영업이익','백만 주, USD',ps))
- +sec('4Q26도 10%, 네 분기째 같은 속도',A.old('now','4Q26 매출 성장 예상과 회사 전망'))
+ +sec('4Q26도 10%, 네 분기째 같은 속도',`<section class="nw"><h2>회사 전망과 증권사 예상</h2>${(A.old('now').match(/<div class="ng">[\s\S]*?<\/div>/)||[''])[0]}</section>`)
  +sec('이익 증가로 오른 주가, PER은 20배',A.old('price','주가·영업이익·PER'))
  +A.why()};

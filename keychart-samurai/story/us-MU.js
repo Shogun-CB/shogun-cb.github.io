@@ -26,6 +26,6 @@ PG['us:MU']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b
  +sec('앞서가던 하이닉스 OPM, 3Q26에 따라잡음',box('OPM, 마이크론과 SK하이닉스 분기','%',duo+`<div style="display:grid;gap:6px;margin-top:12px">${who.map(w=>`<div style="display:flex;flex-wrap:wrap;gap:2px 18px;align-items:baseline;background:#1b232c;padding:8px 14px;font-size:17px;font-weight:600;line-height:1.5;word-break:keep-all"><b style="color:${w[1]};font-size:21px;min-width:118px">${w[0]}</b><span style="min-width:44px">${w[2]}</span><b style="min-width:200px">${w[3]}</b><span>${w[4]}</span></div>`).join('')}</div>`))
  +sec(`설비투자 사상 최고, 그래도 매출의 ${pc(S.capr[ce])}%`,box('분기 매출과 설비투자, 아래 숫자는 매출 대비 비율','bil USD',cp))
  +ibx
- +sec('다음 분기도 GPM 87%, 더 오르지는 않음',A.old('now','1Q27 매출 YoY와 회사 전망'))
+ +sec('다음 분기도 GPM 87%, 더 오르지는 않음',`<section class="nw"><h2>4Q26 실적과 다음 분기 전망</h2>${(A.old('now').match(/<div class="ng">[\s\S]*?<\/div>/)||[''])[0]}</section>`)
  +sec('이익이 최고일 때 PER은 7배',A.old('price','주가·영업이익·PER'))
  +A.why().replace(/(gosp"[^>]*><h2>).*?<\/small>/,'$1매출 YoY, 회사 전체·점선은 예상 <small>(%)</small>')};

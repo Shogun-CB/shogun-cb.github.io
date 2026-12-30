@@ -1,4 +1,4 @@
-PG['hk:09633']=A=>{const{S}=A,nf=A.o.base.now.f,now=()=>A.old('now',nf.h+` <small>(${nf.u})</small>`).replace(/<h3 class="rh">.*?<\/h3>/,''),why=()=>A.why().replace(/(<section class="gosp"><h2>).*?<\/h2>/,'$1매출 YoY, 회사 전체 <small>(%)</small></h2>'),sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`;
+PG['hk:09633']=A=>{const{S}=A,why=()=>A.why().replace(/(<section class="gosp"><h2>).*?<\/h2>/,'$1매출 YoY, 회사 전체 <small>(%)</small></h2>'),sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`;
  /* 여러 선: 끝에 이름과 지금 값, 겹치는 값은 뺌 */
  const mln=(L,K,o={})=>A.put((W,off)=>{const m=W<500,h=o.h?o.h[m?0:1]:m?290:350,Q=L.filter(l=>!off.has(l[0])),n=K.length,nw=Math.max(...L.map(l=>l[0].length)),r=m?nw*13+18:nw*19+26,l0=m?20:32,x=i=>l0+(W-l0-r)*i/(n-1),al=L.flatMap(l=>l[1]).filter(v=>v!=null),hi=Math.max(...al),lo=Math.min(o.zero?0:1e9,...al),y=sc(lo-(hi-lo)*(o.zero&&lo>=0?0:.1),hi+(hi-lo)*.04,m?26:34,h-(m?36:46)),z=m?13:18,F=o.f||(v=>pc(v)+(o.u||'')),B=[];let s='';
   if(lo<0)s+=HL(0,y(0),x(n-1),y(0),'#4a5b69',2,'5 6');const st=Math.ceil((m?40:62)/((W-l0-r)/(n-1)));K.forEach((k,i)=>{if((n-1-i)%st==0)s+=T(x(i),h-8,m?String(k).replace(/^20(\d\d)$/,"’$1"):k,m?12.5:17,'#fff','middle',700)});
@@ -22,6 +22,5 @@ PG['hk:09633']=A=>{const{S}=A,nf=A.o.base.now.f,now=()=>A.old('now',nf.h+` <smal
  +sec('물이 흔들려도 차가 메우는 구조',A.key('제품별 매출 증가액, 1년 전 같은 반기 대비',us?'bil USD':'bil CNY',add,'차가 한 해 늘리는 매출이 줄면 물과 주스로는 못 메움'))
  +sec('차는 많이 팔수록 OPM 상승, 물은 제자리',box('제품별 OPM, 반기','%',op))
  +sec('쫓아오는 회사는 물에만, 차에는 드묾',box('매출 YoY, 농부산천과 캉스푸 음료','%',rv)+box('물과 차에서 겹치는 세 회사, 1H26','',tl([['와하하',BL,'정제수 점유율 37%',37,'중국 전국에 파는 싼 정제수. 2년 반 전 21%에서 상승, 생수 값을 두고 경쟁'],['이바오',GN,'정제수 점유율 39%',39,'화룬음료의 1~2위안 생수. 1H26 매출 5.5 bil CNY로 12% 감소, 점유율은 64%에서 하락'],['캉스푸',PU,'음료 매출 YoY 1%',4,'라면과 단 차를 파는 회사. 전국 판매망으로 무설탕 차 출시']])))
- +sec('차 검색량은 줄었지만 하반기도 13% 예상',now())
  +sec('불매 때 반토막, 차 덕에 회복한 주가',A.old('price','주가·영업이익·PER'))
  +why()};

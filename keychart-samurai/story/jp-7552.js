@@ -30,6 +30,5 @@ PG['jp:7552']=A=>{const{S,o,c,N,X}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,
  +sec(`영업이익 중 캡슐토이 ${pc(sh(e-8))}% → ${pc(sh(e))}%`,box('부문별 최근 1년 영업이익',U[1],mix))
  +sec('6개 체인이 쇼핑몰 자리 쟁탈',box('캡슐토이 전문점 수','곳',ch)+box('경쟁 체인 소개','',`<div class="who" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:4px">${who.map(w=>`<div style="--c:${w[1]};grid-column:auto"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
  +sec('먼저 식은 카드 게임기, 3년 만에 반토막',box('캡슐토이와 카드 게임기 분기 매출',V[1],fad))
- +sec('4Q26, 68% 성장 다음 분기',A.old('now'))
  +sec('2023년부터 이익과 PER이 함께 상승',A.old('price','주가·영업이익·PER'))
  +A.why()};

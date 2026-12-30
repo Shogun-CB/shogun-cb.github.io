@@ -13,16 +13,11 @@ PG['jp:4733']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
    (r.ev||[]).forEach(([i,t,dy])=>{if(i<a||i>b)return;const w=wd(t,z),X=g.x(i),e=X-8-w>4;s+=HL(X,top-z*.6,X,y0,'#fff',1.3,'4 4')+T(e?X-6:X+6,top+(dy||0)*(z+6)+z*.4,t,z,'#fff',e?'end':'start',700,' class="ln"')});
    top=y0+(r.gap??(neg?4:10))});
   return{s,h:top,R:R0,tip:i=>(o.lab||ql)(i)+Q.flatMap(r=>r.L.map(l=>N0(l.V[i])?'':row(l.n,(r.f||f)(l.V[i])+(l.d!=null&&i>=l.d?' 전망':''),l.c))).join('')}}});
- const dec=(TT,G,a0,nm)=>A.qt({n:E0+1,a0,lg:G.map(g=>[g[0],g[1]]),draw:(a,b,W,off)=>{a=Math.max(a,a0);const g=grd(W,a,b),h=g.m?330:380,D=[];let hi=5,lo=-5;for(let i=a;i<=b;i++){const v=G.map(k=>off.has(k[0])?null:(k[2](i)-k[2](i-4))/TT[i-4]*100),p=v.reduce((x,k)=>x+Math.max(0,k||0),0),n=v.reduce((x,k)=>x+Math.min(0,k||0),0);D[i]=[v,p,n];hi=Math.max(hi,p);lo=Math.min(lo,n)}
-  const y=sc(lo,hi,28,h-8);let s='',l='';for(let i=a;i<=b;i++){let u=0,d=0;const X=g.x(i)-g.sw*.42,w=g.sw*.84;D[i][0].forEach((v,k)=>{if(v==null)return;const o=v>=0?u:d,t=o+v,Y0=y(Math.max(o,t)),H=Math.abs(y(o)-y(t));s+=HB(i,X,Y0,w,H,G[k][1]);const z=Math.min(g.m?12:18,g.sw*.44,H*.95);if(z>=9&&Math.abs(v)>=1)l+=T(g.x(i),Y0+H/2+z*.36,pc(v),z,INK);if(v>=0)u=t;else d=t});
-   const t=(TT[i]/TT[i-4]-1)*100,F=pc(t)+(g.sw<48?'':'%'),z=Math.min(g.m?13:18,g.sw/(F.length*.6+.15));if(!off.size&&z>=8)l+=T(g.x(i),y(D[i][1])-6,F,z,i==E0?YL:'#fff','middle',800,LN)}
-  return{s:s+HL(6,y(0),W-6,y(0),'#fff',1.5)+l,h,tip:i=>D[i]?ql(i)+` ${nm} YoY ${pc((TT[i]/TT[i-4]-1)*100)}%`+G.map((k,j)=>D[i][0][j]==null?'':row(k[0],pc(D[i][0][j])+'%p',k[1])).join(''):''}}});
 
- const RF=rv.slice(0,E0+1);A.c.fw.forEach((v,k)=>RF[E0+1+k]=v);const yo=V=>V.map((v,i)=>N0(v)||N0(V[i-4])?null:(v/V[i-4]-1)*100),P1=v=>pc(v)+'%',cnt=v=>v>=9950?f(Math.round(v/1e3)):(v/1e3).toFixed(0),K=V=>V.map(v=>N0(v)?null:v/1e3);
+ const yo=V=>V.map((v,i)=>N0(v)||N0(V[i-4])?null:(v/V[i-4]-1)*100),P1=v=>pc(v)+'%',cnt=v=>v>=9950?f(Math.round(v/1e3)):(v/1e3).toFixed(0),K=V=>V.map(v=>N0(v)?null:v/1e3);
  const SG=[['클라우드',YL,'scl'],['설치형 유지보수',BL,'smt'],['용지·타사 제품',GR,'srp'],['도입 지도·기타',GN,'ssv'],['설치형 판매',OR,'son']];
  /* 서비스별 매출과 클라우드·유지보수 YoY */
  const brk=pnl([{k:'s',L:SG.map(g=>({n:g[0],V:mo(S[g[2]]),c:g[1]})),f:fm,h:[210,250]},{t:'클라우드와 설치형 유지보수 매출 YoY (%)',k:'l',L:[{n:'클라우드',V:yo(S.scl),c:YL},{n:'유지보수',V:yo(S.smt),c:BL}],f:P1,h:[130,130]}],{n:E0+1,a0:NW?q('3Q23'):q('4Q21'),lg:SG.map(g=>[g[0],g[1]])});
- const revd=dec(rv,SG.map(g=>[g[0],g[1],i=>S[g[2]][i]]),NW?q('1Q24'):q('4Q22'),'매출');
  /* 키차트: 클라우드 ARR 증가율을 이용 회사 수와 한 곳 이용료로 나눔(로그 비율로 배분) */
  const cy=S.cay.map((v,i)=>N0(v)||N0(S.apy[i])?null:v),pa=cy.map((v,i)=>N0(v)?null:v*Math.log(1+S.apy[i]/100)/Math.log(1+v/100)),pn=cy.map((v,i)=>N0(v)?null:v-pa[i]);
  const key=A.qt({n:E0+1,a0:q('3Q22'),lab:ql,lg:[['이용 회사 수가 만든 몫',YL],['한 곳 이용료가 만든 몫',OR]],draw:(a,b,W,off)=>{const g=grd(W,a,b),m=g.m,h=m?250:285,z=m?12:18,y=sc(0,64,m?30:40,h),h2=m?92:110,t2=h+(m?46:58);let s='',t='';const I=[];for(let i=a;i<=b;i++)I.push(i);
@@ -34,13 +29,11 @@ PG['jp:4733']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  const sys=pnl([{k:'s',L:[{n:'설치형, 옮겨 올 대상',V:K(S.osy),c:OR},{n:'클라우드',V:K(S.csy).map((v,i)=>N0(S.osy[i])?null:v),c:YL}],f:v=>f(Math.round(v)),h:[270,300]}],{n:E0+1,a0:q('1Q24'),lg:[['설치형, 옮겨 올 대상',OR],['클라우드',YL]]});
  const dfl=S.dft.map((v,i)=>N0(v)?null:v-S.df1[i]),def=pnl([{k:'s',L:[{n:'1년 안에 매출이 될 몫',V:mo(S.df1),c:GN},{n:'2년 이후 몫',V:mo(dfl),c:GR}],f:fm,h:[180,190]},{t:'1년 안에 매출이 될 몫과 전체 매출 YoY (%)',k:'l',L:[{n:'선수금',V:S.d1y,c:GN},{n:'매출',V:yo(rv).map((v,i)=>N0(S.d1y[i])?null:v),c:BL}],f:P1,h:[130,130]}],{n:E0+1,a0:q('4Q22'),lg:[['1년 안에 매출이 될 몫',GN],['2년 이후 몫',GR]]});
  const riv=pnl([{k:'l',L:[{n:'머니포워드',V:S.mfy,c:OR},{n:'프리',V:S.fry,c:GN},{n:'봉행',V:yo(rv).map((v,i)=>N0(S.pcy[i])?null:v),c:YL,w:5},{n:'피시에이',V:S.pcy,c:BL}],f:P1,h:[290,330]}],{n:E0+1,a0:NW?q('4Q23'):q('4Q21')});
- const YF=yo(RF),fw=pnl([{k:'l',L:[{n:'매출 YoY',V:YF,c:YL,w:4.5,d:E0+1}],f:P1,h:[290,330],ev:[[q('1Q19'),'지원 종료·소비세 특수',0],[q('1Q22'),'지원 종료 특수',1]].filter(()=>!NW)}],{n:E0+4,a0:NW?q('1Q23'):q('1Q18'),lab:ql});
  const who=[['야요이',PU,'일본, 가게·작은 회사용 회계 프로그램 1위','26년 9월 결산 매출 36 bil JPY, 9% 증가. 등록 이용자 400만','봉행보다 작은 회사와 개인사업자가 중심. 법인용 클라우드에서 겹침'],['머니포워드',OR,'일본, 은행·카드 내역을 자동으로 읽는 클라우드 회계','클라우드 ARR 49 bil JPY, 30% 증가','중견기업용 제품도 판매해 봉행 고객층과 겹침'],['프리',GN,'일본, 회계 지식 없이 쓰는 클라우드 회계','ARR 45 bil JPY, 22% 증가. 유료 고객 69만','개인사업자·소기업 중심. 한 곳 연 이용료 6.5만 엔'],['티케이시',GR,'일본, 세무사 사무소용 회계 시스템','26년 9월 결산 매출 88 bil JPY, 5% 증가','세무사를 통해 중소기업에 회계 프로그램 공급'],['피시에이',BL,'일본, 봉행과 비슷한 중소기업용 회계·급여','3Q26 매출 5 bil JPY, 8% 증가','회계·급여·판매 관리까지 제품 구성이 겹침']];
  return sec('매달 하는 월급·장부 일을 맡는 회사',A.old('biz','중소·중견기업용 회계·급여 소프트웨어'))
- +sec('클라우드 증가분이 전체 증가분보다 큼',box('서비스별 분기 매출',UN,brk)+box('매출 YoY를 만든 서비스별 몫','%p, 막대 위는 전체 YoY %',revd+nt('인수 없음. 클라우드로 옮긴 고객만큼 설치형 유지보수 매출은 감소')))
- +sec('최근 가속은 값이 아니라 이용 회사 증가',A.key('클라우드 ARR YoY를 만든 몫','%p, 막대 위는 ARR YoY %',key,'3Q26은 26년 10월 두 번째 값 인상 직전, 당겨진 계약이 섞였을 가능성'))
+ +sec('클라우드 매출 30% 증가, 설치형은 감소',box('서비스별 분기 매출',UN,brk+nt('클라우드로 옮긴 고객만큼 설치형 유지보수 매출은 감소')))
+ +sec('최근 가속은 값이 아니라 이용 회사 증가',A.key('클라우드 ARR 성장률 Breakdown, 이용 회사 수·이용료별','%p',key,'3Q26은 26년 10월 두 번째 값 인상 직전, 당겨진 계약이 섞였을 가능성'))
  +sec('옮겨 올 설치형 11.6만, 27년 4월 1차 종료',box('가동 시스템 수, 설치형과 클라우드','천, 막대 위는 합계',sys+nt('1Q25에 봉행10 종료로 2만 말소. 봉행11은 약 4만이 27년 4월, 약 7만이 29년 4월 지원 종료. 최근 1년 클라우드 증가 3.7만, 설치형 감소 1.7만(계산)'))+box('미리 받은 이용료 잔고, 분기 말',UN,def))
  +sec('작은 회사는 야요이·프리, 중견은 봉행',box('회계 소프트웨어 회사 분기 매출 YoY','%',riv+nt('머니포워드 3Q26에는 투자 주식 매각 대금 포함. 머니포워드 3Q는 6~8월'))+box('경쟁사 규모와 겹치는 곳','',`<div class="who" style="margin-top:4px">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
- +sec('4Q26 19% 예상, 지난 두 번은 종료 뒤 감소',`<section class="nw"><h2>매출 YoY, 실적과 앞으로 3개 분기 예상 <small>(%)</small></h2>${fw}<div class="nt">점선은 증권사 예상, 2Q27은 연간 예상에서 나눈 계산. 이 중 값 인상 몫은 4Q26 1%p 미만, 2Q27 약 2%p로 계산</div><div class="ng"><p><i>회사</i><b>27.3월 결산 매출 58.5 bil JPY, 14% 증가. 10월에 57.5에서 상향. 남은 반년은 13% 증가 계획</b></p><p><i>증권사 예상</i><b>매출 증가율 27.3월 17%, 28.3월 17%. 28.3월 EPS는 석 달 새 326엔에서 349엔으로 상향</b></p></div></section>`)
  +sec('6월 저점보다 92% 위, PER 41배',A.old('price','주가·영업이익·PER'))
  +A.why()};

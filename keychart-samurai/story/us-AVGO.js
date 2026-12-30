@@ -27,6 +27,5 @@ PG['us:AVGO']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  +sec(`AI칩 매출 ${pc(ac[ne-1])} bil USD, 다음 분기 전망은 ${pc(gd[ne])}`,A.key('AI 반도체 매출과 직전 분기에 제시한 회사 전망, 분기','bil USD',aig,'다음 분기 전망이 이번 분기 매출을 못 넘으면 2027년 125 bil 전망도 흔들림'))
  +sec(`1년 새 계약 ${f(bl[e]/bl[e-4])}배, 재고 ${f(iv[42]/iv[38])}배`,box('계약 잔고(RPO)와 최근 1년 매출','bil USD',sq)+ibx)
  +sec(`2위 마벨과 격차 ${f(X(D0))}배에서 ${f(X(n))}배로`,box('마벨 데이터센터 매출과 브로드컴 AI칩 매출의 배수, 분기','bil USD, 배',gap+`<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;margin-top:14px">${who.map(w=>`<div style="background:#1b232c;border-left:8px solid ${w[1]};padding:13px 16px;word-break:keep-all;line-height:1.5;font-size:17px;font-weight:600"><b style="color:${w[1]};font-size:22px">${w[0]}</b><br>${w[2]}<br>${w[3]}<br>${w[4]}</div>`).join('')}</div>`))
- +sec('4Q26 매출도 두 배, 고객 보증은 새 부담',A.old('now','4Q26 전체 매출 YoY와 회사 전망'))
  +sec('이익 급증에도 PER은 여전히 34배',A.old('price','주가·영업이익·PER'))
  +A.why().replace(/(gosp"[^>]*><h2>).*?<\/small>/,'$1매출 YoY, 회사 전체·점선은 예상 <small>(%)</small>')};

@@ -1,15 +1,10 @@
 /* 사이토키네틱스: 기술료를 뺀 약 매출, 분기마다 느는 환자, 캄지오스와 나눈 미국 시장 */
 PG['us:CYTK']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`,nt=t=>`<div class="nt">${t}</div>`,who=L=>`<div class="who">${L.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`;
  const mi=v=>N0(v)?0:v/1e6,cm=v=>String(Math.round(v)).replace(/\B(?=(\d{3})+$)/g,','),dash=(x,y,w,h,c,t='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" fill-opacity=".18" stroke="${c}" stroke-width="2.5" stroke-dasharray="7 5"${t}/>`,dot=(x,y,r,c,o)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${o?'#0f1419':c}" stroke="${c}" stroke-width="2.5"/>`,nf=v=>v<10?f(v):pc(v);
- /* 매출: 위 1년 매출 YoY, 아래 분기 매출을 약과 기술료로 */
+ /* 분기 매출을 약과 기술료로 */
  const b0=qi('1Q25'),PN=[['마이코르조 미국',YL],['마이코르조 유럽',GN],['협업 정산',GR],['기술료·마일스톤',PU]];
- const rv=A.put((W,off)=>{const m=W<500,h=m?392:470,g=(W-8)/12,x=i=>4+g*(i+.5),z=m?11.5:16.5,ty=m?48:56,t1=m?116:132,t=m?166:188,b=h-(m?24:30),y=sc(0,125,t,b),yy=sc(96,377,ty,t1);let s='';
-  s+=T(4,m?14:18,'연간 매출 YoY',m?13:18,'#fff','start');
-  const Y=[[1.5,377,'2025년'],[5.5,96,'2026년 예상'],[9.5,161,'2027년 예상']];
-  s+=HL(x(Y[0][0]),yy(377),x(Y[1][0]),yy(96),'#fff',m?3:4)+HL(x(Y[1][0]),yy(96),x(Y[2][0]),yy(161),BL,m?3:4,'7 5');
-  Y.forEach(([p,v,n],i)=>{const c=i?BL:'#fff';s+=dot(x(p),yy(v),m?4:6,c,i)+T(x(p)-(i?0:(m?6:8)),yy(v)-(m?10:14),v+'%',m?17:24,c,i?'middle':'start')+T(x(p)+(i?0:(m?60:86)),i?yy(v)+(m?19:27):yy(v)-(m?10:14),n,m?12:16.5,c,i?'middle':'start')});
-  s+=T(4,t-(m?22:26),'분기 매출',m?13:18,'#fff','start');
-  for(let i=1;i<3;i++)s+=HL(4+g*4*i,ty-10,4+g*4*i,b,'#33414d',1.5,'4 5');
+ const rv=A.put((W,off)=>{const m=W<500,h=m?252:310,g=(W-8)/12,x=i=>4+g*(i+.5),z=m?11.5:16.5,t=m?26:30,b=h-(m?24:30),y=sc(0,125,t,b);let s='';
+  for(let i=1;i<3;i++)s+=HL(4+g*4*i,4,4+g*4*i,b,'#33414d',1.5,'4 5');
   for(let i=0;i<7;i++){const q=ql(b0+i),V=[X.us[q]||0,X.eu[q]||0,mi(S.col[b0+i]),mi(S.lic[b0+i])],w=g*.8;let u=b;V.forEach((v,j)=>{if(!v||off.has(PN[j][0]))return;const H=b-y(v);u-=H;s+=R(x(i)-w/2,u,w,Math.max(1,H-1),PN[j][1],dt(q+row(PN[j][0],nf(v)+' mil USD',PN[j][1])));if(H>(m?17:20))s+=T(x(i),u+H/2+(m?4:6),nf(v),z,INK)});
    if(!off.size)s+=T(x(i),u-(m?5:8),nf(V.reduce((p,v)=>p+v,0)),m?12.5:18,'#fff')}
   [[7,70.5],[8,75.9],[9,125],[10,125],[11,125]].forEach(([i,v])=>{const e=i>8,w=g*.8;s+=dash(x(i)-w/2,y(v),w,b-y(v),BL,dt(ql(b0+i)+row(e?'남은 석 분기 평균(계산)':'증권사 예상',nf(v)+' mil USD',BL)))+T(x(i),y(v)-(m?5:8),nf(v),m?12.5:18,BL)});
@@ -62,7 +57,7 @@ PG['us:CYTK']=A=>{const S=A.S,X=A.o.hx,LN=' class="ln"',sec=(t,b)=>`<div class="
   X.cash.forEach((v,i)=>{const q=ql(m0+i),k=X.ocf[i];s+=R(x(i)-w/2,y(v),w,b1-y(v),BL,dt(q+row('현금·투자자산',cm(v)+' mil USD',BL)))+T(x(i),y(v)-(m?5:8),m?v:cm(v),z,BL)+R(x(i)-w/2,y2(k),w,b-y2(k),OR,dt(q+row('쓴 돈',pc(k)+' mil USD',OR)))+T(x(i),y2(k)-(m?5:7),pc(k),z,OR)+(m&&i%2==0?'':T(x(i),h-5,q,m?11:15.5,'#fff','middle',700))});
   return{s:s+HL(4,b1,W-4,b1,'#6b7a87',1.5)+HL(4,b,W-4,b,'#fff',1.5),h}});
  return sec('첫 약을 직접 팔기 시작한 심장약 회사',A.old('biz','심장벽이 두꺼워지는 병의 알약'))
- +sec('2025년은 기술료, 2026년부터는 약 매출',box('연간 매출 YoY와 분기 매출 구성','mil USD',rv+nt('기술료는 바이엘 등에서 받은 일회성 돈. 2027년 예상 450 mil USD에서 1Q27을 뺀 나머지를 석 분기로 나누면 125씩 필요. 메디슨 선급금 100의 매출 반영 시점은 미공개')))
+ +sec('2025년은 기술료, 2026년부터는 약 매출',box('분기 매출 구성','mil USD',rv+nt('기술료는 바이엘 등에서 받은 일회성 돈. 2027년 예상 450 mil USD에서 1Q27을 뺀 나머지를 석 분기로 나누면 125씩 필요. 메디슨 선급금 100의 매출 반영 시점은 미공개')))
  +sec('새 환자는 분기 400, 1,100, 1,300명',A.key('마이코르조 신규 처방 점유율, 환자, 처방 의사','',key,'최근 두 번 콜, 질문 29개 중 13개가 환자·처방'))
  +sec('캄지오스는 주춤, 두 약 합계는 44% 증가',box('비후성 심근병증 약 분기 매출, 미국','mil USD',mk+nt('비엠에스는 3Q26 캄지오스 감소를 통상적인 재고 축소로 설명. 3Q26에 늘어난 계열 환자의 약 70%는 이런 약을 처음 쓰는 의사에게서 나옴'))+who([['비엠에스',BL,'캄지오스, 2022년 나온 첫 번째 약','미국 대형 제약사. 마이코르조처럼 심장 근육 수축을 줄이는 알약','26년 9월 소아까지 허가. 비폐쇄성 3상은 실패'],['엣지와이즈',RD,'개발 중인 알약 EDG-7500','미국 바이오 회사. 심초음파 없이 용량을 올리는 3상 준비','마이코르조는 심부전 위험 때문에 정기 심초음파 필수'],['베타차단제',GR,'메토프롤롤, 수십 년 쓴 값싼 약','심박수를 낮추는 약. 보험사가 먼저 써 보도록 요구','마이코르조가 비교 임상에서 우월, 26년 11월 라벨에 추가'],['사노피·바이엘·메디슨',PU,'해외 판매를 맡은 회사들','중국은 사노피, 일본은 바이엘, 약 50개국은 메디슨','메디슨 몫은 순매출의 30%대 초반을 로열티로 받음']]))
  +sec('2027년 하반기, 비폐쇄성 허가가 다음 단계',box('지역·적응증별 허가와 출시','',tl+nt('비폐쇄성 FDA 신청은 4Q26 예정, 12월 18일까지 신청 발표 없음. 3상에서 심부전 부작용은 12명, 가짜 약은 3명')))

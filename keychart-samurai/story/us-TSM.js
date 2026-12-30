@@ -20,9 +20,8 @@ PG['us:TSM']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,
  const inv=MP({n:e+1,a0,r:140,rm:80,P:[{h:320,hm:270,S:[['OPM',YL,op,pct],['설비투자 비중',BL,cr,pct]]}]}),w0=(()=>{let i=e;while(i>a0&&op[i]>cr[i])i--;return i+1})();
  return sec('애플도 엔비디아도 생산은 TSMC에 부탁',A.old('biz','남이 설계한 칩을 대신 만드는 공장'))
  +sec('스마트폰 칩 공장에서 AI칩 공장으로',A.old('brk'))
- +sec('두 분기 만에 7나노의 80%에 온 2나노',A.key('공정별 분기 매출',U[1],gen+'<div class="nt">웨이퍼 매출 비중 × 전체 매출로 계산</div>','2나노 매출 증가가 멈추면 다음 성장 근거 상실'))
+ +sec('두 분기 만에 7나노의 80%에 온 2나노',A.key('공정별 분기 매출',U[1],gen+'<div class="nt">웨이퍼 매출 비중 × 전체 매출로 계산. 4Q26 회사 전망은 매출 53.3 bil USD, GPM 65~67%, 10·11월 매출이 전망의 68%</div>','2나노 매출 증가가 멈추면 다음 성장 근거 상실'))
  +sec('5년 새 점유율 53%에서 74%, 2위는 5%',box('위탁생산 매출 점유율, 전 세계','%',sh+`<div class="who" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${who.map(w=>`<div style="--c:${w[1]};grid-column:auto"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
  +sec(`${ql(w0)}부터 영업이익이 설비투자보다 많음`,box('OPM과 매출 대비 설비투자, 최근 1년','%',inv))
- +sec('10·11월에 이미 분기 전망의 68% 달성',A.old('now','4Q26 매출 YoY·GPM과 회사 전망'))
  +sec('이익이 끌어올린 주가, PER은 20배대',A.old('price','주가·영업이익·PER'))
  +A.why().replace(/(gosp"[^>]*><h2>).*?<\/small>/,'$1매출 YoY, 회사 전체·점선은 예상 <small>(%)</small>')};

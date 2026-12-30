@@ -24,12 +24,6 @@ PG['us:CECO']=A=>{const S=A.S,LN=' class="ln"',M=v=>N0(v)?null:v/1e6,sec=(t,b)=>
  const k1=KQ(S.obx,S.ob,YL,0,[[['3Q26 서몬 빼고 617, 165% 증가',YL]],[['2Q26 서몬 빼고 762, 178% 증가',YL]],[['3Q26 서몬 160',BL]],[['2Q26 서몬 36, 한 달치',BL]]],[165,160]);
  const k2=KQ(S.blx,S.blg,GN,0,[[['3Q26 서몬 빼고 1,921, 167% 증가',GN]],[['2Q26 서몬 빼고 1,562, 127% 증가',GN]],[['3Q26 서몬 272',BL]],[['2Q26 서몬 257',BL]]],[165,155]);
  const st=t=>`<h3 style="margin:2px 0 4px;font-size:${NW?16:20}px;color:#fff">${t}</h3>`;
- /* 매출 YoY 를 만든 몫(%p) */
- const G=[['발전·에너지 설비',YL,i=>S.se[i]-S.se[i-4]],['공장 공기·물 설비',OR,i=>S.si[i]-S.si[i-4]],['서몬 합병',BL,i=>nz(S.st[i])]],a0=q(NW?'1Q23':'1Q19');
- const dec=A.qt({n:E0+1,a0,lg:G.map(g=>[g[0],g[1]]),draw:(a,b,W,off)=>{a=Math.max(a,a0);const g=grd(W,a,b),h=g.m?330:385,D=[];let hi=5,lo=-5;for(let i=a;i<=b;i++){const v=G.map(k=>off.has(k[0])?null:k[2](i)/S.rev[i-4]*100),p=v.reduce((x,k)=>x+Math.max(0,k||0),0),n=v.reduce((x,k)=>x+Math.min(0,k||0),0);D[i]=[v,p,n];hi=Math.max(hi,p);lo=Math.min(lo,n)}
-  const y=sc(lo,hi,28,h-24);let s='',lb='';for(let i=a;i<=b;i++){let u=0,d=0;const X=g.x(i)-g.sw*.42,w=g.sw*.84;D[i][0].forEach((v,k)=>{if(!v)return;const o=v>=0?u:d,t=o+v,Y0=y(Math.max(o,t)),H=Math.abs(y(o)-y(t));s+=HB(i,X,Y0,w,H,G[k][1]);const z=Math.min(g.m?12:17,g.sw*.6,H*.95);if(z>=9&&Math.abs(v)>=1)lb+=T(g.x(i),Y0+H/2+z*.36,pc(v),z,INK);if(v>=0)u=t;else d=t});
-   const t=(S.rev[i]/S.rev[i-4]-1)*100,F=pc(t),z=Math.min(g.m?13:18,g.sw/(F.length*.58));if(!off.size&&z>=8.5)lb+=T(g.x(i),t<0&&D[i][1]<4?y(D[i][2])+z+3:y(D[i][1])-6,F,z,'#fff','middle',800,LN)}
-  return{s:s+HL(6,y(0),W-6,y(0),'#fff',1.5)+lb,h,tip:i=>D[i]?ql(i)+` 매출 YoY ${pc((S.rev[i]/S.rev[i-4]-1)*100)}%`+G.map((k,j)=>D[i][0][j]?row(k[0],pc(D[i][0][j])+'%p',k[1]):'').join(''):''}}});
  /* 연간 매출·수주: 실제와 회사 전망 */
  const yr=pnl([{k:'b',L:[{n:'매출',V:[417,345,337,342,316,324,423,545,558,774,1338,2200],c:YL,d:10}],f:v=>f(v),h:[190,225]}],{n:12,lab:i=>2016+i+(i>9?'E':'')});
  const og=pnl([{k:'b',L:[{n:'신규 수주',V:[...[18,19,20,21,22,23,24,25].map(y=>Math.round([1,2,3,4].reduce((t,k)=>t+S.ob[q(k+'Q'+y)],0)/1e6)),1200,1500,2000,2500],c:GN,d:8}],f:v=>f(v),h:[185,215]}],{n:12,lab:i=>i<8?(NW?"'":'20')+(18+i):NW?['1월','2월','8월','11월'][i-8]:['26년 1월','26년 2월','26년 8월','26년 11월'][i-8]});
@@ -43,7 +37,7 @@ PG['us:CECO']=A=>{const S=A.S,LN=' class="ln"',M=v=>N0(v)?null:v/1e6,sec=(t,b)=>
  const debt=pnl([{k:'l',L:[{n:'차입금',V:S.ltd.map(M),c:OR,j:1},{n:'선수금',V:S.cl.map(M),c:GN}],f:v=>f(Math.round(v)),h:[210,250]}],{n:E0+1,a0:q('1Q16'),lg:[['차입금',OR],['고객이 미리 낸 돈(선수금)',GN]]});
  const mo=S.inv.map((v,i)=>N0(v)||!S.cogs[i]?null:v/S.cogs[i]*3);
  return sec('가스터빈 뒤의 열·소음·매연을 한 회사가 처리',A.old('biz','가스발전소의 배기가스와 소음을 줄이는 설비 회사'))
- +sec('매출 105% 증가 중 75%p는 서몬 합병',A.old('brk')+box('매출 YoY를 만든 몫','%p, 막대 위는 전체 YoY %',dec+nt('인수를 모두 뺀 매출 YoY는 1Q25 약 12%, 3Q25 약 32%, 4Q25 약 26%, 2Q26 27%, 3Q26 30%. 1Q26은 펌프 사업 매각 탓에 17%, 이를 빼면 약 23%. 계산 포함')))
+ +sec('매출 105% 증가 중 75%p는 서몬 합병',A.old('brk')+nt('인수를 모두 뺀 매출 YoY는 3Q25 약 32%, 4Q25 약 26%, 1Q26 17%, 2Q26 27%, 3Q26 30%. 1Q26은 펌프 사업 매각 영향'))
  +sec('서몬을 빼도 신규 수주가 매출의 2.4배',A.key('분기 신규 수주와 분기 말 수주잔고, 서몬 합병 구분','mil USD',st('분기 신규 수주')+k1+st('분기 말 수주잔고')+k2,'서몬 뺀 분기 수주 2Q26 762에서 3Q26 617로 감소, 그래도 매출의 2.4배')+nt('2Q26·3Q26에서 서몬을 뺀 값은 부문별 수주와 회사가 밝힌 성장률로 계산'))
  +sec('2027년 매출 전망 2.2 bil USD, 42% 성장',box('연간 매출, 실적과 회사 전망 중간값','mil USD',yr+nt('2026년은 서몬 7개월 포함. 42%는 서몬을 1년 넣은 2026년 약 1,550과 비교한 계산'))+box('연간 신규 수주와 2026년 수주 전망 변화','mil USD',og+nt('점선은 회사가 그달에 밝힌 2026년 수주 전망의 최솟값. 8월부터 서몬 포함')))
  +sec('큰 터빈용은 두세 곳, 작은 설비는 경쟁 많음',box('최근 1년 매출 YoY, 세코는 서몬 제외','%, 4개 분기 합계',cmp+nt('2025년 세코 성장에는 프로파이어 등 다른 인수가 포함. 계산'))+box('경쟁사 규모와 겹치는 곳','',`<div class="who" style="margin-top:4px">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))

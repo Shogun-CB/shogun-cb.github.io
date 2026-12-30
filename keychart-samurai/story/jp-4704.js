@@ -37,8 +37,6 @@ PG['jp:4704']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  /* 경쟁사 */
  const CP=[['팔로알토',PU,'pan'],['크라우드',BL,'crw'],['포티넷',GN,'ftn'],['체크포인트',GR,'ckp']],C0='4Q24';
  const pc1=pnl([{k:'l',L:[...CP.map(c=>({n:c[0],V:cut0(S[c[2]+'y'],C0),c:c[1]})),{n:'트렌드',V:cut0(yo(rv),C0),c:YL,w:4.5}],f:P1,h:[330,380]}],{n:E0+1,a0:q(C0)});
- const YF=yo(rv),FV=[...rv.slice(0,E0+1)];A.c.fw.forEach((v,k)=>{FV[E0+1+k]=v;YF[E0+1+k]=(v/FV[E0-3+k]-1)*100});
- const fw=pnl([{k:'l',L:[{n:'매출 YoY',V:cut0(YF,NW?'3Q24':'1Q19'),c:YL,w:4.5,d:E0+1}],f:P1,h:[270,300]}],{n:E0+1+A.c.fw.length,a0:NW?q('3Q24'):q('1Q19'),lab:ql});
  const who=[['크라우드스트라이크',BL,'미국, 직원 컴퓨터 침입 감시','8~10월 매출 1,583 mil USD, 28% 증가','직원 컴퓨터 보안에서 정면으로 겹침. 최근 1년 매출 5.7 bil USD로 트렌드의 약 3배'],['팔로알토네트웍스',PU,'미국, 종합 보안','8~10월 매출 3,445 mil USD, 39% 증가. 인수 포함','여러 제품을 한 묶음으로 파는 전략이 같음'],['포티넷',GN,'미국, 회사망 차단 장비','3Q26 매출 2,078 mil USD, 21% 증가, OPM 34%','회사망 차단에서 겹치고 이익률은 두 배 가까이 높음'],['트렌드마이크로',YL,'일본·대만, 컴퓨터부터 메일까지','3Q26 매출 75 bil JPY, 9% 증가, OPM 18%','비전원 증가율은 일본 53%, 독일 40%, 미국 20%. 이미 쓰는 고객은 1년 뒤 이용료가 19% 증가']];
  const ph=`<div class="ph3" style="display:grid;grid-template-columns:repeat(${NW?1:3},1fr);gap:8px;margin-top:4px">${[['4704-apex','회사 컴퓨터: 악성 프로그램과 막은 앱을 기록'],['4704-mail','메일·공유 폴더: 어느 서비스에서 위험 파일이 왔는지 표시'],['4704-server','서버: 시간대별로 격리하거나 지운 악성 파일']].map(p=>`<div><img src="img/${p[0]}.jpg" alt="" style="width:100%;aspect-ratio:16/9;object-fit:cover;object-position:left top;display:block"><div class="nt" style="margin:5px 0 0">${p[1]}</div></div>`).join('')}</div>`;
  return sec('컴퓨터·서버·메일의 해킹을 한 화면에서 막는 구독',A.old('biz','흩어진 보안을 한 화면으로 묶는 비전원')+box('따로 팔던 제품의 실제 화면','',ph))
@@ -49,6 +47,5 @@ PG['jp:4704']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  +sec('비전원에 들어간 AI 기능',box('AI에게 말로 물어보는 비전원 화면','',`<div style="display:grid;grid-template-columns:${NW?'1fr':'1.1fr 1fr'};gap:14px;align-items:center"><img src="img/4704-ai.jpg" alt="" style="width:100%;display:block"><div class="nt" style="margin:0;font-size:${NW?15:18}px;line-height:1.55">특정 컴퓨터를 보여 달라고 물으면 비전원에서 목록과 위험 점수를 찾아 답하는 예. 엔비디아의 공개 AI 모델을 비전원 안에 쓰기로 정했고, AI 데이터센터를 지어 주는 합작사 마그나는 3Q26에 첫 계약 3건</div></div>`))
  +sec('미리 받은 이용료는 3Q26에 3% 증가로 둔화',box('선수금, 분기 말',UN,def+nt('여러 해 치를 한 번에 받던 계약을 1년 이용료 중심으로 바꾸는 중. 환율도 함께 반영된 숫자')))
  +sec('미국 경쟁사는 21~39% 증가, 트렌드는 9%',box('매출 YoY','%, 각 회사 통화',pc1+nt('팔로알토 26년은 인수로 더해진 매출 포함'))+box('경쟁사와 겹치는 곳','',`<div class="who" style="margin-top:4px">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
- +sec('27년 증권사 예상 매출 증가는 5%',`<section class="nw"><h2>매출 YoY, 실적과 앞으로 예상 <small>(%)</small></h2>${fw}<div class="nt">점선은 증권사 예상</div><div class="ng"><p><i>26년 회사 전망</i><b>매출 302 bil JPY 9% 증가, 영업이익 44 bil JPY 23% 감소. 8월에 영업이익만 56에서 하향</b></p><p><i>27년 증권사 예상</i><b>매출 315 bil JPY 5% 증가, 주당순이익 288엔 21% 증가</b></p><p><i>28년 회사 목표</i><b>매출 연평균 8~10% 증가. 11월에 목표는 유지하고 3년 계획 갱신은 중단</b></p></div></section>`)
- +sec('인수 보도 때 고점보다 29% 아래, 회사 전망 PER 약 36배',A.old('price','주가·영업이익·PER'))
+ +sec('인수 보도 때 고점보다 29% 아래, 회사 전망 PER 약 36배',A.old('price','주가·영업이익·PER')+'<div class="nt">회사 전망: 26년 매출 302 bil JPY 9% 증가, 영업이익은 8월에 56에서 44로 하향. 28년까지 매출 연평균 8~10% 증가 목표</div>')
  +A.why()};

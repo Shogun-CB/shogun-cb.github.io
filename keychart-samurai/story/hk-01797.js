@@ -33,12 +33,12 @@ PG['hk:01797']=A=>{const S=A.S,LN=' class="ln"',sec=(t,b)=>`<div class="sec">${t
  /* 재고: 5월·11월 말, 개월수는 반기 원가 기준 */
  const IV=[...Array(14).fill(null),140.952,359.754,422.341,407.05,308.565,357.598,483.699].map(v=>v&&v*1e6),IM=IV.map((v,i)=>v?v/([1457.48,1700.97,3216.37,1451.49,1536.54,1469.99,2192.19][i-14]*1e6)*6:null),inv=A.inv({rv:S.rev,inv:IV,mo:IM,a0:14,name:'재고'});
  /* YoY 를 무엇이 만들었나 */
- const Q=['1H24','2H24','1H25','2H25','1H26'].map(qi),bs=i=>S.rev[i-2],ED=Q.map(i=>i<qi('2H24')?(S.old[i-2]-S.rev[i-2])/S.rev[i-2]*100:0),PH=Q.map(i=>(S.hui[i]-(S.hui[i-2]||0))/bs(i)*100),PO=Q.map((i,j)=>j?(S.own[i]-S.own[i-2])/bs(i)*100:null),PF=Q.map((i,j)=>j?(S.fee[i]-S.fee[i-2])/bs(i)*100:null);
+ const Q=['1H24','2H24','1H25','2H25','1H26'].map(qi),bs=i=>S.rev[i-2],ED=Q.map(i=>i<qi('2H24')?(S.old[i-2]-S.rev[i-2])/S.rev[i-2]*100:0),PH=Q.map(i=>(S.hui[i]-(S.hui[i-2]||0))/bs(i)*100);
  const EX=Q.map(i=>(S.ex[i]-(i<qi('2H24')?S.old[i-2]:S.ex[i-2]))/bs(i)*100);
  const dec=A.put(W=>{const m=W<500,h=m?310:350,z=m?12.5:18,r=m?0:150,g=(W-r)/5,b=h-28,T0=EX.map((v,i)=>v+PH[i]+ED[i]),hi=Math.max(...EX.map((v,i)=>Math.max(v,0)+Math.max(PH[i],0))),lo=Math.min(...EX.map((v,i)=>Math.min(v,0)+Math.min(PH[i],0)+ED[i])),y=sc(lo,hi,m?52:36,b-34),sg=v=>(v>0?'+':'')+pc(v);let s=HL(0,y(0),W-r,y(0),'#8A97A3',1.5);
   Q.forEach((i,k)=>{let up=0,dn=0;const X=g*k+g*.17,w=g*.66;[[EX[k],YL,'본업'],[PH[k],OR,'둥위후이 방송'],[ED[k],'#8A97A3','교육 종료']].forEach(([v,c,n])=>{if(Math.abs(v)<.5)return;const a=v>0?up:dn,t=a+v;if(v>0)up=t;else dn=t;const y1=Math.min(y(a),y(t)),H=Math.abs(y(a)-y(t));s+=R(X,y1,w,H-1.5,c,dt(ql(i)+row(n,sg(v)+'%p',c)));if(H>z+2)s+=T(X+w/2,y1+H/2+z*.36,sg(v),z,INK);else s+=T(X+w+3,y1+H/2+z*.36,sg(v),z-2,c,'start')});
    const tt=T0[k];s+=T(X+w/2,tt>0&&dn>-.5?y(up)-9:y(dn)+z+7,'합계 '+sg(tt),z+(k==4?2:0),'#fff','middle',800,LN)+T(X+w/2,h-5,ql(i),m?12:16,k==4?YL:'#fff','middle',700)});
-  if(m)s+=T(g+6,16,'둥위후이 방송',z+.5,OR,'start')+T(g+6,35,'본업(자체상품+수수료)',z+.5,YL,'start')+T(g+6,54,'교육 종료',z+.5,'#8A97A3','start');else{const X=W-r+10;s+=T(X,y(EX[4]/2)-6,'본업',z+2,YL,'start')+T(X,y(EX[4]/2)+18,'자체상품 +'+pc(PO[4]),z,YL,'start')+T(X,y(EX[4]/2)+40,'수수료 +'+pc(PF[4]),z,YL,'start')+T(X,y(-10),'둥위후이 방송',z+1,OR,'start')+T(X,y(-10)+26,'교육 종료',z+1,'#8A97A3','start')}
+  if(m)s+=T(g+6,16,'둥위후이 방송',z+.5,OR,'start')+T(g+6,35,'본업(자체상품+수수료)',z+.5,YL,'start')+T(g+6,54,'교육 종료',z+.5,'#8A97A3','start');else{const X=W-r+10;s+=T(X,y(EX[4]/2)-6,'본업',z+2,YL,'start')+T(X,y(-10),'둥위후이 방송',z+1,OR,'start')+T(X,y(-10)+26,'교육 종료',z+1,'#8A97A3','start')}
   return{s,h}});
  /* 선 차트: 날짜가 다른 회사들을 결산 달에 맞춰 놓음 */
  const LC=(L,o)=>A.put(W=>{const m=W<500,h=m?o.hm||290:o.h||340,z=m?12:17,r=m?o.rm||92:o.r||170,x=v=>(m?20:28)+(v-o.x0)/(o.x1-o.x0)*(W-r-(m?22:32)),V=L.flatMap(l=>l[2].map(p=>p[1])),y=sc(o.lo,Math.max(...V),m?26:32,h-36);let s='';const B=[];
@@ -58,9 +58,8 @@ PG['hk:01797']=A=>{const S=A.S,LN=' class="ln"',sec=(t,b)=>`<div class="sec">${t
  +sec('교육을 팔고 상품 판매만 남음',box('부문별 매출과 YoY',U[1],brk))
  +sec('품목을 늘리며 재고 57% 증가, 매출은 54%',box('반기 매출과 재고, 재고 개월수',U[1]+', 막대는 개월수',inv,'재고는 5월·11월 말. 1.3개월 치로 지난 3년 5월 평균 0.9개월보다 많음. 자체상품은 1년 새 732개에서 1,009개로 늘어남'))
  +sec('품목은 두 배로, 자체상품 매출은 정점의 88%',A.key('자체상품 반기 매출과 품목 수','',key,'품목만 늘고 매출이 3 bil CNY에서 멈추면 회복에 그침'))
- +sec('1H26 54% 증가, 비교한 1H25는 46% 감소',box('반기 매출 YoY를 만든 것','%p',dec,'계산. 둥위후이 방송은 2024년 7월 매각, 방송을 빼면 1H26 매출은 1H24보다 7% 적음'))
+ +sec('1H26 54% 증가, 비교한 1H25는 46% 감소',box('매출 성장률 Breakdown, 본업과 둥위후이 방송','%p',dec,'계산. 둥위후이 방송은 2024년 7월 매각, 방송을 빼면 1H26 매출은 1H24보다 7% 적음'))
  +sec('진행자가 떠난 자리에 자체상품이 추월, 앱은 아직',box('연간 판매액, 자체상품과 남의 상품','bil '+cur,cross)+box('앱 유료 회원과 앱 매출 비중','',app))
  +sec('매장과 자체상품을 가진 쪽이 더 빨리 큼',box('회사별 연간 판매 YoY, 괄호는 결산 달','%',riv)+who([['샘스클럽 중국',BL,'미국 월마트의 회원제 창고형 매장','2025년 말 매장 63곳, 유료 회원 1,070만 명','2025년 판매액 140 bil CNY 넘음(보도)'],['허마',GN,'알리바바의 신선식품 매장·배송','26년 3월까지 1년 판매액 107 bil CNY','1년 전 75, 2년 전 59 bil CNY'],['교개우선',PU,'유명인 방송으로 남의 상품을 파는 회사','2025년 판매액 16 bil CNY, 1H26은 7% 감소','더우인에서 같은 시청자를 두고 경쟁']]))
- +sec('방송 계정 18개에서 30개로, 광군제 판매 70% 증가',A.old('now','2H26'))
  +sec('진행자 퇴사로 하락, 자체상품 기대로 반등',A.old('price','주가·영업이익·PSR'))
  +A.why()};

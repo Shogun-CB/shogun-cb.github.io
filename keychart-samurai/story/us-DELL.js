@@ -26,10 +26,9 @@ PG['us:DELL']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  const who=[['슈퍼마이크로',GN,'미국, 서버 전문 조립사','3Q26 매출 20 bil USD, 1년 새 4배','액체 냉각 AI 서버를 빠르게 납품'],['HPE',BL,'미국, 기업용 서버·네트워크','3Q26 서버 매출 8.8 bil USD','정부·기업의 일반 서버에서 경쟁'],['레노버',PU,'중국, 세계 1위 PC 회사','3Q26 서버 부문 11 bil USD, 1년 전 4.1','서버와 PC 모두 경쟁']];
  return sec('엔비디아 칩을 쓸 수 있는 서버로 완성',A.old('biz','서버와 PC를 조립해 파는 회사'))
  +sec('AI 서버가 PC 매출을 추월',A.old('brk'))
- +sec(`출하 ${f(S.ai[eb]/1e9)}보다 빠른 주문 ${f(od(eb)/1e9)} bil USD`,A.key('AI 서버 주문·출하·수주잔고, 분기','bil USD',flow+'<div class="nt">새 주문은 잔고 변화와 출하로 계산</div>','새 주문이 출하보다 적어지면 잔고부터 줄고 성장도 끝'))
+ +sec(`출하 ${f(S.ai[eb]/1e9)}보다 빠른 주문 ${f(od(eb)/1e9)} bil USD`,A.key('AI 서버 주문·출하·수주잔고, 분기','bil USD',flow+'<div class="nt">새 주문은 잔고 변화와 출하로 계산. 4Q26 회사 전망은 전체 매출 56.3, AI 서버 23.5 bil USD, 조정 EPS 8.4 USD로 3Q26보다 감소</div>','새 주문이 출하보다 적어지면 잔고부터 줄고 성장도 끝'))
  +sec('세 회사 모두 급증, 델이 가장 큼',box('서버·네트워크 분기 매출','bil USD',bub+`<div class="nt">슈퍼마이크로는 회사 전체 매출</div><div class="who" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${who.map(w=>`<div style="--c:${w[1]};grid-column:auto"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
  +sec(`1년 새 ${f(iv[42]/iv[38])}배로 쌓인 재고, ${f(mo[42])}개월치`,box('분기 매출과 분기 말 재고, 재고 개월수',A.u(A.cv(S.rev))[1]+', 막대는 개월수',A.inv({rv:S.rev,inv:mil(iv),mo,a0:qi('1Q18'),name:'재고',hot:i=>mo[i]>1.5})+'<div class="nt">재고는 1년 새 324%, 매출은 103% 증가. 3년 평균은 0.9개월치. 출하를 기다리는 AI 서버 주문이 132 bil USD</div>'))
  +sec(`GPM ${pc(gm[a0])}%에서 ${pc(gm[eo])}%로, OPM은 ${pc(om[eo])}%`,box('GPM·매출 대비 영업비용·OPM, 분기','%',rng))
- +sec('4Q26 매출 69% 증가, EPS는 전 분기보다 하락',A.old('now','분기 매출 YoY와 회사 전망'))
  +sec('2025년 PER이 먼저, 2026년 이익이 뒤따름',A.old('price','주가·영업이익·PER'))
  +A.why().replace(/(gosp"[^>]*><h2>).*?<\/small>/,'$1매출 YoY, 회사 전체·점선은 예상 <small>(%)</small>')};

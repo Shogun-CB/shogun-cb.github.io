@@ -27,7 +27,6 @@ PG['jp:6324']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
   const y=sc(lo,hi,28,h-8);let s='',l='';for(let i=a;i<=b;i++){let u=0,d=0;const X=g.x(i)-g.sw*.42,w=g.sw*.84;D[i][0].forEach((v,k)=>{if(v==null)return;const o=v>=0?u:d,t=o+v,Y0=y(Math.max(o,t)),H=Math.abs(y(o)-y(t));s+=HB(i,X,Y0,w,H,G[k][1]);const z=Math.min(g.m?12:18,g.sw*.44,H*.95);if(z>=9&&Math.abs(v)>=1)l+=T(g.x(i),Y0+H/2+z*.36,pc(v),z,INK);if(v>=0)u=t;else d=t});
    const t=(TT[i]/TT[i-4]-1)*100,F=pc(t)+(g.sw<48?'':'%'),z=Math.min(g.m?13:18,g.sw/(F.length*.6+.15));if(!off.size&&z>=8)l+=T(g.x(i),y(D[i][1])-6,F,z,i==E0?YL:'#fff','middle',800,LN)}
   return{s:s+HL(6,y(0),W-6,y(0),'#fff',1.5)+l,h,tip:i=>D[i]?ql(i)+` ${nm} YoY ${pc((TT[i]/TT[i-4]-1)*100)}%`+G.map((k,j)=>D[i][0][j]==null?'':row(k[0],pc(D[i][0][j])+'%p',k[1])).join(''):''}}});
- const revd=dec(rv,[['일본',YL,i=>S.gj[i]],['유럽',GN,i=>S.ge[i]],['북미',BL,i=>S.gn[i]],['중국·기타',GR,i=>rv[i]-S.gj[i]-S.ge[i]-S.gn[i]]],q('1Q18'),'매출');
  const ordd=dec(S.ob,[['일본·아시아',YL,i=>S.orj[i]],['유럽',GN,i=>S.ore[i]],['북미',BL,i=>S.orn[i]],['중국',GR,i=>S.orc[i]]],q('2Q24'),'수주');
  /* 부문 매출과 YoY */
  const yo=V=>V.map((v,i)=>N0(v)||N0(V[i-4])?null:(v/V[i-4]-1)*100),s0=NW?q('4Q22'):q('1Q19');
@@ -38,14 +37,13 @@ PG['jp:6324']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  const BK=S.blg.map((v,i)=>N0(v)?null:v/rv[i]),blg=pnl([{k:'b',L:[{n:'수주잔고',V:mo(S.blg),c:GN}],f:fm,h:[170,200]},{t:'수주잔고 ÷ 분기 매출 (배)',k:'l',L:[{n:'배수',V:BK,c:'#fff'}],f:v=>v.toFixed(1),h:[90,110]}],{n:E0+1,a0:q('4Q16')});
  const mar=pnl([{k:'l',L:[{n:'GPM',V:S.gpm,c:BL},{n:'OPM',V:S.opm,c:YL}],f:v=>pc(v)+'%',h:[290,340]}],{n:E0+1,a0:q('1Q16')});
  const riv=pnl([{k:'l',L:[{n:'리더드라이브',V:S.led,c:OR},{n:'하모닉',V:S.revy,c:YL,w:5},{n:'나브테스코',V:S.nab,c:BL}],f:v=>pc(v)+'%',h:[270,310]}],{n:E0+1,a0:q('1Q25')});
- const fw=pnl([{k:'l',L:[{n:'매출 YoY',V:RF.map((v,i)=>N0(RF[i-4])?null:(v/RF[i-4]-1)*100),c:YL,w:4.5,d:E0+1}],f:v=>pc(v)+'%',h:[250,300]}],{n:E0+4,a0:NW?q('1Q23'):q('1Q21'),lab:lb});
  const who=[['리더드라이브',OR,'중국, 같은 방식의 감속기 최대 업체','2025년 매출 0.6 bil CNY, 감속기 43만 대 판매','같은 규격 가격이 하모닉의 절반 아래. 스웨덴 베어링 회사와 휴머노이드 부품 합작 추진'],['라이푸얼',PU,'중국, 2026년 홍콩에 상장한 감속기 회사','2025년 중국 출하량 점유율 21%','평균 판매 가격을 2년 새 802위안에서 573위안으로 인하'],['나브테스코',BL,'일본, 크고 힘센 관절용 감속기 회사','3Q26 감속기가 든 부문 매출 24 bil JPY, 17% 증가','산업 로봇의 아래쪽 큰 관절을 맡고 손목 쪽은 하모닉이 주로 담당']];
  return sec('산업 로봇은 매출의 29%, 용도는 더 넓음',A.old('biz','로봇 관절에 들어가는 정밀 감속기'))
- +sec('매출 36% 증가, 절반 가까이 일본 몫',box('제품별 분기 매출',UN,brk)+box('매출 YoY를 만든 지역별 몫','%p, 막대 위는 전체 YoY %',revd+nt('인수 효과 없음. 상반기 30% 증가 중 약 7%p는 엔화 약세 몫(계산). 1년 전 매출은 3년 침체 끝의 낮은 수준. 2Q24에 지역 구분 변경')))
+ +sec('매출 36% 증가, 감속기와 모터 결합 제품 모두 30% 넘게 증가',box('제품별 분기 매출',UN,brk+nt('인수 효과 없음. 상반기 30% 증가 중 약 7%p는 엔화 약세 몫(계산). 1년 전 매출은 3년 침체 끝의 낮은 수준')))
  +sec('수주가 먼저 급증, 매출은 3~4개 분기 뒤',A.key('분기 수주고와 매출',UN,key,'3Q26 수주는 매출보다 35% 많음. 사장이 밝힌 실수요는 분기 20~22 bil JPY'))
- +sec('수주 급증은 반도체·수술 로봇, 휴머노이드는 1%',box('용도별 분기 수주',UN,use+nt('2Q26 수술 로봇 수주에는 한 번뿐인 약 3 bil JPY 포함. 3Q26 수주 증가율 87% 중 반도체 장비 30%p, 산업 로봇·수술 로봇 각 17%p(계산)'))+box('수주 YoY를 만든 지역별 몫','%p, 막대 위는 전체 YoY %',ordd))
+ +sec('수주 급증은 반도체·수술 로봇, 휴머노이드는 1%',box('용도별 분기 수주',UN,use+nt('2Q26 수술 로봇 수주에는 한 번뿐인 약 3 bil JPY 포함. 3Q26 수주 증가율 87% 중 반도체 장비 30%p, 산업 로봇·수술 로봇 각 17%p(계산)'))+box('수주 성장률 Breakdown, 지역별','%p',ordd))
  +sec('잔고는 2022년의 71%, OPM은 2018년 절반 아래',box('분기 말 수주잔고',UN,blg)+box('GPM과 OPM','%',mar+nt('4Q18 매출 18 bil JPY에 OPM 30%, 3Q26은 매출 19 bil JPY에 12%')))
  +sec('최근 성장은 중국 리더드라이브가 더 빠름',box('감속기 회사 분기 매출 YoY','%',riv+nt('나브테스코는 감속기가 든 부품 부문. 리더드라이브 2Q25·4Q25·2Q26과 나브테스코는 누계로 계산'))+box('경쟁사 규모와 겹치는 곳','',`<div class="who" style="margin-top:4px">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
- +sec('4Q26도 36% 증가 예상, 다음 해는 16%',`<section class="nw"><h2>매출 YoY, 실적과 앞으로 3개 분기 예상 <small>(%)</small></h2>${fw}<div class="nt">점선은 증권사 예상. 2Q27은 28.3월 결산 예상 매출 90.5 bil JPY에서 나눈 계산</div><div class="ng"><p><i>회사</i><b>27.3월 결산 매출 78 bil JPY, 31% 증가. 5월 68, 8월 74.5에서 두 번 상향. 4Q26~1Q27 합계 41.9, 32% 증가</b></p><p><i>증권사 예상</i><b>매출 증가율 27.3월 31%, 28.3월 16%. 28.3월 EPS는 석 달 새 102엔에서 108엔으로 상향</b></p></div></section>`)
+ +sec('4Q26도 36% 증가 예상, 다음 해는 16%',`<section class="nw"><h2>회사 전망과 증권사 예상</h2><div class="ng"><p><i>회사</i><b>27.3월 결산 매출 78 bil JPY, 31% 증가. 5월 68, 8월 74.5에서 두 번 상향. 4Q26~1Q27 합계 41.9, 32% 증가</b></p><p><i>증권사 예상</i><b>매출 증가율 27.3월 31%, 28.3월 16%. 28.3월 EPS는 석 달 새 102엔에서 108엔으로 상향</b></p></div></section>`)
  +sec('12월 한 달 새 51% 상승, 6월 고점보다 27% 아래',A.old('price','주가·영업이익·PER'))
  +A.why()};

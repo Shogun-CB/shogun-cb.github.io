@@ -22,8 +22,8 @@ PG['us:YOU']=A=>{const S=A.S,LN=' class="ln"',M=v=>N0(v)?null:v/1e6,sec=(t,b)=>`
  const two=[['예약액 (mil USD)',B2,YL,v=>pc(v),350,Yb],['활성 유료 회원 (만 명)',S.mem,BL,v=>f(Math.round(v*100)),9.2,S.memy]],
  key=A.qt({n:nE+1,a0:k0,fx:1,draw:(a,b,W)=>{a=Math.max(a,k0);const g=grd(W,a,b),m=g.m,h=m?390:395,P=h/2;let s='';two.forEach((p,k)=>{const t=k*P,y=sc(0,p[4],t+(m?44:56),t+P-8);s+=T(6,t+(m?16:22),p[0]+(m?', 막대 안은 YoY(%)':', 막대 안은 YoY'),m?13:19,p[2],'start');for(let i=a;i<=b;i++){const v=p[1][i],Y=p[5][i],E=i==nE;if(N0(v))continue;s+=E?R(g.x(i)-g.sw*.42+1,y(v),g.sw*.84-2,y(0)-y(v),p[2],` fill-opacity=".12" stroke="${p[2]}" stroke-width="2" stroke-dasharray="5 4"`):HB(i,g.x(i)-g.sw*.42,y(v),g.sw*.84,y(0)-y(v),p[2]);const z=fit(m?14:21,g.sw,[p[3](v)]);s+=T(g.x(i),y(v)-6,p[3](v),i==e?z+(m?0:3):z,p[2],'middle',800,LN);if(!N0(Y)){const o=m?pc(Y):'+'+pc(Y)+'%';s+=T(g.x(i),y(0)-(m?14:20),o,fit(m?13:22,g.sw,[o]),E?p[2]:INK);if(E)s+=T(g.x(i),y(0)-(m?36:52),'전망',fit(m?12:19,g.sw,['전망전']),p[2])}}s+=HL(6,y(0),W-6,y(0),'#9fb0bd',1.5)});return{s,h,tip:i=>ql(i)+(i==nE?' 회사 전망':'')+two.map(p=>N0(p[1][i])?'':row(p[0],p[3](p[1][i])+(N0(p[5][i])?'':', YoY '+pc(p[5][i])+'%'),p[2])).join('')}}});
  /* YoY 를 만든 몫(%p). 회원 = 활성 회원 YoY, 회비 = 표준 연회비 YoY, 나머지 = 전체에서 뺀 것 */
- const d0=q('1Q25'),mk=(T0,m0,p0)=>{const D=[];T0.forEach((t,k)=>{const i=d0+k;D[i]=m0[k]==null?{t,e:1}:{t,m:m0[k],p:p0[k],o:Math.max(0,t-m0[k]-p0[k])}});return D},yb=yo(S.bk),yr=yo(S.rev),sl=V=>V.slice(d0,e+1),
- DR=mk([...sl(yr),25],[9.0,8.3,7.5,6.0,9.5,14.1,14.9],[3.1,4.4,5.7,5.6,5.6,5.5,5.0]),DB=mk([...sl(yb),17.6],[9.1,7.5,7.5,6.0,13.0,15.2,14.5],[5.3,5.3,6.8,5.0,5.0,5.0,4.8]),
+ const d0=q('1Q25'),mk=(T0,m0,p0)=>{const D=[];T0.forEach((t,k)=>{const i=d0+k;D[i]=m0[k]==null?{t,e:1}:{t,m:m0[k],p:p0[k],o:Math.max(0,t-m0[k]-p0[k])}});return D},yb=yo(S.bk),sl=V=>V.slice(d0,e+1),
+ DB=mk([...sl(yb),17.6],[9.1,7.5,7.5,6.0,13.0,15.2,14.5],[5.3,5.3,6.8,5.0,5.0,5.0,4.8]),
  LL=[['유료 회원 수','m',BL],['표준 회비 인상','p','#E58A9B'],['기업용·제휴 카드·컨시어지 등','o',GN]],
  dec=(D,hi,est)=>A.qt({n:nE+1,a0:d0,lg:LL.map(l=>[l[0],l[2]]),draw:(a,b,W,off)=>{a=Math.max(a,d0);const g=grd(W,a,b),m=g.m,h=m?300:315,y=sc(0,hi,30,h-6);let s='';
   for(let i=a;i<=b;i++){const d=D[i];if(!d)continue;const X=g.x(i)-g.sw*.44,w=g.sw*.88;let u=0;if(d.e)s+=R(X+1,y(d.t),w-2,y(0)-y(d.t),YL,` fill-opacity=".12" stroke="${YL}" stroke-width="2" stroke-dasharray="5 4"`)+T(g.x(i),y(d.t/2)+5,est,fit(m?12:18,g.sw,[est+'전']),YL);
@@ -50,7 +50,7 @@ PG['us:YOU']=A=>{const S=A.S,LN=' class="ln"',M=v=>N0(v)?null:v/1e6,sec=(t,b)=>`
  return sec('줄 서는 시간을 파는 연 219달러 회원제',A.old('biz','클리어 회원의 공항 통과와 회비의 쓰임'))
  +sec('예약액이 먼저 뛰고 매출이 반년 뒤 추격',box('클리어 분기 매출과 예약액','mil USD, 부문별 매출은 비공개',brk+nt('예약액은 그 분기에 결제된 회비와 계약. 1년에 나눠 매출로 반영')))
  +sec('회원은 15%로 유지, 예약액은 41→24%',A.key('클리어 분기 예약액과 활성 유료 회원','',key,'셧다운 급증이 지난 뒤에도 3Q26 24%. 회사 전망은 18%, 회원 증가와 회비 인상만으로 19%'))
- +sec('가속 11%p 중 회원 9, 회비 인상은 0',box('매출 YoY를 만든 몫','%p, 막대 위는 YoY',dec(DR,31,'예상')+nt('회원 몫은 활성 회원 YoY, 회비 몫은 표준 연회비를 1년에 나눠 반영한 계산. 할인 회원이 있어 실제 회비 몫은 이보다 작을 수 있음. 회비 몫은 5%p 안팎으로 일정'))+box('예약액 YoY를 만든 몫','%p, 막대 위는 YoY',dec(DB,45,'전망')+nt('같은 방식의 계산. 초록은 4Q25 메디케어 등 클리어원 대형 계약, 1Q26 셧다운 때 회원과 컨시어지 결제가 몰린 몫, 3Q26 새 아멕스 조건을 포함. 회사는 각각의 금액을 비공개'))
+ +sec('3Q26 예약액 24% 증가 가운데 회원이 15%p',box('예약액 성장률 Breakdown','%p',dec(DB,45,'전망')+nt('회원 몫은 활성 회원 YoY, 회비 몫은 표준 연회비를 1년에 나눠 반영한 계산. 할인 회원이 있어 실제 회비 몫은 이보다 작을 수 있음. 초록은 4Q25 메디케어 등 클리어원 대형 계약, 1Q26 셧다운 때 회원과 컨시어지 결제가 몰린 몫, 3Q26 새 아멕스 조건을 포함. 회사는 각각의 금액을 비공개'))
  +box('분기 회원 순증과 표준 연회비, 1Q26은 셧다운 3주 포함','',net+nt('2026년 3월 국토안보부 셧다운으로 공항 줄이 길어지며 가입 급증. 회사 설명은 셧다운 전에도 예약액 증가율이 25%를 넘는 추세')))
  +sec('무료 얼굴 인식 줄이 반년 새 65개 공항',box('전용 줄을 쓸 수 있는 미국 공항 수','곳',cmp)+box('경쟁사와 겹치는 곳','',`<div class="who" style="margin-top:4px">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
  +sec('전망은 매번 넘지만 4Q26은 18%로 둔화',box('클리어가 내놓은 예약액과 현금흐름 전망','mil USD, 전망은 가운데값',gd+says))

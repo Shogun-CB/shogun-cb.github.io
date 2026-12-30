@@ -18,12 +18,7 @@ PG['us:APP']=A=>{const S=A.S,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  /* 키차트: 앞 분기보다 늘어난 매출과, 그 실적을 낸 주의 주가 */
  const QQ=S.qoq.map(M);QQ[nE]=195;while(QQ.length<=nE)QQ.push(null);
  const WK=at('1Q23',[25,24,12,29,15,13,77,36,7,20,-3,-4,2,-12,71]),key=pnl([{t:'분기 매출 증가액, 앞 분기보다 (mil USD)',k:'b',L:[{n:'증가액',V:QQ,c:YL,d:nE,cf:i=>i==q('2Q26')?OR:YL}],f:v=>f(v),h:[190,225],ev:[[q('2Q23')-.5,'액손 2.0',0],[q('3Q26')-.5,'새 모델',0]],gap:22},{t:'그 실적을 낸 주의 주가 변동 (%)',k:'b',L:[{n:'주가',V:WK,c:BL,cf:i=>WK[i]<0?OR:BL,}],f:v=>pc(v),h:[130,150]}],{n:nE+1,a0:q('1Q23'),lab:i=>ql(i)+(i==nE?'E':'')});
- /* 매출 YoY = 설치 수 증가 + 설치 1건 값 상승. 4분기 설치 수는 연간 값에서 역산 */
- const a0=q('2Q23'),RY=S.revy,D=[];for(let i=a0;i<=e;i++){const n=S.ins[i];D[i]={n,p:RY[i]-n,t:RY[i]}}
- const LL=[['설치 1건 값 상승','p',YL],['설치 수 증감','n',BL]],dec=A.qt({n:e+1,a0,lg:LL.map(l=>[l[0],l[2]]),draw:(a,b,W,off)=>{a=Math.max(a,a0);const g=grd(W,a,b),h=g.m?330:390,L=LL.filter(l=>!off.has(l[0])),y=sc(-20,100,30,h-22);let s='';
-  for(let i=a;i<=b;i++){let u=0,d=0;for(const l of L){const v=D[i][l[1]],up=v>=0,z0=up?u:d,z1=z0+v,Y=Math.min(y(z0),y(z1)),H=Math.max(1.5,Math.abs(y(z0)-y(z1))),t=pc(v),z=Math.min(g.m?12:18,g.sw*.5);up?u=z1:d=z1;s+=HB(i,g.x(i)-g.sw*.43,Y,g.sw*.86,H,l[2]);if(H>z+3)s+=T(g.x(i),Y+H/2+z*.36,t,z,INK,'middle',800);else if(!up)s+=T(g.x(i),Y+H+z,t,z,l[2],'middle',800,LN)}
-   const t=pc(D[i].t)+'%';s+=T(g.x(i),y(u)-7,t,fit(g.m?14:20,g.sw,[t]),'#fff','middle',800,LN)}
-  return{s:s+HL(6,y(0),W-6,y(0),'#9fb0bd',1.5),h,tip:i=>D[i]?ql(i)+` 매출 YoY ${pc(D[i].t)}%`+LL.map(l=>row(l[0],pc(D[i][l[1]])+'%p',l[2])).join(''):''}}});
+ const a0=q('2Q23');
  /* 게임 밖 광고: 실제 날짜 축 위에 사건과 분기 광고비 지수 */
  const mo=(y,m)=>(y-2024)*12+m-10,con=A.put(W=>{const m=W<500,h=m?450:470,n=34,x=k=>8+(W-16)*k/n,z=m?12.5:18,b=h-(m?26:32),y=sc(0,150,m?292:300,b);let s='';
   const EV=[[mo(2024,12),m?'24.12 600여 곳':'24.12 쇼핑몰 광고주 600여 곳',m?'초대만 가능':'초대받은 곳만 이용',GR],[mo(2025,10),'25.10 추천받은 곳부터 가입','신규 광고비 매주 약 50% 증가',GR],[mo(2026,4),'26.4 월 광고비 역대 최대','연말 성수기 넘음',YL],[mo(2026,6),'26.6 누구나 직접 가입','광고 관리 화면 공개',YL],[mo(2026,12),'26.12 크리테오 인수 제안','광고주 17,000곳',GN],[mo(2027,6),'27년 중반 인수 완료 목표','유럽 진출',GN]],r=m?39:42;
@@ -41,7 +36,6 @@ PG['us:APP']=A=>{const S=A.S,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  return sec('광고비 100달러 중 약 44달러가 매출',A.old('biz','게임 속 광고 자리를 AI로 골라 채우는 회사'))
  +sec('미국은 다시 60%로, 해외는 52%로 둔화',box('지역별 매출과 YoY','2025년 매각한 게임 앱 사업 제외',geo))
  +sec('최근 두 분기 주가는 매출 증가액대로',A.key('분기 매출 증가액과 실적 낸 주의 주가','',key+nt('광고 매출만 이은 같은 기준. 4Q26은 회사 전망 가운데값 2,380 mil USD로 계산'),'2Q26 증가액이 81로 줄자 급락, 3Q26 261로 늘자 급등'))
- +sec('성장은 가격이, 3Q26 가속은 설치 수가',box('매출 YoY를 만든 몫','%p, 막대 위는 YoY',dec+nt('설치 1건 값 = 설치 1건당 앱러빈 순매출. 회사가 밝힌 설치 수 YoY로 계산, 4분기는 연간 값에서 역산')))
  +sec('게임 밖 광고비, 비수기에도 성수기의 1.3배',box('쇼핑몰 등 게임 밖 광고의 확장','',con+nt('3Q26은 두 자릿수 QoQ 증가라는 발표로 계산한 최솟값. 1년 전보다는 두 배 이상, 매출은 비공개')))
  +sec('경쟁사도 크는 시장, 앱러빈이 가장 빠름',box('광고 회사별 매출 YoY','%',cmp)+box('경쟁사 규모와 겹치는 곳','',`<div class="who" style="margin-top:4px">${who.map(w=>`<div style="--c:${w[1]}"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
  +sec('14분기 중 13번 전망 초과, 4Q26은 44%',A.old('now')+box('실제 매출이 회사 전망 가운데값을 넘은 폭','%',bt+nt('1Q25 앞은 게임 앱 사업을 포함한 회사 전체 매출 기준')))

@@ -11,13 +11,6 @@ PG['hk:06990']=A=>{const S=A.S,LN=' class="ln"',sec=(t,b)=>`<div class="sec">${t
   L.forEach(([nm,c,V])=>{const P=[];for(let i=2;i<n;i++)if(!N0(V[a0+i]))P.push([i,V[a0+i]]);s+=PT('M'+P.map(q=>x(q[0])+' '+ys(q[1])).join('L'),c,m?2.8:4);P.forEach(([i,v])=>{s+=`<circle cx="${x(i)}" cy="${ys(v)}" r="${m?3:5}" fill="${c}"${dt(ql(a0+i)+row(nm+' YoY',pc(v)+'%',c))}/>`;if(i<8&&!(c==BL&&i<5))s+=T(x(i)+(c==YL?-(m?8:12):0),ys(v)+(c==BL?(m?15:21):-(m?7:v<0?18:10)),pc(v),m?11.5:16,c,c==YL?'end':'middle',800,LN)});E.push([ys(P.at(-1)[1]),nm,pc(P.at(-1)[1])+'%',c])});
   E.forEach(q=>s+=m?T(x(8)+6,q[0]+(q[1]=='기술료'?9:q[1]=='전체'?1:4),q[1]+' '+q[2],11.5,q[3],'start'):T(x(8)+13,q[0]+(q[1]=='기술료'?10:5),q[1]+' '+q[2],17,q[3],'start'));
   return{s,h}},BK);
- /* 전체 YoY 를 제품과 기술료가 몇 %p 씩 만들었나, 뒤 두 칸은 시장 예상 */
- const Q=['1H24','2H24','1H25','2H25','1H26'].map(qi),pp=(V,i)=>((V[i]||0)-(V[i-2]||0))/S.rev[i-2]*100,FX=[['2H26','2H26 예상',(2553.2e6-S.rev[qi('1H26')])/S.rev[qi('2H25')]*100-100],['27','27년 예상',(4457.8/2553.2-1)*100]],PN=[['중국 제품',YL,S.prod],['기술료·마일스톤',BL,S.tech]];
- const dec=A.put((W,off)=>{const m=W<500,h=m?330:380,z=m?12.5:18,g=(W-6)/7,x=i=>4+g*(i+.5),t=m?30:38,b=h-(m?32:38),y=sc(-58,108,t,b);let s=HL(4,y(0),W-4,y(0),'#8A97A3',1.5);
-  Q.forEach((i,k)=>{let up=0,dn=0;const w=g*.7;PN.forEach(([nm,c,V])=>{const v=pp(V,i);if(off.has(nm)||Math.abs(v)<.8)return;const q=v>0?up:dn,e=q+v;if(v>0)up=e;else dn=e;const y1=Math.min(y(q),y(e)),H=Math.abs(y(q)-y(e));s+=R(x(k)-w/2,y1,w,Math.max(1,H-1.5),c,dt(ql(i)+row(nm,sg(v)+'%p',c)));if(H>=z)s+=T(x(k),y1+H/2+z*.36,sg(v),z,INK);else s+=T(x(k),y1+(v>0?-5:H+z),sg(v),z-1,c,'middle',800,LN)});
-   const v=S.revy[i];s+=T(x(k),y(up)-(m?8:11),(m?'':'전체 ')+sg(v)+'%',m?13:19,'#fff')+T(x(k),h-(m?10:12),ql(i),m?11.5:16,'#fff','middle',700)});
-  FX.forEach(([q,nm,v],j)=>{const k=5+j,w=g*.7;s+=dash(x(k)-w/2,y(v),w,y(0)-y(v),OR,dt(nm+row('매출 YoY',pc(v)+'%',OR)))+T(x(k),y(v)-(m?8:11),(m?'':'전체 ')+sg(v)+'%',m?13:19,OR);s+=m?T(x(k),h-16,q=='27'?'27년':q,11.5,OR,'middle',700)+T(x(k),h-3,'예상',11.5,OR,'middle',700):T(x(k),h-12,nm,16,OR,'middle',700)});
-  return{s,h}},PN);
  /* 키차트: 중국 제품 반기 매출, 아래는 승인된 적응증과 보험에 오른 적응증 */
  const PV=pad(S.prod);PV[qi('2H26')]=2*542.7e6-S.prod[qi('1H26')];const PC=A.cv(PV).map(mi),AP=[2,5,7,8,9,9],IN=[0,0,0,5,5,8];
  const key=A.put(W=>{const m=W<500,h=m?345:388,g=(W-8)/6,x=i=>4+g*(i+.5),z=m?13:20,t=m?46:58,b1=m?190:212,b=h-(m?24:30),y=sc(0,PC[P0+3],t,b1),y2=sc(0,9,b1+(m?64:78),b),w=g*.72;let s='';
@@ -52,7 +45,7 @@ PG['hk:06990']=A=>{const S=A.S,LN=' class="ln"',sec=(t,b)=>`<div class="sec">${t
   return{s:s+HL(4,b,W-4,b,'#fff',1.5),h}});
  const mo=S.stock.map((v,i)=>v&&S.cg[i]?v/S.cg[i]*6:null),inv=A.inv({rv:S.rev,inv:S.stock,mo,a0:qi('2H22'),name:'재고'});
  return sec('TROP2 ADC 항암제, 중국은 직접 판매',A.old('biz','ADC 항암제 개발·판매'))
- +sec('1H26 전체 3% 증가, 제품 112%·기술료 −50%',box('부문별 반기 매출과 YoY',mu,brk)+`<section class="nw"><h2>반기 매출 YoY를 만든 것, 2H26은 계산 <small>(%p)</small></h2>${dec}<div class="ng"><p><i>회사 전망</i><b>2026년 제품 매출 1,086 mil CNY 이상(25년의 2배), 2H26 제품은 84% 이상 증가</b></p><p><i>시장 예상</i><b>2026년 매출 2,553 mil CNY로 24%, 2027년 4,458로 75% 증가</b></p><p><i>27년 1월</i><b>폐암 2차 등 적응증 3개 보험 추가 시행</b></p><p><i>EPS 예상</i><b>27년 석 달 새 3.50에서 3.11 HKD로 하향</b></p></div></section>`)
+ +sec('1H26 전체 3% 증가, 제품 112%·기술료 −50%',box('부문별 반기 매출과 YoY',mu,brk+'<div class="nt">회사 전망은 2026년 제품 매출 1,086 mil CNY 이상, 25년의 2배. 27년 EPS 예상은 석 달 새 3.50에서 3.11 HKD로 하향</div>'))
  +sec('보험 첫 반기에 2025년 전체보다 많이 팔림',A.key('중국 제품 반기 매출과 보험에 오른 적응증','',key,'27년 1월 보험 적응증 5개에서 8개로, 폐암 2차 포함'))
  +sec('1월 보험, 6월 미국 허가, 27년 1차 치료',box('보험·허가·임상 일정','',tl))
  +sec('해외는 트로델비가 앞서고, 중국 보험은 켈룬만',box('TROP2 항암제 매출, 위는 분기·아래는 반기','mil USD',riv)+who([['트로델비',BL,'미국 길리어드, 2020년 첫 출시','유방암 중심. 폐암 3상은 생존 기간 목표 실패','중국 승인 2022년, 보험 목록에는 없음'],['다트로웨이',OR,'아스트라제네카·다이이찌산쿄','미국에서 폐암·유방암 승인, 1년 새 매출 2.7배','1차 폐암 3상 결과 1H27 예정']]))

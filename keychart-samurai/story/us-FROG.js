@@ -31,11 +31,7 @@ PG['us:FROG']=A=>{const S=A.S,LN=' class="ln"',M=v=>N0(v)?null:v/1e6,sec=(t,b)=>
  const ad=S.cld.map((v,i)=>N0(v)||N0(S.cld[i-1])?null:(v-S.cld[i-1])/1e6);
  const key=pnl([{t:'클라우드 매출 YoY (%)',k:'l',L:[{n:'클라우드',V:S.cldy,c:YL,w:5}],f:v=>pc(v),lo:20,h:[96,104]},{t:'계약 잔고 RPO (mil USD)',k:'b',L:[{n:'RPO',V:S.rpo.map(M),c:GN}],f:v=>f(v),h:[80,86]},{t:'순매출유지율 (%)',k:'l',L:[{n:'유지율',V:S.ndr,c:PU}],f:v=>pc(v),lo:106,h:[66,72]}],{n:e+1,a0});
  /* 매출 YoY 를 만든 몫 */
- const D=[],nE=q('4Q26');for(let i=a0;i<=e;i++){const p=rv[i-4],k=V=>(V[i]-V[i-4])/p*100;D[i]={t:(rv[i]/p-1)*100,v:[k(S.cld),k(S.slf),k(S.lic)]}}D[nE]={t:(184e6/rv[nE-4]-1)*100,e:1};
- const L=[['클라우드',BL],['자체 서버 구독',GN],['자체 서버 라이선스',OR]],dec=A.qt({n:nE+1,a0:NW?q('1Q24'):a0,lg:L,draw:(a,b,W,off)=>{a=Math.max(a,a0);const g=grd(W,a,b),h=g.m?300:345,y=sc(-4,44,24,h-6);let s='';
-  for(let i=a;i<=b;i++){const d=D[i];if(!d)continue;const X=g.x(i)-g.sw*.42,w=g.sw*.84;let u=0,n=0;if(d.e)s+=R(X+1,y(d.t),w-2,y(0)-y(d.t),YL,` fill-opacity=".15" stroke="${YL}" stroke-width="2" stroke-dasharray="5 4"`);else d.v.forEach((v,k)=>{if(off.has(L[k][0]))return;if(v>=0){const H=y(0)-y(v);s+=HB(i,X,y(u+v),w,H,L[k][1]);const z=Math.min(g.m?12:18,H*.95,g.sw*.5);if(z>=10)s+=T(g.x(i),y(u+v/2)+z*.36,pc(v),z,INK);u+=v}else{s+=HB(i,X,y(n),w,y(n+v)-y(n),L[k][1]);n+=v}});
-   const t=pc(d.t)+'%';s+=T(g.x(i),y(Math.max(u,d.t))-7,t,fit(g.m?14:20,g.sw,[t]),d.e?YL:'#fff','middle',800,LN)}
-  return{s:s+HL(6,y(0),W-6,y(0),'#9fb0bd',1.5),h,tip:i=>D[i]?ql(i)+(D[i].e?' 회사 전망':'')+` 매출 YoY ${pc(D[i].t)}%`+(D[i].v||[]).map((v,k)=>row(L[k][0],v.toFixed(1)+'%p',L[k][1])).join(''):''}}});
+ const nE=q('4Q26');
  const card=(c,b,i,...p)=>`<div style="--c:${c}"><b>${b}</b><i>${i}</i>${p.map(t=>`<p>${t}</p>`).join('')}</div>`,who=x=>`<div class="who" style="margin-top:4px">${x.map(v=>card(...v)).join('')}</div>`;
  const aic=who([[BL,'깃허브에 올라온 코드','26.9까지 1년','커밋 343억 건, 1년 전 129억 건','AI가 시작한 병합 요청 비중 26.3 17%, 26.9 40% 이상'],[PU,'깃랩의 병합 요청','3Q26','YoY 약 100% 증가, 1년 전에는 10% 미만'],[GN,'제이프로그 통신사 고객','3Q26 계약, 76 mil USD','약정한 저장·전송 데이터 167% 증가','개발자 수만 명과 AI 수만 개가 사용'],[OR,'제이프로그 전체 저장·전송량','비공개','AI 부품 비중도 비공개. 과금 기준이 저장·전송량이라 클라우드 매출과 유지율로만 확인']]);
  /* 큰 고객 수와 상위 요금제 */
@@ -59,7 +55,7 @@ PG['us:FROG']=A=>{const S=A.S,LN=' class="ln"',M=v=>N0(v)?null:v/1e6,sec=(t,b)=>
  return sec('개발자와 AI가 만든 부품의 전용 창고',A.old('biz','제이프로그가 맡는 일과 요금'))
  +sec('매출의 57%가 된 클라우드',box('종류별 매출과 YoY','mil USD',seg))
  +sec('클라우드와 계약 잔고, 나란히 60% 증가',A.key('클라우드 매출 YoY·RPO·순매출유지율','',key+nt('RPO는 계약했지만 아직 매출로 잡지 않은 금액. 3Q26에 통신사 다년 계약 76 포함, 빼면 YoY 약 45%(계산). 순매출유지율은 1년 전 고객이 지금 쓰는 금액의 비율, 최근 4분기 평균'),'약정보다 더 쓴 고객이 큰 계약으로 전환'))
- +sec('인수 없이 클라우드 몫만 9%p 확대',box('매출 YoY를 만든 몫','%p, 막대 위는 YoY',dec+nt('몫은 계산. 4Q26은 회사 전망. 마지막 인수는 2024년 7월 AI 모델 관리 회사 큐왁'))+box('AI 코드 증가와 사용량, 공개된 숫자','',aic))
+ +sec('AI가 코드를 쓰며 깃허브 커밋 1년 새 2.7배',box('AI 코드 증가와 사용량, 공개된 숫자','',aic))
  +sec('100만 달러 고객, 1년 새 58% 증가',box('큰 고객 수와 최상위 요금제 비중','',big+nt('보안 제품 비중은 연말에만 공개. 매출의 3%(2024년)에서 7%(2025년), RPO의 12%에서 16%'))+box('OPM과 잉여현금흐름','',pft))
  +sec('깃랩보다 빠른 클라우드 성장',box('제이프로그와 깃랩의 클라우드 매출','',cmp+nt('깃랩은 10월 말 끝난 분기를 3Q26으로 표시'))+box('경쟁사 규모와 겹치는 곳','',riv))
  +sec('초과 사용을 뺀 4Q26 전망, 27% 증가',box('분기 매출의 회사 전망과 실제','',gva+nt('4Q26은 회사 전망 183~185, YoY 27%. 시장 예상은 185'))+box('회사가 낸 연간 전망의 상향 이력','회색 2025년, 흰색 실제, 노란색 2026년',gui+nt('클라우드 전망은 고객이 약정보다 더 쓴 매출을 뺀 숫자')))

@@ -4,7 +4,7 @@ PG['us:COST']=A=>{const wd=(t,z)=>[...(t+'')].reduce((s,q)=>s+(/[가-힣]/.test(
   const z0=m?13:17;let E=P.filter(l=>!N0(l[1][b])).map(l=>({l,y:y(l[1][b])-2})).sort((p,r)=>p.y-r.y),eh=z0*2+(m?9:13);for(let i=1;i<E.length;i++)E[i].y=Math.max(E[i].y,E[i-1].y+eh);if(E.length&&E.at(-1).y>h-z0*1.4){E.at(-1).y=h-z0*1.4;for(let i=E.length-2;i>=0;i--)E[i].y=Math.min(E[i].y,E[i+1].y-eh)}for(const r of E){const X=g.x(b)+(m?8:13),t=m&&r.l[3]||r.l[0];s+=T(X,r.y,t,Math.min(z0,z0*(W-X-2)/wd(t,z0)),r.l[2],'start')+T(X,r.y+z0+(m?4:6),F(r.l[1][b])+u,z0+(m?3:5),r.l[2],'start')}
   J.sort((p,r)=>p[0]-r[0]||r[1]-p[1]);for(const[,i,l,v]of J){s+=`<circle class="hl" data-k="${i}" data-f="${l[2]}" cx="${g.x(i)}" cy="${y(v)}" r="${m?3.5:4.5}" fill="${l[2]}"/>`;if(i==b)continue;const t=F(v)+u,z=Math.max(m?10.5:12,fit(m?12:16,g.sw*1.6,[t])),o=P.filter(r=>r!=l).map(r=>r[1][i]).filter(v=>!N0(v)),up=o.length?v>=o[0]:v>=((l[1][i-1]??v)+(l[1][i+1]??v))/2;const U=[[0,-9],[0,-15]],D=[[0,z+6],[0,z+12]];s+=L.put(g.x(i),y(v),t,z,l[2],{at:up?U.concat(D):D.concat(U)})}
   return{s,h,tip:i=>i>e?'':ql(i)+P.filter(l=>!N0(l[1][i])).map(l=>`<br><span style="color:${l[2]}">●</span> ${l[0]} ${F(l[1][i])}${u}`).join('')}}})};
- const{S}=A,nf=A.o.base.now.f,now=()=>A.old('now',nf.h+` <small>(${nf.u})</small>`).replace(/<h3 class="rh">.*?<\/h3>/,''),why=()=>A.why().replace(/(<section class="gosp"><h2>).*?<\/h2>/,'$1매출 YoY, 회사 전체 <small>(%)</small></h2>'),sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`;
+ const{S}=A,why=()=>A.why().replace(/(<section class="gosp"><h2>).*?<\/h2>/,'$1매출 YoY, 회사 전체 <small>(%)</small></h2>'),sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u,b)=>`<section><h2>${h}${u?` <small>(${u})</small>`:''}</h2>${b}</section>`;
  /* 회비 수입 YoY: 한 주 길었던 3Q17·3Q23은 같은 주 수로 맞춤 */
  const M=S.mb.slice(),fy=S.mby.slice();fy[6]=6.7;fy[7]=9.8;fy[10]=12.3;fy[30]=(1+fy[30]/100)*1600/17-100;fy[34]=(1+fy[34]/100)*1700/16-100;
  const cyc=qls({ser:[['회비 수입 YoY',fy,YL,'회비 수입'],['유료 회원 수 YoY',S.memy,GN,'회원 수']],a0:6,h:330,hm:300,lo:0,hi:15,vm:[[6,'17년 6월 인상'],[35,'24년 9월 인상']]});
@@ -24,6 +24,5 @@ PG['us:COST']=A=>{const wd=(t,z)=>[...(t+'')].reduce((s,q)=>s+(/[가-힣]/.test(
  +sec('GPM은 가장 낮고, 영업이익의 절반은 회비',box('영업이익, 회비와 상품 몫, 최근 1년 합계','bil USD',fee))
  +box('GPM, 미국 대형마트 네 곳, 회비 매출 포함','%',gpm)+box('손님이 겹치는 대형마트','',riv)
  +sec('회비 인상에서 회원 둔화로 옮겨 간 질문',A.ask())
- +sec('방문은 느는데 관세 환급금은 값 인하로',now())
  +sec('9년 새 이익은 3배, PER은 40배대',A.old('price','주가·영업이익·PER'))
  +why()};

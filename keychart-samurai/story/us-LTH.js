@@ -21,16 +21,16 @@ PG['us:LTH']=A=>{const{S,o,c,N,X}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,b
  rp=(h,o)=>{for(const k in o)h=h.replaceAll('@'+k,o[k]);return h};
 
 const e=A.li(S.mem),my=S.mem.map((v,i)=>i>=23&&S.mem[i-4]?(v/S.mem[i-4]-1)*100:null),py=S.army,
-grow=A.qt({n:e+4,a0:27,fx:1,lab:i=>i>e?'':ql(i),draw:(a,b1,W)=>{const b=Math.min(b1,e),g=grd(W,a,b1),m=g.m,h=m?300:380,y=sc(0,33,m?18:22,h-2),x=i=>g.x(i),P=(u,d,c)=>{let p='',q='';for(let i=a;i<=b;i++){const X=i==a?6:x(i);p+=(i==a?'M':'L')+X+' '+y(u(i));q='L'+X+' '+y(d(i))+q}return`<path d="${p}${q}Z" fill="${c}"/>`},lo=i=>py[i],hi=i=>py[i]+Math.max(0,my[i]);let s=P(lo,()=>0,YL)+P(hi,lo,BL);for(let i=a;i<b;i++){const z=m?12:17,X=Math.max(z*1.3,x(i));if(m&&(b-i)%2)continue;s+=T(X,y(py[i]/2)+z*.36,pc(py[i])+'%',z,'#0f1419');const q=y(lo(i))-y(hi(i)),zz=Math.min(z,q*.95);if(zz>=9)s+=T(X,(y(lo(i))+y(hi(i)))/2+zz*.36,pc(my[i])+'%',zz,'#0f1419');s+=T(X,y(hi(i))-7,pc(S.revy[i])+'%',z,'#fff')}
- const X=x(b)+(m?8:13),z=m?13:17,nm=[['매출 YoY',S.revy[b],'#fff',y(hi(b))-z*1.7],['회원 수',my[b],BL,y(hi(b))+z*.9],['1인 매출',py[b],YL,y(py[b]/2)]];for(const q of nm)s+=T(X,q[3],q[0],z,q[2],'start')+T(X,q[3]+z+4,pc(q[1])+'%',z+4,q[2],'start');
- return{s,h,tip:i=>i>e?'':ql(i)+`<br>매출 YoY ${pc(S.revy[i])}%<br>1인 매출 ${pc(py[i])}%<br>회원 수 ${pc(my[i])}%`}}}),
+grow=A.qt({n:e+4,a0:27,fx:1,lab:i=>i>e?'':ql(i),draw:(a,b1,W)=>{const b=Math.min(b1,e),g=grd(W,a,b1),m=g.m,h=m?300:380,y=sc(0,33,m?18:22,h-2),x=i=>g.x(i),P=(u,d,c)=>{let p='',q='';for(let i=a;i<=b;i++){const X=i==a?6:x(i);p+=(i==a?'M':'L')+X+' '+y(u(i));q='L'+X+' '+y(d(i))+q}return`<path d="${p}${q}Z" fill="${c}"/>`},lo=i=>py[i],hi=i=>py[i]+Math.max(0,my[i]);let s=P(lo,()=>0,YL)+P(hi,lo,BL);for(let i=a;i<b;i++){const z=m?12:17,X=Math.max(z*1.3,x(i));if(m&&(b-i)%2)continue;s+=T(X,y(py[i]/2)+z*.36,pc(py[i]),z,'#0f1419');const q=y(lo(i))-y(hi(i)),zz=Math.min(z,q*.95);if(zz>=9)s+=T(X,(y(lo(i))+y(hi(i)))/2+zz*.36,pc(my[i]),zz,'#0f1419');s+=T(X,y(hi(i))-7,pc(S.revy[i])+'%',z,'#fff')}
+ const X=x(b)+(m?8:13),z=m?13:17,nm=[['매출 YoY',S.revy[b],'#fff',y(hi(b))-z*1.7],['회원 수',my[b],BL,y(hi(b))+z*.9],['1인 매출',py[b],YL,y(py[b]/2)]];for(const q of nm)s+=T(X,q[3],q[0],z,q[2],'start')+T(X,q[3]+z+4,pc(q[1])+(q[0]=='매출 YoY'?'%':''),z+4,q[2],'start');
+ return{s,h,tip:i=>i>e?'':ql(i)+`<br>매출 YoY ${pc(S.revy[i])}%<br>1인 매출 ${pc(py[i])}%p<br>회원 수 ${pc(my[i])}%p`}}}),
 Y=o.hx.yr,yk=[2019,2020,2021,2022,2023,2024,2025],C=[146,149,151,161,171,179,189],
 fan=xy({x0:2019,x1:2025,lo:48,hi:168,h:360,hm:320,r:170,rm:92,f:pc,tk:yt(2019,2025),tx:v=>v+'년',ser:[{n:'1인 연 매출',nm:'1인 매출',c:YL,w:6,p:yk.map(k=>[k,Y[k][1]/Y[2019][1]*100])},{n:'클럽 수',c:GN,p:yk.map((k,i)=>[k,C[i]/146*100])},{n:'회원 수',c:BL,p:yk.map(k=>[k,Y[k][0]/Y[2019][0]*100])}]}),
 fee=xy({x0:2019.6,x1:2026.4,lo:0,hi:255,h:310,hm:310,r:280,rm:146,f:pc,u:'달러',tk:yt(2020,2026),tx:v=>Math.floor(v)+'년',ser:[{n:'라이프타임',c:YL,w:6,up:1,p:[[2019.6,122],[2021.1,121],[2022.9,162],[2024.1,186],[2025.1,208],[2025.9,223],[2026.4,245]],d:['1곳당 회원 4,400명(3Q26)']},{n:'플래닛 피트니스',nm:'플래닛',c:PU,step:1,p:[[2019.6,10],[2024.5,15],[2026.4,15]],d:['미국, 기구만 갖춘 헬스장','2,896곳, 2,080만 명(2025)']}]}),
 M=S.arm[e]/3,Du=S.due[e]/(S.due[e]+S.inc[e]);
 return sec('수영장부터 식당까지 한 건물 클럽',rp(A.old('biz','온 가족이 다니는 대형 고급 헬스클럽'),{M:pc(M),D:pc(M*Du),I:pc(M*(1-Du)),O:pc(M*S.opm[e]/100)}))
 +sec('열에 일곱은 월 회비',A.old('brk'))
-+sec('매출 14% 증가 중 12%p가 1인 매출',A.key('매출 YoY = 1인 매출 증가 + 회원 수 증가, 분기','%',grow,'노란 면이 얇아지는데 파란 면이 못 채우면 성장 정지'))
++sec('매출 14% 증가 중 12%p가 1인 매출',A.key('매출 성장률 Breakdown, 1인 매출과 회원 수','%p',grow,'노란 면이 얇아지는데 파란 면이 못 채우면 성장 정지'))
 +sec('싼 헬스장의 16배 회비를 받는 회사',box('월 회비, 라이프타임 평균과 플래닛 기본','달러',fee+who([['이쿼녹스','#cfd8e0','미국, 대도시 도심의 고급 헬스장. 비상장','클럽 118곳, 50곳 준비(2026). 고소득 회원과 새 건물 자리를 다툼'],['작은 전문점',OR,'요가·필라테스·회복 등 한 가지만 가르침','같은 매장 매출 YoY −8%(3Q26 상장 체인). 클럽 안 수업 매출과 겹침']])))
 +sec('클럽은 29% 늘고 회원은 코로나 전 아래',box('1인 연 매출·클럽 수·회원 수','2019년 = 100',fan))
 +sec('첫 흑자 이후 주가 네 배 넘게',A.old('price','주가·영업이익·PER'))

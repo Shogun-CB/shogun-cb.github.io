@@ -26,6 +26,5 @@ PG['us:NVDA']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  +sec(`AI칩 중 엔비디아 비중, ${pc(sh(qi('2Q24')))}%에서 ${pc(sh(n))}%로`,box('AI칩 매출 비중, 세 회사 합계 기준','%',mix+`<div class="who" style="grid-template-columns:repeat(auto-fit,minmax(210px,1fr))">${who.map(w=>`<div style="--c:${w[1]};grid-column:auto"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
  +sec('1년 매출보다 많아진 부품 선주문',box('부품 선주문 잔액과 최근 1년 매출','bil USD',pre+'<div class="nt">수요가 꺾여도 사야 하는 약정, 그대로 재고 손실로 전환</div>'))
  +ibx
- +sec('다음 분기 매출 +91%, GPM은 71%대로',A.old('now','4Q26 회사 전망과 증권사 예상'))
- +sec('이익이 주가보다 빨라 PER은 15배',A.old('price','주가·영업이익·PER'))
+ +sec('이익이 주가보다 빨라 PER은 15배',A.old('price','주가·영업이익·PER')+'<div class="nt">회사 전망: 4Q26 매출 130 bil USD, 91% 증가. 한 주 더 긴 분기라 증가율 일부는 날짜 덕</div>')
  +A.why().replace(/(gosp"[^>]*><h2>).*?<\/small>/,'$1매출 YoY, 회사 전체·점선은 예상 <small>(%)</small>')};

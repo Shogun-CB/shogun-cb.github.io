@@ -17,6 +17,6 @@ PG['jp:7806']=A=>{const{S}=A,sec=(t,b)=>`<div class="sec">${t}</div>`+b,box=(h,u
  +sec('매출 43% 늘 때 재고 105% 증가',A.key('분기 매출과 완제품 재고, 재고 개월수',A.u(A.cv(S.rev))[1]+', 막대는 개월수',mir,'재고 개월치 6 아래면 부담 해소, 10이면 2019년 재고 평가손 직전 수준'))
  +sec('1년 신제품 191 → 752개, 재고 급증의 출발점',box('한 해 신제품 수와 연매출, 9월 결산','',bub))
  +sec('같은 유행을 탔던 야만은 정점에서 40% 감소',box('연매출, 엠티지와 야만',usd?'mil USD':'bil JPY',race)+box('경쟁사 규모와 겹치는 곳','',`<div class="who" style="grid-template-columns:repeat(auto-fit,minmax(230px,1fr));margin-top:4px">${who.map(w=>`<div style="--c:${w[1]};grid-column:auto"><b>${w[0]}</b><i>${w[2]}</i><p>${w[3]}</p><p>${w[4]}</p></div>`).join('')}</div>`))
- +sec('4Q26, 43% 성장 뒤 28% 예상',A.old('now','이번 분기, 4Q26'))
+ +sec('4Q26, 43% 성장 뒤 28% 예상',`<section class="nw"><h2>회사 전망과 증권사 예상</h2>${(A.old('now').match(/<div class="ng">[\s\S]*?<\/div>/)||[''])[0]}</section>`)
  +sec('이익은 2년 새 5배, 주가는 4Q26에 30% 하락',A.old('price','주가·영업이익·PER'))
  +A.why()};
