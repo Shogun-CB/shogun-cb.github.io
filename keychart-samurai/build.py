@@ -113,6 +113,18 @@ def dig(k):
                 d0 = (date.fromisoformat(d1) - timedelta(days=n - 1)).isoformat()
                 f = lambda d: f"{d[2:4]}년 {int(d[5:7])}월 {int(d[8:])}일"
                 w["soc"]["x"].append({"f": "rk", "t": f"{p['n']} 아이폰 앱 {p.get('gn', '')}{' ' if p.get('gn') else ''}{nm} 순위, {f(d0)} → {f(d1)}", "r": R})
+        # 누적 별점과 평점 수의 차이로 그 주에 새로 매긴 별점의 평균을 셈한다(후기 피드가 비는 앱이 많음)
+        Z = {}
+        for c in p["cc"]:
+            L = [x for x in o.get("rt", {}).get(c, []) if x[0] > "2027-01-01"]
+            for (_, a0, n0), (d, a1, n1) in zip(L, L[1:]):
+                v = (a1 * n1 - a0 * n0) / (n1 - n0) if n1 - n0 >= max(100, n1 * 2e-4) else 0
+                if 1 <= v <= 5:
+                    Z.setdefault(c, {})[d] = round(v, 2)
+        Z = sorted(((c, v) for c, v in Z.items() if len(v) >= 6), key=lambda q: -len(q[1]))[:3]
+        if Z and "voc" in w:
+            M = sorted({d for _, v in Z for d in v})
+            w["voc"]["x"].insert(0, {"f": "l", "t": p["n"] + " 아이폰 앱에 한 주 동안 새로 매긴 별점 평균", "u": "5점 만점", "p": 1, "x": M, "L": [[DIGCC.get(c, c), [v.get(d) for d in M]] for c, v in Z]})
         S = {c: {m: v for m, v in o.get("st", {}).get(c, {}).items() if v[1] >= 20} for c in p["cc"]}
         S = sorted(((c, v) for c, v in S.items() if len(v) >= 4), key=lambda q: -len(q[1]))[:3]
         if S:

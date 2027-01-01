@@ -53,11 +53,8 @@ def reviews(a, cc, last):
     """last 뒤에 올라온 후기(애플은 나라마다 가까운 500개까지만 준다). 중간에 끊기면 None."""
     R = []
     for p in range(1, 11):
-        for u in ("page={p}/id={a}/sortby=mostrecent/json", "id={a}/page={p}/sortBy=mostRecent/json", "page={p}/id={a}/sortby=mostrecent/json?l=en&cc=" + cc):   # 애플이 가끔 한쪽 주소에만 빈 목록을 준다
-            j = get(f"https://itunes.apple.com/{cc}/rss/customerreviews/" + u.format(p=p, a=a))
-            E = [e for e in rows(j) if "im:rating" in e]
-            if E or p > 1:
-                break
+        j = get(f"https://itunes.apple.com/{cc}/rss/customerreviews/page={p}/id={a}/sortby=mostrecent/json")
+        E = [e for e in rows(j) if "im:rating" in e]
         if j is None:
             return None
         N = [(e["updated"]["label"], int(e["im:rating"]["label"])) for e in E]
