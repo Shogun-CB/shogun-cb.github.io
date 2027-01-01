@@ -185,7 +185,7 @@ ADT = {"us-U.json": ("unity-levelplay-mediation", "ironsource-mediation"), "us-A
 
 
 def adtool():
-    """유니티·앱러빈 광고 연결 도구: 주간 합계, 둘의 월 합계(다 지난 달만), 앱 제작 도구 셋(리액트 네이티브, 엑스포, 캐패시터)과의 YoY 비교(npm 공개 집계)."""
+    """유니티·앱러빈 광고 연결 도구: 주간 합계, 둘의 주간·월 합계(다 지난 달만)와 월 YoY, 앱 제작 도구 셋의 월 합계와 YoY, 앱 제작 도구 셋(리액트 네이티브, 엑스포, 캐패시터)과의 YoY 비교(npm 공개 집계)."""
     today, W = date.today(), {}
     full = not all(json.loads((HERE / "ext" / f).read_text()).get("full") for f in ADT)
     for pkg in ("react-native", *MAKE.values(), *(x for v in ADT.values() for x in v)):
@@ -200,7 +200,7 @@ def adfill(W, today, full=False):
         Y[f] = {d: sum(W[x].get(d, 0) for x in v) for d in ok}
     Y |= {n: {d: W[x].get(d, 0) for d in ok} for n, x in MAKE.items()}
     lo = f"{(today.month + 2) // 3}Q{today.year % 100:02d}"
-    wk, mo, yy = {}, {}, {}
+    wk, mo, my, yy, cut = {}, {}, {}, {}, f"{today.year - 1}-{today.month:02d}"
     for f, D in Y.items():
         w, m = defaultdict(list), defaultdict(list)
         for d, v in D.items():
@@ -208,22 +208,30 @@ def adfill(W, today, full=False):
             w[(t + timedelta((2 - t.weekday()) % 7)).isoformat()].append(v)       # 목~수 7일, 끝나는 수요일로 적음
             m[d[:7]].append(v)
         wk[f] = {k: sum(v) for k, v in w.items() if len(v) == 7}
-        mo[f] = {k: sum(v) for k, v in m.items() if len(v) >= calendar.monthrange(int(k[:4]), int(k[5:]))[1] - 2 and (full or k >= f"{today.year - 1}-{today.month:02d}")}
+        M = {k: sum(v) for k, v in m.items() if len(v) >= calendar.monthrange(int(k[:4]), int(k[5:]))[1] - 2}
+        mo[f] = {k: n for k, n in M.items() if full or k >= cut}
+        ly = lambda k: sum(D.get(f"{int(d[:4]) - 1}{d[4:]}", 0) for d in D if d[:7] == k)      # 지난해 같은 날짜끼리. 너무 적으면(광고 도구 2천, 제작 도구 10만 건) 비움
+        my[f] = {k: round((n / b - 1) * 100) for k, n in mo[f].items() if (b := ly(k)) >= (2000 if f in ADT else 1e5)}
         yy[f] = {q: round(v) for q, v in qyoy({tuple(map(int, d.split("-"))): v for d, v in D.items()}).items() if full or qkey(q) >= qkey(lo) - 3}
         if full:                              # 아직 아무도 안 쓰던 때(0)와 증가율이 튀는 첫 시기는 뺌
             wk[f], mo[f] = ({k: n for k, n in Z.items() if k >= next((a for a in sorted(Z) if Z[a] >= 10), "")} for Z in (wk[f], mo[f]))
             yy[f] = steady(yy[f])
+    man, key = lambda n: round(n / 1e4) if n >= 99500 else round(n / 1e4, 1), lambda s: s["n"] if s["n"] in MAKE else "all"
     for f in ADT:
         o = next(x for x in ADT if x != f)
         p = HERE / "ext" / f
         j = json.loads(p.read_text())
         old = json.dumps(j)
         X = {x["a"]: x for x in j["x"] if "a" in x}
-        for r, n in ((X["wk"]["r"], wk[f]), (X["mo"]["r"], mo[f]), (X["mo"]["v"]["r"], mo[o]), (X["yy"]["r"], yy[f]), (X["yy"]["v"]["r"], yy["all"]), *((s["r"], yy[s["n"]]) for s in X["yy"]["w"])):
+        for r, n in ((X["wk"]["r"], wk[f]), (X["wv"]["r"], wk[f]), (X["wv"]["v"]["r"], wk[o]), (X["mo"]["r"], mo[f]), (X["mo"]["v"]["r"], mo[o]), (X["my"]["r"], my[f]), (X["my"]["v"]["r"], my[o]),
+                     *((s["r"], {k: man(n) for k, n in mo[key(s)].items()}) for s in (X["mk"], *X["mk"]["w"])), *((s["r"], my[key(s)]) for s in (X["mky"], *X["mky"]["w"])), (X["yy"]["r"], yy[f]), (X["yy"]["v"]["r"], yy["all"]), *((s["r"], yy[s["n"]]) for s in X["yy"]["w"])):
             R = dict(map(tuple, r)) | n
             r[:] = [[k, R[k]] for k in sorted(R, key=lambda k: (qkey(k), "") if "Q" in k else (0, k))]
+        for a, b in (("my", "mo"), ("mky", "mk")):        # 증가율 차트의 날짜 줄을 원숫자 차트와 맞춤
+            if X[a]["r"][0][0] > (s := X[b]["r"][0][0]):
+                X[a]["r"].insert(0, [s, None])
         if full:                              # 둘 다 있는 때부터
-            for k in ("mo", "yy"):
+            for k in ("wv", "mo", "yy"):
                 K = (lambda a: (qkey(a), "")) if k == "yy" else (lambda a: (0, a))
                 s = max((X[k]["r"][0][0], X[k]["v"]["r"][0][0]), key=K)
                 for o in (X[k], X[k]["v"], *X[k].get("w", ())):
