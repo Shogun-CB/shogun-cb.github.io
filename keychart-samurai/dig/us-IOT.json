@@ -1,0 +1,289 @@
+{
+ "d": "2027-01-01",
+ "voc": {
+  "h": "시청은 안전 관리에 만족, 기사는 감시가 불만",
+  "x": [
+   {
+    "f": "say",
+    "t": "삼사라를 산 기관과 카메라를 단 기사의 말",
+    "r": [
+     [
+      "미국 포킵시시 공공사업국장",
+      "삼사라 도입 사례",
+      1,
+      "영상을 기사와 바로 돌려 보며 사고 예방을 이야기해 안전 의식이 높아짐"
+     ],
+     [
+      "리틀록시 차량 담당 부서",
+      "26년 3월, 시 이사회 문서",
+      1,
+      "낡은 위치 추적 장비를 바꿔 실시간 위치 파악이 나아짐. 차량 추가 요청"
+     ],
+     [
+      "학교버스 기사",
+      "26년 9월, 레딧",
+      1,
+      "좋고 나쁜 점이 섞임. 안전띠를 안 매는 기사가 많아 필요는 함"
+     ],
+     [
+      "트럭 기사",
+      "26년 10월, 레딧",
+      0,
+      "카메라에 세세히 감시당하지 않겠음. 심해지면 회사를 옮길 생각"
+     ],
+     [
+      "버스 기사",
+      "26년 4월, 레딧",
+      0,
+      "관리자가 모르게 실시간으로 볼 수 있고, 하품만 해도 영상이 전송됨"
+     ],
+     [
+      "학교버스 기사",
+      "26년 11월, 레딧",
+      0,
+      "시속 8킬로미터가 넘으면 음료도 못 마심. 지나친 간섭"
+     ]
+    ]
+   }
+  ]
+ },
+ "dbt": {
+  "h": "이익률과 현금의 차이가 14%p로 벌어짐",
+  "x": [
+   {
+    "f": "b",
+    "t": "조정 OPM에서 잉여현금흐름률을 뺀 차이",
+    "u": "%p",
+    "x": [
+     "1Q24",
+     "2Q24",
+     "3Q24",
+     "4Q24",
+     "1Q25",
+     "2Q25",
+     "3Q25",
+     "4Q25",
+     "1Q26",
+     "2Q26",
+     "3Q26"
+    ],
+    "L": [
+     [
+      "차이",
+      [
+       -5,
+       2,
+       1,
+       2,
+       2,
+       4,
+       6,
+       7,
+       4,
+       8,
+       14
+      ],
+      "y"
+     ]
+    ],
+    "nt": "회사는 평소 차이가 5%p 안팎이라고 설명"
+   }
+  ]
+ },
+ "ppl": {
+  "h": "경쟁사와 배상금은 이겼고, 특허 다툼은 밀림",
+  "x": [
+   {
+    "f": "say",
+    "t": "경쟁사, 중재인, 전직 기사의 말",
+    "r": [
+     [
+      "모티브 사건 중재인",
+      "26년 3월, 프레이트웨이브스",
+      1,
+      "모티브가 삼사라에 30 mil USD를 물고, 비교 광고를 멈추라고 명령"
+     ],
+     [
+      "모티브 CEO 마카니",
+      "26년 3월, 프레이트웨이브스",
+      0,
+      "국제무역위원회에서 삼사라를 이김. 남은 특허 소송은 배심 재판으로"
+     ],
+     [
+      "해고된 캘리포니아 유조차 기사",
+      "26년, 트럭 전문 매체",
+      0,
+      "삼사라 카메라로 몰래 계속 감시당했고 개인정보가 노출됐다며 소송"
+     ]
+    ]
+   }
+  ]
+ },
+ "prm": {
+  "h": "이익률은 세 번 올렸고, 현금흐름 약속은 뒤집힘",
+  "x": [
+   {
+    "f": "prm",
+    "t": "실적 발표마다 한 약속과 결과",
+    "c": [
+     "26년 3월",
+     "26년 6월",
+     "26년 9월",
+     "26년 12월"
+    ],
+    "r": [
+     [
+      "연간 조정 OPM",
+      [
+       [
+        "19%",
+        "y"
+       ],
+       [
+        "20%",
+        "g"
+       ],
+       [
+        "21%",
+        "g"
+       ],
+       [
+        "22%",
+        "g"
+       ]
+      ],
+      "세 번 올림",
+      "g"
+     ],
+     [
+      "연간 현금흐름률",
+      [
+       [
+        "작년보다 +1%p",
+        "y"
+       ],
+       0,
+       [
+        "작년보다 -1%p",
+        "o"
+       ],
+       [
+        "3Q 11%",
+        "o"
+       ]
+      ],
+      "약속 뒤집힘",
+      "o"
+     ],
+     [
+      "연간 회계 흑자",
+      [
+       [
+        "약속",
+        "y"
+       ],
+       [
+        "배상금 빼도 흑자",
+        "g"
+       ],
+       [
+        "4분기째 흑자",
+        "g"
+       ],
+       [
+        "5분기째 흑자",
+        "g"
+       ]
+      ],
+      "지키는 중",
+      "g"
+     ],
+     [
+      "신제품이 신규의 20%",
+      [
+       [
+        "23%",
+        "g"
+       ],
+       [
+        "20% 넘음",
+        "g"
+       ],
+       [
+        "20% 넘음",
+        "g"
+       ],
+       [
+        "20% 넘음",
+        "g"
+       ]
+      ],
+      "지킴",
+      "g"
+     ],
+     [
+      "GPM 지키기",
+      [
+       0,
+       [
+        "연간 비슷하게",
+        "y"
+       ],
+       [
+        "관리 가능",
+        "b"
+       ],
+       [
+        "79%로 최고",
+        "g"
+       ]
+      ],
+      "지킴",
+      "g"
+     ],
+     [
+      "미국 밖 비중 확대",
+      [
+       [
+        "15%",
+        "y"
+       ],
+       [
+        "18%",
+        "g"
+       ],
+       [
+        "18%",
+        "b"
+       ],
+       [
+        "18%",
+        "b"
+       ]
+      ],
+      "세 분기째 제자리",
+      "b"
+     ]
+    ]
+   }
+  ]
+ },
+ "none": {
+  "soc": "기업과 시청에 파는 제품이고 이름이 보통 낱말과 겹쳐 검색량을 쓰지 않음"
+ },
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1642896/000162828026077098/samsaraepr-q32027.htm",
+  "https://www.sec.gov/Archives/edgar/data/1642896/000162828026060438/samsaraepr-q22027.htm",
+  "https://www.sec.gov/Archives/edgar/data/1642896/000162828026040788/samsaraepr-q12027.htm",
+  "https://www.sec.gov/Archives/edgar/data/1642896/000162828026015170/samsaraepr-q42026.htm",
+  "삼사라 컨콜 26년 3월 5일, 6월 4일, 9월 3일, 12월 3일",
+  "https://www.freightwaves.com/news/samsara-motive-lawsuit-arbitration-award-itc-ruling-2026",
+  "https://www.samsara.com/customers/city-of-poughkeepsie",
+  "https://littlerock.gov/wp-content/uploads/meeting-agenda/AGENDA%20-%20WEB%20-%203-17-2026/BC-SamsaraFleetGPSManagement.pdf",
+  "https://www.reddit.com/r/BusDrivers/comments/1skwfhb/",
+  "https://cdllife.com/2026/fired-fuel-truck-driver-sues-over-whistleblower-retaliation-in-cab-monitoring-and-racy-calendars-in-company-trucks/",
+  "https://www.reddit.com/r/SchoolBusDrivers/comments/1xoow7a/",
+  "https://www.reddit.com/r/SchoolBusDrivers/comments/1wi3foc/"
+ ],
+ "memo": "1월 결산, 1Q26=26년 2~4월, 3Q26=26년 8~10월. 차이=조정 OPM-잉여현금흐름률. 3월 콜: the 100 basis points of free cash flow leverage that we started with in the notes(25년도 13% 대비 1%p 개선). 9월: approximately 100 basis points lower than FY 2026. 12월: typically plus or minus 5% in a normal environment. 1Q26 순이익 45 mil 에 모티브 중재 배상금 약 30 mil 포함, 세금 효과는 반영 안 함. 4Q26 에는 세금 환입 약 600 mil USD 일회성 이익 예정. 포킵시 사례는 삼사라가 펴낸 자료: This real-time feedback loop has contributed to a more safety-conscious culture. 리틀록: improve real time location and vehicle telematics while updating a GPS system which has become outdated."
+}

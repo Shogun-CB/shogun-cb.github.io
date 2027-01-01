@@ -1,0 +1,287 @@
+{
+ "d": "2027-01-01",
+ "voc": {
+  "h": "새로 맡은 모바일시, 긴 대기와 끊긴 노선에 불만",
+  "x": [
+   {
+    "f": "say",
+    "t": "비아가 버스를 맡은 도시의 이용자와 시의회",
+    "r": [
+     [
+      "미네소타 로체스터 주민·노조",
+      "26년 7월, 지역 방송",
+      1,
+      "운영사가 비아로 바뀌면 버스가 나아질 것으로 기대"
+     ],
+     [
+      "앨라배마 모바일 승객",
+      "26년 12월, 폭스10",
+      0,
+      "정류장까지 한참 걷고, 추운 곳에서 30~45분을 기다려야 함"
+     ],
+     [
+      "앨라배마 모바일 승객",
+      "26년 12월, 폭스10",
+      0,
+      "앱이 16분을 걸으라고 안내. 버스는 한 시간 더 늦게 도착"
+     ],
+     [
+      "모바일 시의회 잉그램 의원",
+      "26년 12월, 폭스10",
+      0,
+      "들어온 민원 대부분이 타당한 것으로 확인됨"
+     ]
+    ],
+    "nt": "로체스터는 비아가 운영을 시작하기 전에 나온 말"
+   }
+  ]
+ },
+ "dbt": {
+  "h": "첫 흑자를 앞뒀지만 현금 유출은 작년보다 커짐",
+  "x": [
+   {
+    "f": "b",
+    "t": "영업현금흐름",
+    "u": "mil USD",
+    "x": [
+     "4Q24",
+     "1Q25",
+     "2Q25",
+     "3Q25",
+     "4Q25",
+     "1Q26",
+     "2Q26",
+     "3Q26"
+    ],
+    "L": [
+     [
+      "영업현금흐름",
+      [
+       -17.7,
+       -5.6,
+       -16.3,
+       -8.5,
+       -0.5,
+       -21.2,
+       -10.6,
+       -14.5
+      ],
+      "y"
+     ]
+    ],
+    "nt": "1~9월 합계는 25년 -30, 26년 -46 mil USD"
+   },
+   {
+    "f": "l",
+    "t": "조정 EBITDA 이익률과 회계 OPM",
+    "u": "%",
+    "x": [
+     "3Q24",
+     "4Q24",
+     "1Q25",
+     "2Q25",
+     "3Q25",
+     "4Q25",
+     "1Q26",
+     "2Q26",
+     "3Q26"
+    ],
+    "L": [
+     [
+      "조정 EBITDA 이익률",
+      [
+       -17,
+       -10,
+       -8,
+       -8,
+       -8,
+       -6,
+       -5,
+       -2,
+       -2
+      ],
+      "b"
+     ],
+     [
+      "회계 OPM",
+      [
+       -25,
+       -18,
+       -17,
+       -15,
+       -17,
+       -21,
+       -19,
+       -16,
+       -15
+      ],
+      "y"
+     ]
+    ],
+    "nt": "주식보상은 3Q25 7 → 3Q26 15 mil USD"
+   }
+  ]
+ },
+ "ppl": {
+  "h": "버스 없는 곳에는 대안, 버스를 대신하면 반발",
+  "x": [
+   {
+    "f": "say",
+    "t": "비아를 쓰는 도시의 교통 담당자와 정치인",
+    "r": [
+     [
+      "세인트루이스 교통공사 로우리",
+      "26년 3월, 세인트루이스 매거진",
+      1,
+      "버스가 줄어든 곳에 최소한의 이동 수단을 주고, 버스로도 이어 줌"
+     ],
+     [
+      "로체스터시 담당자",
+      "26년 7월, 지역 방송",
+      1,
+      "입찰한 다섯 곳 중 혁신, 기술, 직원 대우가 가장 돋보임"
+     ],
+     [
+      "세인트루이스 카운티 웹 의원",
+      "26년 3월, 세인트루이스 매거진",
+      0,
+      "이용이 느는 것은 버스 노선을 없애 다른 선택이 없어서임"
+     ],
+     [
+      "모바일 시장 체리오지오티스",
+      "26년 11월, 폭스10",
+      0,
+      "늘어난 수요를 감당할 차량이나 기사가 모자람"
+     ]
+    ]
+   }
+  ]
+ },
+ "prm": {
+  "h": "매출은 세 번 올렸고, 연간 손실은 오히려 확대",
+  "x": [
+   {
+    "f": "prm",
+    "t": "실적 발표마다 한 약속과 결과",
+    "c": [
+     "25년 11월",
+     "26년 2월",
+     "26년 5월",
+     "26년 8월",
+     "26년 11월"
+    ],
+    "r": [
+     [
+      "4Q26 첫 조정 흑자",
+      [
+       0,
+       [
+        "약속",
+        "y"
+       ],
+       0,
+       [
+        "다시 확인",
+        "y"
+       ],
+       [
+        "0~1.5 전망",
+        "g"
+       ]
+      ],
+      "2월에 판가름",
+      "y"
+     ],
+     [
+      "26년 조정 EBITDA",
+      [
+       0,
+       [
+        "-10 mil",
+        "y"
+       ],
+       [
+        "-10 mil",
+        "b"
+       ],
+       [
+        "-10 mil",
+        "b"
+       ],
+       [
+        "-12 mil",
+        "o"
+       ]
+      ],
+      "낮춤",
+      "o"
+     ],
+     [
+      "장기 조정 GPM 50%",
+      [
+       [
+        "40%",
+        "y"
+       ],
+       [
+        "목표 유지",
+        "b"
+       ],
+       [
+        "목표 유지",
+        "b"
+       ],
+       [
+        "41%",
+        "b"
+       ],
+       [
+        "41%",
+        "b"
+       ]
+      ],
+      "1년째 제자리",
+      "b"
+     ],
+     [
+      "독일 매출 회복",
+      [
+       0,
+       0,
+       [
+        "역풍",
+        "o"
+       ],
+       [
+        "감소",
+        "o"
+       ],
+       [
+        "전분기 +1%",
+        "b"
+       ]
+      ],
+      "작년보다 14% 적음",
+      "o"
+     ]
+    ],
+    "nt": "3Q26 조정 GPM은 40.5%"
+   }
+  ]
+ },
+ "none": {
+  "soc": "비아라는 이름이 보통 낱말과 겹치고 도시가 고객이라 검색량을 쓰지 않음"
+ },
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1603015/000160301526000033/viaq326pressrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/1603015/000160301526000027/viaq226pressrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/1603015/000160301526000013/viaq126pressrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/1603015/000160301526000002/viaq425pressrelease.htm",
+  "https://www.sec.gov/Archives/edgar/data/1603015/000160301525000036/viaq325pressrelease.htm",
+  "https://www.fox10tv.com/2026/12/02/some-mobile-bus-riders-say-second-line-transit-fixed-what-wasnt-broken/?outputType=amp",
+  "https://www.fox10tv.com/2026/11/18/late-buses-missed-appointments-mobiles-second-line-transit-off-rocky-start/?outputType=amp",
+  "https://www.stlmag.com/news/via-microtransit-stlouis-buses/",
+  "https://www.kttc.com/2026/07/07/new-operator-chosen-rochester-buses-778m-transit-contract/?outputType=amp"
+ ],
+ "memo": "영업현금흐름 1~9월: 26년 -21.2-10.6-14.5=-46.3, 25년 -5.6-16.3-8.5=-30.4. 26년 조정 EBITDA 전망은 구간 가운데 값 -10.0 → -11.75 mil USD. 조정 GPM 39.6, 41, 40.5%. 모바일: you have to stand out in the cold ... wait 30 to 45 minutes / directed her to walk 16 minutes ... The bus took an additional hour / Most of the complaints ... legitimate complaints. 비아 담당자는 이용이 300% 늘어 대기가 길어졌고 평균 30분으로 나아졌다고 말함. 시장: we are lacking either vehicles or drivers to meet the current demand. 웹: if there is no mayo, you're going to eat what you have. 로체스터: Via stood out for its innovation, technology, and commitment to staff / Several residents and union workers spoke in favor."
+}
