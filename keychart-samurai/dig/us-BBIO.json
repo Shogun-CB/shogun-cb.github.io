@@ -1,0 +1,286 @@
+{
+ "d": "2027-01-01",
+ "voc": {
+  "h": "숨차고 쓰러질 듯한 증상은 줄고, 보험 거절은 불만",
+  "x": [
+   {
+    "f": "say",
+    "t": "애트러비를 먹는 심장병 환자 후기",
+    "r": [
+     [
+      "82세 환자",
+      "드러그스닷컴 후기",
+      1,
+      "거의 1년 복용. 일주일에 골프 세 번, 매주 8마일 넘게 걸음"
+     ],
+     [
+      "2년 넘게 쓴 환자",
+      "드러그스닷컴 후기",
+      1,
+      "쓰러질 것 같던 느낌이 사라지고 피검사도 크게 좋아짐"
+     ],
+     [
+      "6개월 넘게 쓴 환자",
+      "드러그스닷컴 후기",
+      1,
+      "6분 걷기 시간이 20초 넘게 좋아짐"
+     ],
+     [
+      "초기 환자",
+      "드러그스닷컴 후기",
+      0,
+      "검사로 심장병이 확인됐는데도 보험이 계속 거절"
+     ]
+    ]
+   }
+  ]
+ },
+ "dbt": {
+  "h": "3분기 OPM -3%, 일회성 빼면 -31%",
+  "x": [
+   {
+    "f": "cmp",
+    "t": "3Q26 숫자를 다른 기준으로",
+    "u": "%",
+    "nt": "바이엘이 낸 일회성 판매 마일스톤 75 mil USD를 뺀 값",
+    "r": [
+     [
+      "매출 YoY",
+      "3Q26",
+      "발표",
+      193,
+      "일회성 제외",
+      130
+     ],
+     [
+      "OPM",
+      "3Q26",
+      "발표",
+      -3,
+      "일회성 제외",
+      -31
+     ],
+     [
+      "애트러비 매출",
+      "3Q26",
+      "1년 전 대비",
+      134,
+      "전분기 대비",
+      14
+     ]
+    ]
+   },
+   {
+    "f": "l",
+    "t": "애트러비 미국 매출, 전분기 대비 증가율",
+    "u": "%",
+    "x": [
+     "2Q25",
+     "3Q25",
+     "4Q25",
+     "1Q26",
+     "2Q26",
+     "3Q26"
+    ],
+    "L": [
+     [
+      "애트러비",
+      [
+       94.6,
+       51.2,
+       35.1,
+       23.7,
+       23.2,
+       13.9
+      ],
+      "y"
+     ]
+    ]
+   }
+  ]
+ },
+ "ppl": {
+  "h": "입원은 더 적었지만, 사망 차이는 아직 증명 전",
+  "x": [
+   {
+    "f": "say",
+    "t": "의사와 경쟁사가 본 애트러비와 왜소증 약",
+    "r": [
+     [
+      "헨리포드 병원 연구진",
+      "26년 10월, 진료기록 연구",
+      1,
+      "환자 2,684명 비교, 화이자 약보다 입원 위험이 25% 낮음"
+     ],
+     [
+      "아이오니스 경영진",
+      "26년 9월, 모건스탠리 행사",
+      1,
+      "애트러비 같은 안정제도 혼자서 잘 들음. 주사약을 더해도 추가 효과 없음"
+     ],
+     [
+      "헨리포드 병원 연구진",
+      "26년 10월, 진료기록 연구",
+      0,
+      "사망은 뚜렷한 차이가 없었고, 다른 연구로 다시 확인 필요"
+     ],
+     [
+      "앨나일람 경영진",
+      "26년 9월, 웰스파고 행사",
+      0,
+      "화이자 약 위주로 안정제를 쓴 환자 절반이 1년쯤 안에 심장 악화"
+     ],
+     [
+      "아센디스 대표 미켈센",
+      "26년 11월, 제프리스 행사",
+      0,
+      "먹는 왜소증 약은 뇌 발달에 뜻밖의 영향을 줄 수 있음"
+     ]
+    ]
+   }
+  ]
+ },
+ "prm": {
+  "h": "새 약 일정은 모두 지켰고, 흑자는 28년으로 밀림",
+  "x": [
+   {
+    "f": "prm",
+    "t": "실적 발표 때마다 한 말과 결과",
+    "c": [
+     "25년 10월",
+     "26년 2월",
+     "26년 5월",
+     "26년 8월",
+     "26년 10월"
+    ],
+    "r": [
+     [
+      "근육병 약 웰젬다",
+      [
+       [
+        "3상 성공",
+        "g"
+       ],
+       0,
+       [
+        "신청 완료",
+        "g"
+       ],
+       [
+        "11월 결정일",
+        "y"
+       ],
+       [
+        "출시 준비",
+        "y"
+       ]
+      ],
+      "11월 승인",
+      "g"
+     ],
+     [
+      "칼슘병 약 엔칼레렛",
+      [
+       [
+        "3상 성공",
+        "g"
+       ],
+       0,
+       [
+        "상반기 신청",
+        "y"
+       ],
+       [
+        "신청 완료",
+        "g"
+       ],
+       [
+        "출시 준비",
+        "y"
+       ]
+      ],
+      "27년 5월 결정",
+      "b"
+     ],
+     [
+      "왜소증 먹는 약",
+      [
+       [
+        "26년 초 결과",
+        "y"
+       ],
+       [
+        "3상 성공",
+        "g"
+       ],
+       0,
+       [
+        "신청 완료",
+        "g"
+       ],
+       [
+        "출시 준비",
+        "y"
+       ]
+      ],
+      "27년 2월 결정",
+      "b"
+     ],
+     [
+      "흑자 시점",
+      [
+       0,
+       [
+        "27년 말",
+        "y"
+       ],
+       [
+        "27년",
+        "y"
+       ],
+       [
+        "머지않아",
+        "y"
+       ],
+       [
+        "28년",
+        "o"
+       ]
+      ],
+      "늦춰짐",
+      "o"
+     ],
+     [
+      "애트러비 분기 증가액",
+      [
+       0,
+       0,
+       0,
+       [
+        "35 mil 이상",
+        "g"
+       ],
+       [
+        "25~30 mil",
+        "o"
+       ]
+      ],
+      "느려짐",
+      "o"
+     ]
+    ]
+   }
+  ]
+ },
+ "none": {
+  "soc": "희귀 심장병 처방약이라 일반인 관심 지표가 맞지 않음"
+ },
+ "src": [
+  "브리지바이오 콜 25년 10월~26년 10월(StockNow 47386, 56926, 133742, 177302, 222015)",
+  "https://www.drugs.com/comments/acoramidis/attruby.html",
+  "https://www.ajmc.com/view/acoramidis-linked-to-fewer-hospitalizations-than-tafamidis-in-attr-cm",
+  "아이오니스 26년 9월(StockNow 226145), 앨나일람 26년 9월(225786)",
+  "아센디스 제프리스 행사 26년 11월(StockNow 239675)"
+ ],
+ "memo": "후기 4개 평균 10.0: I play golf three times a week, walk at least 8 miles each week / Before treatment I would frequently feel like I would pass out / improved on my 6-minute walk time by at least 20 seconds / I am still being denied by insurance. 연구: 2684 patients, all-cause hospitalization HR 0.75, Death HR 0.85 (P=.34), the investigators said the results need replication. 아이오니스: Stabilizers appear to work very well as well on their own ... no path forward for combination. 앨나일람: more than 800 patients treated on a stabilizer, mostly tafamidis ... within about a year on average, about half of those patients experienced cardiac worsening. 아센디스: you basically are building in a non-expected development of the brain. 흑자: 26-02 begin to generate cash in late 2027 / 26-05 narrowing towards the end of this year to 2027 as we transition to a P&L breakeven / 26-08 in the relative near term / 26-10 break-even point ... is really going to take us into 2028. 셈: 매출 (353.2-75)/120.7, OPM (-11.6-75)/278.2"
+}
