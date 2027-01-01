@@ -1,50 +1,5 @@
 {
  "d": "2027-01-01",
- "soc": {
-  "h": "캐나다 검색은 계속 늘지만 속도는 느려짐",
-  "x": [
-   {
-    "f": "l",
-    "t": "조리브 캐나다 구글 검색량, 분기 평균",
-    "u": "26년 10월 마지막 주 = 100",
-    "nt": "아르쿠티스가 직접 파는 미국 밖 시장",
-    "x": [
-     "1Q24",
-     "2Q24",
-     "3Q24",
-     "4Q24",
-     "1Q25",
-     "2Q25",
-     "3Q25",
-     "4Q25",
-     "1Q26",
-     "2Q26",
-     "3Q26",
-     "4Q26"
-    ],
-    "L": [
-     [
-      "조리브",
-      [
-       14.5,
-       21.7,
-       19.0,
-       30.7,
-       46.5,
-       50.2,
-       51.4,
-       55.4,
-       61.7,
-       68.1,
-       69.9,
-       77.3
-      ],
-      "y"
-     ]
-    ]
-   }
-  ]
- },
  "voc": {
   "h": "후기 71개 평점 8.1, 불만은 효과보다 약값",
   "x": [
@@ -307,5 +262,7 @@
   "구글 트렌드 캐나다"
  ],
  "memo": "처방: 2Q25 nearly 200,000 total prescriptions, 2Q26 more than 280,000 → 40%. 영업이익 9.436/8.526 = 11%. 판매관리비 99.6 대 62.4 mil USD = 60%. 현금: 4Q25 26.2, 1Q26 2.2, 2Q26 12.6, 3Q26 18.9 mil USD. 의사: this works as well as a mid to high potency steroid in my experience ... once a day, and you can use it anywhere. 인사이트: it's not a winner-take-all market ... almost 20,000 prescribers ... isn't matched by any other topical. 후기: average rating of 8.1 from 71 reviews, 73% positive, 6% negative. 일반의 제휴: minimal contribution from Kowa, that's why you guys terminated",
- "none": {}
+ "none": {
+  "soc": "그 나라 매출이 유의미하지 않아 검색량을 넣지 않음"
+ }
 }

@@ -1,68 +1,5 @@
 {
  "d": "2027-01-01",
- "soc": {
-  "h": "영국 검색, 물 부족 뒤 하반기 감소",
-  "x": [
-   {
-    "f": "l",
-    "t": "영국 구글 검색량 YoY",
-    "u": "%",
-    "nt": "영국 한 나라 검색. 12월 마지막 주는 해마다 빼고 계산",
-    "x": [
-     "1Q24",
-     "2Q24",
-     "3Q24",
-     "4Q24",
-     "1Q25",
-     "2Q25",
-     "3Q25",
-     "4Q25",
-     "1Q26",
-     "2Q26",
-     "3Q26",
-     "4Q26"
-    ],
-    "L": [
-     [
-      "바이킹",
-      [
-       -7.5,
-       -9.0,
-       -34.2,
-       -30.8,
-       -18.3,
-       -13.9,
-       0.3,
-       -0.5,
-       7.7,
-       5.4,
-       -8.7,
-       -13.4
-      ],
-      "y"
-     ],
-     [
-      "로얄캐리비안",
-      [
-       -8.5,
-       -25.7,
-       -7.3,
-       -11.4,
-       -17.0,
-       1.7,
-       13.0,
-       13.0,
-       16.0,
-       13.9,
-       7.4,
-       -4.6
-      ],
-      "b"
-     ]
-    ]
-   }
-  ]
- },
  "voc": {
   "h": "물 부족으로 바뀐 일정에 실망, 뒤처리는 평가 엇갈림",
   "x": [
@@ -315,5 +252,8 @@
   "시트레이드 크루즈 뉴스 26년 8월 19일, 크루즈머미 26년 12월",
   "레딧 r/rivercruises, r/Cruise 26년 10~11월, 구글 트렌드 영국"
  ],
- "memo": "순매출 목표 원문은 mid-single-digit yield growth(4~6%대로 옮김), 11월: our 2027 goal will probably change to the low to mid-single-digit range(2~6%대로 옮김). 할인권: issued approximately $265 million of these goodwill FCVs, 50% have already been redeemed. 27년: as a whole are already 68% sold(core products), river 56% booked(질문자 언급). 3월 자사주: still a little bit premature for us to think about share repurchases. 여행사: River cruises were pretty difficult this year... Every single one of my clients were affected by all the low water. 레딧: Ports changed, not one of the promised castles were seen. Had 2 x 3 hour bus trips... / Kudos to Viking Customer Relations team. 강 영업이익 3Q25 291.6 → 3Q26 201.7."
+ "memo": "순매출 목표 원문은 mid-single-digit yield growth(4~6%대로 옮김), 11월: our 2027 goal will probably change to the low to mid-single-digit range(2~6%대로 옮김). 할인권: issued approximately $265 million of these goodwill FCVs, 50% have already been redeemed. 27년: as a whole are already 68% sold(core products), river 56% booked(질문자 언급). 3월 자사주: still a little bit premature for us to think about share repurchases. 여행사: River cruises were pretty difficult this year... Every single one of my clients were affected by all the low water. 레딧: Ports changed, not one of the promised castles were seen. Had 2 x 3 hour bus trips... / Kudos to Viking Customer Relations team. 강 영업이익 3Q25 291.6 → 3Q26 201.7.",
+ "none": {
+  "soc": "그 나라 매출이 유의미하지 않아 검색량을 넣지 않음"
+ }
 }

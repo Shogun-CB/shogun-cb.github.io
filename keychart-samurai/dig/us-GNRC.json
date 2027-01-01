@@ -1,73 +1,5 @@
 {
  "d": "2027-01-01",
- "soc": {
-  "h": "캐나다 검색도 회복, 11~12월은 1년 전보다 24% 증가",
-  "x": [
-   {
-    "f": "l",
-    "t": "캐나다 구글 \"제너랙\" 검색량",
-    "nt": "5년 최고 100, 월평균. 25년 3월 말은 온타리오 얼음폭풍 때",
-    "x": [
-     "2025-01",
-     "2025-02",
-     "2025-03",
-     "2025-04",
-     "2025-05",
-     "2025-06",
-     "2025-07",
-     "2025-08",
-     "2025-09",
-     "2025-10",
-     "2025-11",
-     "2025-12",
-     "2026-01",
-     "2026-02",
-     "2026-03",
-     "2026-04",
-     "2026-05",
-     "2026-06",
-     "2026-07",
-     "2026-08",
-     "2026-09",
-     "2026-10",
-     "2026-11",
-     "2026-12"
-    ],
-    "L": [
-     [
-      "제너랙",
-      [
-       16,
-       15,
-       30,
-       24,
-       19,
-       17,
-       22,
-       21,
-       20,
-       22,
-       25,
-       26,
-       24,
-       19,
-       24,
-       18,
-       20,
-       26,
-       26,
-       26,
-       26,
-       24,
-       30,
-       33
-      ],
-      "y"
-     ]
-    ]
-   }
-  ]
- },
  "dbt": {
   "h": "돌려받은 관세를 빼면 2분기 이익률은 1년 전과 비슷",
   "x": [
@@ -279,5 +211,9 @@
   "StockNow 196511(보그워너)",
   "구글 트렌드 캐나다 generac(26년 12월 20일 주까지)"
  ],
- "memo": "2Q26 관세 환급 71 mil USD: GPM 44.47-71/1173.5=38.4(1년 전 39.3), 조정 EBITDA 이익률 24.8-6=18.8. 3Q26 인수·환율 몫은 약 1%p. 월값은 그 달에 시작한 주의 단순 평균. 11~12월 평균 31.0(주 8개) / 1년 전 25.1. / CAT: We're taking orders out well into 2028 on diesel gen sets / CMI: only a handful of players that actually have the high-speed diesel reciprocating engine, high horsepower engine technology / BWA: These are guys like Cummins and Caterpillar ... Diesel fuel, pretty expensive compared to natural gas. 생산 능력은 연 매출 기준. 7월 말한 세 배는 1.25 bil USD의 세 배, 10월 말한 것은 4 bil USD 가까이."
+ "memo": "2Q26 관세 환급 71 mil USD: GPM 44.47-71/1173.5=38.4(1년 전 39.3), 조정 EBITDA 이익률 24.8-6=18.8. 3Q26 인수·환율 몫은 약 1%p. 월값은 그 달에 시작한 주의 단순 평균. 11~12월 평균 31.0(주 8개) / 1년 전 25.1. / CAT: We're taking orders out well into 2028 on diesel gen sets / CMI: only a handful of players that actually have the high-speed diesel reciprocating engine, high horsepower engine technology / BWA: These are guys like Cummins and Caterpillar ... Diesel fuel, pretty expensive compared to natural gas. 생산 능력은 연 매출 기준. 7월 말한 세 배는 1.25 bil USD의 세 배, 10월 말한 것은 4 bil USD 가까이.",
+ "none": {
+  "soc": "그 나라 매출이 유의미하지 않아 검색량을 넣지 않음",
+  "voc": "쓸 만한 고객 후기를 구하지 못함"
+ }
 }
