@@ -2,6 +2,7 @@
 """회사 밖에서 먼저 보이는 숫자(ext/) 가운데 키 없이 받는 것만 새로 붙인다. GitHub Actions 가 build.py 앞에서 돌린다.
 대만거래소 월매출(폭스콘·TSMC), 미국 인구조사국 데이터센터 건설, 미국 연준 자료실 인디드 공고.
 한 곳을 못 받아도 옛 값을 두고 다음 곳으로 간다."""
+import calendar
 import csv
 import hashlib
 import io
@@ -179,14 +180,15 @@ def npm():
             print("못 받음 npm", pkg, repr(e)[:150])
 
 
+MAKE = {"엑스포": "expo", "캐패시터": "@capacitor/core"}      # 리액트 네이티브와 나란히 보는 앱 제작 도구
 ADT = {"us-U.json": ("unity-levelplay-mediation", "ironsource-mediation"), "us-APP.json": ("react-native-applovin-max",)}   # 유니티는 새 도구와 옛 도구(25년 12월 종료)를 더함
 
 
 def adtool():
-    """유니티·앱러빈 광고 연결 도구: 주간 합계, 둘의 월별 일평균, 앱 제작 도구 전체(리액트 네이티브)와의 YoY 비교(npm 공개 집계)."""
+    """유니티·앱러빈 광고 연결 도구: 주간 합계, 둘의 월 합계(다 지난 달만), 앱 제작 도구 셋(리액트 네이티브, 엑스포, 캐패시터)과의 YoY 비교(npm 공개 집계)."""
     today, W = date.today(), {}
     full = not all(json.loads((HERE / "ext" / f).read_text()).get("full") for f in ADT)
-    for pkg in ("react-native", *(x for v in ADT.values() for x in v)):
+    for pkg in ("react-native", *MAKE.values(), *(x for v in ADT.values() for x in v)):
         W[pkg] = npmdays(pkg, today, full)
     adfill(W, today, full)
 
@@ -196,6 +198,7 @@ def adfill(W, today, full=False):
     Y = {"all": {d: W["react-native"][d] for d in ok}}
     for f, v in ADT.items():
         Y[f] = {d: sum(W[x].get(d, 0) for x in v) for d in ok}
+    Y |= {n: {d: W[x].get(d, 0) for d in ok} for n, x in MAKE.items()}
     lo = f"{(today.month + 2) // 3}Q{today.year % 100:02d}"
     wk, mo, yy = {}, {}, {}
     for f, D in Y.items():
@@ -205,7 +208,7 @@ def adfill(W, today, full=False):
             w[(t + timedelta((2 - t.weekday()) % 7)).isoformat()].append(v)       # 목~수 7일, 끝나는 수요일로 적음
             m[d[:7]].append(v)
         wk[f] = {k: sum(v) for k, v in w.items() if len(v) == 7}
-        mo[f] = {k: round(sum(v) / len(v)) for k, v in m.items() if len(v) >= 10 and (full or k >= f"{today.year - 1}-{today.month:02d}")}
+        mo[f] = {k: sum(v) for k, v in m.items() if len(v) >= calendar.monthrange(int(k[:4]), int(k[5:]))[1] - 2 and (full or k >= f"{today.year - 1}-{today.month:02d}")}
         yy[f] = {q: round(v) for q, v in qyoy({tuple(map(int, d.split("-"))): v for d, v in D.items()}).items() if full or qkey(q) >= qkey(lo) - 3}
         if full:                              # 아직 아무도 안 쓰던 때(0)와 증가율이 튀는 첫 시기는 뺌
             wk[f], mo[f] = ({k: n for k, n in Z.items() if k >= next((a for a in sorted(Z) if Z[a] >= 10), "")} for Z in (wk[f], mo[f]))
@@ -216,14 +219,14 @@ def adfill(W, today, full=False):
         j = json.loads(p.read_text())
         old = json.dumps(j)
         X = {x["a"]: x for x in j["x"] if "a" in x}
-        for r, n in ((X["wk"]["r"], wk[f]), (X["mo"]["r"], mo[f]), (X["mo"]["v"]["r"], mo[o]), (X["yy"]["r"], yy[f]), (X["yy"]["v"]["r"], yy["all"])):
+        for r, n in ((X["wk"]["r"], wk[f]), (X["mo"]["r"], mo[f]), (X["mo"]["v"]["r"], mo[o]), (X["yy"]["r"], yy[f]), (X["yy"]["v"]["r"], yy["all"]), *((s["r"], yy[s["n"]]) for s in X["yy"]["w"])):
             R = dict(map(tuple, r)) | n
             r[:] = [[k, R[k]] for k in sorted(R, key=lambda k: (qkey(k), "") if "Q" in k else (0, k))]
         if full:                              # 둘 다 있는 때부터
             for k in ("mo", "yy"):
                 K = (lambda a: (qkey(a), "")) if k == "yy" else (lambda a: (0, a))
                 s = max((X[k]["r"][0][0], X[k]["v"]["r"][0][0]), key=K)
-                for o in (X[k], X[k]["v"]):
+                for o in (X[k], X[k]["v"], *X[k].get("w", ())):
                     o["r"] = [r for r in o["r"] if K(r[0]) >= K(s)]
             j["full"] = 1
         if json.dumps(j) != old:

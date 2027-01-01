@@ -889,13 +889,13 @@ function digV(A){const w=A.o.dig;if(!w)return'';const X=A.X,sg=(v,u)=>(v>0?'+':v
 /* 다음 분기 전망 바로 앞(없으면 주가와 PER 앞)에 끼운다 */
 function digIn(A,out){const d=digV(A);if(!d)return out;let i=out.search(/class="[^"]*\bnw\b/);if(i<0)i=out.indexOf('id="mkb"');if(i<0)i=out.search(/class="wy"/);i=i<0?out.length:out.lastIndexOf('<div class="sec"',i);return out.slice(0,i)+d+out.slice(i)}
 function extV(A){const w=A.o.ext;if(!w)return'';const X=A.X,isQ=k=>/^\dQ/.test(k),qi=k=>k.slice(2)*4+ +k[0]-1,mi=k=>k.slice(0,4)*12+ +k.slice(5,7)-1,md=k=>k.slice(2,4)+'년 '+ +k.slice(5,7)+'월'+(k[8]?' '+ +k.slice(8)+'일':'');
- return`<div class="sec">${X(w.h)}</div>`+w.x.map(q=>{let r=q.r,v=q.v&&q.v.r||[];const qt=isQ(r[0][0]),hf=v.length&&/^\dH/.test(v[0][0]);
+ return`<div class="sec">${X(w.h)}</div>`+w.x.map(q=>{let r=q.r,v=q.v&&q.v.r||[];const ws=q.w||[],qt=isQ(r[0][0]),hf=v.length&&/^\dH/.test(v[0][0]);
   if(hf){const M=new Map;r.forEach(([k,x])=>{const o=M.get(k.slice(0,7))||[];o.push(x);M.set(k.slice(0,7),o)});r=[...M].map(([k,o])=>[k,o.reduce((a,b)=>a+b)/o.length]);v=v.map(([k,x])=>['20'+k.slice(2)+(k[0]==1?'-06':'-12'),x])}
   const wk=!qt&&r[0][0].length>7,id=qt?qi:mi,lo=wk?0:Math.min(id(r[0][0]),v.length?id(v[0][0]):1e9),n=wk?r.length:Math.max(id(r.at(-1)[0]),v.length?id(v.at(-1)[0]):0)-lo+1,V=L=>{const o=Array(n).fill(null);L.forEach(([k,x],i)=>o[wk?i:id(k)-lo]=x);return o},
   key=i=>wk?r[i][0]:`${Math.floor((lo+i)/12)}-${String((lo+i)%12+1).padStart(2,'0')}`,lab=qt?i=>(lo+i)%4+1+'Q'+String((lo+i)>>2).padStart(2,'0'):i=>md(key(i));
   if(!qt)lab.tk=i=>{const k=key(i);return wk&&+k.slice(8)>7?-1:+k.slice(5,7)-1},lab.sh=i=>md(key(i).slice(0,7)),lab.pm=wk?4.35:1;
   const FF=u=>x=>{const a=Math.abs(x),t=u=='%'?Math.round(a)+'':a>=100?Math.round(a).toLocaleString('en-US'):a>=10?a.toFixed(q.p??0):a.toFixed(q.p??1).replace(/\.0$/,'');return(x<0&&+t.replace(/,/g,'')?'−':'')+t+(u=='%'?'%':'')},u=q.u,vu=q.v&&q.v.u||u,two=v.length&&vu!=u,k=/^(건|만 건|회|만 명)$|TWD$/.test(u)&&!v.length?'bar':'line',a1=[q.n,V(r),k=='bar'?'#5B9BD5':'#FFCB05'],a2=[q.v&&q.v.n,V(v),q.vc||(two?'#5B9BD5':'#ED7D31')],F=FF(u),H=two?[190,165]:k=='bar'?[250,220]:[290,260],
-  P=two?[{L:[a1],F,h:H,join:1},{L:[a2],F:FF(vu),h:H,join:1}]:[{k,L:v.length?[a1,a2]:[a1],F,h:H,join:1}];
+  P=two?[{L:[a1],F,h:H,join:1},{L:[a2],F:FF(vu),h:H,join:1}]:[{k,L:(v.length?[a1,a2]:[a1]).concat(ws.map(s=>[s.n,V(s.r),s.c])),F,h:ws.length?[330,300]:H,join:1}];
   return`<section class="xt"><h2>${X(q.h)}${u||two?` <small>(${X(two?[u,vu].filter(Boolean).join(', '):u)})</small>`:''}</h2>${A.pn({fx:1,n,a0:0,lab,mq:qt?16:wk?52:24,P})}${q.d?`<div class="nt">${X(q.d)}</div>`:''}</section>`}).join('')}
 
 function wallV(A,mch){const w=A.o.wall;if(!w)return'';const Z=w.z.map((z,i)=>{const id='wz'+i;A.run.push(()=>{const go=()=>{const e=$(id);if(!e)return;const W=mob()?380:620,q=WP[z.g.t](z.g,W,mob()?16.5:20);e.innerHTML=`<svg viewBox="0 0 ${q.w||W} ${Math.ceil(q.h)}">${q.s}</svg>`};go();redraw.push(go)});return`<div class="wz${z.k?' k':''}" style="--c:${WC[z.c]};--t:${WT[z.c]}"><div><em>${A.X(z.t)}</em><b>${A.X(z.n)}</b><p>${A.X(z.d)}</p></div><div id="${id}"></div></div>`}).join('');
