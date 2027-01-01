@@ -104,21 +104,22 @@ def dig(k):
     w = {x: v for x, v in w.items() if x in ("soc", "voc", "dbt", "ppl", "prm")}
     for p in reversed(w and read_json("dig/" + k.replace(":", "-") + ".json", {}).get("app", [])):
         o = a.get(str(p["id"]), {})
+        rt = lambda c: f"별점 {L[-1][1]:.1f}, 평점 {L[-1][2] / 1e4:,.0f}만 개" if (L := o.get("rt", {}).get(c)) and L[-1][2] >= 1e4 else f"별점 {L[-1][1]:.1f}, 평점 {L[-1][2]:,}개" if L else ""
         for ch, nm in (("free", "다운로드"), ("grossing", "매출")):
-            D = [x for c in p["cc"] if (x := o.get("rk", {}).get(c, {}).get(ch)) and sum(v is not None for v in x["v"]) >= 7]
-            R = sorted(([DIGCC.get(c, c), x["v"][-120:]] for c in p["cc"] if (x := o.get("rk", {}).get(c, {}).get(ch)) and sum(v is not None for v in x["v"][-120:]) >= 7), key=lambda r: min(v for v in r[1] if v is not None))[:8]
-            if R and "soc" in w:
-                d1 = max(x["d"] for x in D)
-                d0 = (date.fromisoformat(d1) - timedelta(days=max(len(r[1]) for r in R) - 1)).isoformat()
+            D = [(c, x) for c in p["cc"] if (x := o.get("rk", {}).get(c, {}).get(ch)) and sum(v is not None for v in x["v"][-120:]) >= 7]
+            if D and "soc" in w and not (ch == "free" and p.get("no") == "free"):
+                d1, n = max(x["d"] for _, x in D), max(len(x["v"][-120:]) for _, x in D)
+                R = sorted(([DIGCC.get(c, c), x["v"][-120:], rt(c)] for c, x in D), key=lambda r: min(v for v in r[1] if v is not None))[:8]
+                d0 = (date.fromisoformat(d1) - timedelta(days=n - 1)).isoformat()
                 f = lambda d: f"{d[2:4]}년 {int(d[5:7])}월 {int(d[8:])}일"
-                w["soc"]["x"].append({"f": "rk", "t": f"{p['n']} 아이폰 앱 {nm} 순위, {f(d0)} → {f(d1)}", "r": R})
+                w["soc"]["x"].append({"f": "rk", "t": f"{p['n']} 아이폰 앱 {p.get('gn', '')}{' ' if p.get('gn') else ''}{nm} 순위, {f(d0)} → {f(d1)}", "r": R})
         S = {c: {m: v for m, v in o.get("st", {}).get(c, {}).items() if v[1] >= 20} for c in p["cc"]}
         S = sorted(((c, v) for c, v in S.items() if len(v) >= 4), key=lambda q: -len(q[1]))[:3]
         if S:
             M = sorted({m for _, v in S for m in v})
             M = [f"{i // 12}-{i % 12 + 1:02d}" for i in range(int(M[0][:4]) * 12 + int(M[0][5:]) - 1, int(M[-1][:4]) * 12 + int(M[-1][5:]))]
             w.setdefault("voc", {"h": p["n"] + " 앱 별점", "x": []})["x"].insert(0, {"f": "l", "t": p["n"] + " 아이폰 앱 후기의 월평균 별점", "u": "5점 만점", "p": 1, "x": M, "L": [[DIGCC.get(c, c), [v.get(m, [None])[0] for m in M]] for c, v in S]})
-    return w
+    return {x: v for x, v in w.items() if v["x"]}
 
 
 def issue(k):

@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["keychart-samurai/build.py", "keychart-samurai/template.html", "keychart-samurai/companies.json", "keychart-samurai/deep/**", "keychart-samurai/eye/**", "keychart-samurai/base/**", "keychart-samurai/key.js", "keychart-samurai/story/**", "keychart-samurai/hist/**", "keychart-samurai/root/**", "keychart-samurai/info/**", "keychart-samurai/ev/**", "keychart-samurai/moat/**", "keychart-samurai/mk1/**", "keychart-samurai/path/**", "keychart-samurai/tw/**", "keychart-samurai/wall/**", "keychart-samurai/ext/**", "keychart-samurai/tone/**", "keychart-samurai/guide/**", "keychart-samurai/seen/**", "keychart-samurai/issue/**", "keychart-samurai/ins/**", "keychart-samurai/insup.py", "keychart-samurai/call/**", "keychart-samurai/mcap.py", "keychart-samurai/mcap/**", "keychart-samurai/extup.py", "keychart-samurai/px.py", ".github/workflows/keychart-samurai.yml"]
+    paths: ["keychart-samurai/build.py", "keychart-samurai/template.html", "keychart-samurai/companies.json", "keychart-samurai/deep/**", "keychart-samurai/eye/**", "keychart-samurai/base/**", "keychart-samurai/key.js", "keychart-samurai/story/**", "keychart-samurai/hist/**", "keychart-samurai/root/**", "keychart-samurai/info/**", "keychart-samurai/ev/**", "keychart-samurai/moat/**", "keychart-samurai/mk1/**", "keychart-samurai/path/**", "keychart-samurai/tw/**", "keychart-samurai/wall/**", "keychart-samurai/ext/**", "keychart-samurai/tone/**", "keychart-samurai/guide/**", "keychart-samurai/seen/**", "keychart-samurai/issue/**", "keychart-samurai/ins/**", "keychart-samurai/insup.py", "keychart-samurai/call/**", "keychart-samurai/mcap.py", "keychart-samurai/mcap/**", "keychart-samurai/extup.py", "keychart-samurai/appup.py", "keychart-samurai/dig/**", "keychart-samurai/px.py", ".github/workflows/keychart-samurai.yml"]
 permissions:
   contents: write
 concurrency:
@@ -31,6 +31,10 @@ jobs:
         run: |
           python3 -m pip install -q --break-system-packages pypdf || true
           python3 -u keychart-samurai/extup.py
+      - name: 앱 순위와 별점
+        continue-on-error: true
+        timeout-minutes: 5
+        run: python3 -u keychart-samurai/appup.py
       - name: 경영진 매매
         continue-on-error: true
         timeout-minutes: 6
@@ -54,7 +58,7 @@ jobs:
       - name: 올리기
         run: |
           D=keychart-samurai
-          git add $D/data $D/ext $D/ins $D/px $D/co $D/img/s $D/index.html
+          git add $D/data $D/app $D/ext $D/ins $D/px $D/co $D/img/s $D/index.html
           if git diff --cached --quiet; then echo "바뀐 것 없음"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -67,7 +71,7 @@ jobs:
             git fetch -q --depth=50 origin $GITHUB_REF_NAME
             # 새로 받은 외부 지표와 경영진 매매도 살린다. 그 사이 사람이 고친 파일은 사람 것을 쓴다
             rm -rf /tmp/keep && mkdir -p /tmp/keep
-            for f in $(git diff --name-only $BASE HEAD -- $D/ext $D/ins $D/data/ran-extup.txt $D/data/ran-insup.txt); do
+            for f in $(git diff --name-only $BASE HEAD -- $D/app $D/ext $D/ins $D/data/ran-extup.txt $D/data/ran-insup.txt); do
               if [ -f $f ] && git diff --quiet $BASE FETCH_HEAD -- $f; then cp --parents $f /tmp/keep/; fi
             done
             git reset -q --hard FETCH_HEAD && cp -r /tmp/keep/. .
@@ -75,7 +79,7 @@ jobs:
             cp /tmp/mcap.json $D/data/mcap.json 2>/dev/null || true
             mkdir -p $D/px && cp /tmp/px/*.json $D/px/ 2>/dev/null || true
             python3 -u $D/build.py       # 그 사이 화면이 바뀌었으면 새 화면으로 다시 만든다
-            git add $D/data $D/ext $D/ins $D/px $D/co $D/img/s $D/index.html
+            git add $D/data $D/app $D/ext $D/ins $D/px $D/co $D/img/s $D/index.html
             if git diff --cached --quiet; then exit 0; fi
           done
           exit 1
