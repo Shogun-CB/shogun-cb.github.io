@@ -107,7 +107,7 @@ def check(f):
                     E.append(f"{m}: 첫 칸이 비었음")
                 txt += [l[0] for l in L]
             elif F == "cmp":
-                if not 2 <= len(q["r"]) <= 4 or any(len(r) != 6 or not all(isinstance(v, (int, float)) for v in (r[3], r[5])) for r in q["r"]):
+                if not 2 <= len(q["r"]) <= 4 or any(len(r) not in (6, 7) or not all(isinstance(v, (int, float)) for v in (r[3], r[5])) for r in q["r"]):
                     E.append(f"{m}: r 2~4개, [지표,때,이름,값,이름,값]")
                 txt += [str(v) for r in q["r"] for v in r]
             elif F == "dot":
@@ -154,7 +154,11 @@ if __name__ == "__main__":
     else:
         bad = 0
         for k in ks or sorted(p.stem for p in (HERE / "dig").glob("*.json")):
-            if e := check(k):
+            try:
+                e = check(k)
+            except Exception as x:
+                e = [f"꼴이 틀려 읽지 못함: {x}"]
+            if e:
                 bad += 1
                 print(k, *e, sep="\n   ")
         print("고칠 회사", bad, "곳")
