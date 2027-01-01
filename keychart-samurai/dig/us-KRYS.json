@@ -1,0 +1,272 @@
+{
+ "d": "2027-01-01",
+ "voc": {
+  "h": "상처는 아물지만 매주 바르는 일이 부담",
+  "x": [
+   {
+    "f": "say",
+    "t": "바이주벡을 쓴 가족과 환자의 경험",
+    "r": [
+     [
+      "유타주, 환자 네 명의 어머니",
+      "페이션트워디 기사",
+      1,
+      "큰 변화. 상처가 아물고 공중제비와 산악자전거까지 다시 시작"
+     ],
+     [
+      "2년 넘게 쓴 임상 환자들",
+      "미국 피부과 학술지",
+      1,
+      "만족도 점수가 높게 시작해 2년 내내 유지, 환자 47명 대상"
+     ],
+     [
+      "같은 임상 환자들",
+      "미국 피부과 학술지",
+      0,
+      "상처가 닫혀도 통증과 가려움은 남음. 삶의 질 개선은 뚜렷하지 않음"
+     ],
+     [
+      "눈 상처 안약 임상 환자 2명",
+      "26년 11월, 회사 컨콜",
+      0,
+      "여행이 잦아 매주 투약을 지키기 싫다며 시험에서 빠짐"
+     ]
+    ]
+   }
+  ]
+ },
+ "dbt": {
+  "h": "매출 30% 증가, 미국만 보면 3%",
+  "x": [
+   {
+    "f": "cmp",
+    "t": "매출 YoY, 회사 전체와 미국만",
+    "u": "%",
+    "nt": "나머지 성장은 25년 하반기에 시작한 유럽·일본 몫",
+    "r": [
+     [
+      "매출",
+      "1Q26",
+      "전체",
+      32,
+      "미국만",
+      -1
+     ],
+     [
+      "매출",
+      "2Q26",
+      "전체",
+      24,
+      "미국만",
+      -5
+     ],
+     [
+      "매출",
+      "3Q26",
+      "전체",
+      30,
+      "미국만",
+      3
+     ]
+    ]
+   }
+  ]
+ },
+ "ppl": {
+  "h": "경쟁사도 필요한 약으로 인정, 걸림돌은 약값과 넓은 상처",
+  "x": [
+   {
+    "f": "say",
+    "t": "경쟁사와 의사들이 본 바이주벡",
+    "r": [
+     [
+      "아베오나 경영진",
+      "26년 9월, 모건스탠리 행사",
+      1,
+      "둘 중 하나가 아님. 상처마다 달라 바이주벡과 피부 이식 둘 다 필요"
+     ],
+     [
+      "브리검 여성병원 연구진",
+      "미국 피부과 학술지 논문",
+      1,
+      "심한 유형의 환자 치료에서 중요한 진전"
+     ],
+     [
+      "아베오나 경영진",
+      "26년 9월, 모건스탠리 행사",
+      0,
+      "우리 이식 환자는 거의 모두 바이주벡을 먼저 쓴 사람, 남은 상처가 많다는 뜻"
+     ],
+     [
+      "브리검 여성병원 연구진",
+      "미국 피부과 학술지 논문",
+      0,
+      "평생 약값 15~22 mil USD, 가벼운 유형에는 효과 근거가 부족"
+     ]
+    ]
+   }
+  ]
+ },
+ "prm": {
+  "h": "눈 약 둘 다 결과가 27년으로 밀림",
+  "x": [
+   {
+    "f": "prm",
+    "t": "실적 발표 때마다 한 말과 결과",
+    "c": [
+     "25년 11월",
+     "26년 2월",
+     "26년 5월",
+     "26년 8월",
+     "26년 11월"
+    ],
+    "r": [
+     [
+      "눈 상처 안약 결과",
+      [
+       [
+        "26년 중반",
+        "y"
+       ],
+       [
+        "26년 말",
+        "o"
+       ],
+       [
+        "환자 모집 끝",
+        "g"
+       ],
+       [
+        "26년 말",
+        "y"
+       ],
+       [
+        "27년 상반기",
+        "o"
+       ]
+      ],
+      "밀림",
+      "o"
+     ],
+     [
+      "각막 안약 결과",
+      [
+       [
+        "26년 중반",
+        "y"
+       ],
+       0,
+       [
+        "26년 말",
+        "o"
+       ],
+       [
+        "모집 뒤 곧",
+        "y"
+       ],
+       [
+        "27년",
+        "o"
+       ]
+      ],
+      "밀림",
+      "o"
+     ],
+     [
+      "이탈리아 출시",
+      [
+       0,
+       [
+        "26년 하반기",
+        "y"
+       ],
+       [
+        "26년 하반기",
+        "y"
+       ],
+       [
+        "연말 전 약값",
+        "y"
+       ],
+       [
+        "27년 초",
+        "o"
+       ]
+      ],
+      "약값 합의, 밀림",
+      "o"
+     ],
+     [
+      "독일 약값 협상",
+      [
+       0,
+       0,
+       [
+        "26년 하반기",
+        "y"
+       ],
+       [
+        "3분기 결론",
+        "y"
+       ],
+       [
+        "협상 끝",
+        "g"
+       ]
+      ],
+      "지킴",
+      "g"
+     ],
+     [
+      "스페인 출시",
+      [
+       0,
+       0,
+       [
+        "26년 하반기",
+        "y"
+       ],
+       [
+        "연말 전 약값",
+        "y"
+       ],
+       [
+        "연말 전 약값",
+        "y"
+       ]
+      ],
+      "결론 대기",
+      "b"
+     ],
+     [
+      "폐 유전병 마지막 시험",
+      [
+       0,
+       0,
+       0,
+       [
+        "27년 시작",
+        "y"
+       ],
+       [
+        "27년 시작",
+        "y"
+       ]
+      ],
+      "그대로",
+      "b"
+     ]
+    ]
+   }
+  ]
+ },
+ "none": {},
+ "src": [
+  "크리스탈 컨콜 25년 11월~26년 11월(StockNow 46993, 59534, 126648, 175532, 219672)",
+  "아베오나 모건스탠리 행사 26년 9월(StockNow 226152)",
+  "https://mdedge.com/dermatology/article/267768/pediatrics/study-lifetime-cost-vyjuvek-gene-therapy-deb-could-be-15-22",
+  "https://patientworthy.com/articles/a-new-era-for-fragile-skin-how-gene-therapy-is-transforming-rare-skin-diseases/",
+  "https://epidermolysisbullosanews.com/news/study-long-term-vyjuvek-dystrophic-epidermolysis-bullosa-safe-effective/"
+ ],
+ "memo": "소셜 트렌드는 희귀병이라 검색량이 나오지 않아 뺌. 아베오나: It's not ZEVASKYN or VYJUVEK. We need these two / our commercially treated patients, they are all pretty much prior treated with VYJUVEK ... unmet need is underscored. 연구진: represents an important advance in the treatment of RDEB / lifetime cost $15-22 million / Evidence in DDEB is less conclusive. 눈 안약 환자: these two just dropped out because they were traveling and they didn't want to commit to the weekly dosing. 확장 임상: satisfaction scores generally high ... sustained / pain and itch can persist even when wounds close / tendencies toward improvement but not significant. 25년 11월: readouts in KB801 for NK and KB803 by mid-year"
+}
