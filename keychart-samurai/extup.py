@@ -141,6 +141,50 @@ def npm():
             print("못 받음 npm", pkg, repr(e)[:150])
 
 
+ADT = {"us-U.json": ("unity-levelplay-mediation", "ironsource-mediation"), "us-APP.json": ("react-native-applovin-max",)}   # 유니티는 새 도구와 옛 도구(25년 12월 종료)를 더함
+
+
+def adtool():
+    """유니티·앱러빈 광고 연결 도구: 주간 합계, 둘의 월별 일평균, 앱 제작 도구 전체(리액트 네이티브)와의 YoY 비교(npm 공개 집계)."""
+    today, W = date.today(), {}
+    for pkg in ("react-native", *(x for v in ADT.values() for x in v)):
+        W[pkg] = {}
+        for a, b in ((800, 401), (400, 1)):
+            u = f"https://api.npmjs.org/downloads/range/{today - timedelta(a)}:{today - timedelta(b)}/{pkg}"
+            W[pkg].update((x["day"], x["downloads"]) for x in json.loads(get(u))["downloads"])
+    adfill(W, today)
+
+
+def adfill(W, today):
+    ok = sorted(d for d, v in W["react-native"].items() if v)        # 전체가 0인 날은 집계가 아직 안 나온 날
+    Y = {"all": {d: W["react-native"][d] for d in ok}}
+    for f, v in ADT.items():
+        Y[f] = {d: sum(W[x].get(d, 0) for x in v) for d in ok}
+    lo = f"{(today.month + 2) // 3}Q{today.year % 100:02d}"
+    wk, mo, yy = {}, {}, {}
+    for f, D in Y.items():
+        w, m = defaultdict(list), defaultdict(list)
+        for d, v in D.items():
+            t = date.fromisoformat(d)
+            w[(t + timedelta((2 - t.weekday()) % 7)).isoformat()].append(v)       # 목~수 7일, 끝나는 수요일로 적음
+            m[d[:7]].append(v)
+        wk[f] = {k: sum(v) for k, v in w.items() if len(v) == 7}
+        mo[f] = {k: round(sum(v) / len(v)) for k, v in m.items() if len(v) >= 10 and k >= f"{today.year - 1}-{today.month:02d}"}
+        yy[f] = {q: round(v) for q, v in qyoy({tuple(map(int, d.split("-"))): v for d, v in D.items()}).items() if qkey(q) >= qkey(lo) - 3}
+    for f in ADT:
+        o = next(x for x in ADT if x != f)
+        p = HERE / "ext" / f
+        j = json.loads(p.read_text())
+        old = json.dumps(j)
+        X = {x["a"]: x for x in j["x"] if "a" in x}
+        for r, n in ((X["wk"]["r"], wk[f]), (X["mo"]["r"], mo[f]), (X["mo"]["v"]["r"], mo[o]), (X["yy"]["r"], yy[f]), (X["yy"]["v"]["r"], yy["all"])):
+            R = dict(map(tuple, r)) | n
+            r[:] = [[k, R[k]] for k in sorted(R, key=lambda k: (qkey(k), "") if "Q" in k else (0, k))]
+        if json.dumps(j) != old:
+            p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
+            print("고침", f, X["wk"]["r"][-1])
+
+
 def own(code):
     """일본 회사가 매달 자기 사이트에 올리는 매출. {달: [올해, 작년]} (전년비만 주는 곳은 작년 = 100)"""
     out, t = {}, date.today()
@@ -275,7 +319,7 @@ def skip():
     p.write_text(h)
 
 
-for f in () if skip() else (taiwan, census, indeed, npm, launches, quarter):
+for f in () if skip() else (taiwan, census, indeed, npm, adtool, launches, quarter):
     try:
         f()
     except Exception as e:               # 한 곳이 막혀도 화면은 만들어야 한다
