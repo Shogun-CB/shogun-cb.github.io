@@ -110,9 +110,17 @@ def npmdays(pkg, today, full):
     while a > 0:
         b = max(1, a - 399)
         try:
-            J = json.loads(get(f"https://api.npmjs.org/downloads/range/{today - timedelta(a)}:{today - timedelta(b)}/{pkg}"))["downloads"]
-        except Exception:
-            if a <= 800:                     # 도구가 나오기 전 기간은 없을 수 있음
+            for t in (5, 15, 30, 0):         # 잇따라 부르면 잠깐 막히므로 쉬었다가 다시
+                try:
+                    J = json.loads(get(f"https://api.npmjs.org/downloads/range/{today - timedelta(a)}:{today - timedelta(b)}/{pkg}"))["downloads"]
+                    break
+                except urllib.error.HTTPError as e:
+                    if e.code in (400, 404) or not t:
+                        raise
+                    time.sleep(t)
+            time.sleep(1)
+        except urllib.error.HTTPError as e:
+            if a <= 800 or e.code not in (400, 404):      # 도구가 나오기 전 기간은 없을 수 있음
                 raise
             J = []
         D.update((x["day"], x["downloads"]) for x in J)
