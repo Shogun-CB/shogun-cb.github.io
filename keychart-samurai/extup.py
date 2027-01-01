@@ -104,39 +104,69 @@ def indeed():
     merge("jp-6098.json", "미국 인디드 구인 공고 수 YoY", qyoy(D), qkey, 5)
 
 
+def npmdays(pkg, today, full):
+    """하루치 다운로드. 처음(full)은 2018년부터 전부, 그 뒤에는 최근 800일"""
+    D, a = {}, (today - date(2018, 1, 1)).days if full else 800
+    while a > 0:
+        b = max(1, a - 399)
+        try:
+            J = json.loads(get(f"https://api.npmjs.org/downloads/range/{today - timedelta(a)}:{today - timedelta(b)}/{pkg}"))["downloads"]
+        except Exception:
+            if a <= 800:                     # 도구가 나오기 전 기간은 없을 수 있음
+                raise
+            J = []
+        D.update((x["day"], x["downloads"]) for x in J)
+        a = b - 1
+    return D
+
+
+def steady(Y):
+    """증가율이 튀는 첫 시기(바탕이 너무 작음)는 떼고, 뒤에서부터 이어지는 분기만"""
+    o = {}
+    for q in sorted(Y, key=qkey, reverse=True):
+        if o and (qkey(q) != qkey(min(o, key=qkey)) - 1 or Y[q] > 500):
+            break
+        o[q] = Y[q]
+    return o
+
+
 def npm():
     """개발자 도구 다운로드(npm 공개 집계). 받은 달의 하루 평균을 통째로 바꿔 넣는다. 이번 달은 열흘이 지나야 붙인다."""
     today = date.today()
     for f, h, pkg, yoy in (("us-NET.json", "랭글러 다운로드, 일평균", "wrangler", 0),
                            ("us-PLTR.json", "앱 개발 도구 다운로드, 일평균", "@osdk/client", 0),
                            ("us-SHOP.json", "쇼피파이 개발 도구 다운로드, 일평균", "@shopify/cli", 0),
-                           ("us-APP.json", "앱러빈 광고 연결 도구 다운로드, 일평균", "react-native-applovin-max", 0),
                            ("us-SNOW.json", "자바스크립트용 연결 도구 다운로드 YoY", "snowflake-sdk", 1)):
         try:
-            D = {}
-            for a, b in ((800, 401), (400, 1)):
-                u = f"https://api.npmjs.org/downloads/range/{today - timedelta(a)}:{today - timedelta(b)}/{pkg}"
-                for x in json.loads(get(u))["downloads"]:
-                    if x["downloads"]:
-                        D[tuple(map(int, x["day"].split("-")))] = x["downloads"]
+            p = HERE / "ext" / f
+            j = json.loads(p.read_text())
+            full = not j.get("full")
+            D = {tuple(map(int, d.split("-"))): v for d, v in npmdays(pkg, today, full).items() if v}
+            if yoy and full:
+                x = next(x for x in j["x"] if x["h"] == h)
+                R = steady(qyoy(D)) | dict(map(tuple, x["r"]))
+                x["r"], j["full"] = [[q, R[q]] for q in sorted(R, key=qkey)], 1
+                p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
+                print("고침", f, h, x["r"][0], x["r"][-1])
+                continue
             if yoy:
                 merge(f, h, {q: v for q, v in qyoy(D).items() if qkey(q) >= qkey(f"{(today.month + 2) // 3}Q{today.year % 100:02d}") - 3}, qkey, 60)
                 continue
-            p = HERE / "ext" / f
-            j = json.loads(p.read_text())
             x = next(x for x in j["x"] if x["h"] == h)
             R, S = dict(map(tuple, x["r"])), defaultdict(list)
             for (y, m, _), v in D.items():
                 S[f"{y}-{m:02d}"].append(v)
             for ym, v in S.items():
-                if len(v) >= 10 and ym >= f"{today.year - 1}-{today.month:02d}":
+                if len(v) >= 10 and (full or ym >= f"{today.year - 1}-{today.month:02d}"):
                     n = sum(v) / len(v) / x["m"]
+                    if full and ym < x["r"][0][0] and n < .1:      # 거의 안 쓰이던 때는 뺌
+                        continue
                     R[ym] = round(n) if n >= 9.95 else round(n, 1)
             r = [[k, R[k]] for k in sorted(R)]
-            if r != x["r"]:
-                x["r"] = r
+            if r != x["r"] or full:
+                x["r"], j["full"] = r, 1
                 p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
-                print("고침", f, h, r[-1])
+                print("고침", f, h, r[0], r[-1])
         except Exception as e:
             print("못 받음 npm", pkg, repr(e)[:150])
 
@@ -147,15 +177,13 @@ ADT = {"us-U.json": ("unity-levelplay-mediation", "ironsource-mediation"), "us-A
 def adtool():
     """유니티·앱러빈 광고 연결 도구: 주간 합계, 둘의 월별 일평균, 앱 제작 도구 전체(리액트 네이티브)와의 YoY 비교(npm 공개 집계)."""
     today, W = date.today(), {}
+    full = not all(json.loads((HERE / "ext" / f).read_text()).get("full") for f in ADT)
     for pkg in ("react-native", *(x for v in ADT.values() for x in v)):
-        W[pkg] = {}
-        for a, b in ((800, 401), (400, 1)):
-            u = f"https://api.npmjs.org/downloads/range/{today - timedelta(a)}:{today - timedelta(b)}/{pkg}"
-            W[pkg].update((x["day"], x["downloads"]) for x in json.loads(get(u))["downloads"])
-    adfill(W, today)
+        W[pkg] = npmdays(pkg, today, full)
+    adfill(W, today, full)
 
 
-def adfill(W, today):
+def adfill(W, today, full=False):
     ok = sorted(d for d, v in W["react-native"].items() if v)        # 전체가 0인 날은 집계가 아직 안 나온 날
     Y = {"all": {d: W["react-native"][d] for d in ok}}
     for f, v in ADT.items():
@@ -169,8 +197,11 @@ def adfill(W, today):
             w[(t + timedelta((2 - t.weekday()) % 7)).isoformat()].append(v)       # 목~수 7일, 끝나는 수요일로 적음
             m[d[:7]].append(v)
         wk[f] = {k: sum(v) for k, v in w.items() if len(v) == 7}
-        mo[f] = {k: round(sum(v) / len(v)) for k, v in m.items() if len(v) >= 10 and k >= f"{today.year - 1}-{today.month:02d}"}
-        yy[f] = {q: round(v) for q, v in qyoy({tuple(map(int, d.split("-"))): v for d, v in D.items()}).items() if qkey(q) >= qkey(lo) - 3}
+        mo[f] = {k: round(sum(v) / len(v)) for k, v in m.items() if len(v) >= 10 and (full or k >= f"{today.year - 1}-{today.month:02d}")}
+        yy[f] = {q: round(v) for q, v in qyoy({tuple(map(int, d.split("-"))): v for d, v in D.items()}).items() if full or qkey(q) >= qkey(lo) - 3}
+        if full:                              # 아직 아무도 안 쓰던 때(0)와 증가율이 튀는 첫 시기는 뺌
+            wk[f], mo[f] = ({k: n for k, n in Z.items() if k >= next((a for a in sorted(Z) if Z[a] >= 10), "")} for Z in (wk[f], mo[f]))
+            yy[f] = steady(yy[f])
     for f in ADT:
         o = next(x for x in ADT if x != f)
         p = HERE / "ext" / f
@@ -180,6 +211,13 @@ def adfill(W, today):
         for r, n in ((X["wk"]["r"], wk[f]), (X["mo"]["r"], mo[f]), (X["mo"]["v"]["r"], mo[o]), (X["yy"]["r"], yy[f]), (X["yy"]["v"]["r"], yy["all"])):
             R = dict(map(tuple, r)) | n
             r[:] = [[k, R[k]] for k in sorted(R, key=lambda k: (qkey(k), "") if "Q" in k else (0, k))]
+        if full:                              # 둘 다 있는 때부터
+            for k in ("mo", "yy"):
+                K = (lambda a: (qkey(a), "")) if k == "yy" else (lambda a: (0, a))
+                s = max((X[k]["r"][0][0], X[k]["v"]["r"][0][0]), key=K)
+                for o in (X[k], X[k]["v"]):
+                    o["r"] = [r for r in o["r"] if K(r[0]) >= K(s)]
+            j["full"] = 1
         if json.dumps(j) != old:
             p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
             print("고침", f, X["wk"]["r"][-1])
@@ -230,7 +268,7 @@ def hiring(name, C={}):
 
 def brazil(code):
     """브라질 중앙은행 시계열"""
-    return {f"{r['data'][6:]}-{r['data'][3:5]}": float(r["valor"]) for r in json.loads(get(f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados?formato=json&dataInicial=01/01/2020"))}
+    return {f"{r['data'][6:]}-{r['data'][3:5]}": float(r["valor"]) for r in json.loads(get(f"https://api.bcb.gov.br/dados/serie/bcdata.sgs.{code}/dados?formato=json&dataInicial=01/01/2016"))}
 
 
 def launches():
@@ -284,13 +322,13 @@ def quarter():
                     FD[code] = (hiring if kind == "H" else brazil)(code)
                 if code not in FD:
                     D = defaultdict(list)
-                    for a, v in list(csv.reader(io.StringIO(get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd=2020-01-01").decode())))[1:]:
+                    for a, v in list(csv.reader(io.StringIO(get(f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={code}&cosd=2016-01-01").decode())))[1:]:
                         if v and v != ".":
                             D[a[:7]].append(float(v))
                     FD[code] = {m: sum(v) / len(v) for m, v in D.items()}
                 for m, v in FD[code].items():
                     w = FD[code].get(f"{int(m[:4]) - 1}{m[4:]}")
-                    if w and m >= j.get("lo", "2021-01"):        # lo: 이 달부터만 그림
+                    if w and m >= j.get("lo", "2017-01"):        # lo: 이 달부터만 그림
                         j["mo"][m] = [round(v, 3), round(w, 3)]
         except Exception as e:
             print("못 받음", p.name, repr(e)[:150])
@@ -304,7 +342,7 @@ def quarter():
         R = rev.get(p.stem)
         if R:
             v = [[nm(8064 + i), round((R[i] / R[i - 4] - 1) * 100, 1)] for i in range(4, len(R)) if 8064 + i >= min(Q) and R[i] and R[i - 4]]
-            if len(v) >= len(x["v"]["r"]):
+            if len(v) >= len(x["v"]["r"]) and not j.get("kv"):        # kv: 회사 전체 매출이 아닌 선(수주 등)은 그대로
                 x["v"]["r"] = v
         if json.dumps(j) != old:
             p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
