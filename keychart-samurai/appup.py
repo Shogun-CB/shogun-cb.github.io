@@ -53,10 +53,13 @@ def reviews(a, cc, last):
     """last 뒤에 올라온 후기(애플은 나라마다 가까운 500개까지만 준다). 중간에 끊기면 None."""
     R = []
     for p in range(1, 11):
-        j = get(f"https://itunes.apple.com/{cc}/rss/customerreviews/page={p}/id={a}/sortby=mostrecent/json")
+        for u in ("page={p}/id={a}/sortby=mostrecent/json", "id={a}/page={p}/sortBy=mostRecent/json", "page={p}/id={a}/sortby=mostrecent/json?l=en&cc=" + cc):   # 애플이 가끔 한쪽 주소에만 빈 목록을 준다
+            j = get(f"https://itunes.apple.com/{cc}/rss/customerreviews/" + u.format(p=p, a=a))
+            E = [e for e in rows(j) if "im:rating" in e]
+            if E or p > 1:
+                break
         if j is None:
             return None
-        E = [e for e in rows(j) if "im:rating" in e]
         N = [(e["updated"]["label"], int(e["im:rating"]["label"])) for e in E]
         R += [x for x in N if x[0] > last]
         if len(N) < 40 or any(x[0] <= last for x in N):
@@ -81,7 +84,7 @@ def main():
         LK = {c: {r["trackId"]: r for r in (j or {}).get("results", []) if "trackId" in r} for c, j in zip(ids, ex.map(lambda c: get(f"https://itunes.apple.com/lookup?country={c}&id=" + ",".join(map(str, sorted(ids[c])))), ids))}
         T = [(k, a["id"], c) for k, v in A.items() for a in v for c in a["cc"][:4]]
         RV = dict(zip(T, ex.map(lambda t: reviews(t[1], t[2], D[t[0]].get(str(t[1]), {}).get("lr", {}).get(t[2], "")), T)))
-    print("순위 피드", sum(bool(x) for x in RK.values()), "/", len(need), " 후기", sum(v is not None for v in RV.values()), "/", len(T))
+    print("순위 피드", sum(bool(x) for x in RK.values()), "/", len(need), " 후기", sum(v is not None for v in RV.values()), "/", len(T), "새 후기", sum(len(v or []) for v in RV.values()))
     for k, v in A.items():
         for a in v:
             o = D[k].setdefault(str(a["id"]), {})
@@ -92,7 +95,7 @@ def main():
                 if (r := LK.get(c, {}).get(a["id"])) and r.get("userRatingCount"):
                     L = o.setdefault("rt", {}).setdefault(c, [])
                     if not L or (TODAY - date.fromisoformat(L[-1][0])).days >= 7:          # 주마다 한 칸
-                        L.append([TODAY.isoformat(), round(r["averageUserRating"], 2), r["userRatingCount"]])
+                        L.append([TODAY.isoformat(), round(r["averageUserRating"], 5), r["userRatingCount"]])
                 for t, s in RV.get((k, a["id"], c)) or []:
                     m = o.setdefault("st", {}).setdefault(c, {}).setdefault(t[:7], [0, 0, 0])
                     m[0] = round((m[0] * m[1] + s) / (m[1] + 1), 4)
