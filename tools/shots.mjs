@@ -21,9 +21,17 @@ const S = {
   screen: {url: E + 'Screening-Samurai/', ready: '#watch .wr', cut: '.wr',
     pc: {w: 1130, k: 1.6, r: SMALL, at: '#watch', pad: [6, 12]},             // 카드 두 줄이 되는 너비
     m: {w: 390, phone: 1, k: 1.85, r: PHONE, at: '#watch', pad: [2, 4]}},
-  key: {url: H + 'keychart-samurai/#jp-7806', ready: '#c1 svg rect', cut: '#c1 text,.src',
-    pc: {w: 900, k: 1.5, r: SMALL, at: 'section', pad: [0, 0]},
-    m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: 'section', pad: [0, 0]}},
+  // '분기 실적' 칸. 위의 칸은 접고, 이익률 선을 건너뛰어 제목 바로 아래에 매출 막대와 YoY 가 오게 한다
+  key: {url: H + 'keychart-samurai/#jp-7806', ready: 'section:has(h2:text-is("분기 실적")) svg rect', cut: '#shot0 svg text', prep: () => {
+      const s = [...document.querySelectorAll('section')].find(e => e.querySelector('h2')?.textContent.trim() === '분기 실적');
+      s.id = 'shot0'; for (let e = s; (e = e.previousElementSibling);) e.style.display = 'none';
+      const v = s.querySelector('svg'), b = v.getBoundingClientRect(), r = [...v.querySelectorAll('rect')].map(e => e.getBoundingClientRect()).filter(q => q.width > 4 && q.height > 20 && q.height < b.height * .6);
+      const y = Math.min(...r.map(q => q.top)) - 24;
+      v.querySelectorAll('text').forEach(e => { if (e.getBoundingClientRect().top < y) e.style.visibility = 'hidden'; });
+      v.style.marginTop = b.top - y + 'px'; v.parentNode.style.overflow = 'hidden';
+    },
+    pc: {w: 900, k: 1.5, r: SMALL, at: '#shot0', pad: [0, 0]},
+    m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '#shot0', pad: [0, 0]}},
   tech: {url: 'https://shogun-cb.github.io/tech-samurai/#lead', ready: 'table td', cut: 'tr',
     // 가장 최근 주가 맨 아래라, 오래된 주를 접어 최근 n주만 남긴다
     prep: n => {
@@ -61,7 +69,7 @@ const S = {
   consumer: {url: H + 'consumer-samurai/', ready: '.card svg path', cut: '.card svg text',
     pc: {w: 900, k: 1.5, r: SMALL, at: '.card h2', pad: [10, 18]},
     m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.card h2', pad: [8, 8]}},
-  hire: {url: H + 'hiring-samurai/', ready: '.c svg', cut: '.c',
+  hire: {url: H + 'hiring-samurai/#l', ready: '.c svg', cut: '.c', // 첫 탭이 업종별이라 상장 탭(#l)을 바로 연다
     pc: {w: 450, phone: 1, k: 1.9, r: SMALL, at: '.co', pad: [4, 8]},         // 맨 위 회사 둘을 크게
     m: {w: 440, phone: 1, k: 1.7, r: PHONE, at: '.co', pad: [4, 8]}},
   tw: {url: E + 'Taiwan-Samurai/', ready: '.cbox svg',

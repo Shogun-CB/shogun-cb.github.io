@@ -476,6 +476,10 @@ def cloud(d, raw):
                     i = s["names"].index(k) + 1
                     for p in s.get("pts") or []:
                         if p[i]: src[n].setdefault(cal(p[0]), p[i])
+    # 어닝사무라이 쪽에서 이미 낸 분기가 빠질 때가 있다(12/30 구글 4Q25·1Q26). 한 번 받은 분기는 이 사이트에 있던 값으로 채운다
+    for n, v in ((d.get("cloud") or {}).get("v") or {}).items():
+        for q, z in zip(d["cloud"]["x"], v):
+            if z is not None and n in src: src[n].setdefault(q, z * 1e6)
     t = table(src)
     A = raw.setdefault("azure", {})
     from live import filing
