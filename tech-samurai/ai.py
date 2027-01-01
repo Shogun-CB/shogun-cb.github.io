@@ -241,6 +241,12 @@ def epoch(d):
     # 데이터센터: 분기 말에 돌아가는 전력(설비 전체, MW). 오늘 뒤는 에포크의 공사 일정 추정
     own = {q["Name"]: re.split(r"\s*#|,", q["Owner"])[0].strip() for q in rows(E + "data_centers/data_centers.csv")}
     KO = {"Google": "구글", "Meta": "메타", "Microsoft": "마이크로소프트", "Amazon": "아마존", "Oracle": "오라클", "CoreWeave": "코어위브", "SpaceXAI": "스페이스X"}
+
+    def who(n):
+        """소유 회사 이름. 스페이스X 는 xAI 를 합친 회사라 표기가 자주 바뀐다(26년 12월 31일에 바뀌어 0 으로 나온 적이 있음)"""
+        o = own.get(n, "")
+        if re.search(r"space\s*x|\bx\.?ai\b", o, re.I) or (o not in KO and re.search(r"colossus|\bxai\b", n, re.I)): return "스페이스X"
+        return KO.get(o, "기타")
     s = collections.defaultdict(list)
     for q in rows(E + "data_centers/data_center_timelines.csv"):
         if q["Power (MW)"] and q["Date"]: s[q["Data center"]].append((q["Date"], float(q["Power (MW)"])))
@@ -253,10 +259,17 @@ def epoch(d):
             c = collections.Counter()
             for n, v in s.items():
                 p = [a for a in sorted(v) if a[0] <= e]
-                if p: c[KO.get(own.get(n, ""), "기타")] += p[-1][1]
+                if p: c[who(n)] += p[-1][1]
             qs.append("%dQ%02d" % (k, y % 100)); tot.append(round(sum(c.values())))
             for n in by: by[n].append(round(c[n]))
     fc = next(i for i, q in enumerate(qs) if (int(q[2:]) + 2000, int(q[0])) == (NOW.year, (NOW.month + 2) // 3))
+    # 회사 이름 표기가 바뀌면 그 회사 몫이 기타로 넘어간다. 이번 분기 값이 전의 절반 밑이면 멈추고 전 값을 둔다
+    was = d.get("dc")
+    if was and qs[fc] in was["x"]:
+        j = was["x"].index(qs[fc])
+        for n, v in was["v"].items():
+            if n != "기타" and v[j] and by.get(n, [0] * len(qs))[fc] < v[j] / 2:
+                raise RuntimeError("데이터센터 %s: %d → %d MW, 회사 이름 표기가 바뀐 듯" % (n, v[j], by.get(n, [0] * len(qs))[fc]))
     t["dc"] = {"x": qs, "fc": fc, "all": tot, "v": by, "n": len(s)}
 
     # 칩: 분기 판매량(H100 환산, 만 개). 아직 덜 모인 분기는 뺀다
