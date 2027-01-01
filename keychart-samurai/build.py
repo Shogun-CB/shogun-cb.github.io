@@ -93,6 +93,34 @@ def day_move(P, d):
     return (P[i][1] / P[i - 1][1] - 1) * 100 if i and P[i - 1][1] else None
 
 
+DIGCC = dict(us="미국", jp="일본", kr="한국", gb="영국", ca="캐나다", au="호주", de="독일", fr="프랑스", it="이탈리아", es="스페인", mx="멕시코", br="브라질", tw="대만", hk="홍콩", cn="중국", ph="필리핀", id="인도네시아", th="태국", vn="베트남", my="말레이시아", sg="싱가포르", sa="사우디", ae="아랍에미리트", tr="튀르키예", ie="아일랜드", at="오스트리아", ch="스위스", se="스웨덴", no="노르웨이", fi="핀란드", nl="네덜란드", pl="폴란드", nz="뉴질랜드", co="콜롬비아", ar="아르헨티나", cl="칠레", pe="페루", **{"in": "인도"})
+
+
+def dig(k):
+    """소셜 트렌드, 고객의 목소리, 숫자 다시 보기, 현장 반응, 경영진 약속(dig/회사.json). 앱 순위와 별점(app/회사.json, appup.py)은 여기서 붙여 날마다 새로워진다."""
+    w, a = read_json("dig/" + k.replace(":", "-") + ".json", None), read_json("app/" + k.replace(":", "-") + ".json", {})
+    if not w:
+        return None
+    w = {x: v for x, v in w.items() if x in ("soc", "voc", "dbt", "ppl", "prm")}
+    for p in reversed(w and read_json("dig/" + k.replace(":", "-") + ".json", {}).get("app", [])):
+        o = a.get(str(p["id"]), {})
+        for ch, nm in (("free", "다운로드"), ("grossing", "매출")):
+            D = [x for c in p["cc"] if (x := o.get("rk", {}).get(c, {}).get(ch)) and sum(v is not None for v in x["v"]) >= 7]
+            R = sorted(([DIGCC.get(c, c), x["v"][-120:]] for c in p["cc"] if (x := o.get("rk", {}).get(c, {}).get(ch)) and sum(v is not None for v in x["v"][-120:]) >= 7), key=lambda r: min(v for v in r[1] if v is not None))[:8]
+            if R and "soc" in w:
+                d1 = max(x["d"] for x in D)
+                d0 = (date.fromisoformat(d1) - timedelta(days=max(len(r[1]) for r in R) - 1)).isoformat()
+                f = lambda d: f"{d[2:4]}년 {int(d[5:7])}월 {int(d[8:])}일"
+                w["soc"]["x"].append({"f": "rk", "t": f"{p['n']} 아이폰 앱 {nm} 순위, {f(d0)} → {f(d1)}", "r": R})
+        S = {c: {m: v for m, v in o.get("st", {}).get(c, {}).items() if v[1] >= 20} for c in p["cc"]}
+        S = sorted(((c, v) for c, v in S.items() if len(v) >= 4), key=lambda q: -len(q[1]))[:3]
+        if S:
+            M = sorted({m for _, v in S for m in v})
+            M = [f"{i // 12}-{i % 12 + 1:02d}" for i in range(int(M[0][:4]) * 12 + int(M[0][5:]) - 1, int(M[-1][:4]) * 12 + int(M[-1][5:]))]
+            w.setdefault("voc", {"h": p["n"] + " 앱 별점", "x": []})["x"].insert(0, {"f": "l", "t": p["n"] + " 아이폰 앱 후기의 월평균 별점", "u": "5점 만점", "p": 1, "x": M, "L": [[DIGCC.get(c, c), [v.get(m, [None])[0] for m in M]] for c, v in S]})
+    return w
+
+
 def issue(k):
     """최근 이슈(issue/회사.json). 그날 주가와 주가 차트는 여기서 채워 날마다 새로워진다."""
     w, P = read_json("issue/" + k.replace(":", "-") + ".json", None), px_days(k)
@@ -941,6 +969,8 @@ def company(c, d, px, inv, names, capex, today, old=None):
             out["deep"]["tone"] = {x: v for x, v in json.loads((HERE / f"tone/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo")}
         if (HERE / f"call/{k.replace(':', '-')}.json").exists():   # 최근 컨콜 핵심 발언, 다음에 확인할 기대와 걱정
             out["deep"]["call"] = {x: v for x, v in json.loads((HERE / f"call/{k.replace(':', '-')}.json").read_text(encoding="utf-8")).items() if x not in ("src", "memo")}
+        if (w := dig(k)):                  # 깊이 보기에 붙는 다섯 꼭지
+            out["deep"]["dig"] = w
         if (w := issue(k)):                # 최근 이슈
             out["deep"]["issue"] = w
         if (HERE / f"mk1/{k.replace(':', '-')}.json").exists():   # 시장이 보는 지표 하나와 그 10년
