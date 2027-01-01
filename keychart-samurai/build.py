@@ -101,6 +101,14 @@ def dig(k):
     w, a = read_json("dig/" + k.replace(":", "-") + ".json", None), read_json("app/" + k.replace(":", "-") + ".json", {})
     if not w:
         return None
+    try:
+        import dig as D0
+        bad = D0.check(k.replace(":", "-"))
+    except Exception as x:
+        bad = [str(x)]
+    if bad:  # 쓰다 만 파일이 화면을 깨지 않게 뺀다
+        print("dig 뺌", k, bad[0])
+        return None
     w = {x: v for x, v in w.items() if x in ("soc", "voc", "dbt", "ppl", "prm")}
     for p in reversed(w and read_json("dig/" + k.replace(":", "-") + ".json", {}).get("app", [])):
         o = a.get(str(p["id"]), {})
