@@ -1,0 +1,137 @@
+{
+ "h": "제약사 기록을 맡는 회사가 되는 조건",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "일반 문서 보관",
+   "d": "문서를 저장하고 결재하는 기능만이라면 대체할 곳이 많음",
+   "g": {
+    "t": "gr",
+    "s": [
+     "마이크로소프트",
+     "박스",
+     "오픈텍스트",
+     "자체 개발"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "허가 기준에 맞춘 기록",
+   "d": "나라마다 다른 규제를 반영하고 고친 흔적을 모두 보관해야 함",
+   "g": {
+    "t": "sv",
+    "h": 176,
+    "g": "<text x='110' y='30' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='middle'>시험</text><rect x='20' y='44' width='180' height='50' fill='#161d25' stroke='#5B9BD5' stroke-width='3'/><text x='110' y='77' fill='#5B9BD5' font-size='22' font-weight='800' text-anchor='middle'>환자·병원</text><text x='300' y='30' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='middle'>허가</text><rect x='210' y='44' width='180' height='50' fill='#2e2a18' stroke='#FFCB05' stroke-width='3'/><text x='300' y='77' fill='#FFCB05' font-size='22' font-weight='800' text-anchor='middle'>규제 기관</text><text x='490' y='30' fill='#8A97A3' font-size='22' font-weight='800' text-anchor='middle'>판매</text><rect x='400' y='44' width='180' height='50' fill='#161d25' stroke='#6FB59A' stroke-width='3'/><text x='490' y='77' fill='#6FB59A' font-size='22' font-weight='800' text-anchor='middle'>의사 방문</text><path d='M110 94V118M300 94V118M490 94V118' stroke='#8A97A3' stroke-width='3'/><rect x='20' y='118' width='560' height='50' fill='#161d25' stroke='#fff' stroke-width='2'/><text x='300' y='151' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>한 기반에 이어진 기록, 볼트</text>"
+   }
+  },
+  {
+   "t": "교체 비용",
+   "c": "g",
+   "n": "검증까지 몇 해",
+   "d": "새 프로그램도 규제 기준에 맞는지 하나씩 시험해야 함",
+   "g": {
+    "t": "st",
+    "s": [
+     "옛 자료 옮기기",
+     "규제 기준 검증",
+     "직원 교육",
+     "나라별 전환"
+    ]
+   }
+  },
+  {
+   "t": "규모",
+   "c": "b",
+   "n": "고객 수",
+   "d": "1월 말 기준 1,552곳이 같은 기반을 사용",
+   "g": {
+    "t": "br",
+    "h": "1월 말 고객 (곳)",
+    "r": [
+     [
+      "2018",
+      625,
+      "625",
+      "x"
+     ],
+     [
+      "2020",
+      861,
+      "861",
+      "b"
+     ],
+     [
+      "2026",
+      1552,
+      "1,552",
+      "y"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "영업용 CRM",
+   "d": "세일즈포스가 20위 제약사 6곳을 가져가며 직접 경쟁",
+   "g": {
+    "t": "fw",
+    "s": [
+     "세일즈포스|기반 계약 종료",
+     "제약용 제품|직접 출시",
+     "!20위 중 6곳 이탈"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "비바 연 매출과 비교 기준",
+   "u": "bil USD",
+   "v": [
+    [
+     2023,
+     2.36
+    ],
+    [
+     2024,
+     2.75
+    ],
+    [
+     2025,
+     3.2
+    ],
+    [
+     2026,
+     3.72,
+     1
+    ]
+   ],
+   "to": 2032,
+   "gr": [
+    14,
+    9
+   ],
+   "ref": [
+    [
+     6.0,
+     "회사 2030년 목표",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1393052/000139305226000007/veev-20260131q426xex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1393052/000115752318000424/a51765017ex99_1.htm",
+  "https://www.sec.gov/Archives/edgar/data/1393052/000162828020002768/veev-2020q4xexx991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1393052/000119312513400469/d541293d424b4.htm"
+ ],
+ "memo": "가로 14%, 9%는 직접 가정. 연 매출은 1월 결산을 앞 해로 적음. 목표는 2030년 안에 연환산으로 닿는 매출"
+}

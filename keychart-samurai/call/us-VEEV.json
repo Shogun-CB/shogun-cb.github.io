@@ -1,0 +1,107 @@
+{
+ "h": "팔콘은 기대보다 빠르고 연구개발 구독은 교대 중",
+ "say": [
+  {
+   "k": "팔콘, 생각보다 빠름",
+   "q": "팔콘은 생각보다 빠르게 진행 중이고, 제품도 예상보다 빨리 무르익음",
+   "w": "대표 피터 개스너",
+   "d": "2026-12-03",
+   "u": 1,
+   "g": {
+    "t": "조정 OPM (%)",
+    "f": "l",
+    "s": "aop",
+    "a": "1Q24"
+   }
+  },
+  {
+   "k": "세일즈포스는 고전",
+   "q": "세일즈포스는 계속 어려움을 겪고, 진행하는 일들이 늦어지는 중",
+   "w": "비바 경영진, 되찾기 질문에 답",
+   "d": "2026-12-03",
+   "u": 1,
+   "g": {
+    "t": "상업 구독 매출 (mil USD)",
+    "f": "b",
+    "s": "co",
+    "a": "1Q24",
+    "m": 1000000
+   }
+  },
+  {
+   "k": "연구개발 성장의 교대",
+   "q": "성장이 성숙한 제품에서 아주 큰 새 제품으로 옮겨 가며 증가율이 조금 달라짐",
+   "w": "재무책임자 브라이언 밴 와게너",
+   "d": "2026-03-04",
+   "u": 0,
+   "g": {
+    "t": "연구개발·품질 구독 매출 (mil USD)",
+    "f": "b",
+    "s": "rd",
+    "a": "1Q24",
+    "m": 1000000
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2026-06-01",
+   8,
+   "팔콘 계약"
+  ],
+  [
+   "2026-08-27",
+   15,
+   "2분기 실적"
+  ],
+  [
+   "2026-12-04",
+   3,
+   "3분기 실적"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-03",
+   "28.1 결산 첫 전망",
+   [
+    "매출 증가율",
+    "12% 넘음"
+   ],
+   [
+    "10% 안팎",
+    "보수적 전망"
+   ]
+  ],
+  [
+   "2027 하반기",
+   "팔콘 유료 계약",
+   [
+    "매출 규모",
+    "첫 설명"
+   ],
+   [
+    "시험 단계",
+    "계속"
+   ]
+  ],
+  [
+   "2027 하반기",
+   "6곳 되찾기",
+   [
+    "세일즈포스에서",
+    "돌아옴"
+   ],
+   [
+    "되찾은 곳",
+    "없음"
+   ]
+  ]
+ ],
+ "src": [
+  "StockNow 224705 비바시스템즈 3Q26 컨콜",
+  "StockNow 64962 비바시스템즈 4Q25 컨콜",
+  "https://www.sec.gov/Archives/edgar/data/1393052/000139305226000046/veev-20261031xex991.htm"
+ ],
+ "memo": "Falcon is going faster than we thought, right? The product is maturing faster than we thought. / Salesforce is continuing to struggle. We continue to hear that. Their projects are delayed. / In R&D, you know, you'll see that the growth rate shifts a bit, and that's really driven by the shift from growth coming from our mature products like eTMF to the really big new products like RTSM and EDC and Safety and LIMS."
+}

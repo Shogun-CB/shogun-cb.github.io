@@ -1,0 +1,36 @@
+{
+ "h": "26년 설비투자 전망, 세 번 상향",
+ "x": [
+  {
+   "k": "bars",
+   "h": "26년 설비투자 전망",
+   "un": "bil USD",
+   "r": [
+    [
+     "26년 1월",
+     125
+    ],
+    [
+     "26년 4월",
+     135
+    ],
+    [
+     "26년 7월",
+     138
+    ],
+    [
+     "26년 10월",
+     140
+    ]
+   ],
+   "nt": "범위 가운데 값. 7월과 10월은 아래쪽 끝만 상향",
+   "s": "실적 발표 4회"
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003832/meta-12312025xexhibit991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1326801/000162828026028364/meta-03312026xexhibit991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1326801/000162828026050596/meta-06302026xexhibit991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066700/meta-09302026xexhibit991.htm"
+ ]
+}

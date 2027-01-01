@@ -1,0 +1,109 @@
+{
+ "h": "금액은 늘지만 이익률과 점유율은 하락",
+ "say": [
+  {
+   "k": "비율보다 금액",
+   "q": "은행에 넣는 것은 달러지 퍼센트가 아님",
+   "w": "대표 힐튼 슐로스버그",
+   "d": "2026-11-05",
+   "r": 0,
+   "u": 1,
+   "g": {
+    "t": "매출총이익 (mil USD)",
+    "f": "b",
+    "s": "gpd",
+    "a": "1Q24"
+   }
+  },
+  {
+   "k": "해외가 낮추는 GPM",
+   "q": "해외가 커질수록 전체 매출총이익률은 내려감",
+   "w": "대표 힐튼 슐로스버그",
+   "d": "2026-11-05",
+   "r": 0,
+   "u": 0,
+   "g": {
+    "t": "GPM (%)",
+    "f": "l",
+    "s": "gm",
+    "a": "1Q23"
+   }
+  },
+  {
+   "k": "미국은 다시 회복",
+   "q": "늦여름에 조금 느려졌다가 다시 15% 넘게 성장",
+   "w": "당시 아메리카 대표 롭 게링",
+   "d": "2026-11-05",
+   "r": 0,
+   "u": 1,
+   "g": {
+    "t": "미국 에너지 음료 소매 YoY (%)",
+    "f": "l",
+    "s": "mk",
+    "a": "1Q23"
+   }
+  }
+ ],
+ "pa": [
+  [
+   "2025-11-07",
+   5,
+   "매출 17% 증가"
+  ],
+  [
+   "2026-05-08",
+   14,
+   "매출 27% 증가"
+  ],
+  [
+   "2026-11-06",
+   -4,
+   "GPM 하락"
+  ]
+ ],
+ "ro": [
+  [
+   "2027-02-25",
+   "4분기 실적과 1월 매출",
+   [
+    "1월 매출",
+    "15% 넘게 증가"
+   ],
+   [
+    "GPM이",
+    "54% 아래로 하락"
+   ]
+  ],
+  [
+   "2027-03",
+   "단백질 음료 출시",
+   [
+    "새 고객이",
+    "미국 점유율에 추가"
+   ],
+   [
+    "기존 제품의",
+    "진열 칸을 대체"
+   ]
+  ],
+  [
+   "2027-05 초",
+   "1분기 실적과 알루미늄",
+   [
+    "원가 상승이",
+    "1분기로 끝남"
+   ],
+   [
+    "비교 기준 27%에",
+    "한 자릿수 성장"
+   ]
+  ]
+ ],
+ "src": [
+  "InvestingWiki 어닝콜 221183",
+  "https://www.sec.gov/Archives/edgar/data/865752/000110465926123387/tm2629095d1_ex99-1.htm",
+  "https://www.sec.gov/Archives/edgar/data/865752/000110465926123387/tm2629095d1_ex99-2.htm",
+  "https://stockstory.org/us/stocks/nasdaq/mnst/news/why-up-down/why-monster-mnst-shares-are-trading-lower-today"
+ ],
+ "memo": "we bank dollars, we do not bank percentages. / at the end of the day, as we grow internationally, margins, percentages are going to be a drag on the overall company gross profit / a little slowing at the end of the summer versus our traditional trends, but it has bounced back. Even in the most recent weeks, on scanner data we are looking at, it is over 15% growth."
+}

@@ -1,0 +1,189 @@
+{
+ "h": "음료는 쉽게 만들지만 배송과 진열대가 막는 시장",
+ "z": [
+  {
+   "t": "장벽 없음",
+   "c": "x",
+   "n": "음료 제조",
+   "d": "캔에 담는 일은 외부 공장에 맡길 수 있어 새 상표가 계속 등장",
+   "g": {
+    "t": "fw",
+    "s": [
+     "맛 개발|향료 회사",
+     "외부 공장|캔 충전",
+     "출시|새 상표"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "코카콜라 배송망",
+   "d": "15년 지분 투자와 함께 맺은 장기 유통, 지분 21%",
+   "g": {
+    "t": "sv",
+    "h": 206,
+    "g": "<text x='150' y='26' fill='#fff' font-size='23' font-weight='800' text-anchor='middle'>새 상표</text><text x='452' y='26' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>몬스터</text><rect x='10' y='42' width='80' height='34' fill='#8A97A3'/><text x='50' y='67' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>캔</text><path d='M92 59L136 59' stroke='#8A97A3' stroke-width='3' stroke-dasharray='6 5'/><rect x='140' y='42' width='150' height='34' fill='none' stroke='#8A97A3' stroke-width='3'/><text x='215' y='67' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>지역 유통 1</text><path d='M92 59L136 105' stroke='#8A97A3' stroke-width='3' stroke-dasharray='6 5'/><rect x='140' y='88' width='150' height='34' fill='none' stroke='#8A97A3' stroke-width='3'/><text x='215' y='113' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>지역 유통 2</text><path d='M92 59L136 151' stroke='#8A97A3' stroke-width='3' stroke-dasharray='6 5'/><rect x='140' y='134' width='150' height='34' fill='none' stroke='#8A97A3' stroke-width='3'/><text x='215' y='159' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>지역 유통 3</text><rect x='322' y='88' width='64' height='34' fill='#FFCB05'/><text x='354' y='113' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>캔</text><path d='M388 105L404 105' stroke='#FFCB05' stroke-width='4'/><rect x='408' y='58' width='92' height='94' fill='#ED7D31'/><text x='454' y='98' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>코카</text><text x='454' y='126' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>콜라</text><path d='M500 105L514 59' stroke='#FFCB05' stroke-width='3'/><rect x='516' y='42' width='78' height='34' fill='none' stroke='#FFCB05' stroke-width='3'/><text x='555' y='67' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>편의점</text><path d='M500 105L514 105' stroke='#FFCB05' stroke-width='3'/><rect x='516' y='88' width='78' height='34' fill='none' stroke='#FFCB05' stroke-width='3'/><text x='555' y='113' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>마트</text><path d='M500 105L514 151' stroke='#FFCB05' stroke-width='3'/><rect x='516' y='134' width='78' height='34' fill='none' stroke='#FFCB05' stroke-width='3'/><text x='555' y='159' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>식당</text><text x='150' y='196' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>지역마다 따로 계약</text><text x='452' y='196' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>이미 도는 트럭에 추가</text>"
+   },
+   "k": 1
+  },
+  {
+   "t": "높은 장벽",
+   "c": "g",
+   "n": "나라마다 다른 허가",
+   "d": "카페인·표시 규제가 제각각. 인도는 26년 표시를 금지",
+   "g": {
+    "t": "fw",
+    "s": [
+     "성분·표시 심사",
+     "현지 병입 회사",
+     "!158개국 판매|상표 21,600건"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "냉장고 자리",
+   "d": "편의점 냉장고 칸은 한정, 잘 팔리는 상표가 먼저 차지",
+   "g": {
+    "t": "ph",
+    "s": [
+     [
+      "MNST-cooler",
+      "몬스터 전용 냉장고",
+      1
+     ],
+     [
+      "MNST-fridge",
+      "에너지 음료 매대"
+     ]
+    ]
+   }
+  },
+  {
+   "t": "낮은 장벽",
+   "c": "b",
+   "n": "고객의 입맛",
+   "d": "값이 비슷해 다음 캔은 다른 상표로 바꾸기 쉬움",
+   "g": {
+    "t": "ln",
+    "h": "알라니누 미국 편의점 점유율 (%)",
+    "u": "",
+    "x": [
+     "25년 7월",
+     "10월",
+     "26년 2월",
+     "4월",
+     "7월",
+     "10월"
+    ],
+    "L": [
+     [
+      "알라니누",
+      [
+       3.1,
+       3.3,
+       4.3,
+       5.3,
+       5.1,
+       5.4
+      ],
+      "b"
+     ]
+    ],
+    "z": 1
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "해외 매출 비중",
+   "u": "%",
+   "k": "line",
+   "lo": 0,
+   "x": [
+    "2015",
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026"
+   ],
+   "L": [
+    [
+     "해외",
+     [
+      23,
+      24,
+      27,
+      29,
+      32,
+      33,
+      37,
+      37,
+      38,
+      40,
+      41,
+      46
+     ]
+    ]
+   ],
+   "s": "코카콜라 유통을 시작한 2015년부터. 2026은 9월까지 누계"
+  },
+  {
+   "t": "ch",
+   "h": "세계 에너지 음료 소매 시장",
+   "u": "bil USD",
+   "k": "bar",
+   "lo": 0,
+   "x": [
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025",
+    "2026",
+    "2027",
+    "2028",
+    "2029",
+    "2030"
+   ],
+   "L": [
+    [
+     "소매 판매액",
+     [
+      69,
+      80,
+      88,
+      101,
+      111,
+      128,
+      141,
+      154,
+      167,
+      180,
+      193
+     ]
+    ]
+   ],
+   "s": "26년부터 조사기관 글로벌데이터 예상. 소비자가 낸 금액이라 회사 매출보다 큼"
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/865752/000110465926020831/mnst-20251231x10k.htm",
+  "https://www.sec.gov/Archives/edgar/data/865752/000110465926133389/tm2630870d1_ex99-1.htm",
+  "https://www.sec.gov/Archives/edgar/data/865752/000110465926123387/tm2629095d1_ex99-2.htm",
+  "https://investors.coca-colacompany.com/news-events/press-releases/detail/766/the-coca-cola-company-and-monster-beverage-corporation-close-on-previously-announced-strategic-partnership",
+  "몬스터 3Q26 컨퍼런스콜 2026-11-05"
+ ],
+ "memo": "새 상표 그림은 구조를 단순하게 그린 것. 셀시어스는 펩시, 고스트는 큐리그닥터페퍼 유통망을 쓰므로 배송망 장벽은 작은 상표에만 강함."
+}

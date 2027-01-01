@@ -1,0 +1,210 @@
+{
+ "h": "새 앱이 메타의 광고를 가져오기 어려운 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "짧은 동영상",
+   "d": "친구 관계 없이 추천만으로 모이는 앱은 틱톡처럼 새로 성장 가능",
+   "g": {
+    "t": "fw",
+    "s": [
+     "앱 설치",
+     "추천 동영상 시청",
+     "!친구 없이도 오래 사용"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "k": 1,
+   "c": "o",
+   "n": "36억 명의 연락망",
+   "d": "메신저는 상대방도 함께 옮겨야 해서 기능이 좋아도 바꾸기 어려움",
+   "g": {
+    "t": "sv",
+    "h": 196,
+    "g": "<text x='130' y='22' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>메타</text><path d='M70 60L150 36' stroke='#FFCB05' stroke-width='3'/><path d='M70 60L120 110' stroke='#FFCB05' stroke-width='3'/><path d='M150 36L120 110' stroke='#FFCB05' stroke-width='3'/><path d='M150 36L210 82' stroke='#FFCB05' stroke-width='3'/><path d='M120 110L210 82' stroke='#FFCB05' stroke-width='3'/><path d='M120 110L190 142' stroke='#FFCB05' stroke-width='3'/><path d='M210 82L190 142' stroke='#FFCB05' stroke-width='3'/><path d='M70 60L50 130' stroke='#FFCB05' stroke-width='3'/><path d='M120 110L50 130' stroke='#FFCB05' stroke-width='3'/><circle cx='70' cy='60' r='13' fill='#FFCB05'/><circle cx='150' cy='36' r='13' fill='#FFCB05'/><circle cx='120' cy='110' r='13' fill='#FFCB05'/><circle cx='210' cy='82' r='13' fill='#FFCB05'/><circle cx='190' cy='142' r='13' fill='#FFCB05'/><circle cx='50' cy='130' r='13' fill='#FFCB05'/><text x='130' y='186' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>친구가 이미 있음</text><path d='M262 88h60m-14-12l14 12-14 12' stroke='#8A97A3' stroke-width='4' fill='none'/><path d='M276 72l28 32m0-32l-28 32' stroke='#ED7D31' stroke-width='5'/><text x='460' y='22' fill='#5B9BD5' font-size='23' font-weight='800' text-anchor='middle'>새 메신저</text><circle cx='400' cy='60' r='13' fill='none' stroke='#5B9BD5' stroke-width='3' stroke-dasharray='4 4'/><circle cx='480' cy='36' r='13' fill='none' stroke='#5B9BD5' stroke-width='3' stroke-dasharray='4 4'/><circle cx='450' cy='110' r='13' fill='#5B9BD5' stroke='#5B9BD5' stroke-width='3'/><circle cx='540' cy='82' r='13' fill='none' stroke='#5B9BD5' stroke-width='3' stroke-dasharray='4 4'/><circle cx='520' cy='142' r='13' fill='none' stroke='#5B9BD5' stroke-width='3' stroke-dasharray='4 4'/><circle cx='380' cy='130' r='13' fill='none' stroke='#5B9BD5' stroke-width='3' stroke-dasharray='4 4'/><text x='460' y='186' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>혼자 오면 대화 상대 없음</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "y",
+   "n": "구매 결과로 배우는 광고",
+   "d": "광고주가 보내 주는 구매 기록이 쌓일수록 다음 광고의 적중률 상승",
+   "g": {
+    "t": "cy",
+    "s": [
+     "광고 노출",
+     "구매 기록 수신",
+     "!모델 학습",
+     "더 비싼 입찰"
+    ]
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "b",
+   "n": "데이터센터에 쓰는 돈",
+   "d": "추천 모델을 돌릴 서버와 건물에 25년 한 해 72 bil USD 지출",
+   "g": {
+    "t": "ln",
+    "h": "설비투자, 메타",
+    "u": "bil USD",
+    "x": [
+     2019,
+     2020,
+     2021,
+     2022,
+     2023,
+     2024,
+     2025
+    ],
+    "L": [
+     [
+      "메타",
+      [
+       16,
+       16,
+       19,
+       32,
+       28,
+       39,
+       72
+      ],
+      "b"
+     ]
+    ],
+    "z": 1
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "p",
+   "n": "청소년 이용과 추천",
+   "d": "소송 합의와 재판 결과에 따라 청소년 기능과 추천 방식 제한",
+   "g": {
+    "t": "tl",
+    "p": [
+     [
+      2026.2,
+      "26년 3월",
+      "배심 평결"
+     ],
+     [
+      2026.65,
+      "26년 8월",
+      "주 검찰 합의",
+      1
+     ],
+     [
+      2027.12,
+      "27년 2월",
+      "교육청 재판"
+     ]
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "ch",
+   "h": "연구개발비, 메타",
+   "u": "bil USD",
+   "k": "bar",
+   "lo": 0,
+   "x": [
+    "2016",
+    "2017",
+    "2018",
+    "2019",
+    "2020",
+    "2021",
+    "2022",
+    "2023",
+    "2024",
+    "2025"
+   ],
+   "L": [
+    [
+     "메타",
+     [
+      5.9,
+      7.8,
+      10,
+      14,
+      18,
+      25,
+      35,
+      38,
+      44,
+      57
+     ]
+    ]
+   ],
+   "s": "추천·광고 모델, AI, 안경 개발비"
+  },
+  {
+   "t": "rw",
+   "h": "메타 광고 매출과 세계 광고 시장",
+   "u": "bil USD",
+   "v": [
+    [
+     2017,
+     40
+    ],
+    [
+     2018,
+     55
+    ],
+    [
+     2019,
+     70
+    ],
+    [
+     2020,
+     84
+    ],
+    [
+     2021,
+     115
+    ],
+    [
+     2022,
+     114
+    ],
+    [
+     2023,
+     132
+    ],
+    [
+     2024,
+     161
+    ],
+    [
+     2025,
+     196
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    20,
+    12
+   ],
+   "ref": [
+    [
+     1314,
+     "26년 세계 광고",
+     "y"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003942/meta-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1326801/000162828026066773/meta-20260930.htm",
+  "https://www.sec.gov/Archives/edgar/data/1326801/000162828026003832/meta-12312025xexhibit991.htm",
+  "https://data.sec.gov/api/xbrl/companyfacts/CIK0001326801.json"
+ ],
+ "memo": "세계 광고 시장 1,314 bil USD 는 구글 화면과 같은 더블유피피미디어 26년 추정(검색 결과로 확인한 값)."
+}
