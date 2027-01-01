@@ -1,0 +1,131 @@
+{
+ "h": "반년 72% 상승, 클라우드 성장 가속이 출발점",
+ "d": "2026-12-31",
+ "x": [
+  {
+   "k": "4월 저점에서 두 배",
+   "q": "7월 실적 다음 날 21% 상승. 10월에는 26년 말 RPO 증가 전망도 19%에서 21%로 상향",
+   "d": "2026-10-27",
+   "e": "2026-10-28",
+   "u": 1,
+   "g": {
+    "t": "주가 (USD)",
+    "f": "p",
+    "a": "2026-01-02",
+    "k": [
+     [
+      "2026-04-09",
+      "앤트로픽"
+     ],
+     [
+      "2026-07-29",
+      "2분기 실적"
+     ]
+    ]
+   }
+  },
+  {
+   "k": "창고·운송 함께 계약",
+   "q": "네덜란드 도매상 렌자가 두 제품을 한 번에 선택. 회사 설문에서 시스템이 모두 연결된 곳은 25%",
+   "d": "2026-12-15",
+   "u": 1,
+   "g": {
+    "t": "",
+    "f": "w",
+    "w": "br",
+    "h": "공급망 책임자 1,545명 응답 (%)",
+    "r": [
+     [
+      "돌발 상황 대응이 어려움",
+      80,
+      "80",
+      "y"
+     ],
+     [
+      "자료 품질이 AI의 걸림돌",
+      43,
+      "43",
+      "b"
+     ],
+     [
+      "나뉜 시스템이 걸림돌",
+      40,
+      "40",
+      "b"
+     ],
+     [
+      "시스템이 모두 연결됨",
+      25,
+      "25",
+      "b"
+     ]
+    ]
+   }
+  },
+  {
+   "k": "판매비 48% 증가",
+   "q": "판매 전담 인력을 늘려 3분기 판매비가 1년 새 48% 증가. 계약이 늘지 않으면 이익률 부담",
+   "d": "2026-10-27",
+   "u": 0,
+   "g": {
+    "t": "판매비 (mil USD)",
+    "f": "b",
+    "y": [
+     [
+      "1Q24",
+      20
+     ],
+     [
+      "2Q24",
+      19
+     ],
+     [
+      "3Q24",
+      17
+     ],
+     [
+      "4Q24",
+      20
+     ],
+     [
+      "1Q25",
+      21
+     ],
+     [
+      "2Q25",
+      20
+     ],
+     [
+      "3Q25",
+      18
+     ],
+     [
+      "4Q25",
+      22
+     ],
+     [
+      "1Q26",
+      28
+     ],
+     [
+      "2Q26",
+      31
+     ],
+     [
+      "3Q26",
+      27
+     ]
+    ]
+   }
+  }
+ ],
+ "src": [
+  "https://stockstory.org/us/stocks/nasdaq/manh/news/why-up-down/why-manhattan-associates-manh-stock-is-up-today",
+  "https://www.freightwaves.com/news/improved-forecast-for-manhattan-associates-in-2026-helps-lift-battered-stock-price",
+  "https://www.sec.gov/Archives/edgar/data/1056696/000119312526434178/manh-ex99_1.htm",
+  "https://www.sec.gov/Archives/edgar/data/1056696/000119312526320952/manh-ex99_1.htm",
+  "https://via.tt.se/pressmeddelande/4688097/from-warehouse-to-wheels-rensa-selects-manhattan-to-unify-supply-chain-execution?publisherId=259167",
+  "https://www.dcvelocity.com/technology/artificial-intelligence/manhattan-assocs-fragmented-supply-chains-are-capping-what-ai-can-deliver",
+  "StockNow 218526 맨해튼어소시에이츠 3Q26 컨콜, 171220 2Q26 컨콜"
+ ]
+}

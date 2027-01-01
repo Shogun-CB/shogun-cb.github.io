@@ -1,0 +1,143 @@
+{
+ "h": "카드보다 바꾸기 어려운 대금 지급 연결",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "법인 카드 발급",
+   "d": "은행과 카드사가 이미 파는 상품, 새 회사도 진입",
+   "g": {
+    "t": "fw",
+    "s": [
+     "은행·카드사|법인 카드",
+     "조건 비교|수수료·환급",
+     "!고객이|쉽게 변경"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "k": 1,
+   "n": "회계 프로그램 연결",
+   "d": "송장 확인부터 지급과 장부 기록까지 묶어, 바꾸려면 업무 전체를 변경",
+   "g": {
+    "t": "sv",
+    "h": 164,
+    "g": "<rect x='4' y='6' width='282' height='150' fill='#1d2731' stroke='#8A97A3' stroke-width='2'/><rect x='314' y='6' width='282' height='150' fill='#1d2731' stroke='#ED7D31' stroke-width='3'/><text x='145' y='36' fill='#8A97A3' font-size='24' font-weight='800' text-anchor='middle'>은행 이체</text><rect x='20' y='50' width='250' height='42' fill='#33414d'/><text x='145' y='79' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>계좌로 돈만 이동</text><text x='145' y='120' fill='#C5CED6' font-size='22' font-weight='700' text-anchor='middle'>송장 확인·장부 기록은</text><text x='145' y='146' fill='#ED7D31' font-size='22' font-weight='800' text-anchor='middle'>고객이 직접</text><text x='455' y='36' fill='#ED7D31' font-size='24' font-weight='800' text-anchor='middle'>코페이</text><rect x='326' y='50' width='82' height='42' fill='#2a3642' stroke='#ED7D31' stroke-width='2'/><text x='367' y='79' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>송장</text><rect x='414' y='50' width='82' height='42' fill='#2a3642' stroke='#ED7D31' stroke-width='2'/><text x='455' y='79' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>승인</text><rect x='502' y='50' width='82' height='42' fill='#2a3642' stroke='#ED7D31' stroke-width='2'/><text x='543' y='79' fill='#fff' font-size='22' font-weight='800' text-anchor='middle'>지급</text><rect x='326' y='102' width='258' height='44' fill='#ED7D31'/><text x='455' y='132' fill='#0f1419' font-size='22' font-weight='800' text-anchor='middle'>고객 장부에 자동 기록</text>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "y",
+   "n": "태그가 통하는 도로",
+   "d": "브라질 무선 태그 유료도로를 모두 통과, 주차장·주유소도 연결",
+   "g": {
+    "t": "nt",
+    "c": "태그|하나로",
+    "s": [
+     "유료도로",
+     "주차장",
+     "주유소",
+     "벌금·등록세"
+    ]
+   }
+  },
+  {
+   "t": "시간 확보",
+   "c": "b",
+   "n": "나라별 송금 면허",
+   "d": "해외 송금은 나라와 주마다 면허와 거래 은행이 필요",
+   "g": {
+    "t": "st",
+    "s": [
+     "면허|나라·주마다",
+     "거래 은행|확보",
+     "고객 심사|체계",
+     "!송금|환전 수수료"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 곳",
+   "c": "p",
+   "n": "미국 소형 주유 카드",
+   "d": "해지가 잦은 작은 고객을 줄이고 중견 기업 위주로 전환",
+   "g": {
+    "t": "gr",
+    "s": [
+     "웩스|주유 카드",
+     "유에스뱅크|보이저",
+     "라디우스|유럽",
+     "!코페이|중견 기업"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "기업 결제 연 매출",
+   "u": "mil USD",
+   "v": [
+    [
+     2017,
+     262
+    ],
+    [
+     2018,
+     416
+    ],
+    [
+     2019,
+     450
+    ],
+    [
+     2020,
+     434
+    ],
+    [
+     2021,
+     600
+    ],
+    [
+     2022,
+     770
+    ],
+    [
+     2023,
+     981
+    ],
+    [
+     2024,
+     1222
+    ],
+    [
+     2025,
+     1619
+    ],
+    [
+     2026,
+     2191,
+     1
+    ]
+   ],
+   "to": 2028,
+   "gr": [
+    15
+   ],
+   "ref": [
+    [
+     5350,
+     "26년 전체 매출"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1175454/000117545426000018/flt-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1175454/000117545426000054/ex991q3_2026.htm",
+  "https://www.sec.gov/Archives/edgar/data/1175454/000117545426000059/cpay-20260930.htm"
+ ],
+ "memo": "2026은 9개월 실적에 4Q26 실질 18% 증가(회사 전망 10%대 후반)를 더한 계산. 15%는 회사의 27년 전망 10%대 중반."
+}

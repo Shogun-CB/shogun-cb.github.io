@@ -1,0 +1,155 @@
+{
+ "h": "혈액암 검사에 새 회사가 늦게 들어오는 이유",
+ "z": [
+  {
+   "t": "낮은 장벽",
+   "c": "x",
+   "n": "유전자 읽는 장비",
+   "d": "일루미나 장비와 시약을 사서 쓰므로 다른 회사도 구할 수 있음",
+   "g": {
+    "t": "fw",
+    "s": [
+     "장비 구입|일루미나",
+     "피·골수 해독|며칠 소요",
+     "결과지|어느 회사나 가능"
+    ]
+   }
+  },
+  {
+   "t": "핵심 장벽",
+   "c": "o",
+   "n": "적게 남은 암세포",
+   "d": "환자마다 다른 암세포 표지를 기억해 100만 개 중 1개를 찾음",
+   "k": 1,
+   "g": {
+    "t": "sv",
+    "h": 186,
+    "g": "<circle cx='20' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='37' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='54' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='71' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='88' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='105' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='122' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='139' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='156' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='173' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='190' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='207' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='224' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='241' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='20' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='37' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='54' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='71' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='88' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='105' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='122' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='139' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='156' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='173' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='190' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='207' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='224' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='241' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='20' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='37' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='54' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='71' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='88' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='105' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='122' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='139' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='156' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='173' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='190' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='207' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='224' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='241' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='20' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='37' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='54' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='71' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='88' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='105' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='122' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='139' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='156' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='173' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='190' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='207' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='224' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='241' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='20' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='37' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='54' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='71' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='88' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='105' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='122' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='139' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='156' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='173' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='190' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='207' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='224' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='241' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='20' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='37' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='54' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='71' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='88' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='105' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='122' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='139' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='156' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='173' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='190' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='207' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='224' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='241' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='362' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='379' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='396' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='413' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='430' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='447' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='464' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='481' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='498' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='515' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='532' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='549' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='566' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='583' cy='52' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='362' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='379' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='396' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='413' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='430' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='447' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='464' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='481' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='498' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='515' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='532' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='549' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='566' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='583' cy='69' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='362' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='379' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='396' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='413' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='430' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='447' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='464' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='481' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='498' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='515' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='532' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='549' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='566' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='583' cy='86' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='362' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='379' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='396' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='413' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='430' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='447' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='464' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='481' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='498' cy='103' r='5' fill='#ED7D31' stroke='none' stroke-width='2'/><circle cx='515' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='532' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='549' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='566' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='583' cy='103' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='362' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='379' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='396' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='413' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='430' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='447' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='464' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='481' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='498' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='515' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='532' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='549' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='566' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='583' cy='120' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='362' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='379' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='396' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='413' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='430' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='447' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='464' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='481' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='498' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='515' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='532' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='549' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='566' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><circle cx='583' cy='137' r='5' fill='#46525e' stroke='none' stroke-width='2'/><text x='130' y='28' fill='#8A97A3' font-size='23' font-weight='800' text-anchor='middle'>병원 세포 검사</text><text x='472' y='28' fill='#FFCB05' font-size='23' font-weight='800' text-anchor='middle'>클로노섹</text><circle cx='498' cy='103' r='11' fill='none' stroke='#ED7D31' stroke-width='3'/><text x='130' y='174' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>적으면 안 보임</text><text x='472' y='174' fill='#fff' font-size='22' font-weight='700' text-anchor='middle'>표지로 찾아냄</text><path d='M272 96h62m-14-10l14 10-14 10' stroke='#FFCB05' stroke-width='5' fill='none'/>"
+   }
+  },
+  {
+   "t": "높은 장벽",
+   "c": "p",
+   "n": "병마다 받는 허가",
+   "d": "골수종, 급성·만성 백혈병, 림프종을 하나씩 허가와 보험으로 열어 옴",
+   "g": {
+    "t": "st",
+    "s": [
+     "18년|골수종 허가",
+     "20년|만성 백혈병",
+     "22년|거대 B세포 보험",
+     "!24년|외투세포 보험"
+    ]
+   }
+  },
+  {
+   "t": "약해지는 중",
+   "c": "y",
+   "n": "림프종 피검사",
+   "d": "암 재발 검사 1위 나테라가 기술을 사서 같은 의사를 찾아감",
+   "g": {
+    "t": "fw",
+    "s": [
+     "25년 12월|나테라 포사이트 인수",
+     "26년 9월|환자 144명 논문",
+     "!림프종 경쟁|침투율 아직 4%"
+    ]
+   }
+  }
+ ],
+ "c": [
+  {
+   "t": "rw",
+   "h": "클로노섹 매출과 미국 병원 시장",
+   "u": "mil USD",
+   "v": [
+    [
+     2021,
+     66
+    ],
+    [
+     2022,
+     87
+    ],
+    [
+     2023,
+     103
+    ],
+    [
+     2024,
+     146
+    ],
+    [
+     2025,
+     212
+    ],
+    [
+     2026,
+     281,
+     1
+    ]
+   ],
+   "to": 2035,
+   "gr": [
+    30,
+    20
+   ],
+   "ref": [
+    [
+     2500,
+     "미국 병원 시장",
+     "y"
+    ]
+   ]
+  },
+  {
+   "t": "gt",
+   "h": "보험이 열린 때와 특허",
+   "y": [
+    2019,
+    2043
+   ],
+   "r": [
+    [
+     "골수종·급성",
+     "메디케어",
+     2019,
+     2043,
+     "보험 적용",
+     "y"
+    ],
+    [
+     "거대 B세포",
+     "메디케어",
+     2022.5,
+     2043,
+     "보험 적용",
+     "g"
+    ],
+    [
+     "외투세포",
+     "메디케어",
+     2024.5,
+     2043,
+     "보험 적용",
+     "b"
+    ],
+    [
+     "특허 416건",
+     "만료 시작 29년",
+     2029,
+     2042,
+     "차례로 만료",
+     "p"
+    ]
+   ]
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1478320/000119312526076902/adpt-20251231.htm",
+  "https://www.sec.gov/Archives/edgar/data/1478320/000119312526009840/d29941dex992.htm",
+  "https://www.sec.gov/Archives/edgar/data/1478320/000119312525103809/d922516dars.pdf",
+  "https://www.sec.gov/Archives/edgar/data/1478320/000119312526447290/adpt-ex99_1.htm"
+ ],
+ "memo": "미국 병원 시장 2,500은 26년 1월 설명자료(환자 40만 명, 한 해 3.5회, 1,750달러). 침투율은 한 해 검사받은 환자 수를 그 병의 전체 환자 수로 나눈 회사 추정. 상업책임자가 12월 콘퍼런스에서 말한 골수종 19%, 거대 B세포 림프종 4%는 3Q26 기준"
+}

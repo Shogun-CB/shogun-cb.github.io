@@ -1183,6 +1183,11 @@ def main():
             for i, v in enumerate(x.get("y0") or []):       # 직전 결산의 매출·영업이익·순이익만 바로잡기
                 if v is not None:
                     d["ann"][k]["y"] = [[*d["ann"][k]["y"][0][:i + 1], v, *d["ann"][k]["y"][0][i + 2:]], *d["ann"][k]["y"][1:]]
+    for k in keys:                                           # 분기 영업이익을 회사가 나중에 고쳐 낸 경우: hist/회사.json 의 fix.op
+        for q, v in read_json(f"hist/{k.replace(':', '-')}.json", {}).get("fix", {}).get("op", {}).items():
+            for i, p in enumerate(d["fin"][k]["points"]):
+                if p[0] == q:
+                    d["fin"][k]["points"][i] = [p[0], p[1], v, *p[3:]]
     names = {}
     for r in d["rows"]:
         k = f"{r[9]}:{r[1]}"
