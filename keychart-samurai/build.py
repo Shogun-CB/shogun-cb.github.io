@@ -502,12 +502,17 @@ def px_day(book, k, p, e):
     e["w"][i] = float(f"{p[1]:.5g}")
 
 
-def react(e, days, am=False):
-    """실적 발표 전날 종가 -> 발표 다음 거래일 종가 (%). 장전·장후 어느 쪽에 내도 반응이 들어온다. am=장 열기 전에 내는 유럽 회사는 그날 종가."""
-    out, D = [], e["d"]
+def react(e, days, am=False, when=()):
+    """실적 발표에 처음 반응한 하루의 주가 변화(%). when=[[발표일, pre|post|intra]](px/회사.json 의 ev): 장 마감 뒤 발표는 그날 종가 -> 다음 거래일 종가,
+    장전·장중은 전날 종가 -> 그날 종가. 발표 시각을 모르면 전날 종가 -> 다음 거래일 종가. am=장 열기 전에 내는 유럽 회사."""
+    out, D, W = [], e["d"], {}
+    for d, t in when:
+        for i in (1, -1, 0):
+            W[(date.fromisoformat(d) + timedelta(days=i)).isoformat()] = (d, t)
     for x in sorted(days):
-        a = next((v for d, v in reversed(D) if d < x), None)
-        b = next((v for d, v in D if d > x or am and d == x), None)
+        d0, t = W.get(x, (x, "am" if am else None))
+        a = next((v for d, v in reversed(D) if d < d0 or t == "post" and d == d0), None)
+        b = next((v for d, v in D if d > d0 or t and t != "post" and d == d0), None)
         if a and b and D[0][0] < x:
             out.append([x, round((b / a - 1) * 100, 1)])
     return out
@@ -614,7 +619,7 @@ def op_lane(k, o, d, b, last, f="op"):
     return L
 
 
-def market(k, o, d, dates, px, est, eps, today):
+def market(k, o, d, dates, px, est, eps, today, ert=None):
     m, e = o["mkt"], px.get(k)
     far = lambda a, b: abs((date.fromisoformat(a) - date.fromisoformat(b)).days)
     done = list(m.pop("rx", []))
@@ -622,7 +627,7 @@ def market(k, o, d, dates, px, est, eps, today):
     out = {}
     if e:
         kind, L, W = lanes(k, e, eps.get(k), d, today)
-        out = {"w0": e["w0"], "w": e["w"], "rx": react(e, done, k[:2] in ("se", "ch", "be", "au"))[-12:], "kind": kind, "e": L, "m": W}
+        out = {"w0": e["w0"], "w": e["w"], "rx": react(e, done, k[:2] in ("se", "ch", "be", "au"), [[x[0], (ert or {}).get(x[0], x[1])] for x in read_json(f"px/{k.replace(':', '-')}.json", {}).get("ev") or []])[-12:], "kind": kind, "e": L, "m": W}
         fc = d["fin"][k]["cur"]                              # 1년 뒤 결산의 예상 이익으로 본 PER
         r = d["fx"].get(fc) if fc != PCUR[k[:2]] else None
         r = (r[max(r)] if r else 1) / (1 if fc == PCUR[k[:2]] else 7.8 if k[:2] == "hk" else near_fx(d, PCUR[k[:2]]))
@@ -1245,7 +1250,7 @@ def main():
             if not o.get("fw"):
                 o.pop("fw", None)
             if "mkt" in o.get("deep", {}):
-                market(c["k"], o["deep"], d, names[c["k"]][1], book, est, eps, today)
+                market(c["k"], o["deep"], d, names[c["k"]][1], book, est, eps, today, c.get("ert"))
             if c["k"] in prev and prev[c["k"]]["n"] > o["n"]:
                 raise ValueError("분기가 지난번보다 줄었음")
         except Exception as e:                          # 한 회사가 깨져도 나머지는 갱신, 그 회사는 지난번 화면 그대로

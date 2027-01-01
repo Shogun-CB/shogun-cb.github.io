@@ -1,0 +1,36 @@
+{
+ "h": "매출과 함께 비용 전망도 계속 올림",
+ "x": [
+  {
+   "k": "bars",
+   "h": "26년 연구개발비 전망",
+   "un": "mil USD",
+   "r": [
+    [
+     "2월",
+     800
+    ],
+    [
+     "5월",
+     850
+    ],
+    [
+     "8월",
+     850
+    ],
+    [
+     "11월",
+     875
+    ]
+   ],
+   "nt": "회사가 말한 범위의 가운데 값",
+   "s": "4Q25~3Q26 실적 발표문"
+  }
+ ],
+ "src": [
+  "https://www.sec.gov/Archives/edgar/data/1604821/000110465926020482/tm266979d1_ex99-1.htm",
+  "https://www.sec.gov/Archives/edgar/data/1604821/000162828026032101/ntra-20260331xex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1604821/000160482126000015/ntra-20260630xex991.htm",
+  "https://www.sec.gov/Archives/edgar/data/1604821/000160482126000032/ntra-20260930xex991.htm"
+ ]
+}
