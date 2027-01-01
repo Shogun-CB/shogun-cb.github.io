@@ -2054,6 +2054,7 @@ def night(d, raw):
         except urllib.error.HTTPError as e:
             if e.code == 404 and (y, h) == todo[-1] and NOW.day < 8: continue          # 반년이 막 시작돼 아직 파일이 없음
             raise
+        if b"Balancing Authority" not in b[:2000] and (y, h) == todo[-1] and NOW.day < 8: continue      # 없는 파일 대신 안내 화면을 줄 때도 있다(27/1/1)
         c = collections.defaultdict(lambda: collections.defaultdict(list))
         for q in csv.DictReader(io.StringIO(b.decode("utf-8-sig"))):
             if q["Balancing Authority"] == "PJM" and q["Hour Number"] in ("3", "4", "5") and q["Demand (MW)"]:      # 그 시각에 끝난 한 시간 = 2~5시
@@ -2992,7 +2993,7 @@ def besi(d, raw):
         for p in ("", "page/2/", "page/3/"):
             try: b = get("%s/investor-relations/press-releases/%d/%s" % (base, y, p), headers=H, timeout=40)
             except Exception as e:
-                if p and "404" in repr(e): break                # 그해 글이 적으면 둘째·셋째 쪽이 없다
+                if "404" in repr(e) and (p or y == NOW.year and NOW.month == 1): break      # 그해 글이 적으면 둘째·셋째 쪽이, 1월 초엔 새해 쪽 자체가 없다
                 raise
             for u in dict.fromkeys(re.findall(r'href="(/investor-relations/press-releases/[^"#]*details[^"#]*/[^"#/]+/)"', b.decode("utf-8", "replace") if isinstance(b, bytes) else b)):
                 m = re.search(r"q([1-4])-?(?:20)?(\d\d)\b", u.split("/")[-2])
