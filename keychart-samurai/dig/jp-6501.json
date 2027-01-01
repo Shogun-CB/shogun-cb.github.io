@@ -1,50 +1,5 @@
 {
  "d": "2027-01-01",
- "voc": {
-  "h": "영국 새 열차는 3년 늦고 고장, 직원 평가는 엇갈림",
-  "x": [
-   {
-    "f": "say",
-    "t": "열차를 산 영국 철도회사와 직원들의 말",
-    "h": [
-     "좋은 말",
-     "나쁜 말"
-    ],
-    "r": [
-     [
-      "영국 이스트미들랜즈 철도 사장",
-      "26년 7월, 운행 감축",
-      0,
-      "새 열차 성능이 회사와 승객의 기대에 미달. 임시로 운행 횟수를 줄임"
-     ],
-     [
-      "전·현직 직원",
-      "일본 취업회의 후기",
-      1,
-      "인간관계가 좋고, 어려울 때 선배와 동료가 도와주는 직장"
-     ],
-     [
-      "전·현직 직원",
-      "일본 취업회의 후기",
-      1,
-      "사내 인력층이 두꺼워 사람을 구하거나 일을 넘기기가 수월"
-     ],
-     [
-      "전·현직 직원",
-      "일본 취업회의 후기",
-      0,
-      "사업부 사이의 벽이 높아 다른 부서로 옮기기 어려움"
-     ],
-     [
-      "전·현직 직원",
-      "일본 취업회의 후기",
-      0,
-      "평가 기준이 모호해 무엇을 잘해야 올라가는지 알기 어려움"
-     ]
-    ]
-   }
-  ]
- },
  "dbt": {
   "h": "환율을 빼도 매출 10% 성장, 지난해 현금 일부는 선수금",
   "x": [
@@ -276,12 +231,12 @@
  },
  "none": {
   "soc": "전력망·철도·정보 시스템이 중심이라 일반인 검색량이 실적과 이어지지 않음",
-  "ppl": "증권사 글은 다시 싣기 어려워 철도회사와 직원의 말을 고객의 목소리에 담음"
+  "ppl": "증권사 글은 다시 싣기 어려워 철도회사와 직원의 말을 고객의 목소리에 담음",
+  "voc": "고객사의 공개 발언이 한 건뿐임"
  },
  "src": [
   "히타치 결산 설명 자료 24년 7월~26년 10월(도쿄증권거래소 공시)",
-  "https://www.ianvisits.co.uk/articles/london-midlands-rail-services-cut-as-emr-battles-trains-reliability-crisis-91277/",
-  "https://syukatsu-kaigi.jp/companies/120359/post_items/11/word_mouths"
+  "https://www.ianvisits.co.uk/articles/london-midlands-rail-services-cut-as-emr-battles-trains-reliability-crisis-91277/"
  ],
  "memo": "환율 제외 YoY는 회사 자료 대괄호 값. 1Q25는 3Sector +10% [원문 표 (+1%) 오기로 보여 연결 +10% 사용]. FCF는 코어FCF 11,702억엔 중 큰 선수금 약 3,400억엔 제외 약 8,300억엔, FY26 9,200억엔(선수금 영향 없음) / EMR: The performance of the Class 810 fleet has fallen below the levels we and our customers expect"
 }

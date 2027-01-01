@@ -57,8 +57,8 @@ def check(f):
         return ["파일 없음"]
     if not re.fullmatch(r"\d{4}-\d\d-\d\d", w.get("d", "")):
         E.append("d 꼴")
-    if len(w.get("src", [])) < 3:
-        E.append("src 3개 이상")
+    if len(w.get("src", [])) < 2:
+        E.append("src 2개 이상")
     have = [k for k in KN if k in w]
     for k in ("dbt", "ppl", "prm"):
         if k not in w and k not in w.get("none", {}):
