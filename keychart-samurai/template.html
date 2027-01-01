@@ -462,10 +462,19 @@ ${dp?dp[0]:`<section><div class="q">얼마나 크나</div><h2>${N0(ry[n-1])?'매
  /* 첫 화면에 안 보이는 아래쪽 글은 위쪽이 화면에 뜬 다음에 붙인다 */
  M.innerHTML=two?ht.slice(0,z):ht.replace(CUT,'');if(dp)dp[1].splice(dp[1].top||0,0,()=>{if(two)M.querySelector('.pg').insertAdjacentHTML('beforeend',ht.slice(z+CUT.length));sizes()});
  redraw=[];const off=new Set();
- if(dp)pump(dp[1]);else{
+ if(dp){gather();pump(dp[1])}else{
  mount('c1',n,duo(C.rev,ry,'매출',u1,'YoY (%)',0,n));const g2=mount('c2',n,stack(P,off,u2,n));mount('c3',n,duo(C.x,R,X[0],u3,X[1],c.third=='ord',n));
  legend('l2',P,off,g2)}
  M.querySelectorAll('.cu button').forEach((b,i)=>b.onclick=()=>{usd=!!i;page(c)})}
+/* 매출 Breakdown 모으기: 흩어진 사업별·지역별·고객별 매출 칸을 진입장벽 바로 뒤 한곳에 두고, 시장이 보는 지표는 그 다음. 목차도 이 차례를 그대로 읽음 */
+const h2t=s=>{const h=s&&s.querySelector('h2');return h?[...h.childNodes].filter(n=>n.nodeName!='SMALL').map(n=>n.textContent).join('').replace(/\u2060/g,'').trim():''};
+const isBk=t=>/Breakdown/.test(t)||/매출|로열티와/.test(t)&&/별|갈래|구성$|^미국과 해외/.test(t.replace(/(개월|월|분기|해|연도)별/g,''))&&!/기존점|기존 매장|매장당|대당|몇 달치|증가액|승인|환자|점유|경쟁|예정|겹치는|회사별 (분기 )?(광고 )?매출( YoY)?$/.test(t);
+const isBk0=t=>isBk(t)||/^(회사별 매출과|두 사업부|총매출 중 이자|송금 수수료, |모바일, 콘솔|파트너 판매와|회원 상품 |메이플 프랜차이즈|엑스뎀비 매출과)/.test(t)||/^(?!분기 매출과|월|반년).*([와·,] ?).* ?매출(과|,) YoY$|^기존 매장과 새|^.*[와과] .*매출$|오락실과 전체/.test(t)&&!/수주|청구액|예약액|계약 수/.test(t);
+function gather(){const pg=M.querySelector('.pg');if(!pg)return;const B=[];for(const e of pg.children){if(e.className=='sec')B.push({h:e,L:[e]});else if(B.length)B.at(-1).L.push(e)}
+ const S=b=>b.L.filter(e=>e.tagName=='SECTION'),at=f=>B.findIndex(b=>S(b).some(f)),w=at(e=>e.matches('.wlx')),m=at(e=>e.id=='mk1'),v=at(e=>/^매출 성장률 Breakdown$/.test(h2t(e)));if(w<0||m<=w||v<=m)return;
+ const G=[],K=[];for(const b of B.slice(w+1,m+1)){const k=S(b).find(e=>e.id=='mk1');if(S(b).some(e=>e!=k&&isBk0(h2t(e)))){G.push(b);if(k){b.L=b.L.filter(e=>e!=k);const h=document.createElement('div');h.className='sec';h.textContent='시장이 보는 지표';k.querySelector('em')?.remove();K.push({h,L:[h,k]})}}else K.push(b)}
+ const V=B[v],X=[];G.push(V);for(const b of B.slice(v+1)){const Q=S(b);if(!Q.length||Q.some(e=>e.matches('.wy')))continue;if(isBk(h2t(Q[0]))&&!Q.some(e=>e.matches('.nw')||/^주가·/.test(h2t(e)))){G.push(b);continue}Q.forEach((e,i)=>{if(i&&isBk(h2t(e))){X.push(e);b.L=b.L.filter(q=>q!=e)}})}
+ V.L.push(...X);/* 앞쪽에 구성 차트가 없던 회사는 첫 사업별·지역별 매출을 성장률 Breakdown 앞으로 */if(G[0]==V){const i=G.findIndex(b=>/별 .*매출/.test(h2t(S(b)[0]))&&!/Breakdown|비중/.test(h2t(S(b)[0])));if(i>0)G.unshift(...G.splice(i,1))}G.forEach(b=>b.h.dataset.g='b');let c=B[w].L.at(-1);for(const b of[...G,...K])for(const e of b.L){c.after(e);c=e}}
 /* 그림 차례: run.top 개(맨 위 그림)만 바로 그리고, 나머지는 화면에 뜬 뒤 조금씩(한 번에 0.012초에서 0.06초까지 늘려 감). 봉이 천 개가 넘는 주가 칸은 화면이 뜬 바로 다음에 그린다(run.now). 다른 화면으로 가면 버린다.
    그림을 찍는 프로그램(navigator.webdriver)과 인쇄는 한 번에 다 그린다 */
 let PQ=[];const CUT='<!--아래-->';
@@ -674,7 +683,7 @@ function story(fn,H,A){const t=document.createElement('template');t.innerHTML=H;
   /* 이름이 다른 말과 붙어 나온 것은 처음 나온 자리에 한 번만 */
   Object.keys(D).filter(k=>!seen.has(k)).forEach(k=>{const s=SS.find(s=>[...s.querySelectorAll('text,h2,h3,p,b,span,div')].some(e=>!e.closest('.whs')&&!e.closest(T0)&&!e.children.length&&(' '+e.textContent).search(new RegExp('[ (·,/]'+k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')))>=0));if(s)box(s,[[k,'#fff']])})};
  let out=fn(A);const IX=()=>{const L=[];let i=-1;while((i=out.indexOf('<div class="sec">',i+1))>=0)L.push(i);return L};
- if(A.o.moat&&!D.rep){const L=IX(),at=A.o.mk1&&A.o.mk1.at>2?A.o.mk1.at-1:2,a=L[1]??out.length,b=L[Math.min(at,L.length-1)]??out.length;if(A.o.mk1)out=out.replace('<section class="kc"><em>키차트</em>','<section>');out=out.slice(0,a)+A.root()+A.moat()+wallV(A,mch)+capV(A)+out.slice(a,b)+(A.o.mk1?A.mk1():'')+extV(A)+issV(A)+callV(A)+aixV(A)+seenV(A)+toneV(A)+insV(A)+(A.o.moat.f?A.view():'')+out.slice(b)}
+ if(A.o.moat&&!D.rep){if(A.o.mk1)out=out.replace('<section class="kc"><em>키차트</em>','<section>');const L=IX(),at=A.o.mk1&&A.o.mk1.at>2?A.o.mk1.at-1:2,a=L[1]??out.length,b=L[Math.min(at,L.length-1)]??out.length;out=out.slice(0,a)+A.root()+A.moat()+wallV(A,mch)+capV(A)+out.slice(a,b)+(A.o.mk1?A.mk1():'')+extV(A)+issV(A)+callV(A)+aixV(A)+seenV(A)+toneV(A)+insV(A)+(A.o.moat.f?A.view():'')+out.slice(b)}
  A.run.push(A.who);const n0=A.run.length,top=infoTop(A),R0=A.run.splice(n0);if(A.c.pxd&&R0.length>1){R0.push(R0.shift());A.run.now=R0.length-1}A.run.unshift(...R0);A.run.top=R0.length||undefined;return`<div class="pg">${top}${CUT}${out}</div>`}
 /* 기본정보(맨 위): 시가총액, 연간 실적과 배수, 주요 주주, 주가와 사건, 분기 실적 */
 const RD='#FF6B6B',BU='#5FB3FF',PXS={},PXF={},pcs=v=>(v>0?'+':v<0?'−':'')+Math.abs(v)+'%';
@@ -1095,7 +1104,7 @@ new MutationObserver(L=>{for(const r of L)for(const n of r.addedNodes)if(n.nodeT
 let was=mob();addEventListener('resize',()=>{if(was!=mob()){was=mob();redraw.forEach(g=>g())}});addEventListener('hashchange',route);route();
 if(document.readyState=='complete')setTimeout(coAll,200);else addEventListener('load',()=>setTimeout(coAll,200));
 /* 읽는 자리 표시와 건너뛰기: 옆 목차(1240px 이상), 좁은 화면은 오른쪽 아래 단추 */
-(()=>{const GN=['한눈에','어떤 회사','핵심 숫자','시장의 시선','깊이 보기','능선'];
+(()=>{const GN=['한눈에','어떤 회사','매출 Breakdown','핵심 숫자','시장의 시선','깊이 보기','능선'];
 const css=document.createElement('style');css.textContent=`
 #sd{position:fixed;z-index:8;top:50%;transform:translateY(-50%);font-weight:700;user-select:none;contain:layout style;will-change:transform}
 #sd a{color:#8A97A3;text-decoration:none;cursor:pointer;display:flex;align-items:center;white-space:nowrap;font-size:14px;letter-spacing:-.02em;transition:color .15s}
@@ -1113,16 +1122,19 @@ const cut=s=>s.replace(/\(.*?\)/g,'').split(/[,，]/)[0].replace(/\s+/g,' ').tri
 function items(){const R=[],m=document.getElementById('m'),pg=m.querySelector('.pg');if(!pg)return R;const add=(e,n,g)=>e&&R.push({e,n,g});
  add(pg.firstElementChild,'기본정보',0);add(document.getElementById('ipw'),'주가와 사건',0);
  const B=[];let q=null;for(const e of m.querySelectorAll('.sec,section')){if(e.className=='sec'){q={h:e,s:[]};B.push(q)}else if(q)q.s.push(e);else if(/^분기 실적/.test(e.innerText.trim()))add(e,'분기 실적',0)}
- let g=1;B.forEach((b,j)=>{const S=b.s,has=c=>S.find(s=>s.matches(c)),h2=s=>(s?.querySelector('h2')?.firstChild?.textContent||s?.querySelector('h2')?.innerText||'').trim(),t0=h2(S[0]);
-  if(has('.nw')&&g>=4&&j<B.length-1)return add(b.h,'다음 분기 전망',4);if(has('.wy'))return add(b.h,b.h.innerText.replace('인가',''),5);
+ let g=0;B.forEach((b,j)=>{const S=b.s,has=c=>S.find(s=>s.matches(c)),t0=h2t(S[0]),bn=t=>{if(/^피어 비교/.test(t))return'피어 비교';const q=t.match(/^(.*?) ?성장률 Breakdown, (.*)$/);if(q)return(q[1]=='매출'?'':q[1]+' ')+q[2].split(',')[0]+' Breakdown';return cut(t).replace(/[와과] 꺾인 이유/,'').replace(/과 YoY$/,'')};
+  if(has('.nw')&&g&&j<B.length-1&&S[0].matches('.nw'))return add(b.h,'다음 분기 전망',5);if(has('.wy'))return add(b.h,b.h.innerText.replace('인가',''),6);
+  if(b.h.dataset.g){const hd=S.filter(s=>s.hidden);S.forEach((s,i)=>{if(s.hidden)return;let t=bn(h2t(s));if(s.dataset.tab&&hd.length){const P=[t,...hd.map(q=>bn(h2t(q)))];if(P.every(q=>/^\S+ 매출$/.test(q)))t=P.map(q=>q.slice(0,-3)).join('·')+' 매출'}t&&(!i||isBk(h2t(s))||/꺾인 이유/.test(h2t(s)))&&add(i?s:b.h,t,2)});return}
   if(!j)add(b.h,'하는 일',1);else if(has('.pth,.fo'))add(b.h,'걸어온 길',1);else if(has('.wlx'))add(b.h,'진입장벽',1);else if(has('.mo'))add(b.h,'핵심 경쟁력',1);
-  else if(has('.xt'))add(b.h,'선행지표',2);else if(has('.iss'))add(b.h,'최근 이슈',3);else if(has('.cc')){S.filter(s=>s.matches('.cc')).forEach((s,i)=>add(i?s:b.h,i?'기대와 걱정':'컨콜 핵심 발언',3))}
-  else if(b.matches?.('.gdn'))add(b.h,'가이던스 추이',3);
-  else if(has('.tnn'))add(b.h,/^AI 기대/.test(t0)?'AI 영향':/^소식별/.test(t0)?'주가 반영 정도':/^경영진/.test(t0)?'경영진 매매':'가이던스 추이',3);
-  else if(/^매출 성장률 Breakdown \(/.test(t0)&&g<4){add(b.h,'매출 성장률 Breakdown',4);g=4}
-  else if(g<4)add(b.h,'매출 구성',2);
-  else{const p=S.find(s=>/^주가·/.test(h2(s)));p&&p==S[0]?add(b.h,'주가와 PER',5):add(b.h,cut(t0)||cut(b.h.innerText),4)}
-  S.forEach(s=>{if(s.matches('.capc'))add(s,'피어 비교',1);if(s.matches('.kc'))add(s,'시장이 보는 지표',2)})});
+  else if(has('.xt'))add(b.h,'선행지표',3);else if(has('.iss')){g=1;add(b.h,'최근 이슈',4)}else if(has('.cc')){S.filter(s=>s.matches('.cc')).forEach((s,i)=>add(i?s:b.h,i?'기대와 걱정':'컨콜 핵심 발언',4))}
+  else if(has('.tnn,.gdn'))add(b.h,/^AI 기대/.test(t0)?'AI 영향':/^소식별/.test(t0)?'주가 반영 정도':/^경영진/.test(t0)?'경영진 매매':'가이던스 추이',4);
+  else if(has('.kc'))has('.kc')==S[0]?0:add(b.h,bn(t0)||cut(b.h.innerText),3);
+  else{const p=S.find(s=>/^주가·/.test(h2t(s)));p&&p==S[0]?add(b.h,'주가와 PER',6):add(b.h,bn(t0)||cut(b.h.innerText),g?5:3)}
+  S.forEach(s=>{if(s.matches('.capc'))add(s,'피어 비교',1);if(s.matches('.kc'))add(s==S[0]?b.h:s,'시장이 보는 지표',3)})});
+ /* 같은 이름이 또 나오면 차트 제목을 더 길게 써서 구분 */
+ const seen={};R.forEach(x=>{if(seen[x.n]){const s=x.e.matches('.sec')?x.e.nextElementSibling:x.e,f=(s?.querySelector('h2')?.textContent||'').replace(/\u2060/g,'').trim();x.n=x.n=='피어 비교'?'피어 '+((f.match(/^피어 비교\s*[:(,]\s*([^,()]*[가-힣A-Z][^,()]*)/)||[])[1]?.trim()||'비교, 깊이'):f.replace(/\s*\([^()]*\)$/,'')}seen[x.n]=1});
+ /* 묶음은 화면 차례를 거스르지 않게 */
+ let mx=0;R.forEach(x=>x.g=mx=Math.max(mx,x.g));
  return R}
 const Y=e=>e.getBoundingClientRect().top+scrollY;
 // 위치는 화면 높이가 바뀔 때만 다시 잼. 스크롤 중에는 잰 값만 씀
@@ -1142,6 +1154,6 @@ function mark(k){if(k==cur)return;const o=I[cur];A[cur]?.forEach(a=>a.classList.
 function upd(){if(!I.length||fly)return;const y=scrollY+innerHeight*.33;let k=0;P.forEach((t,i)=>{if(t<y)k=i});if(scrollY+innerHeight>HH-4)k=I.length-1;mark(k)}
 let rq=0,HH=1e9;const tick=()=>{if(!rq)rq=requestAnimationFrame(()=>{rq=0;upd()})};
 addEventListener('scroll',tick,{passive:true});const nar=()=>document.body.classList.toggle('nar',innerWidth<1240);addEventListener('resize',nar);nar();
-let T0=0;const re=()=>{clearTimeout(T0);T0=setTimeout(()=>{const N=items();if(N.length!=I.length||N.some((x,i)=>x.e!=I[i].e)){I=N;draw()}},120)};new MutationObserver(re).observe(document.getElementById('m'),{childList:true});re()
+let T0=0;const re=()=>{clearTimeout(T0);T0=setTimeout(()=>{const N=items();if(N.length!=I.length||N.some((x,i)=>x.e!=I[i].e||x.n!=I[i].n)){I=N;draw()}},120)};new MutationObserver(re).observe(document.getElementById('m'),{childList:true});re()
 new ResizeObserver(()=>{HH=document.documentElement.scrollHeight;mea();tick();re()}).observe(document.getElementById('m'));})();
 </script></body></html>
