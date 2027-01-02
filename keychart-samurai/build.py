@@ -95,6 +95,8 @@ def day_move(P, d):
 
 DIGCC = dict(us="미국", jp="일본", kr="한국", gb="영국", ca="캐나다", au="호주", de="독일", fr="프랑스", it="이탈리아", es="스페인", mx="멕시코", br="브라질", tw="대만", hk="홍콩", cn="중국", ph="필리핀", id="인도네시아", th="태국", vn="베트남", my="말레이시아", sg="싱가포르", sa="사우디", ae="아랍에미리트", tr="튀르키예", ie="아일랜드", at="오스트리아", ch="스위스", se="스웨덴", no="노르웨이", fi="핀란드", nl="네덜란드", pl="폴란드", nz="뉴질랜드", co="콜롬비아", ar="아르헨티나", cl="칠레", pe="페루", **{"in": "인도"})
 
+DIGCT = (("미주", "us ca mx br"), ("유럽", "gb de fr it es nl"), ("아시아", "jp tw hk kr cn in id th vn ph sg my"), ("오세아니아·중동", "au sa ae tr"))
+
 
 def dig(k):
     """소셜 트렌드, 고객의 목소리, 숫자 다시 보기, 현장 반응, 경영진 약속(dig/회사.json). 앱 순위와 별점(app/회사.json, appup.py)은 여기서 붙여 날마다 새로워진다."""
@@ -117,7 +119,9 @@ def dig(k):
             D = [(c, x) for c in p["cc"] if (x := o.get("rk", {}).get(c, {}).get(ch)) and sum(v is not None for v in x["v"][-120:]) >= 7]
             if D and "soc" in w and not (ch == "free" and p.get("no") == "free"):
                 d1, n = max(x["d"] for _, x in D), max(len(x["v"][-120:]) for _, x in D)
-                R = sorted(([DIGCC.get(c, c), x["v"][-120:], rt(c)] for c, x in D), key=lambda r: min(v for v in r[1] if v is not None))[:8]
+                R = sorted(([DIGCC.get(c, c), x["v"][-120:], rt(c)] for c, x in D), key=lambda r: min(v for v in r[1] if v is not None))
+                if len(R) > 8:  # 여러 나라에서 쓰는 앱은 대륙별로
+                    R = [[*next(r for r in R if r[0] == DIGCC[c]), g] for g, s in DIGCT for c in s.split() if c in dict(D)]
                 d0 = (date.fromisoformat(d1) - timedelta(days=n - 1)).isoformat()
                 f = lambda d: f"{d[2:4]}년 {int(d[5:7])}월 {int(d[8:])}일"
                 w["soc"]["x"].append({"f": "rk", "t": f"{p['n']} 아이폰 앱 {p.get('gn', '')}{' ' if p.get('gn') else ''}{nm} 순위, {f(d0)} → {f(d1)}", "r": R})

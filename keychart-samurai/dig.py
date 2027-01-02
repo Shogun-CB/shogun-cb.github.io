@@ -66,8 +66,8 @@ def check(f):
     if "soc" not in w and "voc" not in w and not {"soc", "voc"} <= set(w.get("none", {})):
         E.append("소셜 트렌드와 고객의 목소리가 둘 다 없음(정말 못 쓰면 none 에 둘 다 이유)")
     for a in w.get("app", []):
-        if not isinstance(a.get("id"), int) or not a.get("n") or not 1 <= len(a.get("cc", [])) <= 8:
-            E.append("app: id 숫자, n, cc 1~8개")
+        if not isinstance(a.get("id"), int) or not a.get("n") or not 1 <= len(a.get("cc", [])) <= 25:
+            E.append("app: id 숫자, n, cc 1~25개")
     T = []
     for k in have:
         n, z = KN[k], w[k]
