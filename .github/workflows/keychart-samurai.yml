@@ -33,7 +33,7 @@ jobs:
           python3 -u keychart-samurai/extup.py
       - name: 앱 순위와 별점
         continue-on-error: true
-        timeout-minutes: 5
+        timeout-minutes: 8
         run: python3 -u keychart-samurai/appup.py
       - name: 경영진 매매
         continue-on-error: true

@@ -15,11 +15,14 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 TODAY = datetime.now(timezone(timedelta(hours=9))).date()
+T0 = time.time()
 CH = {"free": "topfreeapplications", "grossing": "topgrossingapplications"}
 
 
 def get(u):
     for w in (0, 3, 10):
+        if w and time.time() - T0 > 200:  # 늦어지면 다시 묻지 않는다
+            break
         time.sleep(w)
         try:
             with urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "python-urllib"}), timeout=20) as r:
@@ -53,6 +56,8 @@ def reviews(a, cc, last):
     """last 뒤에 올라온 후기(애플은 나라마다 가까운 500개까지만 준다). 중간에 끊기면 None."""
     R = []
     for p in range(1, 11):
+        if time.time() - T0 > 240:
+            return None
         j = get(f"https://itunes.apple.com/{cc}/rss/customerreviews/page={p}/id={a}/sortby=mostrecent/json")
         E = [e for e in rows(j) if "im:rating" in e]
         if j is None:
@@ -69,13 +74,15 @@ def main():
     A = {k: v for k, v in A.items() if v}
     D = {k: json.loads(q.read_text(encoding="utf-8")) if (q := HERE / f"app/{k}.json").exists() else {} for k in A}
     need, ids = set(), defaultdict(set)
+    # 매출 순위는 그 앱이 어느 나라에서든 100위 안에 든 적이 있을 때만 나라를 넓혀 받는다(그 밖엔 앞 네 나라만)
+    PAY = {a["id"] for k, v in A.items() for a in v if any(n for x in D[k].get(str(a["id"]), {}).get("rk", {}).values() for n in x.get("grossing", {}).get("v", []))}
     for v in A.values():
         for a in v:
             for c in a["cc"]:
                 ids[c].add(a["id"])
-                need |= {(c, ch, a.get("g", 0)) for ch in CH}
+                need |= {(c, ch, a.get("g", 0)) for ch in CH if ch == "free" or a["id"] in PAY or c in a["cc"][:4]}
     need = sorted(need)
-    with ThreadPoolExecutor(6) as ex:
+    with ThreadPoolExecutor(10) as ex:
         L = list(ex.map(lambda q: get(f"https://itunes.apple.com/{q[0]}/rss/{CH[q[1]]}/limit=100/" + (f"genre={q[2]}/" if q[2] else "") + "json"), need))
         RK = {q: {int(e["id"]["attributes"]["im:id"]): i + 1 for i, e in enumerate(rows(j))} for q, j in zip(need, L)}
         LK = {c: {r["trackId"]: r for r in (j or {}).get("results", []) if "trackId" in r} for c, j in zip(ids, ex.map(lambda c: get(f"https://itunes.apple.com/lookup?country={c}&id=" + ",".join(map(str, sorted(ids[c])))), ids))}
@@ -87,7 +94,7 @@ def main():
             o = D[k].setdefault(str(a["id"]), {})
             for c in a["cc"]:
                 for ch in CH:
-                    if F := RK[(c, ch, a.get("g", 0))]:
+                    if F := RK.get((c, ch, a.get("g", 0))):
                         push(o.setdefault("rk", {}).setdefault(c, {}), ch, F.get(a["id"]))
                 if (r := LK.get(c, {}).get(a["id"])) and r.get("userRatingCount"):
                     L = o.setdefault("rt", {}).setdefault(c, [])
