@@ -5,6 +5,7 @@ app/회사.json: {"앱 번호": {"rk": {나라: {"free"|"grossing": {"d": 마지
   "st": {나라: {"2026-12": [후기 평균 별점, 후기 수, 1~2점 수]}}, "lr": {나라: 마지막으로 센 후기 시각}, "rt": {나라: [[날짜, 누적 별점, 평점 수], ...]}}}
 한 곳을 못 받아도 옛 값을 두고 다음으로 간다."""
 import json
+import random
 import time
 import urllib.error
 import urllib.request
@@ -56,7 +57,7 @@ def reviews(a, cc, last):
     """last 뒤에 올라온 후기(애플은 나라마다 가까운 500개까지만 준다). 중간에 끊기면 None."""
     R = []
     for p in range(1, 11):
-        if time.time() - T0 > 240:
+        if time.time() - T0 > 330:
             return None
         j = get(f"https://itunes.apple.com/{cc}/rss/customerreviews/page={p}/id={a}/sortby=mostrecent/json")
         E = [e for e in rows(j) if "im:rating" in e]
@@ -87,6 +88,7 @@ def main():
         RK = {q: {int(e["id"]["attributes"]["im:id"]): i + 1 for i, e in enumerate(rows(j))} for q, j in zip(need, L)}
         LK = {c: {r["trackId"]: r for r in (j or {}).get("results", []) if "trackId" in r} for c, j in zip(ids, ex.map(lambda c: get(f"https://itunes.apple.com/lookup?country={c}&id=" + ",".join(map(str, sorted(ids[c])))), ids))}
         T = [(k, a["id"], c) for k, v in A.items() for a in v for c in a["cc"][:4]]
+        random.shuffle(T)  # 시간이 모자라 끊겨도 늘 같은 앱이 빠지지 않게
         RV = dict(zip(T, ex.map(lambda t: reviews(t[1], t[2], D[t[0]].get(str(t[1]), {}).get("lr", {}).get(t[2], "")), T)))
     print("순위 피드", sum(bool(x) for x in RK.values()), "/", len(need), " 후기", sum(v is not None for v in RV.values()), "/", len(T), "새 후기", sum(len(v or []) for v in RV.values()))
     for k, v in A.items():
