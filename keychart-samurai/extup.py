@@ -5,6 +5,7 @@
 import calendar
 import csv
 import hashlib
+import importlib.util
 import io
 import json
 import os
@@ -441,6 +442,51 @@ def quarter():
             print("고침", p.name, x["r"][-1])
 
 
+def jpexport():
+    """일본 재무성 무역통계(e-Stat, 키 없음)의 월별 수출액. 파일에 hs {"이름": ["세번 앞자리", ...]}, tr {"이름": {"2026-11": bil JPY}} 가 있으면 올해·작년을 다시 받아
+    달마다 금액 차트(x 의 tq)와 분기 YoY 차트(x 의 tqy, 선이 둘이면 w 에 잇는다)를 다시 만든다. 후지필름의 자기테이프·즉석필름(2027-01-02)."""
+    L = [(p, j) for p in sorted((HERE / "ext").glob("*.json")) for j in [json.loads(p.read_text())] if "hs" in j]
+    if not L:
+        return
+    spec = importlib.util.spec_from_file_location("jpx", HERE.parent / "consumer-samurai/scripts/jp_exports.py")
+    J = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(J)
+    ym = [(int(y), int(m[-2:])) for y, m in re.findall(r"year=(\d{4})0(?:&amp;|&).*?month=(\d{8})", J.html.unescape(J.listing()))]
+    Y, M = max(ym)
+    mon = J.MON
+    for y, upto in ((Y - 1, 12), (Y, M)):
+        w = J.files(J.listing(y, upto))
+        assert len(w) == 1, (y, "세계 합계 파일 수", len(w))
+        t = J.fetch(f"https://www.e-stat.go.jp/stat-search/file-download?statInfId={w[0][1]}&fileKind=1").decode("utf-8-sig")
+        R = list(csv.DictReader(io.StringIO(t)))
+        assert R and all(r["Exp or Imp"] == "1" and int(r["Year"]) == y for r in R[:50]), "방향·연도가 다름"
+        for _, j in L:
+            for n, pre in j["hs"].items():
+                S = [r for r in R if r["HS"].strip("' ").startswith(tuple(pre))]
+                assert S, (n, y, "세번을 찾지 못함")
+                for m in range(1, upto + 1):
+                    j["tr"][n][f"{y}-{m:02}"] = round(sum(int(r["Value-" + mon[m - 1]]) for r in S) / 1e6, 2)
+    for p, j in L:
+        Q = {}
+        for n, d in j["tr"].items():
+            o = Q.setdefault(n, {})
+            for m, v in d.items():
+                o.setdefault(int(m[:4]) * 4 + (int(m[5:]) - 1) // 3, []).append(v)
+        nm = lambda q: f"{q % 4 + 1}Q{q // 4 % 100:02d}"
+        yo = lambda n: [[nm(q), round((sum(v) / sum(Q[n][q - 4]) - 1) * 100, 1)] for q, v in sorted(Q[n].items()) if len(v) == 3 and len(Q[n].get(q - 4, [])) == 3]
+        for x in j["x"]:
+            if x.get("tq"):
+                x["r"] = [[m, v] for m, v in sorted(j["tr"][x["tq"]].items())]
+            if x.get("tqy"):
+                x["r"] = yo(x["tqy"])
+                for s in x.get("w", []):
+                    s["r"] = yo(s["tqy"])
+        s = json.dumps(j, ensure_ascii=False, separators=(",", ":"))
+        if s != p.read_text():
+            p.write_text(s)
+            print("고침", p.name, f"{Y}-{M:02}", {n: d[f"{Y}-{M:02}"] for n, d in j["tr"].items()})
+
+
 def skip():
     """회사를 올릴 때(push)는 쉰다. 전부 새로 받는 일은 하루 두 번 정해진 시간에 한다. 이 파일을 고쳤을 때는 올릴 때도 돈다"""
     p, h = HERE / "data/ran-extup.txt", hashlib.sha1(Path(__file__).read_bytes()).hexdigest()
@@ -449,7 +495,7 @@ def skip():
     p.write_text(h)
 
 
-for f in () if skip() else (taiwan, census, indeed, npm, adtool, gametool, launches, quarter):
+for f in () if skip() else (taiwan, census, indeed, npm, adtool, gametool, launches, quarter, jpexport):
     try:
         f()
     except Exception as e:               # 한 곳이 막혀도 화면은 만들어야 한다

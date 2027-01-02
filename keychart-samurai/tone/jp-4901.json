@@ -1,0 +1,79 @@
+{
+ "h": "바이오 적자 전망은 아홉 달 새 두 배, 반도체 소재 전망은 두 번 상향",
+ "x": [
+  {
+   "k": "bars",
+   "h": "27.3월 결산 바이오 위탁생산 적자 전망",
+   "un": "bil JPY, 클수록 나쁨",
+   "r": [
+    [
+     "26년 2월",
+     35
+    ],
+    [
+     "26년 5월",
+     40
+    ],
+    [
+     "26년 8월",
+     70
+    ],
+    [
+     "26년 11월",
+     80
+    ]
+   ],
+   "np": 1,
+   "nt": "2월은 “올해보다 10쯤 더 악화”, 5월은 “40에 조금 못 미치는 적자”라는 설명",
+   "s": "실적 설명회 질의응답 4회"
+  },
+  {
+   "k": "step",
+   "h": "27.3월 결산 반도체 소재 매출 전망",
+   "un": "bil JPY",
+   "r": [
+    [
+     "26년 5월",
+     310
+    ],
+    [
+     "26년 8월",
+     335
+    ],
+    [
+     "26년 11월",
+     355
+    ]
+   ],
+   "nt": "5월에는 웨이퍼 시장 5% 증가만 가정한 “조심스러운 숫자”라고 설명",
+   "s": "결산설명자료 3회"
+  },
+  {
+   "k": "step",
+   "h": "27.3월 결산 인스탁스·사진 매출 전망",
+   "un": "bil JPY",
+   "r": [
+    [
+     "26년 5월",
+     375
+    ],
+    [
+     "26년 8월",
+     390
+    ],
+    [
+     "26년 11월",
+     400
+    ]
+   ],
+   "nt": "4~9월 실제는 201, 24% 증가",
+   "s": "결산설명자료 3회"
+  }
+ ],
+ "src": [
+  "https://ir.fujifilm.com/ja/investors/ir-materials/earnings-presentations/main/01113/teaserItems4/0/linkList/00/link/ff_fy2025q3_002j.pdf",
+  "https://ir.fujifilm.com/ja/investors/ir-materials/earnings-presentations/main/01113/teaserItems5/0/linkList/00/link/ff_fy2025q4_002j.pdf",
+  "https://ir.fujifilm.com/ja/investors/ir-materials/earnings-presentations/main/01114/teaserItems2/0/linkList/00/link/ff_fy2026q1_002j.pdf",
+  "https://ir.fujifilm.com/ja/investors/ir-materials/earnings-presentations/main/01114/teaserItems3/0/linkList/00/link/ff_fy2026q2_002j.pdf"
+ ]
+}
