@@ -242,6 +242,42 @@ def adfill(W, today, full=False):
             print("고침", f, X["wk"]["r"][-1])
 
 
+
+UPM = {"유니티용": "unity", "앱러빈용": "applovin", "메타용": "metaaudiencenetwork"}
+
+
+def gametool():
+    """유니티로 만든 게임에 구글 광고를 쓰면서 유니티·앱러빈·메타 광고도 받으려고 까는 도구: 월 합계, YoY, 구글 광고 도구 100건당(오픈유피엠 공개 집계)."""
+    today, M = date.today(), {}
+    for n, x in {"": "", **{n: ".mediation." + x for n, x in UPM.items()}}.items():
+        D = {x["day"]: x["downloads"] for x in json.loads(get(f"https://package.openupm.com/downloads/range/2024-01-01:{today}/com.google.ads.mobile{x}"))["downloads"]}
+        M[n] = defaultdict(int)
+        for d, v in D.items():
+            if d[:7] < max(D)[:7]:             # 다음 달 숫자가 나온 달만 = 다 지난 달
+                M[n][d[:7]] += v
+    ga_fill(M)
+
+
+def ga_fill(M):
+    one = lambda v: round(v) if v >= 9.95 else round(v, 1)
+    ly = lambda m, k: m.get(f"{int(k[:4]) - 1}{k[4:]}", 0)
+    Z = {n: {"gm": {k: v for k, v in m.items() if k >= "2025-01"},
+             "gy": {"2025-01": None, **{k: round((v / ly(m, k) - 1) * 100) for k, v in m.items() if k >= "2025-01" and ly(m, k) >= 150}},      # 지난해 같은 달이 150건도 안 되면 비움
+             "gr": {k: one(v / M[""][k] * 100) for k, v in m.items() if k >= "2025-01" and M[""].get(k)}} for n, m in M.items() if n}
+    for f in ADT:
+        p = HERE / "ext" / f
+        j = json.loads(p.read_text())
+        old = json.dumps(j)
+        for x in j["x"]:
+            if x.get("a") in ("gm", "gy", "gr"):
+                for s in (x, x["v"], *x["w"]):
+                    R = dict(map(tuple, s["r"])) | Z[s["n"]][x["a"]]
+                    s["r"] = [[k, R[k]] for k in sorted(R)]
+        if json.dumps(j) != old:
+            p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
+            print("고침", f, next(x for x in j["x"] if x.get("a") == "gm")["r"][-1])
+
+
 def own(code):
     """일본 회사가 매달 자기 사이트에 올리는 매출. {달: [올해, 작년]} (전년비만 주는 곳은 작년 = 100)"""
     out, t = {}, date.today()
@@ -376,7 +412,7 @@ def skip():
     p.write_text(h)
 
 
-for f in () if skip() else (taiwan, census, indeed, npm, adtool, launches, quarter):
+for f in () if skip() else (taiwan, census, indeed, npm, adtool, gametool, launches, quarter):
     try:
         f()
     except Exception as e:               # 한 곳이 막혀도 화면은 만들어야 한다
