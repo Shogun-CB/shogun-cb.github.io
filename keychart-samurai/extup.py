@@ -243,27 +243,64 @@ def adfill(W, today, full=False):
 
 
 
-UPM = {"유니티용": "unity", "앱러빈용": "applovin", "메타용": "metaaudiencenetwork"}
+UPM = {"유니티 광고": "unity", "앱러빈 광고": "applovin", "메타 광고": "metaaudiencenetwork"}
+NET = {"유니티 광고": ("unity", "unity"), "앱러빈 광고": ("applovin", "applovin"), "메타 광고": ("meta", "facebook")}      # 같은 도구의 플러터(펍데브) 이름, 리액트 네이티브(npm) 이름
 
 
 def gametool():
     """유니티로 만든 게임에 구글 광고를 쓰면서 유니티·앱러빈·메타 광고도 받으려고 까는 도구: 월 합계, YoY, 구글 광고 도구 100건당(오픈유피엠 공개 집계)."""
-    today, M = date.today(), {}
+    today, M, G = date.today(), {}, {}
     for n, x in {"": "", **{n: ".mediation." + x for n, x in UPM.items()}}.items():
         D = {x["day"]: x["downloads"] for x in json.loads(get(f"https://package.openupm.com/downloads/range/2024-01-01:{today}/com.google.ads.mobile{x}"))["downloads"]}
-        M[n] = defaultdict(int)
+        M[n], G[n] = defaultdict(int), D
         for d, v in D.items():
             if d[:7] < max(D)[:7]:             # 다음 달 숫자가 나온 달만 = 다 지난 달
                 M[n][d[:7]] += v
     ga_fill(M)
+    net_fill({n: (pubweeks("gma_mediation_" + a), npmdays("@react-native-google-mobile-ads/" + b, today, False), G[n]) for n, (a, b) in NET.items()})
+
+
+def pubweeks(pkg):
+    """플러터 도구의 주간 다운로드 {끝나는 날: 건}. 펍데브는 최근 52주만 보여 주므로 지난 달 숫자는 ext/ 에 쌓아 둔 것을 쓴다"""
+    def find(o):
+        if isinstance(o, dict):
+            return o.get("weeklyVersionDownloads") or next((r for v in o.values() if (r := find(v))), None)
+    w = find(json.loads(get(f"https://pub.dev/api/packages/{pkg}/metrics")))
+    e = date.fromisoformat(w["newestDate"][:10])
+    return {(e - timedelta(7 * i)).isoformat(): v for i, v in enumerate(w["totalWeeklyDownloads"])}
+
+
+def net_fill(S):
+    """광고 네트워크 연동 도구 월 다운로드 = 플러터 + 리액트 네이티브 + 유니티 엔진. 플러터는 주 합계를 7일로 나눠 달에 넣는다.
+    1일부터 있고 끝이 이틀 넘게 비지 않은 달만 적고, 빈 날은 다음 주에 채워진다."""
+    Z = {}
+    for n, (F, R, G) in S.items():
+        m, c = defaultdict(float), defaultdict(list)
+        for e, v in F.items():
+            for i in range(7):
+                d = (date.fromisoformat(e) - timedelta(i)).isoformat()
+                m[d[:7]] += v / 7 + R.get(d, 0) + G.get(d, 0)
+                c[d[:7]].append(d)
+        Z[n] = {k: round(v) for k, v in m.items() if k + "-01" in c[k] and len(c[k]) >= calendar.monthrange(int(k[:4]), int(k[5:]))[1] - 2}
+    for f in ADT:
+        p = HERE / "ext" / f
+        j = json.loads(p.read_text())
+        x = next(x for x in j["x"] if x.get("a") == "net")
+        old = json.dumps(j)
+        for s in (x, x["v"], *x["w"]):
+            R = dict(map(tuple, s["r"])) | Z[s["n"]]
+            s["r"] = [[k, R[k]] for k in sorted(R)]
+        if json.dumps(j) != old:
+            p.write_text(json.dumps(j, ensure_ascii=False, separators=(",", ":")))
+            print("고침", f, "연동 도구", x["r"][-1])
 
 
 def ga_fill(M):
     one = lambda v: round(v) if v >= 9.95 else round(v, 1)
     ly = lambda m, k: m.get(f"{int(k[:4]) - 1}{k[4:]}", 0)
-    Z = {n: {"gm": {k: v for k, v in m.items() if k >= "2025-01"},
-             "gy": {"2025-01": None, **{k: round((v / ly(m, k) - 1) * 100) for k, v in m.items() if k >= "2025-01" and ly(m, k) >= 150}},      # 지난해 같은 달이 150건도 안 되면 비움
-             "gr": {k: one(v / M[""][k] * 100) for k, v in m.items() if k >= "2025-01" and M[""].get(k)}} for n, m in M.items() if n}
+    Z = {n: {"gm": {k: v for k, v in m.items() if k >= "2024-09"},
+             "gy": {"2024-09": None, **{k: round((v / ly(m, k) - 1) * 100) for k, v in m.items() if k >= "2025-01" and ly(m, k) >= 150}},      # 지난해 같은 달이 150건도 안 되면 비움
+             "gr": {k: one(v / M[""][k] * 100) for k, v in m.items() if k >= "2024-09" and M[""].get(k)}} for n, m in M.items() if n}
     for f in ADT:
         p = HERE / "ext" / f
         j = json.loads(p.read_text())
