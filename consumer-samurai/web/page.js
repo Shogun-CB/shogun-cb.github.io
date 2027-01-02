@@ -1,10 +1,19 @@
 /* 한 자리 숫자는 마우스를 올리면 한 자리 더 보인다 */
 const two=Object.assign(v=>one(v),{tip:v=>v.toFixed(2)});
-const card=(p,t,u,src,o)=>{const c=$(`<div class="card"><h2>${t} <span>(${u})</span></h2><div class="chart"></div><div class="src">자료: ${src}</div></div>`);p.append(c);if(o.s.length>1){c.lg=$('<div class="lg"></div>');p.append(c.lg);c.classList.add('hl')}chart(c,o)};
+/* 탭을 누르면 첫 화면에 보이는 차트만 바로 그리고, 나머지는 화면이 뜬 뒤(0.3초) 한 묶음씩 이어 그린다. 다 그린 모습은 한꺼번에 그린 것과 똑같다.
+   기간을 같이 쓰는 차트(grp)는 서로 기간을 맞추므로 늘 한 묶음으로 그린다. 아직 안 그린 칸은 높이를 잡아 둔다 */
+let Q=null,QT=0,QL=[];
+const later=(c,o)=>{if(!Q)return chart(c,o);const e=c.querySelector('.chart'),k=o.grp||c;e.style.minHeight=(phone()?o.hm:o.h)+'px';Q.has(k)||Q.set(k,[]);Q.get(k).push([c,o,e])};
+const drawQ=q=>q.forEach(([c,o,e])=>{e.removeAttribute('style');chart(c,o)}),rest=()=>{clearTimeout(QT);const L=QL;QL=[];L.forEach(drawQ)};
+const first=f=>{clearTimeout(QT);QL=[];Q=new Map;try{f()}finally{const t=main.getBoundingClientRect().top,top=q=>Math.min(...q.map(z=>z[2].getBoundingClientRect().top))-t,L=[...Q.values()].map(q=>[top(q),q]).sort((a,b)=>a[0]-b[0]);Q=null;
+ L.filter(z=>z[0]<innerHeight).forEach(z=>drawQ(z[1]));QL=L.filter(z=>z[0]>=innerHeight).map(z=>z[1]);
+ const step=()=>{const q=QL.shift();if(q){drawQ(q);QT=setTimeout(step,16)}};QT=setTimeout(step,300)}};
+addEventListener('click',e=>{if(QL.length&&e.target.closest('.jump'))rest()},true);addEventListener('beforeprint',rest);
+const card=(p,t,u,src,o)=>{const c=$(`<div class="card"><h2>${t} <span>(${u})</span></h2><div class="chart"></div><div class="src">자료: ${src}</div></div>`);p.append(c);if(o.s.length>1){c.lg=$('<div class="lg"></div>');p.append(c.lg);c.classList.add('hl')}later(c,o)};
 /* 위아래로 딱 붙은 두 장(금액 + YoY, 이익 + 이익률). 범례는 맨 아래 하나 */
 const duo=(p,A,Z)=>{const w=$('<div class="duo"></div>'),pal={off:new Set(),list:[]},H=[[265,270],[305,320]],top=Math.max(...[A,Z].flatMap(q=>q[3].s.flatMap(s=>s.v)).map(v=>Math.abs(v||0)))*1.25,lm=top>=1e3?tw('0'.repeat(String(Math.round(top)).length),phone()?12:16)+10:0;p.append(w);
  [A,Z].forEach(([t,u,src,o],i)=>{const c=$(`<div class="card hl"><h2>${t} <span>(${u})</span></h2><div class="chart"></div><div class="src"${i||src!=Z[2]?'':' hidden'}>자료: ${src}</div></div>`);w.append(c);if(i&&o.s.length>1){c.lg=$('<div class="lg"></div>');w.after(c.lg)}
-  chart(c,{...o,nox:!i,lm,pal,h:H[i][0],hm:H[i][1],max:phone()?H[i][1]:H[i][0]})})};
+  later(c,{...o,nox:!i,lm,pal,h:H[i][0],hm:H[i][1],max:phone()?H[i][1]:H[i][0]})})};
 /* 통화: 엔으로 받은 자료를 그 분기(달)의 평균 환율로 나눈다 */
 let USD=0,QTR=0;
 /* 통화나 월별·분기를 바꿔도 다른 차트가 보던 기간과 화면 위치는 그대로 둔다 */
@@ -135,8 +144,8 @@ const TABS=[['fin','전사 실적',p=>{
 const MENU=[['watch','시계',TABS]];
 const nav=document.getElementById('nav'),main=document.getElementById('main');
 const find=()=>{const h=location.hash.slice(1).split('-'),m=MENU.find(z=>z[0]==h[0])||MENU[0];return[m,m[2].find(z=>z[0]==h[1])||m[2][0]]};
-function go(){const[m,t]=find();nav.innerHTML=MENU.map(z=>`<a href="#${z[0]}-${z[2][0][0]}"${z==m?' class="on" aria-current="page"':''}>${z[1]}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';
+function go(){clearTimeout(QT);QL=[];const[m,t]=find();nav.innerHTML=MENU.map(z=>`<a href="#${z[0]}-${z[2][0][0]}"${z==m?' class="on" aria-current="page"':''}>${z[1]}</a>`).join('');for(const g in groups)delete groups[g];main.innerHTML='';
  main.append($(`<div class="sub">${m[2].map(z=>`<a href="#${m[0]}-${z[0]}"${z==t?' class="on" aria-current="true"':''}>${z[1]}</a>`).join('')}</div>`));t[2](main);
  const gs=[...main.querySelectorAll('.grp')];if(gs.length>1){const j=$('<div class="jump"></div>');gs.forEach(g=>{const b=$(`<button>${g.querySelector('h3').textContent}</button>`);b.onclick=()=>g.scrollIntoView({behavior:'smooth'});j.append(b)});main.querySelector('.sub').after(j)}}
-addEventListener('hashchange',()=>{go();scrollTo(0,0)});let W0=phone();addEventListener('resize',()=>{if(phone()!=W0){W0=phone();go()}});
-document.fonts.load("800 16px '42dot Sans'").catch(()=>{}).then(go);
+addEventListener('hashchange',()=>{first(go);scrollTo(0,0)});let W0=phone();addEventListener('resize',()=>{if(phone()!=W0){W0=phone();go()}});
+document.fonts.load("800 16px '42dot Sans'").catch(()=>{}).then(()=>first(go));

@@ -4,6 +4,7 @@
      data-peek=".wr"            올리면 미리보기 카드가 뜰 칸. 칸에 data-k, 자료는 window.samuraiPeek(k) 가 준다
      data-find=".find"          검색칸과 결과 목록을 감싼 칸. 글을 치는 동안 뒤가 어두워진다(결과 목록이 아래로 뜨는 검색칸에만)
      data-glow=".wr,.fi"        마우스를 따라 밝은 칸이 미끄러질 줄들. 그 사이트의 :hover 배경은 html:not(.smo) 를 앞에 붙여 둔다
+     data-view="#main"          누르면 내용이 통째로 바뀌는 칸. 안 적으면 아래 VIEW 에서 찾는다
      data-skip=".cell"          이 안의 차트는 움직이지 않는다
    원칙: 차트는 다 그려진 그대로 두고 나타나는 순간과 바뀌는 순간만 움직인다. 숫자와 눈금은 곧바로 보인다.
          이 파일을 못 받아도 사이트는 똑같이 돈다. 사이트 코드에서 이 파일을 부르거나 기다리지 않는다.
@@ -16,7 +17,7 @@
   if (force) ON = true;
   window.samuraiMotion = () => ({ on: ON, slow, played });
   let slow = 0, timing = 0;
-  const played = { enter: 0, morph: 0 };
+  const played = { enter: 0, morph: 0, view: 0 };
   if (!ON) return;
   const E = 'cubic-bezier(.2,.8,.2,1)', R = document.documentElement;
   R.classList.add('smo');                                             // 움직임이 켜져 있다는 표시
@@ -243,6 +244,39 @@
     if (n === 'click' && e.target.closest && e.target.closest(GO)) page++;
     if (ON && shots.size) setTimeout(chase, 0);
   }, true);
+
+  /* ── 화면 넘김: 탭이나 회사를 누르면 새 화면이 가운데서 살짝 커지며 뜬다. 뒤로 갈 때는 밝아지기만 한다 ──
+     옛 화면을 남겨 겹치거나 날아가게 하지 않는다. 칸이 정말 바뀐 것을 보고 나서, 화면에 그려지기 전에 시작한다 */
+  const VIEW = (o.view || '#pop.on .wrap,[role=tabpanel][data-state=active],#main').split(',');
+  const view = () => { for (const q of VIEW) for (const e of document.querySelectorAll(q)) if (e.firstElementChild && e.getClientRects().length) return e; };
+  let sign = null, turn = 0, rising = null;
+  const look = safe((back, tab) => {
+    if (!ON) return;
+    const v0 = sign || [view(), 0];
+    if (!sign) { v0[1] = v0[0] && v0[0].firstElementChild; sign = v0; }
+    const me = ++turn;
+    let n = 0;
+    requestAnimationFrame(function f() {
+      if (me !== turn) return;
+      const v = view();
+      if (v && (v !== v0[0] || tab && v.firstElementChild !== v0[1])) {
+        sign = null; turn++;
+        if (v0[0] && v0[0].closest('#pop') && !v.closest('#pop')) back = true;                     // 회사 창을 닫고 돌아오는 것
+        if (rising) rising.cancel();
+        v.style.transformOrigin = '50% ' + (innerHeight * .4 - v.getBoundingClientRect().top) + 'px';
+        const a = rising = v.animate(back ? [{ opacity: 0 }, { opacity: 1 }] : [{ opacity: 0, transform: 'scale(.98)' }, { opacity: 1, transform: 'none' }], { duration: back ? 180 : 240, easing: E });
+        a.onfinish = a.oncancel = () => { if (rising === a) { rising = null; v.style.transformOrigin = ''; } };
+        played.view++;
+        return watch();
+      }
+      if (n++ < 30) requestAnimationFrame(f); else sign = null;
+    });
+  });
+  addEventListener('click', e => { const t = e.target; if (e.isTrusted || force) look(0, !!(t.closest && t.closest(GO))); }, true);
+  addEventListener('mousedown', e => { if (e.target.closest && e.target.closest('[role=tab]')) look(0, 1); }, true);      // 누르는 순간 바뀌는 탭
+  let popped = 0;
+  addEventListener('popstate', () => { if (performance.now() - press > 400) popped = performance.now(); look(performance.now() - popped < 60, 1); }, true);
+  addEventListener('hashchange', () => look(performance.now() - popped < 120, 1), true);
 
   const ready = f => document.readyState === 'loading' ? addEventListener('DOMContentLoaded', f) : f();
   /* ── 팝업: 가운데에서 살짝 떠오르며 열리고, 가라앉으며 닫힌다 ── */
