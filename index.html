@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SHOGUN · 사무라이 모음</title><link rel="icon" href="shogun-icon.png"><link rel="apple-touch-icon" href="shogun-icon-512.png">
-<meta name="description" content="쇼군 — 어닝·스크리닝·테크·수출·뷰티·구루·바이오·대만·트렌드·하이어링·컨슈머·키차트 사무라이와 차트 모음 by CB">
+<meta name="description" content="쇼군 — 어닝·스크리닝·테크·수출·뷰티·구루·바이오·대만·트렌드·하이어링·컨슈머·키차트·믹스 사무라이 by CB">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://raw.githubusercontent.com">
@@ -62,9 +62,9 @@ const S=[
  ['tw','Taiwan','대만 IT 월매출','https://cbturbomax.github.io/Taiwan-Samurai/','CBturbomax/Taiwan-Samurai'],
  ['trend','Trend','레딧 · 검색 관심도','https://trend-samurai-production.up.railway.app','CBturbomax/Trend-Samurai'],
  ['hire','Hiring','국민연금 가입자 신고가','hiring-samurai/','Shogun-CB/shogun-cb.github.io',1],
- ['misc',typeof SITE>'u'?'':SITE.name,'일본 유행 · CreatorIQ · Lyst · 파이퍼 샌들러','misc-samurai/','Shogun-CB/shogun-cb.github.io',1]  // 이름은 misc-samurai/site.js 에서 고친다
+ ['misc',typeof SITE>'u'?'Mix':SITE.en,'일본 유행 · CreatorIQ · Lyst · 파이퍼 샌들러','misc-samurai/','Shogun-CB/shogun-cb.github.io',1]  // 이름은 misc-samurai/site.js 에서 고친다
 ];
-document.getElementById('cards').innerHTML=S.map(([k,n,d,u,r,big])=>`<a class="c${big?' big':''}" href="${u}"><div class="p"><img data-k="${k}" alt=""></div><div class="n"><h2>${n}${k=='misc'?'':' <em>Samurai</em>'}</h2><time data-r="${r}"></time></div><p class="s">${d}</p></a>`).join('');
+document.getElementById('cards').innerHTML=S.map(([k,n,d,u,r,big])=>`<a class="c${big?' big':''}" href="${u}"><div class="p"><img data-k="${k}" alt=""></div><div class="n"><h2>${n} <em>Samurai</em></h2><time data-r="${r}"></time></div><p class="s">${d}</p></a>`).join('');
 /* 그림: 매일 새로 찍는 shots 가지에서 읽고, 못 읽으면 이 저장소에 넣어 둔 것 */
 const phone=matchMedia('(max-width:700px)');
 const pics=()=>document.querySelectorAll('[data-k]').forEach(e=>{const f=e.dataset.k+(phone.matches?'-m':'')+'.jpg';
