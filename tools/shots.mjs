@@ -12,14 +12,14 @@ const BIG = 2.5, SMALL = 2.2, PHONE = 1.28;       // 그림의 가로:세로. in
 const quarter = () => [...document.querySelectorAll('button')].find(b => b.textContent.trim() === '분기별').click();
 const S = {
   earn: {url: E + 'Earning-Samurai-Calendar/', ready: '#cal .chip', cut: '.chip,.dsec,.more',
-    pc: {w: 1420, k: 1.2, r: SMALL, at: '#feed', pad: [14, 14]},
+    pc: {w: 1420, k: 1.2, r: BIG, at: '#feed', pad: [14, 14]},
     // 폰은 오늘과 그다음 날 두 칸만. 오늘이 없으면(주말) 월·화
     m: {w: 1420, k: 1.9, r: 2, at: '#shot0', to: '#shot1', pad: [0, 0], prep: () => {
       const d = [...document.querySelectorAll('#cal .day')], i = Math.max(0, Math.min(d.length - 2, d.findIndex(e => e.classList.contains('today'))));
       d[i].id = 'shot0'; d[i + 1].id = 'shot1';
     }}},
   screen: {url: E + 'Screening-Samurai/', ready: '#watch .wr', cut: '.wr',
-    pc: {w: 1130, k: 1.6, r: SMALL, at: '#watch', pad: [6, 12]},             // 카드 두 줄이 되는 너비
+    pc: {w: 1130, k: 1.6, r: BIG, at: '#watch', pad: [6, 12]},             // 카드 두 줄이 되는 너비
     m: {w: 390, phone: 1, k: 1.85, r: PHONE, at: '#watch', pad: [2, 4]}},
   // '분기 실적' 칸. 위의 칸은 접고, 이익률 선을 건너뛰어 제목 바로 아래에 매출 막대와 YoY 가 오게 한다
   key: {url: H + 'keychart-samurai/#jp-7806', ready: 'section:has(h2:text-is("분기 실적")) svg rect', cut: '#shot0 svg text', prep: () => {
@@ -70,8 +70,15 @@ const S = {
     pc: {w: 900, k: 1.5, r: SMALL, at: '.card h2', pad: [10, 18]},
     m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.card h2', pad: [8, 8]}},
   hire: {url: H + 'hiring-samurai/#l', ready: '.c svg', cut: '.c', // 첫 탭이 업종별이라 상장 탭(#l)을 바로 연다
-    pc: {w: 450, phone: 1, k: 1.9, r: SMALL, at: '.co', pad: [4, 8]},         // 맨 위 회사 둘을 크게
+    pc: {w: 450, phone: 1, k: 1.9, r: BIG, at: '.co', pad: [4, 8]},         // 맨 위 회사 둘을 크게
     m: {w: 440, phone: 1, k: 1.7, r: PHONE, at: '.co', pad: [4, 8]}},
+  // 가장 최근 분기 1~10위만 남긴다
+  misc: {url: H + 'misc-samurai/japan-trend/', ready: '.top li', cut: '.top li', prep: () => {
+      document.querySelectorAll('main > section').forEach(s => { if (!s.querySelector('.top')) s.style.display = 'none'; });
+      document.querySelector('.qp').style.display = 'none';
+    },
+    pc: {w: 900, k: 1.6, r: BIG, at: '.top', pad: [0, 8]},
+    m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.top', pad: [0, 4]}},
   tw: {url: E + 'Taiwan-Samurai/', ready: '.cbox svg',
     pc: {w: 1380, k: 2.2, r: SMALL, at: '.cbox', to: '#shot1', pad: [6, 8], prep: () => {
       const c = document.querySelectorAll('.cbox'); c[1].id = 'shot1'; c[2].style.visibility = 'hidden';   // 앞의 두 장만
