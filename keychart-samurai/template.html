@@ -21,7 +21,15 @@ header{border-bottom:1px solid var(--ln)}header>div{max-width:1060px;margin:auto
 .pan h3{text-wrap:balance}
 /* 회사 */
 .nav{display:flex;justify-content:space-between;font-size:17px;font-weight:700;margin-bottom:14px}.nav span{display:flex;gap:22px}.nav a:hover{color:var(--yel)}
-.co{font-size:20px;font-weight:700;color:var(--yel)}
+.co{font-size:20px;font-weight:700;color:var(--yel)}.co b{font-weight:inherit;display:inline-block}
+.hd{display:flex;gap:18px;align-items:center;margin:2px 0 12px}.hd>img{width:88px;height:88px;flex:none;object-fit:cover}.hd>div{min-width:0}.hd h1{margin:4px 0 0}@media(max-width:600px){.hd{gap:11px;align-items:flex-start}.hd>img{width:62px;height:62px}}
+/* 누른 회사의 사진과 이름이 회사 화면의 제자리로 이어진다. 나머지는 자리에서 조용히 바뀐다 */
+::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.3,.1,.1,1)}
+::view-transition-old(root){animation:vo .14s ease-out both}::view-transition-new(root){animation:vi .26s .1s ease-out both}
+::view-transition-group(kc-pic),::view-transition-group(kc-name){z-index:9}
+::view-transition-old(kc-pic),::view-transition-new(kc-pic){width:100%;height:100%;object-fit:cover;overflow:clip}
+::view-transition-old(kc-name),::view-transition-new(kc-name){height:100%;width:auto}
+@keyframes vo{to{opacity:0}}@keyframes vi{from{opacity:0}}
 h1{font-size:44px;line-height:1.22;font-weight:800;margin:4px 0 12px;word-break:keep-all}
 .cu{display:flex;width:max-content;margin:0 0 0 auto;border:1px solid #3a4a57}.cu button{padding:5px 15px;font-size:17px;font-weight:700}.cu button[aria-pressed=true]{background:var(--yel);color:#0f1419}
 section{background:#161d25;border:1px solid var(--ln);margin-top:14px;padding:15px 22px 9px}
@@ -437,15 +445,42 @@ function fastList(){const K=10,c1=c=>{const s=c.half?2:4,q=c.half?'H':'Q',l=i=>`
  return g('다음 분기 더 빨라질 전망',up)+g('다음 분기 느려질 전망',c=>!up(c))}
 /* 회사 찾기: 이름(초성도)·티커·영문 이름·제품 */
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',nz=s=>(s||'').toLowerCase().replace(/[\s·.,&'()\-]/g,''),cho=s=>[...s].map(x=>{const u=x.charCodeAt(0)-44032;return u>=0&&u<11172?CHO[Math.floor(u/588)]:x}).join('');
-const find=q=>{const z=nz(q),h=/^[ㄱ-ㅎ]+$/.test(z);if(!z)return[];return D.cos.map(c=>{const n=nz(c.name),k=nz(c.k.slice(3)),A=(c.a||'').split(' ').map(nz),d=nz(c.desc);let s=9;if(h)s=cho(n).startsWith(z)?1:cho(n).includes(z)?3:9;else s=k==z||n==z?0:n.startsWith(z)?1:n.includes(z)?1.4:d.includes(z)?1.5:k.startsWith(z)||A.some(x=>x.startsWith(z))||nz(c.a).startsWith(z)?2:n.includes(z)?3:z.length>1&&nz(c.a).includes(z)?4:9;return[s,c]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).map(x=>x[1])};
+/* 치는 도중에도 찾기: '래ㅇ', '무인ㅇ'. 어닝사무라이 build.py 와 같은 함수 */
+const hgUnits = q => {
+  const CH = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JO = ['', 'ㄱ', 'ㄲ', 'ㄱㅅ', 'ㄴ', 'ㄴㅈ', 'ㄴㅎ', 'ㄷ', 'ㄹ', 'ㄹㄱ', 'ㄹㅁ', 'ㄹㅂ', 'ㄹㅅ', 'ㄹㅌ', 'ㄹㅍ', 'ㄹㅎ', 'ㅁ', 'ㅂ', 'ㅂㅅ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  const at = n => String.fromCharCode(44032 + n), ini = c => { const i = CH.indexOf(c) * 588; return '[' + c + at(i) + '-' + at(i + 587) + ']'; };
+  const A = [...q];
+  return A.map((c, i) => {
+    if (CH.includes(c)) return ini(c);
+    const u = c.charCodeAt(0) - 44032;
+    if (!(u >= 0 && u < 11172)) return c.replace(/[.*+?^${}()|[\]\\\/-]/g, '\\$&');
+    const v = (u / 28 | 0) % 21, t = u % 28, last = i === A.length - 1;
+    const tw = [[1, 5], [3, 7], [10, 11, 15]].find(g => g.includes(v)) || [v];
+    return '(?:' + tw.map(w => {
+      const b = (u / 588 | 0) * 588 + w * 28;
+      if (!last) return at(b + t);
+      if (!t) return '[' + at(b) + '-' + at(b + 27) + ']';
+      const j = JO[t], nx = j.slice(-1);
+      return at(b + t) + '|' + at(b + (j.length > 1 ? JO.indexOf(j[0]) : 0)) + ini(nx);
+    }).join('|') + ')';
+  });
+};
+/* n: 띄어쓰기 없는 이름에서, w: 글 속 낱말의 첫머리에서(띄어 쓴 것도 잡는다) */
+let hgLast = {};
+const hgRe = q => {
+  if (hgLast.q === q) return hgLast;
+  const U = hgUnits(q);
+  return hgLast = { q, cho: /^[ㄱ-ㅎ]+$/.test(q), n: new RegExp(U.join('')), w: new RegExp('(^|[^0-9a-z가-힣ㄱ-ㅎ])(' + U.join("[\\s·.,&'()-]*") + ')', 'i') };
+};
+const find=q=>{const z=nz(q);if(!z)return[];const R=hgRe(z),go=any=>D.cos.map(c=>{const n=nz(c.name),k=nz(c.k.slice(3)),a=c.a||'',i=n.search(R.n);let s=9;if(k==z||n==z)s=0;else if(i==0)s=1;else if(R.cho)s=i>0?3:9;else if(R.w.test(a))s=1.3;else if(i>0)s=1.4;else if(R.w.test(c.desc))s=1.5;else if(k.startsWith(z))s=2;else if(z.length>1&&(R.w.test(c.deep.what||'')||any&&R.n.test(nz(a+c.desc+(c.deep.what||'')))))s=4;return[s,c]}).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);const L=go();return L.length?L:go(1)};
 const SF=()=>`<div class="sf"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFCB05" stroke-width="2.8"><circle cx="10" cy="10" r="7"/><path d="M15.3 15.3 22 22"/></svg><input type="search" aria-label="회사 찾기" placeholder="회사 이름, 티커, 제품" autocomplete="off" spellcheck="false" enterkeyhint="go"><div class="sr" hidden></div></div>`;
-function sfb(){const I=M.querySelector('.sf input'),B=M.querySelector('.sr');let L=[],p=0;const go=c=>location.hash=c.k.replace(':','-'),mark=()=>B.querySelectorAll('a').forEach((a,i)=>{a.classList.toggle('on',i==p);i==p&&a.scrollIntoView({block:'nearest'})}),run=()=>{L=find(I.value);p=0;B.hidden=!nz(I.value);B.innerHTML=L.length?L.map(c=>`<a href="#${c.k.replace(':','-')}"><img src="${im(c)}" alt=""><span><b>${c.name}</b><em>${c.desc}</em></span><s><i>${c.k.slice(3)}</i>${c.deep.mkt.n}부 능선</s></a>`).join(''):'<p>맞는 회사 없음</p>';B.scrollTop=0;if(L.length)B.querySelector('a').classList.add('on')};
+function sfb(){const I=M.querySelector('.sf input'),B=M.querySelector('.sr');let L=[],p=0;const go=c=>{FROM=B.querySelectorAll('a')[p]||null;location.hash=c.k.replace(':','-')},mark=()=>B.querySelectorAll('a').forEach((a,i)=>{a.classList.toggle('on',i==p);i==p&&a.scrollIntoView({block:'nearest'})}),run=()=>{L=find(I.value);p=0;B.hidden=!nz(I.value);B.innerHTML=L.length?L.map(c=>`<a href="#${c.k.replace(':','-')}"><img src="${im(c)}" alt=""><span><b>${c.name}</b><em>${c.desc}</em></span><s><i>${c.k.slice(3)}</i>${c.deep.mkt.n}부 능선</s></a>`).join(''):'<p>맞는 회사 없음</p>';B.scrollTop=0;if(L.length)B.querySelector('a').classList.add('on')};
  I.oninput=run;I.onfocus=run;I.onkeydown=e=>{if(e.isComposing)return;if(e.key=='Enter'&&L[p])go(L[p]);else if(e.key=='Escape'){I.value='';run();I.blur()}else if((e.key=='ArrowDown'||e.key=='ArrowUp')&&L.length){e.preventDefault();p=(p+(e.key=='ArrowDown'?1:-1)+L.length)%L.length;mark()}}}
 addEventListener('click',e=>{const f=M.querySelector('.sf');const r=f&&!f.contains(e.target)&&f.querySelector('.sr');if(r)r.hidden=true});
 const TB=()=>SF()+`<div class="tb">${['AI HW 외','AI HW','전체','매출 가속'].map((x,i)=>`<button aria-pressed="${i==AI}">${x}</button>`).join('')}</div>`,tb=()=>(sfb(),0)||M.querySelectorAll('.tb button').forEach((b,i)=>b.onclick=()=>{AI=i;list()});
 function list(){PQ=[];PXW=0;document.title='Keychart Samurai · 키차트 사무라이';if(AI==3){M.innerHTML=TB()+fastList();return tb()}const ht=TB()+`<div class="dl"><span>앞으로 성장</span>${['1','0','-1','-2'].map(k=>`<b style="color:${DIR[k][2]}"><i>${DIR[k][0]}</i> ${DIR[k][1]}</b>`).join('')}</div><div class="hm">${CUT}</div>`;const B=RG.filter(r=>GP.some(g=>pick(r[1],r[2],g[0]).length)).map(([t,a,b,cl])=>`<div style="--c:${cl}"><h3><b>${t.split(" ")[0]}</b><small>${t.replace(/^\S+ /,"")}</small><small>${GP.reduce((s,[g])=>s+pick(a,b,g).length,0)}곳</small></h3>${GP.map(([g,nm])=>{const L=pick(a,b,g);return L.length?`<h4>${(nm||['산업·소프트웨어','AI HW','산업·AI'][AI]).replace('·','·<br>')}</h4><div class="g">${L.map(c=>`<a class="cd" href="#${c.k.replace(':','-')}"><img src="${im(c)}" alt="" loading="lazy"><span><b>${c.name.replace(/\s*\(구.*/,'').replace(TAIL,'')}</b><em>${c.desc}</em></span>${c.deep.base?`<i style="color:${DIR[c.deep.base.go.d][2]}">${DIR[c.deep.base.go.d][0]}</i>`:''}</a>`).join('')}</div>`:''}).join('')}</div>`);
  /* 첫 화면에 보이는 묶음까지만 바로 넣고, 아래쪽은 화면에 뜬 다음에 */
- let k=0,s='';while(k<B.length&&(navigator.webdriver||(s.match(/class="cd"/g)||[]).length<(mob()?30:100)))s+=B[k++];
+ let k=0,s='';while(k<B.length&&(navigator.webdriver||(s.match(/class="cd"/g)||[]).length<(LY?1e9:mob()?30:100)))s+=B[k++];
  M.innerHTML=ht.replace(CUT,()=>s);tb();fitB();if(k<B.length){const L=[()=>{const n=M.querySelectorAll('.hm .cd b').length;M.querySelector('.hm').insertAdjacentHTML('beforeend',B.slice(k).join(''));fitB(n)}];L.top=0;pump(L)}}
 /* 카드 이름은 한 줄: 회사 종류를 뜻하는 꼬리말은 빼고, 넘치면 글씨를 조금씩 줄임 */
 const TAIL=/(?<=\S{3})\s*(에너지 인프라|바이오테라퓨틱스|테라퓨틱스|파마슈티컬스|인더스트리스|인바이런멘털|바이오사이언스|서지컬|컨설턴트|래버러토리스|크루즈|파워 시스템즈|네트웍스|테크놀로지스)$/,fitB=(from=0)=>{let L=[...M.querySelectorAll('.hm .cd b')].slice(from);L.forEach(b=>b.style.fontSize='');L=L.map(b=>[b,parseFloat(getComputedStyle(b).fontSize)]);for(;;){L=L.filter(q=>q[1]>11&&(q[2]=b0(q[0]))>0);if(!L.length)break;L.forEach(q=>q[0].style.fontSize=(q[1]-=Math.max(.5,Math.floor(Math.min(q[2]*q[1],q[1]-11)*2)/2))+'px')}},b0=b=>{const s=b.scrollWidth,w=b.clientWidth;return s>w?Math.max(1e-9,1-(w+3)/s):0};
@@ -460,7 +495,7 @@ function page(c){YR=c.half?2:4;if(AI<2)AI=+!!c.ai;let O=AI==3?D.cos.filter(fast)
  const u1=unit(C.rev,c,fx),u2=unit(P.flatMap(q=>q[1]).concat(C.rev),c,fx),u3=unit(C.x,c,fx),sg=v=>(v>0?'+':'')+pc(v)+'%',cap=p&&p.cap?(fx?p.cap/fx[n-1]:p.cap):0,cs=cap?cap>=1e12?f(cap/1e12)+' tril':f(cap/1e9)+' bil':'';
  const dp=c.deep?deepPage(c,C,P):null;
  const ht=`<nav class="nav"><a href="#">전체 회사</a><span><a href="${h(go(-1))}">‹ ${go(-1).name}</a><a href="${h(go(1))}">${go(1).name} ›</a></span></nav>
-<div class="co">${c.name} · ${{jp:'일본',us:'미국',hk:'홍콩',tw:'대만',se:'스웨덴',ch:'스위스',be:'벨기에',au:'호주'}[c.k.slice(0,2)]} ${c.k.slice(3)} · ${c.desc}</div><h1>${c.deep?c.deep.what:verdict(C)}</h1>
+<div class="hd"><img src="${im(c)}" alt=""><div><div class="co"><b>${c.name}</b> · ${{jp:'일본',us:'미국',hk:'홍콩',tw:'대만',se:'스웨덴',ch:'스위스',be:'벨기에',au:'호주'}[c.k.slice(0,2)]} ${c.k.slice(3)} · ${c.desc}</div><h1>${c.deep?c.deep.what:verdict(C)}</h1></div></div>
 ${c.fx?`<div class="cu"><button aria-pressed="${!usd}">${c.cur}</button><button aria-pressed="${usd}">USD</button></div>`:''}
 ${dp?dp[0]:`<section><div class="q">얼마나 크나</div><h2>${N0(ry[n-1])?'매출':`매출 YoY ${sg(ry[n-1])}${N0(ry[n-2])?'':`, 직전 분기엔 ${sg(ry[n-2])}`}`} <small>(${u1[1]})</small></h2><div id="c1"></div></section>
 <section><div class="q">뭐가 끌고 가나</div><h2>${driver(P)} <small>(${u2[1]})</small></h2><div class="lg" id="l2"></div><div id="c2"></div></section>
@@ -1092,7 +1127,16 @@ const near=e=>{const a=D.v&&e.target.closest?.('a[href^="#"]'),k=a&&a.getAttribu
 addEventListener('pointerdown',near,{passive:true});addEventListener('pointerover',near,{passive:true});
 function route(){tip.style.display='none';const k=location.hash.slice(1).replace('-',':'),c=D.cos.find(x=>x.k==k);
  const L=c?miss(c):[];if(L.length){const me=location.hash;coNeed(L).then(()=>location.hash==me&&route(),()=>{if(location.hash==me){PQ=[];redraw=[];M.innerHTML='<nav class="nav"><a href="#">전체 회사</a></nav><h1>자료를 받지 못함. 새로고침 필요</h1>'}});return}
- redraw=[];PQ=[];c?page(c):list();scrollTo(0,0)}
+ const was=SEEN,src=FROM;SEEN=c||null;FROM=null;
+ const draw=()=>{redraw=[];PQ=[];if(c){if(!was)LAST=[AI,scrollY];LY=0;page(c)}else{LY=was&&LAST&&LAST[0]==AI?LAST[1]:0;list()}scrollTo(0,c?0:LY);LY=0};
+ const mo=document.startViewTransition&&was!==undefined&&document.documentElement.classList.contains('smo');if(!mo)return draw();
+ const nm=(a,on)=>{if(!a)return;const p=a.querySelector('img'),b=a.querySelector('b');if(p)p.style.viewTransitionName=on?'kc-pic':'';if(b)b.style.viewTransitionName=on?'kc-name':''},seen=a=>{if(!a||!a.isConnected)return null;const r=a.getBoundingClientRect();return r.width&&r.bottom>0&&r.top<innerHeight?a:null},hd=()=>seen(M.querySelector('.hd'));
+ let a=was?hd():seen(src),b;nm(a,1);
+ const v=document.startViewTransition(()=>{nm(a);draw();b=c?a&&hd():a&&seen(M.querySelector(`.hm a[href="#${was.k.replace(':','-')}"],.ac a[href="#${was.k.replace(':','-')}"]`));nm(b,1)});
+ v.ready.catch(()=>{});v.finished.then(()=>nm(b),()=>nm(b))}
+/* 회사 화면으로 갈 때 누른 칸, 돌아올 때 보던 자리 */
+let SEEN,FROM=null,LAST=null,LY=0;history.scrollRestoration='manual';
+addEventListener('click',e=>{const a=e.target.closest?.('a[href^="#"]');FROM=a&&a.querySelector('img')&&M.contains(a)?a:null},true);
 /* 선 끝: 오른쪽에는 이름만, 마지막 값은 그 점 위에. 새로 그려진 모든 차트에 적용 */
 const EC={'#8FC1EC':'#5B9BD5','#A9D6FF':'#5B9BD5','#8FC0F0':'#5B9BD5','#FF9F6B':'#ED7D31','#FF8A5B':'#ED7D31','#7ED0A2':'#6FB59A','#DCE3E9':'#C5CED6'},ecl=c=>{c=(c||'').toUpperCase();if(c=='#FFF')c='#FFFFFF';return EC[c]||c};
 const ENV=/^([−+\-]?[\d][\d.,]*(?:%p|%|배|(?:백만|만|천) ?[명건점대장]|개월|달러|엔|위안|[명건점대장곳척개]|백만|만|천|조|억)?)(?:\s+(.+))?$/;

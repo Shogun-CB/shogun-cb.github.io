@@ -109,12 +109,38 @@ const paint=(p,G)=>{p.innerHTML='';eye.disconnect();cards=[];
  for(const[n,L]of G){const g=$('<div class="co"></div>'),q=L.map(cell);g.append(...q);p.append($(`<h3 class="sec">${n} <span>${L.length}곳</span></h3>`),g);cards.push(...q)}
  if(!cards.length)p.append($('<div class="none">찾는 회사가 없습니다</div>'));
  snug();cards.forEach(e=>{e.lastChild.style.minHeight=MH()+'px';eye.observe(e)})};
+/* 치는 도중에도 찾기('래ㅇ', '무인ㅇ'). 어닝사무라이 build.py 와 같은 함수 */
+const hgUnits = q => {
+  const CH = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', JO = ['', 'ㄱ', 'ㄲ', 'ㄱㅅ', 'ㄴ', 'ㄴㅈ', 'ㄴㅎ', 'ㄷ', 'ㄹ', 'ㄹㄱ', 'ㄹㅁ', 'ㄹㅂ', 'ㄹㅅ', 'ㄹㅌ', 'ㄹㅍ', 'ㄹㅎ', 'ㅁ', 'ㅂ', 'ㅂㅅ', 'ㅅ', 'ㅆ', 'ㅇ', 'ㅈ', 'ㅊ', 'ㅋ', 'ㅌ', 'ㅍ', 'ㅎ'];
+  const at = n => String.fromCharCode(44032 + n), ini = c => { const i = CH.indexOf(c) * 588; return '[' + c + at(i) + '-' + at(i + 587) + ']'; };
+  const A = [...q];
+  return A.map((c, i) => {
+    if (CH.includes(c)) return ini(c);
+    const u = c.charCodeAt(0) - 44032;
+    if (!(u >= 0 && u < 11172)) return c.replace(/[.*+?^${}()|[\]\\\/-]/g, '\\$&');
+    const v = (u / 28 | 0) % 21, t = u % 28, last = i === A.length - 1;
+    const tw = [[1, 5], [3, 7], [10, 11, 15]].find(g => g.includes(v)) || [v];
+    return '(?:' + tw.map(w => {
+      const b = (u / 588 | 0) * 588 + w * 28;
+      if (!last) return at(b + t);
+      if (!t) return '[' + at(b) + '-' + at(b + 27) + ']';
+      const j = JO[t], nx = j.slice(-1);
+      return at(b + t) + '|' + at(b + (j.length > 1 ? JO.indexOf(j[0]) : 0)) + ini(nx);
+    }).join('|') + ')';
+  });
+};
+let hgLast = {};
+const hgRe = q => {
+  if (hgLast.q === q) return hgLast;
+  const U = hgUnits(q);
+  return hgLast = { q, cho: /^[ㄱ-ㅎ]+$/.test(q), n: new RegExp(U.join('')), w: new RegExp('(^|[^0-9a-z가-힣ㄱ-ㅎ])(' + U.join("[\\s·.,&'()-]*") + ')', 'i') };
+};
 const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',cho=s=>[...s].map(c=>{const u=c.charCodeAt(0)-44032;return u>=0&&u<11172?CHO[u/588|0]:c}).join(''),isCho=s=>/^[ㄱ-ㅎ]+$/.test(s);   // 초성으로 찾기
 /* 업종별로 묶어 한 화면에 이어서 보여 준다. 업종을 고르는 단추는 두지 않는다*/
 function list(p,g){
  const bar=$(`<div class="bar"><input type="search" placeholder="회사 찾기" autocomplete="off" spellcheck="false" aria-label="회사 찾기"><div class="sort">${SORT.map(([n],i)=>`<button${i==sort?' class="on"':''} aria-pressed="${i==sort}">${n}</button>`).join('')}</div></div>`),h=$('<h2 class="ttl">국민연금 가입자 신고가 <span>(단위: 명)</span></h2>'),o=$('<div></div>'),i=bar.firstChild;
  p.append(bar,h,o);i.value=word;
- const show=()=>{const k=low(word),by=L=>[...L].sort((a,b)=>SORT[sort][1](b)-SORT[sort][1](a)),of=(K,f)=>K.map(n=>[n,by(D.co.filter(c=>f(c)==n&&(k?(isCho(k)?cho(low(c.n)):low(c.n+' '+(c.w||'')+' '+c.s)).includes(k):c.g==g)))]).filter(e=>e[1].length);
+ const show=()=>{const k=low(word),by=L=>[...L].sort((a,b)=>SORT[sort][1](b)-SORT[sort][1](a)),of=(K,f)=>K.map(n=>[n,by(D.co.filter(c=>f(c)==n&&(k?hgRe(k).n.test(low(isCho(k)?c.n:c.n+' '+(c.w||'')+' '+c.s)):c.g==g)))]).filter(e=>e[1].length);
   paint(o,k?of(['상장','비상장'],c=>c.g):of([...new Set([...ORDER,...D.co.map(c=>c.s)])],c=>c.s))};
  i.oninput=()=>{word=i.value;show()};
  [...bar.lastChild.children].forEach((b,n)=>b.onclick=()=>{sort=n;[...bar.lastChild.children].forEach((e,q)=>{e.className=q==n?'on':'';e.setAttribute('aria-pressed',q==n)});show()});
