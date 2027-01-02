@@ -1,0 +1,287 @@
+/* ══ 사무라이 공통 움직임(2027-01-02, 어닝사무라이에서 고른 것을 쇼군 원칙으로) ══
+   부르는 법: <script async src="https://shogun-cb.github.io/common/motion.js"></script>   이 저장소 안은 ../common/motion.js
+     data-pop="#mdBack .mdbox"  hidden 으로 여닫는 팝업의 '바깥 안쪽'
+     data-peek=".wr"            올리면 미리보기 카드가 뜰 칸. 칸에 data-k, 자료는 window.samuraiPeek(k) 가 준다
+     data-skip=".cell"          이 안의 차트는 움직이지 않는다
+   원칙: 차트는 다 그려진 그대로 두고 나타나는 순간과 바뀌는 순간만 움직인다. 숫자와 눈금은 곧바로 보인다.
+         이 파일을 못 받아도 사이트는 똑같이 돈다. 사이트 코드에서 이 파일을 부르거나 기다리지 않는다.
+   꺼지는 때: 그림 찍는 프로그램(webdriver), '움직임 줄이기' 설정, 느린 기기(사양이 낮거나 재 보니 두 번 버벅임). 점검은 주소에 ?mo=1 */
+(() => {
+  if (window.samuraiMotion) return;
+  const o = (document.currentScript || { dataset: {} }).dataset, N = navigator, weak = (N.hardwareConcurrency || 8) <= 2 || (N.deviceMemory || 8) <= 2;
+  let ON = !N.webdriver && !weak && !matchMedia('(prefers-reduced-motion:reduce)').matches && !!Element.prototype.animate;
+  if (/[?&]mo=1/.test(location.search)) ON = true;
+  window.samuraiMotion = () => ({ on: ON, slow, played });
+  let slow = 0, timing = 0;
+  const played = { enter: 0, morph: 0 };
+  if (!ON) return;
+  const E = 'cubic-bezier(.2,.8,.2,1)', R = document.documentElement;
+  const safe = f => (...a) => { try { return f(...a); } catch (e) {} };      // 여기서 난 오류가 사이트로 번지지 않게
+
+  /* 느린 기기 알아보기: 움직이는 0.35초 동안 장면 간격의 가운데 값이 40ms 를 넘는 일이 두 번이면 그 뒤로 끈다 */
+  function watch() {
+    if (timing) return;
+    timing = 1;
+    const d = [], t0 = performance.now();
+    let p = t0;
+    requestAnimationFrame(function f(n) {
+      d.push(n - p); p = n;
+      if (n - t0 < 350) return requestAnimationFrame(f);
+      timing = 0;
+      d.sort((a, b) => a - b);
+      if (!document.hidden && d[d.length >> 1] > 40 && ++slow > 1) ON = false;
+    });
+  }
+
+  /* ── 차트 ── */
+  const big = r => r.width > 190 && r.height > 80, seen = r => r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+  const heavy = s => s.getElementsByTagName('*').length > 1400, skip = s => o.skip && s.closest(o.skip) || s.parentNode && s.parentNode.closest && s.parentNode.closest('svg');
+  const parts = s => [...s.querySelectorAll('rect,path,polyline,circle,text')].filter(e => !e.closest('defs,clipPath,mask'));
+  const line = e => { if (!/^(path|polyline)$/.test(e.tagName)) return false; const c = getComputedStyle(e); return c.fill === 'none' && c.stroke !== 'none' && +c.opacity > .05; };
+  const tidy = e => { e.style.transformBox = e.style.transformOrigin = e.style.vectorEffect = ''; if (!e.getAttribute('style')) e.removeAttribute('style'); };
+  const live = new WeakMap();
+  const play = (e, k, t) => {                                          // 겹쳐 눌러도 마지막 것만 남는다
+    const was = live.get(e), a = e.animate(k, t);
+    live.set(e, a); if (was) was.cancel();
+    a.onfinish = a.oncancel = () => { if (live.get(e) === a) { live.delete(e); tidy(e); } };
+  };
+  /* 막대 고르기: 투명한 누름칸과 배경은 빼고, 가장 많은 막대가 닿는 높이를 바닥으로 본다 */
+  function bars(s, S) {
+    const L = [], m = {};
+    s.querySelectorAll('rect').forEach(e => {
+      const r = e.getBoundingClientRect();
+      if (r.width < 1.5 || r.width > S.width * .16 || r.height < .5 || e.closest('defs,clipPath,mask')) return;
+      const c = getComputedStyle(e);
+      if (c.fill === 'none' || /, 0\)$/.test(c.fill) || +c.opacity < .05 || +c.fillOpacity < .05 || c.visibility === 'hidden') return;
+      L.push({ e, f: c.fill, x: r.left - S.left, y: r.top - S.top, w: r.width, h: r.height });
+    });
+    L.forEach(b => { for (const v of new Set([Math.round(b.y), Math.round(b.y + b.h)])) m[v] = (m[v] || 0) + 1; });
+    let B = 0, n = 0;
+    for (const v in m) if (m[v] > n) { n = m[v]; B = +v; }
+    return { L, B, ok: L.length > 3 && n >= L.length * .3 };
+  }
+  function draw(e) {
+    if (getComputedStyle(e).strokeDasharray !== 'none') return;         // 점선(예상치)은 그대로 둔다
+    let n = 0;
+    try { n = e.getTotalLength(); } catch (x) {}
+    if (n > 20) play(e, [{ strokeDasharray: n + ' ' + n, strokeDashoffset: n }, { strokeDasharray: n + ' ' + n, strokeDashoffset: 0 }], { duration: 350, fill: 'backwards', easing: 'cubic-bezier(.3,.1,.3,1)' });
+  }
+  const enter = safe(s => {
+    const S = s.getBoundingClientRect();
+    if (!ON || !big(S) || heavy(s)) return true;
+    const b = bars(s, S), wide = parts(s).filter(e => line(e) && e.getBoundingClientRect().width > S.width * .1);   // 재는 일을 먼저, 고치는 일은 나중에
+    if (b.ok) b.L.forEach(r => {
+      if (r.e.hasAttribute('transform')) return;
+      r.e.style.transformBox = 'fill-box'; r.e.style.transformOrigin = '50% ' + (b.B - r.y) / r.h * 100 + '%';
+      play(r.e, [{ transform: 'scaleY(0)' }, { transform: 'none' }], { duration: 240, delay: r.x / S.width * 110, fill: 'backwards', easing: E });
+    });
+    wide.forEach(draw);
+    if (b.ok || wide.length) { played.enter++; watch(); return true; }
+  });
+  /* 같은 화면의 같은 자리에서는 한 번만. 마우스를 올려 다시 그리거나 새 숫자가 와서 갈아 끼운 차트는 움직이지 않는다 */
+  let page = 0, press = -1, held0 = new Set();                            // press 마지막으로 누른 때, held0 그때 보이던 차트
+  const done = new Map(), known = new WeakSet();
+  const at = s => { let k = page + ''; for (let e = s; e && e !== document.body; e = e.parentElement) { let n = 0, p = e; while ((p = p.previousElementSibling)) n++; k += '.' + n; } return k; };
+  /* 틀만 먼저 그려 두고 내용을 나중에 채우는 차트는, 채워질 때 다시 본다 */
+  const first = (s, k) => { if (!big(s.getBoundingClientRect())) return; done.set(k, performance.now()); if (enter(s) !== true && s.getElementsByTagName('*').length < 12) { done.delete(k); known.delete(s); } };
+  const io = new IntersectionObserver(L => L.forEach(x => {
+    if (!x.isIntersecting) return;
+    io.unobserve(x.target);
+    const k = at(x.target);
+    if (ON && !done.has(k)) first(x.target, k);
+  }), { threshold: .01 });
+  const meet = (s, old) => {
+    if (known.has(s)) return;
+    known.add(s);
+    if (skip(s)) return;
+    const r = s.getBoundingClientRect(), k = at(s), now = performance.now();
+    /* 눌러서 새로 그린 차트는 같은 자리라도 새것이다. 누를 때 보이던 것은 아래 morph 가 잇는다 */
+    if (!old && now - press < 3000 && done.get(k) < press && !held0.has(k)) done.delete(k);
+    if (big(r) && seen(r)) { if (!done.has(k)) { if (old) done.set(k, now); else first(s, k); } }      // 보이는 자리는 그리기 전에 바로, 이미 떠 있던 것은 그대로
+    else io.observe(s);
+  };
+  const all = old => document.querySelectorAll('svg').forEach(s => meet(s, old));
+  new MutationObserver(safe(M => {
+    if (!ON) return;
+    for (const m of M) for (const n of m.addedNodes) {
+      if (n.nodeType !== 1) continue;
+      if (n.ownerSVGElement) { const s = n.ownerSVGElement; if (!known.has(s)) { known.add(s); queueMicrotask(() => { known.delete(s); meet(s); }); } } else if (n.localName === 'svg') meet(n); else if (n.firstElementChild) for (const s of n.getElementsByTagName('svg')) meet(s);
+    }
+  })).observe(R, { childList: true, subtree: true });
+  all(1);
+  addEventListener('hashchange', () => page++, true);
+
+  /* ── 기간을 끌거나 단추를 누르면: 같은 날짜끼리 짝을 지어 옛 자리에서 새 자리로 이어진다(0.38초) ── */
+  /* 날짜 글자를 한 꼴로 읽는다. 기간을 바꾸면 '26년' '4월' 이 '26.04' 로 바뀌어 적히는 차트도 짝이 맞게. Y 는 앞에 나온 해 */
+  const ym = (y, m) => String(y).slice(-2) + '-' + (m || '1').padStart(2, '0');
+  function day(x, Y) {
+    let m;
+    if (/^(?:[1-4]Q|[12]H)\d{2}E?$|^\d{1,2}\/\d{1,2}$/.test(x)) return x;
+    if ((m = x.match(/^(\d{2}|\d{4})년(?: ?(\d{1,2})월)?$/) || x.match(/^'?(\d{2}|\d{4})[.\/-](\d{1,2})$/) || x.match(/^((?:19|20)\d{2})$/))) { Y.y = m[1]; return ym(m[1], m[2]); }
+    return Y.y && (m = x.match(/^(\d{1,2})월$/)) ? ym(Y.y, m[1]) : null;
+  }
+  function shot(s) {
+    const S = s.getBoundingClientRect(), l = new Map();
+    const Y = {};
+    s.querySelectorAll('text').forEach(t => { const x = day(t.textContent.trim(), Y); if (x && !l.has(x)) { const r = t.getBoundingClientRect(); l.set(x, r.left + r.width / 2 - S.left); } });
+    return { s, b: bars(s, S), l, d: [...s.querySelectorAll('path,polyline')].slice(0, 60).map(e => e.getAttribute('d') || e.getAttribute('points')).join('|') };
+  }
+  const same = (a, b) => a.d === b.d && a.b.L.length === b.b.L.length && a.b.L.every((r, i) => { const q = b.b.L[i]; return Math.abs(r.x - q.x) + Math.abs(r.h - q.h) + Math.abs(r.w - q.w) < 1.5; });
+  function morph(s, p, n) {
+    const S = s.getBoundingClientRect(), c = [...n.l.keys()].filter(k => p.l.has(k)), T = { duration: 380, easing: E };
+    let M = null;
+    if (c.length > 1) {
+      const u = c[0], v = c[c.length - 1], a = (p.l.get(v) - p.l.get(u)) / (n.l.get(v) - n.l.get(u));
+      if (a > 0 && isFinite(a)) M = x => p.l.get(u) + (x - n.l.get(u)) * a;
+    }
+    if (!M) return enter(s);
+    const moved = Math.abs(M(0)) > 2 || Math.abs(M(S.width) - S.width) > 2, mine = new Set(), nth = {}, todo = [];
+    if (n.b.ok) n.b.L.forEach(r => {
+      mine.add(r.e);
+      if (r.e.hasAttribute('transform')) return;
+      const cx = r.x + r.w / 2, g = Math.round(cx), z = nth[g] = (nth[g] ?? -1) + 1;
+      const near = p.b.L.filter(v => Math.abs(v.x + v.w / 2 - M(cx)) < Math.max(3, v.w * .45)), like = near.filter(v => v.f === r.f);
+      const q = (like[z] ? like : near.filter(v => Math.min(Math.abs(v.y - p.b.B), Math.abs(v.y + v.h - p.b.B)) < 2).sort((a, b) => a.h - b.h))[z];
+      const x = M(r.x), w = M(r.x + r.w) - x, y = q ? q.y : r.y, h = q ? q.h : r.h;
+      if (Math.abs(x - r.x) + Math.abs(y - r.y) + Math.abs(w - r.w) + Math.abs(h - r.h) < 1) return;
+      let k = 1;
+      try { k = r.w / r.e.getBBox().width || 1; } catch (e) {}
+      todo.push(() => {
+        r.e.style.transformBox = 'fill-box'; r.e.style.transformOrigin = '0 0';
+        play(r.e, [{ transform: `translate(${(x - r.x) / k}px,${(y - r.y) / k}px) scale(${w / r.w},${h / r.h})` }, { transform: 'none' }], T);
+      });
+    });
+    const P = parts(s);
+    if (!moved) { if (p.d !== n.d) P.filter(e => !mine.has(e) && line(e) && e.getBoundingClientRect().width > S.width * .1).forEach(e => todo.push(() => draw(e))); }
+    else {
+      const X = [...n.l.values()], lo = Math.min(...X) - 12, hi = Math.max(...X) + 12, m = s.getScreenCTM(), z = m ? m.a : 1;
+      P.forEach(e => {
+        if (mine.has(e) || e.tagName === 'rect') return;
+        const r = e.getBoundingClientRect(), x = r.left - S.left, cx = x + r.width / 2;
+        if (cx < lo || cx > hi || !r.width && !r.height) return;
+        if (e.tagName === 'text' || e.tagName === 'circle' || r.width < S.width * .04) return todo.push(() => play(e, [{ translate: (M(cx) - cx) / z + 'px 0px' }, { translate: '0px 0px' }], T));
+        let B; try { B = e.getBBox(); } catch (_) { return; }
+        if (e.hasAttribute('transform') || !B.width) return;
+        const k = r.width / B.width, a = M(x), w = (M(x + r.width) - a) / r.width;
+        todo.push(() => {
+          e.style.transformBox = 'fill-box'; e.style.transformOrigin = '0 0'; e.style.vectorEffect = 'non-scaling-stroke';
+          play(e, [{ transform: `translate(${(a - x) / k}px,0) scaleX(${w})` }, { transform: 'none' }], T);
+        });
+      });
+    }
+    todo.forEach(f => f());
+    if (todo.length) { played.morph++; watch(); }
+  }
+  let shots = new Map(), later = 0;
+  const GO = 'a[href],nav button,[role=tab]';                          // 화면을 통째로 바꾸는 것. 새 화면의 차트는 처음 나타나는 것으로 본다
+  addEventListener('pointerdown', safe(e => {
+    shots = new Map(); clearTimeout(later);
+    const t = e.target;
+    press = performance.now(); held0 = new Set();
+    if (!ON || !t.closest || t.closest(GO) || !t.closest('svg,button,label,select,input,[role],[data-i],[data-k]')) return;
+    const max = e.pointerType === 'mouse' ? 6 : 3;                      // 손가락은 화면을 내리려는 것일 때가 많아 덜 잰다
+    for (const s of document.querySelectorAll('svg')) {
+      if (shots.size >= max) break;
+      const r = s.getBoundingClientRect();
+      if (big(r) && seen(r) && !heavy(s) && !skip(s)) { const k = at(s); held0.add(k); shots.set(k, shot(s)); }
+    }
+  }), true);
+  addEventListener('pointercancel', () => { shots = new Map(); }, true);
+  function chase() {
+    clearTimeout(later);
+    const H = shots;
+    let t = 0;
+    (function go() {
+      if (!ON || H !== shots || !H.size) return;
+      const P = new Map();
+      for (const s of document.querySelectorAll('svg')) if (!skip(s)) { const r = s.getBoundingClientRect(); if (big(r) && seen(r)) P.set(at(s), s); }
+      for (const [k, p] of H) {
+        const s = P.get(k);
+        if (!s) continue;
+        try { const n = shot(s); if (!same(p, n)) { H.delete(k); morph(s, p, n); } } catch (_) { H.delete(k); }
+      }
+      if (H.size && t++ < 6) later = setTimeout(go, t < 3 ? 16 : 90);
+    })();
+  }
+  for (const n of ['pointerup', 'click', 'dblclick']) addEventListener(n, e => {
+    if (n === 'click' && e.target.closest && e.target.closest(GO)) page++;
+    if (ON && shots.size) setTimeout(chase, 0);
+  }, true);
+
+  const ready = f => document.readyState === 'loading' ? addEventListener('DOMContentLoaded', f) : f();
+  /* ── 팝업: 가운데에서 살짝 떠오르며 열리고, 가라앉으며 닫힌다 ── */
+  if (o.pop) ready(safe(() => {
+    const md = document.querySelector(o.pop), back = md && md.closest('[hidden]') || md && md.parentElement;
+    if (!md) return;
+    let was = back.hidden, out = null, show = 'flex';
+    const end = () => { if (!out) return; const a = out; out = null; back.style.removeProperty('display'); back.style.removeProperty('pointer-events'); a.forEach(x => x.cancel()); };
+    new MutationObserver(() => {
+      if (back.hidden === was) return;
+      was = back.hidden;
+      end();
+      if (!ON) return;
+      if (!was) {
+        show = getComputedStyle(back).display;
+        md.animate([{ transform: 'translateY(26px) scale(.955)', opacity: 0 }, { opacity: 1, offset: .6 }, { transform: 'none', opacity: 1 }], { duration: 340, easing: E });
+        back.animate([{ backgroundColor: 'rgba(6,10,14,0)' }, {}], { duration: 240 });
+        watch();
+      } else {
+        const t = { duration: 170, easing: 'ease-in', fill: 'forwards' };
+        back.style.setProperty('display', show, 'important'); back.style.setProperty('pointer-events', 'none');
+        out = [md.animate([{}, { transform: 'translateY(20px) scale(.965)', opacity: 0 }], t), back.animate([{}, { backgroundColor: 'rgba(6,10,14,0)' }], t)];
+        const a = out;
+        a[0].onfinish = () => { if (out === a) end(); };
+      }
+    }).observe(back, { attributes: true, attributeFilter: ['hidden'] });
+  }));
+
+  /* ── 미리보기 카드: 마우스는 올리고 0.3초, 폰은 꾹 누르기 ── */
+  if (o.peek) ready(safe(() => {
+    const card = document.createElement('div'), st = document.createElement('style');
+    card.id = 'pkCard';
+    st.textContent = `#pkCard { position:fixed; z-index:70; font-family:'42dot Sans',sans-serif; left:0; top:0; width:344px; box-sizing:border-box; padding:14px 18px 12px; background:#1b232c; border:1px solid #43525f; box-shadow:0 18px 50px #000b; color:#fff;
+  letter-spacing:-.02em; opacity:0; visibility:hidden; transform:translateY(8px); pointer-events:none; transition:opacity .14s, transform .24s ${E}, visibility 0s .14s; }
+#pkCard.on { opacity:1; visibility:visible; transform:none; transition:opacity .14s, transform .24s ${E}; }
+#pkCard h4 { margin:0 0 8px; font-size:21px; font-weight:800; line-height:1.3; }
+#pkCard dl { display:flex; gap:20px; margin:0 0 10px; } #pkCard dt { font-size:15px; font-weight:600; color:#c3ced7; } #pkCard dd { margin:0; font-size:23px; font-weight:800; white-space:nowrap; } #pkCard dd small { margin-left:4px; font-size:14px; font-weight:600; }
+#pkCard ul { display:flex; gap:5px; margin:0; padding:0; list-style:none; } #pkCard li { flex:1; display:flex; flex-direction:column; justify-content:flex-end; height:98px; text-align:center; }
+#pkCard li i { display:block; background:#5B9BD5; transform-origin:50% 100%; animation:pkUp .3s ${E} backwards; } #pkCard li i.l { background:#FFCB05; } #pkCard li span { margin-top:4px; font-size:13px; font-weight:700; }
+@keyframes pkUp { from { transform:scaleY(0); } }`;
+    document.head.append(st); document.body.append(card);
+    let tm = 0, cur = null, held = 0;
+    const hide = () => { clearTimeout(tm); cur = null; card.classList.remove('on'); }, esc = s => String(s).replace(/[&<>"]/g, c => '&#' + c.charCodeAt(0) + ';');
+    const num = x => Math.abs(x) >= 10 ? Math.round(x).toLocaleString() : (Math.round(x * 10) / 10).toString(), pct = x => x == null || !isFinite(x) ? '–' : Math.round(x * 100) + '%';
+    const show = a => Promise.resolve(window.samuraiPeek && window.samuraiPeek(a.dataset.k)).then(f => {       // {name, cur, points:[[분기, 매출, 영업이익]…]}
+      if (cur !== a || !f || !f.points) return;
+      const A = f.points.filter(p => p[1] != null), P = A.slice(-8);
+      if (P.length < 2) return;
+      const p = P[P.length - 1], lab = String(p[0]), ago = lab.replace(/\d\d(?=E?$)/, y => String(+y - 1).padStart(2, '0')), q = ago !== lab && A.find(x => x[0] === ago);
+      const U = f.cur === 'JPY' ? [1e9, 'bil JPY'] : [1e6, 'mil ' + (f.cur || 'USD')], top = Math.max(...P.map(x => x[1]));
+      card.innerHTML = '<h4>' + esc(f.name) + '</h4><dl><div><dt>' + esc(lab) + ' 매출</dt><dd>' + num(p[1] / U[0]) + '<small>' + esc(U[1]) + '</small></dd></div><div><dt>YoY</dt><dd>' + pct(q && q[1] > 0 ? p[1] / q[1] - 1 : null) +
+        '</dd></div><div><dt>OPM</dt><dd>' + pct(p[2] != null && p[1] ? p[2] / p[1] : null) + '</dd></div></dl><ul>' +
+        P.map((x, i) => '<li><i style="height:' + Math.max(2, x[1] / top * 76) + 'px;animation-delay:' + i * 18 + 'ms"' + (i === P.length - 1 ? ' class="l"' : '') + '></i><span>' + esc(x[0]) + '</span></li>').join('') + '</ul>';
+      const r = a.getBoundingClientRect(), h = card.offsetHeight, w = card.offsetWidth;
+      let x = r.right + 10;
+      if (x + w > innerWidth - 8) x = r.left - w - 10;
+      if (x < 8) x = Math.max(8, (innerWidth - w) / 2);
+      card.style.left = x + 'px'; card.style.top = Math.max(8, Math.min(r.top - 20, innerHeight - h - 8)) + 'px';
+      card.classList.add('on'); if (held) held = 2;
+    }).catch(() => {});
+    document.addEventListener('pointerover', e => {
+      if (e.pointerType !== 'mouse') return;
+      const a = e.target.closest(o.peek);
+      if (a === cur) return;
+      hide();
+      if (a && ON) { cur = a; tm = setTimeout(show, 300, a); }
+    });
+    document.addEventListener('pointerdown', e => {
+      held = 0; hide();
+      const a = ON && e.pointerType !== 'mouse' && e.target.closest(o.peek);
+      if (a) { cur = a; tm = setTimeout(() => { held = 1; show(a); }, 420); }
+    });
+    for (const n of ['pointerup', 'pointercancel']) document.addEventListener(n, e => { if (e.pointerType !== 'mouse') hide(); });
+    document.addEventListener('contextmenu', e => { if (held && card.classList.contains('on')) e.preventDefault(); });
+    addEventListener('click', e => { if (held === 2) { e.preventDefault(); e.stopImmediatePropagation(); } held = 0; hide(); }, true);
+    addEventListener('scroll', hide, { passive: true, capture: true });
+  }));
+})();

@@ -12,7 +12,7 @@ if (!from) { console.error('받은 폴더나 stamp 를 적을 것'); process.exi
 const FIT = {creatoriq: '<style>body{padding:0!important}body>.wrap{padding:22px 16px 60px}@media(max-width:600px){body>.wrap{padding:14px 8px 40px}}</style>'};
 const page = t => `<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><title>${TABS[t]}</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<style>:root{color-scheme:dark}body{margin:0;background:#0f1419;color:#fff;font-family:'42dot Sans',sans-serif}</style></head><body><div id="top"></div><script src="../site.js?v=0"></script><script src="../lock.js?v=0"></script></body></html>
+<style>:root{color-scheme:dark}body{margin:0;background:#0f1419;color:#fff;font-family:'42dot Sans',sans-serif}</style><script async src="../../common/motion.js"></script></head><body><div id="top"></div><script src="../site.js?v=0"></script><script src="../lock.js?v=0"></script></body></html>
 `;
 const unlock = (b, key, t) => { const d = createDecipheriv('aes-256-gcm', key, b.subarray(0, 12)); d.setAAD(Buffer.from(t)); d.setAuthTag(b.subarray(-16)); return zlib.gunzipSync(Buffer.concat([d.update(b.subarray(12, -16)), d.final()])).toString(); };
 

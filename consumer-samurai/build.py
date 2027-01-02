@@ -16,7 +16,7 @@ html = f'''<!DOCTYPE html>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=42dot+Sans:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-{rd('web/style.css')}</style></head><body><div class="wrap">
+{rd('web/style.css')}</style><script async src="../common/motion.js"></script></head><body><div class="wrap">
 <div class="brand"><img src="{icon}" alt=""><h1>Consumer Samurai<b>.</b></h1><a class="home" href="https://shogun-cb.github.io/">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
 <script>

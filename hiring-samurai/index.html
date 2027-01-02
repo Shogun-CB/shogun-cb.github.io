@@ -49,7 +49,7 @@ button.rw:hover{background:#22303c}button.rw.on{background:#FFCB05;color:#0f1419
 .sec{font-size:19px;margin:18px 0 7px;padding-top:7px}.sec span{font-size:14px}
 .co{grid-template-columns:1fr 1fr;gap:6px}.c{padding:0 7px 3px}.c .h{display:contents}.c .h b{order:1;margin:0 -7px;padding:6px 7px 5px;background:#2b3a47;font-size:15.5px;line-height:20px;white-space:nowrap}.c .d{order:2;margin:5px 0 3px;font-size:13.5px}.c .h span{order:3;margin:auto 0 0;font-size:15.5px;line-height:20px;white-space:nowrap}.c .g{order:4;margin-top:0}
 #pop .top{gap:8px;margin:2px 2px 9px}#pop .top b{font-size:24px}#pop .top small{font-size:14px}#pop .do{font-size:15.5px;margin:-5px 2px 9px}#pop .x{font-size:14px;padding:5px 12px}}
-</style></head><body><div class="wrap">
+</style><script async src="../common/motion.js"></script></head><body><div class="wrap">
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Hiring Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
 <div id="pop" role="dialog" aria-modal="true"><div class="wrap"></div></div>
@@ -109,11 +109,12 @@ const paint=(p,G)=>{p.innerHTML='';eye.disconnect();cards=[];
  for(const[n,L]of G){const g=$('<div class="co"></div>'),q=L.map(cell);g.append(...q);p.append($(`<h3 class="sec">${n} <span>${L.length}곳</span></h3>`),g);cards.push(...q)}
  if(!cards.length)p.append($('<div class="none">찾는 회사가 없습니다</div>'));
  snug();cards.forEach(e=>{e.lastChild.style.minHeight=MH()+'px';eye.observe(e)})};
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',cho=s=>[...s].map(c=>{const u=c.charCodeAt(0)-44032;return u>=0&&u<11172?CHO[u/588|0]:c}).join(''),isCho=s=>/^[ㄱ-ㅎ]+$/.test(s);   // 초성으로 찾기
 /* 업종별로 묶어 한 화면에 이어서 보여 준다. 업종을 고르는 단추는 두지 않는다*/
 function list(p,g){
  const bar=$(`<div class="bar"><input type="search" placeholder="회사 찾기" autocomplete="off" spellcheck="false" aria-label="회사 찾기"><div class="sort">${SORT.map(([n],i)=>`<button${i==sort?' class="on"':''} aria-pressed="${i==sort}">${n}</button>`).join('')}</div></div>`),h=$('<h2 class="ttl">국민연금 가입자 신고가 <span>(단위: 명)</span></h2>'),o=$('<div></div>'),i=bar.firstChild;
  p.append(bar,h,o);i.value=word;
- const show=()=>{const k=low(word),by=L=>[...L].sort((a,b)=>SORT[sort][1](b)-SORT[sort][1](a)),of=(K,f)=>K.map(n=>[n,by(D.co.filter(c=>f(c)==n&&(k?low(c.n+' '+(c.w||'')+' '+c.s).includes(k):c.g==g)))]).filter(e=>e[1].length);
+ const show=()=>{const k=low(word),by=L=>[...L].sort((a,b)=>SORT[sort][1](b)-SORT[sort][1](a)),of=(K,f)=>K.map(n=>[n,by(D.co.filter(c=>f(c)==n&&(k?(isCho(k)?cho(low(c.n)):low(c.n+' '+(c.w||'')+' '+c.s)).includes(k):c.g==g)))]).filter(e=>e[1].length);
   paint(o,k?of(['상장','비상장'],c=>c.g):of([...new Set([...ORDER,...D.co.map(c=>c.s)])],c=>c.s))};
  i.oninput=()=>{word=i.value;show()};
  [...bar.lastChild.children].forEach((b,n)=>b.onclick=()=>{sort=n;[...bar.lastChild.children].forEach((e,q)=>{e.className=q==n?'on':'';e.setAttribute('aria-pressed',q==n)});show()});

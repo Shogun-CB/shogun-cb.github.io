@@ -83,7 +83,7 @@ h2{word-break:keep-all}.find button{border:1px solid #2a3540;background:#161d25;
 .pop{font-size:14px;padding:8px 10px}.pop h4{font-size:15px}.pop th,.pop td{font-size:14px}
 .find input{font-size:16px;padding:8px 10px}.sg button{font-size:14px;padding:6px 8px}}
 .wrap{max-width:1500px}
-</style></head><body><div class="wrap">
+</style><script async src="../common/motion.js"></script></head><body><div class="wrap">
 <div class="brand"><img src="samurai-icon.png" alt=""><h1>Guru Samurai<b>.</b></h1><a class="home" href="../">쇼군</a></div>
 <nav id="nav"></nav><main id="main"></main></div>
 <script src="../common/samurai.js?v=1242"></script>
@@ -316,12 +316,13 @@ const tradePop=(x,q)=>`<h4>${x[0]} <span>${q}</span></h4><table><tbody>${[['비�
 
 /* 펀드별: 이름으로 찾거나 고르고, 그 아래에 그 펀드 화면. 스타일마다 탭을 두지 않는다 */
 let FOPEN=false;
+const CHO='ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ',cho=s=>[...s].map(c=>{const u=c.charCodeAt(0)-44032;return u>=0&&u<11172?CHO[u/588|0]:c}).join(''),isCho=s=>/^[ㄱ-ㅎ]+$/.test(s);/* 초성으로도 찾는다 */
 function funds(p){const id=decodeURIComponent(location.hash.slice(1)).split('/')[1],A=GD.funds,cur=A.find(f=>f.id==id)||A[0],low=t=>(t||'').toLowerCase().replace(/[\s.\/-]/g,'');
  const f=$('<div class="find"><input type="search" placeholder="펀드나 투자자 이름" autocomplete="off" spellcheck="false" aria-label="펀드 찾기"><button></button></div>'),g=$('<div class="sg"></div>'),l=$('<div></div>'),i=f.firstChild,b=f.lastChild;p.append(f,g,l);
  const sg=(L,find)=>{g.innerHTML=L.map(e=>`<a href="#fund/${e.id}" data-f="${e.id}"${e==cur?' class="on"':''}>${e.n}</a>`).join('')||'<p class="none">못 찾음</p>';if(find)return;
   const b=$('<button class="fold"></button>'),X=[...g.children],top=()=>[...new Set([...g.children].filter(x=>x.style.display!='none').map(x=>x.offsetTop))].length;g.append(b);b.onclick=()=>{FOPEN=!FOPEN;sg(A)};b.setAttribute('aria-expanded',FOPEN);b.textContent='접기';
   if(!FOPEN)for(let k=X.length-1,m=0;k>=0&&top()>by3(3,2,2);k--)if(L[k]!=cur){X[k].style.display='none';b.textContent=`+${++m}곳 더 보기`}};
- i.oninput=()=>{const k=low(i.value);sg(k?A.filter(e=>[e.n,e.o,e.w,e.id].some(t=>low(t).includes(k))):A,k)};i.onkeydown=e=>{if(e.key=='Enter'){const a=g.querySelector('a');if(a)location.hash=a.getAttribute('href')}};
+ i.oninput=()=>{const k=low(i.value);sg(k?A.filter(e=>[e.n,e.o,e.w,e.id].some(t=>(isCho(k)?cho(low(t)):low(t)).includes(k))):A,k)};i.onkeydown=e=>{if(e.key=='Enter'){const a=g.querySelector('a');if(a)location.hash=a.getAttribute('href')}};
  const list=on=>{b.textContent=on?'소개 닫기':'펀드 소개';b.setAttribute('aria-expanded',on);l.innerHTML='';if(!on)return;const c=box(l,'어떤 곳인가');
   c.append($(`<table class="gt who1"><colgroup><col style="width:${by3(82,150,176)}px"><col><col style="width:${by3(64,84,104)}px"><col class="wide" style="width:${by3(0,84,104)}px"></colgroup><thead><tr><th></th><th></th><th>보유 기간</th><th class="wide">3년 수익(연)</th></tr></thead>${STY.map(s=>[s,A.filter(f=>f.g==s)]).filter(e=>e[1].length).map(([s,L])=>`<tbody><tr class="hd"><th colspan="${phone()?3:4}">${s}</th></tr>${L.map(f=>`<tr><th>${fn(f.id,by3(80,146,172),by3(14.5,18,21))}${old(f)?`<small>${f.q}까지</small>`:''}</th><td class="ds">${f.d}</td><td class="n">${hold(f.hp)}</td><td class="n wide">${f.r[1]==null?'':f.r[1]+'%'}</td></tr>`).join('')}</tbody>`).join('')}</table>`));c.end()};
  b.onclick=()=>list(!l.firstChild);sg(A);document.fonts?.ready.then(()=>g.isConnected&&!i.value&&sg(A));list(0);fund(p,cur)}
@@ -387,7 +388,7 @@ function stock(p){const s=p,q0=decodeURIComponent(location.hash.slice(1)).split(
     const c=box(o,`${N} 분기별 비중`,'포트폴리오 대비 %');c.append($(key(seen(open(e).filter(x=>all.has(x.f))))));qtable(c,{q,n:15,unit:'곳',rows:(a=0)=>R.filter(r=>r.has(a)).map(r=>({...r,h:fn(r.id,NW(),NZ()+0)}))});c.end()}
 };
   const sg=L=>{g.innerHTML='';L.slice(0,by3(9,10,11)).forEach(e=>{const b=$(`<button data-t="${e.t}">${e.n}</button>`);b.onclick=()=>{history.replaceState(null,'','#stock/'+encodeURIComponent(e.t));i.value='';sg(A);show(e)};g.append(b)})};
-  i.oninput=()=>{const k=low(i.value);const L=k?A.filter(e=>low(e.n).includes(k)||low(e.t).startsWith(k)).sort((a,b)=>(low(b.t)==k)-(low(a.t)==k)||low(b.n).startsWith(k)-low(a.n).startsWith(k)||now(b)-now(a)):A;sg(L);if(!L.length)g.append($('<p class="none">못 찾음. 한글 이름이나 종목 코드로 찾기</p>'));if(k&&L.length==1)show(L[0])};
+  i.oninput=()=>{const k=low(i.value);const L=k?A.filter(e=>isCho(k)?cho(low(e.n)).includes(k):low(e.n).includes(k)||low(e.t).startsWith(k)).sort((a,b)=>(low(b.t)==k)-(low(a.t)==k)||(isCho(k)?cho(low(b.n)).startsWith(k)-cho(low(a.n)).startsWith(k):low(b.n).startsWith(k)-low(a.n).startsWith(k))||now(b)-now(a)):A;sg(L);if(!L.length)g.append($('<p class="none">못 찾음. 한글 이름이나 종목 코드로 찾기</p>'));if(k&&L.length==1)show(L[0])};
   i.onkeydown=e=>{if(e.key=='Enter'){const b=g.querySelector('button');b&&b.click()}};
   const e=q0&&A.find(e=>e.t==q0);sg(A);if(!q0){crowd(O,S,'전체');heat(O,['전체']);return}e?show(e):o.append($(`<div class="card">${q0.replace(/[<&]/g,'')} 들고 있는 펀드 없음</div>`))}).catch(fail(s));
  notes(p)}
