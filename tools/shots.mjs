@@ -70,14 +70,14 @@ const S = {
     pc: {w: 900, k: 1.5, r: SMALL, at: '.card h2', pad: [10, 18]},
     m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.card h2', pad: [8, 8]}},
   hire: {url: H + 'hiring-samurai/#l', ready: '.c svg', cut: '.c', // 첫 탭이 업종별이라 상장 탭(#l)을 바로 연다
-    pc: {w: 450, phone: 1, k: 1.9, r: BIG, at: '.co', pad: [4, 8]},         // 맨 위 회사 둘을 크게
+    pc: {w: 500, phone: 1, k: 2.1, r: BIG, at: '.co', pad: [4, 8]},         // 맨 위 회사 둘을 크게
     m: {w: 440, phone: 1, k: 1.7, r: PHONE, at: '.co', pad: [4, 8]}},
   // 가장 최근 분기 1~10위만 남긴다
   misc: {url: H + 'misc-samurai/japan-trend/', ready: '.top li', cut: '.top li', prep: () => {
       document.querySelectorAll('main > section').forEach(s => { if (!s.querySelector('.top')) s.style.display = 'none'; });
       document.querySelector('.qp').style.display = 'none';
     },
-    pc: {w: 900, k: 1.6, r: BIG, at: '.top', pad: [0, 8]},
+    pc: {w: 965, k: 1.5, r: BIG, at: '.top', pad: [0, 8]},
     m: {w: 400, phone: 1, k: 1.8, r: PHONE, at: '.top', pad: [0, 4]}},
   tw: {url: E + 'Taiwan-Samurai/', ready: '.cbox svg',
     pc: {w: 1380, k: 2.2, r: SMALL, at: '.cbox', to: '#shot1', pad: [6, 8], prep: () => {
