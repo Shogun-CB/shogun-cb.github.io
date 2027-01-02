@@ -2,6 +2,8 @@
    부르는 법: <script async src="https://shogun-cb.github.io/common/motion.js"></script>   이 저장소 안은 ../common/motion.js
      data-pop="#mdBack .mdbox"  hidden 으로 여닫는 팝업의 '바깥 안쪽'
      data-peek=".wr"            올리면 미리보기 카드가 뜰 칸. 칸에 data-k, 자료는 window.samuraiPeek(k) 가 준다
+     data-find=".find"          검색칸과 결과 목록을 감싼 칸. 글을 치는 동안 뒤가 어두워진다(결과 목록이 아래로 뜨는 검색칸에만)
+     data-glow=".wr,.fi"        마우스를 따라 밝은 칸이 미끄러질 줄들. 그 사이트의 :hover 배경은 html:not(.smo) 를 앞에 붙여 둔다
      data-skip=".cell"          이 안의 차트는 움직이지 않는다
    원칙: 차트는 다 그려진 그대로 두고 나타나는 순간과 바뀌는 순간만 움직인다. 숫자와 눈금은 곧바로 보인다.
          이 파일을 못 받아도 사이트는 똑같이 돈다. 사이트 코드에서 이 파일을 부르거나 기다리지 않는다.
@@ -10,12 +12,14 @@
   if (window.samuraiMotion) return;
   const o = (document.currentScript || { dataset: {} }).dataset, N = navigator, weak = (N.hardwareConcurrency || 8) <= 2 || (N.deviceMemory || 8) <= 2;
   let ON = !N.webdriver && !weak && !matchMedia('(prefers-reduced-motion:reduce)').matches && !!Element.prototype.animate;
-  if (/[?&]mo=1/.test(location.search)) ON = true;
+  const force = /[?&]mo=1/.test(location.search);
+  if (force) ON = true;
   window.samuraiMotion = () => ({ on: ON, slow, played });
   let slow = 0, timing = 0;
   const played = { enter: 0, morph: 0 };
   if (!ON) return;
   const E = 'cubic-bezier(.2,.8,.2,1)', R = document.documentElement;
+  R.classList.add('smo');                                             // 움직임이 켜져 있다는 표시
   const safe = f => (...a) => { try { return f(...a); } catch (e) {} };      // 여기서 난 오류가 사이트로 번지지 않게
 
   /* 느린 기기 알아보기: 움직이는 0.35초 동안 장면 간격의 가운데 값이 40ms 를 넘는 일이 두 번이면 그 뒤로 끈다 */
@@ -29,7 +33,7 @@
       if (n - t0 < 350) return requestAnimationFrame(f);
       timing = 0;
       d.sort((a, b) => a - b);
-      if (!document.hidden && d[d.length >> 1] > 40 && ++slow > 1) ON = false;
+      if (!document.hidden && d[d.length >> 1] > 40 && ++slow > 1 && !force) { ON = false; R.classList.remove('smo'); }
     });
   }
 
@@ -120,11 +124,33 @@
     if ((m = x.match(/^(\d{2}|\d{4})년(?: ?(\d{1,2})월)?$/) || x.match(/^'?(\d{2}|\d{4})[.\/-](\d{1,2})$/) || x.match(/^((?:19|20)\d{2})$/))) { Y.y = m[1]; return ym(m[1], m[2]); }
     return Y.y && (m = x.match(/^(\d{1,2})월$/)) ? ym(Y.y, m[1]) : null;
   }
+  /* 범례를 끄고 켜면 남은 선이 새 눈금 자리로 옮겨 간다. 선은 색으로, 점과 숫자는 색과 가로 자리(숫자는 글자까지)로 짝을 짓는다 */
+  const PATH = window.CSS && CSS.supports && CSS.supports('d', 'path("M0 0")'), shape = d => d.replace(/[-\d.,\s]+/g, ''), nums = d => (d.match(/-?[\d.]+/g) || []).length;
+  function lines(s) {
+    const m = new Map(), n = {};
+    s.querySelectorAll('path').forEach(e => {
+      if (e.closest('defs,clipPath,mask')) return;
+      const c = getComputedStyle(e);
+      if (c.fill !== 'none' || c.stroke === 'none' || c.strokeDasharray !== 'none') return;
+      const i = n[c.stroke] = (n[c.stroke] || 0) + 1;
+      m.set(c.stroke + i, { e, d: e.getAttribute('d') || '' });
+    });
+    return m;
+  }
+  /* 점과 숫자: 첫 날짜와 끝 날짜 사이 어디쯤인지로 자리를 읽는다. 범례를 끄면 오른쪽 여백이 달라져 그림 폭이 바뀌는 차트도 짝이 맞게 */
+  function dots(s, S, l) {
+    const m = s.getScreenCTM(), X = [...l.values()], lo = Math.min(...X), w = Math.max(...X) - lo;
+    if (!m || !(w > 0)) return [];
+    return [...s.querySelectorAll('circle,text')].filter(e => !e.hasAttribute('transform') && !e.closest('[transform]')).map(e => {
+      const x = m.a * (e.getAttribute('cx') || e.getAttribute('x')) + m.e - S.left, y = m.d * (e.getAttribute('cy') || e.getAttribute('y'));
+      return { e, x, y, z: m.a || 1, k: e.tagName + getComputedStyle(e).fill + Math.round((x - lo) / w * 300) + (e.tagName === 'text' ? e.textContent : '') };
+    });
+  }
   function shot(s) {
     const S = s.getBoundingClientRect(), l = new Map();
     const Y = {};
     s.querySelectorAll('text').forEach(t => { const x = day(t.textContent.trim(), Y); if (x && !l.has(x)) { const r = t.getBoundingClientRect(); l.set(x, r.left + r.width / 2 - S.left); } });
-    return { s, b: bars(s, S), l, d: [...s.querySelectorAll('path,polyline')].slice(0, 60).map(e => e.getAttribute('d') || e.getAttribute('points')).join('|') };
+    return { s, b: bars(s, S), l, L: lines(s), T: new Map(dots(s, S, l).map(o => [o.k, o])), d: [...s.querySelectorAll('path,polyline')].slice(0, 60).map(e => e.getAttribute('d') || e.getAttribute('points')).join('|') };
   }
   const same = (a, b) => a.d === b.d && a.b.L.length === b.b.L.length && a.b.L.every((r, i) => { const q = b.b.L[i]; return Math.abs(r.x - q.x) + Math.abs(r.h - q.h) + Math.abs(r.w - q.w) < 1.5; });
   function morph(s, p, n) {
@@ -152,7 +178,17 @@
       });
     });
     const P = parts(s);
-    if (!moved) { if (p.d !== n.d) P.filter(e => !mine.has(e) && line(e) && e.getBoundingClientRect().width > S.width * .1).forEach(e => todo.push(() => draw(e))); }
+    if (!moved || c.length === n.l.size && c.length === p.l.size) {          // 기간은 그대로고 선만 바뀐 것
+      if (p.d !== n.d) {
+        n.L.forEach(({ e, d }, k) => {
+          const q = p.L.get(k);
+          if (q && q.d === d || e.getBoundingClientRect().width < S.width * .1) return;
+          if (q && PATH && shape(q.d) === shape(d) && nums(q.d) === nums(d)) todo.push(() => e.animate([{ d: `path("${q.d}")` }, { d: `path("${d}")` }], T));
+          else todo.push(() => draw(e));
+        });
+        n.T.forEach((a, k) => { const q = p.T.get(k); if (q && Math.abs(q.x - a.x) + Math.abs(q.y - a.y) > .7) todo.push(() => a.e.animate([{ translate: `${(q.x - a.x) / a.z}px ${(q.y - a.y) / a.z}px` }, { translate: '0px 0px' }], T)); });
+      }
+    }
     else {
       const X = [...n.l.values()], lo = Math.min(...X) - 12, hi = Math.max(...X) + 12, m = s.getScreenCTM(), z = m ? m.a : 1;
       P.forEach(e => {
@@ -234,6 +270,48 @@
       }
     }).observe(back, { attributes: true, attributeFilter: ['hidden'] });
   }));
+
+  /* ── 검색 집중: 글을 치는 동안 검색칸만 밝고 뒤는 어둡다. 폰은 결과가 화면을 거의 채워 쓰지 않는다 ── */
+  const css = t => document.head.append(Object.assign(document.createElement('style'), { textContent: t }));
+  if (o.find) ready(() => {
+    css(`.smDim { position:fixed; inset:0; z-index:58; background:#05080bb0; opacity:0; pointer-events:none; transition:opacity .2s; } .smDim.on { opacity:1; } .smTop { position:relative; z-index:59 !important; }`);
+    const dim = document.createElement('div');
+    let box = null, t = 0;
+    dim.className = 'smDim';
+    const off = () => { dim.classList.remove('on'); const b = box; box = null; clearTimeout(t); t = setTimeout(() => { if (b && b !== box) b.classList.remove('smTop'); }, 220); };
+    const on = safe(e => {
+      const b = e.target.closest && e.target.closest(o.find);
+      if (!b || !ON || innerWidth < 700 || !e.target.matches('input')) return;
+      if (!e.target.value.trim()) return box && off();
+      if (b === box && dim.isConnected) return;
+      box = b; b.classList.add('smTop'); b.parentNode.append(dim); dim.offsetWidth; dim.classList.add('on');
+    });
+    addEventListener('input', on, true); addEventListener('focusin', on);
+    addEventListener('focusout', e => { if (box && box.contains(e.target)) off(); });
+    addEventListener('hashchange', () => box && off());
+    addEventListener('keydown', e => { if (box && (e.key === 'Enter' || e.key === 'Escape')) off(); }, true);
+  });
+
+  /* ── 따라오는 불빛: 밝은 칸이 마우스를 따라 미끄러진다 ── */
+  if (o.glow) ready(() => {
+    css(`.smGlow { position:fixed; z-index:60; left:0; top:0; pointer-events:none; background:#ffffff12; box-shadow:inset 3px 0 #FFCB05; opacity:0; transition:transform .2s ${E}, width .2s ${E}, height .2s ${E}, opacity .15s; } .smGlow.on { opacity:1; } .smGlow.jump { transition:opacity .15s; }`);
+    const g = document.createElement('div');
+    let cur = null;
+    g.className = 'smGlow'; document.body.append(g);
+    const put = jump => {
+      if (!cur || !cur.isConnected || !ON) { cur = null; return g.classList.remove('on'); }
+      const r = cur.getBoundingClientRect();
+      g.classList.toggle('jump', jump);
+      g.style.width = r.width + 'px'; g.style.height = r.height + 'px'; g.style.transform = `translate(${r.left}px,${r.top}px)`;
+      if (jump) g.offsetWidth;
+      g.classList.add('on');
+    };
+    document.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse') return; const c = e.target.closest(o.glow), was = cur; if (c === cur && c) return; cur = c; put(!was); });
+    R.addEventListener('pointerleave', () => { cur = null; put(); });
+    addEventListener('scroll', () => cur && put(true), { passive: true, capture: true });
+    addEventListener('click', () => setTimeout(() => { cur = null; put(); }, 0), true);
+    addEventListener('input', () => { cur = null; put(); }, true);
+  });
 
   /* ── 미리보기 카드: 마우스는 올리고 0.3초, 폰은 꾹 누르기 ── */
   if (o.peek) ready(safe(() => {
